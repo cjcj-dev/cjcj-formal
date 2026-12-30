@@ -214,8 +214,8 @@ def main() -> int:
     parser.add_argument("--require-cbmc", action="store_true", help="fail if CBMC is unavailable")
     parser.add_argument("--require-alive2", action="store_true", help="fail if alive-tv is unavailable")
     parser.add_argument("--require-all-repos", action="store_true", help="fail if any of the 6 repos is absent")
-    parser.add_argument("--min-rt-pkg-pct", type=float, default=0.0, help="minimum runtime core package coverage %")
-    parser.add_argument("--min-compiler-pkg-pct", type=float, default=0.0, help="minimum compiler core package coverage %")
+    parser.add_argument("--min-rt-pkg-pct", type=float, default=0.0, help="minimum runtime core package coverage percent")
+    parser.add_argument("--min-compiler-pkg-pct", type=float, default=0.0, help="minimum compiler core package coverage percent")
     parser.add_argument("--coverage-md", type=Path, help="optional path to write Markdown coverage report")
     parser.add_argument(
         "--suite",
