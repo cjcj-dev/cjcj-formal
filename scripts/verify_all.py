@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Unified runner for all 4 cjcj-formal verification suites.
+
+Suites:
+  1. TLA+ (BFS + TLC):
+       - tla/existing/verify_formal.py
+       - tla/zgc/bfs_zgc.py
+       - tla/sched_loader/bfs_sched_loader.py
+       - tla/wasm_tls/bfs_wasm_tls.py
+       - TLC across all discovered `tla/**/*.tla` + `.cfg` pairs when `tlc` or
+         `TLA2TOOLS_JAR` is available (`--require-tlc` to make TLC mandatory)
+  2. CBMC:
+       - cbmc/run_cbmc.py (`--require-cbmc` to make CBMC mandatory)
+  3. LLVM / SMT:
+       - llvm_smt/run_alive2.py (`--require-alive2` to make Alive2 mandatory)
+  4. Cross-Repo ABI Matrix & Source Anchors:
+       - abi_matrix/check_abi_6repos.py
+       - scripts/check_source_anchors.py
+
+usage: verify_all.py [--rt DIR] [--cjcj DIR] [--stdlib DIR] [--stdx DIR]
+                     [--tools DIR] [--llvm DIR] [--require-tlc] [--require-cbmc]
+                     [--require-alive2] [--require-all-repos] [--suite SUITE] [-v]
+exit:  0 all executed suites pass, 1 on any failure
+"""
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+BFS_SCRIPTS = [
+    ("tla:existing", ROOT / "tla/existing/verify_formal.py"),
+    ("tla:zgc", ROOT / "tla/zgc/bfs_zgc.py"),
+    ("tla:sched_loader", ROOT / "tla/sched_loader/bfs_sched_loader.py"),
+    ("tla:wasm_tls", ROOT / "tla/wasm_tls/bfs_wasm_tls.py"),
+]
+
+SIBLING_PROBES = {
+    "rt": (("cjcj-runtime", "wt_009_rt"), "packages/rt_loader/src"),
+    "cjcj": (("cjcj", "wt_009_cjcj"), "packages/codegen/src"),
+    "stdlib": (("cangjie-runtime", "stdlib", "wt_009_stdlib"), "stdlib/libs/std/reflect"),
+    "stdx": (("cangjie-stdx", "stdx"), "src/stdx/net/tls"),
+    "tools": (("cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"), "packages/cjpm/src/config/wasm_target.cj"),
+    "llvm": (("cjcj-llvm", "llvm", "wt_cjcj_llvm_009"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
+}
+
+
+def find_tlc() -> list[str] | None:
+    tlc = shutil.which("tlc")
+    if tlc:
+        return [tlc]
+    java = os.environ.get("JAVA") or shutil.which("java")
+    for jar in (
+        os.environ.get("TLA2TOOLS_JAR"),
+        str(ROOT / "tla/existing/tla2tools.jar"),
+        str(ROOT / "tla2tools.jar"),
+        "/usr/local/lib/tla2tools.jar",
+        "/usr/share/java/tla2tools.jar",
+        "/opt/tla2tools.jar",
+    ):
+        if java and jar and os.path.isfile(jar):
+            return [java, "-XX:+UseParallelGC", "-cp", jar, "tlc2.TLC"]
+    return None
+
+
+def resolve_repos(args) -> dict[str, Path]:
+    repos: dict[str, Path] = {}
+    search_parents = [ROOT.parent]
+    if args.rt and args.rt.is_dir():
+        search_parents.insert(0, args.rt.resolve().parent)
+
+    if not args.no_siblings:
+        for parent in search_parents:
+            for key, (names, probe) in SIBLING_PROBES.items():
+                if key in repos:
+                    continue
+                for name in names:
+                    cand = parent / name
+                    if (cand / probe).exists():
+                        repos[key] = cand.resolve()
+                        break
+
+    for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
+        val = getattr(args, key)
+        if val is not None:
+            repos[key] = val.resolve()
+    return repos
+
+
+def script_supported_flags(script: Path) -> set[str]:
+    """Inspect `--help` output so optional flags are forwarded safely."""
+    try:
+        p = subprocess.run(
+            [sys.executable, str(script), "--help"],
+            text=True,
+            capture_output=True,
+            timeout=15,
+        )
+        return set(re.findall(r"--[a-z0-9-]+", p.stdout + p.stderr))
+    except Exception:
+        return set()
+
+
+def run_step(name: str, cmd: list[str], cwd: Path | None = None) -> tuple[str, float]:
+    print(f"\n>>> [{name}] {' '.join(cmd)}", flush=True)
+    t0 = time.time()
+    p = subprocess.run(cmd, cwd=str(cwd) if cwd else None)
+    dt = time.time() - t0
+    status = "PASS" if p.returncode == 0 else "FAIL"
+    print(f"<<< [{name}] {status} (exit={p.returncode}, {dt:.2f}s)", flush=True)
+    return status, dt
+
+
+def run_tlc_on_new_specs(require_tlc: bool) -> tuple[str, float]:
+    t0 = time.time()
+    specs = []
+    tla_root = ROOT / "tla"
+    if tla_root.is_dir():
+        for tla_file in sorted(tla_root.rglob("*.tla")):
+            # tla/existing/*.tla is already checked (with negative controls) by verify_formal.py
+            if tla_file.parent == tla_root / "existing":
+                continue
+            cfg = tla_file.with_suffix(".cfg")
+            if cfg.is_file():
+                specs.append((tla_file, cfg))
+
+    if not specs:
+        print("\n>>> [tla:tlc-specs] SKIP (no additional .tla/.cfg pairs outside tla/existing)", flush=True)
+        return "SKIP", time.time() - t0
+
+    tlc = find_tlc()
+    if not tlc:
+        status = "FAIL" if require_tlc else "SKIP"
+        print(
+            f"\n>>> [tla:tlc-specs] {status} (tlc/tla2tools.jar not installed; {len(specs)} spec(s) discovered)",
+            flush=True,
+        )
+        return status, time.time() - t0
+
+    failures = 0
+    print(f"\n>>> [tla:tlc-specs] running TLC on {len(specs)} spec(s)", flush=True)
+    for tla_file, cfg_file in specs:
+        rel = tla_file.relative_to(ROOT).as_posix()
+        with tempfile.TemporaryDirectory() as tmp:
+            # Copy all .tla/.cfg files from the spec directory in case of EXTENDS
+            for sibling in tla_file.parent.glob("*.tla"):
+                shutil.copy(sibling, tmp)
+            shutil.copy(cfg_file, tmp)
+            p = subprocess.run(
+                tlc + ["-workers", "auto", "-metadir", os.path.join(tmp, "meta"), tla_file.stem],
+                cwd=tmp,
+                text=True,
+                capture_output=True,
+                timeout=600,
+            )
+        out = p.stdout + p.stderr
+        ok = p.returncode == 0 and "No error has been found" in out
+        states = re.findall(r"(\d+) distinct states found", out)
+        detail = f"{states[-1]} distinct states" if states else f"exit={p.returncode}"
+        if ok:
+            print(f"[PASS] TLC {rel}: {detail}", flush=True)
+        else:
+            failures += 1
+            print(f"[FAIL] TLC {rel}: {detail}", flush=True)
+            for line in out.splitlines()[-20:]:
+                print("  " + line, flush=True)
+    dt = time.time() - t0
+    status = "FAIL" if failures else "PASS"
+    print(f"<<< [tla:tlc-specs] {status} ({dt:.2f}s)", flush=True)
+    return status, dt
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Unified runner for all 4 cjcj-formal suites.")
+    parser.add_argument("--rt", type=Path, help="cjcj-runtime checkout")
+    parser.add_argument("--cjcj", type=Path, help="cjcj compiler checkout")
+    parser.add_argument("--stdlib", type=Path, help="cangjie-runtime checkout")
+    parser.add_argument("--stdx", type=Path, help="cangjie-stdx checkout")
+    parser.add_argument("--tools", type=Path, help="cjcj-tools checkout")
+    parser.add_argument("--llvm", type=Path, help="cjcj-llvm checkout")
+    parser.add_argument("--no-siblings", action="store_true", help="disable sibling auto-discovery")
+    parser.add_argument("--require-tlc", action="store_true", help="fail if TLC is unavailable")
+    parser.add_argument("--require-cbmc", action="store_true", help="fail if CBMC is unavailable")
+    parser.add_argument("--require-alive2", action="store_true", help="fail if alive-tv is unavailable")
+    parser.add_argument("--require-all-repos", action="store_true", help="fail if any of the 6 repos is absent")
+    parser.add_argument(
+        "--suite",
+        choices=("all", "tla", "cbmc", "llvm", "abi"),
+        default="all",
+        help="run only a specific suite (default: all)",
+    )
+    parser.add_argument("-v", "--verbose", action="store_true")
+    args = parser.parse_args()
+
+    for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
+        val = getattr(args, key)
+        if val is not None and not val.is_dir():
+            parser.error(f"--{key}: {val} is not a directory")
+
+    repos = resolve_repos(args)
+    repo_args: list[str] = []
+    for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
+        if key in repos:
+            repo_args.extend([f"--{key}", str(repos[key])])
+
+    start = time.time()
+    summary: list[tuple[str, str, float]] = []
+
+    # ---- Suite 1: TLA+ BFS & TLC ----
+    if args.suite in ("all", "tla"):
+        for name, script in BFS_SCRIPTS:
+            if not script.is_file():
+                print(f"\n>>> [{name}] SKIP ({script.relative_to(ROOT)} not present)", flush=True)
+                summary.append((name, "SKIP", 0.0))
+                continue
+            cmd = [sys.executable, str(script)]
+            if args.verbose:
+                cmd.append("-v")
+            if name == "tla:existing" and args.require_tlc:
+                cmd.append("--require-tlc")
+            st, dt = run_step(name, cmd)
+            summary.append((name, st, dt))
+
+        # Run TLC across all additional TLA+ specs under tla/{zgc,sched_loader,wasm_tls,...}
+        st, dt = run_tlc_on_new_specs(args.require_tlc)
+        summary.append(("tla:tlc-specs", st, dt))
+
+    # ---- Suite 2: CBMC ----
+    if args.suite in ("all", "cbmc"):
+        cbmc_script = ROOT / "cbmc/run_cbmc.py"
+        if not cbmc_script.is_file():
+            status = "FAIL" if args.require_cbmc else "SKIP"
+            print(f"\n>>> [cbmc] {status} (cbmc/run_cbmc.py not present)", flush=True)
+            summary.append(("cbmc", status, 0.0))
+        else:
+            flags = script_supported_flags(cbmc_script)
+            cmd = [sys.executable, str(cbmc_script)]
+            if args.require_cbmc and "--require-cbmc" in flags:
+                cmd.append("--require-cbmc")
+            if args.verbose and ("--verbose" in flags):
+                cmd.append("--verbose")
+            for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
+                if key in repos and f"--{key}" in flags:
+                    cmd.extend([f"--{key}", str(repos[key])])
+            st, dt = run_step("cbmc", cmd)
+            summary.append(("cbmc", st, dt))
+
+    # ---- Suite 3: LLVM / SMT ----
+    if args.suite in ("all", "llvm"):
+        cmd = [sys.executable, str(ROOT / "llvm_smt/run_alive2.py")]
+        if args.require_alive2:
+            cmd.append("--require-alive2")
+        if args.verbose:
+            cmd.append("-v")
+        st, dt = run_step("llvm_smt", cmd)
+        summary.append(("llvm_smt", st, dt))
+
+    # ---- Suite 4: Cross-Repo ABI Matrix & Source Anchors ----
+    if args.suite in ("all", "abi"):
+        abi_cmd = [sys.executable, str(ROOT / "abi_matrix/check_abi_6repos.py")] + repo_args
+        if args.no_siblings:
+            abi_cmd.append("--no-siblings")
+        if args.require_all_repos:
+            abi_cmd.append("--require-all")
+        st, dt = run_step("abi_6repos", abi_cmd)
+        summary.append(("abi_6repos", st, dt))
+
+        anc_cmd = [sys.executable, str(ROOT / "scripts/check_source_anchors.py")] + repo_args
+        if args.no_siblings:
+            anc_cmd.append("--no-siblings")
+        if args.require_all_repos:
+            anc_cmd.append("--require-all")
+        if args.verbose:
+            anc_cmd.append("-v")
+        st, dt = run_step("source_anchors", anc_cmd)
+        summary.append(("source_anchors", st, dt))
+
+    # ---- Summary ----
+    total_dt = time.time() - start
+    print("\n================ cjcj-formal verification summary ================")
+    for name, st, dt in summary:
+        print(f"  {st:<4}  {name:<18}  ({dt:.2f}s)")
+    n_pass = sum(1 for _, s, _ in summary if s == "PASS")
+    n_fail = sum(1 for _, s, _ in summary if s == "FAIL")
+    n_skip = sum(1 for _, s, _ in summary if s == "SKIP")
+    print(f"Total: {n_pass} passed, {n_fail} failed, {n_skip} skipped in {total_dt:.2f}s")
+    print("==================================================================")
+    return 1 if n_fail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

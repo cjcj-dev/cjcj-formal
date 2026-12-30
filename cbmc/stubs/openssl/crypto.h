@@ -1,0 +1,3 @@
+#ifndef CJCJ_STUB_OPENSSL_CRYPTO_H
+#define CJCJ_STUB_OPENSSL_CRYPTO_H
+#endif

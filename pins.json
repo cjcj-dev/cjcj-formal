@@ -1,0 +1,303 @@
+{
+  "runtimeVersion": "1.2.0-alpha.20260721165458",
+  "repos": {
+    "llvm": {
+      "url": "https://github.com/cjcj-dev/cjcj-llvm.git",
+      "sha": "f9cdabdf87147eb786b62c9c3b05a5f84d4fef0e"
+    },
+    "runtime": {
+      "url": "https://github.com/cjcj-dev/cangjie-runtime.git",
+      "sha": "0d7c0b9497eb6fe3add60da8b6bb431ff2dc7e8c"
+    },
+    "cjcjRuntime": {
+      "url": "https://github.com/cjcj-dev/cjcj-runtime.git",
+      "sha": "c7c74817da789c0810170dec310d4587639b98e2"
+    },
+    "compiler": {
+      "url": "https://github.com/cjcj-dev/cangjie-compiler.git",
+      "sha": "29652e3e6fcd498613a4a292d701af5aacde99c6"
+    },
+    "stdx": {
+      "url": "https://github.com/cjcj-dev/cangjie-stdx.git",
+      "sha": "99d05272ca06683e9afbafd0bc4a13e7c063e5a4"
+    },
+    "tools": {
+      "url": "https://github.com/cjcj-dev/cjcj-tools.git",
+      "sha": "6f06da40da16540591855433895c4dcf904adffd"
+    },
+    "javaInterop": {
+      "url": "https://gitcode.com/Cangjie/cangjie_multiplatform_interop.git",
+      "sha": "89dc4b378fabdbf86bc04a50dbdaf4fde51256c7"
+    },
+    "bounds": {
+      "url": "https://gitcode.com/openharmony/third_party_bounds_checking_function.git",
+      "sha": "2ae82839ecaaa7d031e66ccbd2076d671acfd615"
+    },
+    "pcre2": {
+      "url": "https://github.com/PCRE2Project/pcre2.git",
+      "sha": "b2bd4254b379b9d7dc9a3dda060a7e27009ccdff"
+    },
+    "flatbuffers": {
+      "url": "https://gitcode.com/openharmony/third_party_flatbuffers.git",
+      "sha": "c3e4d69cbd5950e43f775ba76eadb30750d6e0b7"
+    }
+  },
+  "hostSdk": {
+    "version": "0.0.3",
+    "platforms": {
+      "linux-x64": {
+        "archive": "cjcj-0.0.3-linux-x64.tar.gz",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.3/cjcj-0.0.3-linux-x64.tar.gz",
+        "size": 382205129,
+        "sha256": "870b83dbb45a7bdb0f73bfd9201fabfc1d3fcd8f94b6108ad1219908068830f4"
+      },
+      "linux-aarch64": {
+        "archive": "cjcj-0.0.3-linux-aarch64.tar.gz",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.3/cjcj-0.0.3-linux-aarch64.tar.gz",
+        "size": 289149402,
+        "sha256": "59c7ce2b36bc34cd1c704570039a2840d26e47b468edfacd5a90c58441c40334"
+      },
+      "darwin-arm64": {
+        "archive": "cjcj-0.0.3-darwin-arm64.tar.gz",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.3/cjcj-0.0.3-darwin-arm64.tar.gz",
+        "size": 220525843,
+        "sha256": "52fee4a988d26efcd9d863ebf461c544ac1838d21a063e72c40b8bb63b3021a3"
+      },
+      "darwin-x64": {
+        "archive": "cjcj-0.0.3-darwin-x64.tar.gz",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.3/cjcj-0.0.3-darwin-x64.tar.gz",
+        "size": 234274125,
+        "sha256": "762d657003e011d6c8fc75348cc323981da73e8740eff11f68cbcb502fe0d4f4"
+      },
+      "windows-x64": {
+        "archive": "cjcj-0.0.3-windows-x64.zip",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.3/cjcj-0.0.3-windows-x64.zip",
+        "size": 425395856,
+        "sha256": "382413ab0d22c8d2262daf42212f4990c857005b5bca6ea2ac49c38465677faf"
+      }
+    }
+  },
+  "crossSdks": {
+    "androidNdk": {
+      "version": "27.3.13750724"
+    },
+    "ohos": {
+      "release": "5.0.1-Release",
+      "linux": {
+        "archive": "ohos-sdk-windows_linux-public.tar.gz",
+        "url": "https://repo.huaweicloud.com/openharmony/os/5.0.1-Release/ohos-sdk-windows_linux-public.tar.gz",
+        "sha256": "575a245258270b7847bc9ea7045757e6430c61143e0958bfe2da89c7c8de9bf1"
+      },
+      "windows": {
+        "archive": "ohos-sdk-windows_linux-public.tar.gz",
+        "url": "https://repo.huaweicloud.com/openharmony/os/5.0.1-Release/ohos-sdk-windows_linux-public.tar.gz",
+        "sha256": "575a245258270b7847bc9ea7045757e6430c61143e0958bfe2da89c7c8de9bf1"
+      },
+      "darwin": {
+        "archive": "L2-SDK-MAC-M1-PUBLIC.tar.gz",
+        "url": "https://repo.huaweicloud.com/openharmony/os/5.0.1-Release/L2-SDK-MAC-M1-PUBLIC.tar.gz",
+        "sha256": "72c4deef4a343a110cf3aa52b4db390a9d3d614073908bc3fc141e32756b25a7"
+      }
+    },
+    "wasip2": {
+      "sysroot": {
+        "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sysroot-25.0.tar.gz",
+        "sha256": "d09c62c18efcddffe4b2fdd8c5830109cc8e36130cdbc9acdc0bd1b204c942bb"
+      },
+      "command": {
+        "url": "https://github.com/bytecodealliance/wasmtime/releases/download/v25.0.1/wasi_snapshot_preview1.command.wasm",
+        "sha256": "6114c2a17f48b096a38554a7d0ba9380b268e41898ecd762f5b1019f3cb97ede"
+      },
+      "reactor": {
+        "url": "https://github.com/bytecodealliance/wasmtime/releases/download/v25.0.1/wasi_snapshot_preview1.reactor.wasm",
+        "sha256": "c3a95e605ed68e6cee8482f742c9ec6ef85ce86ceacfc1e040a5d2112a6434c9"
+      },
+      "wasiHttp": {
+        "url": "https://github.com/WebAssembly/wasi-http/archive/refs/tags/v0.2.1.tar.gz",
+        "sha256": "3d14f23e5449871e13017fb750a97b5221e1c4dc96617ca9472a20de0c6f1d07"
+      },
+      "witBindgen": {
+        "url": "https://github.com/bytecodealliance/wit-bindgen/releases/download/v0.32.0/wit-bindgen-0.32.0-x86_64-linux.tar.gz",
+        "sha256": "58ec773c503ceaa3704e1df5159dabf6f21bbd200ce948656abdd18141268f86"
+      },
+      "wasmTools": {
+        "linux-x64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.217.0/wasm-tools-1.217.0-x86_64-linux.tar.gz",
+          "sha256": "0f24de7ce52ecbb20a712e83ea4a1240ccdcba2b568ffc7cf1b4cbd5ab962e0c"
+        },
+        "linux-aarch64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.217.0/wasm-tools-1.217.0-aarch64-linux.tar.gz",
+          "sha256": "1ae687197772b142e814a78e909df82f4e624679096d63d9dee2e509a7839265"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.217.0/wasm-tools-1.217.0-aarch64-macos.tar.gz",
+          "sha256": "75a8b3e81d01f5f8ef308e1cb6f5ad36212f26345f9c92181108bcb04fbda22e"
+        },
+        "darwin-x64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.217.0/wasm-tools-1.217.0-x86_64-macos.tar.gz",
+          "sha256": "4252cfc828ccf94f0bc7cd8dd9ea2cdf1c8fe3702b9d64c48f8f9ad93e641d20"
+        },
+        "windows-x64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.217.0/wasm-tools-1.217.0-x86_64-windows.zip",
+          "sha256": "4ab3c33ec491061959a27bc4a2a31a2438bea38ae964486216e11f38e82b118f"
+        }
+      },
+      "wasmToolsP3": {
+        "linux-x64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-linux.tar.gz",
+          "sha256": "cd8f0476b2cf39b5ea938b1617cfd26b288323049ba623db111b49da718fd4a1"
+        },
+        "linux-aarch64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-aarch64-linux.tar.gz",
+          "sha256": "1646cc35fb7c740c466595608588ee82e98b09f46b3976c6c79340c942df5bda"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-aarch64-macos.tar.gz",
+          "sha256": "d62e818727b3ee2d7c90835ab8cf6f0c5aea3eb14e02ea883dc8332b8ee6a3f1"
+        },
+        "darwin-x64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-macos.tar.gz",
+          "sha256": "e020bcf6662325d98a3d95ada4650e8195aad2e466458b08d967b75ca02e8192"
+        },
+        "windows-x64": {
+          "url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-windows.zip",
+          "sha256": "6426c58f28d0b835967e68a82f3b0d34e73371b5095df0c58d4b374731fc2d45"
+        }
+      }
+    },
+    "wasiSysroot": {
+      "version": "21.0",
+      "llvmMajor": 23,
+      "nodeMinMajor": 20,
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-21/wasi-sysroot-21.0.tar.gz",
+      "sha256": "6aac42fc29474f052ac8fb92f45658a9fedf196857eba2493e14216667fff524"
+    }
+  },
+  "toolchains": {
+    "node": "24.22.1",
+    "nodeDarwinX64Sha256": "d132557e7ee2b85af08b0c8c34338e65c6430f2238d01f727728ef42dc83b035",
+    "sccache": "v0.21.0-cjcj.10",
+    "sccacheRepo": "cjcj-dev/sccache",
+    "sccacheSha256": {
+      "linux-x64": "5e9784af0a2b61a3db0727bc1e6fdc1074614eae330ae40728f66517b8eba95b",
+      "linux-aarch64": "deda4dd24d3d7cada1947136c1237411dee5cb013778d115071b45e9aa001f61",
+      "darwin-arm64": "e5d2db59c4c59fb8a4bdc4cff421f1bbeaf866418cd2de6c0a5c86b33d87e3fa",
+      "darwin-x64": "4d37eada6e1882c6ff902260b36a25a2abdf6fa7ef6acdba3053a6564665c286",
+      "windows-x64": "f32444200d6f1a3a2439bef0589b11b6b9e8b0609630868dd5b3da372492577e"
+    },
+    "lombok": {
+      "version": "1.18.36",
+      "file": "lombok-1.18.36.jar",
+      "url": "https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar",
+      "size": 2054266,
+      "sha256": "73b6b05b6a2d365b700bab08d30f94de9d336490bc0acce5b6181fef48cbf18e"
+    },
+    "cmakeMacos": {
+      "version": "3.31.12",
+      "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-macos-universal.tar.gz",
+      "sha256": "799af7fd545db9bf1b9cfe72f8095880e727a2d4e0df0e3dffc3bc7b95c2d3b0"
+    },
+    "libxml2": {
+      "version": "2.14.0",
+      "url": "https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.0.tar.xz",
+      "sha256": "3e2ed89d81d210322d70b35460166d4ea285e5bb017576972a1d76a09631985c"
+    },
+    "windowsLlvmMingw": {
+      "directory": "llvm-mingw-20261020-msvcrt-x86_64",
+      "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261020/llvm-mingw-20261020-msvcrt-x86_64.zip",
+      "size": 172961237,
+      "sha256": "52a3e3f584a74c3cde8ceb0c6960549683178e03b36818cb02b7ed109a68ff67"
+    },
+    "linuxWindowsLlvmMingw": {
+      "directory": "llvm-mingw-20261020-msvcrt-ubuntu-22.04-x86_64",
+      "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261020/llvm-mingw-20261020-msvcrt-ubuntu-22.04-x86_64.tar.xz",
+      "size": 83239788,
+      "sha256": "ceb8c5acc6f76e143f9c714772d2fa677027802561ce68c396e8dc990a80f0b6"
+    },
+    "linuxCrossMingw": {
+      "tag": "20220906",
+      "url": "https://github.com/mstorsjo/llvm-mingw/archive/refs/tags/20220906.tar.gz",
+      "llvmProjectUrl": "https://gitee.com/openharmony/third_party_llvm-project.git",
+      "llvmProjectSha": "5c68a1cb123161b54b72ce90e7975d95a8eaf2a4",
+      "mingwW64Url": "https://gitee.com/openharmony/third_party_mingw-w64.git",
+      "opensslVersion": "3.0.9",
+      "opensslUrl": "https://github.com/openssl/openssl/archive/refs/tags/openssl-3.0.9.tar.gz"
+    },
+    "staticLibs": {
+      "ncursesVersion": "6.6",
+      "ncursesUrl": "https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.6.tar.gz",
+      "libeditTarball": "libedit-20260512-3.1",
+      "libeditUrl": "https://thrysoee.dk/editline/libedit-20260512-3.1.tar.gz"
+    },
+    "python": {
+      "linux-x64": {
+        "version": "3.11.9",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20240726/cpython-3.11.9+20240726-x86_64-unknown-linux-gnu-install_only.tar.gz",
+        "size": 29713170,
+        "sha256": "f6e955dc9ddfcad74e77abe6f439dac48ebca14b101ed7c85a5bf3206ed2c53d",
+        "prefix": "python"
+      },
+      "linux-aarch64": {
+        "version": "3.11.9",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20240726/cpython-3.11.9+20240726-aarch64-unknown-linux-gnu-install_only.tar.gz",
+        "size": 25922355,
+        "sha256": "4d17cf988abe24449d649aad3ef974091ab76807904d41839907061925b4c9e3",
+        "prefix": "python"
+      },
+      "darwin-arm64": {
+        "version": "3.11.9",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20240726/cpython-3.11.9+20240726-aarch64-apple-darwin-install_only.tar.gz",
+        "size": 17789090,
+        "sha256": "cbdac9462bab9671c8e84650e425d3f43b775752a930a2ef954a0d457d5c00c3",
+        "prefix": "python"
+      },
+      "darwin-x64": {
+        "version": "3.11.9",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20240726/cpython-3.11.9+20240726-x86_64-apple-darwin-install_only.tar.gz",
+        "size": 18164076,
+        "sha256": "dc3174666a30f4c38d04e79a80c3159b4b3aa69597c4676701c8386696811611",
+        "prefix": "python"
+      },
+      "windows-x64-source": {
+        "version": "3.11.17",
+        "url": "https://www.python.org/ftp/python/3.11.17/Python-3.11.17.tar.xz",
+        "sha256": "bfb74ad39efae27cda510f134ab408e00f9992c56851cfc0b1cdb5646da11599"
+      },
+      "windows-x64-pbs": {
+        "version": "3.11.9",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20240726/cpython-3.11.9+20240726-x86_64-pc-windows-msvc-install_only.tar.gz",
+        "size": 40891838,
+        "sha256": "f694be48bdfec1dace6d69a19906b6083f4dd7c7c61f1138ba520e433e5598f8",
+        "prefix": "python"
+      }
+    },
+    "cjbind": {
+      "version": "v0.4.0",
+      "linux-x64": {
+        "url": "https://github.com/cjbind/cjbind/releases/download/v0.4.0/cjbind-linux-x64-static",
+        "size": 94726392,
+        "sha256": "ff31f0e6dcda80af1f92a78977cb28bd429ad56314fe2a6f8d904766e2c1a0f7"
+      },
+      "linux-aarch64": {
+        "url": "https://github.com/cjbind/cjbind/releases/download/v0.4.0/cjbind-linux-arm64-static",
+        "size": 86608520,
+        "sha256": "f3c4e66da55c0266c8d550c998c3930da0482cd43bf2da6254687536a05a8a47"
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/cjbind/cjbind/releases/download/v0.4.0/cjbind-darwin-arm64-static",
+        "size": 95046352,
+        "sha256": "519944ff7a03e732fb9f891663e912957290199618c733031980576c947bb52d"
+      },
+      "windows-x64": {
+        "url": "https://github.com/cjbind/cjbind/releases/download/v0.4.0/cjbind-windows-x64-static.exe",
+        "size": 63919616,
+        "sha256": "f6a69ca51a2d012bb0edc9082a40fc35796183f06fd84ce4f7c10c996f7600e9"
+      },
+      "darwin-x64-source": {
+        "url": "https://github.com/cjbind/cjbind.git",
+        "sha": "0805bbe3be61a78682b0d84fb658e2fe068a6228",
+        "tag": "v0.4.0"
+      }
+    }
+  }
+}

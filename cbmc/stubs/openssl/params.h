@@ -1,0 +1,3 @@
+#ifndef CJCJ_STUB_OPENSSL_PARAMS_H
+#define CJCJ_STUB_OPENSSL_PARAMS_H
+#endif

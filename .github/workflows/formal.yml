@@ -1,0 +1,187 @@
+name: Formal Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      require_alive2:
+        description: 'Require alive-tv (Alive2) in addition to bitvector SMT'
+        required: false
+        default: 'false'
+        type: boolean
+  repository_dispatch:
+    types: [formal-verify, repo-updated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formal-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TLA2TOOLS_VERSION: v1.8.0
+  TLA2TOOLS_JAR: /usr/local/lib/tla2tools.jar
+
+jobs:
+  verify:
+    name: All 4 Formal Suites (TLA+ / CBMC / LLVM-SMT / 6-Repo ABI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout cjcj-formal
+        uses: actions/checkout@v4
+
+      - name: Read pinned SHAs from pins.json
+        id: pins
+        run: |
+          python3 - <<'PY'
+          import json, os
+
+          with open("pins.json", encoding="utf-8") as f:
+              pins = json.load(f)
+          repos = pins.get("repos", {})
+
+          mapping = {
+              "cjcj_sha": repos.get("cjcj", {}).get("sha", "main"),
+              "rt_sha": repos.get("cjcjRuntime", {}).get("sha", "main"),
+              "stdlib_sha": repos.get("runtime", {}).get("sha", "main"),
+              "stdx_sha": repos.get("stdx", {}).get("sha", "main"),
+              "tools_sha": repos.get("tools", {}).get("sha", "main"),
+              "llvm_sha": repos.get("llvm", {}).get("sha", "main"),
+          }
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              for k, v in mapping.items():
+                  out.write(f"{k}={v}\n")
+                  print(f"{k}={v}")
+          PY
+
+      - name: Checkout pinned cjcj-dev/cjcj
+        uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj
+          ref: ${{ steps.pins.outputs.cjcj_sha }}
+          path: repos/cjcj
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+
+      - name: Checkout pinned cjcj-dev/cjcj-runtime
+        uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-runtime
+          ref: ${{ steps.pins.outputs.rt_sha }}
+          path: repos/cjcj-runtime
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+
+      - name: Checkout pinned cjcj-dev/cangjie-runtime
+        uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cangjie-runtime
+          ref: ${{ steps.pins.outputs.stdlib_sha }}
+          path: repos/cangjie-runtime
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+
+      - name: Checkout pinned cjcj-dev/cangjie-stdx
+        uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cangjie-stdx
+          ref: ${{ steps.pins.outputs.stdx_sha }}
+          path: repos/cangjie-stdx
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+
+      - name: Checkout pinned cjcj-dev/cjcj-tools
+        uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-tools
+          ref: ${{ steps.pins.outputs.tools_sha }}
+          path: repos/cjcj-tools
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+
+      - name: Checkout pinned cjcj-dev/cjcj-llvm (sparse for ABI & anchors)
+        uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-llvm
+          ref: ${{ steps.pins.outputs.llvm_sha }}
+          path: repos/cjcj-llvm
+          sparse-checkout: |
+            llvm/lib/CodeGen/CJBarrierLowering.cpp
+            llvm/lib/CodeGen/CJStackPointerInserter.cpp
+            llvm/lib/CodeGen/StackMaps.cpp
+            llvm/lib/IR/CJStructTypeGCInfo.cpp
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+
+      - name: Install OpenJDK, CBMC, GCC, Clang, LLVM tools & Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            openjdk-17-jre-headless \
+            cbmc \
+            gcc \
+            clang \
+            llvm \
+            curl
+          python3 -m pip install --upgrade pip
+          python3 -m pip install z3-solver
+
+      - name: Install TLA+ TLC (tla2tools.jar)
+        run: |
+          sudo curl -fsSL \
+            "https://github.com/tlaplus/tlaplus/releases/download/${TLA2TOOLS_VERSION}/tla2tools.jar" \
+            -o "${TLA2TOOLS_JAR}"
+          java -version
+          cbmc --version
+          llvm-as --version || true
+          python3 -c "import z3; print('z3', z3.get_version_string())"
+
+      - name: Run all 4 formal verification suites
+        id: run_formal
+        run: |
+          set -o pipefail
+          EXTRA_FLAGS=""
+          if [ "${{ inputs.require_alive2 }}" = "true" ]; then
+            EXTRA_FLAGS="--require-alive2"
+          fi
+          python3 scripts/verify_all.py \
+            --require-tlc \
+            --require-cbmc \
+            --require-all-repos \
+            --rt repos/cjcj-runtime \
+            --cjcj repos/cjcj \
+            --stdlib repos/cangjie-runtime \
+            --stdx repos/cangjie-stdx \
+            --tools repos/cjcj-tools \
+            --llvm repos/cjcj-llvm \
+            ${EXTRA_FLAGS} \
+            | tee formal_run.log
+
+      - name: Publish Step Summary
+        if: always()
+        run: |
+          {
+            echo "## cjcj-formal Verification Summary"
+            echo ""
+            echo "| Repo | Pinned Ref |"
+            echo "|---|---|"
+            echo "| cjcj | \`${{ steps.pins.outputs.cjcj_sha }}\` |"
+            echo "| cjcj-runtime | \`${{ steps.pins.outputs.rt_sha }}\` |"
+            echo "| cangjie-runtime | \`${{ steps.pins.outputs.stdlib_sha }}\` |"
+            echo "| cangjie-stdx | \`${{ steps.pins.outputs.stdx_sha }}\` |"
+            echo "| cjcj-tools | \`${{ steps.pins.outputs.tools_sha }}\` |"
+            echo "| cjcj-llvm | \`${{ steps.pins.outputs.llvm_sha }}\` |"
+            echo ""
+            echo '```text'
+            tail -n 30 formal_run.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload verification log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-verification-log
+          path: formal_run.log
+          retention-days: 14

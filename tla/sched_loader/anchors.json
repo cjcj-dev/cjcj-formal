@@ -1,0 +1,58 @@
+{
+  "repo": "cjcj-runtime",
+  "source_root": "/root/cj_build/wt_009_rt",
+  "commit": "c7c74817",
+  "models": {
+    "SchedWorkStealingPark": {
+      "anchors": [
+        {"file": "packages/rt_sched/sched_live.cj",
+         "functions": ["schedLiveWaitqueuePark", "schedLiveWaitqueueWakeOne", "schedLiveWaitqueueGetWaitNum",
+                       "schedTrampWqParkUnlock", "schedLiveCJThreadPark", "procEnqueue", "procStealFrom",
+                       "schGlobalQueuePushList", "wakeAfterEnqueue", "elect", "beginSearch", "takeSearchLocked",
+                       "resetSpinning", "tryRetire", "probeDemand", "procStopWithLastCheck", "threadStop",
+                       "threadSleepLoop", "nextRunnable"],
+         "symbols": ["WQ_OFF_LOCK", "WQ_OFF_NWAIT", "SCH_IDLE_LOCK", "SCH_NEED_SPINNING", "PROC_OFF_CJT_NEXT"]},
+        {"file": "packages/rt_net/src/schdfd.cj",
+         "functions": ["releaseFdLock", "schdfdLockEntry", "schdfdUnlocked"]}
+      ]
+    },
+    "LoaderDlopenUnload": {
+      "anchors": [
+        {"file": "packages/rt_loader/src/dynamic_loader.cj",
+         "functions": ["loaderLoadPackage", "loaderLoadCJLibrary", "loaderInitCJLibrary", "loaderBindLibraryImage",
+                       "loaderUnloadCJLibrary", "loaderLibraryUnLoad", "buildPackageSnapshot",
+                       "loaderCollectSubPackages", "dynFindLibByBaseNameLocked"],
+         "symbols": ["DYN_L_SYM_READERS", "DYN_L_FLAGS", "DYN_LIB_FLAG_CLOSING", "DYN_LIB_FLAG_PKG_LOADED"]},
+        {"file": "packages/rt_loader/src/type_info_manager.cj",
+         "functions": ["loaderPurgeImageMetadata", "timGrowOuterLocked", "timRecordOuterLocked",
+                       "timReleaseRetiredOuterSlabs", "loaderTimRegisterOuterExtension", "timFindOuterExtension"],
+         "symbols": ["TIM_OFF_READERS", "TIM_OFF_EXT_LIST"]}
+      ],
+      "findings": [
+        {"id": "F1", "constant": "BindWaitsForClosing", "invariant": "NoBindToClosingEntry",
+         "function": "loaderBindLibraryImage",
+         "summary": "Writes handle, hdr and RETAINED onto a CLOSING entry found by basename; loaderUnloadCJLibrary then zeroes it. loaderLoadCJLibrary returns OK for a library missing from the catalog and its dlopen reference leaks."},
+        {"id": "F2", "constant": "PinSnapshotChildren", "invariant": "NoChildUnmapDuringSnapshot",
+         "function": "buildPackageSnapshot",
+         "summary": "loaderCollectSubPackages returns raw package pointers from every library and drops the catalog lock; only the root library is pinned, so another library can be dlclosed while its sub-package is read."},
+        {"id": "F3", "constant": "BindDropsDuplicate", "invariant": "NoLeakedHandle",
+         "function": "loaderLoadCJLibrary",
+         "summary": "Two concurrent first loads both dlopen; the entry keeps one handle and unload closes it once, so the image stays mapped."}
+      ]
+    },
+    "NetpollerSchdfdClose": {
+      "anchors": [
+        {"file": "packages/rt_net/src/schdfd.cj",
+         "functions": ["schdfdPin", "schdfdDropRef", "schdfdDrained", "schdfdWaitUntil", "schdfdWake", "closeEntry",
+                       "netSchdfdDeregister", "netSchdfdWakeAll"],
+         "symbols": ["SCHDFD_CLOSING_BIT", "FD_CLOSE_QUEUE", "FD_LIVE", "FD_BUSY"]},
+        {"file": "packages/rt_sched/netpoll_live.cj",
+         "functions": ["schedSocketPollWait", "schedSocketPollCancel", "schedTrampPollWaitPark", "pollUnblock"],
+         "symbols": ["PD_FLAGS", "PD_WAIT", "PD_READY", "PD_NOWAIT"]},
+        {"file": "packages/rt_net/src/sock_core.cj", "functions": ["netSockClose"]},
+        {"file": "packages/rt_net/src/iouring_worker.cj",
+         "functions": ["signalRingClose", "checkCancellations", "pumpWorkerRing"]}
+      ]
+    }
+  }
+}

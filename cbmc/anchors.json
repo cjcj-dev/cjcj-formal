@@ -1,0 +1,142 @@
+{
+  "suite": "cbmc-direct-source-v1",
+  "description": "Direct-source CBMC 6.11 and ASan+UBSan bounded model checking harnesses anchored to pinned production C and Cangjie sources.",
+  "harnesses": [
+    {
+      "name": "tls_sessions",
+      "harness": "cbmc/harnesses/harness_tls_sessions.c",
+      "mode": "direct-source-include",
+      "cbmc_unwind": 8,
+      "targets": [
+        {
+          "repo": "stdx",
+          "pin_sha": "99d05272ca06683e9afbafd0bc4a13e7c063e5a4",
+          "file": "src/stdx/net/tls/native/sessions.c",
+          "symbols": [
+            { "name": "CopySession", "lines": "24-46" },
+            { "name": "CJ_TLS_DYN_SetSession", "lines": "48-71" },
+            { "name": "CJ_TLS_DYN_AddSession", "lines": "73-96" }
+          ]
+        }
+      ],
+      "properties": [
+        "At most 1 CopySession attempt (zero recursion even when copied session remains non-resumable)",
+        "Exact SSL_SESSION and DER buffer allocation/free balance across all 2^9 boolean combinations",
+        "Zero double-free and zero memory leak"
+      ],
+      "negative_control": "Pre-99d05272 recursive CJ_TLS_DYN_SetSession call on non-resumable CopySession output violates recursion depth <= 1 and copy attempts <= 1."
+    },
+    {
+      "name": "json_escape",
+      "harness": "cbmc/harnesses/harness_json_escape.c",
+      "mode": "direct-source-include",
+      "cbmc_unwind": 24,
+      "targets": [
+        {
+          "repo": "stdx",
+          "pin_sha": "99d05272ca06683e9afbafd0bc4a13e7c063e5a4",
+          "file": "src/stdx/encoding/json/native/json_string_escape.c",
+          "symbols": [
+            { "name": "CJ_JSON_ReplaceEscapeChar", "lines": "65-98" },
+            { "name": "CJ_JSON_StringEscapeCharNumGet", "lines": "188-225" }
+          ]
+        }
+      ],
+      "properties": [
+        "NULL and non-positive lengths safely return 0 without dereferencing input",
+        "64-bit escape count never wraps across UINT32_MAX and guards INT64_MAX overflow with -1",
+        "CJ_JSON_ReplaceEscapeChar exact length agreement and zero OOB writes across INLINE_BYTES=8 boundaries"
+      ],
+      "negative_control": "Pre-99d05272 uint32_t escapeCharacters accumulator wraps modulo 2^32 when crossing UINT32_MAX."
+    },
+    {
+      "name": "sockbuf_refcnt",
+      "harness": "cbmc/harnesses/harness_sockbuf_refcnt.c",
+      "mode": "direct-source-include",
+      "cbmc_unwind": 24,
+      "targets": [
+        {
+          "repo": "runtime",
+          "pin_sha": "0d7c0b9497eb6fe3add60da8b6bb431ff2dc7e8c",
+          "file": "stdlib/libs/std/net/native/socket_buffer.c",
+          "symbols": [
+            { "name": "CJ_SOCKET_BufferInit", "lines": "41-67" },
+            { "name": "CJ_SocketFreeWrapperBuffer", "lines": "69-79" },
+            { "name": "CJ_SOCKET_BufferSetHandle", "lines": "97-100" },
+            { "name": "CJ_SocketIncreaseRef", "lines": "104-121" },
+            { "name": "CJ_SocketDecreaseRef", "lines": "123-132" },
+            { "name": "CJ_SOCKET_BufferClose", "lines": "299-316" }
+          ]
+        }
+      ],
+      "properties": [
+        "Zero use-after-free: CAS loop never increments refcount from 0",
+        "Zero double-free across concurrent IncreaseRef, DecreaseRef, and double BufferClose",
+        "Zero memory leak: buffer freed if and only if closed && refcount == 0"
+      ],
+      "negative_control": "Pre-0d7c0b94 atomic_fetch_sub rollback in CJ_SocketIncreaseRef drops count 1->0 without freeing SocketBuffer when BufferClose interleaves after increment."
+    },
+    {
+      "name": "tls_provider",
+      "harness": "cbmc/harnesses/harness_tls_provider.c",
+      "mode": "direct-source-include",
+      "cbmc_unwind": 40,
+      "targets": [
+        {
+          "repo": "stdx",
+          "pin_sha": "99d05272ca06683e9afbafd0bc4a13e7c063e5a4",
+          "file": "src/stdx/net/tls/native/provider.c",
+          "symbols": [
+            { "name": "PROVIDER_CTX", "lines": "24-24" },
+            { "name": "KeylessLookupSignCb", "lines": "129-147" },
+            { "name": "KeylessLookupDecryptCb", "lines": "149-167" },
+            { "name": "KeylessProviderNewctx", "lines": "221-242" },
+            { "name": "KeylessProviderFreectx", "lines": "249-260" }
+          ]
+        },
+        {
+          "repo": "stdx",
+          "pin_sha": "99d05272ca06683e9afbafd0bc4a13e7c063e5a4",
+          "file": "src/stdx/net/tls/native/provider_helper.c",
+          "symbols": [
+            { "name": "CertIssuerSerialSha256Hex", "lines": "88-139" },
+            { "name": "GetCertSha256Hex", "lines": "156-169" },
+            { "name": "CJ_TLS_GetCertId", "lines": "171-185" }
+          ]
+        }
+      ],
+      "properties": [
+        "PROVIDER_CTX is atomically cleared to NULL before pthread_rwlock_destroy and DYN_OPENSSL_secure_free",
+        "GetCertSha256Hex allocates from standard libc heap (calloc) matching caller free() with zero allocator mismatch",
+        "Zero memory leaks across all 2^9 OpenSSL failure combinations"
+      ],
+      "negative_control": "Pre-99d05272 KeylessProviderFreectx destroys callbackLock before clearing PROVIDER_CTX, and pre-99d05272 GetCertSha256Hex returns a DYN_OPENSSL_secure_malloc buffer to libc free()."
+    },
+    {
+      "name": "eh_leb128",
+      "harness": "cbmc/harnesses/harness_eh_leb128.c",
+      "mode": "exact-c-model",
+      "cbmc_unwind": 24,
+      "targets": [
+        {
+          "repo": "cjcjRuntime",
+          "pin_sha": "c7c74817da789c0810170dec310d4587639b98e2",
+          "file": "packages/rt_obj/eh_lsda.cj",
+          "symbols": [
+            { "name": "readUleb128", "lines": "60-90" },
+            { "name": "readSleb128", "lines": "97-130" },
+            { "name": "lsdaDecode", "lines": "280-313" },
+            { "name": "lsdaMatchActionChain", "lines": "364-418" },
+            { "name": "scanEhTable", "lines": "479-549" }
+          ]
+        }
+      ],
+      "properties": [
+        "Zero out-of-bounds reads on any arbitrary malformed byte buffer [0..N)",
+        "Zero shift undefined behavior (shift < 64 with uint64_t operands)",
+        "Guaranteed bounded termination for ULEB128/SLEB128 (<= 10 reads), call-site scan, and cyclic action tables"
+      ],
+      "negative_control": "Pre-fix C++ EhTable.cpp:60 32-bit signed int left-shift `(byte & 0x7F) << shift` triggers signed shift UB on >= 5-byte ULEB128 sequences."
+    }
+  ]
+}

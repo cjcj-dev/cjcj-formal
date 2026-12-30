@@ -1,0 +1,22 @@
+{
+  "repo": "cjcj-runtime",
+  "sha": "c7c74817da789c0810170dec310d4587639b98e2",
+  "models": {
+    "ZgcRelocateClaim": {
+      "packages/rt_zgc_cycle/src/z_relocate.cj": ["zFwdWakeWaiters", "zFwdRetainPage", "zFwdReleasePage", "zFwdClaimPage", "zFwdWaitDone", "zForwardObject", "zRelocateObject", "zFinishCopy", "zRelocateWorker", "zRelocatePage", "zCompactInPlace"],
+      "packages/rt_zgc_cycle/src/z_driver.cj": ["zClaimPage"],
+      "packages/rt_zgc/src/z_forwarding.cj": ["insertAddress", "findAddress", "zForwardingMarkDoneAtomic"]
+    },
+    "ZgcLocalRegion": {
+      "packages/rt_zgc_cycle/src/z_mcc_local.cj": ["zMccStartLocalRegion", "zMccEndLocalRegion", "zRunFinalizersFrom", "zMccAddLocalFinalizer", "zMccRemoveLocalFinalizer", "zLocalAddRoot", "zVisitLocalRoots", "zLocalAllocBytes", "zLocalAllocChunk", "zLocalThreadData", "zLocalDetach", "zLocalShutdownThread", "zMccMaybeLocalWriteRef"]
+    },
+    "ZgcSafepointHandshake": {
+      "packages/rt_sync/src/sync_saferegion.cj": ["srGetOrClaimThreadSlot", "srFindThreadSlot", "srEnter", "syncEnterSaferegion", "syncLeaveSaferegion", "syncGcPauseBegin", "syncGcPauseEnd", "syncReleaseCarrier"],
+      "packages/rt_zgc_cycle/src/z_mutator.cj": ["zWaitDisarmed", "zMutatorResume", "zMutatorPark", "zMutatorPoll"],
+      "packages/rt_zgc_cycle/src/z_driver.cj": ["zStopMutators", "zPauseBegin", "zPauseEnd", "zResumeMutators"],
+      "packages/rt_zgc_cycle/src/z_mcc_runtime.cj": ["zRuntimeAttach", "zRuntimeDetach"],
+      "packages/rt_sched/handshake.cj": ["handshakeEnterSafe", "handshakeLeaveSafe", "handshakeObservedSafe"],
+      "packages/rt_api/src/rt_carrier.cj": ["rtPark", "rtResume", "rtUnbindCarrier"]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "suite": "tla/wasm_tls",
+  "anchors": [
+    {
+      "model": "WasmExecContextThreads",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_threads.cj",
+      "symbols": [
+        "CjwExecContext",
+        "g_contextsHead",
+        "g_registryLock",
+        "lockRegistry",
+        "unlockRegistry",
+        "registerContext",
+        "unregisterContext",
+        "attachContext",
+        "cjw_thread_detach",
+        "CJ_MCC_SetCurrentCJThreadObject",
+        "cjw_wait_word",
+        "cjw_notify_word",
+        "defaultAtomicWait32",
+        "defaultAtomicNotify",
+        "cjw_default_atomic_wait32",
+        "cjw_default_atomic_notify"
+      ]
+    },
+    {
+      "model": "WasmExecContextThreads",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/asm/wasm_worker.cj",
+      "symbols": [
+        "cjw_default_atomic_wait32",
+        "cjw_default_atomic_notify"
+      ]
+    },
+    {
+      "model": "WasmExecContextThreads",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+      "symbols": [
+        "CJ_MCC_ThrowException",
+        "CJ_MCC_EndCatch",
+        "CJ_MCC_PackageInitBegin",
+        "finishPackageInit",
+        "CJ_MCC_PackageInitComplete",
+        "CJ_MCC_PackageInitFail"
+      ]
+    },
+    {
+      "model": "TlsSessionWatchdog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/sessions.cj",
+      "symbols": [
+        "SessionStore",
+        "WaitQueueEntry",
+        "watchdogArmed",
+        "put",
+        "tryGetHolder",
+        "find",
+        "enqueue",
+        "ensureWatchdog",
+        "evictExpiredAndRearm"
+      ]
+    }
+  ]
+}

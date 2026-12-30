@@ -1,0 +1,41 @@
+{
+  "suite": "llvm_smt",
+  "anchors": [
+    {
+      "case": "align_zext_vs_sext",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderTypeInfo.cj",
+      "symbols": ["GetAlign", "CreateZExt", "ti.align"]
+    },
+    {
+      "case": "zgc_read_barrier_mask",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+      "symbols": ["ZPointerFixedAddressShift", "cmpTaggedPointer", "uncolor", "LoadBadMask"]
+    },
+    {
+      "case": "zgc_read_barrier_mask",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "symbols": ["Z_POINTER_FIXED_ADDRESS_SHIFT", "Z_POINTER_LOAD_METADATA_MASK", "loadBadMask"]
+    },
+    {
+      "case": "option_ref_niche",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "symbols": ["GetOptionLikeReferenceTag", "IsOptionLikeRef", "IsOptionLikeStructNiche"]
+    },
+    {
+      "case": "overflow_wrapping_hash",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+      "symbols": ["zStaticBucket", "0x9e3779b97f4a7c15u64"]
+    },
+    {
+      "case": "overflow_wrapping_hash",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info_fast_map.cj",
+      "symbols": ["capacity - 1u64"]
+    }
+  ]
+}
