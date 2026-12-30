@@ -220,6 +220,8 @@ def run_cbmc_check(
     src_path = HARNESS_DIR / spec.source
     cmd = [
         cbmc_bin,
+        "--object-bits",
+        "10",
         "--bounds-check",
         "--pointer-check",
         "--signed-overflow-check",
