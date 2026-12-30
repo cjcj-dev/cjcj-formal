@@ -1,0 +1,24 @@
+{
+  "suite": "cbmc/stdx_fuzz_net_c",
+  "anchors": [
+    {"harness": "harness_crypto_wasm.c", "repo": "stdx", "file": "src/stdx/crypto/crypto/native/crypto_wasm.c",
+     "symbols": ["RandomBytes", "Tau", "ExpandKey", "CryptBlock", "FlushPending", "UpdateBlocks", "CheckPadding", "FinishBlocks",
+                 "UpdateCounter", "UpdateFeedback", "MultiplyHash", "StartGcm", "UpdateGcm", "FinishGcm", "ControlGcm", "InitCipher",
+                 "IsReady", "UpdateCipher", "FinishCipher", "DYN_RAND_bytes", "DYN_EVP_CIPHER_CTX_ctrl", "DYN_EVP_EncryptInit_ex"]},
+    {"harness": "harness_crypto_wasm.c", "repo": "stdx", "file": "src/stdx/crypto/crypto/native/crypto_wasm.h",
+     "symbols": ["CTRL_AEAD_SET_IV_LENGTH", "CTRL_AEAD_GET_TAG", "CTRL_AEAD_SET_TAG"]},
+    {"harness": "harness_utf8_fix.c", "repo": "stdx", "file": "src/stdx/fuzz/native/utf8_fix.c",
+     "symbols": ["CJ_fix_to_utf8", "ForceContinuationByte", "countl_one"]},
+    {"harness": "harness_utf8_fix.c", "repo": "stdx", "file": "src/stdx/fuzz/data_provider.cj",
+     "symbols": ["CJ_fix_to_utf8", "fromUtf8Unchecked"]},
+    {"harness": "harness_tls_ciphers_json.c", "repo": "stdx", "file": "src/stdx/net/tls/native/ciphers.c",
+     "symbols": ["GetCipherSuite", "CJ_TLS_DYN_GetAllCipherSuites", "CJ_TLS_DYN_GetCipherSuite", "CJ_TLS_DYN_SetCipherList",
+                 "CJ_TLS_DYN_SetCipherSuites"]},
+    {"harness": "harness_tls_ciphers_json.c", "repo": "stdx", "file": "src/stdx/net/tls/native/versions.c",
+     "symbols": ["CJ_TLS_DYN_SetProtoVersions", "CJ_TLS_DYN_GetVersion"]},
+    {"harness": "harness_tls_ciphers_json.c", "repo": "stdx", "file": "src/stdx/net/tls/cipher_suite.cj",
+     "symbols": ["freeTlsCipherSuite", "CJ_TLS_GetAllCipherSuites"]},
+    {"harness": "harness_tls_ciphers_json.c", "repo": "stdx", "file": "src/stdx/encoding/json/stream/native/utils.c",
+     "symbols": ["CJ_ReadString", "CJ_JSON_FloatPrint", "get_c_numeric_locale"]}
+  ]
+}

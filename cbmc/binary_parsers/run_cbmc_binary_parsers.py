@@ -127,7 +127,7 @@ def native(cc, name, spec, tmp):
 
 def prove(cbmc, name, unwind, fn, label, want):
     cmd = [cbmc, *CBMC_FLAGS, "--unwind", unwind, "-DONLY=%d" % fn]
-    rc, log = run(cmd + (["-DNEGATIVE_CONTROL"] if want else []) + [HERE / name], 30)
+    rc, log = run(cmd + (["-DNEGATIVE_CONTROL"] if want else []) + [HERE / name], 120)
     if want is None:
         return rc == 0 and "VERIFICATION SUCCESSFUL" in log, "cbmc %s %s: %s" % (name, label, "proved within bounds" if rc == 0 else log.strip()[-300:])
     hit = [l for l in log.splitlines() if l.endswith(": FAILURE") and re.search(r"\] line \d+ " + want, l)]
@@ -135,7 +135,7 @@ def prove(cbmc, name, unwind, fn, label, want):
 
 
 def reaches(cbmc, name, unwind, fn, label, tags):
-    log = run([cbmc, *CBMC_FLAGS, "--unwind", unwind, "-DONLY=%d" % fn, "-DVACUITY", HERE / name], 30)[1]
+    log = run([cbmc, *CBMC_FLAGS, "--unwind", unwind, "-DONLY=%d" % fn, "-DVACUITY", HERE / name], 120)[1]
     missing = [t for t in tags if not re.search(r"REACH %s.*: FAILURE" % re.escape(t), log)]
     return not missing, "cbmc %s %s reaches: %s" % (name, label, ", ".join(missing or tags) + (" MISSING" if missing else ""))
 

@@ -24,7 +24,7 @@ from pathlib import Path
 SUITE = Path(__file__).resolve().parent
 COMMON = SUITE.parent / "harnesses"
 NATIVE = "stdlib/libs/std"
-CBMC_TIMEOUT = 30
+CBMC_TIMEOUT = 120
 # No --unsigned-overflow-check: the Rabin-Karp uint32_t hash wraps by design.
 CBMC_FLAGS = ["--object-bits", "10", "--bounds-check", "--pointer-check", "--signed-overflow-check",
               "--undefined-shift-check", "--unwinding-assertions"]

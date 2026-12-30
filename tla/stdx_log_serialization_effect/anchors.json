@@ -1,0 +1,118 @@
+{
+  "suite": "tla/stdx_log_serialization_effect",
+  "repo": "stdx",
+  "anchors": [
+    {
+      "model": "EffectHandlerStack",
+      "repo": "stdx",
+      "file": "src/stdx/effect/common.cj",
+      "symbols": ["FrameBox", "HandlerFrame", "ACTIVE_FRAME_KEY", "getActiveFrameBox", "addHandlerCase", "setImmediateHandler", "perf", "ImmediateHandlerReturn"],
+      "patterns": ["(?s)rest\\[i\\]\\.tryHandle.*frame\\.second.*frame\\.first.*maybeFrame = frame\\.parent.*cmd\\.defaultImpl"]
+    },
+    {
+      "model": "EffectHandlerStack",
+      "repo": "stdx",
+      "file": "src/stdx/effect/immediate.cj",
+      "symbols": ["ImmediateHandlerCase", "tryHandle", "Result", "Exc", "Err", "ImmediateFrame", "start"],
+      "patterns": ["(?s)box\\.ref = frame\\.parent.*finally\\s*\\{\\s*box\\.ref = oldFrame", "box\\.ref = previous\\s+this\\.finalizer\\(\\)"]
+    },
+    {
+      "model": "EffectHandlerStack",
+      "repo": "stdx",
+      "file": "src/stdx/effect/effect.cj",
+      "symbols": ["Command", "defaultImpl", "UnhandledCommandException", "DoubleResumeException"],
+      "patterns": ["throw UnhandledCommandException\\(\\)"]
+    },
+    {
+      "model": "EffectHandlerStack",
+      "repo": "stdx",
+      "file": "doc/libs_stdx_en/effect/effect_package_api/effect_package_exceptions.md",
+      "symbols": ["DoubleResumeException", "Resumption", "resumed at most once"]
+    },
+    {
+      "model": "DataModel",
+      "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "symbols": ["DataModel", "DataModelNull", "DataModelBool", "DataModelInt", "DataModelFloat", "DataModelString", "DataModelSeq", "DataModelStruct", "Field", "createDataModelSeq", "getFields", "getItems", "buildIndex", "addIndexed", "getIndexed", "fieldsExposed", "DataModelException"],
+      "patterns": ["INDEX_THRESHOLD: Int64 = 8", "!fieldsExposed && size > INDEX_THRESHOLD"]
+    },
+    {
+      "model": "DataModel",
+      "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "symbols": ["Serializable", "serialize", "deserialize", "checkSafeIntRange", "UInt64", "Int8", "Float16", "Float32", "Float64", "Rune", "Option", "Array", "ArrayList", "HashSet", "HashMap"],
+      "patterns": ["FLOAT16_MAX_SAFE_INT: Int64 = 2047", "FLOAT32_MAX_SAFE_INT: Int64 = 16777215", "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991", "case Some\\(x\\) => x\\.serialize\\(\\)", "case dmn: DataModelNull => Option<T>\\.None", "case k: String => dms\\.add"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/log/log_level.cj",
+      "symbols": ["LogLevel", "ALL", "TRACE", "DEBUG", "INFO", "WARN", "ERROR", "FATAL", "OFF", "compare"],
+      "patterns": ["this\\.value <= rhs\\.value"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/log/logger.cj",
+      "symbols": ["Logger", "enabled", "log", "fatal", "trace"],
+      "patterns": ["this\\.level <= level", "if \\(this\\.enabled\\(level\\)\\)", "level, message\\(\\), attrs"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/log/log_record.cj",
+      "symbols": ["LogRecord", "attrs", "clone", "message", "level"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/log/log_value.cj",
+      "symbols": ["LogValue", "writeTo", "writeLogObject", "Array", "TreeMap", "Option", "writeNone"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/logger/common_logger.cj",
+      "symbols": ["CommonLogger", "CommonLoggerState", "withAttrs", "clone", "log", "close", "ioLock", "writeLogFields", "writeAttrs", "logText", "logJson"],
+      "patterns": ["attrs\\.add\\(all: record\\.attrs\\)", "_state\\.closed\\.load\\(\\)", "(?s)writeKey\\(\"level\"\\).*writeKey\\(\"msg\"\\).*writeAttrs\\(lw, record\\.attrs\\)"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "symbols": ["TextLogger", "LogTimestamp", "TextLogWriter", "beforeName", "beforeValue", "writeKey", "writeString", "writeNone", "startArray", "startObject", "flush"],
+      "patterns": ["(?s)stack\\.size > 1.*writeByte\\(b':'\\).*writeByte\\(b'='\\)"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/logger/str_ext.cj",
+      "symbols": ["JsonUtils", "needEscape", "escapeTable", "quotedReplace", "needsQuoting", "hex"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/logger/json_logger.cj",
+      "symbols": ["JsonLogger", "JsonLogWriter", "writeKey", "writeNone", "writeValue", "JsonSerializable", "writeWrap"],
+      "patterns": ["case v: JsonSerializable => v\\.toJson\\(jw\\)"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "symbols": ["JsonWriter", "compact", "writeName", "beforeName", "beforeValue", "writeWrap", "writeNullValue"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/json_serializable.cj",
+      "symbols": ["JsonSerializable", "writeJsonArray", "toJson", "Option", "writeNullValue"]
+    },
+    {
+      "model": "Logger",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/string_serialize.cj",
+      "symbols": ["JSON_ESCAPES", "buildEscapeCodes", "writeEscapeAscii", "toJson"]
+    }
+  ]
+}

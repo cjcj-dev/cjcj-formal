@@ -1,0 +1,80 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "endian slices and Bool",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "symbols": [
+        "BigEndianOrder", "LittleEndianOrder", "readEndian", "writeEndian",
+        "readBigEndian", "writeBigEndian", "readLittleEndian", "writeLittleEndian",
+        "swapBytes", "byteIndex", "IllegalArgumentException", "IndexOutOfBoundsException"
+      ],
+      "patterns": ["buffer\\.size < width", "UInt8\\.readBigEndian\\(buffer\\) != 0"]
+    },
+    {
+      "model": "integer bounds and alphabet",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "symbols": [
+        "MAXVAL_I8", "MAXVAL_UI8", "MAXVAL_I16", "MAXVAL_UI16",
+        "MAXVAL_I32", "MAXVAL_UI32", "MAXVAL_I64", "MAXVAL_UI64",
+        "MAXABSVAL_I8", "MAXABSVAL_I16", "MAXABSVAL_I32", "MAXABSVAL_I64",
+        "DECIMAL_OVERFLOW_LIMIT_UI64", "getMaxAbsVal", "getBaseInfosFromPrefix",
+        "tryGetBaseInfosFromPrefix", "getBaseInfosWithRadix", "decodeDigit", "radixDigitByte"
+      ]
+    },
+    {
+      "model": "radix and Bool",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "symbols": [
+        "RadixConvertible", "parseCompInt", "tryParseCompInt", "eightDigits",
+        "fastParseSignedCore", "fastParseUnsignedCore", "parseHexPrefix",
+        "parseSignedSlow", "parseUnsignedSlow", "isValidParseRadix",
+        "getDataAndFlagCore", "getTryDataAndFlagCore", "toRadixString", "toRadixStringCom",
+        "extend Bool <: Parsable<Bool>"
+      ],
+      "patterns": ["num > multmin", "maxAbsVal - num < digit", "digitCount == 0 \\|\\| lastWasUnderscore"]
+    },
+    {
+      "model": "Bool spelling",
+      "file": "stdlib/libs/std/core/to_string.cj",
+      "symbols": ["extend Bool <: ToString", "toString", "\"true\"", "\"false\""]
+    },
+    {
+      "model": "integer formatting",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "symbols": [
+        "formatIntFast", "MAX_FORMAT_WIDTH", "verifyIntFormatArg", "parseFormat",
+        "decDigitCount", "writeDecDigitsBackwards"
+      ],
+      "patterns": ["flagByte == b'0' && precision == -1"]
+    },
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "symbols": [
+        "BigInt", "sign", "negSign", "bitLen", "isPowerOfTwo", "addAbs", "addUInt64",
+        "subAbs", "mul", "div", "mod", "divAndMod", "privateDivAndMod", "divByUInt32InSitu",
+        "quoAndRem", "euclideanDivAndMod", "modAddAbsOfDivisor", "compareDouble", "isOdd",
+        "toUInt8", "toBytes", "isAllZero", "compToMag", "fromU64ToBigBytes", "fromSmallU32ArrayToBigBytes"
+      ],
+      "patterns": ["this\\.intArr\\.isEmpty\\(\\) && !this\\.negSign && this\\.int <= 255", "intArr\\[\\.\\.intArr\\.size - 1\\]"]
+    },
+    {
+      "model": "BigInt formatting",
+      "file": "stdlib/libs/std/math/numeric/big_int_extension.cj",
+      "symbols": ["paddingString", "toNumberString", "fillZeroByPrecision", "cacultePrefix", "Flags.Zero"]
+    },
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "symbols": [
+        "Decimal", "add", "sub", "mul", "div", "divAndMod", "divForRem", "divWithPrecision",
+        "divWithContext", "divideAndRound", "checkPrecisionOverFlow", "removeExtraZero",
+        "compareBySamePrecision", "checkScaleOverFlow", "ailgnBigValue", "reScale",
+        "roundWithPrecision", "doRoundWithCtx", "calcNumberOfDigits", "needIncrement",
+        "needCarry", "Up", "Down", "Ceiling", "Floor", "HalfUp", "HalfEven"
+      ],
+      "patterns": ["bitLen\\) \\* 693 < Int64\\(drop\\) \\* 2302 - 693", "throw ArithmeticException\\(\"Division by zero\\.\"\\)"]
+    }
+  ]
+}

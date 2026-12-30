@@ -1,0 +1,76 @@
+{
+  "repo": "tools",
+  "suite": "tla/tools_prof_trace_compat",
+  "anchors": [
+    {
+      "model": "TraceRecoverModel",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "symbols": ["symbolMap", "splitByChar", "byteArrayListToString", "getAllMapping", "getMapping", "needFilt", "recoverTrace", "getDemangle", "findPatten", "replaceNamePatten", "replacePathPatten", "replaceNumberPatten"],
+      "patterns": ["items.size < 2 \\|\\| items.size > 3", "existName != oriName \\|\\| \\(existPath != path && existPath.size != 0 && path.size != 0\\)", "symbolMap.add\\(obfName, \\(oriName, path\\)\\)", "name = name\\[1\\.\\.name.size\\]", "if \\(!getAllMapping\\(mapFileNames\\)\\)"]
+    },
+    {
+      "model": "profiles",
+      "file": "packages/cjprof/src/sample_writer.cj",
+      "symbols": ["ProfileWriter", "sample", "write", "big", "traces", "counts"],
+      "patterns": ["\\$\\{n.size\\}:\\$\\{n\\}", "counts\\[Int64\\(index\\)\\]\\+\\+", "out.big\\(counts\\[i\\],4\\)"]
+    },
+    {
+      "model": "profiles",
+      "file": "packages/cjprof/src/hprof.cj",
+      "symbols": ["Cursor", "recordEnd", "number", "StackFrame", "StackTrace", "Profile", "parse", "samples", "traces", "frames"],
+      "patterns": ["case 13 =>", "entries\\[trace\\] = n", "samples\\[period\\] = entries", "c.pos != end"]
+    },
+    {
+      "model": "profiles",
+      "file": "packages/cjprof/src/report.cj",
+      "symbols": ["SampleStack", "FlatCount", "FlameNode", "SampleReport", "flat", "flame", "percent"],
+      "patterns": ["total \\+= count", "funcs\\[stack.names\\[0\\]\\].self \\+= stack.count", "count.children \\+= stack.count", "child.count \\+= stack.count", "node.count \\+= stack.count"]
+    },
+    {
+      "model": "compatibility",
+      "file": "packages/cjcompat/src/Loader.cj",
+      "symbols": ["Library", "Load", "ASTLoader", "HasCjoVersion"],
+      "patterns": ["headerDiag.GetErrorCount\\(\\) != 0u64 \\|\\| !header.HasCjoVersion\\(\\)"]
+    },
+    {
+      "model": "compatibility",
+      "file": "packages/cjcompat/src/Main.cj",
+      "symbols": ["ParseOptions", "Library", "Comparison", "Run", "Print"]
+    },
+    {
+      "model": "compatibility",
+      "file": "packages/cjcompat/src/Options.cj",
+      "symbols": ["Options", "ParseOptions", "api", "abi"],
+      "patterns": ["!opts.api && !opts.abi\\) \\{ opts.api = true; opts.abi = true"]
+    },
+    {
+      "model": "compatibility",
+      "file": "packages/cjcompat/src/Comparison.cj",
+      "symbols": ["Run", "AccessName", "Emit", "Check", "Print", "usedFindings", "Deleted", "CompareModifiers", "AddedCallable", "HasUnimplemented", "CompareFunction", "IsSubtype", "SameType", "CheckReturn", "appendedDefault"],
+      "patterns": ["if \\(packageChanged\\) \\{ return \\}", "options.api && rule.api \\|\\| options.abi && rule.abi", "usedFindings.add\\(key\\)", "IsSubtype\\(x.GetTy\\(\\), y.GetTy\\(\\)\\)", "IsSubtype\\(now, old\\)", "bp.size == ap.size \\+ 1", "if \\(ap.size == bp.size\\)"]
+    },
+    {
+      "model": "compatibility",
+      "file": "packages/cjcompat/src/FunctionRules.cj",
+      "symbols": ["HasDefault", "HAS_INITIAL"]
+    },
+    {
+      "model": "compatibility",
+      "file": "packages/cjcompat/src/Rules.cj",
+      "symbols": ["Rule", "RuleCatalog"],
+      "patterns": [
+        "\"PACKAGE_DECL_CHANGED\"\\] = Rule\\(true, true,",
+        "\"FUNC_DELETED\"\\] = Rule\\(true, true,",
+        "\"FUNC_ACCESS_MODIFIER_MODIFIED\"\\] = Rule\\(true, true,",
+        "\"CLASS_INSTANCE_MEMBER_FUNC_ADDED\"\\] = Rule\\(true, false,",
+        "\"FUNC_CHANGE_TYPE_OF_PARAMETER\"\\] = Rule\\(false, true,",
+        "\"FUNC_CHANGE_TYPE_OF_PARAMETER_NOT_PARENT_TYPE\"\\] = Rule\\(true, true,",
+        "\"FUNC_RETURN_TYPE_SUBTYPE\"\\] = Rule\\(true, true,",
+        "\"FUNC_RETURN_TYPE_CLASS_LIKE\"\\] = Rule\\(false, true,",
+        "\"FUNC_NUM_PARAMS\"\\] = Rule\\(true, true,",
+        "\"FUNC_PARAM_ADDED_ABI\"\\] = Rule\\(false, true,",
+        "\"FUNC_PARAMETER_UNNAMED_TO_NAMED\"\\] = Rule\\(true, true,"
+      ]
+    }
+  ]
+}

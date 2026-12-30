@@ -63,6 +63,14 @@ BFS_SCRIPTS = [
     ("tla:stdlib_regex_sort", ROOT / "tla/stdlib_regex_sort/bfs_stdlib_regex_sort.py"),
     ("tla:stdx_encoding_compress", ROOT / "tla/stdx_encoding_compress/bfs_stdx_encoding_compress.py"),
     ("tla:tools_lsp_lint_fmt", ROOT / "tla/tools_lsp_lint_fmt/bfs_tools_lsp_lint_fmt.py"),
+    ("tla:stdlib_binary_convert_math", ROOT / "tla/stdlib_binary_convert_math/bfs_stdlib_binary_convert_math.py"),
+    ("tla:stdx_log_serialization_effect", ROOT / "tla/stdx_log_serialization_effect/bfs_stdx_log_serialization_effect.py"),
+    ("tla:tools_cjlint_cjfmt", ROOT / "tla/tools_cjlint_cjfmt/bfs_tools_cjlint_cjfmt.py"),
+    ("tla:stdlib_overflow_argopt_db", ROOT / "tla/stdlib_overflow_argopt_db/bfs_stdlib_overflow_argopt_db.py"),
+    ("tla:stdx_syntax_intern_crypto", ROOT / "tla/stdx_syntax_intern_crypto/bfs_stdx_syntax_intern_crypto.py"),
+    ("tla:tools_prof_trace_compat", ROOT / "tla/tools_prof_trace_compat/bfs_tools_prof_trace_compat.py"),
+    ("tla:stdlib_reflect_random_unittest", ROOT / "tla/stdlib_reflect_random_unittest/bfs_stdlib_reflect_random_unittest.py"),
+    ("tla:stdx_fuzz_contract_loader", ROOT / "tla/stdx_fuzz_contract_loader/bfs_stdx_fuzz_contract_loader.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -73,6 +81,7 @@ CBMC_SCRIPTS = [
     ("cbmc:stdlib_io_fs", ROOT / "cbmc/stdlib_io_fs/run_cbmc_stdlib_io_fs.py"),
     ("cbmc:stdx_crypto", ROOT / "cbmc/stdx_crypto/run_cbmc_stdx_crypto.py"),
     ("cbmc:stdlib_native_c", ROOT / "cbmc/stdlib_native_c/run_cbmc_stdlib_native_c.py"),
+    ("cbmc:stdx_fuzz_net_c", ROOT / "cbmc/stdx_fuzz_net_c/run_cbmc_stdx_fuzz_net_c.py"),
 ]
 
 SMT_SCRIPTS = [
@@ -87,6 +96,8 @@ SMT_SCRIPTS = [
     ("llvm_smt:llvm_passes", ROOT / "llvm_smt/llvm_passes/run_llvm_passes_smt.py"),
     ("llvm_smt:compiler_chir_closure_devirt", ROOT / "llvm_smt/compiler_chir_closure_devirt/run_compiler_chir_closure_devirt.py"),
     ("llvm_smt:compiler_sema_generics_types", ROOT / "llvm_smt/compiler_sema_generics_types/run_compiler_sema_generics_types.py"),
+    ("llvm_smt:compiler_cjo_macro_meta", ROOT / "llvm_smt/compiler_cjo_macro_meta/run_compiler_cjo_macro_meta.py"),
+    ("llvm_smt:compiler_codegen_gc_eh", ROOT / "llvm_smt/compiler_codegen_gc_eh/run_compiler_codegen_gc_eh.py"),
 ]
 
 SIBLING_PROBES = {

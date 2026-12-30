@@ -1,0 +1,141 @@
+{
+  "repo": "stdx",
+  "models": {
+    "FuzzDataProviderState": [
+      {
+        "file": "src/stdx/fuzz/data_provider.cj",
+        "symbols": [
+          "FuzzDataProvider",
+          "withCangjieData",
+          "withNativeData",
+          "consumeBool",
+          "consumeBools",
+          "consumeByte",
+          "consumeBytes",
+          "consumeInteger",
+          "consumeIntegerArray",
+          "validateIntegerArrayCount",
+          "consumeUInt8",
+          "consumeUInt16",
+          "consumeUInt32",
+          "consumeUInt64",
+          "consumeInt8",
+          "consumeInt16",
+          "consumeInt32",
+          "consumeInt64",
+          "consumeRune",
+          "consumeAsciiString",
+          "consumeString",
+          "consumeAll",
+          "consumeAllAsAscii",
+          "consumeAllAsString"
+        ]
+      },
+      {
+        "file": "src/stdx/fuzz/native/utf8_fix.c",
+        "symbols": [
+          "countl_one",
+          "ForceContinuationByte",
+          "CJ_fix_to_utf8"
+        ]
+      }
+    ],
+    "DynamicLoaderOpenSSL": [
+      {
+        "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+        "symbols": [
+          "GetConfiguredOpenSslPaths",
+          "CJ_OpenSSL_SetPath",
+          "TryDlopenOne",
+          "TryDlopen",
+          "CloseHandle",
+          "TryLoadBackendPair",
+          "IsSslSymbol",
+          "MainImageBackendAvailable",
+          "SelectBackendOnce",
+          "EnsureBackendSelected",
+          "FindDlopenedFunction",
+          "FindFunction",
+          "LoadCachedFunctionBits",
+          "PublishCachedFunctionBits"
+        ]
+      }
+    ],
+    "ContractConstructorExpansion": [
+      {
+        "file": "src/stdx/contract/macros/generate/constructor.cj",
+        "symbols": [
+          "genConstructorContract",
+          "genConstructorFuncContract",
+          "ConstructorExpansion",
+          "genConstructorBody",
+          "buildConstructorExpansion",
+          "constructorNormalThrows",
+          "genConstructorCatch",
+          "genThrows",
+          "genEnsures",
+          "insertExitCheck",
+          "injectConstructorInvariants"
+        ]
+      }
+    ],
+    "HttpFieldsCookiesAndForm": [
+      {
+        "file": "src/stdx/net/http/str.cj",
+        "symbols": [
+          "isHttpTokenByte",
+          "Str",
+          "isValidToken",
+          "isValidHeaderValue",
+          "splitAnyMatch"
+        ]
+      },
+      {
+        "file": "src/stdx/net/http/cookie.cj",
+        "symbols": [
+          "Cookie",
+          "isCookieNameValid",
+          "isTokenByte",
+          "isCookieValueValid",
+          "isCookieValueCharValid",
+          "isCookieDomainValid",
+          "isCookiePathValid"
+        ]
+      },
+      {
+        "file": "src/stdx/net/http/http_header.cj",
+        "symbols": [
+          "HttpHeaders",
+          "checkField",
+          "checkFieldValue",
+          "getInternal",
+          "HeaderValue"
+        ]
+      },
+      {
+        "file": "src/stdx/net/http/http_request.cj",
+        "symbols": [
+          "HttpRequest",
+          "readFormBody",
+          "reset"
+        ],
+        "patterns": [
+          "case \"POST\" \\| \"PUT\" \\| \"PATCH\"",
+          "hv\\.splitAnyMatch\\(SEMICOLON, \"application/x-www-form-urlencoded\"\\)"
+        ]
+      },
+      {
+        "file": "src/stdx/encoding/url/form.cj",
+        "symbols": [
+          "Form",
+          "ensureCanAddItem",
+          "set",
+          "add",
+          "remove",
+          "toEncodeString",
+          "writeFormPart"
+        ]
+      }
+    ]
+  }
+}

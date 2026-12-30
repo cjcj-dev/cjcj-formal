@@ -1,0 +1,89 @@
+{
+  "repo": "stdlib",
+  "models": {
+    "overflow": [
+      {
+        "file": "stdlib/libs/std/overflow/carrying_op.cj",
+        "symbols": ["CarryingOp", "carryingAdd", "carryingSub", "carryingMul", "carryingDiv", "carryingMod", "carryingInc", "carryingDec", "carryingNeg", "carryingShl", "carryingShr", "carryingPow"],
+        "patterns": ["this[.]checkedMod[(]y[)][.]isNone[(][)], wrappingMod[(]this, y[)]"]
+      },
+      {
+        "file": "stdlib/libs/std/overflow/checked_op.cj",
+        "symbols": ["CheckedOp", "isNative64", "nativeBitWidth", "nativeMaxShift", "nativeShiftConfig", "checkedShl", "checkedShr"],
+        "patterns": ["NATIVE_32_SHIFT_MASK: UInt64 = 0b11111", "NATIVE_64_SHIFT_MASK: UInt64 = 0b111111", "y >= bitWidth"]
+      },
+      {
+        "file": "stdlib/libs/std/overflow/checked_op_cjnative.cj",
+        "symbols": ["checkedAdd", "checkedSub", "checkedMul", "checkedDiv", "checkedMod", "checkedInc", "checkedDec", "checkedNeg", "checkedPow"],
+        "patterns": ["@Intrinsic\\s+func checkedDiv<T>", "@Intrinsic\\s+func checkedMod<T>"]
+      },
+      {
+        "file": "stdlib/libs/std/overflow/saturating_op.cj",
+        "symbols": ["SaturatingOp", "saturatingAdd", "saturatingSub", "saturatingMul", "saturatingDiv", "saturatingMod", "saturatingInc", "saturatingDec", "saturatingNeg", "saturatingPow", "saturatingShl", "saturatingShr"],
+        "patterns": ["this << maxShift", "this >> maxShift"]
+      },
+      {
+        "file": "stdlib/libs/std/overflow/throwing_op.cj",
+        "symbols": ["ThrowingOp", "throwingAdd", "throwingSub", "throwingMul", "throwingDiv", "throwingMod", "throwingInc", "throwingDec", "throwingNeg", "throwingPow", "throwingShl", "throwingShr", "OvershiftException"],
+        "patterns": ["throw OvershiftException"]
+      },
+      {
+        "file": "stdlib/libs/std/overflow/wrapping_op.cj",
+        "symbols": ["WrappingOp", "wrappingAdd", "wrappingSub", "wrappingMul", "wrappingDiv", "wrappingMod", "wrappingInc", "wrappingDec", "wrappingNeg", "wrappingPow", "wrappingShl", "wrappingShr"],
+        "patterns": ["this << [(]y & shiftMask[)]", "this >> [(]y & shiftMask[)]"]
+      }
+    ],
+    "argopt": [
+      {
+        "file": "stdlib/libs/std/argopt/arg_opt.cj",
+        "symbols": ["ArgumentMode", "ArgumentSpec", "ParsedArguments", "NoValue", "RequiredValue", "OptionalValue", "ParseState", "ArgParser", "checkDuplicateShortOption", "checkDuplicateLongOption", "addSpec", "addOptionAndExecuteAction", "parseLongOption", "generateNoValueSpecForShortOption", "parseNoValueForShortOption", "parseShortOption", "parseOption", "executeCallbacks", "parse", "parseArguments", "ArgumentParseException"],
+        "patterns": ["case ParseState[.]End => _nonOptions[.]add", "Internal error: unreachable branch in short option parsing!", "_pendingCallbacks[.]add", "s[.]size == 1 && _shortOptionSpecs[.]contains"]
+      },
+      {
+        "file": "stdlib/libs/std/core/string.cj",
+        "symbols": ["size", "split", "splitOfString", "splitOfByte"],
+        "patterns": ["public prop size: Int64 \\{\\s+get\\(\\) \\{\\s+Int64\\(length\\)", "maxDelims = if \\(maxSplits > 0\\) \\{ maxSplits - 1"]
+      },
+      {
+        "file": "stdlib/libs/std/collection/hash_map.cj",
+        "symbols": ["HashMap", "add"],
+        "patterns": ["HashMapSlot<K, V>\\(h, fresh[.]key, value\\)"]
+      }
+    ],
+    "SqlPoolTransaction": [
+      {
+        "file": "stdlib/libs/std/database/sql/resource_pool.cj",
+        "symbols": ["ResourcePool", "entryCount", "liveEntries", "idleEntry", "checkMaxLifeTime", "checkIdleTimeout", "appendLegalIdleEntry", "getIdleEntry", "acquire", "createEntry", "removeLiveEntryLocked", "release", "discard", "close"],
+        "patterns": ["entryCount < options[.]maxSize", "entry[.]discarded = true", "Int32[(]list[.]size[)] >= options[.]maxIdleSize"]
+      },
+      {
+        "file": "stdlib/libs/std/database/sql/pool.cj",
+        "symbols": ["Pool", "Entry", "isValid", "isIdle", "discarded", "release", "idleDuration"]
+      },
+      {
+        "file": "stdlib/libs/std/database/sql/pool_option.cj",
+        "symbols": ["Options", "maxSize", "maxIdleSize", "constructor", "destructor"],
+        "patterns": ["this[.]maxIdleSize = maxIdleSize"]
+      },
+      {
+        "file": "stdlib/libs/std/database/sql/pooled_datasource.cj",
+        "symbols": ["PooledDatasource", "connect", "isClosed", "close", "maxSize", "maxIdleSize", "newConn", "closeConn"],
+        "patterns": ["DEFAULT_MAX_IDLE_CONNS = 0i32", "case Some[(]entry[)] => return ProxyConnection"]
+      },
+      {
+        "file": "stdlib/libs/std/database/sql/proxy_conn.cj",
+        "symbols": ["ProxyConnection", "isReleased", "close", "prepareStatement", "createTransaction"],
+        "patterns": ["isReleased[.]compareAndSwap[(]false, true[)]", "poolEntry[.]release[(][)]"]
+      },
+      {
+        "file": "stdlib/libs/std/database/sql/connection.cj",
+        "symbols": ["Connection", "createTransaction"]
+      },
+      {
+        "file": "stdlib/libs/std/database/sql/transaction.cj",
+        "symbols": ["Transaction", "begin", "commit", "rollback", "save", "release"],
+        "patterns": ["func rollback[(]savePointName: String[)]", "Parallel transactions are not supported"]
+      }
+    ]
+  }
+}

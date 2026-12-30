@@ -1,0 +1,81 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "file": "stdlib/libs/std/random/random.cj",
+      "symbols": ["Random", "seed", "initialMtArray", "twist", "mti", "mt", "N", "M", "UPPER_MASK", "LOWER_MASK", "MATRIX", "TEMPERING_MASK_A", "TEMPERING_MASK_B", "TEMPERING_MASK_C", "threshold", "nextUInt8", "nextUInt16", "nextUInt32", "nextUInt64", "nextInt8", "nextInt16", "nextInt32", "nextInt64", "IllegalArgumentException"],
+      "patterns": [
+        "init\\(seed: UInt64\\)", "N: Int64 = 0x138", "M: Int64 = 0x9C", "0xB5026F5AA96619E9",
+        "6364136223846793005\\) \\* \\(prev \\^ \\(prev >> 62\\)\\)",
+        "mt\\.setUnchecked\\(N - 1, w\\)", "mti = idx \\+ 1",
+        "UInt8\\.Max - \\(UInt8\\.Max % upper \\+ 1\\) % upper",
+        "Int64\\.Max - \\(Int64\\.Max % upper \\+ 1\\) % upper",
+        "while \\(r > threshold\\)", "while \\(next < 0 \\|\\| next > threshold\\)",
+        "return r % upper", "return next % upper"
+      ]
+    },
+    {
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "symbols": ["TypeInfo", "qualifiedName", "superInterfaces", "getInterface", "getNumOfInterface", "modifiers", "byMask", "getTypeInfoModifier", "isSubtypeOf", "isBox", "getTypeArgs", "isSubType"],
+      "patterns": ["pointer == _info", "interfaceList\\.add\\(anyType\\)", "supertype\\.qualifiedName == \"Any\"", "isSubType\\(_info, realTi\\)"]
+    },
+    {
+      "file": "stdlib/libs/std/reflect/intrinsic_cjnative.cj",
+      "symbols": ["isSubType", "getSuperTypeInfo", "getInterface", "getTypeInfoModifier"]
+    },
+    {
+      "file": "stdlib/libs/std/reflect/class_type_info_cjnative.cj",
+      "symbols": ["ClassTypeInfo", "superClass", "getSuperTypeInfo", "sealedSubclasses", "findSubtypeFromPackage", "isOpen", "isSealed", "isAbstract", "construct", "getConstructor", "InvocationTargetException"],
+      "patterns": ["qualifiedName == \"Object\"", "containsModifier\\(modifiers, ModifierInfo\\.Abstract\\)"]
+    },
+    {
+      "file": "stdlib/libs/std/reflect/interface_type_info_cjnative.cj",
+      "symbols": ["InterfaceTypeInfo", "sealedSubtypes", "isSealed", "findSubtypeFromPackage", "getSubtypes", "typeInfos", "noPublicInfos", "isSubtypeOf"],
+      "patterns": ["qualifiedName\\.lastIndexOf\\(b'\\.'\\)", "ti\\.name == \"Nothing\"", "ti\\.isSubtypeOf\\(curType\\)"]
+    },
+    {
+      "file": "stdlib/libs/std/reflect/modifier_info.cj",
+      "symbols": ["ModifierInfo", "byMask", "appendModifier", "containsModifier", "getMask", "isMutable", "isPublic", "isAbstract", "Open", "Override", "Redef", "Abstract", "Sealed", "Mut", "Static"],
+      "patterns": ["case Open => 0x1 << 6", "case Abstract => 0x1 << 9", "case Sealed => 0x1 << 10", "case Static => 0x1 << 12"]
+    },
+    {
+      "file": "stdlib/libs/std/reflect/package_info_cjnative.cj",
+      "symbols": ["PackageInfo", "getPackageByQualifiedName", "getTypeInfos", "typeInfos", "noPublicInfos", "isPublic", "InfoNotFoundException"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/filtration.cj",
+      "symbols": ["UserTestFilter", "BenchTestFilter", "FilterOption", "FilterOptionTestFilter", "dynamicFullMatch", "ACCEPTING", "isFuncFilter", "isTopLevel", "TagsTestFilter", "containsCount", "CompositeTestFilter", "shouldSkipTestClass", "shouldSkipTestCase"],
+      "patterns": ["filterKey\\.caseId\\.isBench != benchEnabled", "count\\) == target\\.size"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/common/configuration.cj",
+      "symbols": ["Configuration", "merge", "TAGS_CONCAT_KEY", "KeyTags", "collectHashSet"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/execution.cj",
+      "symbols": ["registerTestSuites", "shouldSkipTestClass", "KeySkip", "userFilter", "frameworkFilter"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/suite_executor.cj",
+      "symbols": ["TestSuiteExecutor", "execute", "allCasesToBeExecuted", "shallNotRunLifecycle", "allSkipped", "tryRun", "runSkip", "runNoRun", "runSingleCase", "runLifecycleStep", "runBeforeAll", "runAfterAll", "runBeforeEach", "runAfterEach", "shouldSkipTestCase"],
+      "patterns": ["if \\(!beforeAllResult\\.hasFailures\\(\\)\\)", "if \\(!beforeEachResult\\.hasFailures\\(\\)\\)", "!result\\.hasFailures\\(\\) && afterEachResult\\.hasFailures\\(\\)"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/assert.cj",
+      "symbols": ["assertEqual", "expectEqual", "AssertException", "checkPassed", "checkFailed", "optParentCtx"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/framework.cj",
+      "symbols": ["RunStepContext", "runStepBody", "enterContext", "leaveContext", "onException", "checkFailed", "checkPassed", "passedChecks", "storeCheckResult", "finishStep"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/test_case_executor.cj",
+      "symbols": ["makeExecuteBody", "runStepBody", "asCheckResult", "AssertException"],
+      "patterns": ["match \\(e\\.cause\\)", "case Some\\(_\\) => None"]
+    },
+    {
+      "file": "stdlib/libs/std/unittest/result.cj",
+      "symbols": ["RunStepResult", "hasFailures", "checkResults", "subResults", "TestSuiteResult"]
+    }
+  ]
+}

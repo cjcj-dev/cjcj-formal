@@ -1,0 +1,255 @@
+{
+  "suite": "llvm_smt/compiler_cjo_macro_meta",
+  "anchors": [
+    {
+      "case": "P1.1_type_table_writer",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "SaveType",
+        "SaveFuncTyInfo",
+        "SaveGenericTyInfo",
+        "SaveSortedUpperBounds",
+        "allTypes.add(0u32)"
+      ]
+    },
+    {
+      "case": "P1.1_type_table_loader",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeLoader.cj",
+      "symbols": [
+        "LoadType",
+        "CacheType",
+        "SetGenericTy",
+        "LoadTypeArgs",
+        "SetTypeTy",
+        "CacheType(tyIndex, genericTy)",
+        "tyIndex - 1u32"
+      ]
+    },
+    {
+      "case": "P1.2_wire_index",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoPackageIndex.cj",
+      "symbols": [
+        "CheckCjoTypeIndex",
+        "SlotForWire",
+        "if (wire == 0 || Int64(wire) > rows.size) { return ABSENT_CJO_SLOT }"
+      ]
+    },
+    {
+      "case": "P1.2_expr_index_checked",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprLoader.cj",
+      "symbols": [
+        "LoadFlatExprRaw"
+      ]
+    },
+    {
+      "case": "P1.3_full_id_writer",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "CreateFullIdForDecl"
+      ]
+    },
+    {
+      "case": "P1.3_full_id_reader",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeLoader.cj",
+      "symbols": [
+        "INVALID_PACKAGE_INDEX",
+        "CURRENT_PKG_INDEX",
+        "PKG_REFERENCE_INDEX"
+      ]
+    },
+    {
+      "case": "P1.4_flat_verifier",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "VerifyCjoPackage",
+        "options.maxDepth = 128u32",
+        "RequiredRecord",
+        "return width <= available && verifier.VerifyAlignment(pos, alignment)"
+      ]
+    },
+    {
+      "case": "P1.4_vtable_start",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "public func VerifyTableStart(table: Int64): Bool {",
+        "(vtableSize & 1u16) == 0u16) && Verify(vtable, Int64(vtableSize))"
+      ]
+    },
+    {
+      "case": "F3_expr_index_unchecked",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "func GetFormatExprByIndex(exprIndex: UInt32): PackageFormat_Expr {",
+        "CJC_ASSERT(exprIndex != 0u32)",
+        "reader.VectorOffsetElement(flatAllExprs, Int64(exprIndex) - 1)"
+      ]
+    },
+    {
+      "case": "F3_vector_element",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "VectorOffsetElement",
+        "Indirect"
+      ]
+    },
+    {
+      "case": "P2.1_token_codec_F5",
+      "repo": "cjcj",
+      "file": "packages/macro/src/TokenSerialization.cj",
+      "symbols": [
+        "readString",
+        "readNativeString",
+        "GetTokenLenth"
+      ]
+    },
+    {
+      "case": "P2.1_token_length",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCommon.cj",
+      "symbols": [
+        "GetTokenLenth"
+      ]
+    },
+    {
+      "case": "P2.2_P2.3_P2.4_expansion",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbols": [
+        "private func replaceTokenSpan(tokens: ArrayList<Token>, start: Int64, count: Int64, replacement: Token): Unit {",
+        "CreateChildMacroCall",
+        "IsMacroCallReadyForEval",
+        "CreateMacroCallTree",
+        "return if (call.isForInterpolation) { call.parentMacroCall } else { Some(call) }"
+      ]
+    },
+    {
+      "case": "P2.4_parent_names",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCallResolve.cj",
+      "symbols": [
+        "private func collectParentMacroName(macCall: MacroCall): Unit {",
+        "macCall.parentNames.add(parent.GetFullName())"
+      ]
+    },
+    {
+      "case": "P2.4_P2.5_F7_native_context",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCall.cj",
+      "symbols": [
+        "CheckParentContext",
+        "public func TraverseParentMacroNode(mcNode: MacroCall, parentName: String): Bool {",
+        "if (macroNode.GetFullName() == childName) {"
+      ]
+    },
+    {
+      "case": "P2.5_F1_F2_F7_text_protocol",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvalMsgSerializer.cj",
+      "symbols": [
+        "CollectChildMessages",
+        "if (!child.items.isEmpty()) {",
+        "private func escapeField(value: String): String {",
+        "return value.replace(\"\\\\h\", \"#\").replace(\"\\\\s\", \";\").replace(\"\\\\c\", \",\").replace(\"\\\\p\", \"|\").replace(\"\\\\n\", \"\\n\").",
+        "decodeStringList"
+      ]
+    },
+    {
+      "case": "P2.6_P2.7_expansion_cache",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansionCache.cj",
+      "symbols": [
+        "key.append(value.size.toString() + \":\")",
+        "version != call.libraryVersion",
+        "if (generation != call.cacheGeneration || entries.contains(key)) { return }",
+        "if (!slots[next].isEmpty()) { entries.remove(slots[next]) }"
+      ]
+    },
+    {
+      "case": "P2.8_F4_reevaluation",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbols": [
+        "public func ReEvalAfterEvalMacroCalls(): Unit {",
+        "while (!pMacroCalls.isEmpty()) {",
+        "tokens[idx + 1].Value() != currentIdentifier) {",
+        "if (reEval && macCall.status != MacroEvalStatus.SUCCESS) {"
+      ]
+    },
+    {
+      "case": "P3.1_P3.2_query_engine",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/RevisionTable.cj",
+      "symbols": [
+        "BeginRevision",
+        "SetInput",
+        "if (active.contains(key)) {",
+        "if (memo.verifiedAt == revision) {",
+        "if (depChangedAt > memo.verifiedAt) {",
+        "if (memo.verifiedAt == 0u64 || memo.value != value) {",
+        "memo.reads = reader.ReadLog()"
+      ]
+    },
+    {
+      "case": "F6_file_memo",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTCacheCalculator.cj",
+      "symbols": [
+        "HasUniqueFileNames",
+        "let inputKey = \"file-input:\" + path",
+        "return memoizedFiles[path]"
+      ]
+    },
+    {
+      "case": "P3.3_pollution",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PollutionAnalyzer.cj",
+      "symbols": [
+        "public func PolluteBodyOfDecl(decl: Decl): Unit {",
+        "if (IsUntyped(decl)) {",
+        "public func PolluteAPIOfDecl(decl: Decl): Unit {",
+        "PollutePreciseUsages",
+        "public func PolluteCHIROptAffectDecl(decl: Decl): Unit {",
+        "record.chirOpt = true"
+      ]
+    },
+    {
+      "case": "P3.4_rollback_gate",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+      "symbols": [
+        "TerminateAnalysisAndRollback",
+        "PackageInputHash",
+        "IsCCOutFuncNeedToRecompileOrDelete"
+      ]
+    },
+    {
+      "case": "P3.4_version_gate",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CompilationCacheSerialization.cj",
+      "symbols": [
+        "TryDeserializeData",
+        "CANGJIE_VERSION"
+      ]
+    },
+    {
+      "case": "P3.5_P3.6_cgu_manifest",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CGUObjectCache.cj",
+      "symbols": [
+        "CGUObjectManifest",
+        "CommitPendingCGUEntries",
+        "RemoveSupersededCachedObject"
+      ]
+    }
+  ]
+}

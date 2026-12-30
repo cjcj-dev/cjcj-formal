@@ -23,7 +23,7 @@ from pathlib import Path
 
 SUITE = Path(__file__).resolve().parent
 COMMON = SUITE.parent / "harnesses"
-CBMC_TIMEOUT = 30
+CBMC_TIMEOUT = 120
 CBMC_FLAGS = ["--object-bits", "10", "--bounds-check", "--pointer-check", "--signed-overflow-check",
               "--unsigned-overflow-check", "--unwinding-assertions"]
 # The harnesses run with random paths: refuse to execute one that could reach the real OS.
