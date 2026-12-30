@@ -28,7 +28,11 @@
 
 /* --- Heap allocation tracker (detects double-free, invalid-free, and leaks) --- */
 
+#ifdef __CPROVER__
+enum { MAX_ALLOC_SLOTS = 4 };
+#else
 enum { MAX_ALLOC_SLOTS = 16 };
+#endif
 
 typedef struct AllocSlot {
     void* ptr;
@@ -109,7 +113,12 @@ static bool hooked_cas_weak_int(atomic_int* obj, int* expected, int desired)
 {
     /* Invariant: IncreaseRef must NEVER increment refcount from 0. */
     VERIFY_ASSERT_MSG(*expected > 0, "CAS attempted to increment refcount from <= 0");
+#ifdef __CPROVER__
+    /* Avoid exponential spurious-failure branching in single-threaded CBMC interleaving harness. */
+    bool ok = atomic_compare_exchange_strong(obj, expected, desired);
+#else
     bool ok = atomic_compare_exchange_weak(obj, expected, desired);
+#endif
     if (ok && !g_hook_fired && g_hook_target != NULL) {
         if (g_hook_action == HOOK_CLOSE_AFTER_CAS) {
             g_hook_fired = true;

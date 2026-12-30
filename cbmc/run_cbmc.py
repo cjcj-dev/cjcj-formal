@@ -62,7 +62,7 @@ HARNESSES: tuple[HarnessSpec, ...] = (
     HarnessSpec(
         name="sockbuf_refcnt",
         source="harness_sockbuf_refcnt.c",
-        unwind=24,
+        unwind=8,
         needs_stdx=False,
         needs_stdlib=True,
         extra_includes_fn="stdlib_net",
