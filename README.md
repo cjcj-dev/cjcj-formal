@@ -7,21 +7,21 @@
 通过 [scripts/coverage_report.py](scripts/coverage_report.py) 自动统计并以 `--min-rt-pkg-pct 100 --min-compiler-pkg-pct 100` 作为 CI 硬门禁：
 
 - **TLA+ 并发与状态机规约**：`65` 个（配 `36` 个零依赖 Python 穷举 BFS 验证器 + 真实 `tlc2.TLC` 全量校验）
-- **CBMC 源码直连验证桩**：`30` 个（8 组：`cbmc/harnesses/` 5 个、`cbmc/ext/` 5 个、`cbmc/ext_ffi/` 4 个、`cbmc/binary_parsers/` 4 个、`cbmc/stdlib_io_fs/` 3 个、`cbmc/stdx_crypto/` 3 个、`cbmc/stdlib_native_c/` 3 个、`cbmc/stdx_fuzz_net_c/` 3 个，均跑通 GCC/Clang ASan+UBSan 与真实 CBMC 6.6.0）
-- **LLVM IR 与编译器/标准库 SMT 证明**：`13` 组验证器、含 `20` 个 `.ll` 变换用例（支持 `z3`、纯 Python 精确位向量/BDD 求解器与可选 `alive-tv`）
-- **跨仓源码锚点**：`56` 份 `anchors.json`，共 `576` 条文件锚点、校验 `3,639` 个关键源码符号
+- **CBMC 源码直连验证桩**：`33` 个（9 组：`cbmc/harnesses/` 5 个、`cbmc/ext/` 5 个、`cbmc/ext_ffi/` 4 个、`cbmc/binary_parsers/` 4 个、`cbmc/stdlib_io_fs/` 3 个、`cbmc/stdx_crypto/` 3 个、`cbmc/stdlib_native_c/` 3 个、`cbmc/stdx_fuzz_net_c/` 3 个、`cbmc/stdx_tls_impl_c/` 3 个，均跑通 GCC/Clang ASan+UBSan 与真实 CBMC 6.6.0）
+- **LLVM IR 与编译器/标准库 SMT 证明**：`14` 组验证器、含 `20` 个 `.ll` 变换用例（支持 `z3`、纯 Python 精确位向量/BDD 求解器与可选 `alive-tv`）
+- **跨仓源码锚点**：`58` 份 `anchors.json`，共 `589` 条文件锚点、校验 `3,765` 个关键源码符号
 - **`cjcj-runtime` 核心包覆盖**：**`14/14`（100.0%）**（全部 14 个 runtime 包均有深度形式化模型，直接锚定 83/139 个生产源文件（59.7%）、707 个关键符号）
-- **`cjcj` 编译器核心包覆盖**：**`17/17`（100.0%）**（全部 17 个核心编译管线包均有深度 TLA+ / SMT 形式化模型，直接锚定 114/741 个生产源文件（15.4%）、598 个关键符号）
-- **其余 4 仓直接锚定**：`cangjie-runtime (stdlib)` 93 文件 / 804 符号、`cangjie-stdx` 124 文件 / 863 符号、`cjcj-tools` 44 文件 / 257 符号、`cjcj-llvm` 4 文件 / 36 符号
+- **`cjcj` 编译器核心包覆盖**：**`17/17`（100.0%）**（全部 17 个核心编译管线包均有深度 TLA+ / SMT 形式化模型，直接锚定 118/741 个生产源文件（15.9%）、667 个关键符号）
+- **其余 4 仓直接锚定**：`cangjie-runtime (stdlib)` 93 文件 / 804 符号、`cangjie-stdx` 128 文件 / 911 符号、`cjcj-tools` 44 文件 / 257 符号、`cjcj-llvm` 4 文件 / 36 符号
 
 ## 验证套件总览
 
 | 套件 | 目录 | 规模 | 工具链 | 验证目标 |
 |---|---|---|---|---|
 | **1. TLA+ 并发与协议模型** | `tla/` | 65 个 `.tla`/`.cfg` + 36 个 BFS 验证器 | 纯 Python 穷举 BFS + TLA+ TLC | 覆盖 `cjcj-runtime` 全部并发/内存/GC/调度/网络/异常/Wasm/ABI 子系统、`cjcj` 编译器增量缓存/并行驱动/词法语法/CJO/宏生命周期、`stdlib` 并发集合/IO/对象池/网络/进程/排序/正则/数值/数据库池/反射/随机/单测、`stdx` HTTP/1.1/HTTP/2/HPACK/WebSocket/TLS/Actor/JSON/Tar/效应处理器/日志/序列化/驻留/加密流/Fuzz/契约/动态加载，以及 `cjcj-tools` CJPM 依赖求解、LSP 文档同步、格式化幂等性、静态检查与诊断恢复。 |
-| **2. CBMC 有界模型检验** | `cbmc/` | 8 组 / 30 个源码直连验证桩 | GCC/Clang（ASan+UBSan）+ CBMC 6.6.0 | 直接 `#include` 生产 C 源码（或逐行对齐二进制解析器实现），验证内存边界、指针合法性、整数防溢出、分配器域匹配、密码清零、SM4/UTF-8 修复/TLS 密码套件扫描与有界终止。 |
-| **3. LLVM IR 与编译器/标准库 SMT** | `llvm_smt/` | 13 组验证器 / 20 个 `.ll` 用例 | `z3`（自动回退纯 Python 精确位向量/BDD 求解器）+ `llvm-as` + 可选 `alive-tv` | 证明 ZGC 读写屏障、GC 位图与 StackMap、`StateWord` 位域、`Option<RefType>` niche、C ABI `sret`/寄存器扩展、EH `invoke`/landingpad/try-catch-finally 与 GC 写屏障代码生成、CJO 线格式/宏展开/增量依赖元模型、CHIR 常量折叠/范围消去/闭包去虚化、Sema 泛型子类型与单态化、Wasm32 访存宽度、符号修饰单射性，以及标准库 UTF-8/溢出运算/日历与 `Duration` 算术。 |
-| **4. 6 仓 ABI 守卫、锚点与覆盖率门禁** | `abi_matrix/`、`scripts/` | 6 仓守卫 + 576 锚点 + 100% 覆盖率门禁 | 纯 Python 3 + 差分矩阵生成器 | 校验 6 仓 ABI 布局与结构不变量、防止模型与源码漂移，并在 CI 强制 `cjcj-runtime` 与 `cjcj` 编译器核心 100% 包覆盖。 |
+| **2. CBMC 有界模型检验** | `cbmc/` | 9 组 / 33 个源码直连验证桩 | GCC/Clang（ASan+UBSan）+ CBMC 6.6.0 | 直接 `#include` 生产 C 源码（或逐行对齐二进制解析器实现），验证内存边界、指针合法性、整数防溢出、分配器域匹配、密码清零、SM4/UTF-8 修复/TLS 证书密钥与 DH/错误路径与有界终止。 |
+| **3. LLVM IR 与编译器/标准库 SMT** | `llvm_smt/` | 14 组验证器 / 20 个 `.ll` 用例 | `z3`（自动回退纯 Python 精确位向量/BDD 求解器）+ `llvm-as` + 可选 `alive-tv` | 证明 ZGC 读写屏障、GC 位图与 StackMap、`StateWord` 位域、`Option<RefType>` niche、C ABI `sret`/寄存器扩展、EH `invoke`/landingpad/try-catch-finally 与 GC 写屏障代码生成、词法/语法前端（UTF-8/插值/Pratt 优先级/错误恢复）、CJO 线格式/宏展开/增量依赖元模型、CHIR 常量折叠/范围消去/闭包去虚化、Sema 泛型子类型与单态化、Wasm32 访存宽度、符号修饰单射性，以及标准库 UTF-8/溢出运算/日历与 `Duration` 算术。 |
+| **4. 6 仓 ABI 守卫、锚点与覆盖率门禁** | `abi_matrix/`、`scripts/` | 6 仓守卫 + 589 锚点 + 100% 覆盖率门禁 | 纯 Python 3 + 差分矩阵生成器 | 校验 6 仓 ABI 布局与结构不变量、防止模型与源码漂移，并在 CI 强制 `cjcj-runtime` 与 `cjcj` 编译器核心 100% 包覆盖。 |
 
 ### 各套件目录明细
 
@@ -32,7 +32,7 @@
 - **Stdx（9 组 / 13 规约）**：`tla/wasm_tls/`（2）、`tla/http2_stdx/`（2）、`tla/stdx_actors_encoding/`（1）、`tla/stdx_protocols/`（2：`HpackDynamicTable`、`WebSocketFrameState`）、`tla/stdx_http1/`（1：`Http1KeepAliveChunked`）、`tla/stdx_encoding_compress/`（2：`JsonParserState`、`TarArchiveState`）、`tla/stdx_log_serialization_effect/`（1：`EffectHandlerStack`）、`tla/stdx_syntax_intern_crypto/`（1：`CryptoStreamState`）、`tla/stdx_fuzz_contract_loader/`（1：`FuzzDataProviderState`）
 - **Tools（4 组 / 4 规约）**：`tla/cjpm_resolver/`（1：`CjpmBuildGraph`）、`tla/tools_lsp_lint_fmt/`（1：`LspDocumentSync`）、`tla/tools_cjlint_cjfmt/`（1：`FormatterIdempotence`）、`tla/tools_prof_trace_compat/`（1：`TraceRecoverModel`）
 
-**2. CBMC 源码直连验证桩（8 组 / 30 桩）**
+**2. CBMC 源码直连验证桩（9 组 / 33 桩）**
 - `cbmc/harnesses/`（5）：`harness_tls_sessions.c`、`harness_json_escape.c`、`harness_sockbuf_refcnt.c`、`harness_tls_provider.c`、`harness_eh_leb128.c`
 - `cbmc/ext/`（5）：直连 `utf8_fix.c`、`encoding/json/stream/native/utils.c`、`array_blocking_queue_ffi.c`、`std/net/native/utils.c` 等核心 C FFI 实现
 - `cbmc/ext_ffi/`（4）：直连 `stdx/net/tls`（ALPN、Hostname、BIO）与 `stdx/compress/zlib` 原生包装
@@ -41,8 +41,9 @@
 - `cbmc/stdx_crypto/`（3）：直连 `digest_wasm.c`、`keys.c` 与 `x509_keys_certs.c`
 - `cbmc/stdlib_native_c/`（3）：直连 `timezone.c`、`floatparse.c` 与 `string_utf8.c`/`string_strstr.c`
 - `cbmc/stdx_fuzz_net_c/`（3）：直连 `crypto_wasm.c`（SM4 与安全随机）、`utf8_fix.c` 与 `ciphers.c`/`versions.c`/`json/stream/native/utils.c`
+- `cbmc/stdx_tls_impl_c/`（3）：直连 `tls_keys_certs.c`、`dhparam.c`/`errors.c` 与 `provider_helper.c`
 
-**3. LLVM IR 与编译器/标准库 SMT 证明（13 组 / 20 `.ll` 用例）**
+**3. LLVM IR 与编译器/标准库 SMT 证明（14 组 / 20 `.ll` 用例）**
 - `llvm_smt/cases/`（4）：`align_zext_vs_sext.ll`、`zgc_read_barrier_mask.ll`、`option_ref_niche.ll`、`overflow_wrapping_hash.ll`
 - `llvm_smt/ext/`（4）：`stateword_color_bitfield.ll`、`bounds_check_ult_vs_slt.ll`、`align_roundup_overflow.ll`、`atomic_barrier_ordering.ll`
 - `llvm_smt/llvm_passes/`（4）：`cj_barrier_fastpath_refinement.ll`、`cj_struct_gc_bitmap.ll`、`cj_stackmap_location_encoding.ll`、`cj_stack_pointer_live_roots.ll`（锚定 `cjcj-llvm` 四大 GC/StackMap Pass）
@@ -55,6 +56,7 @@
 - `llvm_smt/compiler_sema_generics_types/`：泛型子类型偏序、重写 Liskov 守卫、类型替换终止性/幂等性与单态化工作表
 - `llvm_smt/compiler_cjo_macro_meta/`：CJO FlatBuffers 线格式同构与校验、宏展开拼接/父子上下文/缓存与增量编译依赖传播及提交原子性
 - `llvm_smt/compiler_codegen_gc_eh/`：托管引用类型分类、GC 写屏障完备性、AS1 基址传播、模态写守卫、`invoke`/try-catch-finally 降低与 `TypeInfo`/vtable/闭包偏移布局
+- `llvm_smt/compiler_frontend_lex_parse/`：词法 UTF-8 扫描/嵌套注释/原始字符串/插值平衡、Pratt 运算符优先级与结合性、泛型 `<` 试探回滚及错误恢复前向进展
 - `llvm_smt/stdlib_core_math/`：标准库 UTF-8 扫描/切片/计数、54 项溢出算术策略（`QF_BV` + `QF_LIA`）、`gcd`/`lcm`/`pow`/`sqrt`、格里高利历与 `Duration` 精确算术
 
 ## 本地快速运行

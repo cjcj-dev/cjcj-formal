@@ -1,0 +1,180 @@
+{
+  "suite": "llvm_smt/compiler_frontend_lex_parse",
+  "anchors": [
+    {
+      "case": "UTF-8 scanning",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ReadUTF8CharFromMultiBytes(first: UInt8): Int64 {",
+        "private func DecodeUTF8At(index: Int64): (Int64, Int64, Bool) {",
+        "private func ReadUTF8Char(): Unit {",
+        "private func CheckArraySize(len: Int64): Bool {",
+        "pNext = pCurrent"
+      ]
+    },
+    {
+      "case": "unicode escape",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "public let UNICODE_MAX_NUM: Int64 = 8",
+        "private func ProcessUnicodeEscape(): Unit {",
+        "private func ProcessEscape(pStart: Int64, isInString: Bool, isByteLiteral: Bool): Unit {"
+      ]
+    },
+    {
+      "case": "numeric literals",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ProcessDigits(base: Int64, hasDigitRef: Bool, reasonPoint: Int64, isFloatRef: Bool): (Bool, Bool, Bool) {",
+        "private func ScanNumberIntegerPart(",
+        "private func IsIllegalStartDecimalPart(pStart: Int64, pEnd: Int64): Bool {",
+        "if (!isFloat && hasDot && success && dotPos > 0) {",
+        "pCurrent = dotPos - 1",
+        "private func ProcessNumberFloatSuffix(prefix: UInt8, isFloat: Bool, hasDot: Bool): Unit {"
+      ]
+    },
+    {
+      "case": "identifier zero-width guard",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ScanUnicodeIdentifierStart(resRef: ScannedToken, codePoint: Int64, pStart: Int64): ScannedToken {",
+        "pNext = pCurrent",
+        "private func ScanIdentifierContinue(resRef: ScannedToken, pStart: Int64): ScannedToken {"
+      ]
+    },
+    {
+      "case": "strings and interpolation",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ScanStringOrJString(pStart: Int64, needStringParts!: Bool = true, isJString!: Bool = false): (ScannedToken, Bool) {",
+        "private func ScanInterpolationString(allowNewLine: Bool): Bool {",
+        "private func ScanInterpolationStringLiteralHoleComment(allowNewline: Bool): Bool {",
+        "private func ScanInterpolationStringLiteralHoleBalancedText(endingChar: UInt8, allowNewline: Bool): Bool {",
+        "if (!ScanInterpolationStringLiteralHoleBalancedText(b'}', allowNewline)) {",
+        "private func ScanMultiLineString(pStart: Int64, needStringParts!: Bool = true): (ScannedToken, Bool) {"
+      ]
+    },
+    {
+      "case": "raw strings",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ScanMultiLineRawString(pStart: Int64): (ScannedToken, Bool) {",
+        "pNext = pStart + 1"
+      ]
+    },
+    {
+      "case": "nested comments",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ScanMultiLineComment(pStart: Int64, allowNewLine: Bool): (ScannedToken, Bool) {",
+        "while (currentChar != -1 && level > 0) {",
+        "if (IsCurrentCharLineTerminator() && success && !allowNewLine) {",
+        "if (level > 0 && success) {",
+        "private func ScanComment(pStart: Int64, allowNewLine!: Bool = true): (ScannedToken, Bool) {"
+      ]
+    },
+    {
+      "case": "scan entry and token splitting",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "private func ScanBase(): ScannedToken {",
+        "private func Scan(): TokenId {",
+        "private func ScanSymbolLessThan(): Unit {",
+        "private func ScanSymbolGreaterThan(): Unit {",
+        "private func ScanSymbolQuest(): Unit {"
+      ]
+    },
+    {
+      "case": "precedence table",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Tokens.cj",
+      "symbols": [
+        "public func TokenKindIndex(kind: TokenKind): Int64 {",
+        "public let TOKEN_TO_OPERATOR_PRECEDENCE: Array<UInt8> = [",
+        "return TOKEN_TO_OPERATOR_PRECEDENCE[TokenKindIndex(kind)]",
+        "public let INVALID_PRECEDENCE: UInt8 = 0u8"
+      ]
+    },
+    {
+      "case": "Pratt loop",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "if (preP > curP) {",
+        "} else if (preP == curP) {",
+        "if (tok.kind != TokenKind.COALESCING && tok.kind != TokenKind.EXP &&",
+        "private func CheckLeftExpression(preT: TokenView, base: Expr, tok: TokenView): Unit {",
+        "let INITIAL_DOT = TokenStream(\"\", 0).synthetic(TokenKind.DOT, \"\", INVALID_POSITION, INVALID_POSITION)"
+      ]
+    },
+    {
+      "case": "non-associative operators",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserDiag.cj",
+      "symbols": [
+        "func IsNoneAssociative(kind: TokenKind): Bool {",
+        "return prec == Precedence(TokenKind.ASSIGN) || prec == Precedence(TokenKind.RANGEOP) ||",
+        "prec == Precedence(TokenKind.EQUAL) || prec == Precedence(TokenKind.LT)"
+      ]
+    },
+    {
+      "case": "generic argument speculation",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseAtom.cj",
+      "symbols": [
+        "if (!Seeing(TokenKind.LT)) {",
+        "diag.ClearTransaction()",
+        "scope.ResetParserScope()",
+        "func ParseTypeArguments(ek: ExprKind): (Bool, ArrayList<Type>) {",
+        "if (!Skip(TokenKind.GT) && !out.isEmpty()) {",
+        "if (IsExprFollowedComma(ek) && TypeArgsMaybeConfusedWithExprWithComma(out) &&"
+      ]
+    },
+    {
+      "case": "generic argument follow set",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "func IsLegFollowForGenArgInExprWithComma(ek: ExprKind): Bool {",
+        "func TypeArgsMaybeConfusedWithExprWithComma(typeArgs: ArrayList<Type>): Bool {",
+        "[TokenKind.LPAREN, TokenKind.LSQUARE, TokenKind.COMMA, TokenKind.DOT, TokenKind.LCURL])) {",
+        "return Precedence(PeekView().kind) != INVALID_PRECEDENCE"
+      ]
+    },
+    {
+      "case": "error recovery",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserUtils.cj",
+      "symbols": [
+        "func SkipPairedBrackets(): Unit {",
+        "func ConsumeCommon(flag: Bool): (Bool, Bool) {",
+        "return (false, resultFlag)",
+        "func ConsumeUntil(kind: TokenKind, targetTokenConsumed!: Bool = true): Unit {",
+        "func DetectPrematureEnd(): Bool {",
+        "if (deadlocked || Seeing(TokenKind.END)) {",
+        "deadlocked = true",
+        "public func SeeingCombinator(kinds: Array<TokenKind>): Bool {",
+        "func CombinedKind(): Option<TokenKind> {"
+      ]
+    },
+    {
+      "case": "watchdog reset and scope restore",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "func PeekView(): TokenView {",
+        "deadlocked = false",
+        "public func Next(): Unit {",
+        "public class ParserScope {"
+      ]
+    }
+  ]
+}

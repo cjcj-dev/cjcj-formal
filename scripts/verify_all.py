@@ -82,6 +82,7 @@ CBMC_SCRIPTS = [
     ("cbmc:stdx_crypto", ROOT / "cbmc/stdx_crypto/run_cbmc_stdx_crypto.py"),
     ("cbmc:stdlib_native_c", ROOT / "cbmc/stdlib_native_c/run_cbmc_stdlib_native_c.py"),
     ("cbmc:stdx_fuzz_net_c", ROOT / "cbmc/stdx_fuzz_net_c/run_cbmc_stdx_fuzz_net_c.py"),
+    ("cbmc:stdx_tls_impl_c", ROOT / "cbmc/stdx_tls_impl_c/run_cbmc_stdx_tls_impl_c.py"),
 ]
 
 SMT_SCRIPTS = [
@@ -98,6 +99,7 @@ SMT_SCRIPTS = [
     ("llvm_smt:compiler_sema_generics_types", ROOT / "llvm_smt/compiler_sema_generics_types/run_compiler_sema_generics_types.py"),
     ("llvm_smt:compiler_cjo_macro_meta", ROOT / "llvm_smt/compiler_cjo_macro_meta/run_compiler_cjo_macro_meta.py"),
     ("llvm_smt:compiler_codegen_gc_eh", ROOT / "llvm_smt/compiler_codegen_gc_eh/run_compiler_codegen_gc_eh.py"),
+    ("llvm_smt:compiler_frontend_lex_parse", ROOT / "llvm_smt/compiler_frontend_lex_parse/run_compiler_frontend_lex_parse.py"),
 ]
 
 SIBLING_PROBES = {
