@@ -56,12 +56,23 @@ BFS_SCRIPTS = [
     ("tla:stdlib_collections", ROOT / "tla/stdlib_collections/bfs_stdlib_collections.py"),
     ("tla:cjpm_resolver", ROOT / "tla/cjpm_resolver/bfs_cjpm_resolver.py"),
     ("tla:stdx_actors_encoding", ROOT / "tla/stdx_actors_encoding/bfs_stdx_actors_encoding.py"),
+    ("tla:stdx_protocols", ROOT / "tla/stdx_protocols/bfs_stdx_protocols.py"),
+    ("tla:stdx_http1", ROOT / "tla/stdx_http1/bfs_stdx_http1.py"),
+    ("tla:stdlib_io_ref", ROOT / "tla/stdlib_io_ref/bfs_stdlib_io_ref.py"),
+    ("tla:stdlib_net_process_time", ROOT / "tla/stdlib_net_process_time/bfs_stdlib_net_process_time.py"),
+    ("tla:stdlib_regex_sort", ROOT / "tla/stdlib_regex_sort/bfs_stdlib_regex_sort.py"),
+    ("tla:stdx_encoding_compress", ROOT / "tla/stdx_encoding_compress/bfs_stdx_encoding_compress.py"),
+    ("tla:tools_lsp_lint_fmt", ROOT / "tla/tools_lsp_lint_fmt/bfs_tools_lsp_lint_fmt.py"),
 ]
 
 CBMC_SCRIPTS = [
     ("cbmc:core", ROOT / "cbmc/run_cbmc.py"),
     ("cbmc:ext", ROOT / "cbmc/ext/run_cbmc_ext.py"),
     ("cbmc:ext_ffi", ROOT / "cbmc/ext_ffi/run_cbmc_ext_ffi.py"),
+    ("cbmc:binary_parsers", ROOT / "cbmc/binary_parsers/run_cbmc_binary_parsers.py"),
+    ("cbmc:stdlib_io_fs", ROOT / "cbmc/stdlib_io_fs/run_cbmc_stdlib_io_fs.py"),
+    ("cbmc:stdx_crypto", ROOT / "cbmc/stdx_crypto/run_cbmc_stdx_crypto.py"),
+    ("cbmc:stdlib_native_c", ROOT / "cbmc/stdlib_native_c/run_cbmc_stdlib_native_c.py"),
 ]
 
 SMT_SCRIPTS = [
@@ -70,6 +81,12 @@ SMT_SCRIPTS = [
     ("llvm_smt:sema_chir", ROOT / "llvm_smt/compiler_sema_chir/run_compiler_sema_chir.py"),
     ("llvm_smt:codegen_wasm", ROOT / "llvm_smt/compiler_codegen_wasm/run_compiler_codegen_wasm.py"),
     ("llvm_smt:stdlib_core_math", ROOT / "llvm_smt/stdlib_core_math/run_stdlib_core_math.py"),
+    ("llvm_smt:compiler_chir_opt", ROOT / "llvm_smt/compiler_chir_opt/run_compiler_chir_opt.py"),
+    ("llvm_smt:compiler_sema_deep", ROOT / "llvm_smt/compiler_sema_deep/run_compiler_sema_deep.py"),
+    ("llvm_smt:compiler_codegen_deep", ROOT / "llvm_smt/compiler_codegen_deep/run_compiler_codegen_deep.py"),
+    ("llvm_smt:llvm_passes", ROOT / "llvm_smt/llvm_passes/run_llvm_passes_smt.py"),
+    ("llvm_smt:compiler_chir_closure_devirt", ROOT / "llvm_smt/compiler_chir_closure_devirt/run_compiler_chir_closure_devirt.py"),
+    ("llvm_smt:compiler_sema_generics_types", ROOT / "llvm_smt/compiler_sema_generics_types/run_compiler_sema_generics_types.py"),
 ]
 
 SIBLING_PROBES = {
@@ -127,6 +144,9 @@ def resolve_repos(args) -> dict[str, Path]:
 def script_supported_flags(script: Path) -> set[str]:
     """Inspect `--help` output so optional flags are forwarded safely."""
     try:
+        src = script.read_text(encoding="utf-8", errors="replace")
+        if "argparse" not in src and "--help" not in src:
+            return set()
         p = subprocess.run(
             [sys.executable, str(script), "--help"],
             text=True,
@@ -304,6 +324,8 @@ def main() -> int:
             cmd = [sys.executable, str(smt_script)]
             if args.require_alive2 and "--require-alive2" in flags:
                 cmd.append("--require-alive2")
+            if args.require_all_repos and "--require-sources" in flags:
+                cmd.append("--require-sources")
             if args.verbose and ("--verbose" in flags):
                 cmd.append("--verbose")
             cmd.extend(forward_repo_flags(smt_script))
@@ -346,7 +368,7 @@ def main() -> int:
     total_dt = time.time() - start
     print("\n================ cjcj-formal verification summary ================")
     for name, st, dt in summary:
-        print(f"  {st:<4}  {name:<18}  ({dt:.2f}s)")
+        print(f"  {st:<4}  {name:<38}  ({dt:.2f}s)")
     n_pass = sum(1 for _, s, _ in summary if s == "PASS")
     n_fail = sum(1 for _, s, _ in summary if s == "FAIL")
     n_skip = sum(1 for _, s, _ in summary if s == "SKIP")

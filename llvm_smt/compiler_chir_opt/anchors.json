@@ -1,0 +1,76 @@
+{
+  "suite": "llvm_smt/compiler_chir_opt",
+  "anchors": [
+    {
+      "case": "Proof 1: range analysis",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "func IndexTarget(r: ArenaInterval, length: UInt64): UInt32",
+        "func Rank(bits: UInt64): UInt64",
+        "func Bits(rank: UInt64): UInt64",
+        "func ArenaArith(kind: ExprKind): Bool",
+        "func ArenaArithmeticPoint("
+      ]
+    },
+    {
+      "case": "Proof 1: check elimination",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangePropagation.cj",
+      "symbols": [
+        "private static func ProvesNoOverflow(",
+        "CHIRFB_ANNOTATION_NEED_CHECK_ARRAY_BOUND",
+        "return num.sign == 0 || x.lo != 0 || y.lo > num.sign - 1 || y.hi < num.sign - 1"
+      ]
+    },
+    {
+      "case": "Proof 2: devirtualization",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "func Resolve(body: ChirBodyReader",
+        "private func NonOverridableTarget(",
+        "private func IsClosed(",
+        "private func ExactTarget("
+      ]
+    },
+    {
+      "case": "Proof 3: dead code elimination",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "symbols": [
+        "private func IsDead("
+      ]
+    },
+    {
+      "case": "Proof 3: unused results in CFG cleanup",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaCFGSimplify.cj",
+      "symbols": [
+        "private func ArenaDeadIfUnused("
+      ]
+    },
+    {
+      "case": "Proof 4: escape analysis",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "symbols": [
+        "private func Seed(): Unit",
+        "private func Read(result: ValId, base: ValId",
+        "private func Write(source: ValId, dest: ValId",
+        "private func Propagate(): Unit",
+        "private func Project(place: UInt64",
+        "public func IsNonCapturing("
+      ]
+    },
+    {
+      "case": "Proof 4: use of the result in codegen",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGModuleDeclarations.cj",
+      "symbols": [
+        "SetEscapeAttributes",
+        "IsNonCapturing("
+      ]
+    }
+  ]
+}

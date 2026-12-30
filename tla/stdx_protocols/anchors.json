@@ -1,0 +1,25 @@
+{
+  "suite": "tla/stdx_protocols",
+  "anchors": [
+    {"model": "HpackDynamicTable", "repo": "cangjie-stdx", "file": "src/stdx/net/http/hpack_header_table.cj",
+     "symbols": ["HeaderTable", "STATIC_TABLE", "insert", "get", "indexOf", "headerTableSize", "growRing", "reduceSizeTo", "ringMask", "insertedCnt", "evictedCnt", "maxSize"]},
+    {"model": "HpackDynamicTable", "repo": "cangjie-stdx", "file": "src/stdx/net/http/hpack_decoder.cj",
+     "symbols": ["Decoder", "decode", "parseLiteralAt", "setHeaderTableSizeLimit", "updateDynamicTableSize", "decodeStringAt", "decodeHuffmanRange", "isHuffmanPadding", "decodeIntAt", "isFirstByte"]},
+    {"model": "HpackDynamicTable", "repo": "cangjie-stdx", "file": "src/stdx/net/http/hpack_encoder.cj",
+     "symbols": ["Encoder", "encodeTo", "setHeaderTableSizeLimit", "receiveSettingsHeaderTableSize", "writeInt", "writeString", "pendingMinTableSize"]},
+    {"model": "HpackDynamicTable", "repo": "cangjie-stdx", "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+     "symbols": ["QuickHuffman", "buildTrie", "addChar", "addEOS", "addLeaf", "isEOS", "EOS_LSB", "EOS_LEN"]},
+    {"model": "HpackDynamicTable", "repo": "cangjie-stdx", "file": "src/stdx/net/http/hpack_utils.cj",
+     "symbols": ["fieldSize"]},
+    {"model": "HpackDynamicTable", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_server2_0.cj",
+     "symbols": ["storeLocalSettings", "writeFrames", "shutdown"]},
+    {"model": "WebSocketFrameState", "repo": "cangjie-stdx", "file": "src/stdx/net/http/websocket.cj",
+     "symbols": ["read", "updatePayloadLen", "readFramePayload", "validateTextFrameUtf8", "validateFramePayloadUtf8", "checkFragmentationState", "validateCloseFrame", "writeControlFrame", "writeDataFrames", "writeFrame", "writeCloseFrame", "closeConn", "failTheWebSocketConnection", "isSentCloseFrame", "fragmentInProgress", "inTextMessage"]},
+    {"model": "WebSocketFrameState", "repo": "cangjie-stdx", "file": "src/stdx/net/http/websocket_frame.cj",
+     "symbols": ["WebSocketFrame", "WebSocketFrameType", "toWebSocketFrameFromFirstTwoBytes", "toWebSocketFrameBytesExceptPayload"]},
+    {"model": "WebSocketFrameState", "repo": "cangjie-stdx", "file": "src/stdx/net/http/websocket_utf8.cj",
+     "symbols": ["Utf8Validator", "feed", "isComplete", "reset", "isValidUtf8Message"]},
+    {"model": "WebSocketFrameState", "repo": "cangjie-stdx", "file": "src/stdx/net/http/websocket_conn.cj",
+     "symbols": ["WebSocketConn", "WebSocketConn1", "readRaw", "writeRaw", "drainForClose"]}
+  ]
+}

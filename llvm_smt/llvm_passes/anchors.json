@@ -1,0 +1,63 @@
+{
+  "suite": "llvm_smt/llvm_passes",
+  "anchors": [
+    {
+      "case": "cj_barrier_fastpath_refinement",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+      "symbols": [
+        "constexpr uint64_t ZPointerFixedAddressShift = 16;",
+        "constexpr uint64_t EntrySize = 16;",
+        "Value *Bad = Builder.CreateAnd(TagPtr, Mask);",
+        "\"cj.load.address\"",
+        "B.CreateAnd(Prev, Mask, \"cj.store.bad\")",
+        "\"cj.store.colored\"",
+        "cmpTaggedPointer",
+        "storeBarrierFast"
+      ]
+    },
+    {
+      "case": "cj_struct_gc_bitmap",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+      "symbols": [
+        "BMInfo.BMStr[BaseOff / PtrSize] = '1';",
+        "assert(BaseOff % PtrSize == 0",
+        "Value |= (uint64_t)1 << I;",
+        "Value |= (uint64_t)1 << 63;",
+        "Value |= 1 << (I % 8);",
+        "insertNonArrayTypeGCInfo",
+        "insertArrayTypeGCInfo"
+      ]
+    },
+    {
+      "case": "cj_stackmap_location_encoding",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/StackMaps.cpp",
+      "symbols": [
+        "StackSlot.BaseOffset = MaxOffset;",
+        "uint32_t BitIdx = (MaxOffset - Offset) / SlotSize;",
+        "StackSlot.SlotBit[BitIdx / 64] |= ((uint64_t)1 << (BitIdx % 64));",
+        "RegInfo.RegBit |= 1u << Loc.Reg;",
+        "getMinBytesForInt(StackSlot.BaseOffset)",
+        "Base and Derived Ptrs should be paired!",
+        "parseStatepointOpers",
+        "parseAllocaOperand"
+      ]
+    },
+    {
+      "case": "cj_stack_pointer_live_roots",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+      "symbols": [
+        "computeStackLiveness",
+        "snapshotStatepointLiveness",
+        "filterGCPointer",
+        "canAlignStackPtrSlot",
+        "getAnySlotOffset",
+        "SlotByteOff + 8 > AccessByteOff;",
+        "MFI.setObjectAlignment(S.first, Align(8));"
+      ]
+    }
+  ]
+}

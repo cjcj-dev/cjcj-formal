@@ -1,0 +1,91 @@
+{
+  "repo": "stdx",
+  "models": {
+    "JsonParserState": [
+      {
+        "file": "src/stdx/encoding/json/json_value.cj",
+        "symbols": ["JsonValue", "fromStr", "parseString"]
+      },
+      {
+        "file": "src/stdx/encoding/json/native.cj",
+        "symbols": ["JsonParser", "skipWhiteSpace", "parseString", "parseJson", "parseNestedJsonKind", "parseJsonObject", "parseJsonArray", "parseJsonTrue", "parseJsonFalse", "parseJsonNull", "parseJsonRawString", "handleEscape", "getNextHexNum", "isHighSurrogate", "isLowSurrogate", "tryParseJsonIntFast", "parseJsonNumberSlow", "parseNumberSystem", "parseInteger", "parseDecimal", "parseExponent", "parseDigit", "isJsonFloatInfinite"],
+        "patterns": ["const MAX_JSON_PARSE_DEPTH\\s*=\\s*100\\b"]
+      },
+      {
+        "file": "src/stdx/encoding/json/json_object.cj",
+        "symbols": ["jsonValueToCompactString", "jsonArrayToFormattedString", "toJsonStringWithoutEscaping"]
+      },
+      {
+        "file": "src/stdx/encoding/json/write_buffer.cj",
+        "symbols": ["escapeLengths", "countJsonEscapeBytes", "quotedJsonString", "appendEscape", "checkJsonWriteDepth", "jsonWriteWithoutFormat", "jsonWriteArray", "jsonWriteObject"],
+        "patterns": ["const MAX_JSON_WRITE_DEPTH\\s*=\\s*100\\b"]
+      }
+    ],
+    "bfs_stdx_encoding_compress": [
+      {
+        "file": "src/stdx/encoding/base64/base64_string.cj",
+        "symbols": ["BASE64_ENCODE_CHARS", "buildBase64DecodeTable", "fromBase64", "toBase64", "fromBase64String", "toBase64String"],
+        "patterns": ["t1 & 0x0Fu8", "t2 & 0xC3u8"]
+      },
+      {
+        "file": "src/stdx/encoding/hex/hex_string.cj",
+        "symbols": ["HEX_ENCODE_CHARS_LOW", "HEX_WHITESPACE", "buildHexDecodeTable", "decodeHexBytes", "encode", "fromHexString", "toHexString", "haveHigh"]
+      }
+    ],
+    "TarArchiveState": [
+      {
+        "file": "src/stdx/compress/tar/tar_header_buffer.cj",
+        "symbols": ["FieldLocation", "TarHeaderBuffer", "SIZE", "CHECKSUM", "calaulateChecksum", "readChecksumAndValidate", "writeTo"],
+        "patterns": ["const TAR_BLOCK_SIZE\\s*=\\s*512\\b"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_header.cj",
+        "symbols": ["tryReadHeader", "tryReadCommonFields", "readMagic", "readVersion", "readUstarFields", "addPaxData"]
+      },
+      {
+        "file": "src/stdx/compress/tar/encode.cj",
+        "symbols": ["encodeChecksumTo", "CHECKSUM_REAL_MAX", "encodeOcatalTo"]
+      },
+      {
+        "file": "src/stdx/compress/tar/parse.cj",
+        "symbols": ["parseOctal", "parseNumeric"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_entry.cj",
+        "symbols": ["writeCommonFieldsWithoutNameChecksumLinkName", "writeTo", "writeDataTo", "PADDING"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_writer.cj",
+        "symbols": ["TarWriter", "write", "finish", "zeroBlock", "finished"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_reader.cj",
+        "symbols": ["tryGetNextEntry", "calculateDataBlockPadding", "validateDataBlockSize", "readDataBlock", "TarDataInputStream", "drainPreviousEntryData", "discardRemaining", "finishAndSkipPadding", "skipExactly", "PaxDataState", "readPaxData", "mergePaxGlobalData"]
+      },
+      {
+        "file": "src/stdx/compress/tar/extension_func.cj",
+        "symbols": ["isAllZero", "readExactly", "writeZeros"]
+      },
+      {
+        "file": "src/stdx/compress/tar/pax_tar_entry.cj",
+        "symbols": ["PaxExtensionTarEntry", "decimalDigitsCount", "addPaxData", "addPaxItem", "writeTo"]
+      },
+      {
+        "file": "src/stdx/compress/tar/gnu_tar_entry.cj",
+        "symbols": ["GnuExtensionTarEntry", "initializeHeader", "writeTo", "calculateDataBlockPadding"]
+      },
+      {
+        "file": "src/stdx/compress/tar/ustar_tar_entry.cj",
+        "symbols": ["writeNameUsePrefix", "writeTo"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_entry_format.cj",
+        "symbols": ["GNU_MAGIC", "GNU_VERSION", "USTAR_MAGIC", "USTAR_VERSION"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_entry_type.cj",
+        "symbols": ["fromFlag", "ExtendedHeader", "GnuLongName", "RegularFile"]
+      }
+    ]
+  }
+}

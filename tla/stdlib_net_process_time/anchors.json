@@ -1,0 +1,29 @@
+{
+  "suite": "tla/stdlib_net_process_time",
+  "anchors": [
+    {"model": "NetSocketLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/net/socket_holder.cj",
+     "symbols": ["SocketHolder", "InternalHolderState", "HolderState", "HOLDER_COUNTER_MASK", "HOLDER_CLOSING_BIT", "HOLDER_HAS_READER_MASK", "HOLDER_HAS_WRITER_MASK", "socketCreationLock", "useCounter", "state_", "startUsingSocket", "startReading", "startWriting", "ensureSocket", "tryCreate", "markCreated", "leaveRead", "leaveWrite", "leaveWithDelta", "tryClose", "doShutdown", "dispose", "doStealExclusive"]},
+    {"model": "NetSocketLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/net/socket_state.cj",
+     "symbols": ["SocketState", "NATIVE_STATE_MASK", "COUNTER_MASK", "STATE_CLOSING_CODE", "disposedOrShuttingDown", "nativeState", "Terminal", "JustAccepted"]},
+    {"model": "NetSocketLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/net/socket_impl_common.cj",
+     "symbols": ["SocketCommon", "accept", "connect", "connectImpl", "bind", "send", "receiveFrom", "read", "write", "markFailed"]},
+    {"model": "ProcessLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/process/sub_process.cj",
+     "symbols": ["SubProcess", "_waitReaped", "_waitExitCode", "_waitMutex", "_stdStreamMutex", "subProcessWait", "subProcessWaitOutput", "subProcessCloseStdStream", "getWaitExitCode", "pollSubProcessExit", "reapSubProcessAfterTimeout"]},
+    {"model": "ProcessLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/process/process.cj",
+     "symbols": ["terminate", "terminateAliveProcess", "_startTime", "PROCESS_STATUS_ALIVE", "PROCESS_STATUS_PID_REUSED"]},
+    {"model": "ProcessLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/process/process_stream.cj",
+     "symbols": ["PipeInputStream", "directRead", "closePipeHandle", "_fileHandle", "INVALID_HANDLE", "NullProcessStream"]},
+    {"model": "ProcessLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/process/native/process_ffi_unix.c",
+     "symbols": ["CJ_OS_WaitSubProcessExitNonBlocking", "CJ_OS_Terminate", "CJ_OS_FileRead", "CJ_OS_CloseFile", "WNOHANG"]},
+    {"model": "ProcessLifecycle", "repo": "stdlib", "file": "stdlib/libs/std/process/native/process_impl_linux.c",
+     "symbols": ["CJ_OS_GetProcessAliveStatus", "CJ_OS_GetStartTimeFromBoot"]},
+    {"model": "DateTimeBounds", "repo": "stdlib", "file": "stdlib/libs/std/time/date_time.cj",
+     "symbols": ["ofUnchecked", "addYears", "addMonths", "addDays", "addSeconds", "isSumOverflow", "checkSecAdd", "checkMul", "toYearAndSecond", "getDate", "getDayOfWeek", "daysSinceAD1", "daysAD1ToYear", "isLeapYear", "checkResultYear", "toSecondInYear"]},
+    {"model": "DateTimeBounds", "repo": "stdlib", "file": "stdlib/libs/std/time/constants.cj",
+     "symbols": ["MAX_YEAR", "MIN_YEAR", "DAYS_OF_MAX_TO_AD1", "SECS_OF_MIN_TO_AD1", "MAX_UTC_SECS", "MIN_UTC_SECS", "DAYS_BEFORE", "DAYS_OF_MONTH"]},
+    {"model": "DateTimeBounds", "repo": "stdlib", "file": "stdlib/libs/std/time/timezone.cj",
+     "symbols": ["lookup", "binarySearch", "lookupSeasonal", "transToSecOfYear"]},
+    {"model": "DateTimeBounds", "repo": "stdlib", "file": "stdlib/libs/std/time/mono_time.cj",
+     "symbols": ["MonoTime"]}
+  ]
+}

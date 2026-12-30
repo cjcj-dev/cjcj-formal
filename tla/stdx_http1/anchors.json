@@ -1,0 +1,19 @@
+{
+  "suite": "tla/stdx_http1",
+  "anchors": [
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_client1_1.cj",
+     "symbols": ["HttpEngine1", "ConnNode", "getConn", "tryGetConnFromPool", "waitForSlot", "createReservedConn", "returnConn", "closeConnInUse", "closeConn", "idleCount", "lifeState", "shouldClose", "sendRequestTimeout", "sendRequestBodyTimeout", "shouldSendBody", "getBodyProvider", "ResponseBodyProviderUtilConnectionClose"]},
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_server1_1.cj",
+     "symbols": ["HttpServer1", "HttpEngineConn1", "process", "keepAlive", "readRequest", "checkHeaderFields", "consumeRequest", "consumeRequestAndWriteResponse", "closeConn", "returnConn"]},
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_body.cj",
+     "symbols": ["BodyProviderConn", "HttpNormalBodyProvider", "HttpChunkedBodyProvider", "HttpExpectBodyProvider", "getRemainSize", "readChunkSize", "readNextChunkLine", "readTrailer", "connReturned", "eof"]},
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/buffered_conn.cj",
+     "symbols": ["BufferedConn", "BufferedReader", "remainingData", "readLine", "stripTerminator"]},
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/utils.cj",
+     "symbols": ["fromHexStr", "checkClAndTe", "checkTe", "parseHeaderField"]},
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/message_utils.cj",
+     "symbols": ["checkCl", "checkFirstClStr", "checkOtherClStr"]},
+    {"model": "Http1KeepAliveChunked", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_request.cj",
+     "symbols": ["isPersistent"]}
+  ]
+}

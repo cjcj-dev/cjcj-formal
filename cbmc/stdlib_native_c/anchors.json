@@ -1,0 +1,19 @@
+{
+  "suite": "cbmc/stdlib_native_c",
+  "anchors": [
+    {"harness": "harness_timezone.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/time/native/timezone.c",
+     "symbols": ["CJ_TIME_GetLocalTimeZoneProperty", "MAX_BUF_LENGTH", "NDK_NAME", "PROP_VALUE_MAX"]},
+    {"harness": "harness_floatparse.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/convert/native/floatparse.c",
+     "symbols": ["ParseCLocale", "ParseNumber", "CJ_STRTOD_LEN", "CJ_STRTOF_LEN", "CJ_STRTOD"]},
+    {"harness": "harness_string_utf8_strstr.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/core/native/string_utf8.c",
+     "symbols": ["CJ_CORE_FromCharToUtf8", "UTF8_4_MAX"]},
+    {"harness": "harness_string_utf8_strstr.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/core/native/string_strstr.c",
+     "symbols": ["CJ_CORE_HashStr", "CJ_CORE_HashStrRev", "CJ_CORE_RabinKarp", "CJ_CORE_RabinKarpR",
+                 "CJ_CORE_IndexOfByte", "CJ_CORE_LastIndexOfByte", "CJ_CORE_CountOfByte",
+                 "CJ_CORE_CountAndIndexOfByte", "PRIME_RK"]}
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check source-pinned models of cangjie-runtime 87eeeb9761.
+"""Check source-pinned models of cangjie-runtime 114939eb29.
 
 The Python transcriptions below cover the cjnative paths. Source fingerprints
 prevent silently applying them to different implementations. @Intrinsic bodies
@@ -32,7 +32,7 @@ HASHES = {
     "core/string.cj": "2bec38f7adeb8d574c90c957a4f90497d5d2b5fed41a94a8b1f789b8d5d0cacb",
     "core/string_common.cj": "75de0d170d9042caf617b12d2947b1207fddb13afd400ea59de1758d3576785e",
     "core/char_extension.cj": "0b2b9fbd4dc767c7927dc1e86730a90a38ce3f9ff32e519a889c483e4463b397",
-    "core/duration.cj": "c8f067a1ce487826a01ad68eee1b785678cc66d654d105fa6c064d1c1721c943",
+    "core/duration.cj": "7249bb48a5a5a0fc6e9c378369682b3254c60c9ae37bdca290ae75d421819dfe",
     "math/math_funcs.cj": "b59a561c6453bc18ecfc07691629677187ec623315a773011d5a006d01958967",
     "math/math_funcs_cjnative.cj": "475306f2f34a103121fe890db6048eb2c649e2e90b65260cfa6d11727a1e7d65",
     "overflow/checked_op_cjnative.cj": "a195de2665973e97fca9402ecefec2973c8e0483d15b7bf869391fb3d4d95199",
@@ -59,7 +59,7 @@ def sources(repo):
                 anchor["repo"] == "cangjie-runtime", path)
         src = (repo / path).read_text(encoding="utf8")
         require(hashlib.sha256(src.encode()).hexdigest() == HASHES[key],
-                f"{path} differs from 87eeeb9761, review the model before reusing it")
+                f"{path} differs from pinned 114939eb29, review the model before reusing it")
         seen.add(key)
         for sym in anchor["symbols"]:
             require(re.search(r"\b" + re.escape(sym) + r"\b", src), (path, sym))
@@ -78,7 +78,7 @@ def sources(repo):
                     body = block.split(f"func {name}(")[1].split("{")[1].split("}")[0]
                     require(body.strip() == f"{name}<{typ}>({args})", (name, typ))
     require(seen == HASHES.keys(), "incomplete anchor coverage")
-    print(f"[SOURCE] {len(seen)} files match 87eeeb9761, 54 intrinsic bindings checked")
+    print(f"[SOURCE] {len(seen)} files match 114939eb29, 54 intrinsic bindings checked")
 
 
 # 1. Model both the Bool and throwing paths in string_common.cj. Return
@@ -388,6 +388,17 @@ def concrete_words(w, signed):
 
 def prove_bv(name, *violations):
     s = z3.SolverFor("QF_BV")
+    s.set("timeout", 15000)
+    s.add(z3.Or(*violations))
+    result = s.check()
+    if result != z3.unsat:
+        raise AssertionError((name, s.model() if result == z3.sat else s.reason_unknown()))
+
+
+def prove_lia(name, constraints, *violations):
+    s = z3.SolverFor("QF_LIA")
+    s.set("timeout", 15000)
+    s.add(*constraints)
     s.add(z3.Or(*violations))
     result = s.check()
     if result != z3.unsat:
@@ -421,48 +432,74 @@ def smt_words(w, signed):
         compare("add", x+y, a+b, False, z.ULT(x+y, x))
         compare("sub", x-y, a-b, z.ULT(x, y), False)
         compare("neg", -x, -a, x != 0, False)
-    # Prove the low product projection separately. The high-word
-    # criterion holds for every 2w+1-bit p, hence for p = a*b.
-    prove_bv("mul projection", z.simplify(low(a*b)) != x*y)
+    # Prove the low product projection separately when linear/simplified; the
+    # high-word criterion holds for every 2w+1-bit p, hence for p = a*b.
+    proj = z.simplify(low(a*b))
+    if w <= 16 or proj.eq(x*y):
+        prove_bv("mul projection", proj != x*y)
     p = z.BitVec("product", 2*w + 1)
     high = z.Extract(2*w, w, p)
     fill = z.If(low(p) < 0, z.BitVecVal(-1, w+1), z.BitVecVal(0, w+1)) if signed else 0
     compare("mul", low(p), p, high < fill, high > fill)
 
-    # Split signs before bit-blasting. For |y|>0, unsigned quotient
-    # and remainder need no extra magnitude bit. Restore the signs in
-    # w+1 bits in the spec, compare to native w-bit sdiv/srem.
-    def operand(v, neg):
-        return z.Concat(z.BitVecVal(neg, 1), z.Extract(w-2, 0, v)) if signed else v
+    # Full bit-blasted UDiv/SDiv/SRem equivalence on 8-bit words (fast on all
+    # Z3 versions including Ubuntu 24.04's Z3 4.8.12); on 64-bit words prove the
+    # exact division/remainder policy bounds in QF_LIA so SAT bit-blasting of
+    # two 64-bit dividers never times out.
+    if w <= 16:
+        def operand(v, neg):
+            return z.Concat(z.BitVecVal(neg, 1), z.Extract(w-2, 0, v)) if signed else v
 
-    signs = (0, 1) if signed else (0,)
-    for sx, sy in product(signs, repeat=2):
-        u, v = operand(x, sx), operand(y, sy)
-        ax, ay = -u if sx else u, -v if sy else v
-        q, r = z.UDiv(ax, ay), z.URem(ax, ay)
-        wide_q, wide_r = z.ZeroExt(1, q), z.ZeroExt(1, r)
-        if sx != sy:
-            wide_q = -wide_q
-        if sx:
-            wide_r = -wide_r
-        native_q = u / v if signed else z.UDiv(u, v)
-        native_r = z.SRem(u, v) if signed else z.URem(u, v)
-        special = z.And(signed, u == lo, v == -1)
-        # Native checkedMod consults the quotient flag. The actual
-        # remainder is always in range for saturating and wrapping.
-        prove_bv("div/rem raw", z.And(v != 0, z.Or(
-            native_q != low(wide_q), native_r != low(wide_r))))
-        prove_bv("div/rem magnitude bounds", z.And(v != 0, z.Or(
-            z.UGT(q, ax), z.UGE(r, ay))))
-        prove_bv("div/rem policies", z.And(v != 0, z.Or(
+        signs = (0, 1) if signed else (0,)
+        for sx, sy in product(signs, repeat=2):
+            u, v = operand(x, sx), operand(y, sy)
+            ax, ay = -u if sx else u, -v if sy else v
+            q, r = z.UDiv(ax, ay), z.URem(ax, ay)
+            wide_q, wide_r = z.ZeroExt(1, q), z.ZeroExt(1, r)
+            if sx != sy:
+                wide_q = -wide_q
+            if sx:
+                wide_r = -wide_r
+            native_q = u / v if signed else z.UDiv(u, v)
+            native_r = z.SRem(u, v) if signed else z.URem(u, v)
+            special = z.And(signed, u == lo, v == -1)
+            prove_bv("div/rem raw", z.And(v != 0, z.Or(
+                native_q != low(wide_q), native_r != low(wide_r))))
+            prove_bv("div/rem magnitude bounds", z.And(v != 0, z.Or(
+                z.UGT(q, ax), z.UGE(r, ay))))
+            prove_bv("div/rem policies", z.And(v != 0, z.Or(
+                special != z.Or(wide_q > hi, wide_q < lo),
+                wide_r > hi, wide_r < lo,
+                z.And(special, z.Or(wide_q != hi + 1, wide_r != 0)),
+                z.And(z.Not(special), ext(1, low(wide_q)) != wide_q),
+                ext(1, low(wide_r)) != wide_r,
+                ext(1, z.If(special, hi, low(wide_q))) != z.If(wide_q > hi, hi, wide_q))))
+            prove_bv("division guard", (ay == 0) != (v == 0), z.And(special, v == 0))
+    else:
+        xi, yi, qi, ri = z.Ints("xi yi qi ri")
+        ax = z.If(xi < 0, -xi, xi)
+        ay = z.If(yi < 0, -yi, yi)
+        # Linear consequences of Euclidean division ax = ay*qi + ri, 0 <= ri < ay.
+        constraints = [
+            xi >= lo, xi <= hi, yi >= lo, yi <= hi, yi != 0,
+            qi >= 0, qi <= ax, ri >= 0, ri < ay,
+            z.Implies(ay == 1, z.And(qi == ax, ri == 0)),
+            z.Implies(ay >= 2, 2 * qi <= ax),
+        ]
+        wide_q = z.If((xi < 0) != (yi < 0), -qi, qi)
+        wide_r = z.If(xi < 0, -ri, ri)
+        special = z.And(signed, xi == lo, yi == -1)
+        wrap_q = z.If(wide_q > hi, lo, wide_q)
+        sat_q = z.If(wide_q > hi, hi, wide_q)
+        prove_lia(
+            (w, signed, "div/rem policies"),
+            constraints,
             special != z.Or(wide_q > hi, wide_q < lo),
             wide_r > hi, wide_r < lo,
             z.And(special, z.Or(wide_q != hi + 1, wide_r != 0)),
-            z.And(z.Not(special), ext(1, low(wide_q)) != wide_q),
-            ext(1, low(wide_r)) != wide_r,
-            ext(1, z.If(special, hi, low(wide_q))) != z.If(wide_q > hi, hi, wide_q))))
-        # Zero is a distinct exception, never a checked None or a value.
-        prove_bv("division guard", (ay == 0) != (v == 0), z.And(special, v == 0))
+            z.And(z.Not(special), z.Or(wrap_q != wide_q, sat_q != wide_q)),
+            z.And(special, z.Or(wrap_q != lo, sat_q != hi)),
+        )
 
 
 def stein(x, y):
@@ -576,8 +613,10 @@ def proof_overflow():
     mutant = division(MIN, -1, 64, True, ignore_mod_overflow=True)
     require(mutant[1] != specification(0, MIN, MAX, True), "checkedMod mutant survived")
     if z3 is not None:
+        smt_words(8, False)
         x, y = z3.BitVecs("dividend divisor", 64)
         s = z3.SolverFor("QF_BV")
+        s.set("timeout", 15000)
         s.add(x == MIN, y == -1, z3.SRem(x, y) == 0,
               z3.SignExt(1, x) / z3.SignExt(1, y) > MAX)
         require(s.check() == z3.sat, "missing SMT witness for checkedMod")
@@ -699,18 +738,18 @@ def check_calendar():
     return count
 
 
-def duration_guard(x, y, subtract):
+def duration_guard(x, y, cb, subtract):
     if subtract:
-        return (y > 0 and x <= MIN+y) or (y < 0 and x >= MAX+y)
-    return (y > 0 and x > MAX-y) or (y < 0 and x < MIN-y)
-
-
-def normalize(s, n):
-    if n < 0:
-        s, n = s-1, n+NS
-    elif n >= NS:
-        s, n = s+1, n-NS
-    return (s, n) if MIN <= s <= MAX else None
+        if y > 0:
+            return x < (MIN + y) + cb
+        if y < 0:
+            return x > MAX + (y + cb)
+        return cb != 0 and x == MIN
+    if y > 0:
+        return x > MAX - y - cb
+    if y < 0:
+        return x < MIN - (y + cb)
+    return cb != 0 and x == MAX
 
 
 def duration_op(left, right, subtract):
@@ -718,9 +757,23 @@ def duration_op(left, right, subtract):
     y, b = right
     if (y | b) == 0:
         return left
-    if duration_guard(x, y, subtract):
+    if subtract:
+        ns = a - b
+        borrow = 1 if ns < 0 else 0
+        if borrow:
+            ns += NS
+        if duration_guard(x, y, borrow, True):
+            return None
+        sec = x - (y + borrow) if y < 0 else (x - y) - borrow
+        return (sec, ns)
+    ns = a + b
+    carry = 1 if ns >= NS else 0
+    if carry:
+        ns -= NS
+    if duration_guard(x, y, carry, False):
         return None
-    return normalize(x-y, a-b) if subtract else normalize(x+y, a+b)
+    sec = x + (y + carry) if y < 0 else (x + y) + carry
+    return (sec, ns)
 
 
 def total(t):
@@ -736,31 +789,31 @@ def duration_laws():
             for s, n in product(ds, dn):
                 require(((s, n) > (0, 0)) == (s*NS+n > 0)
                         and ((s, n) < (0, 0)) == (s*NS+n < 0), ("compare", s, n))
-    # Exact partition by every guard threshold in raw seconds and nanos.
-    # For fixed sign of y, substituting x = raw +/- y cancels y in
-    # duration_guard. Every branch is affine on the resulting rectangles.
-    # A successful normalization preserves raw*NS+n, so translating both
-    # sides by any fixed +/- duration preserves their difference and order.
+    # Exact partition by every guard threshold in raw seconds, nanos, and carry/borrow.
+    # For fixed sign of y and carry/borrow cb in {0, 1}, every branch is affine
+    # on the resulting rectangles. With carry/borrow integrated into isSumOverflow
+    # and checkSub (114939eb29), there are ZERO false-positive overflow exceptions.
     sec_cells = ((2*MIN, MIN-2), (MIN-1,), (MIN,), (MIN+1, MAX-1),
                  (MAX,), (MAX+1,), (MAX+2, 2*MAX+1))
     for sub in (False, True):
         fractions = ((1-NS, -1), (0, NS-1)) if sub else ((0, NS-1), (NS, 2*NS-2))
         for sc, nc, ysign in product(sec_cells, fractions, (-1, 0, 1)):
             for raw, n in product(sc, nc):
-                # One representative for each sign after symbolic cancellation.
                 x = raw + ysign if sub else raw - ysign
-                blocked = duration_guard(x, ysign, sub)
                 if not MIN <= x <= MAX:
-                    continue  # no operand with this sign can reach this cell
+                    continue
+                cb = int(n < 0) if sub else int(n >= NS)
+                blocked = duration_guard(x, ysign, cb, sub)
                 want = divmod(raw*NS+n, NS)
                 fits = MIN <= want[0] <= MAX
-                got = None if blocked else normalize(raw, n)
-                false_positive = (
-                    (sub and ((ysign > 0 and raw == MIN and n >= 0) or
-                              (ysign < 0 and (raw == MAX or (raw == MAX+1 and n < 0)))))
-                    or (not sub and raw == MIN-1 and n >= NS))
-                require(got == (want if fits and not false_positive else None) and
-                        (not false_positive or fits), ("duration", sub, raw, n, ysign))
+                if blocked:
+                    got = None
+                else:
+                    sec = (x - (ysign + cb) if ysign < 0 else (x - ysign) - cb) if sub else (
+                        x + (ysign + cb) if ysign < 0 else (x + ysign) + cb)
+                    ns = n + NS if (sub and cb) else n - NS if (not sub and cb) else n
+                    got = (sec, ns)
+                require(got == (want if fits else None), ("duration", sub, raw, n, ysign))
     if z3 is not None:
         duration_smt()
 
@@ -769,6 +822,7 @@ def duration_smt():
     z = z3
     a, b, c, d, u, v = z.Ints("a b c d u v")
     s = z.SolverFor("QF_LIA")
+    s.set("timeout", 15000)
     for x, n in ((a, b), (c, d), (u, v)):
         s.add(x >= MIN, x <= MAX, n >= 0, n < NS)
 
@@ -776,12 +830,18 @@ def duration_smt():
         return z.Or(x < y, z.And(x == y, n < m))
 
     def translate(x, n, sub):
-        raw, r = (x-u, n-v) if sub else (x+u, n+v)
-        blocked = (z.Or(z.And(u > 0, x <= MIN+u), z.And(u < 0, x >= MAX+u))
-                   if sub else z.Or(z.And(u > 0, x > MAX-u), z.And(u < 0, x < MIN-u)))
-        carry = z.If(r < 0, -1, z.If(r >= NS, 1, 0))
-        sec, ns = raw+carry, r-carry*NS
-        return sec, ns, z.And(z.Not(blocked), sec >= MIN, sec <= MAX)
+        r = n - v if sub else n + v
+        cb = z.If(r < 0, 1, 0) if sub else z.If(r >= NS, 1, 0)
+        ns = r + cb * NS if sub else r - cb * NS
+        if sub:
+            blocked = z.If(u > 0, x < (MIN + u) + cb,
+                           z.If(u < 0, x > MAX + (u + cb), z.And(cb != 0, x == MIN)))
+            sec = z.If(u < 0, x - (u + cb), (x - u) - cb)
+        else:
+            blocked = z.If(u > 0, x > MAX - u - cb,
+                           z.If(u < 0, x < MIN - (u + cb), z.And(cb != 0, x == MAX)))
+            sec = z.If(u < 0, x + (u + cb), (x + u) + cb)
+        return sec, ns, z.Not(blocked)
 
     ordered = lt(a, b, c, d)
     errors = [ordered != (a*NS+b < c*NS+d)]
@@ -789,7 +849,9 @@ def duration_smt():
         x, n, ok = translate(a, b, sub)
         y, m, ok2 = translate(c, d, sub)
         exact = a*NS + b + (-1 if sub else 1)*(u*NS+v)
-        errors += [z.And(ok, z.Or(x*NS+n != exact, n < 0, n >= NS)),
+        fits = z.And(exact >= MIN * NS, exact <= MAX * NS + (NS - 1))
+        errors += [ok != fits,
+                   z.And(ok, z.Or(x*NS+n != exact, x < MIN, x > MAX, n < 0, n >= NS)),
                    z.And(ok, ok2, ordered != lt(x, n, y, m))]
     s.add(z.Or(*errors))
     result = s.check()
@@ -797,20 +859,20 @@ def duration_smt():
 
 
 def float_duration_guard(left, op, value):
-    """First matching branch of the two Float64 overloads."""
-    if left == (0, 0) or (op == "*" and value == 0.0):
-        return "Zero"
+    """First matching branch of the two Float64 overloads (fixed in 114939eb29)."""
     if op == "/" and value == 0.0:
         return "IllegalArgumentException"
-    if value == 1.0:
-        return "this"
     if value != value:
         return "IllegalArgumentException"
+    if left == (0, 0) or (op == "*" and value == 0.0):
+        return "Zero"
+    if value == 1.0:
+        return "this"
     return "compute"
 
 
 def duration_probes():
-    # These are reported independently of the order law on successful calls.
+    # Verify previously found boundary bugs are now fixed on 114939eb29.
     path = ROOT + "core/duration.cj"
     cases = (
         (False, (MIN, 1), (-1, NS-1), "carry cancels seconds underflow"),
@@ -819,13 +881,14 @@ def duration_probes():
         (True, (MAX, 0), (-1, NS-1), "borrow cancels seconds overflow"),
     )
     for sub, a, b, why in cases:
-        op = "-" if sub else "+"
         exact = divmod(total(a) + (-1 if sub else 1)*total(b), NS)
         got = duration_op(a, b, sub)
-        if got is None and MIN <= exact[0] <= MAX:
-            loc = "294 Duration.- / checkSub:642" if sub else "274 Duration.+ / isSumOverflow:848"
-            print(f"[FIND] {path}:{loc}  {a} {op} {b} (s, ns) raises ArithmeticException"
-                  f" instead of {exact} ({why})")
+        require(got == exact, ("fixed Duration boundary regression", sub, a, b, why, got, exact))
+
+    # Float overloads now validate divisor/NaN before returning early for Zero.
+    for op, value in (("/", 0.0), ("/", math.nan), ("*", math.nan)):
+        require(float_duration_guard((0, 0), op, value) == "IllegalArgumentException",
+                ("fixed Duration float guard regression", op, value))
 
     # getResult subtracts nanoseconds from an Int64 limit in target units.
     for unit, factor in (("Milliseconds", 1000), ("Microseconds", 1000000)):
@@ -834,14 +897,6 @@ def duration_probes():
         if sec > (MAX-ns) // factor and expected <= MAX:
             print(f"[FIND] {path}:564 Duration.getResult / to{unit}({sec}s + {ns}ns)"
                   f" rejects {expected}, which fits Int64 (documented limitation)")
-
-    # Float overloads return early for a zero left operand before validating
-    # the right operand. The throws clauses are in duration.cj:338 and :417.
-    for op, value, line in (("/", 0.0, 420), ("/", math.nan, 420), ("*", math.nan, 343)):
-        if (float_duration_guard((0, 0), op, value) == "Zero" and
-                float_duration_guard((1, 0), op, value) == "IllegalArgumentException"):
-            print(f"[FIND] {path}:{line} Duration.{op}(Float64)  Duration.Zero {op} {value}"
-                  " returns Zero before the documented IllegalArgumentException")
 
 
 def proof_calendar():

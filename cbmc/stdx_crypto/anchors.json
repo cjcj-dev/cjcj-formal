@@ -1,0 +1,21 @@
+{
+  "suite": "cbmc/stdx_crypto",
+  "anchors": [
+    {"harness": "harness_digest_wasm.c", "repo": "cangjie-stdx",
+     "file": "src/stdx/crypto/digest/native/digest_wasm.c",
+     "symbols": ["Append64", "Pad64", "FinishBig64", "Md5Compress", "Sha1Compress", "Sha256Compress", "Sha512Compress",
+                 "Sm3Compress", "Sha512Append", "Sha512FinishWith", "StartDigest", "AppendDigest", "FinishDigest",
+                 "SetHmacKey", "DYN_EVP_get_digestbyname", "DYN_EVP_DigestInit_ex", "DYN_EVP_DigestUpdate",
+                 "DYN_EVP_DigestFinal_ex", "DYN_HMAC_Init_ex", "DYN_HMAC_Update", "DYN_HMAC_Final"]},
+    {"harness": "harness_crypto_keys.c", "repo": "cangjie-stdx", "file": "src/stdx/crypto/keys/native/keys.c",
+     "symbols": ["DYN_CJ_KEYS_OAEPSetting", "DYN_CjPemPasswordCb", "InitBioWithPem", "DecryptKeyImpl",
+                 "DecodePrivateKey", "DecryptKey", "LoadEncryptedKey", "IsEncryptedPkcs8", "IsEncryptedPkcs8Key",
+                 "LoadPrivateKey", "EncryptPrivateKeyImpl", "EncryptPrivateKey", "WipePrivateKeyData",
+                 "DYN_CJX509EncryptPrivateKey", "DYN_CJX509DescribePrivateKey", "CJX509DecryptPrivateKey",
+                 "DYN_CJX509CheckPrivateKey", "CJX509DescribePublicKey", "CJX509DescribeDHParameters"]},
+    {"harness": "harness_crypto_keys.c", "repo": "cangjie-stdx", "file": "src/stdx/native_memory.h",
+     "symbols": ["StdXCopyBytes", "StdXClearSecret"]},
+    {"harness": "harness_x509_certs.c", "repo": "cangjie-stdx",
+     "file": "src/stdx/crypto/x509/native/x509_keys_certs.c", "symbols": ["DYN_CJCheckKeyType"]}
+  ]
+}

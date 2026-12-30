@@ -1,0 +1,56 @@
+{
+  "suite": "tla/tools_lsp_lint_fmt",
+  "repo": "tools",
+  "anchors": [
+    {
+      "model": "LspDocumentSync",
+      "file": "packages/lsp/protocol/src/Documents.cj",
+      "symbols": ["ProtocolPosition", "ProtocolOffset", "ProtocolPositionAt", "TextChange", "DocumentSnapshot", "DocumentStore", "Open", "Change", "Close"],
+      "patterns": ["version <= previous\\.version", "units \\+ width > position\\.character", "begin > end", "return Open\\(uri, version, text\\)"]
+    },
+    {
+      "model": "LspDocumentSync",
+      "file": "packages/lsp/src/Documents.cj",
+      "symbols": ["ParsedDocument", "DocumentSnapshot", "AddSource", "ParseTopLevel"]
+    },
+    {
+      "model": "LspDocumentSync",
+      "file": "packages/lsp/src/Semantics.cj",
+      "symbols": ["SemanticDocument", "snapshot", "cancelled", "indexedLines", "protocolPoint", "ProtocolPositionAt"]
+    },
+    {
+      "model": "LspDocumentSync",
+      "file": "packages/lsp/server/src/main.cj",
+      "symbols": ["receive", "schedule", "diagnosticsMessage", "publishAnalysis", "send", "response", "SemanticSnapshot"],
+      "patterns": ["documents\\.Change\\(", "method == \"\\$/cancelRequest\"\\) \\{ return \\}", "send\\(diagnosticsMessage\\(uri, old\\.version, \\[\\]\\)\\)", "publish\\(snapshot\\.uri, snapshot\\.version, items\\.toArray\\(\\)\\)"]
+    },
+    {
+      "model": "LspDocumentSync",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "symbols": ["AnalysisWorker", "submit", "request", "deferred", "activeRequest", "cancelled", "process", "commit", "respond", "stop"],
+      "patterns": ["generation\\+\\+", "pending = Some\\(next\\)", "stopping \\|\\| ticket != generation", "version != ticket", "pendingId, stopping, ticket != generation", "send\\(message\\)"]
+    },
+    {
+      "model": "cjcov",
+      "file": "packages/cjcov/src/core/parsecov.cj",
+      "symbols": ["GcovData", "CoverageData", "coverage", "processGcovBody", "processGcovBranch", "mergeAllGcovData", "mergeGcovData", "mergeBranchData"],
+      "patterns": ["newLine\\.contains\\(\"@Test\"\\)", "gcovData\\.covered\\.add\\(lineno\\)", "newUncovered\\.remove\\(uncovered\\)", "newData\\[key\\] = newData\\[key\\] \\+ value"]
+    },
+    {
+      "model": "cjcov",
+      "file": "packages/cjcov/src/core/genreports.cj",
+      "symbols": ["getSourceRow", "replaceSourcePage", "genJsonReport", "hitLines"],
+      "patterns": ["var count = 1", "getSourceRow\\(count,", "cData\\.covered\\.contains\\(lineno\\)"]
+    },
+    {
+      "model": "cjcov",
+      "file": "packages/cjcov/src/util/common.cj",
+      "symbols": ["getFileLines", "trimAscii"]
+    },
+    {
+      "model": "cjcov",
+      "file": "packages/cjcov/src/core/json.cj",
+      "symbols": ["FileJson", "totalLines", "hitLines", "serialize"]
+    }
+  ]
+}

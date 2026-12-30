@@ -1,0 +1,100 @@
+{
+  "suite": "llvm_smt/compiler_sema_deep",
+  "anchors": [
+    {
+      "case": "proof1_generic_variance",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func IsSubtype(",
+        "private func ComputeSubtype(leaf: Ty, root: Ty, implicitBoxed: Bool, allowOptionBox: Bool,",
+        "public func IsFuncSubtype(leaf: Ty, root: Ty,",
+        "let noCast = leftFunc.noCast || rightFunc.noCast",
+        "return IsSubtype(leftFunc.retTy, rightFunc.retTy, implicitBoxed: noCast,",
+        "!IsSubtype(root.paramTys[idx], leaf.paramTys[idx], implicitBoxed: noCast,",
+        "private func isArraySubtype(leaf: Ty, root: Ty): Bool {",
+        "return leftArray.dims == rightArray.dims && !leftArray.typeArgs.isEmpty() &&",
+        "IsTyEqual(leftArray.typeArgs[0], rightArray.typeArgs[0])",
+        "private func isVArraySubtype(leaf: Ty, root: Ty): Bool {",
+        "} else if (!SameTy(rootArg, leafArg) && !IsPlaceholderEqual(rootArg, leafArg)) {",
+        "CountOptionNestedLevel(leaf) < CountOptionNestedLevel(root)) {"
+      ]
+    },
+    {
+      "case": "proof2_diamond_resolution",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "public func UpdateInheritedMemberIfNeeded(",
+        "parent.shouldBeImplemented || child.shouldBeImplemented || (parentDefault && childDefault)",
+        "!IsRelationExtend(child) && parentDefault && HasDefaultImpl(childDecl)",
+        "var replaceParent = parentDecl.TestAttr(Attribute.ABSTRACT) || !childDecl.TestAttr(Attribute.ABSTRACT)",
+        "entry.signature.hasInheritedDefault = inheritedInterfaces && (parentDefault || childDefault)",
+        "entry.signature.shouldBeImplemented = conflict",
+        "private func DiagnoseForUnimplementedInterfaces(",
+        "} else if (member.shouldBeImplemented) {",
+        "DiagKindRefactor.sema_interface_member_must_be_implemented",
+        "DiagKindRefactor.sema_cannot_override",
+        "RemoveAbstractMembers(interfaceMembers)"
+      ]
+    },
+    {
+      "case": "proof2_extend_relation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func IsExtendInheritRelation(r: ExtendDecl, l: ExtendDecl): (Bool, Bool) {",
+        "if (isRSuper || IsSubtype(rTy, lTy)) {"
+      ]
+    },
+    {
+      "case": "proof3_definite_assignment",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "symbols": [
+        "private func CheckReachableInitInExpr(expr: Expr): Bool {",
+        "private func CheckInitInExprImpl(expr: Expr): Bool {",
+        "left.definite[i] && right.definite[i]",
+        "var mayThrow = expr.astKind == ASTKind.CALL_EXPR ||",
+        "if (mayThrow) { RecordFlowExit(expr, exceptional: true, terminates: false) }",
+        "case ASTKind.RANGE_EXPR =>",
+        "private func CheckInitInTryExpr(tryExpr: TryExpr): Bool {",
+        "var exceptional = InitFlowState(false)",
+        "exceptional = MergeFlow(exceptional, exit.state)",
+        "input.IsDefinite(i) || (output.IsDefinite(i) && !entry.IsDefinite(i))",
+        "RestoreFlow(if (condition.onFalse.reachable) { MergeFlow(outgoing, backedge) } else { outgoing })",
+        "RestoreFlow(MergeFlow(breaks, condition.onFalse))",
+        "RestoreFlow(MergeFlow(MergeFlow(breaks, backedge), guard.onFalse))"
+      ]
+    },
+    {
+      "case": "proof3_find_range_desugar",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/RangeExpr.cj",
+      "symbols": [
+        "public func DesugarRangeExpr(typeManager: TypeManager, expr: RangeExpr): Unit {",
+        "expr.desugarExpr = callExpr"
+      ]
+    },
+    {
+      "case": "proof4_match_exhaustiveness",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "symbols": [
+        "public func IsCoveredBy(typeManager: TypeManager, other: PatternCtor): Bool {",
+        "return otherCtor.IsCoveredBy(typeManager, ctor) ||",
+        "(otherCtor.kind == PatternCtorKind.WILDCARD && AllWildcard())",
+        "public func FindWitnesses(vec: PatternStack): ArrayList<PatternStack> {",
+        "if (matrix.HasSingleRowAndAllWildcard()) {",
+        "private static func SplitWildcard(typeManager: TypeManager, ty: Ty, matrix: PatternMatrix,",
+        "ctors.add(PatternCtor.NonExhaustiveEnum())",
+        "private func FindWitnessesForWildcard(vec: PatternStack): ArrayList<PatternStack> {",
+        "private func FindWitnessesForExpandedOr(vecs: ArrayList<PatternStack>): ArrayList<PatternStack> {",
+        "if (let None <- mc.patternGuard) {",
+        "checker.AddWitnesses(witnesses)",
+        "mc.EnableAttr(Attribute.UNREACHABLE)",
+        "BasicDiagKindRefactor.sema_nonexhuastive_patterns"
+      ]
+    }
+  ]
+}

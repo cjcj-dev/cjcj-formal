@@ -1,0 +1,64 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "SortInvariant",
+      "file": "stdlib/libs/std/sort/sort.cj",
+      "symbols": ["sort", "stableSortArray", "unstableSortArray"]
+    },
+    {
+      "model": "SortInvariant",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": ["binaryInsertionSort", "binaryQueryGT", "insertPoint", "getSequenceLength", "moveEqualPrefixAfterDescendingRun", "countDescendingRun", "heapify", "heapSort"],
+      "patterns": ["if \\(point < unsafe \\{ this\\.getUnchecked\\(m\\) \\}\\)"]
+    },
+    {
+      "model": "SortInvariant",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "symbols": ["timSort", "shortSort", "maybeMerge", "timSortLog2Ceil", "mergeFromLeft", "mergeFromRight"]
+    },
+    {
+      "model": "bfs_stdlib_regex_sort",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "symbols": ["introSort", "heapSort"]
+    },
+    {
+      "model": "bfs_stdlib_regex_sort",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "symbols": ["Utf8CaseBuffer", "pushCodePoint", "isRuneInRange", "isLetter", "isNumber", "isLowerCase", "isUpperCase", "isTitleCase", "isWhiteSpace", "WHITE_SPACE", "CASE_RANGES", "SPECIAL_CASE_RANGES", "findCaseRange", "findRune", "findRuneWithOption", "caseChangeForLetterI", "emitCased", "isNeedChange", "getUInt32ArrWithOption"],
+      "patterns": ["CaseRange\\(0x0130, 0x0130, 0, SPECIAL_UNICODE, 0\\)"]
+    },
+    {
+      "model": "bfs_stdlib_regex_sort",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "symbols": ["fromUtf8", "writeUtf8Unchecked"]
+    },
+    {
+      "model": "bfs_stdlib_regex_sort",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "symbols": ["checkUtf8Of2Bytes", "checkUtf8Of3Bytes", "checkUtf8Of4Bytes"]
+    },
+    {
+      "model": "RegexMatcher",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "symbols": ["BytePattern", "wordByte", "next", "count", "FindIterator", "findAt", "findGroups", "findAll", "nextMatchOffset", "nextCodePoint", "allCount"],
+      "patterns": ["while \\(cursor <= end\\)", "if \\(rc <= 64\\)"]
+    },
+    {
+      "model": "RegexMatcher",
+      "file": "stdlib/libs/std/regex/matcher.cj",
+      "symbols": ["Matcher", "setRegion", "find", "checkBounds", "allCount"],
+      "patterns": ["pos\\.start < begin \\|\\| pos\\.end > end"]
+    },
+    {
+      "model": "RegexMatcher",
+      "file": "stdlib/libs/std/regex/match_data.cj",
+      "symbols": ["MatchData", "Position", "UNCAPTURED_GROUP_INDEX", "matchPosition", "groupCount"]
+    },
+    {
+      "model": "RegexMatcher",
+      "file": "stdlib/libs/std/regex/native/regex_match.c",
+      "symbols": ["CJ_REGEX_MatchGroups", "NextMatchOffset", "CJ_REGEX_MatchBatch", "CJ_REGEX_Count", "PCRE2_UNSET"]
+    }
+  ]
+}

@@ -114,17 +114,24 @@ jobs:
             llvm/lib/IR/CJStructTypeGCInfo.cpp
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
 
-      - name: Install OpenJDK, CBMC, GCC, Clang, LLVM tools & Z3
+      - name: Install OpenJDK, CBMC 6.6.0, GCC, Clang, LLVM tools & Z3
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             openjdk-17-jre-headless \
-            cbmc \
             gcc \
             clang \
             llvm \
             curl \
             python3-z3
+          if curl -fsSL \
+            "https://github.com/diffblue/cbmc/releases/download/cbmc-6.6.0/ubuntu-24.04-cbmc-6.6.0-Linux.deb" \
+            -o /tmp/cbmc-6.6.0.deb; then
+            sudo dpkg -i /tmp/cbmc-6.6.0.deb || sudo apt-get install -f -y --no-install-recommends
+            rm -f /tmp/cbmc-6.6.0.deb
+          else
+            sudo apt-get install -y --no-install-recommends cbmc
+          fi
 
       - name: Install TLA+ TLC (tla2tools.jar)
         run: |

@@ -6,52 +6,53 @@
 
 通过 [scripts/coverage_report.py](scripts/coverage_report.py) 自动统计并以 `--min-rt-pkg-pct 100 --min-compiler-pkg-pct 100` 作为 CI 硬门禁：
 
-- **TLA+ 并发与状态机规约**：`39` 个（配 `17` 个零依赖 Python 穷举 BFS 验证器 + 真实 `tlc2.TLC` 全量校验）
-- **CBMC 源码直连验证桩**：`10` 个（`cbmc/harnesses/` 5 个 + `cbmc/ext/` 5 个，均跑通 GCC/Clang ASan+UBSan 与真实 CBMC）
-- **LLVM IR 与位向量 SMT 证明**：`12` 个 `.ll` 变换用例（`llvm_smt/cases/` 4 个 + `llvm_smt/ext/` 4 个 + `llvm_smt/compiler_sema_chir/` 2 个 + `llvm_smt/compiler_codegen_wasm/` 2 个，均支持 `z3`、纯 Python 精确位向量求解器与 `alive-tv`）
-- **跨仓源码锚点**：`22` 份 `anchors.json`，共 `198` 条文件锚点、校验 `1,138` 个关键源码符号
-- **`cjcj-runtime` 核心包覆盖**：**`14/14`（100.0%）**（覆盖全部 14 个 runtime 包，直接锚定 62/139 个生产源文件、602 个关键符号）
-- **`cjcj` 编译器核心包覆盖**：**`17/17`（100.0%）**（全部 17 个核心编译管线包均有深度 TLA+ / SMT 形式化模型，直接锚定 56/741 个生产源文件、248 个关键符号）
+- **TLA+ 并发与状态机规约**：`57` 个（配 `28` 个零依赖 Python 穷举 BFS 验证器 + 真实 `tlc2.TLC` 全量校验）
+- **CBMC 源码直连验证桩**：`27` 个（7 组：`cbmc/harnesses/` 5 个、`cbmc/ext/` 5 个、`cbmc/ext_ffi/` 4 个、`cbmc/binary_parsers/` 4 个、`cbmc/stdlib_io_fs/` 3 个、`cbmc/stdx_crypto/` 3 个、`cbmc/stdlib_native_c/` 3 个，均跑通 GCC/Clang ASan+UBSan 与真实 CBMC 6.6.0）
+- **LLVM IR 与编译器/标准库 SMT 证明**：`11` 组验证器、含 `20` 个 `.ll` 变换用例（支持 `z3`、纯 Python 精确位向量/BDD 求解器与可选 `alive-tv`）
+- **跨仓源码锚点**：`45` 份 `anchors.json`，共 `417` 条文件锚点、校验 `2,567` 个关键源码符号
+- **`cjcj-runtime` 核心包覆盖**：**`14/14`（100.0%）**（全部 14 个 runtime 包均有深度形式化模型，直接锚定 83/139 个生产源文件（59.7%）、707 个关键符号）
+- **`cjcj` 编译器核心包覆盖**：**`17/17`（100.0%）**（全部 17 个核心编译管线包均有深度 TLA+ / SMT 形式化模型，直接锚定 91/741 个生产源文件（12.3%）、468 个关键符号）
+- **其余 4 仓直接锚定**：`cangjie-runtime (stdlib)` 59 文件 / 462 符号、`cangjie-stdx` 74 文件 / 538 符号、`cjcj-tools` 22 文件 / 146 符号、`cjcj-llvm` 4 文件 / 36 符号
 
 ## 验证套件总览
 
 | 套件 | 目录 | 规模 | 工具链 | 验证目标 |
 |---|---|---|---|---|
-| **1. TLA+ 并发与协议模型** | `tla/` | 39 个 `.tla`/`.cfg` + 17 个 BFS 验证器 | 纯 Python 穷举 BFS + TLA+ TLC | 覆盖 `cjcj-runtime` 全部并发/内存/GC/调度/网络/异常/Wasm 子系统、`cjcj` 编译器增量缓存/并行驱动/词法语法/CJO/宏生命周期、`stdlib` 并发集合与同步原语、`stdx` HTTP/2 与 TLS 会话、以及 `cjcj-tools` LSP 帧恢复。 |
-| **2. CBMC 有界模型检验** | `cbmc/`、`cbmc/ext/` | 10 个源码直连验证桩 | GCC/Clang（ASan+UBSan）+ CBMC | 直接 `#include` 生产 C 源码（或逐行对齐实现），验证内存边界、指针合法性、整数防溢出、分配器域匹配及有界终止。 |
-| **3. LLVM IR 与编译器 SMT** | `llvm_smt/` | 12 个 `.ll` 用例 + 4 个 SMT 验证器 | `z3`（自动回退纯 Python 精确位向量/BDD 求解器）+ `llvm-as` + 可选 `alive-tv` | 证明 ZGC 读屏障与 `StateWord` 位域、`Option<RefType>` niche、对齐 `zext`/上取整、`RawArray`/`VArray` 无符号越界检查、`CJBarrierLowering` 原子序、CHIR 拓扑排序与常量折叠、Sema 类型替换、Wasm32 访存宽度、符号修饰单射性与 LLVM IR 转义。 |
-| **4. 6 仓 ABI 守卫、锚点与覆盖率门禁** | `abi_matrix/`、`scripts/` | 6 仓守卫 + 198 锚点 + 100% 覆盖率门禁 | 纯 Python 3 + 差分矩阵生成器 | 校验 6 仓 ABI 布局与结构不变量、防止模型与源码漂移，并在 CI 强制 `cjcj-runtime` 与 `cjcj` 编译器核心 100% 包覆盖。 |
+| **1. TLA+ 并发与协议模型** | `tla/` | 57 个 `.tla`/`.cfg` + 28 个 BFS 验证器 | 纯 Python 穷举 BFS + TLA+ TLC | 覆盖 `cjcj-runtime` 全部并发/内存/GC/调度/网络/异常/Wasm/ABI 子系统、`cjcj` 编译器增量缓存/并行驱动/词法语法/CJO/宏生命周期、`stdlib` 并发集合/IO/对象池/网络/进程/排序/正则、`stdx` HTTP/1.1/HTTP/2/HPACK/WebSocket/TLS/Actor/JSON/Tar，以及 `cjcj-tools` CJPM 依赖求解与 LSP 文档同步。 |
+| **2. CBMC 有界模型检验** | `cbmc/` | 7 组 / 27 个源码直连验证桩 | GCC/Clang（ASan+UBSan）+ CBMC 6.6.0 | 直接 `#include` 生产 C 源码（或逐行对齐二进制解析器实现），验证内存边界、指针合法性、整数防溢出、分配器域匹配、密码清零与有界终止。 |
+| **3. LLVM IR 与编译器/标准库 SMT** | `llvm_smt/` | 11 组验证器 / 20 个 `.ll` 用例 | `z3`（自动回退纯 Python 精确位向量/BDD 求解器）+ `llvm-as` + 可选 `alive-tv` | 证明 ZGC 读写屏障、GC 位图与 StackMap、`StateWord` 位域、`Option<RefType>` niche、C ABI `sret`/寄存器扩展、EH `invoke`/landingpad 支配关系、CHIR 常量折叠/范围消去/闭包去虚化、Sema 泛型子类型与单态化、Wasm32 访存宽度、符号修饰单射性，以及标准库 UTF-8/溢出运算/日历与 `Duration` 算术。 |
+| **4. 6 仓 ABI 守卫、锚点与覆盖率门禁** | `abi_matrix/`、`scripts/` | 6 仓守卫 + 417 锚点 + 100% 覆盖率门禁 | 纯 Python 3 + 差分矩阵生成器 | 校验 6 仓 ABI 布局与结构不变量、防止模型与源码漂移，并在 CI 强制 `cjcj-runtime` 与 `cjcj` 编译器核心 100% 包覆盖。 |
 
 ### 各套件目录明细
 
-**1. TLA+ 并发与协议模型（17 组 / 39 规约）**
-- `tla/existing/`（4 规约 + 3 C 状态机）：`PackageInitPurge`、`TimDescGrowPurge`、`WasmReenterMonitor`、`AtomicBufPool`
-- `tla/zgc/`（3）：`ZgcRelocateClaim`、`ZgcLocalRegion`、`ZgcSafepointHandshake`
-- `tla/zgc_alloc_mark/`（2）：`ZgcPageAllocator`、`ZgcMarkTermination`
-- `tla/rt_zgc_remset/`（2）：`ZgcRemsetBarrier`、`ZgcAllocStallCycle`
-- `tla/sched_loader/`（3）：`SchedWorkStealingPark`、`LoaderDlopenUnload`、`NetpollerSchdfdClose`
-- `tla/sync_timer/`（2）：`SyncPrimitives`、`TimerHeapCancel`
-- `tla/rt_sched_mem/`（2）：`WorkDequeChaseLev`、`RtMemLocksArena`
-- `tla/io_uring_net/`（2）：`IoUringSubmission`、`WindowsIocpClose`
-- `tla/eh_signal/`（2）：`SignalStackGuard`、`ExceptionUnwindRoot`
-- `tla/rt_loader_api/`（2）：`TypeInfoCacheUnload`、`RuntimeInitShutdownApi`
-- `tla/rt_wasm_gc/`（2）：`WasmGcShadowStack`、`WasmJspiSuspendEh`
-- `tla/wasm_tls/`（2）：`WasmExecContextThreads`、`TlsSessionWatchdog`
-- `tla/stdlib_concurrent/`（3）：`ConcurrentHashMapResize`、`NonBlockingQueue`、`StdSyncRwLockBarrier`
-- `tla/http2_stdx/`（2）：`Http2StreamFlowControl`、`HttpCoroutinePool`
-- `tla/compiler_tools/`（2）：`MacroLibLifecycle`、`LspFramingRecovery`
-- `tla/compiler_pipeline/`（2）：`IncrementalCacheSoundness`、`ParallelDriverPipeline`
-- `tla/compiler_front_cjo/`（2）：`LexParseProgress`、`CjoFlatbuffersImport`
+**1. TLA+ 并发与协议模型（28 组 / 57 规约）**
+- **Runtime（12 组 / 26 规约）**：`tla/existing/`（4 + 3 C 状态机）、`tla/zgc/`（3）、`tla/zgc_alloc_mark/`（2）、`tla/rt_zgc_remset/`（2）、`tla/sched_loader/`（3）、`tla/sync_timer/`（2）、`tla/rt_sched_mem/`（2）、`tla/io_uring_net/`（2）、`tla/eh_signal/`（2）、`tla/rt_loader_api/`（2）、`tla/rt_wasm_gc/`（2）、`tla/rt_abi_sys/`（2）
+- **Compiler（3 组 / 6 规约）**：`tla/compiler_pipeline/`（2）、`tla/compiler_front_cjo/`（2）、`tla/compiler_tools/`（2，含 `MacroLibLifecycle` 与 `LspFramingRecovery`）
+- **Stdlib（5 组 / 11 规约）**：`tla/stdlib_concurrent/`（3）、`tla/stdlib_collections/`（2）、`tla/stdlib_io_ref/`（2：`ObjectPoolWeakRef`、`BufferedStreamCursor`）、`tla/stdlib_net_process_time/`（2：`NetSocketLifecycle`、`ProcessLifecycle`）、`tla/stdlib_regex_sort/`（2：`SortInvariant`、`RegexMatcher`）
+- **Stdx（6 组 / 12 规约）**：`tla/wasm_tls/`（2）、`tla/http2_stdx/`（2）、`tla/stdx_actors_encoding/`（1）、`tla/stdx_protocols/`（2：`HpackDynamicTable`、`WebSocketFrameState`）、`tla/stdx_http1/`（1：`Http1KeepAliveChunked`）、`tla/stdx_encoding_compress/`（2：`JsonParserState`、`TarArchiveState`）
+- **Tools（2 组 / 2 规约）**：`tla/cjpm_resolver/`（1：`CjpmDependencyResolver`）、`tla/tools_lsp_lint_fmt/`（1：`LspDocumentSync`）
 
-**2. CBMC 源码直连验证桩（2 组 / 10 桩）**
+**2. CBMC 源码直连验证桩（7 组 / 27 桩）**
 - `cbmc/harnesses/`（5）：`harness_tls_sessions.c`、`harness_json_escape.c`、`harness_sockbuf_refcnt.c`、`harness_tls_provider.c`、`harness_eh_leb128.c`
 - `cbmc/ext/`（5）：直连 `utf8_fix.c`、`encoding/json/stream/native/utils.c`、`array_blocking_queue_ffi.c`、`std/net/native/utils.c` 等核心 C FFI 实现
+- `cbmc/ext_ffi/`（4）：直连 `stdx/net/tls`（ALPN、Hostname、BIO）与 `stdx/compress/zlib` 原生包装
+- `cbmc/binary_parsers/`（4）：`harness_elf_parser.c`、`harness_macho_parser.c`、`harness_pe_parser.c`、`harness_stackmap_demangle.c`（覆盖 `cjcj-runtime` 二进制解析、StackMap 与符号反修饰）
+- `cbmc/stdlib_io_fs/`（3）：直连 `std/fs` Unix FFI、`stdx/compress/tar` Unix FFI 与 `stdx/crypto/x509` DER 解析
+- `cbmc/stdx_crypto/`（3）：直连 `digest_wasm.c`、`keys.c` 与 `x509_keys_certs.c`
+- `cbmc/stdlib_native_c/`（3）：直连 `timezone.c`、`floatparse.c` 与 `string_utf8.c`/`string_strstr.c`
 
-**3. LLVM IR 与编译器 SMT 证明（4 组 / 12 `.ll` 用例）**
+**3. LLVM IR 与编译器/标准库 SMT 证明（11 组 / 20 `.ll` 用例）**
 - `llvm_smt/cases/`（4）：`align_zext_vs_sext.ll`、`zgc_read_barrier_mask.ll`、`option_ref_niche.ll`、`overflow_wrapping_hash.ll`
 - `llvm_smt/ext/`（4）：`stateword_color_bitfield.ll`、`bounds_check_ult_vs_slt.ll`、`align_roundup_overflow.ll`、`atomic_barrier_ordering.ll`
-- `llvm_smt/compiler_sema_chir/`（2 + 4 组证明）：`chir_constfold_div_shift.ll`、`chir_checked_arith_wrapping.ll` + CHIR `TopologicalSortStaticGIs` / Sema 子类型替换 / `@When` 条件编译
-- `llvm_smt/compiler_codegen_wasm/`（2 + 4 组证明）：`codegen_typearg_dispatch.ll`、`wasm32_ptr_trunc_zext.ll` + Wasm32 访存类型宽度 / 符号修饰单射性 / `lltext` 转义往返
+- `llvm_smt/llvm_passes/`（4）：`cj_barrier_fastpath_refinement.ll`、`cj_struct_gc_bitmap.ll`、`cj_stackmap_location_encoding.ll`、`cj_stack_pointer_live_roots.ll`（锚定 `cjcj-llvm` 四大 GC/StackMap Pass）
+- `llvm_smt/compiler_sema_chir/`（2 + 4 组证明）：CHIR 拓扑排序、常量折叠/溢出、Sema 类型替换与 `@When`
+- `llvm_smt/compiler_codegen_wasm/`（2 + 4 组证明）：泛型类型参数分发、Wasm32 访存宽度、符号修饰单射性与 `lltext` 转义
+- `llvm_smt/compiler_chir_opt/`（2 + 4 组证明）：`chir_algebraic_identities.ll`、`chir_range_bounds_elim.ll` 与 CHIR 优化器不变量
+- `llvm_smt/compiler_sema_deep/`：Sema 深度算法（作用域解析、重载决议、循环检测与泛型约束）
+- `llvm_smt/compiler_codegen_deep/`（2 + 4 组证明）：`abi_sret_win64_sysv.ll`、`eh_invoke_cleanup_cfg.ll`、SysV/Win64/AArch64 C ABI、EH 支配性、闭包布局与扩展定义键唯一性
+- `llvm_smt/compiler_chir_closure_devirt/`：CHIR 整数/转换常量折叠、目标字长守卫、闭包环境与去虚化
+- `llvm_smt/compiler_sema_generics_types/`：泛型子类型偏序、重写 Liskov 守卫、类型替换终止性/幂等性与单态化工作表
+- `llvm_smt/stdlib_core_math/`：标准库 UTF-8 扫描/切片/计数、54 项溢出算术策略（`QF_BV` + `QF_LIA`）、`gcd`/`lcm`/`pow`/`sqrt`、格里高利历与 `Duration` 精确算术
 
 ## 本地快速运行
 
@@ -75,7 +76,7 @@ python3 scripts/coverage_report.py \
 
 ## 已发现的真实缺陷汇总
 
-### A. 已随 `v0.0.9` 修复合入主线（全部已验证转绿）
+### A. 已随 `v0.0.9` 修复合入主线（Wave 1–7 全部已验证转绿）
 
 | 套件 / 模型 | 位置与编号 | 违背不变量 | 修复提交 | 缺陷摘要 |
 |---|---|---|---|---|
@@ -83,21 +84,23 @@ python3 scripts/coverage_report.py \
 | `tla/zgc` / `ZgcLocalRegion` | `z_mcc_local.cj`（F1–F4） | `LiveRefsVisible` / `NoStaleFrameRead` / `NoDroppedFinalizer` / `NoStrandedFrame` | `cjcj-runtime@e319d3de` | 跨层本地根归属错误、终结器扩容帧指针失效、晚注册终结器漏跑、异常展开滞留内层帧。 |
 | `tla/sched_loader` / `LoaderDlopenUnload` | `dynamic_loader.cj`（F1–F3） | `NoBindToClosingEntry` / `NoChildUnmapDuringSnapshot` / `NoLeakedHandle` | `cjcj-runtime@e319d3de` | 复用 `CLOSING` 目录槽位、子包所属库未固定、并发 `dlopen` 重复句柄泄漏。 |
 | `tla/wasm_tls` / `TlsSessionWatchdog` | `stdx/net/tls/sessions.cj` | `NoPrematureEviction` | `cangjie-stdx@47d317e6` | 无锁 `queue.peek()` 与 `tryRemove()` 存在 8 步 TOCTOU 竞态，可能误删未过期会话。 |
-| `tla/rt_zgc_remset` / `ZgcRemsetBarrier` | `z_relocate.cj`（`zRememberPromotedFields`） | `NoMissedRemsetRef` | `cjcj-runtime@1e9787ce` | 分代 ZGC 跨 3 周期 Epoch 别名漏记 old→young remembered set 边。 |
-| `tla/zgc_alloc_mark` / `ZgcPageAllocator` | `z_mcc_runtime.cj`（`zMccDumpCJHeapData`） | `NoStaleDescriptorRead` | `cjcj-runtime@1e9787ce` | 堆转储遍历页描述符未持有 `ZH_ALLOC_LOCK`。 |
-| `tla/sync_timer` | `sync_primitives.cj`（`SYNC-1`）、`timer_live.cj`（`TIMER-1..2`） | `StarvingHandoff` / `CancelledNeverFires` | `cjcj-runtime@1e9787ce` | 新到线程快路径抢占 `STARVING` 交接许可；周期定时器回调内 `Stop` 未停；`timerResetAt` 遇 `MOVING` 直接失败。 |
-| `tla/eh_signal` + `rt_sched_mem` + `rt_loader_api` | `exception_throw.cj` / `eh_api.cj` / `standalone.cj` / `sched_live.cj` / `rt_carrier.cj` / `mmap_arena.cj` / `rt_entrypoints.cj` / `rt_runtime_state.cj` | `PreemptNotLost` / `CursorMonotone` / `DestroyReleasesAllPages` / `AcceptedTaskNotLost` / `ShutdownDrains` | `cjcj-runtime@1e9787ce` | 异常展开单调帧指针、`StackOverflowError` 构造期保护页重装、worker 抢占信号路由、满页回收、溢出队列与 M:N 关闭排空。 |
-| `llvm_smt/compiler_codegen_wasm` | `BaseMangler.cj` / `ArenaAST2CHIR.cj`（`FIND-1..2`）、`ChirToWasm.cj` | `MangleInjective` / `VArrayStrideMatch` | `cjcj@22ab17cb` | 32 位 FNV-1a 文件哈希碰撞导致静默调错函数/`-O2` ICE；`acme::std.math` 与 `std.math` 符号冲突；`wasmemit` `TYPE_VARRAY` 步长不一致。 |
-| `tla/compiler_pipeline` | `FrontendTool.cj` / `CompilerInstance.cj` / `Driver.cj` / `CompilerPlugins.cj` | `NoStaleArtifactReuse` | `cjcj@22ab17cb` | 改为后端前失效 `.cachedast`、成功后原子提交 `.cachedast.pending`，并保证异常不跳过剩余插件关闭。 |
-| `tla/compiler_front_cjo` + `compiler_tools` | `CjoVerifier.cj` / `FlatBufferRuntime.cj` / `InvokeUtil.cj` | `BoundedTableVerification` / `NoLeakedMacroHandle` | `cjcj@22ab17cb` | 去除 `VerifyComplexity` 回绕并设按文件长度限幅的 `maxTables`；宏库注册失败关闭句柄并加锁序列化加载。 |
-| `tla/http2_stdx` | `http_client2_0.cj` / `collection_extend.cj` / `coroutine_pool.cj`（`H2-1..3`, `POOL-1..3`） | `NoSpuriousFlowError` / `NoCircularWait` / `NoLostTask` | `cangjie-stdx@1d65f0de` | HTTP/2 客户端前置扣减流控窗口、非阻塞多流调度、锁内更新 `remoteSettings`；协程池关闭原子复查与异常兜底。 |
+| `tla/rt_zgc_remset` + `zgc_alloc_mark` + `sync_timer` + `eh_signal` + `rt_sched_mem` + `rt_loader_api` | `cjcj-runtime` 多模块 | `NoMissedRemsetRef` / `StarvingHandoff` / `CancelledNeverFires` / `PreemptNotLost` / `ShutdownDrains` | `cjcj-runtime@1e9787ce` | 分代 ZGC 跨 3 周期 Epoch 漏记 remset、堆转储缺锁、饥饿交接被抢占、周期定时器停不掉、异常展开/栈溢出保护页/满页回收与 M:N 关闭排空。 |
+| `tla/rt_abi_sys` + `cbmc/binary_parsers` | `cjcj-runtime`（ELF/Mach-O/PE/StackMap/PIC） | `NoOffsetWrap` / `StrictProgress` / `InBoundsRead` | `cjcj-runtime@97dd1a00` | 修复 Wave 5A/6 二进制解析边界/溢出守卫、ABI 诊断路径及 ohos-x86_64 PIC 重定位。 |
+| `llvm_smt/compiler_codegen_wasm` + `tla/compiler_pipeline` + `compiler_front_cjo` + `compiler_tools` | `BaseMangler.cj` / `ChirToWasm.cj` / `FrontendTool.cj` / `CjoVerifier.cj` / `InvokeUtil.cj` | `MangleInjective` / `NoStaleArtifactReuse` / `BoundedTableVerification` / `NoLeakedMacroHandle` | `cjcj@22ab17cb` | 消除 FNV-1a 文件哈希碰撞与包名冲突、`wasmemit` `TYPE_VARRAY` 步长对齐、原子提交 `.cachedast.pending`、CJO 校验复杂度上限与宏库句柄释放。 |
+| `llvm_smt/compiler_chir_opt` + `compiler_sema_deep` + `compiler_codegen_deep` | `ArenaCGCFunctionType.cj` / `InterfaceExtensionDef.cj` / CHIR & Sema | `SysVPairExact` / `BoolCoerceI8` / `ExtensionDefInjective` | `cjcj@e077244b`（集成于 `62486948`） | 修复 SysV 16B `Expand` 对低半字对齐截断（补宽至 `i64`/`double`）、孤立 `Bool` 叶子按 `i8` 传递、扩展定义全局符号改用 `\|ed\|` 消除 `_ed_` 键冲突，以及 CHIR/Sema 深度发现项。 |
 | `tla/stdlib_concurrent` | `concurrent_hash_map.cj` / `reentrant_read_write_mutex.cj` | `SizeNonNegative` / `IsEmptySound` | `cangjie-runtime@87eeeb97` | 在释放 stripe 锁前更新 `counts[]` 消除瞬态负计数/误空；`writeOwner` 初始化为 `NO_THREAD(-1)`。 |
-| `tla/compiler_tools` | `cjcj-tools` `Framing.cj`（`LSP-DESYNC`） | `ResyncToNextFrame` | `cjcj-tools@e48eb1be` | 畸形头拒收后进入字节级 `resync` 扫描至下一合法 `Content-Length` 边界，避免吞丢后续请求。 |
+| `llvm_smt/stdlib_core_math` + `tla/stdlib_io_ref` + `cbmc/stdlib_io_fs` | `duration.cj` / `buffered_*` / Unix `fs` FFI / Wasm32 `env` | `DurationExactBoundary` / `FloatGuardOrder` / `FsBoundsSafe` | `cangjie-runtime@114939eb` | `Duration.+`/`-` 纳入进位/借位消除合法边界误抛异常、`Duration.*`/`/` 先校验 `NaN`/`0.0` 再早退、Unix `fs` FFI 边界与缓冲流游标缺陷及 Wasm32 `env` inout CString 修复。 |
+| `tla/http2_stdx` | `http_client2_0.cj` / `coroutine_pool.cj` | `NoSpuriousFlowError` / `NoCircularWait` / `NoLostTask` | `cangjie-stdx@1d65f0de` | HTTP/2 客户端前置扣减流控窗口、非阻塞多流调度、协程池关闭原子复查与异常兜底。 |
+| `tla/stdx_http1` + `stdx_protocols` + `stdx_actors_encoding` + `cbmc/ext_ffi` + `cbmc/stdx_crypto` + `cbmc/stdlib_io_fs` | HTTP/1.1、HPACK、WebSocket、`keys.c`、`der_cert.c`、`zlib`/`tar`/ActorFuture | `NoSmuggling` / `OversizedPasswordRejected` / `SecretCleansed` / `NoNullBodyOk` | `cangjie-stdx@6fdc0db8` | 修复 HTTP/1.1 keep-alive/chunked、HPACK 1–4、WebSocket 1–3、`DYN_CjPemPasswordCb` 超长口令返回 `-1`、`keys.c` 全部 5 项内存/清零/长度回绕缺陷、X.509/Tar/Zlib FFI 及 ActorFuture 缺陷。 |
+| `tla/compiler_tools` + `tla/cjpm_resolver` | `cjcj-tools` `Framing.cj` / `cjpm` resolver | `ResyncToNextFrame` / `AtomicRollback` / `AcyclicGraph` | `cjcj-tools@e48eb1be`、`cjcj-tools@3ae7f9fd` | LSP 畸形头字节级重同步；修复 CJPM 依赖求解回滚、二进制依赖环、并发扫描与图遍历缺陷。 |
 
-### B. 保留为条件性/规划项的观察（`v0.0.10`）
+### B. 保留为条件性 / 规划项的非阻塞观察（`v0.0.10`）
 
-- `ZgcLocalRegion` F5（跨载体调度器解绑钩子）、`ZgcSafepointHandshake` F6（无生产调用方的 `syncGcPauseBegin`）、`IoUringSubmission` U1（强制开启 `io_uring` 且原生阻塞）、`WindowsIocpClose` W1（条件性 `WSAEMSGSIZE` 观察）、`WasmJspiSuspendEh` F1/F2（候选项）与 `TypeInfoCacheUnload` 条件性调用方固定约束，均保留为非阻塞 `[FIND]` 探针继续在 `v0.0.10` 跟进。
+以下各项均作为非阻塞 `[FIND]` 探针纳入持续观测，不影响门禁通过，计划在 `v0.0.10` 跟进：
+- **Runtime**：`ZgcLocalRegion` F5、`ZgcSafepointHandshake` F6、`IoUringSubmission` U1、`WindowsIocpClose` W1、`WasmJspiSuspendEh` F1/F2、`TypeInfoCacheUnload` 条件固定约束。
+- **Stdlib**：`NetSocketLifecycle`（`CloseCancelsSessions`）、`ProcessLifecycle`（`NeverKillStranger` / `NeverReadStranger` / `ReaderGetsAllOutput`）、`RegexMatcher` region `allCount` 边界、`Rune` 与 `String` 土耳其语 `U+0130` 大小写差异、`Duration.getResult` 纳秒截断、`cbmc/stdlib_native_c`（`strtod("")`、代理码点编码与 `string_strstr.c` 边界指针/长度溢出）。
+- **Stdx / Compiler / Tools**：`WebSocket` 重复 Close（WS-4）、`ext_ffi` 残留条件性探针（`AlpnClear`、`hostname`、`BIO_Unmap`）、`compiler_sema_generics_types` 泛型/枚举协变与边界观察（F1–F6）、`LspDocumentSync` 强契约观察。
 
 ## CI 流水线
 
-`.github/workflows/formal.yml`（`ubuntu-latest`，超时 60 分钟）自动检出 `pins.json` 指定的 6 个仓库固定提交，安装 OpenJDK 17、`tla2tools.jar v1.8.0`、CBMC、GCC、Clang、LLVM 与 `python3-z3`，运行 `scripts/verify_all.py --require-tlc --require-cbmc --require-all-repos --min-rt-pkg-pct 100 --min-compiler-pkg-pct 100`，并将验证汇总与完整覆盖率报表发布至 GitHub Actions Step Summary。
+`.github/workflows/formal.yml`（`ubuntu-latest`，超时 60 分钟）自动检出 `pins.json` 指定的 6 个仓库固定提交，安装 OpenJDK 17、`tla2tools.jar v1.8.0`、CBMC 6.6.0、GCC、Clang、LLVM 与 `python3-z3`，运行 `scripts/verify_all.py --require-tlc --require-cbmc --require-all-repos --min-rt-pkg-pct 100 --min-compiler-pkg-pct 100`，并将验证汇总与完整覆盖率报表发布至 GitHub Actions Step Summary。

@@ -1,0 +1,203 @@
+{
+  "suite": "llvm_smt/compiler_chir_closure_devirt",
+  "anchors": [
+    {
+      "case": "fold_integer_exact",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "(kind == ExprKind.DIV || kind == ExprKind.MOD) && y == 0) { return unknown }",
+        "strategy == OverflowStrategy.NA &&",
+        "if (y >= width) { return unknown }",
+        "IntegerBits(SignExtend64(x) >> y)",
+        "if (checked && result.isOverflow) { return unknown }",
+        "IntegerBits(SignExtend64(bits, width))"
+      ]
+    },
+    {
+      "case": "fold_numeric_cast_exact",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "OverflowChecker.IsTypecastOverflowForInt(SignExtend64(x), ty, strategy)"
+      ]
+    },
+    {
+      "case": "native_width_target_guard",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRulesCleanup.cj",
+      "symbols": [
+        "let arch = opts.target.GetArchType()",
+        "let native64 = arch == ArchType.X86_64",
+        "if (!native64 && HasNativeIntegerValue(body)) { return }",
+        "TypeKind.TYPE_UINT_NATIVE)) { return true }"
+      ]
+    },
+    {
+      "case": "native_switch_both_widths",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "selected != SwitchOperand(body.Payload(expr), condition.value, 0xffffffffu64)) { return ARENA_INVALID_ID }"
+      ]
+    },
+    {
+      "case": "algebraic_identities",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "operandTag != ArenaConstCell.Top && operandTag != ArenaConstCell.Float",
+        "rhs.tag == ArenaConstCell.UInt && rhs.value > 0",
+        "let decisive = if (kind == ExprKind.OR) { 1u64 } else { 0u64 }",
+        "kind == ExprKind.MOD && rhs.IsConstant() && rhs.value == 1"
+      ]
+    },
+    {
+      "case": "sccp_join_and_trap_edges",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "func ArenaConstJoin",
+        "private func KnownIntegerTrap(",
+        "rhs.value >= IntegerWidth(KindOf(row.result))",
+        "ArenaStrategy(body, expr) != OverflowStrategy.NA)"
+      ]
+    },
+    {
+      "case": "instanceof_narrowing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTypeNarrowing.cj",
+      "symbols": [
+        "ArenaIsGenericOrThisType(types, target)) { return }",
+        "case IsNotFact => if (Subtype(target, fact.typeId)) { answer = Some(false) }",
+        "!Inherits(known, target) && !Inherits(target, known)) { return Some(false) }",
+        "if (Class(exact) && Class(target) && RootedAtObject(exact) && !Inherits(exact, target)) { return Some(false) }",
+        "!types.ReadDefinition(def).isInterface"
+      ]
+    },
+    {
+      "case": "branch_edge_facts",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTypeNarrowing.cj",
+      "symbols": [
+        "if (yes == no) { return }",
+        "(yes, no) = (no, yes)",
+        "if (tree.EdgeDominates(block, yes)) {",
+        "if (tree.EdgeDominates(block, no)) {"
+      ]
+    },
+    {
+      "case": "resolve_unique_target",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "if (!IsClosed(base, closedWorld, packageName)) {",
+        "if (def.extendedType != ARENA_INVALID_ID) { return (ARENA_INVALID_ID, ARENA_INVALID_ID) }",
+        "if (!ArenaOptFinal(types, def.typeId) && !IsClosed(def, closedWorld, packageName)) {",
+        "(method != target || self != thisType)",
+        "if (sealedProof && target != ARENA_INVALID_ID && IsPrivateTarget(target)) {",
+        "private func IsLocallySealed(def: DefSlot): Bool {"
+      ]
+    },
+    {
+      "case": "non_overridable_member",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "!has(Attribute.FINAL) || !(has(Attribute.PUBLIC) || has(Attribute.PROTECTED))",
+        "if (!closedWorld && IsPrivateTarget(method)) { ARENA_INVALID_ID } else { method }"
+      ]
+    },
+    {
+      "case": "guarded_dispatch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "let limit = if (closedWorld) { 4 } else { 1 }",
+        "allIntermediatePlainLocal = false",
+        "(closedWorld && !ArenaOptFinal(types, def.typeId))",
+        "VerifyDevirtRewrite("
+      ]
+    },
+    {
+      "case": "throwing_form",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "case ExprKind.LSHIFT => ExprKind.TRY_LSHIFT",
+        "case ExprKind.RSHIFT => ExprKind.TRY_RSHIFT",
+        "!= 3u64) { return ExprKind.INVALID }",
+        "!= 3u64) { return kind }",
+        "if (ArenaOptKind(types, target, TypeKind.TYPE_RUNE)) { return ExprKind.INVALID }",
+        "== 3u64) { ExprKind.INVALID } else { kind }"
+      ]
+    },
+    {
+      "case": "inline_cfg_clone",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "let handler = if (throwing) { dst.Operand(call, dataEnd + 1) } else { ARENA_INVALID_ID }",
+        "dst.InsertBefore(expr, ExprKind.STORE, [dst.Operand(expr, 0), explicitSlot], loc: row.packedLoc)",
+        "MoveSuffix(dst.ReadLink(call).next, continuation)"
+      ]
+    },
+    {
+      "case": "inline_fuel_bound",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaInlineFuel.cj",
+      "symbols": [
+        "this.budget = max(0i64, budget)",
+        "let cost = max(1i64, size)",
+        "{ cost <= Remaining() }"
+      ]
+    },
+    {
+      "case": "inline_fuel_bound",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "if (!controller.CanAfford(inlineCost)) {",
+        "controller.Spend(inlineCost)"
+      ]
+    },
+    {
+      "case": "box_mutable_capture",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "private func BoxMutableCapture(",
+        "Rewrite(body, user, ExprKind.STORE_ELEMENT_REF, [body.Operand(user, 0), box], [0u64])",
+        "if (groupRow.returnValue == capture) {",
+        "ArenaKind(body, point) != ExprKind.EXIT) { continue }"
+      ]
+    },
+    {
+      "case": "throwing_return_box_retry",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "Insert(body, allocBlock, alloc, ExprKind.STORE, [clear, hasBox], loc: loc)",
+        "Insert(body, success, firstSuccess, ExprKind.STORE, [set, hasBox], loc: loc)",
+        "if (term == ARENA_INVALID_ID || term == alloc) { continue }"
+      ]
+    },
+    {
+      "case": "nested_capture_collection",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "func CollectCaptures("
+      ]
+    },
+    {
+      "case": "generic_box_instantiation",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "CollectGenerics(valueType, visible)",
+        "func CanShareEnv("
+      ]
+    }
+  ]
+}

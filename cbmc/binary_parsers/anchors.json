@@ -1,0 +1,88 @@
+{
+  "suite": "cbmc/binary_parsers",
+  "anchors": [
+    {
+      "harness": "harness_elf_parser.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/elf_image.cj",
+      "symbols": [
+        "elfIsValid64",
+        "elfEntry",
+        "elfFindSection",
+        "elfFindSymbolAddr",
+        "elfMainLoadBias"
+      ]
+    },
+    {
+      "harness": "harness_elf_parser.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/object_model.cj",
+      "symbols": [
+        "omCStrEquals"
+      ]
+    },
+    {
+      "harness": "harness_macho_parser.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/macho_image.cj",
+      "symbols": [
+        "machoIsValid64",
+        "machoNameEq",
+        "machoFindSegment",
+        "machoFindSection",
+        "machoContainsAddr",
+        "machoFindCjMetadataHeader"
+      ]
+    },
+    {
+      "harness": "harness_pe_parser.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/pe_image.cj",
+      "symbols": [
+        "peParseHeader",
+        "peRvaToAddr",
+        "peParseCoffStrOffset",
+        "peMatchSectionName",
+        "peFindSection",
+        "peGetDataDirectory",
+        "peTryMetadataSection"
+      ]
+    },
+    {
+      "harness": "harness_stackmap_demangle.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/stackmap.cj",
+      "symbols": [
+        "BitsCursor",
+        "getBits",
+        "decodeVarInt",
+        "FramePrologueView",
+        "StackMapTableView",
+        "findRow",
+        "getDerivedPtrRows",
+        "StackSlotStream",
+        "nextSlotAddr"
+      ]
+    },
+    {
+      "harness": "harness_stackmap_demangle.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangle_decompress.cj",
+      "symbols": [
+        "dcGetNumber",
+        "dcExpandAt",
+        "dcExpandRange"
+      ]
+    },
+    {
+      "harness": "harness_stackmap_demangle.c",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangle_text.cj",
+      "symbols": [
+        "dmAlloc",
+        "dmCat",
+        "dmSub"
+      ]
+    }
+  ]
+}

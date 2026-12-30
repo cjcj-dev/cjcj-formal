@@ -1,0 +1,21 @@
+{
+  "suite": "tla/stdlib_io_ref",
+  "anchors": [
+    {"model": "ObjectPoolWeakRef", "repo": "cangjie-runtime", "file": "stdlib/libs/std/objectpool/objectpool.cj",
+     "symbols": ["PoolShard", "ObjectPool", "SLOT_EMPTY", "SLOT_WRITING", "SLOT_FULL", "SLOT_READING", "slotState", "slotItem", "secondState", "secondItem", "overflow", "takeSlow", "putSlow", "getSlow", "get", "put", "newFunc", "resetFunc", "shardIndex"]},
+    {"model": "ObjectPoolWeakRef", "repo": "cangjie-runtime", "file": "stdlib/libs/std/ref/weak_ref.cj",
+     "symbols": ["WeakRefBase", "WeakRef", "CleanupPolicy", "value", "clear"]},
+    {"model": "ObjectPoolWeakRef", "repo": "cangjie-runtime", "file": "stdlib/libs/std/core/reference.cj",
+     "symbols": ["Reference", "_value", "referenceNullQueue"]},
+    {"model": "ObjectPoolWeakRef", "repo": "cangjie-runtime", "file": "runtime/src/Heap/z/zBarrier.cpp",
+     "symbols": ["blocking_load_barrier_on_weak_slow_path", "clean_barrier_on_weak_oop_field", "is_object_strongly_live"]},
+    {"model": "BufferedStreamCursor", "repo": "cangjie-runtime", "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+     "symbols": ["BufferedOutputStream", "outBuf", "curPos", "write", "writeByte", "flushOutBuf", "flush", "close", "isClosed"]},
+    {"model": "BufferedStreamCursor", "repo": "cangjie-runtime", "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+     "symbols": ["BufferedInputStream", "inBuf", "curPos", "availLen", "read", "fillInBuf", "seek", "unreadLength"]},
+    {"model": "BufferedStreamCursor", "repo": "cangjie-runtime", "file": "stdlib/libs/std/io/byte_buffer.cj",
+     "symbols": ["ByteBuffer", "myData", "start", "_length", "read", "writeRange", "setLength", "reserve", "seek", "grow", "clear", "checkGrowSize"]},
+    {"model": "BufferedStreamCursor", "repo": "cangjie-runtime", "file": "stdlib/libs/std/io/string_reader.cj",
+     "symbols": ["StringReader", "inputBIS", "isFinished", "readCharFromInbuf", "ensureAvailable"]}
+  ]
+}

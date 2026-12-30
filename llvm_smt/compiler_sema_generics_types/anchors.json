@@ -1,0 +1,120 @@
+{
+  "suite": "llvm_smt/compiler_sema_generics_types",
+  "anchors": [
+    {
+      "case": "subtype; subtype dispatch; function; function parameters; tuple; mutual equality; parameter identity; compatibility; override; generic; generic Any; bound legality; class-like; class args; enum args; struct/enum/option; array; primitive; generic identity; substitution",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func IsSubtype(",
+        "func ComputeSubtype(",
+        "func IsFuncSubtype(",
+        "func IsFuncParametersSubtype(",
+        "func IsTupleSubtype(",
+        "func IsTyEqual(",
+        "public func IsFuncParameterTypesIdentical(t1: FuncTy",
+        "public func CheckTypeCompatibility(",
+        "private func IsOverrideOrShadow(src: FuncDecl",
+        "private func isGenericSubtype(",
+        "if (root.IsAny() && !implicitBoxed) {",
+        "if (!genTy.isUpperBoundLegal) { return false }",
+        "func isClassLikeSubtype(",
+        "func isClassTyEqual(",
+        "private func isEnumCompatibleForSubtype(",
+        "private func isStructOrEnumSubtype(",
+        "func isArraySubtype(",
+        "func isPrimitiveSubtype(",
+        "private func checkGenericType(",
+        "private func getInstantiatedGenericTy("
+      ]
+    },
+    {
+      "case": "option level",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckUtil.cj",
+      "symbols": [
+        "func CountOptionNestedLevel("
+      ]
+    },
+    {
+      "case": "cyclic mapping",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "symbols": [
+        "public func HaveCyclicSubstitution("
+      ]
+    },
+    {
+      "case": "bound cycle",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Assumption.cj",
+      "symbols": [
+        "ValidRecursiveConstraintCheck("
+      ]
+    },
+    {
+      "case": "bound loosening",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/GenericInheritanceChecker.cj",
+      "symbols": [
+        "CheckGenericTypeBoundsMapped("
+      ]
+    },
+    {
+      "case": "member merge; two defaults; replace parent; return compatibility; generic return guard; visibility",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "func UpdateInheritedMemberIfNeeded(",
+        "(parentDefault && childDefault)",
+        "var replaceParent = ",
+        "func AreReturnTypesCompatible(",
+        "func CheckReturnOverrideByGeneric(",
+        "func CheckAccessVisibility("
+      ]
+    },
+    {
+      "case": "sealed; superclass",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbols": [
+        "func TypeCheckClassLikeCheckSealedInheritance(",
+        "sema_non_inheritable_super_class"
+      ]
+    },
+    {
+      "case": "smallest",
+      "repo": "cjcj",
+      "file": "packages/sema/src/JoinAndMeet.cj",
+      "symbols": [
+        "func FindSmallestTy("
+      ]
+    },
+    {
+      "case": "constraints; solution",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LocalTypeArgumentSynthesis.cj",
+      "symbols": [
+        "func UnifyTyVarCollectConstraints(",
+        "func FindSolution("
+      ]
+    },
+    {
+      "case": "mono register; mono limit",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "symbols": [
+        "func Register(",
+        "if (count >= 128) {"
+      ]
+    },
+    {
+      "case": "mode order",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTModalInfo.cj",
+      "symbols": [
+        "func IsSubMode("
+      ]
+    }
+  ]
+}
