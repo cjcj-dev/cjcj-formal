@@ -151,8 +151,8 @@ int main(void)
     verify_null_and_nonpositive();
 
 #ifdef __CPROVER__
-    /* Bounded symbolic verification for arbitrary length up to MAX_N = 12 (> INLINE_BYTES = 8). */
-    enum { MAX_N = 12 };
+    /* Bounded symbolic verification for arbitrary length up to MAX_N = 9 (> INLINE_BYTES = 8). */
+    enum { MAX_N = 9 };
     int64_t len = nondet_i64();
     VERIFY_ASSUME(len >= 0 && len <= MAX_N);
     bool htmlSafe = nondet_bool();

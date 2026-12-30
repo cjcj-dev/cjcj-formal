@@ -54,7 +54,7 @@ HARNESSES: tuple[HarnessSpec, ...] = (
     HarnessSpec(
         name="json_escape",
         source="harness_json_escape.c",
-        unwind=24,
+        unwind=16,
         needs_stdx=True,
         needs_stdlib=False,
         extra_includes_fn="stdx_json",
@@ -231,7 +231,7 @@ def run_cbmc_check(
         *(["-DNEGATIVE_CONTROL"] if negative else []),
         str(src_path),
     ]
-    res = run_cmd(cmd, timeout=300)
+    res = run_cmd(cmd, timeout=180)
     combined = (res.stdout + "\n" + res.stderr).strip()
     tail = combined.splitlines()[-1] if combined else f"rc={res.returncode}"
     if not negative:

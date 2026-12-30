@@ -162,7 +162,7 @@ TimerPopAfterPeek ==
 TimerBreak ==
   /\ CheckAgeOnPop
   /\ wpc = "evict"
-  /\ (Len(queue) = 0 \/ now - Head(queue).birth < Timeout)
+  /\ (IF Len(queue) = 0 THEN TRUE ELSE now - Head(queue).birth < Timeout)
   /\ armed' = FALSE
   /\ wpc' = IF RearmAfterEvict THEN "rearm" ELSE "idle"
   /\ UNCHANGED <<now, nextId, queue, sessions, timers, timerDue, prematureEvict>>
