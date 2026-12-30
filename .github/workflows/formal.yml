@@ -48,12 +48,12 @@ jobs:
           repos = pins.get("repos", {})
 
           mapping = {
-              "cjcj_sha": repos.get("cjcj", {}).get("sha", "main"),
-              "rt_sha": repos.get("cjcjRuntime", {}).get("sha", "main"),
-              "stdlib_sha": repos.get("runtime", {}).get("sha", "main"),
-              "stdx_sha": repos.get("stdx", {}).get("sha", "main"),
-              "tools_sha": repos.get("tools", {}).get("sha", "main"),
-              "llvm_sha": repos.get("llvm", {}).get("sha", "main"),
+              "cjcj_sha": repos.get("cjcj", {}).get("sha", "master"),
+              "rt_sha": repos.get("cjcjRuntime", {}).get("sha", "master"),
+              "stdlib_sha": repos.get("runtime", {}).get("sha", "master"),
+              "stdx_sha": repos.get("stdx", {}).get("sha", "master"),
+              "tools_sha": repos.get("tools", {}).get("sha", "master"),
+              "llvm_sha": repos.get("llvm", {}).get("sha", "master"),
           }
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               for k, v in mapping.items():
@@ -123,9 +123,8 @@ jobs:
             gcc \
             clang \
             llvm \
-            curl
-          python3 -m pip install --upgrade pip
-          python3 -m pip install z3-solver
+            curl \
+            python3-z3
 
       - name: Install TLA+ TLC (tla2tools.jar)
         run: |
