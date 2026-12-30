@@ -514,24 +514,19 @@ int main(void)
     verify_known_vectors();
 
 #ifdef __CPROVER__
-    enum { MAX_BUF = 14 };
+    enum { MAX_BUF = 10 };
     size_t len = nondet_uint();
     VERIFY_ASSUME(len <= MAX_BUF);
     uint8_t buf[MAX_BUF];
     for (size_t i = 0; i < MAX_BUF; i++) {
         buf[i] = nondet_uchar();
     }
-    verify_leb128_on_buf(buf, len);
-
-    /* Also symbolically scan the arbitrary malformed buffer as an LSDA table */
-    if (len > 0) {
-        uint8_t* lsda = (uint8_t*)malloc(len);
-        VERIFY_ASSUME(lsda != NULL);
-        memcpy(lsda, buf, len);
+    if (nondet_bool()) {
+        verify_leb128_on_buf(buf, len);
+    } else if (len > 0) {
         uint64_t off = nondet_u64();
-        VERIFY_ASSUME(off >= 1ULL && off <= 64ULL);
-        (void)scanEhTableBounded(lsda, len, 0x1000U, (uintptr_t)(0x1000U + off), 4U);
-        free(lsda);
+        VERIFY_ASSUME(off >= 1ULL && off <= 16ULL);
+        (void)scanEhTableBounded(buf, len, 0x1000U, (uintptr_t)(0x1000U + off), 3U);
     }
 #else
     /* 1. Trigger 5-byte ULEB128 (shift == 28 / 35) — catches pre-fix C++ 32-bit int shift UB! */

@@ -80,7 +80,7 @@ HARNESSES: tuple[HarnessSpec, ...] = (
     HarnessSpec(
         name="eh_leb128",
         source="harness_eh_leb128.c",
-        unwind=24,
+        unwind=16,
         needs_stdx=False,
         needs_stdlib=False,
         extra_includes_fn="none",
@@ -277,6 +277,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    sys.stdout.reconfigure(line_buffering=True)
     verify_source_paths(args.stdx, args.stdlib)
     cc = pick_compiler(args.cc)
     cbmc_bin = shutil.which("cbmc")

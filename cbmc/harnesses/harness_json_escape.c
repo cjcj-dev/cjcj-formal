@@ -62,15 +62,28 @@ static void verify_escape_buffer(const uint8_t* input, int64_t len, bool htmlSaf
     VERIFY_ASSERT_MSG(extra >= 0, "extra escape count must be non-negative");
     VERIFY_ASSERT_MSG(extra <= 5 * len, "extra escape count exceeds 5 * len");
 
-    /* Exact-sized allocation so CBMC --bounds-check and ASan catch any 1-byte OOB write. */
+    /* Under CBMC, fixed-size output buffer + exact sentinel avoids symbolic-size
+     * malloc SAT blowup while still proving zero OOB past expected_out_len;
+     * under ASan+UBSan, exact-sized malloc catches any 1-byte OOB write directly. */
     int64_t expected_out_len = len + extra;
+#ifdef __CPROVER__
+    uint8_t out_buf[64];
+    VERIFY_ASSERT(expected_out_len >= 0 && expected_out_len < (int64_t)sizeof(out_buf));
+    out_buf[expected_out_len] = 0xA5U;
+    uint8_t* out = out_buf;
+#else
     size_t alloc_size = (expected_out_len > 0) ? (size_t)expected_out_len : 1;
     uint8_t* out = (uint8_t*)malloc(alloc_size);
     VERIFY_ASSUME(out != NULL);
+#endif
 
     int64_t written = CJ_JSON_ReplaceEscapeChar(input, len, out, htmlSafe);
     VERIFY_ASSERT_MSG(written == expected_out_len,
                       "CJ_JSON_ReplaceEscapeChar output length disagrees with StringEscapeCharNumGet");
+#ifdef __CPROVER__
+    VERIFY_ASSERT_MSG(out_buf[expected_out_len] == 0xA5U,
+                      "CJ_JSON_ReplaceEscapeChar wrote past expected_out_len");
+#endif
 
     /* Verify output invariants: no raw control bytes (< 32 or 127), no raw '&' in htmlSafe mode. */
 #ifdef __CPROVER__
@@ -91,9 +104,8 @@ static void verify_escape_buffer(const uint8_t* input, int64_t len, bool htmlSaf
             VERIFY_ASSERT_MSG(c != '&', "unescaped '&' in htmlSafe JSON output");
         }
     }
-#endif
-
     free(out);
+#endif
 }
 
 static void verify_null_and_nonpositive(void)
