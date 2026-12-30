@@ -1,0 +1,21 @@
+{
+  "suite": "cbmc/ext_ffi",
+  "anchors": [
+    {"harness": "harness_tls_alpn.c", "repo": "cangjie-stdx", "file": "src/stdx/net/tls/native/alpn.c",
+     "symbols": ["CJ_TLS_DYN_SetClientAlpnProtocols", "CJ_TLS_DYN_SetServerAlpnProtos", "CJ_TLS_DYN_GetAlpnSelected",
+                 "ServerAlpnProtosDataInit", "AlpnSelectCallback", "AlpnFreeCallback", "AlpnClear", "AlpnGetIndex",
+                 "CJTLS_PROTOS_LEN_MAX"]},
+    {"harness": "harness_tls_hostname.c", "repo": "cangjie-stdx", "file": "src/stdx/net/tls/native/hostname.c",
+     "symbols": ["CJ_TLS_DYN_GetHostName", "CJ_TLS_DYN_SetHostName", "CJ_TLS_DYN_SetHostNameForVerify",
+                 "CJ_TLS_DYN_ServerEnableSNI", "CJ_TLS_SetHostName_Callback"]},
+    {"harness": "harness_tls_hostname.c", "repo": "cangjie-stdx", "file": "src/stdx/net/tls/native.cj",
+     "symbols": ["CJ_TLS_DYN_SetHostName", "CJ_TLS_DYN_SetHostNameForVerify"]},
+    {"harness": "harness_tls_bio.c", "repo": "cangjie-stdx", "file": "src/stdx/net/tls/native/tls_bio.c",
+     "symbols": ["BioCreate", "BioDestroy", "BioCtl", "BioRead", "BioWrite", "BioPuts", "CreateMethod",
+                 "CJ_TLS_BIO_GetMethod", "CJ_TLS_BIO_Map", "CJ_TLS_BIO_Unmap"]},
+    {"harness": "harness_zlib_wrapper.c", "repo": "cangjie-stdx", "file": "src/stdx/compress/zlib/native/zlib.c",
+     "symbols": ["CJ_CreateZlibStream", "CJ_FreeZlibStream", "CJ_SetInput", "CJ_SetOutput",
+                 "CJ_ZlibStreamEncodeInit", "CJ_ZlibStreamEncode", "CJ_ZlibStreamEncodeStep", "CJ_ZlibStreamEncodeFini",
+                 "CJ_ZlibStreamDecodeInit", "CJ_ZlibStreamDecode", "CJ_ZlibStreamDecodeStep", "CJ_ZlibStreamDecodeFini"]}
+  ]
+}

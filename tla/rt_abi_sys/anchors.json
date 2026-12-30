@@ -1,0 +1,21 @@
+{
+  "suite": "tla/rt_abi_sys",
+  "anchors": [
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_asm/src/asm/rt_stubs_x86_64.cj", "symbols": ["CJ_MCC_C2NStub", "CJ_MCC_N2CStub", "unwindPCForC2NStub", "unwindPCForN2CStub", "MRT_LeaveSaferegion", "MRT_SaveTopManagedContextToN2CStub", "MRT_SetNativeStackPin", "MRT_RestoreTopManagedContextFromN2CStub", "MRT_EnterSaferegion"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj", "symbols": ["CJ_MCC_C2NStub", "CJ_MCC_N2CStub"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_asm/src/asm/x86_64_win.cj", "symbols": ["CJ_MCC_N2CStub", "CJ_MCC_I2NStub"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_asm/src/asm/x86_64.cj", "symbols": ["cj_ctx_init", "cj_ctx_swap", "CJThreadMcall", "CJThreadExecute", "CJThreadContextInit", "CjCtxSave", "CjCtxResume", "CjRebind"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_asm/src/asm/aarch64.cj", "symbols": ["cj_ctx_init", "cj_ctx_swap", "CJThreadMcall", "CJThreadExecute", "CJThreadContextInit", "CjCtxSave", "CjCtxResume", "CjRebind"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_asm/src/asm/cpu_gate_x86_64.cj", "symbols": ["_CGP_cjcj_cpu_gate"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_transition.cj", "symbols": ["rtSaveC2N", "rtDeleteC2N", "rtEnterC2N", "rtLeaveC2N", "rtSaveN2C", "rtRestoreN2C", "rtPinNativeStack", "rtStackGrow"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_sys/src/vmem.cj", "symbols": ["vmemReserve", "vmemCommitAnon", "vmemCommitReserved", "vmemGuardPages", "vmemRelease", "vmemDiscardPages"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_sys/src/futex.cj", "symbols": ["sysFutexWaitPrivate", "osAddrWait32", "osAddrWakeOne32", "sysFutexWaitRelNanos", "sysFutexWakeAddr"]},
+    {"model": "AsmTransitionAbi", "repo": "cjcj-runtime", "file": "packages/rt_diag/src/diag.cj", "symbols": ["diagBuffer", "diagSampleBuffer", "diagWrite", "diagWriteHeader", "diagDumpHeap", "diagStartCpuProfiling", "diagRecordCpuSample", "diagGetCpuSampleCount", "diagStopCpuProfiling"]},
+    {"model": "DarwinKqueueClose", "repo": "cjcj-runtime", "file": "packages/rt_sched/netpoll_darwin.cj", "symbols": ["kqSubmit", "kqWake", "kqWatch", "kqChange", "schedLiveNetpollAdd", "schedLiveNetpollDel", "schedLiveNetpollWait", "darwinNetpollDel", "pollDecode", "pollAddFailed"]},
+    {"model": "DarwinKqueueClose", "repo": "cjcj-runtime", "file": "packages/rt_sched/netpoll_live.cj", "symbols": ["schedSocketPollAdd", "pinSocketEvent", "schedLiveSchdpollDel", "schedTrampPollWaitPark", "schedSocketPollWait", "schedSocketPollCancel", "pollUnblock", "PD_COOKIE"]},
+    {"model": "DarwinKqueueClose", "repo": "cjcj-runtime", "file": "packages/rt_net/src/schdfd.cj", "symbols": ["registerEntry", "attachEntry", "closeEntry", "schdfdDrained", "schdfdDropRef", "netSchdfdDeregister", "schdfdPin", "schdfdWaitUntil", "netSchdfdRegisterAndNetpollAdd"]},
+    {"model": "DarwinKqueueClose", "repo": "cjcj-runtime", "file": "packages/rt_net/src/net_pal_darwin.cj", "symbols": ["netPalClose", "netPalCreateSocket", "netPalAccept4"]},
+    {"model": "DarwinKqueueClose", "repo": "cjcj-runtime", "file": "packages/rt_sys/src/poller.cj", "symbols": ["DARWIN_EV_ADD", "DARWIN_EV_CLEAR", "DARWIN_EV_DELETE", "DARWIN_EVFILT_READ", "DARWIN_EVFILT_WRITE"]},
+    {"model": "DarwinKqueueClose", "repo": "cjcj-runtime", "file": "packages/rt_sys/src/platform_darwin.cj", "symbols": ["sysPollCreate", "sysPollWait", "DARWIN_EV_ONESHOT"]}
+  ]
+}

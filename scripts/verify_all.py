@@ -52,11 +52,16 @@ BFS_SCRIPTS = [
     ("tla:rt_wasm_gc", ROOT / "tla/rt_wasm_gc/bfs_rt_wasm_gc.py"),
     ("tla:compiler_pipeline", ROOT / "tla/compiler_pipeline/bfs_compiler_pipeline.py"),
     ("tla:compiler_front_cjo", ROOT / "tla/compiler_front_cjo/bfs_compiler_front_cjo.py"),
+    ("tla:rt_abi_sys", ROOT / "tla/rt_abi_sys/bfs_rt_abi_sys.py"),
+    ("tla:stdlib_collections", ROOT / "tla/stdlib_collections/bfs_stdlib_collections.py"),
+    ("tla:cjpm_resolver", ROOT / "tla/cjpm_resolver/bfs_cjpm_resolver.py"),
+    ("tla:stdx_actors_encoding", ROOT / "tla/stdx_actors_encoding/bfs_stdx_actors_encoding.py"),
 ]
 
 CBMC_SCRIPTS = [
     ("cbmc:core", ROOT / "cbmc/run_cbmc.py"),
     ("cbmc:ext", ROOT / "cbmc/ext/run_cbmc_ext.py"),
+    ("cbmc:ext_ffi", ROOT / "cbmc/ext_ffi/run_cbmc_ext_ffi.py"),
 ]
 
 SMT_SCRIPTS = [
@@ -64,6 +69,7 @@ SMT_SCRIPTS = [
     ("llvm_smt:ext", ROOT / "llvm_smt/ext/run_smt_ext.py"),
     ("llvm_smt:sema_chir", ROOT / "llvm_smt/compiler_sema_chir/run_compiler_sema_chir.py"),
     ("llvm_smt:codegen_wasm", ROOT / "llvm_smt/compiler_codegen_wasm/run_compiler_codegen_wasm.py"),
+    ("llvm_smt:stdlib_core_math", ROOT / "llvm_smt/stdlib_core_math/run_stdlib_core_math.py"),
 ]
 
 SIBLING_PROBES = {

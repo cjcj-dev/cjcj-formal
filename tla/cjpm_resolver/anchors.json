@@ -1,0 +1,77 @@
+{
+  "suite": "tla/cjpm_resolver",
+  "anchors": [
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/check.cj",
+      "symbols": ["resolve", "checkAccessLevel"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "symbols": ["recordLock", "analyseRepoDeps", "DepAnalysisState", "doStateProcessing", "getNextAvailable", "resetState", "backjump", "checkRegistryLock", "getDepMap"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lock.cj",
+      "symbols": ["ModuleLock", "loadLockFile", "creatLockFile", "validateLockSource", "serializeLockDep", "writeLockSection"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_script.cj",
+      "symbols": ["writeResolvedLocks"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_model.cj",
+      "symbols": ["DepModel", "processDependencyModule", "replaceRealPkg", "processAllPkgs", "runPackageTask", "processPkgOption", "processPathOption", "collectCjoInfo", "getPackageInfo", "scanCjoInfo", "scanPkgInfo", "buildCheckBinDependencies", "loadDepIncrementalCache", "updateDepIncrementalCache"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/topological_sorting.cj",
+      "symbols": ["topoSort", "lackPackageCheck", "dependencyAnalysis", "cyclicSearch", "retainSourceCodePkg", "packageReruiresSort", "getPackageRequireDependency"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "symbols": ["BinDeps", "ResolveItem", "forEachDependency"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "symbols": ["configureCompilePipelineParallel", "prepareBuild", "constructCjcInvocation", "appendImportPaths", "getDepLinkCommand", "getBuildArgs", "getDepSet", "printSuperPkgWarn", "compilerInputCacheOptions", "fingerprintLinkInputFile", "collectLinkInputCacheOptions"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/package_link.cj",
+      "symbols": ["getLinkOptionForBindep", "linkPackage"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "symbols": ["parallelBuild", "createPackageCompileTasks", "registerCompileTasks", "registerReadCompilerOptionsTask", "registerMonitorTask", "PackageSource", "CompilerOptions", "ArtifactGroup", "createArtifactGroup", "Artifact", "incHash", "persistentDependencies", "processAskedTasks", "readValidCachedValue", "executeSubgraph", "Rebuilder", "rebuild", "startTask", "completeTask", "depsToWaitFor", "executeTask", "canCutoffEarly", "computeDependenciesHash", "prepareSourceSetPerformPath", "writeDataToMapping"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_mode.cj",
+      "symbols": ["compileTaskRequiresOnlyTypeInfo", "compileTaskIsSplittable"]
+    },
+    {
+      "model": "CjpmBuildGraph.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "symbols": ["DAGBuilder", "filterGraph", "traverseReverse", "incomingClosure"]
+    }
+  ]
+}

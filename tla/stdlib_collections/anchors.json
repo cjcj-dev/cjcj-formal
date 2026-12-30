@@ -1,0 +1,135 @@
+{
+  "suite": "tla/stdlib_collections",
+  "anchors": [
+    {
+      "model": "TreeMapBalance.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "symbols": [
+        "DEGREE",
+        "MIN_ENTRY_SIZE",
+        "MAX_ENTRY_SIZE",
+        "TreeMap",
+        "add",
+        "remove",
+        "insertEntry",
+        "splitNode",
+        "deleteEntry",
+        "rebalanceAfterDelete",
+        "rebalanceAfterDeleteStep",
+        "borrowFromLeftSibling",
+        "borrowFromRightSibling",
+        "mergeUnderflowNode",
+        "predecessor",
+        "Node"
+      ]
+    },
+    {
+      "model": "HashMapArrayDeque.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "symbols": [
+        "HASHMAP_MIN_CAPACITY",
+        "HASHMAP_MAX_LOAD_LIMIT",
+        "mixHash",
+        "maxLoadForCap",
+        "HashMapTable",
+        "bucketFor",
+        "insert",
+        "erase",
+        "HashMap",
+        "add",
+        "tryHomeSwapInsert",
+        "addGrowAndInsert",
+        "remove",
+        "reserve",
+        "rehash",
+        "HashMapIterator"
+      ]
+    },
+    {
+      "model": "HashMapArrayDeque.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "symbols": [
+        "ArrayDeque",
+        "DEFAULT_CAPACITY",
+        "addFirst",
+        "addLast",
+        "removeFirst",
+        "removeLast",
+        "grow",
+        "reserve",
+        "toArray",
+        "clear",
+        "ArrayDequeIterator"
+      ]
+    },
+    {
+      "model": "stdlib_collections",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "symbols": [
+        "ArrayList",
+        "ArrayListIterator",
+        "checkIndexInRange",
+        "checkIndexInInsertRange",
+        "validatedListSliceBounds",
+        "add",
+        "remove",
+        "grow",
+        "reserve",
+        "updateVersion"
+      ]
+    },
+    {
+      "model": "stdlib_collections",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort.cj",
+      "symbols": [
+        "sort",
+        "sortBy",
+        "sortDescending"
+      ]
+    },
+    {
+      "model": "stdlib_collections",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "symbols": [
+        "stableSort",
+        "TimSort",
+        "timSort",
+        "maybeMerge",
+        "mergeAll",
+        "merge",
+        "mergeFromLeft",
+        "mergeFromRight"
+      ]
+    },
+    {
+      "model": "stdlib_collections",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "symbols": [
+        "unstableSort",
+        "introSort",
+        "selectPartitionPivot",
+        "getPartition"
+      ]
+    },
+    {
+      "model": "stdlib_collections",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": [
+        "reverseRange",
+        "insertionSort",
+        "binaryInsertionSort",
+        "heapify",
+        "heapSort",
+        "getMinRunLength"
+      ]
+    }
+  ]
+}

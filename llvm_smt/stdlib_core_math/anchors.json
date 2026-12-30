@@ -1,0 +1,71 @@
+{
+  "suite": "llvm_smt/stdlib_core_math",
+  "anchors": [
+    {
+      "case": "utf8_boundary_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "symbols": ["String", "fromUtf8", "checkUtf8Encoding", "toRuneArray", "utf8RuneSize", "get", "sliceUnchecked", "RunesToUtf8Bytes"]
+    },
+    {
+      "case": "utf8_boundary_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "symbols": ["checkInvalid", "checkUtf8Of2Bytes", "checkUtf8Of3Bytes", "checkUtf8Of4Bytes", "checkUtf8Of2BytesWithoutException", "checkUtf8Of3BytesWithoutException", "checkUtf8Of4BytesWithoutException"]
+    },
+    {
+      "case": "utf8_boundary_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "symbols": ["utf8Size", "utf8SizeUnchecked", "fromUtf8", "intoUtf8Array", "writeUtf8Unchecked", "checkIndexValid"]
+    },
+    {
+      "case": "overflow_math",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/overflow/checked_op_cjnative.cj",
+      "symbols": ["checkedAdd", "checkedSub", "checkedMul", "checkedDiv", "checkedMod", "checkedNeg"]
+    },
+    {
+      "case": "overflow_math",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/overflow/wrapping_op.cj",
+      "symbols": ["wrappingAdd", "wrappingSub", "wrappingMul", "wrappingDiv", "wrappingMod", "wrappingNeg"]
+    },
+    {
+      "case": "overflow_math",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/overflow/saturating_op.cj",
+      "symbols": ["saturatingAdd", "saturatingSub", "saturatingMul", "saturatingDiv", "saturatingMod", "saturatingNeg"]
+    },
+    {
+      "case": "overflow_math",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "symbols": ["gcd", "lcm"]
+    },
+    {
+      "case": "overflow_math",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "symbols": ["abs", "pow", "sqrt"]
+    },
+    {
+      "case": "calendar_duration",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/constants.cj",
+      "symbols": ["DAYS_BEFORE", "DAYS_OF_MONTH", "DAYS_OF_UNIX_TO_AD1", "DAYS_OF_MIN_TO_AD1", "DAYS_PER_400YEARS"]
+    },
+    {
+      "case": "calendar_duration",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/date_time.cj",
+      "symbols": ["DateTime", "daysSinceAD1", "daysAD1ToYear", "daysSinceUnix", "isLeapYear", "daysIn", "toSecondInYear", "toEpochSeconds", "toYearAndSecond", "getDate", "addDays", "addMonths", "addYears"]
+    },
+    {
+      "case": "calendar_duration",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/duration.cj",
+      "symbols": ["Duration", "of", "isSumOverflow", "checkSub", "compare", "getResult", "toMicroseconds", "toMilliseconds"]
+    }
+  ]
+}

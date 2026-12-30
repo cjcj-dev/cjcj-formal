@@ -1,0 +1,29 @@
+{
+  "suite": "tla/stdx_actors_encoding",
+  "anchors": [
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/actors.cj",
+     "symbols": ["SequentialDispatcher", "enableReceiverPriority", "startActorLoop", "hasPendingCancellation", "post", "threadHandle", "cancel"]},
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/mailbox.cj",
+     "symbols": ["Item", "Mailbox", "DEFAULT_MAILBOX_CAPACITY", "BoundedMailbox", "BoundedPriorityMailbox", "ArrayBlockingQueue", "add", "remove"]},
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/priority_queue.cj",
+     "symbols": ["ConcurrentPriorityQueue", "DEFAULT_NUM_OF_PRIORITIES", "queuePool", "semaphore", "add", "remove"]},
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/semaphore.cj",
+     "symbols": ["SingleConsumerSemaphore", "cnt", "signal", "wait", "fetchAdd", "fetchSub", "notifyAll"]},
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/actor_future.cj",
+     "symbols": ["ActorFuture", "execute", "result", "isReady", "mtx", "get", "tryGet", "FutureResult", "Pending", "Okay", "Exc", "Err", "getOrThrow"]},
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/macros/actor_macro.cj",
+     "symbols": ["ActorMacro", "addActorInstanceVar", "ReceiverModification", "modifyReceiver", "modifyReceiverWithPriority", "post"]},
+    {"model": "ActorsMailbox", "repo": "cangjie-stdx", "file": "src/stdx/actors/macros/macro_option.cj",
+     "symbols": ["DEFAULT_PRIORITY", "hasEnabledReceiverPriority", "getPriority", "parsePriority"]},
+    {"model": "bfs_stdx_actors_encoding", "repo": "cangjie-stdx", "file": "src/stdx/encoding/base64/base64_string.cj",
+     "symbols": ["BASE64_ENCODE_CHARS", "buildBase64DecodeTable", "fromBase64", "toBase64", "fromBase64String", "toBase64String"]},
+    {"model": "bfs_stdx_actors_encoding", "repo": "cangjie-stdx", "file": "src/stdx/encoding/hex/hex_string.cj",
+     "symbols": ["HEX_ENCODE_CHARS_LOW", "HEX_WHITESPACE", "HEX_INVALID", "buildHexDecodeTable", "decodeHexBytes", "encode", "fromHexString", "toHexString"]},
+    {"model": "bfs_stdx_actors_encoding", "repo": "cangjie-stdx", "file": "src/stdx/encoding/url/url.cj",
+     "symbols": ["URL", "encode", "encodeComponent", "encodeByTuple", "decode", "decodeComponent", "decodeByTuple", "checkAndDecode", "parseURL", "parseRegHost", "parsePath", "normalizePath", "parseUserInfo", "UserInfo", "hasRawUserInfo", "writeUserHostPath", "writePath", "replace", "parsePort", "toString"]},
+    {"model": "bfs_stdx_actors_encoding", "repo": "cangjie-stdx", "file": "src/stdx/encoding/url/url_util.cj",
+     "symbols": ["HEX_BYTE_ARR", "buildUrlHexDecodeTable", "urlByteTable", "URL_SAFE", "COMPONENT_SAFE", "FORM_SAFE", "RESERVED_COMPONENT", "HOST", "REG_NAME", "IPV6", "encodeEscapedBytes", "decode", "validateEscapeUtf8Span", "removeDotSegments"]},
+    {"model": "bfs_stdx_actors_encoding", "repo": "cangjie-stdx", "file": "src/stdx/encoding/url/form.cj",
+     "symbols": ["Form", "decodeKey", "decodeValue", "getAll", "toEncodeString", "writeFormPart"]}
+  ]
+}
