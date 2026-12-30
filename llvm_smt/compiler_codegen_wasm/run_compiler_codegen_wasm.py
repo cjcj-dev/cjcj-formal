@@ -335,6 +335,13 @@ def mpkg(name, std):
     org, rest, pos = "", name, name.find("::")
     if pos >= 0:
         org, rest = name[:pos + 1], name[pos + 2:]
+    return std[rest] if (not org and rest in std) else mname(org + rest)
+
+
+def mpkg_buggy_prefix(name, std):
+    org, rest, pos = "", name, name.find("::")
+    if pos >= 0:
+        org, rest = name[:pos + 1], name[pos + 2:]
     return std[rest] if rest in std else mname(org + rest)
 
 
@@ -429,19 +436,28 @@ class Demangler:
         return (pkg, name, gen, () if self.s[self.i:] == "v" else self.types("\0"))
 
 
-def fnv(name):
+def fnv32(name):
     h = 2166136261
     for c in name.encode():
         h = ((h ^ c) * 16777619) & 0xFFFFFFFF
     return h
 
 
+def fnv64(name):
+    h = 14695981039346656037
+    for c in name.encode():
+        h = ((h ^ c) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+    return h
+
+
 def proof3():
     print("Proof 3: mangling")
     pin(MU, 'return "${str.size}${str}"', "return base62 + MANGLE_WILDCARD_PREFIX", "var num = parsed - 1")
-    pin(BM, "orgName = packageName[0..pos + 1]", "if (let Some(shortName) <- StdPackageMangle(newPkgName)) { return shortName }",
+    pin(BM, "orgName = packageName[0..pos + 1]",
+        "if (orgName.isEmpty()) {",
+        "if (let Some(shortName) <- StdPackageMangle(newPkgName)) { return shortName }",
         "return MangleName(orgName + newPkgName)", "newMangled += MangleName(name)",
-        "MANGLE_TUPLE_PREFIX + DecimalToManglingNumber(", "hash = ((hash ^ UInt64(ch)) * 16777619u64) & 0xffffffffu64")
+        "MANGLE_TUPLE_PREFIX + DecimalToManglingNumber(", "hash = (hash ^ UInt64(ch)) * 1099511628211u64")
     std = dict(re.findall(r'case "(std\.[\w.]+)" => "(\w\w)"', src(SP)))
     prims = re.findall(r'case TypeKind\.TYPE_\w+ => "(\w+)"', body(MU, "PrimitiveTypeMangle"))
     check(len(std) > 20 and len(set(std.values())) == len(std), "all %d std package codes are distinct" % len(std))
@@ -488,20 +504,13 @@ def proof3():
     control(mname("1b") + mname(tail) == mname("b" + mname(tail)), "names that start with a digit (identifiers cannot)")
     print("  [INFO] out of scope: CJMangledCompression, local indices and generic-parameter codes")
     left, right = mpkg("std.core", std), mpkg("acme::std.core", std)
-    if left == right:
-        find("MangleFullPackageName drops the organization for std names: 'std.core' and 'acme::std.core' both"
-             " mangle to '%s'. Observed with the wave3 SDK cjc: importing std.math.abs and acme::std.math.abs"
-             " fails to link with 'duplicate symbol: _CNbg3absHl'." % left)
-    rng, seen_hash = random.Random(1), {}
-    for _ in range(600000):
-        name = "module_" + "".join(rng.choices("abcdefghijklmnopqrstuvwxyz", k=8)) + ".cj"
-        other = seen_hash.setdefault(fnv(name), name)
-        if other != name:
-            find("fileIdFor hashes file names over 12 characters to 32 bits, and a default build does not detect collisions:"
-                 " '%s' and '%s' share a file id. Observed with the wave3 SDK cjc: private functions of the same"
-                 " name and signature in these two files of one package merge, so one file silently calls the"
-                 " other's function; -O2 stops with 'Found same exportID'." % (other, name))
-            break
+    check(left != right, "org-qualified std package 'acme::std.core' (%s) does not collide with 'std.core' (%s)" % (right, left))
+    control(mpkg_buggy_prefix("std.core", std) == mpkg_buggy_prefix("acme::std.core", std),
+            "pre-fix MangleFullPackageName collided 'std.core' and 'acme::std.core'")
+    check(fnv64("module_dsvremkf.cj") != fnv64("module_ugctxykg.cj"),
+          "64-bit FNV-1a separates 32-bit FNV-1a colliders module_dsvremkf.cj and module_ugctxykg.cj")
+    control(fnv32("module_dsvremkf.cj") == fnv32("module_ugctxykg.cj"),
+            "pre-fix 32-bit FNV-1a collided module_dsvremkf.cj and module_ugctxykg.cj")
 
 
 # ---------------------------------------------------------------- Proof 4

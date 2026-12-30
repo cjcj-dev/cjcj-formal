@@ -75,25 +75,28 @@ python3 scripts/coverage_report.py \
 
 ## 已发现的真实缺陷汇总
 
-### A. 已随 `v0.0.9` 修复合入主线（9 项）
+### A. 已随 `v0.0.9` 修复合入主线（全部已验证转绿）
 
-| 模型 / 模块 | 编号与位置 | 违背不变量 | 修复提交 | 缺陷摘要 |
+| 套件 / 模型 | 位置与编号 | 违背不变量 | 修复提交 | 缺陷摘要 |
 |---|---|---|---|---|
-| `PackageInitPurge` | `tla/existing/PackageInitPurge.tla` | `NoStrandedSleeper` | `cjcj-runtime@c7c74817` | `purge` 清零 futex 字而未递增序列号，等待线程可能永久滞留。 |
-| `ZgcLocalRegion` | F1–F4（`z_mcc_local.cj`） | `LiveRefsVisible` / `NoStaleFrameRead` / `NoDroppedFinalizer` / `NoStrandedFrame` | `cjcj-runtime@e319d3de` | 跨层本地根归属错误、终结器扩容导致帧指针失效、晚注册终结器漏跑、异常展开滞留内层帧。 |
-| `LoaderDlopenUnload` | F1–F3（`dynamic_loader.cj`） | `NoBindToClosingEntry` / `NoChildUnmapDuringSnapshot` / `NoLeakedHandle` | `cjcj-runtime@e319d3de` | 复用 `CLOSING` 目录槽位、子包所属库未固定、并发 `dlopen` 重复句柄泄漏。 |
-| `TlsSessionWatchdog` | `src/stdx/net/tls/sessions.cj` | `NoPrematureEviction` | `cangjie-stdx@47d317e6` | 无锁 `queue.peek()` 与 `tryRemove()` 存在 8 步 TOCTOU 竞态，可能误删未过期会话。 |
+| `tla/existing` / `PackageInitPurge` | `package_init.cj` | `NoStrandedSleeper` | `cjcj-runtime@c7c74817` | `purge` 清零 futex 字而未递增序列号，等待线程可能永久滞留。 |
+| `tla/zgc` / `ZgcLocalRegion` | `z_mcc_local.cj`（F1–F4） | `LiveRefsVisible` / `NoStaleFrameRead` / `NoDroppedFinalizer` / `NoStrandedFrame` | `cjcj-runtime@e319d3de` | 跨层本地根归属错误、终结器扩容帧指针失效、晚注册终结器漏跑、异常展开滞留内层帧。 |
+| `tla/sched_loader` / `LoaderDlopenUnload` | `dynamic_loader.cj`（F1–F3） | `NoBindToClosingEntry` / `NoChildUnmapDuringSnapshot` / `NoLeakedHandle` | `cjcj-runtime@e319d3de` | 复用 `CLOSING` 目录槽位、子包所属库未固定、并发 `dlopen` 重复句柄泄漏。 |
+| `tla/wasm_tls` / `TlsSessionWatchdog` | `stdx/net/tls/sessions.cj` | `NoPrematureEviction` | `cangjie-stdx@47d317e6` | 无锁 `queue.peek()` 与 `tryRemove()` 存在 8 步 TOCTOU 竞态，可能误删未过期会话。 |
+| `tla/rt_zgc_remset` / `ZgcRemsetBarrier` | `z_relocate.cj`（`zRememberPromotedFields`） | `NoMissedRemsetRef` | `cjcj-runtime@1e9787ce` | 分代 ZGC 跨 3 周期 Epoch 别名漏记 old→young remembered set 边。 |
+| `tla/zgc_alloc_mark` / `ZgcPageAllocator` | `z_mcc_runtime.cj`（`zMccDumpCJHeapData`） | `NoStaleDescriptorRead` | `cjcj-runtime@1e9787ce` | 堆转储遍历页描述符未持有 `ZH_ALLOC_LOCK`。 |
+| `tla/sync_timer` | `sync_primitives.cj`（`SYNC-1`）、`timer_live.cj`（`TIMER-1..2`） | `StarvingHandoff` / `CancelledNeverFires` | `cjcj-runtime@1e9787ce` | 新到线程快路径抢占 `STARVING` 交接许可；周期定时器回调内 `Stop` 未停；`timerResetAt` 遇 `MOVING` 直接失败。 |
+| `tla/eh_signal` + `rt_sched_mem` + `rt_loader_api` | `exception_throw.cj` / `eh_api.cj` / `standalone.cj` / `sched_live.cj` / `rt_carrier.cj` / `mmap_arena.cj` / `rt_entrypoints.cj` / `rt_runtime_state.cj` | `PreemptNotLost` / `CursorMonotone` / `DestroyReleasesAllPages` / `AcceptedTaskNotLost` / `ShutdownDrains` | `cjcj-runtime@1e9787ce` | 异常展开单调帧指针、`StackOverflowError` 构造期保护页重装、worker 抢占信号路由、满页回收、溢出队列与 M:N 关闭排空。 |
+| `llvm_smt/compiler_codegen_wasm` | `BaseMangler.cj` / `ArenaAST2CHIR.cj`（`FIND-1..2`）、`ChirToWasm.cj` | `MangleInjective` / `VArrayStrideMatch` | `cjcj@22ab17cb` | 32 位 FNV-1a 文件哈希碰撞导致静默调错函数/`-O2` ICE；`acme::std.math` 与 `std.math` 符号冲突；`wasmemit` `TYPE_VARRAY` 步长不一致。 |
+| `tla/compiler_pipeline` | `FrontendTool.cj` / `CompilerInstance.cj` / `Driver.cj` / `CompilerPlugins.cj` | `NoStaleArtifactReuse` | `cjcj@22ab17cb` | 改为后端前失效 `.cachedast`、成功后原子提交 `.cachedast.pending`，并保证异常不跳过剩余插件关闭。 |
+| `tla/compiler_front_cjo` + `compiler_tools` | `CjoVerifier.cj` / `FlatBufferRuntime.cj` / `InvokeUtil.cj` | `BoundedTableVerification` / `NoLeakedMacroHandle` | `cjcj@22ab17cb` | 去除 `VerifyComplexity` 回绕并设按文件长度限幅的 `maxTables`；宏库注册失败关闭句柄并加锁序列化加载。 |
+| `tla/http2_stdx` | `http_client2_0.cj` / `collection_extend.cj` / `coroutine_pool.cj`（`H2-1..3`, `POOL-1..3`） | `NoSpuriousFlowError` / `NoCircularWait` / `NoLostTask` | `cangjie-stdx@1d65f0de` | HTTP/2 客户端前置扣减流控窗口、非阻塞多流调度、锁内更新 `remoteSettings`；协程池关闭原子复查与异常兜底。 |
+| `tla/stdlib_concurrent` | `concurrent_hash_map.cj` / `reentrant_read_write_mutex.cj` | `SizeNonNegative` / `IsEmptySound` | `cangjie-runtime@87eeeb97` | 在释放 stripe 锁前更新 `counts[]` 消除瞬态负计数/误空；`writeOwner` 初始化为 `NO_THREAD(-1)`。 |
+| `tla/compiler_tools` | `cjcj-tools` `Framing.cj`（`LSP-DESYNC`） | `ResyncToNextFrame` | `cjcj-tools@e48eb1be` | 畸形头拒收后进入字节级 `resync` 扫描至下一合法 `Content-Length` 边界，避免吞丢后续请求。 |
 
-### B. 扩展验证新发现的待修复缺陷（规划至 `v0.0.10` 追踪）
+### B. 保留为条件性/规划项的观察（`v0.0.10`）
 
-| 套件 / 模型 | 编号与位置 | 违背不变量 | 缺陷摘要 |
-|---|---|---|---|
-| `rt_zgc_remset` / `ZgcRemsetBarrier` | `z_relocate.cj`（`zPreparePromotion` / `zRememberPromotedFields`） | `NoMissedRemsetRef` | 跨 3 个分代 ZGC 周期的 Epoch 别名竞态：晋升期间并发写入 old 引用未重着色也未入 remset，两周期后 epoch 回绕误判 store-good 导致后续 old→young 边漏记。 |
-| `compiler_codegen_wasm` | `BaseMangler.cj`（`fileIdFor` / `MangleFullPackageName`） | `MangleInjective` | **已用真实 `cjc` 复现**：32 位 FNV-1a 文件哈希碰撞导致默认构建静默调用错误函数（`-O2` ICE）；`std.math.abs` 与 `acme::std.math.abs` 修饰符号冲突。 |
-| `compiler_pipeline` / `IncrementalCacheSoundness` | `FrontendTool.cj` / `CompilerInstance.cj` | `NoStaleArtifactReuse` | `.cachedast` 摘要在后端执行前提交，若后端失败，下次增量编译误判 `NO_CHANGE` 并链接旧 `.o`。 |
-| `compiler_tools` / `LspFramingRecovery` | `cjcj-tools` `Framing.cj`（`TryReadMessage`） | `ResyncToNextFrame` | **已实测确认**：拒收超大请求头时未跳过对应 `body1`，导致紧随其后的合法 `hdr2` 被吞丢。 |
-| `http2_stdx` / `Http2StreamFlowControl` + `HttpCoroutinePool` | `stdx.net.http`（`H2-1..3`、`POOL-1..3`） | `NoSpuriousFlowError` / `NoCircularWait` / `NoLostTask` | HTTP/2 客户端流控扣减时机、阻塞 DATA 拖慢其他帧、`remoteSettings` 锁外更新，以及协程池关闭/异常退出竞态。 |
-| `eh_signal` / `sync_timer` / `io_uring_net` / `stdlib_concurrent` / `compiler_front_cjo` | `PreemptNotLost`、`SYNC-1`/`TIMER-1..2`、`U1`、`ConcurrentHashMap.size`、`CJO-TABLE-CAP` 等 | 各对应不变量 | 均已固化为非阻塞 `[FIND]` 探针，附带最短反例路径供 `v0.0.10` 逐项根治。 |
+- `ZgcLocalRegion` F5（跨载体调度器解绑钩子）、`ZgcSafepointHandshake` F6（无生产调用方的 `syncGcPauseBegin`）、`IoUringSubmission` U1（强制开启 `io_uring` 且原生阻塞）、`WindowsIocpClose` W1（条件性 `WSAEMSGSIZE` 观察）、`WasmJspiSuspendEh` F1/F2（候选项）与 `TypeInfoCacheUnload` 条件性调用方固定约束，均保留为非阻塞 `[FIND]` 探针继续在 `v0.0.10` 跟进。
 
 ## CI 流水线
 
