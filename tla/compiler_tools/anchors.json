@@ -1,0 +1,105 @@
+{
+  "suite": "tla/compiler_tools",
+  "anchors": [
+    {
+      "model": "MacroLibLifecycle",
+      "repo": "cjcj",
+      "file": "packages/macro/src/InvokeUtil.cj",
+      "symbols": [
+        "openedLibHandlesLock",
+        "openedLibHandles",
+        "RuntimeHandle",
+        "OpenInLinkMap",
+        "OpenMacroInNamespace",
+        "RegisterMacroHostDispatchInNamespace",
+        "OpenMacroLibrary",
+        "GetOpenedLibHandles",
+        "SetOpenedLibHandles",
+        "CloseSymbolTable",
+        "SubmitTask",
+        "CompleteTask",
+        "CloseRuntime",
+        "outstandingTasks",
+        "taskFailure",
+        "closeFailure"
+      ]
+    },
+    {
+      "model": "MacroLibLifecycle",
+      "repo": "cjcj",
+      "file": "packages/macro/src/InvokeUtilCJNative.cj",
+      "symbols": [
+        "FindMacroDefMethod"
+      ]
+    },
+    {
+      "model": "MacroLibLifecycle",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbols": [
+        "evaluateNativeMacro",
+        "EvaluateReadyNativeCalls",
+        "CollectMacroLibs"
+      ]
+    },
+    {
+      "model": "MacroLibLifecycle",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluationSrv.cj",
+      "symbols": [
+        "evalServerCalls",
+        "FindDef"
+      ]
+    },
+    {
+      "model": "MacroLibLifecycle",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Handles.cj",
+      "symbols": [
+        "LLHandles",
+        "Of",
+        "Get",
+        "ContextCreated",
+        "ContextDisposed",
+        "liveContexts",
+        "next"
+      ]
+    },
+    {
+      "model": "MacroLibLifecycle",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LLVM.cj",
+      "symbols": [
+        "LLVMContextHandle",
+        "LLVMContextDispose",
+        "closed"
+      ]
+    },
+    {
+      "model": "LspFramingRecovery",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/protocol/src/Framing.cj",
+      "symbols": [
+        "MessageFramer",
+        "MAX_CONTENT_LENGTH",
+        "MAX_HEADER_BYTES",
+        "pending",
+        "contentLength",
+        "discardRemaining",
+        "FeedChunk",
+        "TryReadMessage"
+      ]
+    },
+    {
+      "model": "LspFramingRecovery",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "symbols": [
+        "framer",
+        "FeedChunk",
+        "TryReadMessage",
+        "cancelRequest"
+      ]
+    }
+  ]
+}

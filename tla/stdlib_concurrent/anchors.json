@@ -1,0 +1,19 @@
+{
+  "suite": "tla/stdlib_concurrent",
+  "anchors": [
+    {"model": "ConcurrentHashMapResize", "repo": "cangjie-runtime", "file": "stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+     "symbols": ["KVList", "Bucket", "MutexLockGroup", "HNode", "freezeFlags", "freeze", "freezePrevious", "getValue", "getFromPrevious", "migrate", "tryGetBucketWithEntries", "copyPutWith", "copyRemoveWith", "putInternal", "removeInternal", "tryResizeWithTable", "migratedIndex", "curHNodeVersion", "countInc", "counts"]},
+    {"model": "NonBlockingQueue", "repo": "cangjie-runtime", "file": "stdlib/libs/std/collection/concurrent/non_blocking_queue.cj",
+     "symbols": ["Block", "BUF_SIZE", "allocated", "committed", "reserved", "isExtended", "push", "pop", "takeSlot", "ConcurrentLinkedQueue", "NonBlockingQueue", "add", "remove", "newBlock", "nextBlock"]},
+    {"model": "StdSyncRwLockBarrier", "repo": "cangjie-runtime", "file": "stdlib/libs/std/sync/read_write_lock.cj",
+     "symbols": ["ReadWriteLock", "ReadLock", "WriteLock"]},
+    {"model": "StdSyncRwLockBarrier", "repo": "cangjie-runtime", "file": "stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+     "symbols": ["ReadWriteLockImpl", "SHARE_UNIT", "WRITE_UNIT", "waitingWriters", "readerSyncList", "writerSyncList", "readLock", "readUnlock", "writeLock", "writeUnlock"]},
+    {"model": "StdSyncRwLockBarrier", "repo": "cangjie-runtime", "file": "stdlib/libs/std/sync/sync_list.cj",
+     "symbols": ["NotifyOnce", "SyncList", "hasWaiters", "waitIf", "notifyOne", "notifyAll"]},
+    {"model": "StdSyncRwLockBarrier", "repo": "cangjie-runtime", "file": "stdlib/libs/std/sync/sync_counter.cj",
+     "symbols": ["SyncCounter", "dec", "waitUntilZero"]},
+    {"model": "StdSyncRwLockBarrier", "repo": "cangjie-runtime", "file": "stdlib/libs/std/sync/barrier.cj",
+     "symbols": ["Barrier", "syncCounter", "wait"]}
+  ]
+}

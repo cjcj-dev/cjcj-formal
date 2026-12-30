@@ -1,0 +1,153 @@
+{
+  "suite": "tla/compiler_front_cjo",
+  "anchors": [
+    {
+      "model": "LexParseProgress",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "ScanMultiLineComment",
+        "ScanComment",
+        "ScanStringOrJString",
+        "ScanMultiLineString",
+        "ScanMultiLineRawString",
+        "ScanInterpolationString",
+        "ScanInterpolationStringLiteralHoleBalancedText",
+        "ScanInterpolationStringLiteralHoleComment",
+        "ProcessInterpolationStringLiteralLineBreak",
+        "ReadUTF8Char",
+        "ReadUTF8CharFromMultiBytes",
+        "CheckArraySize",
+        "interpolations",
+        "stringStarts",
+        "NextView"
+      ]
+    },
+    {
+      "model": "LexParseProgress",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserUtils.cj",
+      "symbols": [
+        "DetectPrematureEnd",
+        "deadlocked",
+        "ImplementConsumeStrategy",
+        "ConsumeUntilAny",
+        "ConsumeUntil",
+        "ConsumeCommon",
+        "SkipPairedBrackets",
+        "ConsumeUntilDecl",
+        "TargetTokenConsumedControl"
+      ]
+    },
+    {
+      "model": "LexParseProgress",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "ParseClassBody",
+        "ParseClassLikeBody",
+        "CheckSkipRcurOrPrematureEnd",
+        "HAS_BROKEN"
+      ]
+    },
+    {
+      "model": "LexParseProgress",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "deadlocked",
+        "Next",
+        "PeekView",
+        "SkipNLOrSemi"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/modules/src/PackageManager.cj",
+      "symbols": [
+        "ResolveDependence",
+        "CollectDeps",
+        "CollectDepsInFile",
+        "TarjanForSCC",
+        "packageToOtherSccMap"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/modules/src/PackageDependencies.cj",
+      "symbols": [
+        "GetAllDependencyPackageNames",
+        "GetEdges"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportLookup.cj",
+      "symbols": [
+        "AddPackageDeclMap",
+        "BuildPackageMembers",
+        "visitedPkgs",
+        "packageMembersVisited"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportDiagnostics.cj",
+      "symbols": [
+        "package_import_itself_illegal"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "VerifyPackageBuffer",
+        "VerifyCjoPackage"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "LoadOwnedPackageDependenciesImpl",
+        "VerifyForData",
+        "BuildDeclIndex"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "VerifyCjoPackage",
+        "verifyCjoBuffer",
+        "verifyTable",
+        "verifyField",
+        "verifyElements",
+        "maxTables",
+        "maxDepth"
+      ]
+    },
+    {
+      "model": "CjoFlatbuffersImport",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "VerifierOptions",
+        "VerifierTemplate",
+        "VerifyComplexity",
+        "VerifyOffset",
+        "VerifyTableStart",
+        "VerifyVectorOrString",
+        "EndTable",
+        "numTables"
+      ]
+    }
+  ]
+}

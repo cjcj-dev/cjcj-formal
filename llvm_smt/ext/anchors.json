@@ -1,0 +1,50 @@
+{
+  "suite": "llvm-smt-ext-v1",
+  "description": "Source text each .ll case models. run_smt_ext.py fails if a present source file no longer contains a symbol.",
+  "anchors": [
+    {
+      "case": "stateword_color_bitfield",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/object_header.cj",
+      "symbols": [
+        "STATE_WORD_STATE_SHIFT: UInt64 = 48u64",
+        "STATE_WORD_ADDR48_MASK: UInt64 = 0x0000_FFFF_FFFF_FFFFu64",
+        "OBJECT_STATE_INVISIBLE_BIT: UInt16 = 4u16",
+        "FORWARDED=3"
+      ]
+    },
+    {
+      "case": "stateword_color_bitfield",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "symbols": [
+        "Z_POINTER_FIXED_ADDRESS_SHIFT: UInt64 = 16u64",
+        "(addr.raw << Z_POINTER_FIXED_ADDRESS_SHIFT) | colorBits",
+        "ptr.raw >> Z_POINTER_FIXED_ADDRESS_SHIFT"
+      ]
+    },
+    {
+      "case": "bounds_check_ult_vs_slt",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArray.cj",
+      "symbols": [
+        "func EmitIndexCheck",
+        "CreateICmp(LLVMIntPredicate.UGE, indexI64, lenI64",
+        "CreateICmp(LLVMIntPredicate.SLT, indexI64, GetInt64(0))",
+        "CreateICmp(LLVMIntPredicate.SGE, indexI64, lenI64)"
+      ]
+    },
+    {
+      "case": "align_roundup_overflow",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGUtils.cj",
+      "symbols": ["func AlignedUpTo", "((offset + align - 1u64) / align) * align"]
+    },
+    {
+      "case": "atomic_barrier_ordering",
+      "repo": "llvm",
+      "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+      "symbols": ["decodeC11LoadAtomicOrdering", "std::optional<AtomicOrdering> Order", "Load->setAtomic(*Order)"]
+    }
+  ]
+}

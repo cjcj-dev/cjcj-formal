@@ -31,7 +31,7 @@ jobs:
   verify:
     name: All 4 Formal Suites (TLA+ / CBMC / LLVM-SMT / 6-Repo ABI)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout cjcj-formal
@@ -148,6 +148,9 @@ jobs:
             --require-tlc \
             --require-cbmc \
             --require-all-repos \
+            --min-rt-pkg-pct 100 \
+            --min-compiler-pkg-pct 100 \
+            --coverage-md formal_coverage.md \
             --rt repos/cjcj-runtime \
             --cjcj repos/cjcj \
             --stdlib repos/cangjie-runtime \
@@ -173,8 +176,12 @@ jobs:
             echo "| cjcj-llvm | \`${{ steps.pins.outputs.llvm_sha }}\` |"
             echo ""
             echo '```text'
-            tail -n 30 formal_run.log || true
+            tail -n 45 formal_run.log || true
             echo '```'
+            if [ -f formal_coverage.md ]; then
+              echo ""
+              cat formal_coverage.md
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload verification log

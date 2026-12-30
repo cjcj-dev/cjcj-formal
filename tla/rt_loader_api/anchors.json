@@ -1,0 +1,27 @@
+{
+  "suite": "tla/rt_loader_api",
+  "anchors": [
+    {"model": "TypeInfoCacheUnload", "repo": "cjcj-runtime", "file": "packages/rt_loader/src/type_info_fast_map.cj",
+     "symbols": ["tiFastMapGet", "tiFastMapInsertIntoTable", "timRememberGeneric", "timGenericLookup", "timGenericInsert", "TFM_MAP_OFF_GENERATION"]},
+    {"model": "TypeInfoCacheUnload", "repo": "cjcj-runtime", "file": "packages/rt_loader/src/type_lookup_cache.cj",
+     "symbols": ["timEpoch", "timInvalidate", "timCacheFill", "timRemember", "loaderGetMTableAndOuterTI", "timLookupSubtype", "TIM_OFF_READERS"]},
+    {"model": "TypeInfoCacheUnload", "repo": "cjcj-runtime", "file": "packages/rt_loader/src/type_info_manager.cj",
+     "symbols": ["loaderPurgeImageMetadata", "timGrowOuterLocked", "timReleaseRetiredOuterSlabs", "timRecordOuterLocked", "loaderTimRegisterOuterExtension", "timDispatchMiss", "timGenericMiss", "loaderGetOrCreateTypeInfo"]},
+    {"model": "TypeInfoCacheUnload", "repo": "cjcj-runtime", "file": "packages/rt_loader/src/image_registry.cj",
+     "symbols": ["loaderUnregisterImage"]},
+    {"model": "TypeInfoCacheUnload", "repo": "cjcj-runtime", "file": "packages/rt_loader/src/dynamic_loader.cj",
+     "symbols": ["loaderLibraryUnLoad"]},
+    {"model": "RuntimeInitShutdownApi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_runtime_state.cj",
+     "symbols": ["g_runtimeUsers", "RT_TRANSITION", "rtRetainRuntime", "rtReleaseRuntime", "rtInitStateWithHeap", "rtBuildState", "rtApiStateShutdown"]},
+    {"model": "RuntimeInitShutdownApi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_transition.cj",
+     "symbols": ["rtSaveC2N", "rtEnterC2N", "rtLeaveC2N", "rtDeleteC2N"]},
+    {"model": "RuntimeInitShutdownApi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_apply.cj",
+     "symbols": ["rtApply", "rtApplyImpl", "rtAllocRootRangeBuf", "zRuntimeRegisterRootRange", "zRuntimeUnregisterRootRange"]},
+    {"model": "RuntimeInitShutdownApi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_carrier.cj",
+     "symbols": ["rtAttachForeign", "rtDetachForeign", "rtEnsureFinalizerCarrier", "rtStopFinalizerCarrier", "rtUninstallCarrier"]},
+    {"model": "RuntimeInitShutdownApi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_mn.cj",
+     "symbols": ["rtWorkerStart", "rtCreateWorker"]},
+    {"model": "RuntimeInitShutdownApi", "repo": "cjcj-runtime", "file": "packages/rt_api/src/rt_entrypoints.cj",
+     "symbols": ["FiniCJRuntime", "rtApiShutdown"]}
+  ]
+}

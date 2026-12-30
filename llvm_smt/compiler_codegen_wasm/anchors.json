@@ -1,0 +1,27 @@
+{
+  "suite": "llvm_smt/compiler_codegen_wasm",
+  "anchors": [
+    {"case": "codegen_typearg_dispatch", "repo": "cjcj", "file": "packages/codegen/src/IRBuilderTypeInfo.cj",
+     "symbols": ["LoadRuntimeTypeArgFromTypeInfo", "LoadRuntimeTypeArgFromTiArray", "GetRuntimeFuncTypeArgIndex", "UsesSuperTypeInfoAsElementArg", "GetSuperTypeInfoFromTypeInfo"]},
+    {"case": "typeinfo_layout", "repo": "cjcj", "file": "packages/codegen/src/RuntimeLayout.cj",
+     "symbols": ["typeArgsIndex", "typeArgsOffset", "superTypeInfoIndex", "superTypeInfoOffset"]},
+    {"case": "typeinfo_layout", "repo": "cjcj", "file": "packages/codegen/src/CGCommonDef.cj",
+     "symbols": ["GetOrCreateTypeInfoType", "body[TypeInfoLayout.typeArgsIndex]"]},
+    {"case": "struct_layout", "repo": "cjcj", "file": "packages/lltext/src/Layout.cj",
+     "symbols": ["StructLayout", "AlignTo", "AllocSize"]},
+    {"case": "wasm_memop_legality", "repo": "cjcj", "file": "packages/wasmemit/src/WasmBinary.cj",
+     "symbols": ["memOp", "i32Load", "i64Load", "i32Load8U", "f32Load", "f64Load", "i32Store16"]},
+    {"case": "wasm_memop_legality", "repo": "cjcj", "file": "packages/wasmemit/src/ChirToWasm.cj",
+     "symbols": ["emitLoadScalar", "emitStoreScalar", "wasmValType", "scalarByteSize", "fieldStorageSize", "layoutOfDef", "fieldOffsetAndType"]},
+    {"case": "wasm32_ptr_trunc_zext", "repo": "cjcj", "file": "packages/wasmemit/src/ChirToWasm.cj",
+     "symbols": ["0xADu8", "0xA7u8"]},
+    {"case": "mangle_injectivity", "repo": "cjcj", "file": "packages/mangle/src/MangleUtils.cj",
+     "symbols": ["MangleName", "DecimalToManglingNumber", "PrimitiveTypeMangle"]},
+    {"case": "mangle_injectivity", "repo": "cjcj", "file": "packages/mangle/src/BaseMangler.cj",
+     "symbols": ["MangleFullPackageName", "MangleUserDefinedType", "MangleTupleType", "MangleFuncParams", "fnv1aHash", "fileIdFor"]},
+    {"case": "mangle_injectivity", "repo": "cjcj", "file": "packages/mangle/src/StdPkg.cj",
+     "symbols": ["StdPackageMangle"]},
+    {"case": "lltext_escape", "repo": "cjcj", "file": "packages/lltext/src/Printer.cj",
+     "symbols": ["Escape", "QuoteName", "AppendHex"]}
+  ]
+}

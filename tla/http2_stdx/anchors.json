@@ -1,0 +1,25 @@
+{
+  "suite": "tla/http2_stdx",
+  "anchors": [
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_client2_0.cj",
+     "symbols": ["HttpClientEngine2", "sendRequestFrames", "parseFrame", "waitWindow", "wakeWindowWaiters", "onWindowUpdateRead", "sendWindowUpdate", "onSettingsRead", "setActiveStreamWindow", "onGoawayRead", "shutdown", "purgeStream", "remoteWindow", "remoteWindowMonitor", "streamsLock"]},
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/http_server2_0.cj",
+     "symbols": ["HttpServer2", "writeFrame", "writeQueuedFrames", "onWindowUpdateRead", "processDataFlow", "windowUpdateOnDataConsumed", "onClosedStreamFrame", "tryReturnStreamToPoolLocked", "setActiveStreamWindow", "createPushStream", "onGoawayRead", "purgeStream"]},
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/stream_client.cj",
+     "symbols": ["ClientStream", "shouldStopRequestBody", "blockForWindowUpdate", "onWindowUpdateRead", "onRstRead", "handlePeerReset", "rejectInitialHeadersOnGoaway", "failInitialHeaders", "writeBody"]},
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/stream_server2_0.cj",
+     "symbols": ["Stream", "onDataRead", "onWindowUpdateRead", "onRSTRead", "cleanDataQueue", "waitIfWindowNegative", "purgeStream", "generation", "windowMonitor"]},
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/pool.cj",
+     "symbols": ["ConcurrentRingPool", "ConcurrentRing", "PutSafeRingPool", "ArrayPool", "ArrayWrapper", "put", "get"]},
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/frame.cj",
+     "symbols": ["DataFrame", "recyclePayload", "writeTo", "flush"]},
+    {"model": "Http2StreamFlowControl", "repo": "cangjie-stdx", "file": "src/stdx/net/http/buffered_conn.cj",
+     "symbols": ["BufferedConn", "BufferedWriter", "bufferedWriter", "flush"]},
+    {"model": "HttpCoroutinePool", "repo": "cangjie-stdx", "file": "src/stdx/net/http/coroutine_pool.cj",
+     "symbols": ["CoroutinePool", "Worker", "FutureTask", "RejectPolicy", "submit", "start", "run", "runTask", "taskEnqueue", "ensureWorkerForQueuedTask", "workerIsFree", "close", "closeGracefully", "workersMutex", "workerCount", "selfNode", "runningTask"]},
+    {"model": "HttpCoroutinePool", "repo": "cangjie-stdx", "file": "src/stdx/net/http/collection_extend.cj",
+     "symbols": ["ClosableBlockingQueue", "enqueue", "tryEnqueue", "dequeue", "tryDequeue", "stateMtx", "quit"]},
+    {"model": "HttpCoroutinePool", "repo": "cangjie-stdx", "file": "src/stdx/net/http/server.cj",
+     "symbols": ["CoroutinePool", "submit", "closeGracefully", "quit"]}
+  ]
+}

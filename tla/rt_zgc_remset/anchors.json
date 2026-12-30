@@ -1,0 +1,147 @@
+{
+  "suite": "tla/rt_zgc_remset",
+  "anchors": [
+    {
+      "model": "ZgcRemsetBarrier",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+      "symbols": [
+        "zxSetBits",
+        "zRemsetCurrentMap",
+        "zRemsetPreviousMap",
+        "zRemember",
+        "zRememberUnchecked",
+        "zRemsetFlip",
+        "zRemsetScan",
+        "zRemsetScanPage",
+        "zScanRememberedField"
+      ]
+    },
+    {
+      "model": "ZgcRemsetBarrier",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+      "symbols": [
+        "zWriteHeapSlot",
+        "zMccWriteRefFieldStrong",
+        "zMccStoreBarrierOnHeapField"
+      ]
+    },
+    {
+      "model": "ZgcRemsetBarrier",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+      "symbols": [
+        "zPreStore",
+        "zPreStoreSlow",
+        "zStoreColored",
+        "zMutatorFlush"
+      ]
+    },
+    {
+      "model": "ZgcRemsetBarrier",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_driver.cj",
+      "symbols": [
+        "zPauseBegin",
+        "zPauseMarkStart",
+        "zPauseMarkEnd",
+        "zPauseRelocateStart",
+        "zCollectYoung",
+        "zMarkField"
+      ]
+    },
+    {
+      "model": "ZgcRemsetBarrier",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "symbols": [
+        "zLoadBarrier",
+        "zPreparePromotion",
+        "zRememberPromotedFields",
+        "zFlipAgePages",
+        "zSelectRelocationSet"
+      ]
+    },
+    {
+      "model": "ZgcRemsetBarrier",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "symbols": [
+        "flipYoungMarkStart",
+        "flipYoungRelocateStart",
+        "loadGood",
+        "setGoodMasks"
+      ]
+    },
+    {
+      "model": "ZgcAllocStallCycle",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_alloc.cj",
+      "symbols": [
+        "zMccNewObject",
+        "zMccNewObjectSlow",
+        "zAllocArraySlow",
+        "zAllocPinnedBytes"
+      ]
+    },
+    {
+      "model": "ZgcAllocStallCycle",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+      "symbols": [
+        "zAllocRaw",
+        "zRetryAfterCollection",
+        "zTryAllocRaw",
+        "zAllocRawSlow"
+      ]
+    },
+    {
+      "model": "ZgcAllocStallCycle",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+      "symbols": [
+        "zRuntimeCollect",
+        "zDriverMain",
+        "zWaitForRequest",
+        "zRunCollection",
+        "zPostProactive"
+      ]
+    },
+    {
+      "model": "ZgcAllocStallCycle",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_driver.cj",
+      "symbols": [
+        "zSignal",
+        "zAwaitChange",
+        "zStartDriver",
+        "zDriverCollectMinor",
+        "zDriverCollectMajor",
+        "zFinishCycle"
+      ]
+    },
+    {
+      "model": "ZgcAllocStallCycle",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_heap.cj",
+      "symbols": [
+        "ZH_REQUEST",
+        "ZH_ACTIVE",
+        "ZH_COMPLETE",
+        "ZH_REQUEST_LOCK",
+        "ZH_EDEN_PAGES",
+        "ZH_STAT_GC_FREED_BYTES"
+      ]
+    },
+    {
+      "model": "ZgcAllocStallCycle",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+      "symbols": [
+        "zAllocatePage",
+        "zDeferRefill"
+      ]
+    }
+  ]
+}

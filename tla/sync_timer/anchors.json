@@ -1,0 +1,15 @@
+{
+  "suite": "tla/sync_timer",
+  "anchors": [
+    {"model": "SyncPrimitives", "repo": "cjcj-runtime", "file": "packages/rt_sync/src/sync_primitives.cj",
+     "symbols": ["semTryDec", "semAcquire", "semRelease", "futexWaitMaybeTimed", "syncMutexLockCount", "mutexLockContended", "syncMutexUnlockCount", "syncFutureWait", "syncFutureNotifyAll", "condWaitOnNode", "condNotifyNode", "sequenceChanged", "parkOnSequence", "wakeSequence", "MUTEX_STATE_SPINNING", "MUTEX_STATE_STARVING", "MUTEX_STATE_LOCKED", "MUTEX_STATE_WAITER_UNIT", "MUTEX_STARVING_NS"]},
+    {"model": "SyncPrimitives", "repo": "cjcj-runtime", "file": "packages/rt_sync/src/sync_pool.cj",
+     "symbols": ["SYNC_NODE_OFF_FUTEX", "SYNC_NODE_OFF_WAITERS", "syncGetOrAllocNode"]},
+    {"model": "SyncPrimitives", "repo": "cjcj-runtime", "file": "packages/rt_sched/sched_live.cj",
+     "symbols": ["schedLiveWaitqueuePark", "schedLiveWaitqueueWakeOne", "schedLiveWaitqueueWakeAll", "schedTrampWqTimerCb", "wqUnlinkNode"]},
+    {"model": "TimerHeapCancel", "repo": "cjcj-runtime", "file": "packages/rt_sched/timer_live.cj",
+     "symbols": ["timerHeapUpdateDdl0", "timerSiftUp", "timerSiftDown", "timerHeapDoAdd", "timerPop", "timerRemoved", "timerWakeTime", "timerNeedsCompaction", "timerHeapAdjust", "timerHeapTopAdjust", "schedLiveTimerNew", "schedLiveTimerTryStop", "schedLiveTimerStop", "schedLiveTimerReset", "timerResetAt", "timerTriggerProc", "timerEarliest", "TIMER_FORKS", "TIMER_WAITING", "TIMER_RUNNING", "TIMER_STOPPED", "TIMER_REMOVED", "TIMER_MODIFYING", "TIMER_MODIFIED_AHEAD", "TIMER_MODIFIED_DELAYED", "TIMER_MOVING", "TH_OFF_DDL0", "TH_OFF_ADJUST", "TH_OFF_STOPPED"]},
+    {"model": "TimerHeapCancel", "repo": "cjcj-runtime", "file": "packages/rt_sched/netpoll_live.cj",
+     "symbols": ["wakeTimerPoller", "pollIdle", "NP_BLOCKING", "NP_POLL_UNTIL", "NP_CONSUMER"]}
+  ]
+}

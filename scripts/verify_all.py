@@ -39,6 +39,31 @@ BFS_SCRIPTS = [
     ("tla:zgc", ROOT / "tla/zgc/bfs_zgc.py"),
     ("tla:sched_loader", ROOT / "tla/sched_loader/bfs_sched_loader.py"),
     ("tla:wasm_tls", ROOT / "tla/wasm_tls/bfs_wasm_tls.py"),
+    ("tla:sync_timer", ROOT / "tla/sync_timer/bfs_sync_timer.py"),
+    ("tla:zgc_alloc_mark", ROOT / "tla/zgc_alloc_mark/bfs_zgc_alloc_mark.py"),
+    ("tla:io_uring_net", ROOT / "tla/io_uring_net/bfs_io_uring_net.py"),
+    ("tla:stdlib_concurrent", ROOT / "tla/stdlib_concurrent/bfs_stdlib_concurrent.py"),
+    ("tla:http2_stdx", ROOT / "tla/http2_stdx/bfs_http2_stdx.py"),
+    ("tla:eh_signal", ROOT / "tla/eh_signal/bfs_eh_signal.py"),
+    ("tla:compiler_tools", ROOT / "tla/compiler_tools/bfs_compiler_tools.py"),
+    ("tla:rt_sched_mem", ROOT / "tla/rt_sched_mem/bfs_rt_sched_mem.py"),
+    ("tla:rt_zgc_remset", ROOT / "tla/rt_zgc_remset/bfs_rt_zgc_remset.py"),
+    ("tla:rt_loader_api", ROOT / "tla/rt_loader_api/bfs_rt_loader_api.py"),
+    ("tla:rt_wasm_gc", ROOT / "tla/rt_wasm_gc/bfs_rt_wasm_gc.py"),
+    ("tla:compiler_pipeline", ROOT / "tla/compiler_pipeline/bfs_compiler_pipeline.py"),
+    ("tla:compiler_front_cjo", ROOT / "tla/compiler_front_cjo/bfs_compiler_front_cjo.py"),
+]
+
+CBMC_SCRIPTS = [
+    ("cbmc:core", ROOT / "cbmc/run_cbmc.py"),
+    ("cbmc:ext", ROOT / "cbmc/ext/run_cbmc_ext.py"),
+]
+
+SMT_SCRIPTS = [
+    ("llvm_smt:core", ROOT / "llvm_smt/run_alive2.py"),
+    ("llvm_smt:ext", ROOT / "llvm_smt/ext/run_smt_ext.py"),
+    ("llvm_smt:sema_chir", ROOT / "llvm_smt/compiler_sema_chir/run_compiler_sema_chir.py"),
+    ("llvm_smt:codegen_wasm", ROOT / "llvm_smt/compiler_codegen_wasm/run_compiler_codegen_wasm.py"),
 ]
 
 SIBLING_PROBES = {
@@ -189,6 +214,9 @@ def main() -> int:
     parser.add_argument("--require-cbmc", action="store_true", help="fail if CBMC is unavailable")
     parser.add_argument("--require-alive2", action="store_true", help="fail if alive-tv is unavailable")
     parser.add_argument("--require-all-repos", action="store_true", help="fail if any of the 6 repos is absent")
+    parser.add_argument("--min-rt-pkg-pct", type=float, default=0.0, help="minimum runtime core package coverage %")
+    parser.add_argument("--min-compiler-pkg-pct", type=float, default=0.0, help="minimum compiler core package coverage %")
+    parser.add_argument("--coverage-md", type=Path, help="optional path to write Markdown coverage report")
     parser.add_argument(
         "--suite",
         choices=("all", "tla", "cbmc", "llvm", "abi"),
@@ -209,6 +237,14 @@ def main() -> int:
         if key in repos:
             repo_args.extend([f"--{key}", str(repos[key])])
 
+    def forward_repo_flags(script: Path) -> list[str]:
+        flags = script_supported_flags(script)
+        out: list[str] = []
+        for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
+            if key in repos and f"--{key}" in flags:
+                out.extend([f"--{key}", str(repos[key])])
+        return out
+
     start = time.time()
     summary: list[tuple[str, str, float]] = []
 
@@ -219,49 +255,56 @@ def main() -> int:
                 print(f"\n>>> [{name}] SKIP ({script.relative_to(ROOT)} not present)", flush=True)
                 summary.append((name, "SKIP", 0.0))
                 continue
+            flags = script_supported_flags(script)
             cmd = [sys.executable, str(script)]
-            if args.verbose:
-                cmd.append("-v")
+            if args.verbose and ("-v" in flags or "--verbose" in flags):
+                cmd.append("-v" if "-v" in flags else "--verbose")
             if name == "tla:existing" and args.require_tlc:
                 cmd.append("--require-tlc")
+            cmd.extend(forward_repo_flags(script))
             st, dt = run_step(name, cmd)
             summary.append((name, st, dt))
 
-        # Run TLC across all additional TLA+ specs under tla/{zgc,sched_loader,wasm_tls,...}
+        # Run TLC across all additional TLA+ specs under tla/**
         st, dt = run_tlc_on_new_specs(args.require_tlc)
         summary.append(("tla:tlc-specs", st, dt))
 
     # ---- Suite 2: CBMC ----
     if args.suite in ("all", "cbmc"):
-        cbmc_script = ROOT / "cbmc/run_cbmc.py"
-        if not cbmc_script.is_file():
-            status = "FAIL" if args.require_cbmc else "SKIP"
-            print(f"\n>>> [cbmc] {status} (cbmc/run_cbmc.py not present)", flush=True)
-            summary.append(("cbmc", status, 0.0))
-        else:
+        for name, cbmc_script in CBMC_SCRIPTS:
+            if not cbmc_script.is_file():
+                status = "FAIL" if args.require_cbmc else "SKIP"
+                print(f"\n>>> [{name}] {status} ({cbmc_script.relative_to(ROOT)} not present)", flush=True)
+                summary.append((name, status, 0.0))
+                continue
             flags = script_supported_flags(cbmc_script)
             cmd = [sys.executable, str(cbmc_script)]
             if args.require_cbmc and "--require-cbmc" in flags:
                 cmd.append("--require-cbmc")
             if args.verbose and ("--verbose" in flags):
                 cmd.append("--verbose")
-            for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
-                if key in repos and f"--{key}" in flags:
-                    cmd.extend([f"--{key}", str(repos[key])])
-            st, dt = run_step("cbmc", cmd)
-            summary.append(("cbmc", st, dt))
+            cmd.extend(forward_repo_flags(cbmc_script))
+            st, dt = run_step(name, cmd)
+            summary.append((name, st, dt))
 
     # ---- Suite 3: LLVM / SMT ----
     if args.suite in ("all", "llvm"):
-        cmd = [sys.executable, str(ROOT / "llvm_smt/run_alive2.py")]
-        if args.require_alive2:
-            cmd.append("--require-alive2")
-        if args.verbose:
-            cmd.append("-v")
-        st, dt = run_step("llvm_smt", cmd)
-        summary.append(("llvm_smt", st, dt))
+        for name, smt_script in SMT_SCRIPTS:
+            if not smt_script.is_file():
+                print(f"\n>>> [{name}] SKIP ({smt_script.relative_to(ROOT)} not present)", flush=True)
+                summary.append((name, "SKIP", 0.0))
+                continue
+            flags = script_supported_flags(smt_script)
+            cmd = [sys.executable, str(smt_script)]
+            if args.require_alive2 and "--require-alive2" in flags:
+                cmd.append("--require-alive2")
+            if args.verbose and ("--verbose" in flags):
+                cmd.append("--verbose")
+            cmd.extend(forward_repo_flags(smt_script))
+            st, dt = run_step(name, cmd)
+            summary.append((name, st, dt))
 
-    # ---- Suite 4: Cross-Repo ABI Matrix & Source Anchors ----
+    # ---- Suite 4: Cross-Repo ABI Matrix, Source Anchors & Coverage Gate ----
     if args.suite in ("all", "abi"):
         abi_cmd = [sys.executable, str(ROOT / "abi_matrix/check_abi_6repos.py")] + repo_args
         if args.no_siblings:
@@ -280,6 +323,18 @@ def main() -> int:
             anc_cmd.append("-v")
         st, dt = run_step("source_anchors", anc_cmd)
         summary.append(("source_anchors", st, dt))
+
+        cov_script = ROOT / "scripts/coverage_report.py"
+        if cov_script.is_file():
+            cov_cmd = [sys.executable, str(cov_script)] + repo_args
+            if args.min_rt_pkg_pct > 0:
+                cov_cmd.extend(["--min-rt-pkg-pct", str(args.min_rt_pkg_pct)])
+            if args.min_compiler_pkg_pct > 0:
+                cov_cmd.extend(["--min-compiler-pkg-pct", str(args.min_compiler_pkg_pct)])
+            if args.coverage_md:
+                cov_cmd.extend(["--markdown", str(args.coverage_md)])
+            st, dt = run_step("coverage_gate", cov_cmd)
+            summary.append(("coverage_gate", st, dt))
 
     # ---- Summary ----
     total_dt = time.time() - start

@@ -1,0 +1,163 @@
+{
+  "suite": "tla/rt_wasm_gc",
+  "anchors": [
+    {
+      "model": "WasmGcShadowStack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_roots.cj",
+      "symbols": [
+        "markFrameWord",
+        "markChain",
+        "traceRuntimeRoots",
+        "markAllRoots",
+        "cjw_static_root_table_register",
+        "cjw_add_root",
+        "cjw_remove_root",
+        "g_rootTables",
+        "g_internalRoots"
+      ]
+    },
+    {
+      "model": "WasmGcShadowStack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_gc.cj",
+      "symbols": [
+        "collectLocked",
+        "markRef",
+        "markRefInChunk",
+        "drainMarkStack",
+        "sweepHeap",
+        "clearOldBits",
+        "cjw_gc_collect"
+      ]
+    },
+    {
+      "model": "WasmGcShadowStack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_heap.cj",
+      "symbols": [
+        "CjwBlock",
+        "CjwChunk",
+        "g_freeRuns",
+        "linkRun",
+        "unlinkRun",
+        "releaseRun",
+        "takeRun",
+        "carveBlock",
+        "tryAllocSmall",
+        "tryAllocLarge",
+        "allocSlow",
+        "shouldCollect",
+        "cjw_heap_alloc",
+        "BK_FREE",
+        "BK_SMALL",
+        "BK_LARGE_HEAD",
+        "BK_LARGE_CONT"
+      ]
+    },
+    {
+      "model": "WasmGcShadowStack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_threads.cj",
+      "symbols": [
+        "WORKER_ROOT",
+        "cjw_root_top_addr",
+        "cjw_trace_contexts",
+        "leaveExclusiveThunk"
+      ]
+    },
+    {
+      "model": "WasmGcShadowStack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+      "symbols": [
+        "cjw_trace_suspended",
+        "leaveExportThunk"
+      ]
+    },
+    {
+      "model": "WasmGcShadowStack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_atomics.cj",
+      "symbols": [
+        "cjw_selfhost_invoke_finalizer",
+        "CjwFinalizerRootFrame"
+      ]
+    },
+    {
+      "model": "WasmJspiSuspendEh",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+      "symbols": [
+        "CjwJspiFiber",
+        "CjwJspiSuspension",
+        "g_activeFiber",
+        "g_suspendedList",
+        "g_hostSuspension",
+        "CJ_MCC_ThrowException",
+        "CJ_MCC_EndCatch",
+        "enterFiberEx",
+        "cjw_fiber_create",
+        "cjw_fiber_suspend",
+        "cjw_fiber_resume",
+        "cjw_fiber_resume_unwind",
+        "destroyFiberEx",
+        "cjw_fiber_destroy",
+        "cjw_fiber_destroy_unwind",
+        "cjw_jspi_entry",
+        "cjw_fiber_import",
+        "jspiEnterSuspend",
+        "jspiExitSuspend",
+        "finishImportThunk",
+        "cjw_jspi_call"
+      ]
+    },
+    {
+      "model": "WasmJspiSuspendEh",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/asm/wasm_eh_jspi.cj",
+      "symbols": [
+        "cjw_call_catching",
+        "cjw_call_with_cleanup",
+        "cjw_jspi_entry",
+        "cjw_fiber_import",
+        "cjw_fiber_resume_unwind",
+        "cjw_fiber_destroy_unwind"
+      ]
+    },
+    {
+      "model": "WasmJspiSuspendEh",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_threads.cj",
+      "symbols": [
+        "WORKER_CONTEXT",
+        "WORKER_ROOT",
+        "CJW_CTX_IN_FLIGHT_EXC_OFF",
+        "cjw_switch_context",
+        "cjw_enter_host",
+        "cjw_leave_host",
+        "unregisterContext",
+        "runTask",
+        "finishTaskThunk"
+      ]
+    },
+    {
+      "model": "WasmJspiSuspendEh",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_wasip3.cj",
+      "symbols": [
+        "CjwP3Waiter",
+        "g_p3Waiters",
+        "g_p3Pending",
+        "p3Enter",
+        "p3Dispatch",
+        "p3Await",
+        "p3Cancel",
+        "p3WaitEventThunk",
+        "p3LeaveEventThunk",
+        "cjw_wasip3_run_fiber",
+        "p3LeaveFiberThunk"
+      ]
+    }
+  ]
+}

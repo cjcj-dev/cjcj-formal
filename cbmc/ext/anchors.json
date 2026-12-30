@@ -1,0 +1,42 @@
+{
+  "suite": "cbmc-ext-direct-source-v1",
+  "description": "Production C files #included unmodified by the ext harnesses. run_cbmc_ext.py fails if a file or symbol disappears.",
+  "anchors": [
+    {
+      "harnesses": ["utf8_fix"],
+      "repo": "stdx",
+      "file": "src/stdx/fuzz/native/utf8_fix.c",
+      "symbols": ["CJ_fix_to_utf8", "ForceContinuationByte", "countl_one"]
+    },
+    {
+      "harnesses": ["utf8_fix"],
+      "repo": "stdx",
+      "file": "src/stdx/fuzz/data_provider.cj",
+      "symbols": ["CJ_fix_to_utf8", "String.fromUtf8Unchecked"]
+    },
+    {
+      "harnesses": ["json_stream", "json_float_print"],
+      "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/native/utils.c",
+      "symbols": ["CJ_ReadString", "CJ_JSON_FloatPrint", "get_c_numeric_locale", "JSON_CONTROL_CHARACTER"]
+    },
+    {
+      "harnesses": ["array_blocking_queue"],
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/collection/concurrent/native/array_blocking_queue_ffi.c",
+      "symbols": ["CjStdSyncStateInit", "CjStdSyncStateLoad", "CjStdSyncStateStore", "CjStdSyncStateCas"]
+    },
+    {
+      "harnesses": ["net_strerror_gnu", "net_strerror_xsi", "net_writev_fallback", "net_writev_rt_net"],
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/net/native/utils.c",
+      "symbols": ["CJ_SOCKET_GetErrMessage", "CJ_SOCKET_GetAddrFromAddrinfo", "CJ_SOCKET_WritevNonBlock", "netSockWritevNonBlock", "BUF_SIZE", "strerror_r"]
+    },
+    {
+      "harnesses": ["net_strerror_gnu", "net_strerror_xsi"],
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/net/socket_util.cj",
+      "symbols": ["CJ_SOCKET_GetErrMessage", "LibC.free(result)", "result.isNull()"]
+    }
+  ]
+}

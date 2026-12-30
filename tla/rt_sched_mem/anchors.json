@@ -1,0 +1,98 @@
+{
+  "suite": "tla/rt_sched_mem",
+  "anchors": [
+    {
+      "model": "WorkDequeChaseLev",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "symbols": [
+        "WorkStealDeque",
+        "DequeRingDesc",
+        "dequeSlotPtr",
+        "dequeLoadRingAcquire",
+        "pushBottom",
+        "popBottom",
+        "stealTop",
+        "dequeGrowWithDesc",
+        "runqGrab",
+        "runqPutBatch",
+        "DEQUE_STEAL_EMPTY",
+        "DEQUE_STEAL_ABORT",
+        "MEMORY_ORDER_SEQ_CST"
+      ]
+    },
+    {
+      "model": "WorkDequeChaseLev",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "symbols": [
+        "CJTHREAD_STATE_IDLE",
+        "CJTHREAD_STATE_READY",
+        "CJTHREAD_STATE_RUNNING",
+        "CJTHREAD_STATE_PENDING",
+        "processorEnqueueLocal",
+        "processorPopLocal"
+      ]
+    },
+    {
+      "model": "WorkDequeChaseLev",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "procEnqueue",
+        "procStealFrom",
+        "schedLiveCJThreadReadyForBroadcast"
+      ]
+    },
+    {
+      "model": "WorkDequeChaseLev",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_entrypoints.cj",
+      "symbols": [
+        "rtApiSpawnTask",
+        "rtApiPopLocalTask",
+        "rtApiStealTask"
+      ]
+    },
+    {
+      "model": "RtMemLocksArena",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/locks.cj",
+      "symbols": [
+        "spinLockTryLock",
+        "spinLockAcquire",
+        "spinLockRelease",
+        "ticketLockTryLock",
+        "ticketLockAcquire",
+        "ticketLockRelease",
+        "packedTickets",
+        "FUTEX_MUTEX_UNLOCKED",
+        "FUTEX_MUTEX_LOCKED",
+        "FUTEX_MUTEX_CONTENDED",
+        "FUTEX_MUTEX_SPIN_BUDGET",
+        "futexMutexTryLock",
+        "futexMutexLock",
+        "futexMutexUnlock",
+        "osAddrWait32",
+        "osAddrWakeOne32"
+      ]
+    },
+    {
+      "model": "RtMemLocksArena",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/mmap_arena.cj",
+      "symbols": [
+        "MmapBumpArena",
+        "mmapBumpArenaAlloc",
+        "MmapSlabAllocator",
+        "mmapSlabAlloc",
+        "mmapSlabFree",
+        "mmapSlabDestroy",
+        "nonFullPages",
+        "mappedPages",
+        "vmemCommitAnon",
+        "vmemRelease"
+      ]
+    }
+  ]
+}
