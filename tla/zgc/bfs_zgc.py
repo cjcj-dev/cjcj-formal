@@ -707,18 +707,16 @@ def main():
     catches("neg: futex without value check", SH(ValueCheck=False), "NoLostWakeup")
     catches("neg: detach leaves depth behind", SH(BalanceDetach=False), "FreeSlotClean")
 
-    finding("F1 callee store into caller's local object", "zLocalAddRoot",
-            r"count \* ZLROOT_ENTRY_BYTES(?!.*[Ff]rame)", LR(StoreToOuter=True), "LiveRefsVisible",
-            "root is filed under the innermost region, its End drops it while the object lives")
-    finding("F2 finalizer grows the frame stack", "zMccEndLocalRegion",
-            r"zRunFinalizersFrom\(.*?zLd\(frame \+ ZLF_SNAP_ROOT", LR(FinalizerOpens=True),
-            "NoStaleFrameRead", "End reads its frame pointer after Start released the old array")
-    finding("F3 finalizer registers a finalizer", "zRunFinalizersFrom",
-            r"let count = .*ZLT_FIN_COUNT, fromIdx", LR(FinalizerRegisters=True),
-            "NoDroppedFinalizer", "the late finalizer is discarded without running")
-    finding("F4 exception skips an inner End", "zMccEndLocalRegion",
-            r"ZLF_OWNER_FA\) != ownerFA\) \{[^}]*return 0u64", LR(ExceptionUnwinds=True),
-            "NoStrandedFrame", "the dead frame stays on top, so outer Ends never match again")
+    # F1-F4 were fixed in cjcj-runtime@e319d3de (z_mcc_local.cj): verify the pre-fix
+    # behaviors as negative controls and confirm the repaired protocol passes cleanly.
+    catches("neg: F1 callee store into caller's local object", LR(StoreToOuter=True), "LiveRefsVisible",
+            "PASS", "pre-fix root filed under innermost region dropped while outer object lives")
+    catches("neg: F2 finalizer grows the frame stack", LR(FinalizerOpens=True), "NoStaleFrameRead",
+            "PASS", "pre-fix End read stale frame pointer after Start resized frame array")
+    catches("neg: F3 finalizer registers a finalizer", LR(FinalizerRegisters=True), "NoDroppedFinalizer",
+            "PASS", "pre-fix late finalizer registered during drain was discarded")
+    catches("neg: F4 exception skips an inner End", LR(ExceptionUnwinds=True), "NoStrandedFrame",
+            "PASS", "pre-fix dead inner frame stranded on top blocked outer End")
     finding("F5 tasks interleave on one carrier", "zLocalThreadData", r"sysCarrierTid\(\)",
             LR(TaskInterleaves=True), "NoPrematureRelease",
             "conditional: one task's End frees another task's live local object")

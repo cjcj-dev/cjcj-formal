@@ -236,7 +236,9 @@ def run_cbmc_check(
     tail = combined.splitlines()[-1] if combined else f"rc={res.returncode}"
     if not negative:
         if res.returncode != 0 or "VERIFICATION SUCCESSFUL" not in combined:
-            return False, f"CBMC FIXED FAILED (rc={res.returncode}): {tail}\n{combined[-1500:]}"
+            fail_lines = [ln for ln in combined.splitlines() if "FAILURE" in ln or "ERROR" in ln]
+            diag = "\n".join(fail_lines[:20]) if fail_lines else combined[-1500:]
+            return False, f"CBMC FIXED FAILED (rc={res.returncode}): {tail}\n{diag}"
         return True, "VERIFICATION SUCCESSFUL"
     else:
         if res.returncode == 0 or "VERIFICATION FAILED" not in combined:

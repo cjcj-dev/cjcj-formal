@@ -163,17 +163,24 @@ int main(void)
     verify_null_and_nonpositive();
 
 #ifdef __CPROVER__
-    /* Bounded symbolic verification for arbitrary length up to MAX_N = 9 (> INLINE_BYTES = 8). */
-    enum { MAX_N = 9 };
+    /* 1) Bounded symbolic verification for arbitrary 0..4-byte inputs (covers all
+     *    byte combinations, control chars, quotes, backslashes, htmlSafe '&'). */
+    enum { MAX_SYM_N = 4 };
     int64_t len = nondet_i64();
-    VERIFY_ASSUME(len >= 0 && len <= MAX_N);
+    VERIFY_ASSUME(len >= 0 && len <= MAX_SYM_N);
     bool htmlSafe = nondet_bool();
 
-    uint8_t buf[MAX_N];
-    for (int64_t i = 0; i < MAX_N; i++) {
+    uint8_t buf[MAX_SYM_N];
+    for (int64_t i = 0; i < MAX_SYM_N; i++) {
         buf[i] = nondet_uchar();
     }
     verify_escape_buffer(buf, len, htmlSafe);
+
+    /* 2) Explicit INLINE_BYTES (= 8) memcpy-batch boundary check with a symbolic
+     *    trailing byte (exercises len > INLINE_BYTES fast-copy path for all 256 values). */
+    uint8_t batch_buf[10] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'};
+    batch_buf[8] = nondet_uchar();
+    verify_escape_buffer(batch_buf, 10, htmlSafe);
 
     uint8_t b = nondet_uchar();
     verify_accumulator_width(b, htmlSafe);

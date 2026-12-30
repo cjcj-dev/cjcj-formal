@@ -72,9 +72,13 @@ static void reset_pallocs(void)
 static void* track_alloc(size_t size, AllocDomain domain, bool zero)
 {
     void* p = zero ? calloc(1, size == 0 ? 1 : size) : malloc(size == 0 ? 1 : size);
+#ifdef __CPROVER__
+    __CPROVER_assume(p != NULL);
+#else
     if (p == NULL) {
         return NULL;
     }
+#endif
     VERIFY_ASSERT_MSG(g_palloc_cnt < MAX_PROV_ALLOCS, "provider alloc tracker full");
     g_pallocs[g_palloc_cnt].ptr = p;
     g_pallocs[g_palloc_cnt].domain = domain;

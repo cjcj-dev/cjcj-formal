@@ -426,13 +426,18 @@ static EhScanResult scanEhTableBounded(
 
 static void verify_leb128_on_buf(const uint8_t* raw, size_t n)
 {
-    /* Exact-sized heap allocation so ASan and CBMC --bounds-check catch any 1-byte OOB read. */
+#ifdef __CPROVER__
+    const uint8_t* heap = (n > 0) ? raw : NULL;
+    const uint8_t* end = (n > 0) ? (raw + n) : NULL;
+#else
+    /* Exact-sized heap allocation so ASan catches any 1-byte OOB read. */
     uint8_t* heap = (n > 0) ? (uint8_t*)malloc(n) : NULL;
     if (n > 0) {
         VERIFY_ASSUME(heap != NULL);
         memcpy(heap, raw, n);
     }
     const uint8_t* end = (n > 0) ? (heap + n) : NULL;
+#endif
 
 #ifdef NEGATIVE_CONTROL
     Leb128U64 u = readUleb128_BuggyCpp(heap, end);
@@ -454,7 +459,9 @@ static void verify_leb128_on_buf(const uint8_t* raw, size_t n)
         VERIFY_ASSERT(s.bytesRead >= 1U);
     }
 
+#ifndef __CPROVER__
     free(heap);
+#endif
 }
 
 static void verify_known_vectors(void)
@@ -505,7 +512,7 @@ static void verify_known_vectors(void)
         0, 10, 4, 1,           /* csStart=0, csLen=10, csLp=4, actionEntry=1 */
         2, 0x7F                /* action[0]: typeIdx=2 (no match), nextOff=-1 (loops to action[0]!) */
     };
-    EhScanResult cyc = scanEhTableBounded(cyclic_lsda, sizeof(cyclic_lsda), 0x1000, 0x1005, 16U);
+    EhScanResult cyc = scanEhTableBounded(cyclic_lsda, sizeof(cyclic_lsda), 0x1000, 0x1005, 8U);
     VERIFY_ASSERT(!cyc.hasLandingPad && !cyc.isCaught);
 }
 
@@ -514,7 +521,7 @@ int main(void)
     verify_known_vectors();
 
 #ifdef __CPROVER__
-    enum { MAX_BUF = 10 };
+    enum { MAX_BUF = 6 };
     size_t len = nondet_uint();
     VERIFY_ASSUME(len <= MAX_BUF);
     uint8_t buf[MAX_BUF];

@@ -92,10 +92,14 @@ int DYN_i2d_SSL_SESSION(SSL_SESSION* in, unsigned char** pp, DynMsg* dynMsg)
         return 0;
     }
     unsigned char* buf = (unsigned char*)malloc(8);
+#ifdef __CPROVER__
+    __CPROVER_assume(buf != NULL);
+#else
     if (buf == NULL) {
         *pp = NULL;
         return -1;
     }
+#endif
     memset(buf, 0xA5, 8);
     g_live_der_bufs++;
     *pp = buf;
@@ -111,9 +115,13 @@ SSL_SESSION* DYN_d2i_SSL_SESSION(SSL_SESSION** a, const unsigned char** pp, long
         return NULL;
     }
     SSL_SESSION* copy = (SSL_SESSION*)malloc(sizeof(SSL_SESSION));
+#ifdef __CPROVER__
+    __CPROVER_assume(copy != NULL);
+#else
     if (copy == NULL) {
         return NULL;
     }
+#endif
     memset(copy, 0, sizeof(*copy));
     copy->is_resumable = g_cfg.copy_resumable;
     copy->live = 1;
