@@ -5868,7 +5868,7 @@
     }
    },
    "script": "/root/cj_build/cjcj-formal/llvm_smt/run_alive2.py",
-   "suite_hash": "8541cc481e8ef00f768193b4b7de2c0750fc187d932b37cbdeb580fcd851e171"
+   "suite_hash": "619b3be0c4840e65036166497a6f0fbefa38f190246d4f01e26d5f3e5a30fb8a"
   },
   "llvm_smt/browser_reentrancy_and_index_refinement": {
    "args": [],
@@ -13336,7 +13336,7 @@
     }
    },
    "script": "/root/cj_build/cjcj-formal/llvm_smt/llvm_passes_32bit_align_invariant/run.py",
-   "suite_hash": "55bdfdeb3b9d29c609ea7bc54e9ce157a0dbc2ede5a0f96fb97f041cfc0e2d93"
+   "suite_hash": "e6c88efdb584f27ad6263d59fe3678f80683ec6161008134556d37f2cbc6eb31"
   },
   "llvm_smt/llvm_passes_cj_pipeline": {
    "args": [],
@@ -15729,7 +15729,7 @@
   "tla/compiler_driver_incr_graph": {
    "args": [
     "--cjcj",
-    "/root/cj_build/wt_010_int_cjcj"
+    "/tmp/ci53/repos/cjcj"
    ],
    "exit_code": 0,
    "models": {
@@ -15743,7 +15743,7 @@
     }
    },
    "script": "/root/cj_build/cjcj-formal/tla/compiler_driver_incr_graph/run_compiler_driver_incr_graph.py",
-   "suite_hash": "b5476ae2e9de15db2df66ad97b94c15b494b0ea2da7d69ae87fd82c904b8e25b"
+   "suite_hash": "eb61aa1900505054f458f359bf4f4eaecf76aecb835b3b6ecd5746e0485ce20b"
   },
   "tla/compiler_ffi_meta_plugin": {
    "args": [],
@@ -17619,23 +17619,23 @@
      "positive": "[PASS] W33_31_dmParamTypes/fixed: z3 UNSAT - n printed parameters carry exactly n-1 separators, also after a decoding failure"
     },
     "W33_32_ehDescribeLiteFrames": {
-     "negative": "[PASS] W33_32_ehDescribeLiteFrames/neg:partial_record_read: z3 SAT - begin=48378511622135, k=916259689813, limit=70368744177667",
+     "negative": "[PASS] W33_32_ehDescribeLiteFrames/neg:partial_record_read: z3 SAT - begin=1, k=0, limit=24",
      "positive": "[PASS] W33_32_ehDescribeLiteFrames/fixed: z3 UNSAT - each 24-byte lite record read ends at or before limit and len never underflows"
     },
     "W33_33_edTargetMatchesTi": {
-     "negative": "[PASS] W33_33_edTargetMatchesTi/neg:zero_uuid_matches: z3 SAT - argNum=4294967295, sourceGeneric=18446744073709551615, target=4294967296, ti=18446744073709551615, uuidSelf=0, uuidTarget=0",
+     "negative": "[PASS] W33_33_edTargetMatchesTi/neg:zero_uuid_matches: z3 SAT - argNum=0, sourceGeneric=0, target=0, ti=18446744073709551615, uuidSelf=0, uuidTarget=0",
      "positive": "[PASS] W33_33_edTargetMatchesTi/fixed: z3 UNSAT - a match needs pointer identity or an equal non-zero uuid"
     },
     "W33_34_ringEnvMode": {
-     "negative": "[PASS] W33_34_ringEnvMode/neg:mismatch_not_sticky: z3 SAT - b0=189, b10=182, b11=177, b12=184, b13=194, b14=255, b15=0, b1=181, b2=188, b3=181, b4=160, b5=182, b6=176, b7=160, b8=170, b9=173",
+     "negative": "[PASS] W33_34_ringEnvMode/neg:mismatch_not_sticky: z3 SAT - b0=188, b10=182, b11=177, b12=184, b13=194, b14=255, b15=0, b1=181, b2=188, b3=181, b4=160, b5=182, b6=176, b7=160, b8=170, b9=173",
      "positive": "[PASS] W33_34_ringEnvMode/fixed: z3 UNSAT - a mode is returned only for the exact entry CJCJ_IO_URING=<one byte>"
     },
     "W33_35_ioUringDrainCqes": {
-     "negative": "[PASS] W33_35_ioUringDrainCqes/neg:unchecked_buffer_id: z3 SAT - bufferId=2147483648, count=226, head=2, i=1048, maxOut=1851, tail=4098",
+     "negative": "[PASS] W33_35_ioUringDrainCqes/neg:unchecked_buffer_id: z3 SAT - bufferId=267911168, count=32768, head=7168, i=4, maxOut=7, tail=11264",
      "positive": "[PASS] W33_35_ioUringDrainCqes/fixed: z3 UNSAT - outputs stay below maxOut and only in-range buffer ids set an ownership flag"
     },
     "W33_36_takeStream": {
-     "negative": "[PASS] W33_36_takeStream/neg:ignore_user_length: z3 SAT - id=95, left=1535, len=4, pos=513",
+     "negative": "[PASS] W33_36_takeStream/neg:ignore_user_length: z3 SAT - id=95, left=1535, len=2, pos=513",
      "positive": "[PASS] W33_36_takeStream/fixed: z3 UNSAT - a partial read stays in the user buffer and its pool entry, and keeps pos+left"
     },
     "W33_37_noteReadMiss": {
@@ -17643,7 +17643,7 @@
      "positive": "[PASS] W33_37_noteReadMiss/fixed: z3 UNSAT - stream flags change only for an unowned stream on a forced, NODROP-capable ring"
     },
     "W33_38_netDarwinSockAddrFromLinux": {
-     "negative": "[PASS] W33_38_netDarwinSockAddrFromLinux/neg:no_unix_clamp: z3 SAT - dstCap=108, family=1, srcLen=108",
+     "negative": "[PASS] W33_38_netDarwinSockAddrFromLinux/neg:no_unix_clamp: z3 SAT - dstCap=128, family=1, srcLen=128",
      "positive": "[PASS] W33_38_netDarwinSockAddrFromLinux/fixed: z3 UNSAT - bytes written fit dstCap and sockaddr_un; sa_len saturates at 255"
     },
     "W33_39_netPalPoll": {
@@ -17675,19 +17675,19 @@
      "positive": "[PASS] W33_45_darwinEpollPwaitCompat/fixed: z3 UNSAT - events fit the caller array and the 32-entry stack buffer; the timespec is normalized and exact"
     },
     "W33_46_checkHeaderAndIsLeaf": {
-     "negative": "[PASS] W33_46_checkHeaderAndIsLeaf/neg:varray_component_is_leaf: z3 SAT - compHasRef=False, compIsRef=False, compIsVArray=True, hasRef=False, isRawArray=True, isWeakRef=False",
+     "negative": "[PASS] W33_46_checkHeaderAndIsLeaf/neg:varray_component_is_leaf: z3 SAT - compHasRef=False, compIsRef=False, compIsVArray=True, hasRef=True, isRawArray=True, isWeakRef=False",
      "positive": "[PASS] W33_46_checkHeaderAndIsLeaf/fixed: z3 UNSAT - a healthy object called a leaf holds no references"
     },
     "W33_47_buildInstName": {
-     "negative": "[PASS] W33_47_buildInstName/neg:one_byte_short: z3 SAT - argc=0, len0=0, len1=0, len2=0, named0=False, named1=False, named2=False, ttLen=0",
+     "negative": "[PASS] W33_47_buildInstName/neg:one_byte_short: z3 SAT - argc=0, len0=0, len1=0, len2=0, named0=False, named1=False, named2=True, ttLen=0",
      "positive": "[PASS] W33_47_buildInstName/fixed: z3 UNSAT - the computed size covers name, brackets, commas and NUL for up to three arguments"
     },
     "W33_48_cjw_init_static_generic_tis": {
-     "negative": "[PASS] W33_48_cjw_init_static_generic_tis/neg:overwrite_existing: z3 SAT - isGeneric=True, oldExt=4294967295, sourceGeneric=4294967295, ttExt=0",
+     "negative": "[PASS] W33_48_cjw_init_static_generic_tis/neg:overwrite_existing: z3 SAT - isGeneric=True, oldExt=2147483647, sourceGeneric=4294967295, ttExt=2147483648",
      "positive": "[PASS] W33_48_cjw_init_static_generic_tis/fixed: z3 UNSAT - an existing extension table is preserved and a null source generic is never read"
     },
     "W33_49_ZColorState_isValidPointer": {
-     "negative": "[PASS] W33_49_ZColorState_isValidPointer/neg:alignment_ignored: z3 SAT - heapBase=4, value=268560",
+     "negative": "[PASS] W33_49_ZColorState_isValidPointer/neg:alignment_ignored: z3 SAT - heapBase=137438953472, value=9046781769581200",
      "positive": "[PASS] W33_49_ZColorState_isValidPointer/fixed: z3 UNSAT - valid means one remap bit, one young bit, one old/finalizable bit, clean reserved bits, aligned address"
     },
     "W33_50_zTryCopyRef": {
@@ -17696,7 +17696,7 @@
     }
    },
    "script": "/root/cj_build/cjcj-formal/tla/rt_top_l0_wave33/run.py",
-   "suite_hash": "e90870bbc8584ecd8063932bffe169c57e0d2f2c404c5d9e5496cf981082615a"
+   "suite_hash": "76d58ac0218049240359d83412c6e0ffa4af8b9a7511e6e581eadf47f6f8df47"
   },
   "tla/rt_wasm_gc": {
    "args": [
@@ -18394,7 +18394,7 @@
     }
    },
    "script": "/root/cj_build/cjcj-formal/tla/spec_stdx_http_timer_json_swar/run_spec_stdx_http_timer_json_swar.py",
-   "suite_hash": "39559106493bdd5a6bdae0d6a784d9bb296238893da60027aabdadfa0b6abe7a"
+   "suite_hash": "a59d2e3a55a2174706d32c6b0d00bf3d79602af9fafba4620def5baaeb9f9b49"
   },
   "tla/spec_stdx_url_tar_zlib_ser": {
    "args": [
@@ -18541,7 +18541,7 @@
     }
    },
    "script": "/root/cj_build/cjcj-formal/tla/spec_tools_cjfmt_cjlint_cov_prof/run_spec_tools_cjfmt_cjlint_cov_prof.py",
-   "suite_hash": "422951c62380c7fcb404bb1dc1b592e70b991099603be0bdb8ef84336e5eff86"
+   "suite_hash": "44cf52abf141190f5a19c7aae187fcd900aa36ff07ca6c41813de09de8d4f8f3"
   },
   "tla/spec_tools_lsp_cjpm_incremental": {
    "args": [
