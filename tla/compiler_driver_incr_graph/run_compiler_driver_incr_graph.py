@@ -77,7 +77,10 @@ def check_tlc(cmd, model, fault, states, deadline):
         require(proc.returncode and "Invariant Safety is violated" in log, log)
         print(f"[NEG] TLC {model} caught {fault}")
     else:
-        match = re.search(r"([\d,]+) distinct states found", log)
+        # A slow run prints Progress lines with partial counts first; the last count is the final one.
+        match = None
+        for match in re.finditer(r"([\d,]+) distinct states found", log):
+            pass
         require(proc.returncode == 0 and "No error has been found" in log and match, log)
         count = int(match[1].replace(",", ""))
         require(count == states, f"{model} TLC {count} vs BFS {states}")

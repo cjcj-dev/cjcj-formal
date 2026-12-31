@@ -166,7 +166,8 @@ def counterexample(L, rule):
     """SAT model re-validated with plain integer arithmetic, or None."""
     cs, (base, off, n, claim) = violation(L, rule)
     # Ask for a really misaligned address, not merely an over-claimed bound.
-    r, m = solve(*cs, z3.Not(aligned(base + off, claim)))
+    # Align(0) does not exist: without pow2, Z3 may answer off=0, claim=0, which the replay rejects.
+    r, m = solve(*cs, pow2(claim), z3.Not(aligned(base + off, claim)))
     if r != "sat":
         return None
     b, o, a = (m.eval(v, model_completion=True).as_long() for v in (base, off, claim))

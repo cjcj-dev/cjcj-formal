@@ -457,11 +457,14 @@ def _(mu):
 
 @model("W33_32_ehDescribeLiteFrames", ["partial_record_read"], "each 24-byte lite record read ends at or before limit and len never underflows")
 def _(mu):
-    b, k, lim = B("begin"), B("k"), B("limit")
+    # Linear integers: 64-bit 24 * k stalls Z3 4.13. The goal also proves that no UInt64 operation wraps,
+    # so the integer and UInt64 readings agree.
+    b, k, lim = Int("begin"), Int("k"), Int("limit")
     fr, ln = b + 24 * k, lim - b - 24 * k
-    go = ln != 0 if mu else And(UGE(ln, 24), ULE(fr, lim - 24))
-    return [b != 0, ULE(b, lim), ULE(lim, V(1 << 48)), UGE(lim, 24), ULE(k, V(1 << 40)), ULE(24 * k, lim - b), go,
-            Not(And(ULE(fr + 24, lim), ULE(ln - 24, ln)))]
+    go = ln != 0 if mu else And(ln >= 24, fr <= lim - 24)
+    no_wrap = [And(x >= 0, x < 1 << 64) for x in (24 * k, fr, lim - b, ln, lim - 24, fr + 24, ln - 24)]
+    return [b > 0, b <= lim, lim <= 1 << 48, lim >= 24, k >= 0, k <= 1 << 40, 24 * k <= lim - b, go,
+            Not(And(fr + 24 <= lim, *no_wrap))]
 
 
 @model("W33_33_edTargetMatchesTi", ["zero_uuid_matches", "null_target_generic"], "a match needs pointer identity or an equal non-zero uuid")

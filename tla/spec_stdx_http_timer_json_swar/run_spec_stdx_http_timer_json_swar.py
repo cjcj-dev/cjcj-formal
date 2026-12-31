@@ -18,7 +18,7 @@ def src(path):
     mark = next((m for k, m in MARK.items() if path.endswith(k)), None)
     try:
         t = open(os.path.join(A.stdx, path), encoding="utf-8").read()
-        if mark and mark in t: origin[path] = "worktree"; return t
+        if mark is None or mark in t: origin[path] = "worktree"; return t
     except OSError: pass
     r = git("show", f"{REF}:{path}")
     if r.returncode: sys.exit(f"[ERROR] {path}: not in {A.stdx} worktree and not readable at {REF}")
