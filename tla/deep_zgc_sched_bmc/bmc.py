@@ -147,7 +147,7 @@ def solve(m,mutation=False,save=False,probe=False):
     assert m.safety
     states,choices,bads,cover=m.unfold()
     solver=z.SolverFor('QF_BV')
-    solver.set(timeout=5000)
+    solver.set(timeout=30000)
     solver.add(*[z.ULT(t,m.n) for t in choices])
     if not mutation and not probe:
         solver.push()

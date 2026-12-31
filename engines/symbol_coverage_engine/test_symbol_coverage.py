@@ -197,7 +197,8 @@ PASS example: 5 proofs UNSAT, 5 negative controls caught"""
                 self.assertEqual(run["suite_hash"], sc.fingerprint(path.parent))
                 anchors = json.loads(path.read_text())["anchors"]
                 expected = {a["model"] for a in anchors}
-                self.assertEqual(len(expected), len(anchors))
+                # A cross-repo model may cite several declarations, but never the same anchor twice.
+                self.assertEqual(len({json.dumps(a, sort_keys=True) for a in anchors}), len(anchors))
                 self.assertEqual(run["models"].keys(), expected)
                 for receipt in run["models"].values():
                     self.assertEqual(receipt, {"positive": "z3 UNSAT", "negative": "z3 SAT"})

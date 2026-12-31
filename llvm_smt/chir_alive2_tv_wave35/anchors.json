@@ -1,0 +1,4150 @@
+{
+  "suite": "chir_alive2_tv_wave35",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "Int8_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int8_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int8_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 192,
+      "symbol": "IsSignedAddOverflow",
+      "pattern": "private func IsSignedAddOverflow("
+    },
+    {
+      "model": "Int8_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int8_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int8_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int8_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 204,
+      "symbol": "IsSignedSubOverflow",
+      "pattern": "private func IsSignedSubOverflow("
+    },
+    {
+      "model": "Int8_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int8_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int8_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int8_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "Int8_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int8_div_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int8_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "Int8_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int8_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int8_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int16_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int16_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int16_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 192,
+      "symbol": "IsSignedAddOverflow",
+      "pattern": "private func IsSignedAddOverflow("
+    },
+    {
+      "model": "Int16_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int16_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int16_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int16_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 204,
+      "symbol": "IsSignedSubOverflow",
+      "pattern": "private func IsSignedSubOverflow("
+    },
+    {
+      "model": "Int16_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int16_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int16_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int16_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "Int16_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int16_div_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int16_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "Int16_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int16_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int16_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int32_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int32_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int32_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 192,
+      "symbol": "IsSignedAddOverflow",
+      "pattern": "private func IsSignedAddOverflow("
+    },
+    {
+      "model": "Int32_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int32_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int32_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int32_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 204,
+      "symbol": "IsSignedSubOverflow",
+      "pattern": "private func IsSignedSubOverflow("
+    },
+    {
+      "model": "Int32_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int32_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int32_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int32_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "Int32_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int32_div_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int32_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "Int32_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int32_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int32_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int64_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int64_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int64_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 192,
+      "symbol": "IsSignedAddOverflow",
+      "pattern": "private func IsSignedAddOverflow("
+    },
+    {
+      "model": "Int64_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int64_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int64_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int64_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 204,
+      "symbol": "IsSignedSubOverflow",
+      "pattern": "private func IsSignedSubOverflow("
+    },
+    {
+      "model": "Int64_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "Int64_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "Int64_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "Int64_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "Int64_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int64_div_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int64_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "Int64_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "Int64_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int64_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt8_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt8_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt8_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 261,
+      "symbol": "IsUnsignedAddOverflow",
+      "pattern": "private func IsUnsignedAddOverflow("
+    },
+    {
+      "model": "UInt8_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt8_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt8_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt8_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 272,
+      "symbol": "IsUnsignedSubOverflow",
+      "pattern": "private func IsUnsignedSubOverflow("
+    },
+    {
+      "model": "UInt8_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt8_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt8_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt8_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "UInt8_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt8_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt8_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt8_mod_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt8_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt8_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt16_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt16_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt16_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 261,
+      "symbol": "IsUnsignedAddOverflow",
+      "pattern": "private func IsUnsignedAddOverflow("
+    },
+    {
+      "model": "UInt16_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt16_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt16_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt16_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 272,
+      "symbol": "IsUnsignedSubOverflow",
+      "pattern": "private func IsUnsignedSubOverflow("
+    },
+    {
+      "model": "UInt16_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt16_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt16_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt16_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "UInt16_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt16_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt16_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt16_mod_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt16_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt16_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt32_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt32_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt32_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 261,
+      "symbol": "IsUnsignedAddOverflow",
+      "pattern": "private func IsUnsignedAddOverflow("
+    },
+    {
+      "model": "UInt32_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt32_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt32_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt32_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 272,
+      "symbol": "IsUnsignedSubOverflow",
+      "pattern": "private func IsUnsignedSubOverflow("
+    },
+    {
+      "model": "UInt32_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt32_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt32_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt32_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "UInt32_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt32_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt32_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt32_mod_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt32_lshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt32_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "UInt64_add_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt64_add_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt64_add_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 261,
+      "symbol": "IsUnsignedAddOverflow",
+      "pattern": "private func IsUnsignedAddOverflow("
+    },
+    {
+      "model": "UInt64_add_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt64_sub_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt64_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt64_sub_chir_flag",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "line": 272,
+      "symbol": "IsUnsignedSubOverflow",
+      "pattern": "private func IsUnsignedSubOverflow("
+    },
+    {
+      "model": "UInt64_sub_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "UInt64_mul_wrap",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "UInt64_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "UInt64_mul_sat",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "UInt64_div_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt64_div_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt64_mod_guarded",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 637,
+      "symbol": "GenerateOverflowDivOrMod",
+      "pattern": "private func GenerateOverflowDivOrMod("
+    },
+    {
+      "model": "UInt64_mod_checked",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 593,
+      "symbol": "EmitCheckedDivOrMod",
+      "pattern": "private func EmitCheckedDivOrMod("
+    },
+    {
+      "model": "UInt64_rshift",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "Int64_pow_base_cases",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_2",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_3",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_4",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_5",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_6",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_7",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_pow_8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "power_checked_accumulate",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 254,
+      "symbol": "EmitPowerProduct",
+      "pattern": "private func EmitPowerProduct("
+    },
+    {
+      "model": "power_sat_direction",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 757,
+      "symbol": "SaturationLimit",
+      "pattern": "private func SaturationLimit("
+    },
+    {
+      "model": "Int64_checked_sat_pow_2",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_checked_sat_pow_3",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_checked_sat_pow_4",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_checked_sat_pow_5",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_checked_sat_pow_6",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_checked_sat_pow_7",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "Int64_checked_sat_pow_8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "wasm_Int64_mul_general",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_mul_general",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_lshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_div_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_div_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int8_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int8_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int8_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int8_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int8_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int8_mul_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_cast_Int8_to_Int64_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt64_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int8_to_UInt64_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_Int16_lshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_div_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_div_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int16_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int16_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int16_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int16_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int16_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int16_mul_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_cast_Int16_to_Int8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_Int64_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt64_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int16_to_UInt64_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_Int32_lshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_div_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_div_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int32_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int32_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int32_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int32_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int32_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_Int32_mul_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_Int64_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt64_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int32_to_UInt64_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_Int64_lshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_div_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_div_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_mul_checked_by2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_Int64_mul_saturating_by2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int32_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_Int32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt64_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_Int64_to_UInt64_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_UInt8_lshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt8_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt8_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt8_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt8_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt8_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt8_mul_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_cast_UInt8_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt8_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt8_to_Int64_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_UInt16_lshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt16_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt16_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt16_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt16_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt16_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt16_mul_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_Int8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_Int16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_Int16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_Int64_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_UInt8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt16_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_UInt32_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt32_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt32_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt32_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt32_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt32_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt32_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt32_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt32_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt32_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt32_mul_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_UInt32_mul_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_Int64_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_UInt8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_UInt16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_UInt16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt32_to_UInt16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_UInt64_rshift",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_div_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_mod_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_add_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_add_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_add_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_sub_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_sub_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_sub_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_mul_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_mul_checked_by2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_UInt64_mul_saturating_by2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int32_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int64_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_Int64_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt8_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt8_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt8_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt16_wrapping",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt16_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt16_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt32_checked",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_cast_UInt64_to_UInt32_saturating",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "llvm_cast_Int8_to_16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int8_to_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int8_to_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "rune_Int8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_Int8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_Int8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "llvm_cast_Int16_to_8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int16_to_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int16_to_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "rune_Int16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_Int16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_Int16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "llvm_cast_Int32_to_8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int32_to_16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int32_to_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "rune_Int32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_Int32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_Int32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "llvm_cast_Int64_to_8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int64_to_16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_Int64_to_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 291,
+      "symbol": "IRBuilder2.CreateSExtOrTrunc",
+      "pattern": "public func CreateSExtOrTrunc("
+    },
+    {
+      "model": "rune_Int64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_Int64",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_Int64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "llvm_cast_UInt8_to_16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 267,
+      "symbol": "IRBuilder2.CreateZExtOrTrunc",
+      "pattern": "public func CreateZExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_UInt8_to_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 267,
+      "symbol": "IRBuilder2.CreateZExtOrTrunc",
+      "pattern": "public func CreateZExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_UInt8_to_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 267,
+      "symbol": "IRBuilder2.CreateZExtOrTrunc",
+      "pattern": "public func CreateZExtOrTrunc("
+    },
+    {
+      "model": "rune_UInt8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_UInt8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_UInt8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "llvm_cast_UInt16_to_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 267,
+      "symbol": "IRBuilder2.CreateZExtOrTrunc",
+      "pattern": "public func CreateZExtOrTrunc("
+    },
+    {
+      "model": "llvm_cast_UInt16_to_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 267,
+      "symbol": "IRBuilder2.CreateZExtOrTrunc",
+      "pattern": "public func CreateZExtOrTrunc("
+    },
+    {
+      "model": "rune_UInt16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_UInt16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_UInt16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "llvm_cast_UInt32_to_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 267,
+      "symbol": "IRBuilder2.CreateZExtOrTrunc",
+      "pattern": "public func CreateZExtOrTrunc("
+    },
+    {
+      "model": "rune_UInt32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_UInt32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_UInt32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "rune_UInt64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "fp64_sat_UInt64",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "fp64_bounds_UInt64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 38,
+      "symbol": "GetFloat2IntBound",
+      "pattern": "private func GetFloat2IntBound("
+    },
+    {
+      "model": "fp64_wrap_vanish",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "line": 1596,
+      "symbol": "Float64Mod2Pow64",
+      "pattern": "private func Float64Mod2Pow64("
+    },
+    {
+      "model": "fp64_wrap_low_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "line": 1613,
+      "symbol": "FloatCastWrappingInt",
+      "pattern": "private func FloatCastWrappingInt("
+    },
+    {
+      "model": "fp64_wrap_low_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "line": 1613,
+      "symbol": "FloatCastWrappingInt",
+      "pattern": "private func FloatCastWrappingInt("
+    },
+    {
+      "model": "fp64_wrap_low_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "line": 1613,
+      "symbol": "FloatCastWrappingInt",
+      "pattern": "private func FloatCastWrappingInt("
+    },
+    {
+      "model": "fp64_wrap_low_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "line": 1613,
+      "symbol": "FloatCastWrappingInt",
+      "pattern": "private func FloatCastWrappingInt("
+    },
+    {
+      "model": "compare_ULT",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "compare_ULE",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "compare_UGT",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "compare_UGE",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "compare_EQ",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "compare_NE",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "fold_ADD_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_SUB_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_LSHIFT_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_RSHIFT_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_MUL_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_DIV_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITAND_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITOR_8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "range_Int8_order",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "range_Int8_decode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 70,
+      "symbol": "ArenaNumber.Bits",
+      "pattern": "func Bits("
+    },
+    {
+      "model": "range_Int8_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_Int8_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "range_UInt8_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_UInt8_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "fold_ADD_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_SUB_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_LSHIFT_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_RSHIFT_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_MUL_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_DIV_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITAND_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITOR_16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "range_Int16_order",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "range_Int16_decode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 70,
+      "symbol": "ArenaNumber.Bits",
+      "pattern": "func Bits("
+    },
+    {
+      "model": "range_Int16_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_Int16_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "range_UInt16_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_UInt16_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "fold_ADD_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_SUB_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_LSHIFT_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_RSHIFT_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_MUL_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_DIV_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITAND_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITOR_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "range_Int32_order",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "range_Int32_decode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 70,
+      "symbol": "ArenaNumber.Bits",
+      "pattern": "func Bits("
+    },
+    {
+      "model": "range_Int32_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_Int32_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "range_UInt32_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_UInt32_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "fold_ADD_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_SUB_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_LSHIFT_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_RSHIFT_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_MUL_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_DIV_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITAND_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "fold_BITOR_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 779,
+      "symbol": "ArenaConstFacts.Identity",
+      "pattern": "private func Identity("
+    },
+    {
+      "model": "range_Int64_order",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "range_Int64_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_Int64_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "range_UInt64_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "range_UInt64_index",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "IntNative_add_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "IntNative_sub_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "IntNative_mul_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "IntNative_lshift_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "IntNative_rshift_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "IntNative_div_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "IntNative_mod_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_add_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_sub_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_mul_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_lshift_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_rshift_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_div_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "UIntNative_mod_abi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "reference_niche_32_decode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "line": 514,
+      "symbol": "IRBuilder2.GetOptionLikeReferenceTag",
+      "pattern": "func GetOptionLikeReferenceTag("
+    },
+    {
+      "model": "reference_niche_32_encode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TupleExprImpl.cj",
+      "line": 478,
+      "symbol": "GenerateOptionLikeRefEnum",
+      "pattern": "private func GenerateOptionLikeRefEnum("
+    },
+    {
+      "model": "struct_niche_32_decode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "line": 514,
+      "symbol": "IRBuilder2.GetOptionLikeReferenceTag",
+      "pattern": "func GetOptionLikeReferenceTag("
+    },
+    {
+      "model": "struct_niche_32_encode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TupleExprImpl.cj",
+      "line": 486,
+      "symbol": "GenerateStructNicheEnum",
+      "pattern": "private func GenerateStructNicheEnum("
+    },
+    {
+      "model": "unpacked_record_32",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "packed_record_32",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "packed_lookup_32",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 158,
+      "symbol": "LLLayout.ElementAt",
+      "pattern": "public func ElementAt("
+    },
+    {
+      "model": "reference_niche_64_decode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "line": 514,
+      "symbol": "IRBuilder2.GetOptionLikeReferenceTag",
+      "pattern": "func GetOptionLikeReferenceTag("
+    },
+    {
+      "model": "reference_niche_64_encode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TupleExprImpl.cj",
+      "line": 478,
+      "symbol": "GenerateOptionLikeRefEnum",
+      "pattern": "private func GenerateOptionLikeRefEnum("
+    },
+    {
+      "model": "struct_niche_64_decode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "line": 514,
+      "symbol": "IRBuilder2.GetOptionLikeReferenceTag",
+      "pattern": "func GetOptionLikeReferenceTag("
+    },
+    {
+      "model": "struct_niche_64_encode",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TupleExprImpl.cj",
+      "line": 486,
+      "symbol": "GenerateStructNicheEnum",
+      "pattern": "private func GenerateStructNicheEnum("
+    },
+    {
+      "model": "unpacked_record_64",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "packed_record_64",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "packed_lookup_64",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 158,
+      "symbol": "LLLayout.ElementAt",
+      "pattern": "public func ElementAt("
+    },
+    {
+      "model": "varray_offset_1",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "varray_size_1",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "varray_offset_2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "varray_size_2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "tuple_step_2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "struct_step_2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "varray_offset_4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "varray_size_4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "tuple_step_4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "struct_step_4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "varray_offset_8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "varray_size_8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "tuple_step_8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "struct_step_8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    }
+  ]
+}

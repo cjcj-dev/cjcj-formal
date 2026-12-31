@@ -1,0 +1,10908 @@
+[
+[
+"src/stdx/net/tls/native/alpn.c",
+74,
+"ServerAlpnProtosDataInit",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/alpn.c",
+74,
+"ServerAlpnProtosDataInit",
+"heap",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/ciphers.c",
+34,
+"GetCipherSuite",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/ciphers.c",
+66,
+"CJ_TLS_DYN_GetAllCipherSuites",
+"model",
+"atom )"
+],
+[
+"src/stdx/net/tls/native/dhparam.c",
+15,
+"LoadDHParam",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/errors.c",
+33,
+"HandleErrorPutFromStack",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/net/tls/native/errors.c",
+106,
+"HandleError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/errors.c",
+137,
+"HandleAlertError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/errors.c",
+165,
+"FormatFailedAssertionError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/errors.c",
+193,
+"FormatNullAssertionError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider.c",
+90,
+"KeylessEnsureEntryLocked",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider.c",
+222,
+"KeylessProviderNewctx",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_asymcipher.c",
+233,
+"KeylessAcNewctx",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_asymcipher.c",
+233,
+"KeylessAcNewctx",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_asymcipher.c",
+233,
+"KeylessAcNewctx",
+"null",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_asymcipher.c",
+381,
+"KeylessAcDecrypt",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_asymcipher.c",
+381,
+"KeylessAcDecrypt",
+"heap",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_asymcipher.c",
+619,
+"KeylessAcEncrypt",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_helper.c",
+156,
+"GetCertSha256Hex",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_helper.c",
+172,
+"CJ_TLS_GetCertId",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+43,
+"KeylessKeyNew",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+43,
+"KeylessKeyNew",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+43,
+"KeylessKeyNew",
+"null",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+103,
+"KeylessImportRsa",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+103,
+"KeylessImportRsa",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+169,
+"KeylessStrndup",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+169,
+"KeylessStrndup",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+191,
+"KeylessImportEc",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_keymgt.c",
+191,
+"KeylessImportEc",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+144,
+"Mgf1",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+211,
+"KeylessPssPrepareBuffers",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+236,
+"KeylessPssComputeDigest",
+"heap",
+"sat"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+236,
+"KeylessPssComputeDigest",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+572,
+"KeylessSigNewctx",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+572,
+"KeylessSigNewctx",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/provider_signature.c",
+962,
+"KeylessRsaSign",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/sessions.c",
+24,
+"CopySession",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls-impl.c",
+19,
+"CreateBio",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls-impl.c",
+371,
+"CJ_TLS_DYN_CreateContext",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls-impl.c",
+450,
+"CJ_TLS_DYN_CreateSsl",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_bio.c",
+27,
+"BioCreate",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_bio.c",
+193,
+"CreateMethod",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+46,
+"InitBioWithPem",
+"leak",
+"sat"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+46,
+"InitBioWithPem",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+71,
+"LoadCert",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+90,
+"DecodePrivateKey",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+106,
+"IsEncryptedPkcs8",
+"model",
+"want ')' got 'void'"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+130,
+"IsEncryptedPkcs8Key",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+263,
+"KeylessFromRsaPubkey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+308,
+"KeylessFromEcPubkey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+428,
+"CJ_TLS_DYN_SetKeylessPrivateKey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+516,
+"CertificateVerifyCallbackAlwaysAccepting",
+"model",
+"atom )"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+622,
+"CJ_TLS_DYN_GetPeerCertificate",
+"model",
+"atom )"
+],
+[
+"src/stdx/net/tls/native/tls_keys_certs.c",
+691,
+"CJ_TLS_DYN_VerifyCallback",
+"model",
+"want ';' got 'arg'"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+172,
+"Wipe",
+"model",
+"want ';' got 'uint8_t'"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+204,
+"ReadEntropy",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+784,
+"MallocDynMsg",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+784,
+"MallocDynMsg",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+851,
+"DYN_EVP_CIPHER_CTX_new",
+"heap",
+"sat"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+851,
+"DYN_EVP_CIPHER_CTX_new",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/native/crypto_wasm.c",
+851,
+"DYN_EVP_CIPHER_CTX_new",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/digest/native/digest_wasm.c",
+178,
+"Wipe",
+"model",
+"want ';' got 'uint8_t'"
+],
+[
+"src/stdx/crypto/digest/native/digest_wasm.c",
+788,
+"MallocDynMsg",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/digest/native/digest_wasm.c",
+788,
+"MallocDynMsg",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/digest/native/digest_wasm.c",
+801,
+"DYN_CRYPTO_memcmp",
+"model",
+"want ';' got 'volatile'"
+],
+[
+"src/stdx/crypto/digest/native/digest_wasm.c",
+936,
+"DYN_EVP_MD_CTX_new",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/digest/native/digest_wasm.c",
+998,
+"DYN_HMAC_CTX_new",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/compat.c",
+58,
+"X509DescribePrivateKey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/crypto_errors.c",
+35,
+"X509HandleErrorPutFromStack",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/crypto/keys/native/crypto_errors.c",
+117,
+"X509HandleError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/crypto_errors.c",
+156,
+"FormatFailedAssertionError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/crypto_errors.c",
+180,
+"X509FormatNullAssertionError",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+27,
+"DYN_CJ_KEYS_OAEPSetting",
+"heap",
+"sat"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+27,
+"DYN_CJ_KEYS_OAEPSetting",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+86,
+"InitBioWithPem",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+111,
+"DecryptKeyImpl",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+160,
+"DecodePrivateKey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+182,
+"DecryptKey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+250,
+"LoadEncryptedKey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+297,
+"IsEncryptedPkcs8",
+"model",
+"want ')' got 'void'"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+321,
+"IsEncryptedPkcs8Key",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+358,
+"EncryptPrivateKeyImpl",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+445,
+"WipePrivateKeyData",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/keys/native/keys.c",
+589,
+"CJX509DecryptPrivateKey",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+44,
+"DataClone",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+44,
+"DataClone",
+"heap",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+60,
+"AddExt",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+83,
+"DYN_CJCreateCert",
+"leak",
+"sat"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+83,
+"DYN_CJCreateCert",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+227,
+"StoreResultByType",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+273,
+"StoreIPResult",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+333,
+"GetX509ExtensionByNameType",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+380,
+"DYN_CJGetX509KeyUsage",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+447,
+"StoreExtKeyUsageResult",
+"heap",
+"sat"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+447,
+"StoreExtKeyUsageResult",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+447,
+"StoreExtKeyUsageResult",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+489,
+"DYN_CJGetX509ExtKeyUsage",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+514,
+"X509StoreRawCert",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+535,
+"DYN_CJVerifyX509Cert",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+639,
+"GetX509ReqExtensionByNameType",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+688,
+"DYN_CJNameStackNew",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+695,
+"DYN_CJNameStackFree",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+700,
+"DYN_CJAddName",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+713,
+"DYN_CJReqAddExtension",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+735,
+"DYN_CJNameNew",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+750,
+"DYN_CJX509ReqNew",
+"leak",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/der_cert.c",
+760,
+"DYN_CJGetX509ReqDer",
+"model",
+"want ')' got 'char'"
+],
+[
+"src/stdx/crypto/x509/native/rootca.c",
+18,
+"DYN_CJ_SystemRootCerts",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/native/rootca.c",
+18,
+"DYN_CJ_SystemRootCerts",
+"heap",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/native/json_string_escape.c",
+65,
+"CJ_JSON_ReplaceEscapeChar",
+"model",
+"want ';' got '{'"
+],
+[
+"src/stdx/encoding/json/native/json_string_escape.c",
+106,
+"CJ_JSON_WriteBufferAppendFloat",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_string_escape.c",
+188,
+"CJ_JSON_StringEscapeCharNumGet",
+"model",
+"want ')' got ','"
+],
+[
+"src/stdx/encoding/json/native/json_string_escape.c",
+229,
+"CJ_JSON_ParseFloat64",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_string_escape.c",
+289,
+"CJ_JSON_ScanStringStop",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_tape.c",
+63,
+"CJ_JSON_TapeCreate",
+"uaf",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/native/json_tape.c",
+110,
+"SkipSpace",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_tape.c",
+136,
+"StringStop",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_tape.c",
+184,
+"ScanDigits",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_tape.c",
+219,
+"ScanNumber",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/native/json_tape.c",
+387,
+"CJ_JSON_TapeScan",
+"model",
+"unresolved goto"
+],
+[
+"src/stdx/encoding/json/stream/native/utils.c",
+90,
+"CJ_JSON_StreamFindStringStop",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/stream/native/utils.c",
+139,
+"CJ_JSON_StreamFindStructural",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/stream/native/utils.c",
+176,
+"CJ_ReadString",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/encoding/json/stream/native/utils.c",
+266,
+"CJ_JSON_FloatPrint",
+"model",
+"preprocessor inside body"
+],
+[
+"src/stdx/crypto/common/der_blob.cj",
+18,
+"DerBlob.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/common/der_blob.cj",
+24,
+"DerBlob.body",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/common/pem.cj",
+51,
+"Pem.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/common/pem_formatter.cj",
+25,
+"formatEntry",
+"model",
+"tuple for"
+],
+[
+"src/stdx/crypto/common/pem_formatter.cj",
+60,
+"formatBase64",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+24,
+"parsePem",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+71,
+"validateLabel",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+87,
+"parsePreeb",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+106,
+"probeForHeader",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+132,
+"parseHeader",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+191,
+"skipSpaces",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+210,
+"indexOf",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+229,
+"trimInnerSpaces",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/common/pem_parser.cj",
+239,
+"trimInnerSpacesImpl",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+42,
+"ArrayBuilder.grow",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+81,
+"mallocCString",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+108,
+"NativePointerResource.pointer",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+114,
+"NativePointerResource.value",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+127,
+"NativePointerResource.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+147,
+"NativePointerResource.close",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/common/utils.cj",
+170,
+"copy",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+127,
+"SecureRandom.nextBits",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+195,
+"SecureRandom.nextUInt64",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+400,
+"SecureRandom.nextFloat16",
+"div",
+"sat"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+400,
+"SecureRandom.nextFloat16",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+409,
+"SecureRandom.nextFloat32",
+"div",
+"sat"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+409,
+"SecureRandom.nextFloat32",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+418,
+"SecureRandom.nextFloat64",
+"div",
+"sat"
+],
+[
+"src/stdx/crypto/crypto/secure_random.cj",
+418,
+"SecureRandom.nextFloat64",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+130,
+"SM4.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+137,
+"SM4.optMode",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+144,
+"SM4.keySize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+151,
+"SM4.ivSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+158,
+"SM4.key",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+165,
+"SM4.iv",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+173,
+"SM4.paddingMode",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+181,
+"SM4.aad",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+189,
+"SM4.tagSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+197,
+"SM4.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+229,
+"SM4.encryptOutputCapacity",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/crypto/sm4.cj",
+394,
+"SM4.decryptArrayDirect",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+21,
+"HashType.MD5",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+27,
+"HashType.SHA1",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+33,
+"HashType.SHA224",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+39,
+"HashType.SHA256",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+45,
+"HashType.SHA384",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+51,
+"HashType.SHA512",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+56,
+"HashType.SM3",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+99,
+"HashMeta.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+103,
+"HashMeta.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+107,
+"HashMeta.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+156,
+"HMAC.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+162,
+"HMAC.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/hmac.cj",
+168,
+"HMAC.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/md5.cj",
+23,
+"MD5.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/md5.cj",
+29,
+"MD5.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/md5.cj",
+35,
+"MD5.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+69,
+"MD5CTX.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+84,
+"MD5CTX.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+108,
+"SHACTX.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+123,
+"SHACTX.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+151,
+"SHA224CTX.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+166,
+"SHA224CTX.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+179,
+"SHA256CTX.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+194,
+"SHA256CTX.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+228,
+"SHA384CTX.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+243,
+"SHA384CTX.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+256,
+"SHA512CTX.init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/native.cj",
+271,
+"SHA512CTX.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/digest/sha1.cj",
+23,
+"SHA1.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha1.cj",
+29,
+"SHA1.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha1.cj",
+35,
+"SHA1.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha224.cj",
+23,
+"SHA224.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha224.cj",
+29,
+"SHA224.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha224.cj",
+35,
+"SHA224.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha256.cj",
+23,
+"SHA256.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha256.cj",
+29,
+"SHA256.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha256.cj",
+35,
+"SHA256.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha384.cj",
+23,
+"SHA384.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha384.cj",
+29,
+"SHA384.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha384.cj",
+35,
+"SHA384.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha512.cj",
+23,
+"SHA512.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha512.cj",
+29,
+"SHA512.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sha512.cj",
+35,
+"SHA512.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sm3.cj",
+42,
+"SM3.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sm3.cj",
+48,
+"SM3.blockSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/digest/sm3.cj",
+54,
+"SM3.algorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/keys/ecdsa.cj",
+192,
+"generateECDSA",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/ecdsa.cj",
+226,
+"sign",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/keys.cj",
+288,
+"GeneralPrivateKey.decryptImpl",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/keys.cj",
+345,
+"GeneralPrivateKey.encryptImpl",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/native.cj",
+294,
+"pkeyIs",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/native.cj",
+591,
+"ExceptionData.hasException",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/keys/native.cj",
+615,
+"ExceptionData.create",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/native.cj",
+626,
+"ExceptionData.free",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/native.cj",
+638,
+"ExceptionData.withException",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+273,
+"generateRSA",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+317,
+"getPrivateKeyDer",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+345,
+"getPublicKeyDer",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+373,
+"loadPrivateKey",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+405,
+"loadPublicKey",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+465,
+"signWithPadding",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+515,
+"signPKCS1",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+567,
+"verifyPKCS1",
+"model",
+"atom )"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+581,
+"encryptPKCS1",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+620,
+"encryptOAEP",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+671,
+"readFullBlock",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+683,
+"decryptPKCS1",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/rsa.cj",
+719,
+"decryptOAEP",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/sm2.cj",
+184,
+"generateSM2Key",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/sm2.cj",
+215,
+"getSM2PrivateKeyDer",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/sm2.cj",
+243,
+"getSM2PublicKeyDer",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/keys/sm2.cj",
+271,
+"encryptSM2",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/sm2.cj",
+319,
+"decryptSM2",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/keys/sm2.cj",
+367,
+"signSM2",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+30,
+"X509Certificate.init",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+105,
+"X509Certificate.serialNumber",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+111,
+"X509Certificate.signatureAlgorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+117,
+"X509Certificate.signature",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+123,
+"X509Certificate.issuer",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+129,
+"X509Certificate.subject",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+135,
+"X509Certificate.notBefore",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+141,
+"X509Certificate.notAfter",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+147,
+"X509Certificate.publicKeyAlgorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+153,
+"X509Certificate.publicKey",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+160,
+"X509Certificate.dnsNames",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+166,
+"X509Certificate.emailAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+172,
+"X509Certificate.IPAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+178,
+"X509Certificate.keyUsage",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+184,
+"X509Certificate.extKeyUsage",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+287,
+"X509Certificate.isIpLiteral",
+"index",
+"sat"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+415,
+"X509Name.setX509NameEntry",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+432,
+"X509Name.getNameBody",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+453,
+"X509Name.countryName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+460,
+"X509Name.provinceName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+467,
+"X509Name.localityName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+474,
+"X509Name.organizationName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+481,
+"X509Name.organizationalUnitName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+488,
+"X509Name.commonName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+496,
+"X509Name.email",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+587,
+"getRawX509CertAndCollectHandles",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+607,
+"verifyCertChain",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+689,
+"getSystemRootCerts",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/x509/certificate.cj",
+730,
+"getOhosRootCerts",
+"model",
+"nested func"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+44,
+"X509CertificateRequest.signature",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+50,
+"X509CertificateRequest.signatureAlgorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+56,
+"X509CertificateRequest.publicKeyAlgorithm",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+62,
+"X509CertificateRequest.publicKey",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+143,
+"X509CertificateRequest.subject",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+150,
+"X509CertificateRequest.dnsNames",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+156,
+"X509CertificateRequest.emailAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+162,
+"X509CertificateRequest.IPAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+190,
+"setSubjectName",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+239,
+"addName",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/csr.cj",
+250,
+"getReqBody",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/csr_blob.cj",
+85,
+"X509CsrBlob.dnsNames",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr_blob.cj",
+91,
+"X509CsrBlob.emailAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/csr_blob.cj",
+97,
+"X509CsrBlob.IPAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der.cj",
+87,
+"DerField.blob",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der.cj",
+98,
+"DerField.formDerType",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/der.cj",
+136,
+"DerField.formDerLength",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/der.cj",
+179,
+"DerSequence.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+46,
+"X509Blob.dnsNames",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+52,
+"X509Blob.emailAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+58,
+"X509Blob.IPAddresses",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+64,
+"X509Blob.keyUsage",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+70,
+"X509Blob.extKeyUsage",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+263,
+"freeX509Result",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+280,
+"freeX509Result",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+303,
+"freeX509Result",
+"res",
+"sat"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+514,
+"KeyUsage.toString",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/der_cert.cj",
+557,
+"ExtKeyUsage.init",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/der_parser.cj",
+22,
+"DerParser.at",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_parser.cj",
+28,
+"DerParser.hasRemaining",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_parser.cj",
+67,
+"DerParser.parseDerType",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/der_parser.cj",
+92,
+"DerParser.parseDerIntU64",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/der_principal.cj",
+21,
+"X500Principal.blob",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/der_principal.cj",
+27,
+"X500Principal.fieldById",
+"model",
+"tuple for"
+],
+[
+"src/stdx/crypto/x509/der_principal.cj",
+37,
+"X500Principal.toString",
+"model",
+"tuple for"
+],
+[
+"src/stdx/crypto/x509/signature.cj",
+24,
+"Signature.signatureValue",
+"model",
+"substring not found"
+],
+[
+"src/stdx/crypto/x509/utils.cj",
+69,
+"getRawPubKey",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/utils.cj",
+87,
+"getRawPriKey",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/utils.cj",
+105,
+"getRawName",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/utils.cj",
+123,
+"getCertBody",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/crypto/x509/utils.cj",
+176,
+"getTimeString",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/crypto/x509/utils.cj",
+280,
+"x509MallocOrThrow",
+"res",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+77,
+"NativeBuf.ptr",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+86,
+"NativeBuf.init",
+"res",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+112,
+"NativeBuf.freeOnce",
+"res",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+203,
+"NativeBuf.copyTo",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+272,
+"readSocket",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+329,
+"parseRequestHeadBytes",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+546,
+"BufferedReader.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+555,
+"BufferedReader.remainingData",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+991,
+"BufferedReader.read",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1012,
+"BufferedWriter.buf",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1028,
+"BufferedWriter.hasStaged",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1155,
+"BufferedWriter.sendResponseBytes",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1224,
+"BufferedWriter.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1255,
+"BufferedWriter.writeUInt16",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1266,
+"BufferedWriter.writeUInt32",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1282,
+"BufferedWriter.writePayloadLen",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1316,
+"BufferedConn.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1372,
+"BufferedConn.readFull",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1404,
+"BufferedConn.read",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1519,
+"BufferedConn.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1525,
+"BufferedConn.localAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1531,
+"BufferedConn.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/buffered_conn.cj",
+1540,
+"BufferedConn.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+358,
+"Client.httpProxy",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+367,
+"Client.httpsProxy",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+378,
+"Client.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+387,
+"Client.connector",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+396,
+"Client.cookieJar",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+405,
+"Client.poolSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+414,
+"Client.autoRedirect",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+431,
+"Client.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+440,
+"Client.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+450,
+"Client.headerTableSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+459,
+"Client.enablePush",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+468,
+"Client.maxConcurrentStreams",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+477,
+"Client.initialWindowSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+486,
+"Client.maxFrameSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+495,
+"Client.maxHeaderListSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/client.cj",
+1155,
+"hostMatchesDomain",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/collection_extend.cj",
+51,
+"ClosableBlockingQueue.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/collection_multi_level_queue.cj",
+33,
+"SPMCLevelQueue.init",
+"model",
+"atom :"
+],
+[
+"src/stdx/net/http/collection_queue.cj",
+35,
+"DefaultQueue.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/collection_queue.cj",
+41,
+"DefaultQueue.capacity",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/collection_queue.cj",
+110,
+"DefaultQueue.adjustment",
+"div",
+"sat"
+],
+[
+"src/stdx/net/http/collection_queue.cj",
+168,
+"DefaultQueue.nextCapacity",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/cookie.cj",
+112,
+"Cookie.cookieName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+117,
+"Cookie.cookieValue",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+122,
+"Cookie.expires",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+127,
+"Cookie.maxAge",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+132,
+"Cookie.domain",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+137,
+"Cookie.path",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+142,
+"Cookie.secure",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+147,
+"Cookie.httpOnly",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie.cj",
+152,
+"Cookie.others",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie_jar.cj",
+164,
+"CookieJarImpl.rejectPublicSuffixes",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie_jar.cj",
+169,
+"CookieJarImpl.isHttp",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/cookie_jar.cj",
+495,
+"CookieJarImpl.removeCookies",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/cookie_jar.cj",
+643,
+"CookieJarImpl.hasSecureCookieGuard",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/cookie_jar.cj",
+671,
+"CookieJarImpl.removeExpiredCookiesInner",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/cookie_jar.cj",
+1131,
+"pathMatch",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/coroutine_pool.cj",
+277,
+"CoroutinePool.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/coroutine_pool.cj",
+454,
+"CoroutinePool.workerIsFree",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/frame.cj",
+125,
+"Frame.decode",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/frame.cj",
+267,
+"DataFrame.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/frame.cj",
+277,
+"DataFrame.data",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/frame.cj",
+365,
+"HeadersFrame.fieldBlock",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/frame.cj",
+423,
+"ContinuationFrame.fieldBlock",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/frame.cj",
+499,
+"SettingsFrame.init",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/frame.cj",
+538,
+"SettingsFrame.writeTo",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/frame.cj",
+549,
+"SettingsFrame.parseSettings",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/frame.cj",
+575,
+"SettingsFrame.toString",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/frame.cj",
+632,
+"PushFrame.fieldBlock",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/frame.cj",
+885,
+"FieldsFrame.toString",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+57,
+"Decoder.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+79,
+"Decoder.decode",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+158,
+"Decoder.parseLiteralAt",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+227,
+"Decoder.decodeStringAt",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+248,
+"Decoder.decodeHuffmanRange",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+248,
+"Decoder.decodeHuffmanRange",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+248,
+"Decoder.decodeHuffmanRange",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+308,
+"isHuffmanPadding",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+315,
+"decodeIntAt",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_decoder.cj",
+315,
+"decodeIntAt",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_encoder.cj",
+55,
+"Encoder.maxHeaderListSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/hpack_encoder.cj",
+93,
+"Encoder.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/hpack_encoder.cj",
+345,
+"Encoder.ensureCap",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_encoder.cj",
+366,
+"Encoder.writeInt",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_encoder.cj",
+388,
+"Encoder.writeString",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_encoder.cj",
+388,
+"Encoder.writeString",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_header_table.cj",
+129,
+"HeaderTable.buildStaticMap",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/hpack_header_table.cj",
+177,
+"HeaderTable.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/hpack_header_table.cj",
+312,
+"HeaderTable.headerTableSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/hpack_header_table.cj",
+324,
+"HeaderTable.totalEvictedSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/hpack_header_table.cj",
+330,
+"HeaderTable.growRing",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+65,
+"QuickHuffmanDecoder.decode",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+65,
+"QuickHuffmanDecoder.decode",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+126,
+"QuickHuffmanDecoder.isPadding",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+163,
+"QuickHuffman.decode",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+438,
+"QuickHuffman.addChar",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+445,
+"QuickHuffman.addEOS",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+450,
+"QuickHuffman.addLeaf",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+491,
+"bytesSize",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+510,
+"BytesBuilder.writeTo",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/hpack_quick_huffman.cj",
+557,
+"BytesBuilder.encodeAndWriteBytes",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_body.cj",
+39,
+"HttpEmptyBody.length",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_body.cj",
+58,
+"HttpRawBody.length",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_body.cj",
+87,
+"HttpBufferedBody.length",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_body.cj",
+93,
+"HttpBufferedBody.bytes",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_body.cj",
+99,
+"HttpBufferedBody.read",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/http_body.cj",
+131,
+"HttpNormalBody.length",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_body.cj",
+177,
+"HttpNormalBodyProvider.length",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_body.cj",
+297,
+"HttpChunkedBodyProvider.read",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+56,
+"HttpClient1.request",
+"model",
+"atom ,"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+167,
+"HttpClient1.connect",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+184,
+"HttpClient1.close",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+264,
+"applyTrailersForSend",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+609,
+"HttpEngine1.returnConn",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+919,
+"ConnNode.isReadTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+925,
+"ConnNode.isWriteTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+1115,
+"ConnNode.process1xxResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_client1_1.cj",
+1377,
+"ConnNode.getBodyProvider",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+89,
+"HttpClient2.requestImpl",
+"model",
+"atom ,"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+211,
+"HttpClient2.connect",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+300,
+"HttpClient2.parseHostAndPort",
+"model",
+"atom :"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+888,
+"HttpClientEngine2.createPushStream",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+1102,
+"HttpClientEngine2.shutdown",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+1219,
+"HttpClientEngine2.onGoawayRead",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_client2_0.cj",
+1322,
+"HttpClientEngine2.onSettingsRead",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_engine_conn.cj",
+23,
+"HttpEngineConn.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_engine_conn.cj",
+32,
+"HttpEngineConn.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_engine_conn.cj",
+41,
+"HttpEngineConn.readHeaderTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_engine_conn.cj",
+50,
+"HttpEngineConn.maxRequestHeaderSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_engine_conn.cj",
+59,
+"HttpEngineConn.maxRequestBodySize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_handler.cj",
+144,
+"pathSplit",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/http_handler.cj",
+312,
+"FileHandler.getFileExt",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_handler.cj",
+740,
+"MultipartParser.parseHeaderLine",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/http_header.cj",
+69,
+"RequestFields.first",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/http_header.cj",
+158,
+"HttpHeaders.map",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_header.cj",
+167,
+"HttpHeaders.simpleRequest",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_header.cj",
+173,
+"HttpHeaders.setGeneratedLength",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_header.cj",
+181,
+"HttpHeaders.setResponseFields",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_header.cj",
+207,
+"HttpHeaders.simpleResponse",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_header.cj",
+280,
+"HttpHeaders.lookup",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/http_header.cj",
+288,
+"HttpHeaders.put",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/http_header.cj",
+304,
+"HttpHeaders.remove",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/http_header.cj",
+361,
+"HttpHeaders.setKnown",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/http_header.cj",
+466,
+"HttpHeaders.writeTo",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_header.cj",
+524,
+"HttpHeaders.addAll",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_header.cj",
+532,
+"HttpHeaders.clone",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_header.cj",
+619,
+"HeaderValue.single",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_header.cj",
+625,
+"HeaderValue.extra",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_header.cj",
+700,
+"HeaderValue.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+414,
+"HttpRequestBuilder.headers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+420,
+"HttpRequestBuilder.trailers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+487,
+"HttpRequest.method",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+497,
+"HttpRequest.url",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+512,
+"HttpRequest.version",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+522,
+"HttpRequest.headers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+541,
+"HttpRequest.body",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+551,
+"HttpRequest.trailers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+570,
+"HttpRequest.bodySize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+583,
+"HttpRequest.form",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+610,
+"HttpRequest.remoteAddr",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+621,
+"HttpRequest.isPersistent",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+636,
+"HttpRequest.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request.cj",
+642,
+"HttpRequest.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request_context.cj",
+45,
+"HttpContext.httpConn",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request_context.cj",
+69,
+"HttpContext.request",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request_context.cj",
+75,
+"HttpContext.responseBuilder",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_request_context.cj",
+81,
+"HttpContext.clientCertificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+206,
+"HttpResponseBuilder.headers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+212,
+"HttpResponseBuilder.trailers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+241,
+"HttpResponse.version",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+251,
+"HttpResponse.status",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+261,
+"HttpResponse.headers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+271,
+"HttpResponse.body",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+281,
+"HttpResponse.trailers",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+300,
+"HttpResponse.bodySize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+310,
+"HttpResponse.request",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+320,
+"HttpResponse.isPersistent",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_response.cj",
+364,
+"HttpResponse.phrase",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+317,
+"ResponseBuffer.statusLine",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+368,
+"ResponseBuffer.appendLength",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+461,
+"RequestScratch.prepare",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+493,
+"HttpEngineConn1.logConnId",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+534,
+"HttpEngineConn1.isReadTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+547,
+"HttpEngineConn1.clientCertificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+576,
+"HttpEngineConn1.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+790,
+"HttpEngineConn1.readOwnedFields",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1095,
+"HttpEngineConn1.validateHost",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1125,
+"HttpEngineConn1.writeResponse",
+"model",
+"want ')' got 'raw'"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1176,
+"HttpEngineConn1.writeCoalescedChunkedResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1283,
+"HttpEngineConn1.forbidsBody",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1363,
+"HttpEngineConn1.writeResponse",
+"model",
+"want ')' got 'raw'"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1446,
+"HttpEngineConn1.writeFixedResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1547,
+"HttpEngineConn1.writeUpgradeResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server1_1.cj",
+1648,
+"HttpEngineConn1.sendResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+158,
+"HttpServer2.storeLocalSettings",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+425,
+"HttpServer2.windowUpdateOnDataConsumed",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+548,
+"HttpServer2.readContinuationFieldBlocks",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+1031,
+"HttpServer2.activeClientStreamOverLimit",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+1089,
+"HttpServer2.activePushStreamOverLimit",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+1138,
+"HttpServer2.onSettingsRead",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+1194,
+"HttpServer2.setActiveStreamWindow",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+1543,
+"HttpServer2.shutdown",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/http_server2_0.cj",
+1617,
+"BoundedIdRecord.record",
+"div",
+"sat"
+],
+[
+"src/stdx/net/http/message_utils.cj",
+248,
+"checkFirstClStr",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/pool.cj",
+129,
+"ConcurrentRing.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/pool.cj",
+137,
+"ConcurrentRing.put",
+"div",
+"sat"
+],
+[
+"src/stdx/net/http/pool.cj",
+148,
+"ConcurrentRing.get",
+"div",
+"sat"
+],
+[
+"src/stdx/net/http/pool.cj",
+180,
+"PutSafeRingPool.put",
+"div",
+"sat"
+],
+[
+"src/stdx/net/http/pool.cj",
+194,
+"PutSafeRingPool.get",
+"div",
+"sat"
+],
+[
+"src/stdx/net/http/pool.cj",
+225,
+"ArrayWrapper.data",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/pool.cj",
+231,
+"ArrayWrapper.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/pool.cj",
+240,
+"ArrayWrapper.rawSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+35,
+"ProtocolService.server",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+47,
+"ProtocolService.distributor",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+56,
+"ProtocolService.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+66,
+"ProtocolService.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+75,
+"ProtocolService.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+84,
+"ProtocolService.readHeaderTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+93,
+"ProtocolService.httpKeepAliveTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+102,
+"ProtocolService.maxRequestHeaderSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/protocol_service.cj",
+111,
+"ProtocolService.maxRequestBodySize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+554,
+"Server.addr",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+561,
+"Server.port",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+568,
+"Server.listener",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+575,
+"Server.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+582,
+"Server.distributor",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+589,
+"Server.protocolServiceFactory",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+596,
+"Server.transportConfig",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+608,
+"Server.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+615,
+"Server.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+622,
+"Server.readHeaderTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+629,
+"Server.httpKeepAliveTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+636,
+"Server.maxRequestHeaderSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+643,
+"Server.maxRequestBodySize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+650,
+"Server.headerTableSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+657,
+"Server.maxConcurrentStreams",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+664,
+"Server.initialWindowSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+671,
+"Server.maxFrameSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+678,
+"Server.maxHeaderListSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+685,
+"Server.enableConnectProtocol",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/server.cj",
+692,
+"Server.servicePoolConfig",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/str.cj",
+100,
+"eqAsciiLowerSlice",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/str.cj",
+135,
+"identifyHeaderSlice",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/str.cj",
+135,
+"identifyHeaderSlice",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/str.cj",
+165,
+"identifyHeaderRaw",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/str.cj",
+209,
+"Str.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/str.cj",
+378,
+"Str.hashCode",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+371,
+"ClientStream.writeRequestBody",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+561,
+"ClientStream.writeHeaders",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+725,
+"ClientStream.decodeRequest",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+760,
+"ClientStream.decodeResponseHeader",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+798,
+"ClientStream.decodeTrailer",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+1134,
+"Http2ClientEngineConn.localAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+1140,
+"Http2ClientEngineConn.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+1146,
+"Http2ClientEngineConn.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+1155,
+"Http2ClientEngineConn.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_client.cj",
+1381,
+"Http2ClientBodyProvider.readRaw",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+107,
+"Stream.server",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+747,
+"HttpEngineConn2.clientCertificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+757,
+"HttpEngineConn2.enablePush",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+779,
+"HttpEngineConn2.constructRequest",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+815,
+"HttpEngineConn2.checkAndSetPseudoHeaders",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+893,
+"HttpEngineConn2.checkAndSetRequestHeaders",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+977,
+"HttpEngineConn2.checkAndSetReqTrailer",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1042,
+"HttpEngineConn2.writeResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1108,
+"HttpEngineConn2.writeResponseByWriter",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1123,
+"HttpEngineConn2.writeUpgradeResponse",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1323,
+"HttpEngineConn2.checkAndSetResponseHeaders",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1349,
+"HttpEngineConn2.writeTrailer",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1386,
+"WebSocketConn2.readRaw",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1420,
+"StreamingSocket2.localAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1426,
+"StreamingSocket2.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1432,
+"StreamingSocket2.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/stream_server2_0.cj",
+1441,
+"StreamingSocket2.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+99,
+"TimerWheel.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+114,
+"TimerWheel.ensureCapacity",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+132,
+"TimerWheel.set",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+183,
+"TimerWheel.popDue",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+183,
+"TimerWheel.popDue",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+277,
+"TimerWheel.bucketFor",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+277,
+"TimerWheel.bucketFor",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+306,
+"TimerWheel.isDirty",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+316,
+"TimerWheel.setDirty",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+326,
+"TimerWheel.clearDirty",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+336,
+"TimerWheel.setMask",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+344,
+"TimerWheel.clearMask",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+566,
+"HttpTimeoutWheel.nowMillis",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+572,
+"HttpTimeoutWheel.dueMillis",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/timer_wheel.cj",
+581,
+"HttpTimeoutWheel.growSlots",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/transport.cj",
+98,
+"TransportConfig.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/transport.cj",
+107,
+"TransportConfig.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/transport.cj",
+116,
+"TransportConfig.readBufferSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/transport.cj",
+125,
+"TransportConfig.writeBufferSize",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/transport.cj",
+134,
+"TransportConfig.keepAliveConfig",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/utils.cj",
+32,
+"Int64.toHexString",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils.cj",
+58,
+"Int64.fromHexStr",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils.cj",
+100,
+"canonicalPath",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+152,
+"findPrevSlash",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+357,
+"writeRfc9110DateLine",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+357,
+"writeRfc9110DateLine",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils.cj",
+487,
+"getRFC1123String",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+502,
+"writeTwoNum",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+502,
+"writeTwoNum",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils.cj",
+510,
+"writeYear",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+510,
+"writeYear",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils.cj",
+548,
+"parseAndCheckRequestLine",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+663,
+"checkLastTeStr",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils.cj",
+773,
+"checkUserTrailersForSend",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/utils.cj",
+783,
+"checkTrailer",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/utils.cj",
+803,
+"checkTrailer",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/http/utils.cj",
+852,
+"ThreadContext.connId",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/utils.cj",
+894,
+"sanitizeForLog",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+52,
+"H2Setting.code",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+173,
+"H2Error.code",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+304,
+"convertUInt32",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+323,
+"convertUInt16",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+335,
+"isPushStream",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+402,
+"BytesIOStream.remainLength",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+408,
+"BytesIOStream.remainCapacity",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/utils2_0.cj",
+503,
+"BytesIOStream.grow",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/websocket.cj",
+70,
+"WebSocket.subProtocol",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/websocket.cj",
+81,
+"WebSocket.logger",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/websocket.cj",
+1161,
+"fromInt64",
+"shift",
+"sat"
+],
+[
+"src/stdx/net/http/websocket.cj",
+1170,
+"fromUInt16",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/websocket.cj",
+1180,
+"toInt64",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/websocket.cj",
+1189,
+"toUInt16",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/websocket.cj",
+1206,
+"maskOrUnmask",
+"index",
+"sat"
+],
+[
+"src/stdx/net/http/websocket.cj",
+1206,
+"maskOrUnmask",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/net/http/websocket_frame.cj",
+65,
+"WebSocketFrame.fin",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/websocket_frame.cj",
+71,
+"WebSocketFrame.frameType",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/websocket_frame.cj",
+80,
+"WebSocketFrame.payload",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/http/websocket_frame.cj",
+98,
+"toWebSocketFrameFromFirstTwoBytes",
+"index",
+"sat"
+],
+[
+"src/stdx/net/tls/alpn.cj",
+18,
+"TlsRawSocket.getAlpnSelected",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/certificate.cj",
+91,
+"TlsRawSocket.convertNativeCertificate",
+"index",
+"sat"
+],
+[
+"src/stdx/net/tls/cipher_suite.cj",
+32,
+"CipherSuite.allSupported",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/cipher_suite.cj",
+73,
+"freeTlsCipherSuite",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/cipher_suite.cj",
+78,
+"cipherToOpenSslFormat",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/net/tls/context.cj",
+88,
+"TlsContext.close",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/context_cache.cj",
+162,
+"ContextCache.client",
+"model",
+"want ')' got '?'"
+],
+[
+"src/stdx/net/tls/context_cache.cj",
+205,
+"ContextCache.stream",
+"div",
+"sat"
+],
+[
+"src/stdx/net/tls/lazy.cj",
+29,
+"Lazy.value",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/native.cj",
+36,
+"ExceptionData.hasException",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/native.cj",
+64,
+"ExceptionData.create",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/native.cj",
+75,
+"ExceptionData.free",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/native.cj",
+87,
+"ExceptionData.withException",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/sessions.cj",
+61,
+"TlsClientSession.getSessionId",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/net/tls/sessions.cj",
+103,
+"SessionHolder.~init",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/sessions.cj",
+135,
+"SessionHolder.withNativeSession",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/sessions.cj",
+171,
+"SessionHolder.getIncremented",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/sessions.cj",
+489,
+"WaitQueueEntry.age",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/sessions.cj",
+549,
+"SessionStore.clear",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/tls/stream.cj",
+61,
+"TlsRawSocket.init",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/stream.cj",
+61,
+"TlsRawSocket.init",
+"div",
+"sat"
+],
+[
+"src/stdx/net/tls/stream.cj",
+152,
+"TlsRawSocket.write",
+"index",
+"sat"
+],
+[
+"src/stdx/net/tls/stream.cj",
+256,
+"TlsRawSocket.close",
+"model",
+"nested func"
+],
+[
+"src/stdx/net/tls/stream.cj",
+647,
+"TlsRawSocket.closeImpl",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+34,
+"TlsClientConfig.securityLevel",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+76,
+"TlsClientConfig.serverName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+88,
+"TlsClientConfig.verifyMode",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+103,
+"TlsClientConfig.supportedAlpnProtocols",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+115,
+"TlsClientConfig.supportedVersions",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+124,
+"TlsClientConfig.supportedCipherSuites",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_client_config.cj",
+157,
+"TlsClientConfig.signatureAlgorithms",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_config.cj",
+30,
+"TlsRawSocket.setRequestedHostName",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/net/tls/tls_config.cj",
+51,
+"TlsRawSocket.setHostNameForVerify",
+"model",
+"try-with-resources"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+31,
+"checkedTlsCipherSuites",
+"model",
+"tuple for"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+93,
+"TlsServerConfig.verifyMode",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+113,
+"TlsServerConfig.supportedAlpnProtocols",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+122,
+"TlsServerConfig.supportedVersions",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+131,
+"TlsServerConfig.supportedCipherSuites",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+152,
+"TlsServerConfig.clientIdentityRequired",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+165,
+"TlsServerConfig.dhParameters",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+177,
+"TlsServerConfig.securityLevel",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+225,
+"TlsContext.configureServerContextProtocols",
+"model",
+"want ')' got 'Some'"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+321,
+"KeylessTlsServerConfig.verifyMode",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+341,
+"KeylessTlsServerConfig.supportedAlpnProtocols",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+350,
+"KeylessTlsServerConfig.supportedVersions",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+359,
+"KeylessTlsServerConfig.supportedCipherSuites",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+380,
+"KeylessTlsServerConfig.clientIdentityRequired",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+393,
+"KeylessTlsServerConfig.dhParameters",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_server_config.cj",
+405,
+"KeylessTlsServerConfig.securityLevel",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+89,
+"TlsSocket.server",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+122,
+"TlsSocket.socket",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+128,
+"TlsSocket.handshakeResult",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+134,
+"TlsSocket.negotiatedSession",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+146,
+"TlsSocket.certificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+153,
+"TlsSocket.connected",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+164,
+"TlsSocket.readTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+173,
+"TlsSocket.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+182,
+"TlsSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+188,
+"TlsSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+197,
+"TlsSocket.alpnProtocolName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+209,
+"TlsSocket.tlsVersion",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+230,
+"TlsSocket.session",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+237,
+"TlsSocket.domain",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+246,
+"TlsSocket.peerCertificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+275,
+"TlsSocket.cipherSuite",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+288,
+"TlsSocket.handshake",
+"model",
+"want '=>' got '('"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+712,
+"TlsSocketHandshakeResult.version",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+718,
+"TlsSocketHandshakeResult.cipherSuite",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+724,
+"TlsSocketHandshakeResult.peerCertificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+730,
+"TlsSocketHandshakeResult.session",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+736,
+"TlsSocketHandshakeResult.alpnProtocol",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket.cj",
+742,
+"TlsSocketHandshakeResult.serverName",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket_state.cj",
+105,
+"SocketConnected.peerCertificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_socket_state.cj",
+111,
+"SocketConnected.certificate",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+114,
+"hostnameInSNI",
+"index",
+"sat"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+147,
+"hostnameForVerify",
+"index",
+"sat"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+178,
+"copy",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+250,
+"NativePointerResource.pointer",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+256,
+"NativePointerResource.value",
+"model",
+"substring not found"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+269,
+"NativePointerResource.init",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+289,
+"NativePointerResource.close",
+"res",
+"sat"
+],
+[
+"src/stdx/net/tls/tls_utils.cj",
+328,
+"ArrayBuilder.grow",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+839,
+"JsonArray.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+848,
+"JsonArray.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+881,
+"JsonArray.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+1197,
+"JsonObject.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+1206,
+"JsonObject.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+1246,
+"JsonObject.calculateCapacity",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+1256,
+"JsonObject.calculateCapacity",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/json_object.cj",
+1482,
+"JsonObject.get",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/json_tape.cj",
+48,
+"tapeKind",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/json_tape.cj",
+112,
+"TapeTreeBuilder.build",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/json_tape.cj",
+339,
+"JsonTapeValue.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/json_tape.cj",
+353,
+"JsonTapeValue.get",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/json_tape.cj",
+380,
+"JsonTapeValue.elements",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/json_tape.cj",
+389,
+"JsonTapeValue.members",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/json_value.cj",
+243,
+"JsonValue.fromStr",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/json_value.cj",
+311,
+"JsonValue.asFloat",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/native.cj",
+135,
+"findJsonStringStop",
+"index",
+"sat"
+],
+[
+"src/stdx/encoding/json/native.cj",
+152,
+"appendUtf8CodePoint",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/native.cj",
+198,
+"JsonParser.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/native.cj",
+492,
+"tryParseJsonIntFast",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/native.cj",
+802,
+"readHexU16",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/native.cj",
+813,
+"handleEscape",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/native.cj",
+1002,
+"parseJsonNull",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/native.cj",
+1023,
+"parseJsonTrue",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/native.cj",
+1044,
+"parseJsonFalse",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/native.cj",
+1145,
+"parseJsonNumberSlow",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/native.cj",
+1178,
+"parseJsonNumber",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/native.cj",
+1292,
+"parseJsonRawString",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/native.cj",
+1349,
+"parseJsonString",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/native.cj",
+1373,
+"handleEscape",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/stream/json_convert.cj",
+40,
+"uitoa",
+"index",
+"sat"
+],
+[
+"src/stdx/encoding/json/stream/json_convert.cj",
+40,
+"uitoa",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+451,
+"JsonReader.handleEscape",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+499,
+"JsonReader.charToByteArr",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+645,
+"JsonReader.findStringStop",
+"index",
+"sat"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+677,
+"JsonReader.findStructural",
+"index",
+"sat"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+989,
+"JsonReader.isNameAhead",
+"index",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+1296,
+"JsonReader.readFloatToken",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/stream/json_reader.cj",
+1433,
+"StringBuffer.grow",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/stream/json_serializable.cj",
+177,
+"HashMap.toJson",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/stream/json_serializable.cj",
+243,
+"TreeMap.toJson",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/stream/json_serializable.cj",
+253,
+"ConcurrentHashMap.toJson",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/stream/json_token.cj",
+102,
+"JsonStateStack.top",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/json_token.cj",
+108,
+"JsonStateStack.depth",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/json_writer.cj",
+269,
+"WriteConfig.newline",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/json_writer.cj",
+281,
+"WriteConfig.indent",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/json_writer.cj",
+293,
+"WriteConfig.useSpaceAfterSeparators",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/json_writer.cj",
+302,
+"WriteConfig.htmlSafe",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/json_writer.cj",
+311,
+"WriteConfig.dateTimeFormat",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/stream/string_serialize.cj",
+76,
+"writeEscapeAscii",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/to_json.cj",
+94,
+"DataModel.buildDMStruct",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+72,
+"countJsonEscapeBytes",
+"index",
+"sat"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+147,
+"WriteBuffer.size",
+"model",
+"substring not found"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+156,
+"WriteBuffer.checkAndExpend",
+"shift",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+192,
+"WriteBuffer.append",
+"div",
+"no killing mutant"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+333,
+"WriteBuffer.init",
+"model",
+"atom }"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+343,
+"WriteBuffer.checkAndExpend",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+503,
+"WriteBuffer.getAndClear",
+"model",
+"atom ="
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+517,
+"jsonWriteWithoutFormat",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+558,
+"jsonWriteObject",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+635,
+"asumecapacity",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+677,
+"jsonWriteWithoutFormat",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+713,
+"jsonWriteObject",
+"model",
+"tuple for"
+],
+[
+"src/stdx/encoding/json/write_buffer.cj",
+786,
+"asumecapacity",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/core/array.cj",
+20,
+"copyLargeArray",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/array.cj",
+53,
+"rangeCloneSize",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/array.cj",
+71,
+"flatMapCapacity",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/array.cj",
+171,
+"Array.init",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/array.cj",
+261,
+"Array.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array.cj",
+271,
+"Array.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array.cj",
+282,
+"Array.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array.cj",
+295,
+"Array.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array.cj",
+308,
+"Array.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array.cj",
+321,
+"Array.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array.cj",
+369,
+"Array.get",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/array.cj",
+517,
+"Array.[]",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+538,
+"Array.[]",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+574,
+"Array.reverse",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/array.cj",
+605,
+"Array.rangeSlice",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+621,
+"Array.rangeSlice",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+637,
+"Array.rangeSlice",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+801,
+"Array.clone",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+829,
+"Array.clone",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array.cj",
+1043,
+"Array.swap",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/array.cj",
+1635,
+"Array.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/array.cj",
+1795,
+"Array.[]",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+61,
+"Array.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+67,
+"Array.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+76,
+"Array.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+84,
+"Array.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+134,
+"Array.toString",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+515,
+"ArrayIterator.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/array_common.cj",
+528,
+"ArrayIterator.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/c_pointer_resource.cj",
+93,
+"CPointerResource.close",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/c_string_resource.cj",
+34,
+"createStrLocalFromCPointer",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/c_string_resource.cj",
+160,
+"CString.subCString",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/c_string_resource.cj",
+276,
+"CStringResource.close",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/char_extension.cj",
+208,
+"Rune.getPreviousFromUtf8",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/core/char_extension.cj",
+240,
+"Rune.writeUtf8Unchecked",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/char_extension.cj",
+266,
+"Rune.intoUtf8Array",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/comparable.cj",
+268,
+"Comparable.compare",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/duration.cj",
+171,
+"Duration.toMinutes",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+180,
+"Duration.toHours",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+189,
+"Duration.toDays",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+208,
+"Duration.toString",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+384,
+"Duration.getDurationByFloat64",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+407,
+"Duration./",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+444,
+"Duration./",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+466,
+"Duration./",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+587,
+"Duration.getResult",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+639,
+"u32MulU64",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+675,
+"toSecNsBase",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+682,
+"durDiv",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+766,
+"u32TwoMul",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+773,
+"u32ThreeMul",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+781,
+"u32DividendMul",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+792,
+"divAndMod",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+838,
+"UInt64./",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/duration.cj",
+842,
+"UInt64.%",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/endian.cj",
+22,
+"Endian.Platform",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/equatable.cj",
+14,
+"Equal.==",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/equatable.cj",
+19,
+"Equal.==",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/equatable.cj",
+28,
+"NotEqual.!=",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/equatable.cj",
+33,
+"NotEqual.!=",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/equatable.cj",
+44,
+"Equatable.!=",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/error.cj",
+33,
+"Error.message",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/exception.cj",
+27,
+"getStackTraceImpl",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/exception.cj",
+96,
+"Exception.message",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/exception.cj",
+114,
+"Exception.causedBy",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/future.cj",
+75,
+"Future.thread",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+158,
+"IntNative.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+163,
+"IntNative.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+186,
+"Int64.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+192,
+"Int64.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+217,
+"Int32.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+223,
+"Int32.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+248,
+"Int16.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+254,
+"Int16.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+279,
+"Int8.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+285,
+"Int8.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+311,
+"UIntNative.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+317,
+"UIntNative.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+343,
+"UInt64.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+349,
+"UInt64.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+372,
+"UInt32.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+378,
+"UInt32.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+401,
+"UInt16.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+407,
+"UInt16.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+430,
+"UInt8.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+436,
+"UInt8.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+446,
+"Float64.hashCode",
+"model",
+"want ')' got '64'"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+457,
+"Float64.hashCode",
+"model",
+"want ')' got '64'"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+469,
+"Float64.hashCode",
+"model",
+"want ')' got '64'"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+480,
+"Float64.NaN",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+487,
+"Float64.Inf",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+494,
+"Float64.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+501,
+"Float64.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+508,
+"Float64.MinDenormal",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+515,
+"Float64.MinNormal",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+555,
+"Float64.isNormal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+610,
+"Float32.hashCode",
+"model",
+"want ')' got '32'"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+621,
+"Float32.hashCode",
+"model",
+"want ')' got '32'"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+633,
+"Float32.hashCode",
+"model",
+"want ')' got '32'"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+644,
+"Float32.NaN",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+651,
+"Float32.Inf",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+658,
+"Float32.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+665,
+"Float32.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+672,
+"Float32.MinDenormal",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+679,
+"Float32.MinNormal",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+719,
+"Float32.isNormal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+773,
+"float16BitsToHashSeed",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+818,
+"Float16.NaN",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+825,
+"Float16.Inf",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+832,
+"Float16.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+839,
+"Float16.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+846,
+"Float16.MinDenormal",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+853,
+"Float16.MinNormal",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+972,
+"Range.hashCode",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1092,
+"DefaultHasher.hashCombine",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1125,
+"wyread4",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1135,
+"wyread8",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1149,
+"wyread4",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1160,
+"wyread8",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1172,
+"wyhash",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1224,
+"wyhash",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/hashable.cj",
+1276,
+"mix",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/libc.cj",
+33,
+"freeWrapper",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/libc.cj",
+38,
+"LibC.malloc",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/libc.cj",
+38,
+"LibC.malloc",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/libc.cj",
+55,
+"LibC.mallocCString",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/libc.cj",
+94,
+"LibC.mallocCString",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/macro_reset_failure.cj",
+19,
+"reportResetFailureV1",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/print.cj",
+124,
+"readFromConsole",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/core/print.cj",
+160,
+"writeStackDigits64",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/print.cj",
+224,
+"printBoolToStdout",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/print.cj",
+254,
+"printRuneToStdout",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/print.cj",
+290,
+"formatStackFixed6",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/print.cj",
+331,
+"printFloatToStdout",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/range.cj",
+62,
+"Range.last",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/core/range.cj",
+106,
+"RangeIterator.next",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/reference_sync.cj",
+25,
+"ReferenceMonitor.lock",
+"lock",
+"sat"
+],
+[
+"stdlib/libs/std/core/reference_sync.cj",
+26,
+"ReferenceMonitor.unlock",
+"lock",
+"sat"
+],
+[
+"stdlib/libs/std/core/stack_overflow_error.cj",
+17,
+"StackOverflowError.getIsFolded",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+337,
+"String.get",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+403,
+"String.toRuneArray",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string.cj",
+486,
+"String.iterator",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+491,
+"String.iterator",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+501,
+"String.runes",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+506,
+"String.runes",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+516,
+"String.lines",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+521,
+"String.lines",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+527,
+"String.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/string.cj",
+535,
+"String.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/string.cj",
+556,
+"String.readWord4LE",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+565,
+"String.readWord8LE",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+579,
+"String.readWord4LE",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+589,
+"String.readWord8LE",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+607,
+"String.isAscii",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+648,
+"String.isAscii",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+783,
+"String.fromUtf8",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+818,
+"String.fromUtf8",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string.cj",
+848,
+"String.fromUtf8Unchecked",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string.cj",
+859,
+"String.fromUtf8Unchecked",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string.cj",
+874,
+"String.indexOf",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+952,
+"String.indexOf",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1093,
+"String.split",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1183,
+"String.split",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1314,
+"String.replace",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1416,
+"String.insertString",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1447,
+"String.replaceString",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1591,
+"String.toAsciiLower",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1647,
+"String.toAsciiLower",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1691,
+"String.toAsciiUpper",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1747,
+"String.toAsciiUpper",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1877,
+"String.trimAsciiStart",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1913,
+"String.trimAsciiEnd",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+1931,
+"String.trimStart",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2373,
+"String.readU32LE",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2382,
+"String.readU64LE",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2396,
+"String.readU32LELocal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2406,
+"String.readU64LELocal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2421,
+"String.readWord",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2738,
+"String.equalBlocks",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2771,
+"String.equalBlocksLocal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+2921,
+"String.*",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3004,
+"String.equalBytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3144,
+"String.sliceUnchecked",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3150,
+"String.sliceUnchecked",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3161,
+"String.[]",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3199,
+"String.[]",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3237,
+"String.[]",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3327,
+"String.join",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3404,
+"String.splitOfString",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3539,
+"String.splitOfByte",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/string.cj",
+3773,
+"rkPow64",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4102,
+"indexOfSubstr",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4195,
+"lastIndexOfSubstr",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4279,
+"swarRead8Local",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4330,
+"indexOfSubstrLocal",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4388,
+"swarRead8",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4402,
+"swarZeroByteFlags",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4419,
+"swarAsciiRangeFlags",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4436,
+"swarWrite8",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4450,
+"swarWrite8Local",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4473,
+"swarFirstFlag",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4480,
+"swarLastFlag",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4489,
+"countOfByte",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4548,
+"utf8RuneSize",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4614,
+"RunesToUtf8Bytes.getBytes",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string.cj",
+4631,
+"RunesToUtf8Bytes.getBytesLocal",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string.cj",
+4665,
+"RunesToUtf8Bytes.getBytesLocalCollection",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string.cj",
+4691,
+"RunesToUtf8Bytes.getSize",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+104,
+"StringBuilder.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+114,
+"StringBuilder.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+136,
+"StringBuilder.toString",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+143,
+"StringBuilder.toStringLocal",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+189,
+"StringBuilder.growLocal",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+305,
+"StringBuilder.appendGrowing",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+389,
+"StringBuilder.append",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+570,
+"StringBuilder.append",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+589,
+"StringBuilder.append",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+714,
+"StringBuilder.reserve",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+747,
+"StringBuilder.expand",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+831,
+"writeFourDigits",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+845,
+"writeDigits32",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+866,
+"writeDigits64",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+893,
+"writeLeadingDigits",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+924,
+"writeDigits32Local",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+949,
+"writeDigits64Local",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+985,
+"writeFloat64Fixed6",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+1029,
+"formatLargeFloat64",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/string_builder.cj",
+1087,
+"writeFloat64Fixed6Local",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+59,
+"checkUtf8Of2Bytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+72,
+"checkUtf8Of2Bytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+103,
+"checkUtf8Of3Bytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+132,
+"checkUtf8Of3Bytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+183,
+"checkUtf8Of4Bytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+218,
+"checkUtf8Of4Bytes",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+272,
+"skipAscii",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+400,
+"StringRuneIterator.next",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+411,
+"StringRuneIterator.next",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+422,
+"StringRuneIterator.next",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+676,
+"StringLazySplitIterator.initPureSubstrMatches",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/string_common.cj",
+741,
+"StringLazySplitIterator.initPureSubstrMatchesLocal",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/core/thread.cj",
+297,
+"Thread.currentThread",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/thread.cj",
+307,
+"Thread.id",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/thread.cj",
+337,
+"Thread.name",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/thread.cj",
+378,
+"Thread.hasPendingCancellation",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/thread.cj",
+405,
+"Thread.state",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/core/thread_local.cj",
+206,
+"ThreadLocalMap.needResize",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/thread_local.cj",
+210,
+"ThreadLocalMap.resize",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/to_string.cj",
+268,
+"Float64.toString",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/to_string.cj",
+365,
+"Float64.toString",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/core/to_string.cj",
+507,
+"Rune.toString",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_deque.cj",
+44,
+"ArrayDeque.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_deque.cj",
+53,
+"ArrayDeque.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_deque.cj",
+62,
+"ArrayDeque.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_deque.cj",
+74,
+"ArrayDeque.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_deque.cj",
+155,
+"ArrayDeque.grow",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+166,
+"ArrayListIterator.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+182,
+"ArrayListIterator.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+219,
+"ArrayList.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+225,
+"ArrayList.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+310,
+"ArrayList.init",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+381,
+"ArrayList.init",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+405,
+"ArrayList.init",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+459,
+"ArrayList.toArray",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+511,
+"ArrayList.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+518,
+"ArrayList.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+525,
+"ArrayList.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+532,
+"ArrayList.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+539,
+"ArrayList.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+546,
+"ArrayList.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+627,
+"ArrayList.add",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+665,
+"ArrayList.add",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+688,
+"ArrayList.add",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+719,
+"ArrayList.add",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+751,
+"ArrayList.add",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+862,
+"ArrayList.remove",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+904,
+"ArrayList.removeIf",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+943,
+"ArrayList.removeIf",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1001,
+"ArrayList.clear",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1022,
+"ArrayList.step",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1093,
+"ArrayList.take",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1133,
+"ArrayList.skip",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1178,
+"ArrayList.filter",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1224,
+"ArrayList.map",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1266,
+"ArrayList.flatMap",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1349,
+"ArrayList.filterMap",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1394,
+"ArrayList.intersperse",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1553,
+"ArrayList.fold",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1573,
+"ArrayList.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1588,
+"ArrayList.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1689,
+"ArrayList.reverse",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1825,
+"ArrayList.clone",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1903,
+"ArrayList.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1909,
+"ArrayList.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1938,
+"ArrayList.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+1944,
+"ArrayList.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2021,
+"ArrayList.grow",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2037,
+"ArrayList.grow",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2194,
+"ArrayList.zip",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2226,
+"ArrayList.enumerate",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2269,
+"isqrt",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2269,
+"isqrt",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2589,
+"Array.maybeMerge",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+2642,
+"Array.mergeAll",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3006,
+"Array.timSort",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3006,
+"Array.timSort",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3065,
+"TempArray.init",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3107,
+"Array.getPartition",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3319,
+"Array.getMinRunLength",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3330,
+"Array.depth",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3514,
+"Array.heapify",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3544,
+"Array.heapSort",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3563,
+"Array.binaryQueryGT",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3578,
+"Array.binaryQueryLT",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3593,
+"Array.queryGT",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3647,
+"Array.queryLT",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/array_list.cj",
+3703,
+"ArrayList.clone",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/array_queue.cj",
+40,
+"ArrayQueue.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_queue.cj",
+46,
+"ArrayQueue.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_stack.cj",
+101,
+"ArrayStack.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_stack.cj",
+112,
+"ArrayStack.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/array_stack.cj",
+172,
+"ArrayStack.grow",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+53,
+"ArrayBlockingQueue.init",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+67,
+"ArrayBlockingQueue.init",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+97,
+"ArrayBlockingQueue.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+254,
+"ArrayBlockingQueue.remove",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+287,
+"ArrayBlockingQueue.peek",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+330,
+"ArrayBlockingQueue.tryAdd",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+374,
+"ArrayBlockingQueue.tryRemove",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+389,
+"ArrayBlockingQueue.tryClaimRemove",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+418,
+"ArrayBlockingQueue.releaseRemovedSlot",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+432,
+"ArrayBlockingQueue.stateLoad",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+439,
+"ArrayBlockingQueue.stateStore",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+456,
+"ArrayBlockingQueue.stateCas",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+485,
+"ArrayBlockingQueue.getRound",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+490,
+"ArrayBlockingQueue.getIndex",
+"div",
+"sat"
+],
+[
+"stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+93,
+"LinkedBlockingQueue.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+229,
+"LinkedBlockingQueue.remove",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+271,
+"LinkedBlockingQueue.peek",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+338,
+"LinkedBlockingQueue.tryRemove",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+99,
+"KVList.copyInsert",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+158,
+"KVList.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+175,
+"KVList.grow",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+342,
+"MutexLockGroup.lock",
+"lock",
+"sat"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+347,
+"MutexLockGroup.unlock",
+"lock",
+"sat"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+409,
+"HNode.freezePrevious",
+"model",
+"want ')' got 'Some'"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+440,
+"HNode.getFromPrevious",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+593,
+"ConcurrentHashMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+599,
+"ConcurrentHashMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+612,
+"ConcurrentHashMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+618,
+"ConcurrentHashMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+719,
+"ConcurrentHashMap.init",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+972,
+"ConcurrentHashMap.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+1077,
+"ConcurrentHashMap.entryViewInternal",
+"model",
+"want ')' got 'Some'"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+1179,
+"ConcurrentHashMap.tryResizeWithTable",
+"model",
+"atom )"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+1268,
+"ConcurrentHashMap.tableSizeFor",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+1322,
+"ConcurrentHashMapIterator.next",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/concurrent/non_blocking_queue.cj",
+108,
+"Block.readSlot",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/collection/concurrent/non_blocking_queue.cj",
+128,
+"Block.takeSlot",
+"shift",
+"sat"
+],
+[
+"stdlib/libs/std/collection/concurrent/non_blocking_queue.cj",
+142,
+"Block.clearPending",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/concurrent/non_blocking_queue.cj",
+392,
+"ConcurrentLinkedQueue.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/concurrent/non_blocking_queue.cj",
+471,
+"ConcurrentLinkedQueue.peek",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+38,
+"mixHash",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+46,
+"h2Tag",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+54,
+"shiftForCap",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+69,
+"maxLoadForCap",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+76,
+"tableSizeForCapacity",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+76,
+"tableSizeForCapacity",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+112,
+"swarMatchEmpty",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+119,
+"swarHasEmpty2",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+133,
+"swarFirstLane",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+184,
+"HashMapTable.init",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+208,
+"HashMapTable.init",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+267,
+"HashMapTable.writeCtrlByte",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+277,
+"HashMapTable.writeCtrlByte",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+286,
+"HashMapTable.insertSlot",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+303,
+"HashMapTable.insertSlot",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+322,
+"HashMapTable.erase",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+351,
+"HashMapTable.erase",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+468,
+"HashMapKeys.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+532,
+"HashMapValues.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+595,
+"HashMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+603,
+"HashMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+611,
+"HashMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+618,
+"HashMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+640,
+"HashMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+651,
+"HashMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+755,
+"HashMapLocalEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+761,
+"HashMapLocalEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+772,
+"HashMapLocalEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+783,
+"HashMapLocalEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+839,
+"HashMap.init",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+867,
+"HashMap.init",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+950,
+"HashMap.init",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+991,
+"HashMap.init",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1039,
+"HashMap.init",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1084,
+"HashMap.get",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1148,
+"HashMap.getOverflow",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1208,
+"HashMap.getReentrant",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1305,
+"HashMap.get",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1377,
+"HashMap.get",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1460,
+"HashMap.add",
+"shift",
+"sat"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1643,
+"HashMap.addGrowAndInsert",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1661,
+"HashMap.addRehashAndInsert",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1674,
+"HashMap.addReentrant",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1828,
+"HashMap.add",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+1973,
+"HashMap.addIfAbsent",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2106,
+"HashMap.addIfAbsentReentrant",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2252,
+"HashMap.replace",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2352,
+"HashMap.replaceReentrant",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2460,
+"HashMap.putWithoutResize",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2591,
+"HashMap.entryView",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2690,
+"HashMap.entryView",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2708,
+"HashMap.add",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2730,
+"HashMap.add",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2739,
+"HashMap.addIfAbsent",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2877,
+"HashMap.replace",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+2961,
+"HashMap.remove",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3058,
+"HashMap.removeReentrant",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3164,
+"HashMap.remove",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3333,
+"HashMap.clear",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3382,
+"HashMap.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3390,
+"HashMap.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3421,
+"HashMap.contains",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3477,
+"HashMap.containsOverflow",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3529,
+"HashMap.containsReentrant",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3614,
+"HashMap.contains",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3681,
+"HashMap.clone",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3692,
+"HashMap.keys",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3697,
+"HashMap.keys",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3707,
+"HashMap.values",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3712,
+"HashMap.values",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3739,
+"HashMap.mapValues",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3783,
+"HashMap.mapValues",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+3829,
+"HashMap.filter",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4029,
+"HashMap.fold",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4051,
+"HashMap.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4079,
+"HashMap.reduce",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4108,
+"HashMap.[]",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4235,
+"HashMap.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4242,
+"HashMap.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4314,
+"HashMap.toArray",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4348,
+"HashMap.rehash",
+"shift",
+"sat"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4425,
+"HashMap.rehash",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4521,
+"HashMap.insertAbsentFresh",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4561,
+"HashMap.insertAbsentFresh",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4599,
+"HashMap.insertAbsentWithHash",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4672,
+"HashMap.toString",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4695,
+"HashMap.==",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4716,
+"HashMap.==",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4756,
+"HashMapKeysLocal.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4802,
+"HashMapKeysLocal.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4808,
+"HashMapKeysLocal.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4815,
+"HashMapKeysLocal.toArray",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4876,
+"HashMapKeysIteratorLocal.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4897,
+"HashMapKeysIteratorLocal.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4934,
+"HashMapValuesLocal.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4958,
+"HashMapValuesLocal.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4964,
+"HashMapValuesLocal.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+4971,
+"HashMapValuesLocal.toArray",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+5032,
+"HashMapValuesIteratorLocal.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+5053,
+"HashMapValuesIteratorLocal.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_map.cj",
+5223,
+"HashMapIterator.remove",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+114,
+"HashSet.init",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+162,
+"HashSet.contains",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+202,
+"HashSet.contains",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+257,
+"HashSet.add",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+642,
+"HashSet.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+676,
+"HashSet.capacity",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+696,
+"HashSet.iterator",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+708,
+"HashSet.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+739,
+"HashSet.toArray",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+849,
+"HashSet.probe",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+899,
+"HashSet.insert",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+951,
+"HashSet.erase",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+975,
+"HashSet.rebuild",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1015,
+"HashSet.probeLocal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1063,
+"HashSet.rebuildLocal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1134,
+"firstSetSlot",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1139,
+"isEmptySlot",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1144,
+"withSetTag",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1150,
+"nextSetCapacity",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1157,
+"vacantSlot",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1173,
+"vacantSlotLocal",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1232,
+"HashSetIterator.next",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/hash_set.cj",
+1250,
+"HashSetIterator.next",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+25,
+"LinkedListNode.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+37,
+"LinkedListNode.next",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+45,
+"LinkedListNode.prev",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+136,
+"LinkedList.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+142,
+"LinkedList.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+151,
+"LinkedList.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+160,
+"LinkedList.firstNode",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+166,
+"LinkedList.lastNode",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+172,
+"LinkedList.version",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+555,
+"LinkedList.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/collection/linked_list.cj",
+627,
+"LinkedList.nodeAt",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/list_interface.cj",
+45,
+"ReadOnlyList.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/list_interface.cj",
+51,
+"ReadOnlyList.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/list_interface.cj",
+57,
+"ReadOnlyList.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/list_interface.cj",
+63,
+"ReadOnlyList.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/map_interface.cj",
+22,
+"MapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/map_interface.cj",
+28,
+"MapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/transform_operation.cj",
+97,
+"collectHashMap",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+168,
+"TreeMap.add",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+345,
+"TreeMap.mapValues",
+"model",
+"want ')' got '{'"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+356,
+"TreeMap.mapValues",
+"model",
+"want ')' got '{'"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+519,
+"TreeMap.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1083,
+"TreeMap.toString",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1112,
+"TreeMap.==",
+"model",
+"tuple for"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1165,
+"TreeMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1186,
+"TreeMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1225,
+"TreeMapEntryView.key",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1231,
+"TreeMapEntryView.value",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1372,
+"TreeMapKeys.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1445,
+"TreeMapValues.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1523,
+"Node.nullNode",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1541,
+"Node.entrySize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1548,
+"Node.childrenSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1565,
+"Node.searchEntry",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1623,
+"SearchResult.index",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_map.cj",
+1629,
+"SearchResult.replaceNode",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_set.cj",
+26,
+"TreeSet.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_set.cj",
+38,
+"TreeSet.first",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_set.cj",
+50,
+"TreeSet.last",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/collection/tree_set.cj",
+335,
+"TreeSet.reduce",
+"model",
+"atom }"
+],
+[
+"stdlib/libs/std/fs/common.cj",
+103,
+"remove",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/common.cj",
+162,
+"rename",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/directory.cj",
+113,
+"Directory.walk",
+"model",
+"nested func"
+],
+[
+"stdlib/libs/std/fs/directory.cj",
+117,
+"Directory.walk.walkFuncWrapper",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/directory.cj",
+186,
+"Directory.tryCopyRegularFile",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/directory.cj",
+312,
+"Directory.removeTralingSlashChar",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+81,
+"FileDescriptor.fileHandle",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+88,
+"FileDescriptor.fileHandle",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+160,
+"File.init",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/fs/file.cj",
+211,
+"File.info",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+217,
+"File.fileDescriptor",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+223,
+"File.fileHandle",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+232,
+"File.fileHandle",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+241,
+"File.length",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+248,
+"File.length",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+254,
+"File.setLength",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+348,
+"File.seek",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+365,
+"File.seek",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+507,
+"File.copy",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+559,
+"File.readFrom",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+576,
+"File.readLargeFile",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+677,
+"File.openFile",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+711,
+"File.openFile",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+822,
+"File.directReadStack512",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+836,
+"File.directReadStack2048",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+850,
+"File.directReadStack8192",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+864,
+"File.directRead",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/fs/file.cj",
+895,
+"File.directReadStack512",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+908,
+"File.directReadStack2048",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+921,
+"File.directReadStack8192",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+934,
+"File.directRead",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+965,
+"File.directWriteStack512",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+979,
+"File.directWriteStack2048",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+993,
+"File.directWriteStack8192",
+"model",
+"atom ,"
+],
+[
+"stdlib/libs/std/fs/file.cj",
+1016,
+"File.directWrite",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+33,
+"FileInfo.init",
+"model",
+"want ')' got '@'"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+54,
+"FileInfo.name",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+60,
+"FileInfo.name",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+68,
+"FileInfo.parentDirectory",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+78,
+"FileInfo.path",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+84,
+"FileInfo.path",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+93,
+"FileInfo.creationTime",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+103,
+"FileInfo.lastAccessTime",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+113,
+"FileInfo.lastModificationTime",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+123,
+"FileInfo.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/file_info.cj",
+129,
+"FileInfo.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/hardlink.cj",
+21,
+"HardLink.create",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+93,
+"Path.parent",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+100,
+"Path.parent",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+113,
+"Path.fileName",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+120,
+"Path.fileName",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+133,
+"Path.extensionName",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+148,
+"Path.fileNameWithoutExtension",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+201,
+"Path.checkWindowsSpecialPrefix",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+398,
+"Path.normalizePart",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+415,
+"Path.processDotDot",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/path.cj",
+475,
+"Path.canonicalizePath",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/symboliclink.cj",
+21,
+"SymbolicLink.create",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/symboliclink.cj",
+53,
+"SymbolicLink.readFrom",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+240,
+"getParent",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+297,
+"getFileName",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+403,
+"countUncRootSegments",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+506,
+"getRootLen",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+587,
+"countSeparator",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+631,
+"processPathHeader",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+747,
+"concatPath",
+"model",
+"atom ="
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+800,
+"throwOnFsError",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+831,
+"callNativeFunc",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+856,
+"callNativeFunc",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+872,
+"Array.equalsIgnoreCaseAndSlash",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/fs/utils.cj",
+892,
+"Array.equalsIgnoreCaseAndSlash",
+"model",
+"want '=' got ':'"
+],
+[
+"stdlib/libs/std/net/dns.cj",
+91,
+"resolveDomain",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+19,
+"IPAddress.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+28,
+"IPAddress.hostName",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+203,
+"parseIPv4",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+203,
+"parseIPv4",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+254,
+"parseIPv6Scope",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+266,
+"expandIPv6Ellipsis",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ip_addess.cj",
+286,
+"parseIPv6",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/ip_prefix.cj",
+29,
+"IPPrefix.tryParse",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ip_prefix.cj",
+122,
+"IPv4Prefix.address",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_prefix.cj",
+128,
+"IPv4Prefix.prefixLength",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_prefix.cj",
+197,
+"IPv6Prefix.prefixLength",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_prefix.cj",
+203,
+"IPv6Prefix.address",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_socket_address.cj",
+38,
+"IPSocketAddress.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_socket_address.cj",
+47,
+"IPSocketAddress.family",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_socket_address.cj",
+90,
+"IPSocketAddress.address",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_socket_address.cj",
+96,
+"IPSocketAddress.port",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ip_socket_address.cj",
+151,
+"innerParse",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ipv4_address.cj",
+36,
+"IPv4Address.writeBigEndian",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ipv4_address.cj",
+111,
+"formatIPv4",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ipv4_address.cj",
+111,
+"formatIPv4",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/ipv6_address.cj",
+59,
+"IPv6Address.scopeId",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/ipv6_address.cj",
+106,
+"IPv6Address.writeBigEndian",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/ipv6_address.cj",
+161,
+"IPv6Address.toString",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/linger.cj",
+61,
+"useLingerPointer",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi.cj",
+265,
+"getAddrPointer",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi.cj",
+277,
+"releaseAddrPointer",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi.cj",
+297,
+"copyOutAddr",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative.cj",
+70,
+"getAddress",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative.cj",
+85,
+"getLocalAddress",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative.cj",
+92,
+"getRemoteAddress",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+28,
+"DopraSocketImpl.handle",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+36,
+"DopraSocketImpl.connect",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+75,
+"DopraSocketImpl.sockAddrOptional",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+95,
+"DopraSocketImpl.bindListen",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+193,
+"DopraSocketImpl.getSocketOption",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+286,
+"DopraSocketImpl.tryConfigureKeepAlive",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+323,
+"DopraSocketImpl.createSocket",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+677,
+"DopraTcpSocketImpl.dispose",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+806,
+"DopraOtherSocketImpl.dispose",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+927,
+"DopraOtherSocketImpl.receiveFrom",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+971,
+"DopraOtherSocketImpl.send",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+1010,
+"DopraOtherSocketImpl.dispose",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+62,
+"SockAddr.init",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+120,
+"SockAddr.storage",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+129,
+"SockAddr.setPort",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+135,
+"SockAddr.setIpv4",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+146,
+"SockAddr.setIpv6",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+161,
+"SockAddr.setUnix",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+170,
+"SockAddr.free",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+180,
+"SockAddr.getPort",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+193,
+"SockAddr.family",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_holder.cj",
+70,
+"SocketHolder.state",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+146,
+"SocketCommon.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+170,
+"SocketCommon.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+226,
+"SocketCommon.bindToDevice",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+238,
+"SocketCommon.isBound",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+244,
+"SocketCommon.isConnected",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+263,
+"SocketCommon.readTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+274,
+"SocketCommon.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+285,
+"SocketCommon.keepAlive",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+678,
+"SocketCommon.applyBindToDevice",
+"model",
+"try-with-resources"
+],
+[
+"stdlib/libs/std/net/socket_impl_common.cj",
+714,
+"ExternallyLockedLazy.directValue",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+39,
+"RawSocket.sockFd",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+47,
+"RawSocket.localAddr",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+55,
+"RawSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+64,
+"RawSocket.remoteAddr",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+72,
+"RawSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+80,
+"RawSocket.readTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+92,
+"RawSocket.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+344,
+"RawSocket.getLocalAddress",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+352,
+"RawSocket.getPeerAddress",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+694,
+"RawSocketImpl.receiveFrom",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_raw_cjnative.cj",
+762,
+"getSocketOptionInt32",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/socket_raw_enum.cj",
+226,
+"RawAddress.addr",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+69,
+"SocketState.useCounter",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+88,
+"SocketState.nativeStateNum",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+97,
+"SocketState.disposedOrShuttingDown",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+103,
+"SocketState.nativeState",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+129,
+"SocketState.connected",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+138,
+"SocketState.bound",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+147,
+"SocketState.hasReaders",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+156,
+"SocketState.hasWriters",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_state.cj",
+165,
+"SocketState.failed",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/socket_util.cj",
+60,
+"formatError",
+"res",
+"sat"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+84,
+"TcpSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+96,
+"TcpSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+111,
+"TcpSocket.readTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+130,
+"TcpSocket.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+152,
+"TcpSocket.bindToDevice",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+167,
+"TcpSocket.keepAlive",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+189,
+"TcpSocket.noDelay",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+216,
+"TcpSocket.quickAcknowledge",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+227,
+"TcpSocket.quickAcknowledge",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+253,
+"TcpSocket.linger",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+274,
+"TcpSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp.cj",
+295,
+"TcpSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+32,
+"TcpServerSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+66,
+"TcpServerSocket.reuseAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+86,
+"TcpServerSocket.reusePort",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+97,
+"TcpServerSocket.reusePort",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+118,
+"TcpServerSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+135,
+"TcpServerSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+145,
+"TcpServerSocket.bindToDevice",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/tcp_server.cj",
+159,
+"TcpServerSocket.backlogSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+69,
+"UdpSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+80,
+"UdpSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+95,
+"UdpSocket.receiveTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+114,
+"UdpSocket.sendTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+271,
+"UdpSocket.reusePort",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+282,
+"UdpSocket.reusePort",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+296,
+"UdpSocket.reuseAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+317,
+"UdpSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/udp.cj",
+334,
+"UdpSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+17,
+"UInt128.Max",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+22,
+"UInt128.Min",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+71,
+"UInt128.toU16",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+79,
+"UInt128.fromU16",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+86,
+"UInt128.readBigEndian",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+89,
+"UInt128.writeBigEndian",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+94,
+"UInt128.readLittleEndian",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/uint128.cj",
+97,
+"UInt128.writeLittleEndian",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+76,
+"UnixSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+88,
+"UnixSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+103,
+"UnixSocket.readTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+122,
+"UnixSocket.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+143,
+"UnixSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+160,
+"UnixSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+333,
+"UnixSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+345,
+"UnixSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+360,
+"UnixSocket.readTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+379,
+"UnixSocket.writeTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+400,
+"UnixSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+417,
+"UnixSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+538,
+"UnixServerSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+576,
+"UnixServerSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+593,
+"UnixServerSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+603,
+"UnixServerSocket.backlogSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+751,
+"UnixServerSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+789,
+"UnixServerSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+806,
+"UnixServerSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix.cj",
+816,
+"UnixServerSocket.backlogSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+57,
+"UnixDatagramSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+68,
+"UnixDatagramSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+83,
+"UnixDatagramSocket.receiveTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+102,
+"UnixDatagramSocket.sendTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+247,
+"UnixDatagramSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+264,
+"UnixDatagramSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+362,
+"UnixDatagramSocket.remoteAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+373,
+"UnixDatagramSocket.localAddress",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+388,
+"UnixDatagramSocket.receiveTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+407,
+"UnixDatagramSocket.sendTimeout",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+556,
+"UnixDatagramSocket.sendBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_datagram.cj",
+573,
+"UnixDatagramSocket.receiveBufferSize",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_socket_address.cj",
+18,
+"findLastNoneZeroIdx",
+"index",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/net/unix_socket_address.cj",
+35,
+"UnixSocketAddress.init",
+"index",
+"sat"
+],
+[
+"stdlib/libs/std/net/unix_socket_address.cj",
+93,
+"UnixSocketAddress.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/net/unix_socket_address.cj",
+99,
+"UnixSocketAddress.family",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/read_write_lock.cj",
+18,
+"ReadWriteLock.readLock",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/read_write_lock.cj",
+23,
+"ReadWriteLock.writeLock",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+32,
+"ReentrantReadWriteMutex.readMutex",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+38,
+"ReentrantReadWriteMutex.writeMutex",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+157,
+"ReadWriteLockImpl.decodeShareCount",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/sync/semaphore.cj",
+34,
+"Semaphore.count",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/sync_counter.cj",
+31,
+"SyncCounter.count",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/timer.cj",
+23,
+"computeMaxMonoTime",
+"shift",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/sync/timer.cj",
+607,
+"TimerHeap.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/timer.cj",
+612,
+"TimerHeap.isEmpty",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/timer.cj",
+637,
+"TimerHeap.siftUp",
+"div",
+"no killing mutant"
+],
+[
+"stdlib/libs/std/sync/timer.cj",
+905,
+"TimerList.size",
+"model",
+"substring not found"
+],
+[
+"stdlib/libs/std/sync/timer.cj",
+911,
+"TimerList.grow",
+"shift",
+"no killing mutant"
+]
+]

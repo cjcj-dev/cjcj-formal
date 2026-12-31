@@ -146,7 +146,7 @@ def deadline(c):
     m=M(4,2,ddl=b64(0),clk=now,early=0)
     m.step(0,0,'arm',ddl=f.ret()); m.step(1,0,'clock ticks',m.clk+1!=0,go=0,clk=m.clk+1)
     armed=m.p0==1
-    m.prove(c,timer_no_wrap=Implies(armed,z.UGE(m.ddl,now)),timer_saturates=Implies(armed,Or(m.ddl-now==dur,And(m.ddl==~b64(0),z.UGT(dur,~now)))))
+    m.prove(c,timer_no_wrap=Implies(armed,z.UGE(m.ddl,now)),timer_saturates=Implies(armed,Or(m.ddl==now+dur,And(m.ddl==~b64(0),z.UGT(dur,~now)))))
     return m
 add=group(deadline)
 add('timer_no_wrap','tm:timerCalcDeadline','dur > !0u64 - now','dur > !0u64','huge durations never wrap into the past')

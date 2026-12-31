@@ -1,0 +1,1462 @@
+{
+ "suite": "deep_wasm_browser_e2e",
+ "repo": "cjcj",
+ "anchors": [
+  {
+   "model": "abi_sig_write",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_read",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_clock_wall_ns",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_clock_mono_ns",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_random_fill",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_sleep_ms",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_exit",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_panic",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_args_count",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_args_len",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_args_read",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_env_count",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_env_len",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_sig_env_read",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_emit_print",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+   "line": 60,
+   "symbol": "WasmRuntime.init",
+   "pattern": "public init(mod: WasmModuleBuilder, compactTraps!: Bool = false, needPrint!: Boo"
+  },
+  {
+   "model": "abi_emit_panic",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+   "line": 60,
+   "symbol": "WasmRuntime.init",
+   "pattern": "public init(mod: WasmModuleBuilder, compactTraps!: Bool = false, needPrint!: Boo"
+  },
+  {
+   "model": "abi_js_arity",
+   "repo": "cjcj",
+   "file": "sdk/browser-wasm/js/cjc-browser-sdk.mjs",
+   "line": 378,
+   "symbol": "makeCjHost",
+   "pattern": "function makeCjHost({ stdin = '', args = [], env = {}, onStdout, onStderr }, io)"
+  },
+  {
+   "model": "abi_adapter_host_identical",
+   "repo": "cjcj",
+   "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+   "line": 1043,
+   "symbol": "WasmJsAdapterGenerator.Generate",
+   "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+  },
+  {
+   "model": "abi_forward_write",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_read",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_random_fill",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_sleep_ms",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_exit",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_panic",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_args_len",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_args_read",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_env_len",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "abi_forward_env_read",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "gate_cj_imports_js_only",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 196,
+   "symbol": "VerifyWasmJsHostImports",
+   "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "gate_wasi_spawn_not_js",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_threads.cj",
+   "line": 940,
+   "symbol": "__imported_wasi_thread_spawn",
+   "pattern": "public func __imported_wasi_thread_spawn(startArgs: UInt32): Int32 {"
+  },
+  {
+   "model": "gate_wasi_shims_js_only",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 76,
+   "symbol": "jsTransfer",
+   "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading"
+  },
+  {
+   "model": "gate_eh_dialects_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 159,
+   "symbol": "cjw_call_catching",
+   "pattern": "public func cjw_call_catching("
+  },
+  {
+   "model": "closure_preview1_symbols",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 304,
+   "symbol": "__wasi_poll_oneoff",
+   "pattern": "public func __wasi_poll_oneoff(subs: UInt32, events: UInt32, count: UInt32, resu"
+  },
+  {
+   "model": "stub_fd_advise",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_allocate",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_close",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_datasync",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_fdstat_set_flags",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_fdstat_set_rights",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_filestat_set_size",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_filestat_set_times",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_pread",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_pwrite",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_readdir",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_renumber",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_seek",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_sync",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_fd_tell",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_sock_accept",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_sock_recv",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_sock_send",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_sock_shutdown",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "stub_nodir",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "proc_exit_first_code_wins",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 304,
+   "symbol": "__wasi_poll_oneoff",
+   "pattern": "public func __wasi_poll_oneoff(subs: UInt32, events: UInt32, count: UInt32, resu"
+  },
+  {
+   "model": "jspi_call_catching_legacy_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 159,
+   "symbol": "cjw_call_catching",
+   "pattern": "public func cjw_call_catching("
+  },
+  {
+   "model": "jspi_call_catching_legacy_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 159,
+   "symbol": "cjw_call_catching",
+   "pattern": "public func cjw_call_catching("
+  },
+  {
+   "model": "jspi_call_catching_exnref_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 159,
+   "symbol": "cjw_call_catching",
+   "pattern": "public func cjw_call_catching("
+  },
+  {
+   "model": "jspi_call_catching_exnref_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 159,
+   "symbol": "cjw_call_catching",
+   "pattern": "public func cjw_call_catching("
+  },
+  {
+   "model": "jspi_call_with_cleanup_legacy_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 140,
+   "symbol": "cjw_call_with_cleanup",
+   "pattern": "public func cjw_call_with_cleanup("
+  },
+  {
+   "model": "jspi_call_with_cleanup_legacy_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 140,
+   "symbol": "cjw_call_with_cleanup",
+   "pattern": "public func cjw_call_with_cleanup("
+  },
+  {
+   "model": "jspi_call_with_cleanup_exnref_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 140,
+   "symbol": "cjw_call_with_cleanup",
+   "pattern": "public func cjw_call_with_cleanup("
+  },
+  {
+   "model": "jspi_call_with_cleanup_exnref_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 140,
+   "symbol": "cjw_call_with_cleanup",
+   "pattern": "public func cjw_call_with_cleanup("
+  },
+  {
+   "model": "jspi_jspi_entry_legacy_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1384,
+   "symbol": "cjw_jspi_entry",
+   "pattern": "public func cjw_jspi_entry(body: CFunc<(UInt32, CPointer<Unit>) -> Unit>, arg: C"
+  },
+  {
+   "model": "jspi_jspi_entry_legacy_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1384,
+   "symbol": "cjw_jspi_entry",
+   "pattern": "public func cjw_jspi_entry(body: CFunc<(UInt32, CPointer<Unit>) -> Unit>, arg: C"
+  },
+  {
+   "model": "jspi_jspi_entry_exnref_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1384,
+   "symbol": "cjw_jspi_entry",
+   "pattern": "public func cjw_jspi_entry(body: CFunc<(UInt32, CPointer<Unit>) -> Unit>, arg: C"
+  },
+  {
+   "model": "jspi_jspi_entry_exnref_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1384,
+   "symbol": "cjw_jspi_entry",
+   "pattern": "public func cjw_jspi_entry(body: CFunc<(UInt32, CPointer<Unit>) -> Unit>, arg: C"
+  },
+  {
+   "model": "jspi_fiber_import_legacy_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1398,
+   "symbol": "cjw_fiber_import",
+   "pattern": "public func cjw_fiber_import(fiber: UInt32, importFn: CFunc<(CPointer<Unit>) -> "
+  },
+  {
+   "model": "jspi_fiber_import_legacy_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1398,
+   "symbol": "cjw_fiber_import",
+   "pattern": "public func cjw_fiber_import(fiber: UInt32, importFn: CFunc<(CPointer<Unit>) -> "
+  },
+  {
+   "model": "jspi_fiber_import_exnref_normal",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1398,
+   "symbol": "cjw_fiber_import",
+   "pattern": "public func cjw_fiber_import(fiber: UInt32, importFn: CFunc<(CPointer<Unit>) -> "
+  },
+  {
+   "model": "jspi_fiber_import_exnref_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1398,
+   "symbol": "cjw_fiber_import",
+   "pattern": "public func cjw_fiber_import(fiber: UInt32, importFn: CFunc<(CPointer<Unit>) -> "
+  },
+  {
+   "model": "shim_write_fd_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 105,
+   "symbol": "__wasi_fd_write",
+   "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UIn"
+  },
+  {
+   "model": "shim_read_fd_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 115,
+   "symbol": "__wasi_fd_read",
+   "pattern": "public func __wasi_fd_read(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt"
+  },
+  {
+   "model": "shim_fdstat_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 126,
+   "symbol": "__wasi_fd_fdstat_get",
+   "pattern": "public func __wasi_fd_fdstat_get(fd: UInt32, stat: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_fdstat_rights",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 126,
+   "symbol": "__wasi_fd_fdstat_get",
+   "pattern": "public func __wasi_fd_fdstat_get(fd: UInt32, stat: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_fdstat_covers_24",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 126,
+   "symbol": "__wasi_fd_fdstat_get",
+   "pattern": "public func __wasi_fd_fdstat_get(fd: UInt32, stat: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_filestat_covers_64",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 142,
+   "symbol": "__wasi_fd_filestat_get",
+   "pattern": "public func __wasi_fd_filestat_get(fd: UInt32, stat: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_filestat_type_offset",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 142,
+   "symbol": "__wasi_fd_filestat_get",
+   "pattern": "public func __wasi_fd_filestat_get(fd: UInt32, stat: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_clock_time_get_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 159,
+   "symbol": "__wasi_clock_time_get",
+   "pattern": "public func __wasi_clock_time_get(clock: UInt32, _: UInt64, result: UInt32): UIn"
+  },
+  {
+   "model": "shim_clock_res_get_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 172,
+   "symbol": "__wasi_clock_res_get",
+   "pattern": "public func __wasi_clock_res_get(clock: UInt32, result: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_clock_resolution",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 172,
+   "symbol": "__wasi_clock_res_get",
+   "pattern": "public func __wasi_clock_res_get(clock: UInt32, result: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_random_quota",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 184,
+   "symbol": "__wasi_random_get",
+   "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_random_end_invariant",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 184,
+   "symbol": "__wasi_random_get",
+   "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_random_errno",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 184,
+   "symbol": "__wasi_random_get",
+   "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_args_size_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 202,
+   "symbol": "__wasi_args_sizes_get",
+   "pattern": "public func __wasi_args_sizes_get(countOut: UInt32, sizeOut: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_args_nul_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 223,
+   "symbol": "__wasi_args_get",
+   "pattern": "public func __wasi_args_get(pointers: UInt32, buf: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_args_pointer_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 223,
+   "symbol": "__wasi_args_get",
+   "pattern": "public func __wasi_args_get(pointers: UInt32, buf: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_environ_size_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 244,
+   "symbol": "__wasi_environ_sizes_get",
+   "pattern": "public func __wasi_environ_sizes_get(countOut: UInt32, sizeOut: UInt32): UInt32 "
+  },
+  {
+   "model": "shim_environ_nul_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 265,
+   "symbol": "__wasi_environ_get",
+   "pattern": "public func __wasi_environ_get(pointers: UInt32, buf: UInt32): UInt32 {"
+  },
+  {
+   "model": "shim_environ_pointer_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 265,
+   "symbol": "__wasi_environ_get",
+   "pattern": "public func __wasi_environ_get(pointers: UInt32, buf: UInt32): UInt32 {"
+  },
+  {
+   "model": "poll_clock_field_offsets",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 286,
+   "symbol": "jsPollDelay",
+   "pattern": "func jsPollDelay(sub: UInt32): UInt64 {"
+  },
+  {
+   "model": "poll_delay_saturates",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 286,
+   "symbol": "jsPollDelay",
+   "pattern": "func jsPollDelay(sub: UInt32): UInt64 {"
+  },
+  {
+   "model": "poll_abstime_flag",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 286,
+   "symbol": "jsPollDelay",
+   "pattern": "func jsPollDelay(sub: UInt32): UInt64 {"
+  },
+  {
+   "model": "poll_subscription_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 304,
+   "symbol": "__wasi_poll_oneoff",
+   "pattern": "public func __wasi_poll_oneoff(subs: UInt32, events: UInt32, count: UInt32, resu"
+  },
+  {
+   "model": "poll_min_selects_one",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 304,
+   "symbol": "__wasi_poll_oneoff",
+   "pattern": "public func __wasi_poll_oneoff(subs: UInt32, events: UInt32, count: UInt32, resu"
+  },
+  {
+   "model": "sleep_rounds_up",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 67,
+   "symbol": "jsSleepNs",
+   "pattern": "func jsSleepNs(ns: UInt64): Int32 {"
+  },
+  {
+   "model": "sleep_ms_fits_i64",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 67,
+   "symbol": "jsSleepNs",
+   "pattern": "func jsSleepNs(ns: UInt64): Int32 {"
+  },
+  {
+   "model": "transfer_partial_success",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 76,
+   "symbol": "jsTransfer",
+   "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading"
+  },
+  {
+   "model": "transfer_short_read_stops",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 76,
+   "symbol": "jsTransfer",
+   "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading"
+  },
+  {
+   "model": "transfer_iov_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_js_host.cj",
+   "line": 76,
+   "symbol": "jsTransfer",
+   "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading"
+  },
+  {
+   "model": "fiber_sp_bounds",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1178,
+   "symbol": "checkFiberStack",
+   "pattern": "func checkFiberStack(fiberAddr: UInt32, sp: UInt32): Unit {"
+  },
+  {
+   "model": "fiber_sp_accepts_full_range",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1178,
+   "symbol": "checkFiberStack",
+   "pattern": "func checkFiberStack(fiberAddr: UInt32, sp: UInt32): Unit {"
+  },
+  {
+   "model": "fiber_limit_is_stack_start",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1168,
+   "symbol": "cjw_jspi_stack_limit",
+   "pattern": "public func cjw_jspi_stack_limit(): UInt32 {"
+  },
+  {
+   "model": "fiber_canary_same_cell",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1249,
+   "symbol": "cjw_fiber_create",
+   "pattern": "public func cjw_fiber_create(hostSP: UInt32): UInt32 {"
+  },
+  {
+   "model": "fiber_canary_in_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1249,
+   "symbol": "cjw_fiber_create",
+   "pattern": "public func cjw_fiber_create(hostSP: UInt32): UInt32 {"
+  },
+  {
+   "model": "fiber_slab_size_aligned",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1249,
+   "symbol": "cjw_fiber_create",
+   "pattern": "public func cjw_fiber_create(hostSP: UInt32): UInt32 {"
+  },
+  {
+   "model": "fiber_initial_sp_aligned",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1249,
+   "symbol": "cjw_fiber_create",
+   "pattern": "public func cjw_fiber_create(hostSP: UInt32): UInt32 {"
+  },
+  {
+   "model": "fiber_owner_after_header",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1249,
+   "symbol": "cjw_fiber_create",
+   "pattern": "public func cjw_fiber_create(hostSP: UInt32): UInt32 {"
+  },
+  {
+   "model": "fiber_header_offsets",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1272,
+   "symbol": "cjw_fiber_suspend",
+   "pattern": "public func cjw_fiber_suspend(fiberAddr: UInt32, sp: UInt32): UInt32 {"
+  },
+  {
+   "model": "unwind_never_lowers_sp",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1305,
+   "symbol": "cjw_fiber_resume_unwind",
+   "pattern": "public func cjw_fiber_resume_unwind(fiberAddr: UInt32, curSP: UInt32, savedHostS"
+  },
+  {
+   "model": "unwind_saved_only_for_sync_throw",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1305,
+   "symbol": "cjw_fiber_resume_unwind",
+   "pattern": "public func cjw_fiber_resume_unwind(fiberAddr: UInt32, curSP: UInt32, savedHostS"
+  },
+  {
+   "model": "unwind_nested_stack_bound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1305,
+   "symbol": "cjw_fiber_resume_unwind",
+   "pattern": "public func cjw_fiber_resume_unwind(fiberAddr: UInt32, curSP: UInt32, savedHostS"
+  },
+  {
+   "model": "reactor_entry_requires_ready",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 899,
+   "symbol": "cjw_reactor_check_ready",
+   "pattern": "public func cjw_reactor_check_ready(): Unit {"
+  },
+  {
+   "model": "reactor_leave_no_underflow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 922,
+   "symbol": "cjw_reactor_leave",
+   "pattern": "public func cjw_reactor_leave(): Unit {"
+  },
+  {
+   "model": "reactor_depth_balanced",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 922,
+   "symbol": "cjw_reactor_leave",
+   "pattern": "public func cjw_reactor_leave(): Unit {"
+  },
+  {
+   "model": "reactor_guest_calls_balanced",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 922,
+   "symbol": "cjw_reactor_leave",
+   "pattern": "public func cjw_reactor_leave(): Unit {"
+  },
+  {
+   "model": "reactor_plain_call_no_fiber",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 979,
+   "symbol": "cjw_reactor_call",
+   "pattern": "public func cjw_reactor_call(call: CFunc<(CPointer<Unit>) -> Unit>, arg: CPointe"
+  },
+  {
+   "model": "reactor_fiber_call_owner",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 991,
+   "symbol": "cjw_reactor_fiber_call",
+   "pattern": "public func cjw_reactor_fiber_call(owner: UInt32, call: CFunc<(CPointer<Unit>) -"
+  },
+  {
+   "model": "reactor_dispose_quiescent",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1003,
+   "symbol": "cjw_reactor_dispose",
+   "pattern": "public func cjw_reactor_dispose(): Unit {"
+  },
+  {
+   "model": "reactor_fail_only_initializing",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 883,
+   "symbol": "cjw_reactor_fail_initialization",
+   "pattern": "public func cjw_reactor_fail_initialization(): Unit {"
+  },
+  {
+   "model": "reactor_fail_never_ready",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 883,
+   "symbol": "cjw_reactor_fail_initialization",
+   "pattern": "public func cjw_reactor_fail_initialization(): Unit {"
+  },
+  {
+   "model": "heap_granuleof",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 615,
+   "symbol": "granuleOf",
+   "pattern": "public func granuleOf(c: CPointer<CjwChunk>, a: UInt32): UInt32 {"
+  },
+  {
+   "model": "heap_blockof",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 622,
+   "symbol": "blockOf",
+   "pattern": "public func blockOf(c: CPointer<CjwChunk>, a: UInt32): UInt32 {"
+  },
+  {
+   "model": "heap_block_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 629,
+   "symbol": "blockAddr",
+   "pattern": "public func blockAddr(c: CPointer<CjwChunk>, b: UInt32): UInt32 {"
+  },
+  {
+   "model": "heap_page_dir_index",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 636,
+   "symbol": "findChunk",
+   "pattern": "public func findChunk(a: UInt32): CPointer<CjwChunk> {"
+  },
+  {
+   "model": "heap_bitmap_index",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 605,
+   "symbol": "testBit",
+   "pattern": "public func testBit(bits: CPointer<UInt64>, i: UInt32): Bool {"
+  },
+  {
+   "model": "heap_grow_covers_request",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 832,
+   "symbol": "newChunk",
+   "pattern": "func newChunk(minBlocks: UInt32): CPointer<CjwChunk> {"
+  },
+  {
+   "model": "heap_grow_minimum_chunk",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 832,
+   "symbol": "newChunk",
+   "pattern": "func newChunk(minBlocks: UInt32): CPointer<CjwChunk> {"
+  },
+  {
+   "model": "heap_blocks_match_pages",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 832,
+   "symbol": "newChunk",
+   "pattern": "func newChunk(minBlocks: UInt32): CPointer<CjwChunk> {"
+  },
+  {
+   "model": "heap_end_no_4gib_wrap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 832,
+   "symbol": "newChunk",
+   "pattern": "func newChunk(minBlocks: UInt32): CPointer<CjwChunk> {"
+  },
+  {
+   "model": "heap_grow_failure_checked",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 832,
+   "symbol": "newChunk",
+   "pattern": "func newChunk(minBlocks: UInt32): CPointer<CjwChunk> {"
+  },
+  {
+   "model": "heap_class_index",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 908,
+   "symbol": "sizeClassOf",
+   "pattern": "public func sizeClassOf(unit: UInt32): UInt32 {"
+  },
+  {
+   "model": "heap_fast_slow_agree",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 978,
+   "symbol": "allocFast",
+   "pattern": "func allocFast(size: UInt32): CPointer<UInt8> {"
+  },
+  {
+   "model": "heap_fast_index_bound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 978,
+   "symbol": "allocFast",
+   "pattern": "func allocFast(size: UInt32): CPointer<UInt8> {"
+  },
+  {
+   "model": "heap_large_covers_sentinel",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1143,
+   "symbol": "allocSlow",
+   "pattern": "func allocSlow(size: UInt32, cls: UInt32, cursorPtr: CPointer<CjwAllocCursor>): "
+  },
+  {
+   "model": "heap_limit_prevents_wrap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1200,
+   "symbol": "cjw_heap_alloc",
+   "pattern": "public func cjw_heap_alloc(reqSize: UInt32): UInt32 {"
+  },
+  {
+   "model": "heap_zero_size",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1200,
+   "symbol": "cjw_heap_alloc",
+   "pattern": "public func cjw_heap_alloc(reqSize: UInt32): UInt32 {"
+  },
+  {
+   "model": "heap_alignment_guard",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1227,
+   "symbol": "cjw_alloc",
+   "pattern": "public func cjw_alloc(size: UInt32, align: UInt32): UInt32 {"
+  },
+  {
+   "model": "array_size_no_wrap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1324,
+   "symbol": "newArrayOf",
+   "pattern": "func newArrayOf(arrayInfo: UInt32, nElems: Int64, elemBytes: UInt32): UInt32 {"
+  },
+  {
+   "model": "array_size_within_heap_limit",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1324,
+   "symbol": "newArrayOf",
+   "pattern": "func newArrayOf(arrayInfo: UInt32, nElems: Int64, elemBytes: UInt32): UInt32 {"
+  },
+  {
+   "model": "grow_sbrk_nonnegative",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_atomics.cj",
+   "line": 214,
+   "symbol": "cjw_selfhost_memory_grow",
+   "pattern": "public func cjw_selfhost_memory_grow(pages: UInt32): UInt32 {"
+  },
+  {
+   "model": "realloc_align_power_of_two",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_wasip3.cj",
+   "line": 695,
+   "symbol": "cabi_realloc",
+   "pattern": "public func cabi_realloc(oldPtr: UInt32, oldSize: UInt32, align: UInt32, newSize"
+  },
+  {
+   "model": "realloc_rounding_no_wrap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_wasip3.cj",
+   "line": 695,
+   "symbol": "cabi_realloc",
+   "pattern": "public func cabi_realloc(oldPtr: UInt32, oldSize: UInt32, align: UInt32, newSize"
+  },
+  {
+   "model": "realloc_minimum_unit",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_wasip3.cj",
+   "line": 695,
+   "symbol": "cabi_realloc",
+   "pattern": "public func cabi_realloc(oldPtr: UInt32, oldSize: UInt32, align: UInt32, newSize"
+  },
+  {
+   "model": "layout_store_size",
+   "repo": "cjcj",
+   "file": "packages/lltext/src/Layout.cj",
+   "line": 84,
+   "symbol": "LLLayout.StoreSize",
+   "pattern": "public func StoreSize(ty: LLType): UInt64 {"
+  },
+  {
+   "model": "layout_align_multiple",
+   "repo": "cjcj",
+   "file": "packages/lltext/src/Layout.cj",
+   "line": 92,
+   "symbol": "LLLayout.AlignTo",
+   "pattern": "public static func AlignTo(value: UInt64, align: UInt64): UInt64 {"
+  },
+  {
+   "model": "layout_align_minimal",
+   "repo": "cjcj",
+   "file": "packages/lltext/src/Layout.cj",
+   "line": 92,
+   "symbol": "LLLayout.AlignTo",
+   "pattern": "public static func AlignTo(value: UInt64, align: UInt64): UInt64 {"
+  },
+  {
+   "model": "layout_parse_digit",
+   "repo": "cjcj",
+   "file": "packages/lltext/src/Layout.cj",
+   "line": 56,
+   "symbol": "LLLayout.ParseNumber",
+   "pattern": "private static func ParseNumber(text: String): UInt64 {"
+  },
+  {
+   "model": "layout_int_align_narrowest",
+   "repo": "cjcj",
+   "file": "packages/lltext/src/Layout.cj",
+   "line": 130,
+   "symbol": "LLLayout.IntAlign",
+   "pattern": "private func IntAlign(bits: UInt32): LLAlignment {"
+  },
+  {
+   "model": "layout_ptr_matches_runtime",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/CGModule.cj",
+   "line": 1236,
+   "symbol": "CGModule.GetDataLayoutString",
+   "pattern": "public static func GetDataLayoutString(target: TripleInfo, isLTO!: Bool = false)"
+  },
+  {
+   "model": "layout_i64_matches_array_length",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/CGModule.cj",
+   "line": 1236,
+   "symbol": "CGModule.GetDataLayoutString",
+   "pattern": "public static func GetDataLayoutString(target: TripleInfo, isLTO!: Bool = false)"
+  },
+  {
+   "model": "layout_stack_alignment",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/CGModule.cj",
+   "line": 1236,
+   "symbol": "CGModule.GetDataLayoutString",
+   "pattern": "public static func GetDataLayoutString(target: TripleInfo, isLTO!: Bool = false)"
+  },
+  {
+   "model": "leb_u32_roundtrip",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmBinary.cj",
+   "line": 29,
+   "symbol": "ByteBuf.u32",
+   "pattern": "public func u32(v: UInt32): Unit {"
+  },
+  {
+   "model": "leb_reader_u32_range",
+   "repo": "cjcj",
+   "file": "packages/driver/src/WasmExportVerify.cj",
+   "line": 26,
+   "symbol": "readExportUleb128",
+   "pattern": "private func readExportUleb128(bytes: Array<UInt8>, start: Int64, limit: Int64):"
+  },
+  {
+   "model": "leb_i32_terminal_sign",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmBinary.cj",
+   "line": 42,
+   "symbol": "ByteBuf.i32",
+   "pattern": "public func i32(v: Int32): Unit {"
+  },
+  {
+   "model": "leb_i64_terminal_sign",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmBinary.cj",
+   "line": 53,
+   "symbol": "ByteBuf.i64",
+   "pattern": "public func i64(v: Int64): Unit {"
+  },
+  {
+   "model": "data_segment_alignment",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmBinary.cj",
+   "line": 321,
+   "symbol": "WasmModuleBuilder.addData",
+   "pattern": "public func addData(bytes: Array<UInt8>, align!: UInt32 = 8u32): UInt32 {"
+  },
+  {
+   "model": "data_end_stack_aligned",
+   "repo": "cjcj",
+   "file": "packages/wasmemit/src/WasmBinary.cj",
+   "line": 331,
+   "symbol": "WasmModuleBuilder.currentDataEnd",
+   "pattern": "public func currentDataEnd(): UInt32 {"
+  },
+  {
+   "model": "json_hex_digit",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 721,
+   "symbol": "JsonCursor.readHex4",
+   "pattern": "private func readHex4(): Option<UInt32> {"
+  },
+  {
+   "model": "json_surrogate_range",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 736,
+   "symbol": "JsonCursor.readUnicodeEscape",
+   "pattern": "private func readUnicodeEscape(): Option<UInt32> {"
+  },
+  {
+   "model": "json_surrogate_bits",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 736,
+   "symbol": "JsonCursor.readUnicodeEscape",
+   "pattern": "private func readUnicodeEscape(): Option<UInt32> {"
+  },
+  {
+   "model": "json_bmp_not_surrogate",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 736,
+   "symbol": "JsonCursor.readUnicodeEscape",
+   "pattern": "private func readUnicodeEscape(): Option<UInt32> {"
+  },
+  {
+   "model": "json_utf8_ascii",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 747,
+   "symbol": "JsonCursor.appendUtf8",
+   "pattern": "private static func appendUtf8(out: ArrayList<UInt8>, cp: UInt32): Unit {"
+  },
+  {
+   "model": "json_utf8_two",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 747,
+   "symbol": "JsonCursor.appendUtf8",
+   "pattern": "private static func appendUtf8(out: ArrayList<UInt8>, cp: UInt32): Unit {"
+  },
+  {
+   "model": "json_utf8_three",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 747,
+   "symbol": "JsonCursor.appendUtf8",
+   "pattern": "private static func appendUtf8(out: ArrayList<UInt8>, cp: UInt32): Unit {"
+  },
+  {
+   "model": "json_utf8_four",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 747,
+   "symbol": "JsonCursor.appendUtf8",
+   "pattern": "private static func appendUtf8(out: ArrayList<UInt8>, cp: UInt32): Unit {"
+  },
+  {
+   "model": "json_no_raw_control",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 573,
+   "symbol": "jsonEscape",
+   "pattern": "private func jsonEscape(s: String): String {"
+  },
+  {
+   "model": "browser_flag_argv",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 174,
+   "symbol": "browserCompileImpl",
+   "pattern": "private func browserCompileImpl(requestJson: String): String {"
+  },
+  {
+   "model": "browser_flag_parse",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 861,
+   "symbol": "parseRequestFlags",
+   "pattern": "private func parseRequestFlags(c: JsonCursor, req: CompileRequest): Unit {"
+  },
+  {
+   "model": "browser_opt_levels",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 174,
+   "symbol": "browserCompileImpl",
+   "pattern": "private func browserCompileImpl(requestJson: String): String {"
+  },
+  {
+   "model": "browser_reset_before_parse",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 174,
+   "symbol": "browserCompileImpl",
+   "pattern": "private func browserCompileImpl(requestJson: String): String {"
+  },
+  {
+   "model": "browser_reentrancy_reset",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 174,
+   "symbol": "browserCompileImpl",
+   "pattern": "private func browserCompileImpl(requestJson: String): String {"
+  },
+  {
+   "model": "browser_entry_export",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 538,
+   "symbol": "buildWasmJsLdArgs",
+   "pattern": "private func buildWasmJsLdArgs(options: GlobalOptions, record: WasmJsExportRecor"
+  },
+  {
+   "model": "browser_runtime_init_exports",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 538,
+   "symbol": "buildWasmJsLdArgs",
+   "pattern": "private func buildWasmJsLdArgs(options: GlobalOptions, record: WasmJsExportRecor"
+  },
+  {
+   "model": "browser_stack_size_agrees",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 538,
+   "symbol": "buildWasmJsLdArgs",
+   "pattern": "private func buildWasmJsLdArgs(options: GlobalOptions, record: WasmJsExportRecor"
+  },
+  {
+   "model": "vfs_root_clamped",
+   "repo": "cjcj",
+   "file": "packages/basic/src/Vfs.cj",
+   "line": 34,
+   "symbol": "VfsNormalize",
+   "pattern": "public func VfsNormalize(path: String): String {"
+  },
+  {
+   "model": "vfs_canonical_segments",
+   "repo": "cjcj",
+   "file": "packages/basic/src/Vfs.cj",
+   "line": 34,
+   "symbol": "VfsNormalize",
+   "pattern": "public func VfsNormalize(path: String): String {"
+  },
+  {
+   "model": "vfs_sdk_native_same_path",
+   "repo": "cjcj",
+   "file": "sdk/browser-wasm/js/cjc-browser-sdk.mjs",
+   "line": 206,
+   "symbol": "normalizePath",
+   "pattern": "export function normalizePath(p) {"
+  },
+  {
+   "model": "vfs_write_not_over_directory",
+   "repo": "cjcj",
+   "file": "packages/basic/src/Vfs.cj",
+   "line": 83,
+   "symbol": "VfsWriteFile",
+   "pattern": "public func VfsWriteFile(path: String, bytes: Array<UInt8>): Unit {"
+  },
+  {
+   "model": "vfs_mkdir_not_over_file",
+   "repo": "cjcj",
+   "file": "packages/basic/src/Vfs.cj",
+   "line": 107,
+   "symbol": "VfsMakeDir",
+   "pattern": "public func VfsMakeDir(path: String): Unit {"
+  },
+  {
+   "model": "vfs_ancestor_not_file",
+   "repo": "cjcj",
+   "file": "packages/basic/src/Vfs.cj",
+   "line": 71,
+   "symbol": "vfsEnsureDir",
+   "pattern": "private func vfsEnsureDir(p: String): Unit {"
+  },
+  {
+   "model": "vfs_root_not_removable",
+   "repo": "cjcj",
+   "file": "packages/basic/src/Vfs.cj",
+   "line": 115,
+   "symbol": "VfsRemovePath",
+   "pattern": "public func VfsRemovePath(path: String): Bool {"
+  },
+  {
+   "model": "vfs_stale_sources_removed",
+   "repo": "cjcj",
+   "file": "packages/browser/src/BrowserCompiler.cj",
+   "line": 144,
+   "symbol": "collectBrowserSources",
+   "pattern": "func collectBrowserSources(files: ArrayList<(String, String)>, jsExports: HashMa"
+  }
+ ]
+}

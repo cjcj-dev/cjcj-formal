@@ -1,0 +1,4638 @@
+{
+ "suite": "deep_gc_safepoint_abi",
+ "repo": "cross",
+ "anchors": [
+  {
+   "model": "zgc_initialize_establishes_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 379,
+   "symbol": "ZColorState.initialize",
+   "pattern": "public mut func initialize(addrOffsetBits: UInt64, aarch64Mode: Bool): Unit {"
+  },
+  {
+   "model": "zgc_initialize_establishes_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_initialize_establishes_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 439,
+   "symbol": "ZColorState.flipYoungMarkStart",
+   "pattern": "public mut func flipYoungMarkStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 439,
+   "symbol": "ZColorState.flipYoungMarkStart",
+   "pattern": "public mut func flipYoungMarkStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 449,
+   "symbol": "ZColorState.flipYoungRelocateStart",
+   "pattern": "public mut func flipYoungRelocateStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 449,
+   "symbol": "ZColorState.flipYoungRelocateStart",
+   "pattern": "public mut func flipYoungRelocateStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 458,
+   "symbol": "ZColorState.flipOldMarkStart",
+   "pattern": "public mut func flipOldMarkStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 458,
+   "symbol": "ZColorState.flipOldMarkStart",
+   "pattern": "public mut func flipOldMarkStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_preserves_phase",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 468,
+   "symbol": "ZColorState.flipOldRelocateStart",
+   "pattern": "public mut func flipOldRelocateStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_involutive",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 468,
+   "symbol": "ZColorState.flipOldRelocateStart",
+   "pattern": "public mut func flipOldRelocateStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 439,
+   "symbol": "ZColorState.flipYoungMarkStart",
+   "pattern": "public mut func flipYoungMarkStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 458,
+   "symbol": "ZColorState.flipOldMarkStart",
+   "pattern": "public mut func flipOldMarkStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldMarkStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 449,
+   "symbol": "ZColorState.flipYoungRelocateStart",
+   "pattern": "public mut func flipYoungRelocateStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipYoungRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 468,
+   "symbol": "ZColorState.flipOldRelocateStart",
+   "pattern": "public mut func flipOldRelocateStart(): Unit {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_flipOldRelocateStart_routes_stale_to_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_load_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_live_load_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_load_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 410,
+   "symbol": "zBarrierLiveIsLoadGoodOrNull",
+   "pattern": "public func zBarrierLiveIsLoadGoodOrNull(raw: UInt64, loadBadMask: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_load_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 640,
+   "symbol": "ZColorState.isLoadGoodOrNull",
+   "pattern": "public func isLoadGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_load_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_live_mark_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_mark_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 418,
+   "symbol": "zBarrierLiveIsMarkGood",
+   "pattern": "public func zBarrierLiveIsMarkGood(raw: UInt64, markBadMask: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_mark_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 672,
+   "symbol": "ZColorState.isMarkGood",
+   "pattern": "public func isMarkGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_live_store_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_live_store_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_store_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 426,
+   "symbol": "zBarrierLiveIsStoreGood",
+   "pattern": "public func zBarrierLiveIsStoreGood(raw: UInt64, storeBadMask: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_store_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_store_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_store_fast_eq_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 434,
+   "symbol": "zBarrierLiveIsMarkYoungGood",
+   "pattern": "public func zBarrierLiveIsMarkYoungGood(raw: UInt64, loadBadMask: UInt64,"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_live_mark_young_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 728,
+   "symbol": "ZColorState.isMarkedYoung",
+   "pattern": "public func isMarkedYoung(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 443,
+   "symbol": "zBarrierLiveIsFinalizableGood",
+   "pattern": "public func zBarrierLiveIsFinalizableGood(raw: UInt64, loadBadMask: UInt64,"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_live_finalizable_eq_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 736,
+   "symbol": "ZColorState.isMarkedAnyOld",
+   "pattern": "public func isMarkedAnyOld(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_IsLoadGoodOrNullFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_IsLoadGoodOrNullFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_IsLoadGoodOrNullFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 351,
+   "symbol": "zBarrierIsLoadGoodOrNullFastPath",
+   "pattern": "public func zBarrierIsLoadGoodOrNullFastPath(ptr: ZPointer, cfg: ZColorState): Bool {"
+  },
+  {
+   "model": "zgc_IsLoadGoodOrNullFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 640,
+   "symbol": "ZColorState.isLoadGoodOrNull",
+   "pattern": "public func isLoadGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_IsLoadGoodOrNullFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_IsLoadGoodOrNullFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 410,
+   "symbol": "zBarrierLiveIsLoadGoodOrNull",
+   "pattern": "public func zBarrierLiveIsLoadGoodOrNull(raw: UInt64, loadBadMask: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 359,
+   "symbol": "zBarrierIsMarkGoodFastPath",
+   "pattern": "public func zBarrierIsMarkGoodFastPath(ptr: ZPointer, cfg: ZColorState): Bool {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 672,
+   "symbol": "ZColorState.isMarkGood",
+   "pattern": "public func isMarkGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_IsMarkGoodFastPath_matches_live",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 418,
+   "symbol": "zBarrierLiveIsMarkGood",
+   "pattern": "public func zBarrierLiveIsMarkGood(raw: UInt64, markBadMask: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 672,
+   "symbol": "ZColorState.isMarkGood",
+   "pattern": "public func isMarkGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGood_implies_isMarkGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 672,
+   "symbol": "ZColorState.isMarkGood",
+   "pattern": "public func isMarkGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGood_implies_isLoadGood",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGoodOrNull_implies_isMarkGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_isStoreGoodOrNull_implies_isMarkGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_isStoreGoodOrNull_implies_isMarkGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 704,
+   "symbol": "ZColorState.isStoreGoodOrNull",
+   "pattern": "public func isStoreGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGoodOrNull_implies_isMarkGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGoodOrNull_implies_isMarkGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 680,
+   "symbol": "ZColorState.isMarkGoodOrNull",
+   "pattern": "public func isMarkGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isStoreGoodOrNull_implies_isMarkGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGoodOrNull_implies_isLoadGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_isMarkGoodOrNull_implies_isLoadGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_isMarkGoodOrNull_implies_isLoadGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 680,
+   "symbol": "ZColorState.isMarkGoodOrNull",
+   "pattern": "public func isMarkGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGoodOrNull_implies_isLoadGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGoodOrNull_implies_isLoadGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 640,
+   "symbol": "ZColorState.isLoadGoodOrNull",
+   "pattern": "public func isLoadGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_isMarkGoodOrNull_implies_isLoadGoodOrNull",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_load_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_load_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_load_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_load_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_load_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_load_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 640,
+   "symbol": "ZColorState.isLoadGoodOrNull",
+   "pattern": "public func isLoadGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_mark_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_mark_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 672,
+   "symbol": "ZColorState.isMarkGood",
+   "pattern": "public func isMarkGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_mark_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 680,
+   "symbol": "ZColorState.isMarkGoodOrNull",
+   "pattern": "public func isMarkGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_store_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_store_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_store_good_bad_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 704,
+   "symbol": "ZColorState.isStoreGoodOrNull",
+   "pattern": "public func isStoreGoodOrNull(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 728,
+   "symbol": "ZColorState.isMarkedYoung",
+   "pattern": "public func isMarkedYoung(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 720,
+   "symbol": "ZColorState.isMarkedOld",
+   "pattern": "public func isMarkedOld(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_has_all_epochs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_remapped_iff_both_generations",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_remapped_iff_both_generations",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_remapped_iff_both_generations",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 744,
+   "symbol": "ZColorState.isRemapped",
+   "pattern": "public func isRemapped(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_remapped_iff_both_generations",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 648,
+   "symbol": "ZColorState.isYoungLoadGood",
+   "pattern": "public func isYoungLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_remapped_iff_both_generations",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 656,
+   "symbol": "ZColorState.isOldLoadGood",
+   "pattern": "public func isOldLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 922,
+   "symbol": "ZColorState.storeGood",
+   "pattern": "public func storeGood(addr: ZAddress): ZPointer {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 696,
+   "symbol": "ZColorState.isStoreGood",
+   "pattern": "public func isStoreGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_store_good_colour_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 600,
+   "symbol": "ZColorState.uncolor",
+   "pattern": "public func uncolor(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 922,
+   "symbol": "ZColorState.storeGood",
+   "pattern": "public func storeGood(addr: ZAddress): ZPointer {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 761,
+   "symbol": "ZColorState.isValidPointer",
+   "pattern": "public func isValidPointer(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_is_valid_pointer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 317,
+   "symbol": "zIsPowerOf2",
+   "pattern": "public func zIsPowerOf2(value: UInt64): Bool {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 922,
+   "symbol": "ZColorState.storeGood",
+   "pattern": "public func storeGood(addr: ZAddress): ZPointer {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 752,
+   "symbol": "ZColorState.isRememberedExact",
+   "pattern": "public func isRememberedExact(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 720,
+   "symbol": "ZColorState.isMarkedOld",
+   "pattern": "public func isMarkedOld(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 728,
+   "symbol": "ZColorState.isMarkedYoung",
+   "pattern": "public func isMarkedYoung(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_store_good_epoch_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 712,
+   "symbol": "ZColorState.isMarkedFinalizable",
+   "pattern": "public func isMarkedFinalizable(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_offset_address_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_offset_address_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_offset_address_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_offset_address_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 580,
+   "symbol": "ZColorState.addressToOffset",
+   "pattern": "public func addressToOffset(addr: ZAddress): ZOffset {"
+  },
+  {
+   "model": "zgc_offset_address_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 806,
+   "symbol": "ZColorState.isValidAddress",
+   "pattern": "public func isValidAddress(addr: ZAddress): Bool {"
+  },
+  {
+   "model": "zgc_offset_address_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 249,
+   "symbol": "ZAddress.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 572,
+   "symbol": "ZColorState.offsetToAddressUnsafe",
+   "pattern": "public func offsetToAddressUnsafe(off: ZOffset): ZAddressUnsafe {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 588,
+   "symbol": "ZColorState.addressUnsafeToOffset",
+   "pattern": "public func addressUnsafeToOffset(addr: ZAddressUnsafe): ZOffset {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 839,
+   "symbol": "ZColorState.colorUnsafe",
+   "pattern": "public func colorUnsafe(addr: ZAddressUnsafe, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_unsafe_address_view_agrees",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 616,
+   "symbol": "ZColorState.uncolorUnsafe",
+   "pattern": "public func uncolorUnsafe(ptr: ZPointer): ZAddressUnsafe {"
+  },
+  {
+   "model": "zgc_valid_address_is_heap_window",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_valid_address_is_heap_window",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_valid_address_is_heap_window",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 806,
+   "symbol": "ZColorState.isValidAddress",
+   "pattern": "public func isValidAddress(addr: ZAddress): Bool {"
+  },
+  {
+   "model": "zgc_valid_address_is_heap_window",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 249,
+   "symbol": "ZAddress.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_uncolor_strips_low16",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_uncolor_strips_low16",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_uncolor_strips_low16",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 608,
+   "symbol": "ZColorState.uncolorStoreGood",
+   "pattern": "public func uncolorStoreGood(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_uncolor_strips_low16",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 600,
+   "symbol": "ZColorState.uncolor",
+   "pattern": "public func uncolor(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 895,
+   "symbol": "ZColorState.markOldGood",
+   "pattern": "public func markOldGood(addr: ZAddress, prev: ZPointer): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 218,
+   "symbol": "ZPointer.isNullAny",
+   "pattern": "public func isNullAny(): Bool {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 848,
+   "symbol": "ZColorState.colorNull",
+   "pattern": "public func colorNull(): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 600,
+   "symbol": "ZColorState.uncolor",
+   "pattern": "public func uncolor(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_mark_old_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 720,
+   "symbol": "ZColorState.isMarkedOld",
+   "pattern": "public func isMarkedOld(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 908,
+   "symbol": "ZColorState.markYoungGood",
+   "pattern": "public func markYoungGood(addr: ZAddress, prev: ZPointer): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 218,
+   "symbol": "ZPointer.isNullAny",
+   "pattern": "public func isNullAny(): Bool {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 848,
+   "symbol": "ZColorState.colorNull",
+   "pattern": "public func colorNull(): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 600,
+   "symbol": "ZColorState.uncolor",
+   "pattern": "public func uncolor(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 632,
+   "symbol": "ZColorState.isLoadGood",
+   "pattern": "public func isLoadGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 624,
+   "symbol": "ZColorState.isLoadBad",
+   "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_mark_young_good_heals",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 728,
+   "symbol": "ZColorState.isMarkedYoung",
+   "pattern": "public func isMarkedYoung(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 895,
+   "symbol": "ZColorState.markOldGood",
+   "pattern": "public func markOldGood(addr: ZAddress, prev: ZPointer): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 218,
+   "symbol": "ZPointer.isNullAny",
+   "pattern": "public func isNullAny(): Bool {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 848,
+   "symbol": "ZColorState.colorNull",
+   "pattern": "public func colorNull(): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_old_keeps_young_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 564,
+   "symbol": "ZColorState.offsetToAddress",
+   "pattern": "public func offsetToAddress(off: ZOffset): ZAddress {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 908,
+   "symbol": "ZColorState.markYoungGood",
+   "pattern": "public func markYoungGood(addr: ZAddress, prev: ZPointer): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 218,
+   "symbol": "ZPointer.isNullAny",
+   "pattern": "public func isNullAny(): Bool {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 848,
+   "symbol": "ZColorState.colorNull",
+   "pattern": "public func colorNull(): ZPointer {"
+  },
+  {
+   "model": "zgc_mark_young_keeps_old_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 848,
+   "symbol": "ZColorState.colorNull",
+   "pattern": "public func colorNull(): ZPointer {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 831,
+   "symbol": "ZColorState.color",
+   "pattern": "public func color(addr: ZAddress, colorBits: UInt64): ZPointer {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 600,
+   "symbol": "ZColorState.uncolor",
+   "pattern": "public func uncolor(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 672,
+   "symbol": "ZColorState.isMarkGood",
+   "pattern": "public func isMarkGood(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 664,
+   "symbol": "ZColorState.isMarkBad",
+   "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 209,
+   "symbol": "ZPointer.isNull",
+   "pattern": "public func isNull(): Bool {"
+  },
+  {
+   "model": "zgc_color_null_mark_good_store_slow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 688,
+   "symbol": "ZColorState.isStoreBad",
+   "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_any_old_is_strong_or_finalizable",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_any_old_is_strong_or_finalizable",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_any_old_is_strong_or_finalizable",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 736,
+   "symbol": "ZColorState.isMarkedAnyOld",
+   "pattern": "public func isMarkedAnyOld(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_any_old_is_strong_or_finalizable",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 720,
+   "symbol": "ZColorState.isMarkedOld",
+   "pattern": "public func isMarkedOld(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_any_old_is_strong_or_finalizable",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 712,
+   "symbol": "ZColorState.isMarkedFinalizable",
+   "pattern": "public func isMarkedFinalizable(ptr: ZPointer): Bool {"
+  },
+  {
+   "model": "zgc_remap_bits_involution",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_remap_bits_involution",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_null_any_is_zero_address",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 424,
+   "symbol": "ZColorState.setGoodMasks",
+   "pattern": "public mut func setGoodMasks(): Unit {"
+  },
+  {
+   "model": "zgc_null_any_is_zero_address",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 412,
+   "symbol": "ZColorState.remapBits",
+   "pattern": "public func remapBits(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "zgc_null_any_is_zero_address",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 218,
+   "symbol": "ZPointer.isNullAny",
+   "pattern": "public func isNullAny(): Bool {"
+  },
+  {
+   "model": "zgc_null_any_is_zero_address",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 600,
+   "symbol": "ZColorState.uncolor",
+   "pattern": "public func uncolor(ptr: ZPointer): ZAddress {"
+  },
+  {
+   "model": "zgc_buffer_push_contract",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 280,
+   "symbol": "zStoreBarrierBufferLiveTryPush",
+   "pattern": "public func zStoreBarrierBufferLiveTryPush(raw: CPointer<UInt8>, slotPtr: UInt64, prev: UInt"
+  },
+  {
+   "model": "zgc_buffer_push_in_bounds",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 280,
+   "symbol": "zStoreBarrierBufferLiveTryPush",
+   "pattern": "public func zStoreBarrierBufferLiveTryPush(raw: CPointer<UInt8>, slotPtr: UInt64, prev: UInt"
+  },
+  {
+   "model": "zgc_buffer_push_pop_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 280,
+   "symbol": "zStoreBarrierBufferLiveTryPush",
+   "pattern": "public func zStoreBarrierBufferLiveTryPush(raw: CPointer<UInt8>, slotPtr: UInt64, prev: UInt"
+  },
+  {
+   "model": "zgc_buffer_push_pop_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 299,
+   "symbol": "zStoreBarrierBufferLivePop",
+   "pattern": "public func zStoreBarrierBufferLivePop(raw: CPointer<UInt8>, slotOut: CPointer<UInt64>,"
+  },
+  {
+   "model": "zgc_buffer_pop_contract",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 299,
+   "symbol": "zStoreBarrierBufferLivePop",
+   "pattern": "public func zStoreBarrierBufferLivePop(raw: CPointer<UInt8>, slotOut: CPointer<UInt64>,"
+  },
+  {
+   "model": "zgc_buffer_push_increments_pending",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 269,
+   "symbol": "zStoreBarrierBufferLivePending",
+   "pattern": "public func zStoreBarrierBufferLivePending(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_push_increments_pending",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 260,
+   "symbol": "zStoreBarrierBufferLiveCurrent",
+   "pattern": "public func zStoreBarrierBufferLiveCurrent(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_push_increments_pending",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 280,
+   "symbol": "zStoreBarrierBufferLiveTryPush",
+   "pattern": "public func zStoreBarrierBufferLiveTryPush(raw: CPointer<UInt8>, slotPtr: UInt64, prev: UInt"
+  },
+  {
+   "model": "zgc_buffer_clear_empties",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 318,
+   "symbol": "zStoreBarrierBufferLiveClear",
+   "pattern": "public func zStoreBarrierBufferLiveClear(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_clear_empties",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 269,
+   "symbol": "zStoreBarrierBufferLivePending",
+   "pattern": "public func zStoreBarrierBufferLivePending(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_clear_empties",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 260,
+   "symbol": "zStoreBarrierBufferLiveCurrent",
+   "pattern": "public func zStoreBarrierBufferLiveCurrent(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_full_iff_32_pending",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 269,
+   "symbol": "zStoreBarrierBufferLivePending",
+   "pattern": "public func zStoreBarrierBufferLivePending(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_full_iff_32_pending",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 260,
+   "symbol": "zStoreBarrierBufferLiveCurrent",
+   "pattern": "public func zStoreBarrierBufferLiveCurrent(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "zgc_buffer_full_iff_32_pending",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 280,
+   "symbol": "zStoreBarrierBufferLiveTryPush",
+   "pattern": "public func zStoreBarrierBufferLiveTryPush(raw: CPointer<UInt8>, slotPtr: UInt64, prev: UInt"
+  },
+  {
+   "model": "zgc_buffer_null_is_empty",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 260,
+   "symbol": "zStoreBarrierBufferLiveCurrent",
+   "pattern": "public func zStoreBarrierBufferLiveCurrent(raw: CPointer<UInt8>): UInt64 {"
+  },
+  {
+   "model": "hdr_encode_state_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 205,
+   "symbol": "StateWord.encodeWithState",
+   "pattern": "public static func encodeWithState(typeInfoAddr: UInt64, stateBits: UInt16): StateWord {"
+  },
+  {
+   "model": "hdr_encode_state_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "hdr_encode_state_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 230,
+   "symbol": "StateWord.typeInfoLow32",
+   "pattern": "public func typeInfoLow32(): UInt32 {"
+  },
+  {
+   "model": "hdr_encode_state_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 239,
+   "symbol": "StateWord.typeInfoHigh16",
+   "pattern": "public func typeInfoHigh16(): UInt16 {"
+  },
+  {
+   "model": "hdr_encode_state_roundtrip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 259,
+   "symbol": "StateWord.stateBits",
+   "pattern": "public func stateBits(): UInt16 {"
+  },
+  {
+   "model": "hdr_encode_invisible",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 216,
+   "symbol": "StateWord.encode",
+   "pattern": "public static func encode(typeInfoAddr: UInt64, invisible: Bool): StateWord {"
+  },
+  {
+   "model": "hdr_encode_invisible",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 205,
+   "symbol": "StateWord.encodeWithState",
+   "pattern": "public static func encodeWithState(typeInfoAddr: UInt64, stateBits: UInt16): StateWord {"
+  },
+  {
+   "model": "hdr_encode_invisible",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 277,
+   "symbol": "StateWord.isInvisible",
+   "pattern": "public func isInvisible(): Bool {"
+  },
+  {
+   "model": "hdr_encode_invisible",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 259,
+   "symbol": "StateWord.stateBits",
+   "pattern": "public func stateBits(): UInt16 {"
+  },
+  {
+   "model": "hdr_typeinfo_addr_is_low48",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "hdr_typeinfo_addr_is_low48",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 230,
+   "symbol": "StateWord.typeInfoLow32",
+   "pattern": "public func typeInfoLow32(): UInt32 {"
+  },
+  {
+   "model": "hdr_typeinfo_addr_is_low48",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 239,
+   "symbol": "StateWord.typeInfoHigh16",
+   "pattern": "public func typeInfoHigh16(): UInt16 {"
+  },
+  {
+   "model": "hdr_typeinfo_addr_is_low48",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 516,
+   "symbol": "stateWordBitsTypeInfoAddr",
+   "pattern": "public func stateWordBitsTypeInfoAddr(bits: UInt64): UInt64 {"
+  },
+  {
+   "model": "hdr_typeinfo_low32_view",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 230,
+   "symbol": "StateWord.typeInfoLow32",
+   "pattern": "public func typeInfoLow32(): UInt32 {"
+  },
+  {
+   "model": "hdr_typeinfo_high16_view",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 239,
+   "symbol": "StateWord.typeInfoHigh16",
+   "pattern": "public func typeInfoHigh16(): UInt16 {"
+  },
+  {
+   "model": "hdr_state_bits_view",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 259,
+   "symbol": "StateWord.stateBits",
+   "pattern": "public func stateBits(): UInt16 {"
+  },
+  {
+   "model": "hdr_retarget_keeps_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 298,
+   "symbol": "StateWord.withTypeInfoAddr",
+   "pattern": "public func withTypeInfoAddr(newTypeInfoAddr: UInt64): StateWord {"
+  },
+  {
+   "model": "hdr_retarget_keeps_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 259,
+   "symbol": "StateWord.stateBits",
+   "pattern": "public func stateBits(): UInt16 {"
+  },
+  {
+   "model": "hdr_retarget_keeps_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 205,
+   "symbol": "StateWord.encodeWithState",
+   "pattern": "public static func encodeWithState(typeInfoAddr: UInt64, stateBits: UInt16): StateWord {"
+  },
+  {
+   "model": "hdr_retarget_keeps_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "hdr_retarget_keeps_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 230,
+   "symbol": "StateWord.typeInfoLow32",
+   "pattern": "public func typeInfoLow32(): UInt32 {"
+  },
+  {
+   "model": "hdr_retarget_keeps_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 239,
+   "symbol": "StateWord.typeInfoHigh16",
+   "pattern": "public func typeInfoHigh16(): UInt16 {"
+  },
+  {
+   "model": "hdr_valid_address_encodes_valid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 194,
+   "symbol": "StateWord.isValidTypeInfoAddress",
+   "pattern": "public static func isValidTypeInfoAddress(addr: UInt64): Bool {"
+  },
+  {
+   "model": "hdr_valid_address_encodes_valid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 205,
+   "symbol": "StateWord.encodeWithState",
+   "pattern": "public static func encodeWithState(typeInfoAddr: UInt64, stateBits: UInt16): StateWord {"
+  },
+  {
+   "model": "hdr_valid_address_encodes_valid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 288,
+   "symbol": "StateWord.isValid",
+   "pattern": "public func isValid(): Bool {"
+  },
+  {
+   "model": "hdr_valid_address_encodes_valid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "hdr_valid_address_encodes_valid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 230,
+   "symbol": "StateWord.typeInfoLow32",
+   "pattern": "public func typeInfoLow32(): UInt32 {"
+  },
+  {
+   "model": "hdr_valid_address_encodes_valid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 239,
+   "symbol": "StateWord.typeInfoHigh16",
+   "pattern": "public func typeInfoHigh16(): UInt16 {"
+  },
+  {
+   "model": "hdr_invisible_views_agree",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 277,
+   "symbol": "StateWord.isInvisible",
+   "pattern": "public func isInvisible(): Bool {"
+  },
+  {
+   "model": "hdr_invisible_views_agree",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 259,
+   "symbol": "StateWord.stateBits",
+   "pattern": "public func stateBits(): UInt16 {"
+  },
+  {
+   "model": "hdr_invisible_views_agree",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 268,
+   "symbol": "StateWord.objectState",
+   "pattern": "public func objectState(): ObjectState {"
+  },
+  {
+   "model": "hdr_invisible_views_agree",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 159,
+   "symbol": "ObjectState.isInvisible",
+   "pattern": "public func isInvisible(): Bool {"
+  },
+  {
+   "model": "hdr_with_invisible_sets_only_bit2",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 168,
+   "symbol": "ObjectState.withInvisible",
+   "pattern": "public func withInvisible(invisible: Bool): ObjectState {"
+  },
+  {
+   "model": "hdr_with_invisible_sets_only_bit2",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 159,
+   "symbol": "ObjectState.isInvisible",
+   "pattern": "public func isInvisible(): Bool {"
+  },
+  {
+   "model": "hdr_array_size_exact_elem1",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_exact_elem2",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_exact_elem4",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_exact_elem8",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_exact_elem16",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_exact_elem32",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_negative_rejected",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_array_size_zero_elem",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "hdr_ref_kind_is_sign_bit",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 497,
+   "symbol": "isRefTypeKind",
+   "pattern": "public func isRefTypeKind(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_class_kinds_are_refs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 529,
+   "symbol": "typeKindIsClass",
+   "pattern": "public func typeKindIsClass(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_class_kinds_are_refs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 544,
+   "symbol": "typeKindIsInterface",
+   "pattern": "public func typeKindIsInterface(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_class_kinds_are_refs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 594,
+   "symbol": "typeKindIsFunc",
+   "pattern": "public func typeKindIsFunc(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_class_kinds_are_refs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 584,
+   "symbol": "typeKindIsTempEnum",
+   "pattern": "public func typeKindIsTempEnum(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_class_kinds_are_refs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 497,
+   "symbol": "isRefTypeKind",
+   "pattern": "public func isRefTypeKind(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_struct_like_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 506,
+   "symbol": "isStructLikeTypeKind",
+   "pattern": "public func isStructLikeTypeKind(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_struct_like_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 554,
+   "symbol": "typeKindIsStruct",
+   "pattern": "public func typeKindIsStruct(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_struct_like_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 564,
+   "symbol": "typeKindIsTuple",
+   "pattern": "public func typeKindIsTuple(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_struct_like_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 574,
+   "symbol": "typeKindIsEnum",
+   "pattern": "public func typeKindIsEnum(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_struct_like_partition",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 497,
+   "symbol": "isRefTypeKind",
+   "pattern": "public func isRefTypeKind(kind: Int8): Bool {"
+  },
+  {
+   "model": "hdr_inline_gctib_is_msb",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 645,
+   "symbol": "isInlineGCTibWord",
+   "pattern": "public func isInlineGCTibWord(gctibWord: UInt64): Bool {"
+  },
+  {
+   "model": "wasm_typeinfo_type_reads_compiler_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 404,
+   "symbol": "cjwTiKind",
+   "pattern": "public func cjwTiKind(ti: UInt32): Int8 { return wasmReadI8(ti + CJW_TI_KIND_OFFSET) }"
+  },
+  {
+   "model": "wasm_typeinfo_flag_reads_compiler_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 409,
+   "symbol": "cjwTiFlag",
+   "pattern": "public func cjwTiFlag(ti: UInt32): UInt8 { return wasmReadU8(ti + CJW_TI_FLAG_OFFSET) }"
+  },
+  {
+   "model": "wasm_typeinfo_instanceSize_reads_compiler_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 414,
+   "symbol": "cjwTiSize",
+   "pattern": "public func cjwTiSize(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_SIZE_OFFSET) }"
+  },
+  {
+   "model": "wasm_typeinfo_gctib_reads_compiler_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 419,
+   "symbol": "cjwTiGctib",
+   "pattern": "public func cjwTiGctib(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_GCTIB_OFFSET) }"
+  },
+  {
+   "model": "wasm_typeinfo_superTypeInfo_reads_compiler_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 424,
+   "symbol": "cjwTiSuper",
+   "pattern": "public func cjwTiSuper(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_SUPER_OFFSET) }"
+  },
+  {
+   "model": "wasm_unaligned_u32_little_endian",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 327,
+   "symbol": "wasmReadU32Unaligned",
+   "pattern": "public func wasmReadU32Unaligned(addr: UInt32): UInt32 {"
+  },
+  {
+   "model": "wasm_derived_slot_set_then_marked",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_gc.cj",
+   "line": 252,
+   "symbol": "setDerivedSlot",
+   "pattern": "func setDerivedSlot(bitsAddr: UInt32, slot: UInt32, size: UInt32): Bool {"
+  },
+  {
+   "model": "wasm_derived_slot_set_then_marked",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_gc.cj",
+   "line": 348,
+   "symbol": "tibMarks",
+   "pattern": "func tibMarks(gctib: UInt32, slot: UInt32): Bool {"
+  },
+  {
+   "model": "wasm_raw_data_offset_no_wrap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_runtime.cj",
+   "line": 254,
+   "symbol": "CJ_MCC_AcquireRawData",
+   "pattern": "public func CJ_MCC_AcquireRawData(array: UInt32, isCopy: UInt32): UInt32 {"
+  },
+  {
+   "model": "wasm_array_struct_copy_bounded",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_runtime.cj",
+   "line": 247,
+   "symbol": "CJ_MCC_ArrayCopyStruct",
+   "pattern": "public func CJ_MCC_ArrayCopyStruct(_: UInt32, dstField: UInt32, dstSize: UInt32, _: UInt32,"
+  },
+  {
+   "model": "wasm_array_elem_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1311,
+   "symbol": "arrayElemBytes",
+   "pattern": "func arrayElemBytes(arrayInfo: UInt32): UInt32 {"
+  },
+  {
+   "model": "wasm_array_elem_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 424,
+   "symbol": "cjwTiSuper",
+   "pattern": "public func cjwTiSuper(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_SUPER_OFFSET) }"
+  },
+  {
+   "model": "wasm_array_elem_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 404,
+   "symbol": "cjwTiKind",
+   "pattern": "public func cjwTiKind(ti: UInt32): Int8 { return wasmReadI8(ti + CJW_TI_KIND_OFFSET) }"
+  },
+  {
+   "model": "wasm_array_elem_stride",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 414,
+   "symbol": "cjwTiSize",
+   "pattern": "public func cjwTiSize(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_SIZE_OFFSET) }"
+  },
+  {
+   "model": "wasm_kinds_agree_ref",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 429,
+   "symbol": "cjwKindIsRef",
+   "pattern": "public func cjwKindIsRef(kind: Int8): Bool { return kind < 0i8 }"
+  },
+  {
+   "model": "wasm_kinds_agree_ref",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 497,
+   "symbol": "isRefTypeKind",
+   "pattern": "public func isRefTypeKind(kind: Int8): Bool {"
+  },
+  {
+   "model": "wasm_kinds_agree_struct",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 434,
+   "symbol": "cjwKindIsStruct",
+   "pattern": "public func cjwKindIsStruct(kind: Int8): Bool {"
+  },
+  {
+   "model": "wasm_kinds_agree_struct",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 506,
+   "symbol": "isStructLikeTypeKind",
+   "pattern": "public func isStructLikeTypeKind(kind: Int8): Bool {"
+  },
+  {
+   "model": "wasm_gc_trigger_no_overflow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1132,
+   "symbol": "shouldCollect",
+   "pattern": "public func shouldCollect(size: UInt32): Bool {"
+  },
+  {
+   "model": "align_up_least_upper_bound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 57,
+   "symbol": "RawAddr.alignUp",
+   "pattern": "public func alignUp(align: UInt64): RawAddr {"
+  },
+  {
+   "model": "align_up_least_upper_bound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 77,
+   "symbol": "RawAddr.isAligned",
+   "pattern": "public func isAligned(align: UInt64): Bool {"
+  },
+  {
+   "model": "align_down_greatest_lower_bound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 67,
+   "symbol": "RawAddr.alignDown",
+   "pattern": "public func alignDown(align: UInt64): RawAddr {"
+  },
+  {
+   "model": "align_down_greatest_lower_bound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 77,
+   "symbol": "RawAddr.isAligned",
+   "pattern": "public func isAligned(align: UInt64): Bool {"
+  },
+  {
+   "model": "align_add_sub_inverse",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 86,
+   "symbol": "RawAddr.addBytes",
+   "pattern": "public func addBytes(bytes: UInt64): RawAddr {"
+  },
+  {
+   "model": "align_add_sub_inverse",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 95,
+   "symbol": "RawAddr.subBytes",
+   "pattern": "public func subBytes(bytes: UInt64): RawAddr {"
+  },
+  {
+   "model": "range_guard_slt_header_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_header_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_header_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_header_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_latch_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_latch_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_latch_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_slt_latch_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_header_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_header_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_header_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_header_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_latch_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_latch_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_latch_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ult_latch_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_header_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_header_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_header_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_header_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_latch_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_latch_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_latch_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_latch_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_header_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_header_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_header_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_header_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_latch_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_latch_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_latch_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_latch_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_header_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_header_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_header_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_header_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_latch_ult",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_latch_ne",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_latch_slt",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ne_latch_sge",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_sle_finite_loop",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_guard_ule_finite_loop",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_knownbits_max_i32",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "range_knownbits_max_i64",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+   "line": 1150,
+   "symbol": "emitBoundsCheckGuard",
+   "pattern": "static Value *emitBoundsCheckGuard(IRBuilder<> &B, const GuardedBoundsCheck &C,"
+  },
+  {
+   "model": "power_s8_exp0_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp0_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp1_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp1_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp2_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp2_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp2_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp2_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_s8_exp3_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp3_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp3_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp3_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_s8_exp4_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp4_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp4_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp4_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_s8_exp5_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp5_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp5_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp5_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_s8_exp6_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp6_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp6_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp6_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_s8_exp7_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp7_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp7_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp7_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_s8_exp8_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_s8_exp8_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_u8_exp8_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_u8_exp8_overflow_equiv",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_wrap8_exp2",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_wrap8_exp2",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_wrap8_exp3",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_wrap8_exp3",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_wrap8_exp5",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_wrap8_exp5",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "power_wrap8_exp8",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 264,
+   "symbol": "EmitSmallIntegerPower",
+   "pattern": "func EmitSmallIntegerPower(ir: IRBuilder2, base: LLVMValueRef, exponent: UInt64,"
+  },
+  {
+   "model": "power_wrap8_exp8",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/OverflowDispatcher.cj",
+   "line": 254,
+   "symbol": "EmitPowerProduct",
+   "pattern": "private func EmitPowerProduct(ir: IRBuilder2, checkedLhs: Option<ArenaVal>, a: LLVMValueRef,"
+  },
+  {
+   "model": "pea_info_escape_monotone",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1435,
+   "symbol": "setInfoEscaped",
+   "pattern": "int setInfoEscaped(int i) {"
+  },
+  {
+   "model": "pea_negative_path_escapes",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1435,
+   "symbol": "setInfoEscaped",
+   "pattern": "int setInfoEscaped(int i) {"
+  },
+  {
+   "model": "pea_self_reference_escapes",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1435,
+   "symbol": "setInfoEscaped",
+   "pattern": "int setInfoEscaped(int i) {"
+  },
+  {
+   "model": "pea_info_escape_idempotent",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1435,
+   "symbol": "setInfoEscaped",
+   "pattern": "int setInfoEscaped(int i) {"
+  },
+  {
+   "model": "pea_applied_edge_is_recorded",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1435,
+   "symbol": "setInfoEscaped",
+   "pattern": "int setInfoEscaped(int i) {"
+  },
+  {
+   "model": "pea_applied_edge_is_recorded",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1427,
+   "symbol": "isInfoEscaped",
+   "pattern": "bool isInfoEscaped() const {"
+  },
+  {
+   "model": "pea_global_escape_implies_escaped",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1470,
+   "symbol": "isGlobalEscaped",
+   "pattern": "bool isGlobalEscaped() const {"
+  },
+  {
+   "model": "pea_global_escape_implies_escaped",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1461,
+   "symbol": "isEscaped",
+   "pattern": "bool isEscaped() const {"
+  },
+  {
+   "model": "pea_param_escape_implies_escaped",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1465,
+   "symbol": "isEscapeParam",
+   "pattern": "bool isEscapeParam() const { return EscapeParam & EscapeState; }"
+  },
+  {
+   "model": "pea_param_escape_implies_escaped",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 1461,
+   "symbol": "isEscaped",
+   "pattern": "bool isEscaped() const {"
+  },
+  {
+   "model": "pea_finalizer_flag_matches_runtime",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 797,
+   "symbol": "isFinalizableAllocation",
+   "pattern": "static bool isFinalizableAllocation(GlobalVariable *Klass) {"
+  },
+  {
+   "model": "pea_finalizer_attribute_blocks",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 797,
+   "symbol": "isFinalizableAllocation",
+   "pattern": "static bool isFinalizableAllocation(GlobalVariable *Klass) {"
+  },
+  {
+   "model": "pea_alloca_size_rounding",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 689,
+   "symbol": "getAllocaType",
+   "pattern": "Type *getAllocaType(GlobalVariable *Klass, bool &HasRef, uint32_t &AS,"
+  },
+  {
+   "model": "pea_object_header_matches_runtime",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 136,
+   "symbol": "getObjectHeadSize",
+   "pattern": "static uint32_t getObjectHeadSize(const Module &M) {"
+  },
+  {
+   "model": "pea_object_header_matches_runtime",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 414,
+   "symbol": "cjwTiSize",
+   "pattern": "public func cjwTiSize(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_SIZE_OFFSET) }"
+  },
+  {
+   "model": "pea_object_header_matches_runtime",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "pea_array_header_matches_runtime",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 159,
+   "symbol": "getArrayHeadSize",
+   "pattern": "static uint32_t getArrayHeadSize(const Module &M) {"
+  },
+  {
+   "model": "pea_array_header_matches_runtime",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+   "line": 136,
+   "symbol": "getObjectHeadSize",
+   "pattern": "static uint32_t getObjectHeadSize(const Module &M) {"
+  },
+  {
+   "model": "pea_array_header_matches_runtime",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 414,
+   "symbol": "cjwTiSize",
+   "pattern": "public func cjwTiSize(ti: UInt32): UInt32 { return wasmReadU32(ti + CJW_TI_SIZE_OFFSET) }"
+  },
+  {
+   "model": "pea_array_header_matches_runtime",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "gclive_covers_exact_ptr4",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+   "line": 198,
+   "symbol": "covers",
+   "pattern": "bool covers(uint64_t Field, unsigned PtrSize) const {"
+  },
+  {
+   "model": "gclive_covers_exact_ptr8",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+   "line": 198,
+   "symbol": "covers",
+   "pattern": "bool covers(uint64_t Field, unsigned PtrSize) const {"
+  },
+  {
+   "model": "gclive_covers_exact_ptr16",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+   "line": 198,
+   "symbol": "covers",
+   "pattern": "bool covers(uint64_t Field, unsigned PtrSize) const {"
+  },
+  {
+   "model": "gclive_constant_size_not_truncated",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+   "line": 205,
+   "symbol": "getConstantMemorySize",
+   "pattern": "static uint64_t getConstantMemorySize(Value *Size) {"
+  },
+  {
+   "model": "gclive_write_range_no_wrap",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+   "line": 217,
+   "symbol": "getGCWriteRange",
+   "pattern": "static std::optional<GCWrite> getGCWriteRange(Value *Ptr, uint64_t Size,"
+  },
+  {
+   "model": "gclive_write_range_rejects_negative_offset",
+   "repo": "cjcj",
+   "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+   "line": 217,
+   "symbol": "getGCWriteRange",
+   "pattern": "static std::optional<GCWrite> getGCWriteRange(Value *Ptr, uint64_t Size,"
+  },
+  {
+   "model": "lifetime_start_requires_reffree_struct",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_start_requires_reffree_struct",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_start_requires_reffree_struct",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_never_on_managed_pointer_slot",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_never_on_managed_pointer_slot",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_never_on_managed_pointer_slot",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_start_requires_alloca",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_start_requires_alloca",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_start_requires_alloca",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_start_requires_last_use",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_start_requires_last_use",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_start_requires_last_use",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_start_is_paired_with_end",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_start_is_paired_with_end",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_start_is_paired_with_end",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_reference_results_never_marked",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_reference_results_never_marked",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_reference_results_never_marked",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_home_layout_is_reffree",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_home_layout_is_reffree",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_home_layout_is_reffree",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_zero_size_never_marked",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_zero_size_never_marked",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_zero_size_never_marked",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_same_layout_is_identity",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_same_layout_is_identity",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_same_layout_is_identity",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "lifetime_no_start_after_generic_sret_store",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/IRBuilderCall.cj",
+   "line": 675,
+   "symbol": "IRBuilder2.CreateSRetForUnknownSize",
+   "pattern": "private func CreateSRetForUnknownSize(returnTy: ArenaTypeRef, resultTy: ArenaTypeRef, sretTy"
+  },
+  {
+   "model": "lifetime_no_start_after_generic_sret_store",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 345,
+   "symbol": "HomePlan.StartLifetime",
+   "pattern": "func StartLifetime(expr: ArenaExpr, storage: LLVMValueRef): Unit {"
+  },
+  {
+   "model": "lifetime_no_start_after_generic_sret_store",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 69,
+   "symbol": "HomePlan.SameLayout",
+   "pattern": "private func SameLayout(left: Option<LLVMTypeRef>, right: Option<LLVMTypeRef>): Bool {"
+  },
+  {
+   "model": "lifetime_no_start_after_generic_sret_store",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/HomePlan.cj",
+   "line": 58,
+   "symbol": "HomePlan.HomeLayout",
+   "pattern": "private func HomeLayout(ty: Option<ArenaTypeRef>): Option<LLVMTypeRef> {"
+  },
+  {
+   "model": "statepoint_wasm32_i64_operand",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+   "line": 456,
+   "symbol": "lowerStructFieldsValue",
+   "pattern": "lowerStructFieldsValue(SmallVector<FieldInfo, 16> &Fields,"
+  },
+  {
+   "model": "statepoint_native64_i64_operand",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+   "line": 456,
+   "symbol": "lowerStructFieldsValue",
+   "pattern": "lowerStructFieldsValue(SmallVector<FieldInfo, 16> &Fields,"
+  },
+  {
+   "model": "statepoint_arm32_i32_operand",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+   "line": 456,
+   "symbol": "lowerStructFieldsValue",
+   "pattern": "lowerStructFieldsValue(SmallVector<FieldInfo, 16> &Fields,"
+  },
+  {
+   "model": "statepoint_whole_alloca_marker_sign",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+   "line": 456,
+   "symbol": "lowerStructFieldsValue",
+   "pattern": "lowerStructFieldsValue(SmallVector<FieldInfo, 16> &Fields,"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem1",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem1",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem2",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem2",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem4",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem4",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem8",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_array_alloc_bytes_elem8",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_fixed_load_shift_only_64bit",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 217,
+   "symbol": "useFixedLoadShift",
+   "pattern": "static bool useFixedLoadShift(const Module *M) {"
+  },
+  {
+   "model": "abi_typeinfo_typeInfoName",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_typeInfoName",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_typeInfoName",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_type",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_type",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_type",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_flag",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_flag",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_flag",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_fieldNum",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_fieldNum",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_fieldNum",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_instanceSize",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_instanceSize",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_instanceSize",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_gctib",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_gctib",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_gctib",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_uuid",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_uuid",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_uuid",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_align",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_align",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_align",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_typeArgsNum",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_typeArgsNum",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_typeArgsNum",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_validInheritNum",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_validInheritNum",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_validInheritNum",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_fieldOffsets",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_fieldOffsets",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_fieldOffsets",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_sourceGeneric",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_sourceGeneric",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_sourceGeneric",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_typeArgs",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_typeArgs",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_typeArgs",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_fields",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_fields",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_fields",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_superTypeInfo",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_superTypeInfo",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_superTypeInfo",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_vExtensionDataStart",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_vExtensionDataStart",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_vExtensionDataStart",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_mTableDesc",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_mTableDesc",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_mTableDesc",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_typeinfo_reflectInfo",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_typeinfo_reflectInfo",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_typeinfo_reflectInfo",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 248,
+   "symbol": "StateWord.typeInfoAddr",
+   "pattern": "public func typeInfoAddr(): UInt64 {"
+  },
+  {
+   "model": "abi_ObjectHeaderSize",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_ObjectHeaderSize",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_ObjectHeaderSize",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_ObjectHeaderSize",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1311,
+   "symbol": "arrayElemBytes",
+   "pattern": "func arrayElemBytes(arrayInfo: UInt32): UInt32 {"
+  },
+  {
+   "model": "abi_ArrayLengthOffset",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_ArrayLengthOffset",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_ArrayLengthOffset",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_ArrayLengthOffset",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1311,
+   "symbol": "arrayElemBytes",
+   "pattern": "func arrayElemBytes(arrayInfo: UInt32): UInt32 {"
+  },
+  {
+   "model": "abi_ArrayHeaderSize",
+   "repo": "cjcj",
+   "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+   "line": 187,
+   "symbol": "ArenaCGTypeInfos.DefineConcrete",
+   "pattern": "private func DefineConcrete(ty: ArenaCGTypeUse, name: String, raw: LLVMTypeRef, info: LLVMVa"
+  },
+  {
+   "model": "abi_ArrayHeaderSize",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "abi_ArrayHeaderSize",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 418,
+   "symbol": "calculateArrayByteSize",
+   "pattern": "public func calculateArrayByteSize(nElems: Int64, elemBytes: UInt32, maxArrayBytes: UInt64):"
+  },
+  {
+   "model": "abi_ArrayHeaderSize",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_heap.cj",
+   "line": 1311,
+   "symbol": "arrayElemBytes",
+   "pattern": "func arrayElemBytes(arrayInfo: UInt32): UInt32 {"
+  }
+ ]
+}

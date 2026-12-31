@@ -258,6 +258,12 @@ SMT_SCRIPTS = [
     ("llvm_smt:tools_deep_wave34", ROOT / "llvm_smt/tools_deep_wave34/run.py"),
     ("llvm_smt:deep_stdlib_stdx", ROOT / "llvm_smt/deep_stdlib_stdx/run.py"),
     ("llvm_smt:deep_cjcj_llvm_backend", ROOT / "llvm_smt/deep_cjcj_llvm_backend/run.py"),
+    ("llvm_smt:chir_alive2_tv_wave35", ROOT / "llvm_smt/chir_alive2_tv_wave35/run.py"),
+    ("llvm_smt:deep_driver_build_wave35", ROOT / "llvm_smt/deep_driver_build_wave35/run.py"),
+    ("llvm_smt:deep_wasm_browser_e2e", ROOT / "llvm_smt/deep_wasm_browser_e2e/run.py"),
+    ("llvm_smt:deep_gc_safepoint_abi", ROOT / "llvm_smt/deep_gc_safepoint_abi/run.py"),
+    ("llvm_smt:deep_stdlib_stdx_safety", ROOT / "llvm_smt/deep_stdlib_stdx_safety/run.py"),
+    ("llvm_smt:deep_stdx_json_syntax_w36", ROOT / "llvm_smt/deep_stdx_json_syntax_w36/run.py"),
 ]
 
 VCGEN_SCRIPTS = [

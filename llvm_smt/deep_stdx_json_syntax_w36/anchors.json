@@ -1,0 +1,1718 @@
+{
+  "suite": "deep_stdx_json_syntax_w36",
+  "repo": "cangjie-stdx",
+  "anchors": [
+    {
+      "model": "b64_alphabet_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 20,
+      "symbol": "buildBase64DecodeTable",
+      "pattern": "func buildBase64DecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "b64_domain",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 20,
+      "symbol": "buildBase64DecodeTable",
+      "pattern": "func buildBase64DecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "hex_alphabet_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 22,
+      "symbol": "buildHexDecodeTable",
+      "pattern": "func buildHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "hex_domain",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 22,
+      "symbol": "buildHexDecodeTable",
+      "pattern": "func buildHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "hex_space_partition",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 22,
+      "symbol": "buildHexDecodeTable",
+      "pattern": "func buildHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "hex_octet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 133,
+      "symbol": "encode",
+      "pattern": "func encode(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "hex_pair_guard",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "url_alphabet_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 18,
+      "symbol": "buildUrlHexDecodeTable",
+      "pattern": "func buildUrlHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "url_domain",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 18,
+      "symbol": "buildUrlHexDecodeTable",
+      "pattern": "func buildUrlHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "url_octet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 228,
+      "symbol": "encodeEscapedBytes",
+      "pattern": "func encodeEscapedBytes(raw: Array<Byte>, firstEsc: Int64, componentMaskTuple: (Int64, Int64), isQue"
+    },
+    {
+      "model": "url_pair_guard",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "hex_pending_parity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_scalar_capacity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_finish",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_unroll_order",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_block_stride",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "b64_minimal_blocks",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "b64_length_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "b64_tail_bounds",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "b64_alignment",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "b64_pad_double",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "b64_pad_single",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "b64_triplet_1",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "b64_triplet_2",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "b64_triplet_3",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "b64_encode_stride",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "b64_decode_stride",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "url_rfc3986",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 204,
+      "symbol": "isByteInSet",
+      "pattern": "func isByteInSet(c: Byte, maskTuple: (Int64, Int64)): Bool {"
+    },
+    {
+      "model": "url_lowAsciiToBitSet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 168,
+      "symbol": "lowAsciiToBitSet",
+      "pattern": "func lowAsciiToBitSet(s: String): Int64 {"
+    },
+    {
+      "model": "url_highAsciiToBitSet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 186,
+      "symbol": "highAsciiToBitSet",
+      "pattern": "func highAsciiToBitSet(s: String): Int64 {"
+    },
+    {
+      "model": "url_mask_union",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 160,
+      "symbol": "mergeCharSet",
+      "pattern": "func mergeCharSet(tupleList: Array<(Int64, Int64)>): (Int64, Int64) {"
+    },
+    {
+      "model": "url_form_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 228,
+      "symbol": "encodeEscapedBytes",
+      "pattern": "func encodeEscapedBytes(raw: Array<Byte>, firstEsc: Int64, componentMaskTuple: (Int64, Int64), isQue"
+    },
+    {
+      "model": "url_first_special",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 218,
+      "symbol": "firstUrlEscapeIndex",
+      "pattern": "func firstUrlEscapeIndex(raw: Array<Byte>, componentMaskTuple: (Int64, Int64), isQuery: Bool): Int64"
+    },
+    {
+      "model": "url_capacity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 228,
+      "symbol": "encodeEscapedBytes",
+      "pattern": "func encodeEscapedBytes(raw: Array<Byte>, firstEsc: Int64, componentMaskTuple: (Int64, Int64), isQue"
+    },
+    {
+      "model": "url_escape_bounds",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "url_decode_progress",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "json_short_injective",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/string_serialize.cj",
+      "line": 40,
+      "symbol": "newEscapeTable",
+      "pattern": "func newEscapeTable(): Array<Byte> {"
+    },
+    {
+      "model": "json_stream_escape_domain",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/string_serialize.cj",
+      "line": 56,
+      "symbol": "buildEscapeCodes",
+      "pattern": "func buildEscapeCodes(htmlSafe: Bool): Array<Byte> {"
+    },
+    {
+      "model": "json_escape_budget",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 20,
+      "symbol": "escapeLengths",
+      "pattern": "func escapeLengths(htmlSafe: Bool): Array<Byte> {"
+    },
+    {
+      "model": "json_escape_runs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_string_escape.c",
+      "line": 65,
+      "symbol": "CJ_JSON_ReplaceEscapeChar",
+      "pattern": "int64_t CJ_JSON_ReplaceEscapeChar(const uint8_t* input, int64_t inputlen, uint8_t* buffer, bool html"
+    },
+    {
+      "model": "json_escape_overflow",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_string_escape.c",
+      "line": 188,
+      "symbol": "CJ_JSON_StringEscapeCharNumGet",
+      "pattern": "int64_t CJ_JSON_StringEscapeCharNumGet(const uint8_t* input, int64_t strlen, bool htmlSafe)"
+    },
+    {
+      "model": "dom_high_surrogate",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 229,
+      "symbol": "isHighSurrogate",
+      "pattern": "func isHighSurrogate(num: UInt32): Bool {"
+    },
+    {
+      "model": "dom_low_surrogate",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 233,
+      "symbol": "isLowSurrogate",
+      "pattern": "func isLowSurrogate(num: UInt32): Bool {"
+    },
+    {
+      "model": "stream_high_surrogate",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 42,
+      "symbol": "isHighSurrogate",
+      "pattern": "func isHighSurrogate(num: UInt32): Bool {"
+    },
+    {
+      "model": "stream_low_surrogate",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 46,
+      "symbol": "isLowSurrogate",
+      "pattern": "func isLowSurrogate(num: UInt32): Bool {"
+    },
+    {
+      "model": "dom_escape_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 813,
+      "symbol": "handleEscape",
+      "pattern": "func handleEscape(parser: JsonParser): Unit {"
+    },
+    {
+      "model": "dom_pair_scalar",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 813,
+      "symbol": "handleEscape",
+      "pattern": "func handleEscape(parser: JsonParser): Unit {"
+    },
+    {
+      "model": "local_escape_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1373,
+      "symbol": "handleEscape",
+      "pattern": "exclave func handleEscape(parser: JsonParser @local!): Unit {"
+    },
+    {
+      "model": "local_pair_scalar",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1373,
+      "symbol": "handleEscape",
+      "pattern": "exclave func handleEscape(parser: JsonParser @local!): Unit {"
+    },
+    {
+      "model": "stream_escape_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 451,
+      "symbol": "JsonReader.handleEscape",
+      "pattern": "private func handleEscape() {"
+    },
+    {
+      "model": "stream_pair_scalar",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 451,
+      "symbol": "JsonReader.handleEscape",
+      "pattern": "private func handleEscape() {"
+    },
+    {
+      "model": "json_u16_pack",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 802,
+      "symbol": "readHexU16",
+      "pattern": "private func readHexU16(parser: JsonParser): UInt32 {"
+    },
+    {
+      "model": "dom_utf8_2",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 152,
+      "symbol": "appendUtf8CodePoint",
+      "pattern": "private func appendUtf8CodePoint(cache: ArrayList<Byte>, cp: UInt32): Unit {"
+    },
+    {
+      "model": "dom_utf8_3",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 152,
+      "symbol": "appendUtf8CodePoint",
+      "pattern": "private func appendUtf8CodePoint(cache: ArrayList<Byte>, cp: UInt32): Unit {"
+    },
+    {
+      "model": "dom_utf8_4",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 152,
+      "symbol": "appendUtf8CodePoint",
+      "pattern": "private func appendUtf8CodePoint(cache: ArrayList<Byte>, cp: UInt32): Unit {"
+    },
+    {
+      "model": "stream_utf8_2",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 499,
+      "symbol": "JsonReader.charToByteArr",
+      "pattern": "private func charToByteArr(ch: UInt32) {"
+    },
+    {
+      "model": "stream_utf8_3",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 499,
+      "symbol": "JsonReader.charToByteArr",
+      "pattern": "private func charToByteArr(ch: UInt32) {"
+    },
+    {
+      "model": "stream_utf8_4",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 499,
+      "symbol": "JsonReader.charToByteArr",
+      "pattern": "private func charToByteArr(ch: UInt32) {"
+    },
+    {
+      "model": "dom_read_guard",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 222,
+      "symbol": "requireCurrentByte",
+      "pattern": "func requireCurrentByte(parser: JsonParser): Byte {"
+    },
+    {
+      "model": "dom_whitespace",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 246,
+      "symbol": "skipWhiteSpace",
+      "pattern": "func skipWhiteSpace(parser: JsonParser): Unit {"
+    },
+    {
+      "model": "dom_trailing",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 286,
+      "symbol": "parseString",
+      "pattern": "func parseString(str: String): JsonValue {"
+    },
+    {
+      "model": "dom_dispatch",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 314,
+      "symbol": "parseJson",
+      "pattern": "func parseJson(parser: JsonParser): JsonValue {"
+    },
+    {
+      "model": "dom_nest_rank",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 329,
+      "symbol": "parseNestedJsonKind",
+      "pattern": "func parseNestedJsonKind(parser: JsonParser, isObject: Bool): JsonValue {"
+    },
+    {
+      "model": "dom_nested_finally",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 329,
+      "symbol": "parseNestedJsonKind",
+      "pattern": "func parseNestedJsonKind(parser: JsonParser, isObject: Bool): JsonValue {"
+    },
+    {
+      "model": "dom_array_separator",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 381,
+      "symbol": "parseJsonArray",
+      "pattern": "func parseJsonArray(parser: JsonParser): JsonArray {"
+    },
+    {
+      "model": "dom_object_separator",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 345,
+      "symbol": "parseJsonObject",
+      "pattern": "func parseJsonObject(parser: JsonParser): JsonObject {"
+    },
+    {
+      "model": "dom_literal_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 406,
+      "symbol": "parseJsonNull",
+      "pattern": "func parseJsonNull(parser: JsonParser): JsonNull {"
+    },
+    {
+      "model": "dom_literal_true",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 433,
+      "symbol": "parseJsonTrue",
+      "pattern": "func parseJsonTrue(parser: JsonParser): JsonBool {"
+    },
+    {
+      "model": "dom_literal_false",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 460,
+      "symbol": "parseJsonFalse",
+      "pattern": "func parseJsonFalse(parser: JsonParser): JsonBool {"
+    },
+    {
+      "model": "dom_minus",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 603,
+      "symbol": "parseSign",
+      "pattern": "func parseSign(parser: JsonParser): Unit {"
+    },
+    {
+      "model": "dom_integer_zero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 644,
+      "symbol": "parseInteger",
+      "pattern": "func parseInteger(parser: JsonParser, isNumber: (Byte) -> Bool): Unit {"
+    },
+    {
+      "model": "dom_digit_run",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 699,
+      "symbol": "parseDigit",
+      "pattern": "func parseDigit(parser: JsonParser): Bool {"
+    },
+    {
+      "model": "dom_fraction",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 664,
+      "symbol": "parseDecimal",
+      "pattern": "func parseDecimal(parser: JsonParser, numSystem: NumberSystem): Bool {"
+    },
+    {
+      "model": "dom_exponent",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 679,
+      "symbol": "parseExponent",
+      "pattern": "func parseExponent(parser: JsonParser, numSystem: NumberSystem): Bool {"
+    },
+    {
+      "model": "dom_leading_zero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 492,
+      "symbol": "tryParseJsonIntFast",
+      "pattern": "func tryParseJsonIntFast(parser: JsonParser): (Bool, Int64) {"
+    },
+    {
+      "model": "local_read_guard",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 850,
+      "symbol": "requireCurrentByte",
+      "pattern": "exclave func requireCurrentByte(parser: JsonParser @local!): Byte {"
+    },
+    {
+      "model": "local_whitespace",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 858,
+      "symbol": "skipWhiteSpace",
+      "pattern": "exclave func skipWhiteSpace(parser: JsonParser @local!): Unit {"
+    },
+    {
+      "model": "local_trailing",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 892,
+      "symbol": "parseString",
+      "pattern": "func parseString(str: String @local!): JsonValue @local! {"
+    },
+    {
+      "model": "local_dispatch",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 918,
+      "symbol": "parseJson",
+      "pattern": "exclave func parseJson(parser: JsonParser @local!): JsonValue @local! {"
+    },
+    {
+      "model": "local_nest_rank",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 934,
+      "symbol": "parseNestedJsonKind",
+      "pattern": "exclave func parseNestedJsonKind(parser: JsonParser @local!, isObject: Bool): JsonValue @local! {"
+    },
+    {
+      "model": "local_nested_finally",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 934,
+      "symbol": "parseNestedJsonKind",
+      "pattern": "exclave func parseNestedJsonKind(parser: JsonParser @local!, isObject: Bool): JsonValue @local! {"
+    },
+    {
+      "model": "local_array_separator",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 980,
+      "symbol": "parseJsonArray",
+      "pattern": "exclave func parseJsonArray(parser: JsonParser @local!): JsonArray @local! {"
+    },
+    {
+      "model": "local_object_separator",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 951,
+      "symbol": "parseJsonObject",
+      "pattern": "exclave func parseJsonObject(parser: JsonParser @local!): JsonObject @local! {"
+    },
+    {
+      "model": "local_literal_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1002,
+      "symbol": "parseJsonNull",
+      "pattern": "exclave func parseJsonNull(parser: JsonParser @local!): JsonNull @local! {"
+    },
+    {
+      "model": "local_literal_true",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1023,
+      "symbol": "parseJsonTrue",
+      "pattern": "exclave func parseJsonTrue(parser: JsonParser @local!): JsonBool @local! {"
+    },
+    {
+      "model": "local_literal_false",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1044,
+      "symbol": "parseJsonFalse",
+      "pattern": "exclave func parseJsonFalse(parser: JsonParser @local!): JsonBool @local! {"
+    },
+    {
+      "model": "local_minus",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1188,
+      "symbol": "parseSign",
+      "pattern": "exclave func parseSign(parser: JsonParser @local!): Unit {"
+    },
+    {
+      "model": "local_integer_zero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1219,
+      "symbol": "parseInteger",
+      "pattern": "exclave func parseInteger(parser: JsonParser @local!, isNumber: (Byte) -> Bool): Unit {"
+    },
+    {
+      "model": "local_digit_run",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1274,
+      "symbol": "parseDigit",
+      "pattern": "exclave func parseDigit(parser: JsonParser @local!): Bool {"
+    },
+    {
+      "model": "local_fraction",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1240,
+      "symbol": "parseDecimal",
+      "pattern": "exclave func parseDecimal(parser: JsonParser @local!, numSystem: NumberSystem): Bool {"
+    },
+    {
+      "model": "local_exponent",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1253,
+      "symbol": "parseExponent",
+      "pattern": "exclave func parseExponent(parser: JsonParser @local!, numSystem: NumberSystem): Bool {"
+    },
+    {
+      "model": "local_leading_zero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1069,
+      "symbol": "tryParseJsonIntFast",
+      "pattern": "exclave func tryParseJsonIntFast(parser: JsonParser @local!): (Bool, Int64) {"
+    },
+    {
+      "model": "json_radix_2",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 632,
+      "symbol": "checkNumberSystem",
+      "pattern": "func checkNumberSystem(numSystem: NumberSystem): (Byte) -> Bool {"
+    },
+    {
+      "model": "json_radix_8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 632,
+      "symbol": "checkNumberSystem",
+      "pattern": "func checkNumberSystem(numSystem: NumberSystem): (Byte) -> Bool {"
+    },
+    {
+      "model": "json_radix_10",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 632,
+      "symbol": "checkNumberSystem",
+      "pattern": "func checkNumberSystem(numSystem: NumberSystem): (Byte) -> Bool {"
+    },
+    {
+      "model": "json_radix_16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 632,
+      "symbol": "checkNumberSystem",
+      "pattern": "func checkNumberSystem(numSystem: NumberSystem): (Byte) -> Bool {"
+    },
+    {
+      "model": "json_signed_minimum",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 492,
+      "symbol": "tryParseJsonIntFast",
+      "pattern": "func tryParseJsonIntFast(parser: JsonParser): (Bool, Int64) {"
+    },
+    {
+      "model": "tape_swar_digits",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 184,
+      "symbol": "ScanDigits",
+      "pattern": "static inline int64_t ScanDigits(const uint8_t* data, int64_t pos, int64_t size, uint64_t* value, in"
+    },
+    {
+      "model": "tape_exponent_cap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 219,
+      "symbol": "ScanNumber",
+      "pattern": "static int64_t ScanNumber(const uint8_t* data, int64_t start, int64_t size, TapeNode* node)"
+    },
+    {
+      "model": "tape_no_suffix",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_frame_bound",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_kind_projection",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 48,
+      "symbol": "tapeKind",
+      "pattern": "func tapeKind(head: UInt64): UInt64 {"
+    },
+    {
+      "model": "tape_byte_offset",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 53,
+      "symbol": "tapeOffset",
+      "pattern": "func tapeOffset(head: UInt64): Int64 {"
+    },
+    {
+      "model": "tape_subtree_skip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 256,
+      "symbol": "JsonTapeValue.after",
+      "pattern": "private func after(at: Int64): Int64 {"
+    },
+    {
+      "model": "TapeElements_rank",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 414,
+      "symbol": "TapeElements.next",
+      "pattern": "public func next(): ?JsonTapeValue {"
+    },
+    {
+      "model": "TapeMembers_rank",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 436,
+      "symbol": "TapeMembers.next",
+      "pattern": "public func next(): ?(String, JsonTapeValue) {"
+    },
+    {
+      "model": "stream_dfa_plus",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1296,
+      "symbol": "JsonReader.readFloatToken",
+      "pattern": "private func readFloatToken(): Float64 {"
+    },
+    {
+      "model": "stream_dfa_zero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1296,
+      "symbol": "JsonReader.readFloatToken",
+      "pattern": "private func readFloatToken(): Float64 {"
+    },
+    {
+      "model": "stream_dfa_dot",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1296,
+      "symbol": "JsonReader.readFloatToken",
+      "pattern": "private func readFloatToken(): Float64 {"
+    },
+    {
+      "model": "stream_dfa_exp",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1296,
+      "symbol": "JsonReader.readFloatToken",
+      "pattern": "private func readFloatToken(): Float64 {"
+    },
+    {
+      "model": "stream_dfa_final",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1296,
+      "symbol": "JsonReader.readFloatToken",
+      "pattern": "private func readFloatToken(): Float64 {"
+    },
+    {
+      "model": "stream_exp_limit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1296,
+      "symbol": "JsonReader.readFloatToken",
+      "pattern": "private func readFloatToken(): Float64 {"
+    },
+    {
+      "model": "stream_int_sign",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1114,
+      "symbol": "JsonReader.readInt",
+      "pattern": "func readInt(): (Int64, Bool) {"
+    },
+    {
+      "model": "stream_accumulate_decimal",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1203,
+      "symbol": "JsonReader.readUIntDecimal",
+      "pattern": "private func readUIntDecimal(result!: UInt64 = 0): (UInt64, Bool) {"
+    },
+    {
+      "model": "stream_accumulate_binary",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1249,
+      "symbol": "JsonReader.readUIntRadix",
+      "pattern": "private func readUIntRadix(numSys: UInt64, multmin: UInt64): (UInt64, Bool) {"
+    },
+    {
+      "model": "stream_accumulate_octal",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1249,
+      "symbol": "JsonReader.readUIntRadix",
+      "pattern": "private func readUIntRadix(numSys: UInt64, multmin: UInt64): (UInt64, Bool) {"
+    },
+    {
+      "model": "stream_accumulate_hexadecimal",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1249,
+      "symbol": "JsonReader.readUIntRadix",
+      "pattern": "private func readUIntRadix(numSys: UInt64, multmin: UInt64): (UInt64, Bool) {"
+    },
+    {
+      "model": "stream_digit_class",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 395,
+      "symbol": "isDecimalDigit",
+      "pattern": "func isDecimalDigit(byte: Byte): Bool {"
+    },
+    {
+      "model": "stream_fit_Int8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 90,
+      "symbol": "Int8.fromJson",
+      "pattern": "public static func fromJson(r: JsonReader): Int8 {"
+    },
+    {
+      "model": "stream_fit_Int16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 80,
+      "symbol": "Int16.fromJson",
+      "pattern": "public static func fromJson(r: JsonReader): Int16 {"
+    },
+    {
+      "model": "stream_fit_Int32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 70,
+      "symbol": "Int32.fromJson",
+      "pattern": "public static func fromJson(r: JsonReader): Int32 {"
+    },
+    {
+      "model": "stream_fit_UInt8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 140,
+      "symbol": "UInt8.fromJson",
+      "pattern": "public static func fromJson(r: JsonReader): UInt8 {"
+    },
+    {
+      "model": "stream_fit_UInt16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 130,
+      "symbol": "UInt16.fromJson",
+      "pattern": "public static func fromJson(r: JsonReader): UInt16 {"
+    },
+    {
+      "model": "stream_fit_UInt32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_deserializable.cj",
+      "line": 120,
+      "symbol": "UInt32.fromJson",
+      "pattern": "public static func fromJson(r: JsonReader): UInt32 {"
+    },
+    {
+      "model": "stream_refill_copy",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 383,
+      "symbol": "JsonReader.fillInBuf",
+      "pattern": "private func fillInBuf(min: Int64) {"
+    },
+    {
+      "model": "stream_next_window",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 410,
+      "symbol": "JsonReader.readNext",
+      "pattern": "private func readNext(): Byte {"
+    },
+    {
+      "model": "stream_true",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1381,
+      "symbol": "JsonReader.readTrue",
+      "pattern": "func readTrue() {"
+    },
+    {
+      "model": "stream_false",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1393,
+      "symbol": "JsonReader.readFalse",
+      "pattern": "func readFalse() {"
+    },
+    {
+      "model": "stream_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1406,
+      "symbol": "JsonReader.readNull",
+      "pattern": "func readNull(): Unit {"
+    },
+    {
+      "model": "stream_peek_cache",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 150,
+      "symbol": "JsonReader.peek",
+      "pattern": "public func peek(): Option<JsonToken> {"
+    },
+    {
+      "model": "stream_delimiter_tags",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 882,
+      "symbol": "JsonReader.tagStackState",
+      "pattern": "func tagStackState(stackTag: Byte) {"
+    },
+    {
+      "model": "stream_close_segment",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 761,
+      "symbol": "JsonReader.consumeSegment",
+      "pattern": "private func consumeSegment(sb: ?StringBuffer, depth: Int64, end: Byte): Unit {"
+    },
+    {
+      "model": "stream_whitespace",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 523,
+      "symbol": "JsonReader.isJsonWhiteSpace",
+      "pattern": "private func isJsonWhiteSpace(b: Byte): Bool {"
+    },
+    {
+      "model": "stream_string_control",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 527,
+      "symbol": "JsonReader.checkJsonStringCharacter",
+      "pattern": "private func checkJsonStringCharacter(b: Byte): Unit {"
+    },
+    {
+      "model": "stream_stack_resize",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_token.cj",
+      "line": 85,
+      "symbol": "JsonStateStack.put",
+      "pattern": "func put(v: Int64) {"
+    },
+    {
+      "model": "stream_bulk_limit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1448,
+      "symbol": "StringBuffer.appendAll",
+      "pattern": "func appendAll(elements: Array<Byte>) {"
+    },
+    {
+      "model": "stream_scalar_limit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1463,
+      "symbol": "StringBuffer.append",
+      "pattern": "func append(element: Byte) {"
+    },
+    {
+      "model": "stream_string_grow",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1433,
+      "symbol": "StringBuffer.grow",
+      "pattern": "func grow(minCapacity: Int64): Unit {"
+    },
+    {
+      "model": "json_writer_value_enabled",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 180,
+      "symbol": "JsonWriter.beforeValue",
+      "pattern": "func beforeValue() {"
+    },
+    {
+      "model": "json_writer_value_step",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 180,
+      "symbol": "JsonWriter.beforeValue",
+      "pattern": "func beforeValue() {"
+    },
+    {
+      "model": "json_writer_name_enabled",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 161,
+      "symbol": "JsonWriter.beforeName",
+      "pattern": "func beforeName() {"
+    },
+    {
+      "model": "json_writer_end_array",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 120,
+      "symbol": "JsonWriter.endArray",
+      "pattern": "public func endArray(): Unit {"
+    },
+    {
+      "model": "json_writer_start_array",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 111,
+      "symbol": "JsonWriter.startArray",
+      "pattern": "public func startArray(): Unit {"
+    },
+    {
+      "model": "json_writer_end_object",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 143,
+      "symbol": "JsonWriter.endObject",
+      "pattern": "public func endObject(): Unit {"
+    },
+    {
+      "model": "json_writer_start_object",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 135,
+      "symbol": "JsonWriter.startObject",
+      "pattern": "public func startObject(): Unit {"
+    },
+    {
+      "model": "json_raw_fit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 50,
+      "symbol": "JsonWriter.jsonValue",
+      "pattern": "public func jsonValue(value: String): JsonWriter {"
+    },
+    {
+      "model": "stream_escape_fit_2",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/string_serialize.cj",
+      "line": 76,
+      "symbol": "writeEscapeAscii",
+      "pattern": "func writeEscapeAscii(w: JsonWriter, byte: Int64) {"
+    },
+    {
+      "model": "stream_escape_fit_6",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/string_serialize.cj",
+      "line": 76,
+      "symbol": "writeEscapeAscii",
+      "pattern": "func writeEscapeAscii(w: JsonWriter, byte: Int64) {"
+    },
+    {
+      "model": "json_indent_wrap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "line": 222,
+      "symbol": "JsonWriter.newlineWithIndent",
+      "pattern": "func newlineWithIndent(indentLevel: Int64): Unit {"
+    },
+    {
+      "model": "data_encode_Int8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 174,
+      "symbol": "Int8.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_Int8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 189,
+      "symbol": "Int8.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Int8 {"
+    },
+    {
+      "model": "data_encode_Int16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 140,
+      "symbol": "Int16.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_Int16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 155,
+      "symbol": "Int16.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Int16 {"
+    },
+    {
+      "model": "data_encode_Int32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 106,
+      "symbol": "Int32.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_Int32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 121,
+      "symbol": "Int32.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Int32 {"
+    },
+    {
+      "model": "data_encode_Int64",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 73,
+      "symbol": "Int64.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_Int64",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 87,
+      "symbol": "Int64.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Int64 {"
+    },
+    {
+      "model": "data_encode_UInt8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 312,
+      "symbol": "UInt8.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_UInt8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 327,
+      "symbol": "UInt8.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): UInt8 {"
+    },
+    {
+      "model": "data_encode_UInt16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 278,
+      "symbol": "UInt16.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_UInt16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 293,
+      "symbol": "UInt16.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): UInt16 {"
+    },
+    {
+      "model": "data_encode_UInt32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 244,
+      "symbol": "UInt32.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_UInt32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 259,
+      "symbol": "UInt32.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): UInt32 {"
+    },
+    {
+      "model": "data_encode_UInt64",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 210,
+      "symbol": "UInt64.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_decode_UInt64",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 225,
+      "symbol": "UInt64.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): UInt64 {"
+    },
+    {
+      "model": "data_symmetric_safe",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 32,
+      "symbol": "checkSafeIntRange",
+      "pattern": "func checkSafeIntRange(value: Int64, maxSafeInt: Int64, typeName: String): Unit {"
+    },
+    {
+      "model": "data_float_16",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 434,
+      "symbol": "Float16.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Float16 {"
+    },
+    {
+      "model": "data_float_32",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 397,
+      "symbol": "Float32.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Float32 {"
+    },
+    {
+      "model": "data_float_64",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 360,
+      "symbol": "Float64.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Float64 {"
+    },
+    {
+      "model": "data_rune",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 538,
+      "symbol": "Rune.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Rune {"
+    },
+    {
+      "model": "data_null_depth",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 562,
+      "symbol": "Option.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_null_unwrap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 581,
+      "symbol": "Option.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Option<T> {"
+    },
+    {
+      "model": "data_field_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 472,
+      "symbol": "field",
+      "pattern": "public func field<T>(name: String, data: T): Field where T <: Serializable<T> {"
+    },
+    {
+      "model": "data_add_routing",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 353,
+      "symbol": "DataModelStruct.add",
+      "pattern": "public func add(fie: Field): DataModelStruct {"
+    },
+    {
+      "model": "data_linear_update",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 353,
+      "symbol": "DataModelStruct.add",
+      "pattern": "public func add(fie: Field): DataModelStruct {"
+    },
+    {
+      "model": "data_get_routing",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 380,
+      "symbol": "DataModelStruct.get",
+      "pattern": "public func get(key: String): DataModel {"
+    },
+    {
+      "model": "data_first_field",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 380,
+      "symbol": "DataModelStruct.get",
+      "pattern": "public func get(key: String): DataModel {"
+    },
+    {
+      "model": "data_build_first",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 279,
+      "symbol": "DataModelStruct.buildIndex",
+      "pattern": "private func buildIndex(): HashMap<String, Int64> {"
+    },
+    {
+      "model": "data_cache_refresh",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 295,
+      "symbol": "DataModelStruct.getOrBuildIndex",
+      "pattern": "private func getOrBuildIndex(): HashMap<String, Int64> {"
+    },
+    {
+      "model": "data_exposed_replace",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 273,
+      "symbol": "DataModelStruct.getFields",
+      "pattern": "public func getFields(): ArrayList<Field> {"
+    },
+    {
+      "model": "data_indexed_readback",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 304,
+      "symbol": "DataModelStruct.addIndexed",
+      "pattern": "private func addIndexed(fie: Field, key: String): DataModelStruct {"
+    },
+    {
+      "model": "data_index_repair",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 329,
+      "symbol": "DataModelStruct.getIndexed",
+      "pattern": "private func getIndexed(key: String): DataModel {"
+    },
+    {
+      "model": "data_sequence_prefix",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "line": 454,
+      "symbol": "createDataModelSeq",
+      "pattern": "func createDataModelSeq<T>(list: Collection<T>): DataModelSeq where T <: Serializable<T> {"
+    },
+    {
+      "model": "data_array_restore",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 619,
+      "symbol": "Array.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Array<T> {"
+    },
+    {
+      "model": "data_arraylist_restore",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 658,
+      "symbol": "ArrayList.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): ArrayList<T> {"
+    },
+    {
+      "model": "data_set_union",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 696,
+      "symbol": "HashSet.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): HashSet<T> {"
+    },
+    {
+      "model": "data_map_key_domain",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 723,
+      "symbol": "HashMap.serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "data_map_order",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 744,
+      "symbol": "HashMap.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): HashMap<K, V> {"
+    },
+    {
+      "model": "data_map_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "line": 744,
+      "symbol": "HashMap.deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): HashMap<K, V> {"
+    },
+    {
+      "model": "text_writer_value_enabled",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 218,
+      "symbol": "TextLogWriter.beforeValue",
+      "pattern": "func beforeValue(): Unit {"
+    },
+    {
+      "model": "text_writer_value_step",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 218,
+      "symbol": "TextLogWriter.beforeValue",
+      "pattern": "func beforeValue(): Unit {"
+    },
+    {
+      "model": "text_writer_name_enabled",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 202,
+      "symbol": "TextLogWriter.beforeName",
+      "pattern": "func beforeName(): Unit {"
+    },
+    {
+      "model": "text_writer_end_array",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 179,
+      "symbol": "TextLogWriter.endArray",
+      "pattern": "public func endArray(): Unit {"
+    },
+    {
+      "model": "text_writer_start_array",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 174,
+      "symbol": "TextLogWriter.startArray",
+      "pattern": "public func startArray(): Unit {"
+    },
+    {
+      "model": "text_writer_end_object",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 191,
+      "symbol": "TextLogWriter.endObject",
+      "pattern": "public func endObject(): Unit {"
+    },
+    {
+      "model": "text_writer_start_object",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 186,
+      "symbol": "TextLogWriter.startObject",
+      "pattern": "public func startObject(): Unit {"
+    },
+    {
+      "model": "log_threshold",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 40,
+      "symbol": "Logger.enabled",
+      "pattern": "public func enabled(level: LogLevel): Bool {"
+    },
+    {
+      "model": "log_order",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/log_level.cj",
+      "line": 63,
+      "symbol": "LogLevel.compare",
+      "pattern": "public func compare(rhs: LogLevel): Ordering {"
+    },
+    {
+      "model": "log_lazy_trace",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 89,
+      "symbol": "Logger.trace",
+      "pattern": "public func trace(message: () -> String, attrs: Array<Attr>): Unit {"
+    },
+    {
+      "model": "log_lazy_debug",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 83,
+      "symbol": "Logger.debug",
+      "pattern": "public func debug(message: () -> String, attrs: Array<Attr>): Unit {"
+    },
+    {
+      "model": "log_lazy_info",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 77,
+      "symbol": "Logger.info",
+      "pattern": "public func info(message: () -> String, attrs: Array<Attr>): Unit {"
+    },
+    {
+      "model": "log_lazy_warn",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 71,
+      "symbol": "Logger.warn",
+      "pattern": "public func warn(message: () -> String, attrs: Array<Attr>): Unit {"
+    },
+    {
+      "model": "log_lazy_error",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 65,
+      "symbol": "Logger.error",
+      "pattern": "public func error(message: () -> String, attrs: Array<Attr>): Unit {"
+    },
+    {
+      "model": "log_lazy_fatal",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "line": 59,
+      "symbol": "Logger.fatal",
+      "pattern": "public func fatal(message: () -> String, attrs: Array<Attr>): Unit {"
+    },
+    {
+      "model": "logger_close_race",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/common_logger.cj",
+      "line": 74,
+      "symbol": "CommonLogger.log",
+      "pattern": "public func log(record: LogRecord): Unit {"
+    },
+    {
+      "model": "logger_once_flush",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/common_logger.cj",
+      "line": 102,
+      "symbol": "CommonLogger.close",
+      "pattern": "public func close(): Unit {"
+    },
+    {
+      "model": "logger_register_race",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger_holder.cj",
+      "line": 58,
+      "symbol": "LoggerHolder.withAttrs",
+      "pattern": "public func withAttrs(attrs: Array<Attr>): Logger {"
+    },
+    {
+      "model": "log_snapshot",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/log_record.cj",
+      "line": 52,
+      "symbol": "LogRecord.clone",
+      "pattern": "public func clone(): LogRecord {"
+    },
+    {
+      "model": "logger_field_order",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/common_logger.cj",
+      "line": 68,
+      "symbol": "CommonLogger.withAttrs",
+      "pattern": "public func withAttrs(attrs: Array<Attr>): CommonLogger {"
+    },
+    {
+      "model": "logger_timestamp_cache",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 54,
+      "symbol": "LogTimestamp.matches",
+      "pattern": "private func matches(t: DateTime): Bool {"
+    },
+    {
+      "model": "logger_fraction_digits",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 74,
+      "symbol": "LogTimestamp.writeText",
+      "pattern": "func writeText(w: TextLogWriter, t: DateTime): Unit {"
+    },
+    {
+      "model": "logger_escape_partition",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/str_ext.cj",
+      "line": 38,
+      "symbol": "quotedReplace",
+      "pattern": "func quotedReplace(w: OutputStream, s: String): Unit {"
+    },
+    {
+      "model": "logger_key_separator",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "line": 153,
+      "symbol": "TextLogWriter.writeKey",
+      "pattern": "public func writeKey(v: String): Unit {"
+    },
+    {
+      "model": "log_object_balance",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/log_value.cj",
+      "line": 18,
+      "symbol": "writeLogObject",
+      "pattern": "func writeLogObject<V>(w: LogWriter, values: Iterable<(String, V)>): Unit where V <: LogValue {"
+    }
+  ]
+}

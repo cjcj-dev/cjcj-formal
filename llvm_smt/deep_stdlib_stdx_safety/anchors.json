@@ -1,0 +1,3070 @@
+{
+  "suite": "deep_stdlib_stdx_safety",
+  "repo": "cangjie-stdx",
+  "anchors": [
+    {
+      "model": "mem_alpn_ServerAlpnProtosDataInit_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/alpn.c",
+      "line": 74,
+      "symbol": "ServerAlpnProtosDataInit",
+      "pattern": "static struct AlpnArg* ServerAlpnProtosDataInit(const unsigned char* protos, unsigned int protosLen)"
+    },
+    {
+      "model": "mem_alpn_ServerAlpnProtosDataInit_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/alpn.c",
+      "line": 74,
+      "symbol": "ServerAlpnProtosDataInit",
+      "pattern": "static struct AlpnArg* ServerAlpnProtosDataInit(const unsigned char* protos, unsigned int protosLen)"
+    },
+    {
+      "model": "mem_alpn_ServerAlpnProtosDataInit_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/alpn.c",
+      "line": 74,
+      "symbol": "ServerAlpnProtosDataInit",
+      "pattern": "static struct AlpnArg* ServerAlpnProtosDataInit(const unsigned char* protos, unsigned int protosLen)"
+    },
+    {
+      "model": "mem_ciphers_GetCipherSuite_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/ciphers.c",
+      "line": 34,
+      "symbol": "GetCipherSuite",
+      "pattern": "static const TlsCipherSuite* GetCipherSuite(const SSL_CIPHER* cipher, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_ciphers_GetCipherSuite_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/ciphers.c",
+      "line": 34,
+      "symbol": "GetCipherSuite",
+      "pattern": "static const TlsCipherSuite* GetCipherSuite(const SSL_CIPHER* cipher, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_ciphers_GetCipherSuite_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/ciphers.c",
+      "line": 34,
+      "symbol": "GetCipherSuite",
+      "pattern": "static const TlsCipherSuite* GetCipherSuite(const SSL_CIPHER* cipher, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_dhparam_LoadDHParam_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/dhparam.c",
+      "line": 15,
+      "symbol": "LoadDHParam",
+      "pattern": "static EVP_PKEY* LoadDHParam(const void* pem, size_t length, ExceptionData* exception, DynMsg* dynMs"
+    },
+    {
+      "model": "mem_dhparam_LoadDHParam_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/dhparam.c",
+      "line": 15,
+      "symbol": "LoadDHParam",
+      "pattern": "static EVP_PKEY* LoadDHParam(const void* pem, size_t length, ExceptionData* exception, DynMsg* dynMs"
+    },
+    {
+      "model": "mem_errors_HandleError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 106,
+      "symbol": "HandleError",
+      "pattern": "void HandleError(ExceptionData* exception, const char* fallback, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_errors_HandleError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 106,
+      "symbol": "HandleError",
+      "pattern": "void HandleError(ExceptionData* exception, const char* fallback, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_errors_HandleAlertError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 137,
+      "symbol": "HandleAlertError",
+      "pattern": "void HandleAlertError(ExceptionData* exception, const char* description, const char* type, DynMsg* d"
+    },
+    {
+      "model": "mem_errors_HandleAlertError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 137,
+      "symbol": "HandleAlertError",
+      "pattern": "void HandleAlertError(ExceptionData* exception, const char* description, const char* type, DynMsg* d"
+    },
+    {
+      "model": "mem_errors_FormatFailedAssertionError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 165,
+      "symbol": "FormatFailedAssertionError",
+      "pattern": "static void FormatFailedAssertionError(ExceptionData* exception, const char* description, DynMsg* dy"
+    },
+    {
+      "model": "mem_errors_FormatFailedAssertionError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 165,
+      "symbol": "FormatFailedAssertionError",
+      "pattern": "static void FormatFailedAssertionError(ExceptionData* exception, const char* description, DynMsg* dy"
+    },
+    {
+      "model": "mem_errors_FormatNullAssertionError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 193,
+      "symbol": "FormatNullAssertionError",
+      "pattern": "static void FormatNullAssertionError(ExceptionData* exception, const char* name, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_errors_FormatNullAssertionError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/errors.c",
+      "line": 193,
+      "symbol": "FormatNullAssertionError",
+      "pattern": "static void FormatNullAssertionError(ExceptionData* exception, const char* name, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_provider_KeylessEnsureEntryLocked_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider.c",
+      "line": 90,
+      "symbol": "KeylessEnsureEntryLocked",
+      "pattern": "static KeylessCallbackEntry* KeylessEnsureEntryLocked(KeylessProviderCtx* ctx, const char* keyId, Dy"
+    },
+    {
+      "model": "mem_provider_KeylessEnsureEntryLocked_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider.c",
+      "line": 90,
+      "symbol": "KeylessEnsureEntryLocked",
+      "pattern": "static KeylessCallbackEntry* KeylessEnsureEntryLocked(KeylessProviderCtx* ctx, const char* keyId, Dy"
+    },
+    {
+      "model": "mem_provider_KeylessEnsureEntryLocked_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider.c",
+      "line": 90,
+      "symbol": "KeylessEnsureEntryLocked",
+      "pattern": "static KeylessCallbackEntry* KeylessEnsureEntryLocked(KeylessProviderCtx* ctx, const char* keyId, Dy"
+    },
+    {
+      "model": "mem_provider_KeylessProviderNewctx_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider.c",
+      "line": 222,
+      "symbol": "KeylessProviderNewctx",
+      "pattern": "static void* KeylessProviderNewctx(OSSL_LIB_CTX* libctx, const OSSL_DISPATCH* in, const OSSL_CORE_HA"
+    },
+    {
+      "model": "mem_provider_KeylessProviderNewctx_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider.c",
+      "line": 222,
+      "symbol": "KeylessProviderNewctx",
+      "pattern": "static void* KeylessProviderNewctx(OSSL_LIB_CTX* libctx, const OSSL_DISPATCH* in, const OSSL_CORE_HA"
+    },
+    {
+      "model": "mem_provider_KeylessProviderNewctx_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider.c",
+      "line": 222,
+      "symbol": "KeylessProviderNewctx",
+      "pattern": "static void* KeylessProviderNewctx(OSSL_LIB_CTX* libctx, const OSSL_DISPATCH* in, const OSSL_CORE_HA"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcDecrypt_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 381,
+      "symbol": "KeylessAcDecrypt",
+      "pattern": "static int KeylessAcDecrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcDecrypt_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 381,
+      "symbol": "KeylessAcDecrypt",
+      "pattern": "static int KeylessAcDecrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcDecrypt_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 381,
+      "symbol": "KeylessAcDecrypt",
+      "pattern": "static int KeylessAcDecrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcEncrypt_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 619,
+      "symbol": "KeylessAcEncrypt",
+      "pattern": "static int KeylessAcEncrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcEncrypt_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 619,
+      "symbol": "KeylessAcEncrypt",
+      "pattern": "static int KeylessAcEncrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcEncrypt_heap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 619,
+      "symbol": "KeylessAcEncrypt",
+      "pattern": "static int KeylessAcEncrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_asymcipher_KeylessAcEncrypt_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 619,
+      "symbol": "KeylessAcEncrypt",
+      "pattern": "static int KeylessAcEncrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const un"
+    },
+    {
+      "model": "mem_provider_helper_GetCertSha256Hex_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_helper.c",
+      "line": 156,
+      "symbol": "GetCertSha256Hex",
+      "pattern": "__attribute__((visibility(\"hidden\"))) char* GetCertSha256Hex(const X509* crt)"
+    },
+    {
+      "model": "mem_provider_helper_GetCertSha256Hex_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_helper.c",
+      "line": 156,
+      "symbol": "GetCertSha256Hex",
+      "pattern": "__attribute__((visibility(\"hidden\"))) char* GetCertSha256Hex(const X509* crt)"
+    },
+    {
+      "model": "mem_provider_helper_CJ_TLS_GetCertId_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_helper.c",
+      "line": 172,
+      "symbol": "CJ_TLS_GetCertId",
+      "pattern": "extern char* CJ_TLS_GetCertId(const unsigned char* der, size_t len)"
+    },
+    {
+      "model": "mem_provider_helper_CJ_TLS_GetCertId_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_helper.c",
+      "line": 172,
+      "symbol": "CJ_TLS_GetCertId",
+      "pattern": "extern char* CJ_TLS_GetCertId(const unsigned char* der, size_t len)"
+    },
+    {
+      "model": "mem_provider_keymgt_KeylessImportRsa_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_keymgt.c",
+      "line": 103,
+      "symbol": "KeylessImportRsa",
+      "pattern": "static int KeylessImportRsa(KeylessKey* k, const OSSL_PARAM params[])"
+    },
+    {
+      "model": "mem_provider_keymgt_KeylessStrndup_heap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_keymgt.c",
+      "line": 169,
+      "symbol": "KeylessStrndup",
+      "pattern": "static char* KeylessStrndup(const char* s, size_t n)"
+    },
+    {
+      "model": "mem_provider_keymgt_KeylessStrndup_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_keymgt.c",
+      "line": 169,
+      "symbol": "KeylessStrndup",
+      "pattern": "static char* KeylessStrndup(const char* s, size_t n)"
+    },
+    {
+      "model": "mem_provider_signature_Mgf1_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 144,
+      "symbol": "Mgf1",
+      "pattern": "static int Mgf1(unsigned char* mask, size_t maskLen, const unsigned char* seed, size_t seedLen, cons"
+    },
+    {
+      "model": "mem_provider_signature_Mgf1_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 144,
+      "symbol": "Mgf1",
+      "pattern": "static int Mgf1(unsigned char* mask, size_t maskLen, const unsigned char* seed, size_t seedLen, cons"
+    },
+    {
+      "model": "mem_provider_signature_KeylessPssComputeDigest_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 236,
+      "symbol": "KeylessPssComputeDigest",
+      "pattern": "static int KeylessPssComputeDigest(const EVP_MD* hashMd, const unsigned char* mhash, size_t hashLen,"
+    },
+    {
+      "model": "mem_provider_signature_KeylessPssComputeDigest_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 236,
+      "symbol": "KeylessPssComputeDigest",
+      "pattern": "static int KeylessPssComputeDigest(const EVP_MD* hashMd, const unsigned char* mhash, size_t hashLen,"
+    },
+    {
+      "model": "mem_provider_signature_KeylessPssComputeDigest_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 236,
+      "symbol": "KeylessPssComputeDigest",
+      "pattern": "static int KeylessPssComputeDigest(const EVP_MD* hashMd, const unsigned char* mhash, size_t hashLen,"
+    },
+    {
+      "model": "mem_provider_signature_KeylessSigNewctx_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 572,
+      "symbol": "KeylessSigNewctx",
+      "pattern": "static void* KeylessSigNewctx(void* provctx, const char* propq)"
+    },
+    {
+      "model": "mem_provider_signature_KeylessRsaSign_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 962,
+      "symbol": "KeylessRsaSign",
+      "pattern": "static int KeylessRsaSign(KeylessSignCtx* c, KeylessRemoteSignCb cb, unsigned char* sig, size_t* sig"
+    },
+    {
+      "model": "mem_provider_signature_KeylessRsaSign_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 962,
+      "symbol": "KeylessRsaSign",
+      "pattern": "static int KeylessRsaSign(KeylessSignCtx* c, KeylessRemoteSignCb cb, unsigned char* sig, size_t* sig"
+    },
+    {
+      "model": "mem_sessions_CopySession_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/sessions.c",
+      "line": 24,
+      "symbol": "CopySession",
+      "pattern": "static SSL_SESSION* CopySession(SSL_SESSION* session, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_impl_CJ_TLS_DYN_CreateContext_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls-impl.c",
+      "line": 371,
+      "symbol": "CJ_TLS_DYN_CreateContext",
+      "pattern": "extern SSL_CTX* CJ_TLS_DYN_CreateContext(int server, void (*keylogCallback)(const SSL*, const char*)"
+    },
+    {
+      "model": "mem_tls_impl_CJ_TLS_DYN_CreateContext_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls-impl.c",
+      "line": 371,
+      "symbol": "CJ_TLS_DYN_CreateContext",
+      "pattern": "extern SSL_CTX* CJ_TLS_DYN_CreateContext(int server, void (*keylogCallback)(const SSL*, const char*)"
+    },
+    {
+      "model": "mem_tls_impl_CJ_TLS_DYN_CreateSsl_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls-impl.c",
+      "line": 450,
+      "symbol": "CJ_TLS_DYN_CreateSsl",
+      "pattern": "extern SSL* CJ_TLS_DYN_CreateSsl(SSL_CTX* ctx, int server, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_impl_CJ_TLS_DYN_CreateSsl_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls-impl.c",
+      "line": 450,
+      "symbol": "CJ_TLS_DYN_CreateSsl",
+      "pattern": "extern SSL* CJ_TLS_DYN_CreateSsl(SSL_CTX* ctx, int server, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_bio_BioCreate_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_bio.c",
+      "line": 27,
+      "symbol": "BioCreate",
+      "pattern": "static int BioCreate(BIO* bio)"
+    },
+    {
+      "model": "mem_tls_bio_BioCreate_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_bio.c",
+      "line": 27,
+      "symbol": "BioCreate",
+      "pattern": "static int BioCreate(BIO* bio)"
+    },
+    {
+      "model": "mem_tls_bio_CreateMethod_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_bio.c",
+      "line": 193,
+      "symbol": "CreateMethod",
+      "pattern": "static BIO_METHOD* CreateMethod(ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_bio_CreateMethod_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_bio.c",
+      "line": 193,
+      "symbol": "CreateMethod",
+      "pattern": "static BIO_METHOD* CreateMethod(ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_InitBioWithPem_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 46,
+      "symbol": "InitBioWithPem",
+      "pattern": "BIO* InitBioWithPem(const void* pem, size_t length, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_LoadCert_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 71,
+      "symbol": "LoadCert",
+      "pattern": "static X509* LoadCert(const void* pem, size_t length, const char* password, ExceptionData* exception"
+    },
+    {
+      "model": "mem_tls_keys_certs_LoadCert_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 71,
+      "symbol": "LoadCert",
+      "pattern": "static X509* LoadCert(const void* pem, size_t length, const char* password, ExceptionData* exception"
+    },
+    {
+      "model": "mem_tls_keys_certs_IsEncryptedPkcs8Key_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 130,
+      "symbol": "IsEncryptedPkcs8Key",
+      "pattern": "static bool IsEncryptedPkcs8Key(const void* keyBody, size_t length, ExceptionData* exception, DynMsg"
+    },
+    {
+      "model": "mem_tls_keys_certs_IsEncryptedPkcs8Key_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 130,
+      "symbol": "IsEncryptedPkcs8Key",
+      "pattern": "static bool IsEncryptedPkcs8Key(const void* keyBody, size_t length, ExceptionData* exception, DynMsg"
+    },
+    {
+      "model": "mem_tls_keys_certs_KeylessFromRsaPubkey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 263,
+      "symbol": "KeylessFromRsaPubkey",
+      "pattern": "static EVP_PKEY* KeylessFromRsaPubkey(EVP_PKEY* pub, const char* keyId, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_KeylessFromRsaPubkey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 263,
+      "symbol": "KeylessFromRsaPubkey",
+      "pattern": "static EVP_PKEY* KeylessFromRsaPubkey(EVP_PKEY* pub, const char* keyId, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_KeylessFromEcPubkey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 308,
+      "symbol": "KeylessFromEcPubkey",
+      "pattern": "static EVP_PKEY* KeylessFromEcPubkey(EVP_PKEY* pub, const char* keyId, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_KeylessFromEcPubkey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 308,
+      "symbol": "KeylessFromEcPubkey",
+      "pattern": "static EVP_PKEY* KeylessFromEcPubkey(EVP_PKEY* pub, const char* keyId, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_CJ_TLS_DYN_SetKeylessPrivateKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 428,
+      "symbol": "CJ_TLS_DYN_SetKeylessPrivateKey",
+      "pattern": "extern int CJ_TLS_DYN_SetKeylessPrivateKey(SSL_CTX* ctx, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_tls_keys_certs_CJ_TLS_DYN_SetKeylessPrivateKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "line": 428,
+      "symbol": "CJ_TLS_DYN_SetKeylessPrivateKey",
+      "pattern": "extern int CJ_TLS_DYN_SetKeylessPrivateKey(SSL_CTX* ctx, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_crypto_wasm_DYN_EVP_CIPHER_CTX_new_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/native/crypto_wasm.c",
+      "line": 851,
+      "symbol": "DYN_EVP_CIPHER_CTX_new",
+      "pattern": "void* DYN_EVP_CIPHER_CTX_new(DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_compat_X509DescribePrivateKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/compat.c",
+      "line": 58,
+      "symbol": "X509DescribePrivateKey",
+      "pattern": "const char* X509DescribePrivateKey(EVP_PKEY* key, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_compat_X509DescribePrivateKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/compat.c",
+      "line": 58,
+      "symbol": "X509DescribePrivateKey",
+      "pattern": "const char* X509DescribePrivateKey(EVP_PKEY* key, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_crypto_errors_X509HandleError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/crypto_errors.c",
+      "line": 117,
+      "symbol": "X509HandleError",
+      "pattern": "void X509HandleError(ExceptionData* exception, const char* fallback, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_crypto_errors_X509HandleError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/crypto_errors.c",
+      "line": 117,
+      "symbol": "X509HandleError",
+      "pattern": "void X509HandleError(ExceptionData* exception, const char* fallback, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_crypto_errors_FormatFailedAssertionError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/crypto_errors.c",
+      "line": 156,
+      "symbol": "FormatFailedAssertionError",
+      "pattern": "static void FormatFailedAssertionError(ExceptionData* exception, const char* description, DynMsg* dy"
+    },
+    {
+      "model": "mem_crypto_errors_FormatFailedAssertionError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/crypto_errors.c",
+      "line": 156,
+      "symbol": "FormatFailedAssertionError",
+      "pattern": "static void FormatFailedAssertionError(ExceptionData* exception, const char* description, DynMsg* dy"
+    },
+    {
+      "model": "mem_crypto_errors_X509FormatNullAssertionError_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/crypto_errors.c",
+      "line": 180,
+      "symbol": "X509FormatNullAssertionError",
+      "pattern": "static void X509FormatNullAssertionError(ExceptionData* exception, const char* name, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_crypto_errors_X509FormatNullAssertionError_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/crypto_errors.c",
+      "line": 180,
+      "symbol": "X509FormatNullAssertionError",
+      "pattern": "static void X509FormatNullAssertionError(ExceptionData* exception, const char* name, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_keys_DYN_CJ_KEYS_OAEPSetting_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 27,
+      "symbol": "DYN_CJ_KEYS_OAEPSetting",
+      "pattern": "extern int32_t DYN_CJ_KEYS_OAEPSetting("
+    },
+    {
+      "model": "mem_keys_DYN_CJ_KEYS_OAEPSetting_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 27,
+      "symbol": "DYN_CJ_KEYS_OAEPSetting",
+      "pattern": "extern int32_t DYN_CJ_KEYS_OAEPSetting("
+    },
+    {
+      "model": "mem_keys_DYN_CJ_KEYS_OAEPSetting_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 27,
+      "symbol": "DYN_CJ_KEYS_OAEPSetting",
+      "pattern": "extern int32_t DYN_CJ_KEYS_OAEPSetting("
+    },
+    {
+      "model": "mem_keys_InitBioWithPem_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 86,
+      "symbol": "InitBioWithPem",
+      "pattern": "static BIO* InitBioWithPem(const void* pem, size_t length, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_keys_InitBioWithPem_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 86,
+      "symbol": "InitBioWithPem",
+      "pattern": "static BIO* InitBioWithPem(const void* pem, size_t length, ExceptionData* exception, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_keys_DecryptKeyImpl_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 111,
+      "symbol": "DecryptKeyImpl",
+      "pattern": "static int DecryptKeyImpl(const void* keyBody, size_t keyLength, const EVP_CIPHER* cipher,"
+    },
+    {
+      "model": "mem_keys_DecryptKeyImpl_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 111,
+      "symbol": "DecryptKeyImpl",
+      "pattern": "static int DecryptKeyImpl(const void* keyBody, size_t keyLength, const EVP_CIPHER* cipher,"
+    },
+    {
+      "model": "mem_keys_DecodePrivateKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 160,
+      "symbol": "DecodePrivateKey",
+      "pattern": "static EVP_PKEY* DecodePrivateKey(const void* keyBody, long keySize, ExceptionData* exception, DynMs"
+    },
+    {
+      "model": "mem_keys_DecodePrivateKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 160,
+      "symbol": "DecodePrivateKey",
+      "pattern": "static EVP_PKEY* DecodePrivateKey(const void* keyBody, long keySize, ExceptionData* exception, DynMs"
+    },
+    {
+      "model": "mem_keys_DecryptKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 182,
+      "symbol": "DecryptKey",
+      "pattern": "static EVP_PKEY* DecryptKey("
+    },
+    {
+      "model": "mem_keys_DecryptKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 182,
+      "symbol": "DecryptKey",
+      "pattern": "static EVP_PKEY* DecryptKey("
+    },
+    {
+      "model": "mem_keys_LoadEncryptedKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 250,
+      "symbol": "LoadEncryptedKey",
+      "pattern": "static EVP_PKEY* LoadEncryptedKey("
+    },
+    {
+      "model": "mem_keys_LoadEncryptedKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 250,
+      "symbol": "LoadEncryptedKey",
+      "pattern": "static EVP_PKEY* LoadEncryptedKey("
+    },
+    {
+      "model": "mem_keys_IsEncryptedPkcs8Key_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 321,
+      "symbol": "IsEncryptedPkcs8Key",
+      "pattern": "static bool IsEncryptedPkcs8Key(const void* keyBody, size_t length, ExceptionData* exception, DynMsg"
+    },
+    {
+      "model": "mem_keys_IsEncryptedPkcs8Key_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 321,
+      "symbol": "IsEncryptedPkcs8Key",
+      "pattern": "static bool IsEncryptedPkcs8Key(const void* keyBody, size_t length, ExceptionData* exception, DynMsg"
+    },
+    {
+      "model": "mem_keys_EncryptPrivateKeyImpl_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 358,
+      "symbol": "EncryptPrivateKeyImpl",
+      "pattern": "static int32_t EncryptPrivateKeyImpl(EVP_PKEY* key, const char* password, char** resultBody, size_t*"
+    },
+    {
+      "model": "mem_keys_EncryptPrivateKeyImpl_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 358,
+      "symbol": "EncryptPrivateKeyImpl",
+      "pattern": "static int32_t EncryptPrivateKeyImpl(EVP_PKEY* key, const char* password, char** resultBody, size_t*"
+    },
+    {
+      "model": "mem_keys_WipePrivateKeyData_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 445,
+      "symbol": "WipePrivateKeyData",
+      "pattern": "static void WipePrivateKeyData(EVP_PKEY* key, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_keys_WipePrivateKeyData_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 445,
+      "symbol": "WipePrivateKeyData",
+      "pattern": "static void WipePrivateKeyData(EVP_PKEY* key, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_keys_CJX509DecryptPrivateKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 589,
+      "symbol": "CJX509DecryptPrivateKey",
+      "pattern": "extern int32_t CJX509DecryptPrivateKey(const void* keyBody, size_t length, char** resultBody, size_t"
+    },
+    {
+      "model": "mem_keys_CJX509DecryptPrivateKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 589,
+      "symbol": "CJX509DecryptPrivateKey",
+      "pattern": "extern int32_t CJX509DecryptPrivateKey(const void* keyBody, size_t length, char** resultBody, size_t"
+    },
+    {
+      "model": "mem_keys_CJX509DescribePublicKey_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 673,
+      "symbol": "CJX509DescribePublicKey",
+      "pattern": "extern int CJX509DescribePublicKey(const void* keyBody, size_t length, ExceptionData* exception, Dyn"
+    },
+    {
+      "model": "mem_keys_CJX509DescribePublicKey_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 673,
+      "symbol": "CJX509DescribePublicKey",
+      "pattern": "extern int CJX509DescribePublicKey(const void* keyBody, size_t length, ExceptionData* exception, Dyn"
+    },
+    {
+      "model": "mem_keys_CJX509DescribeDHParameters_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 706,
+      "symbol": "CJX509DescribeDHParameters",
+      "pattern": "extern int CJX509DescribeDHParameters(const void* keyBody, size_t length, ExceptionData* exception, "
+    },
+    {
+      "model": "mem_keys_CJX509DescribeDHParameters_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 706,
+      "symbol": "CJX509DescribeDHParameters",
+      "pattern": "extern int CJX509DescribeDHParameters(const void* keyBody, size_t length, ExceptionData* exception, "
+    },
+    {
+      "model": "mem_der_cert_DataClone_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 44,
+      "symbol": "DataClone",
+      "pattern": "static void* DataClone(const uint8_t* source, size_t size)"
+    },
+    {
+      "model": "mem_der_cert_DataClone_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 44,
+      "symbol": "DataClone",
+      "pattern": "static void* DataClone(const uint8_t* source, size_t size)"
+    },
+    {
+      "model": "mem_der_cert_AddExt_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 60,
+      "symbol": "AddExt",
+      "pattern": "static int AddExt(X509* cert, int type, const char* value, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_AddExt_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 60,
+      "symbol": "AddExt",
+      "pattern": "static int AddExt(X509* cert, int type, const char* value, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJCreateCert_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 83,
+      "symbol": "DYN_CJCreateCert",
+      "pattern": "extern void* DYN_CJCreateCert(void* pubKey, void* priKey, void* issuer, void* subject, void* digest,"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetPubKeyPtr_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 187,
+      "symbol": "DYN_CJGetPubKeyPtr",
+      "pattern": "extern void* DYN_CJGetPubKeyPtr(const unsigned char** data, long length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetPubKeyPtr_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 187,
+      "symbol": "DYN_CJGetPubKeyPtr",
+      "pattern": "extern void* DYN_CJGetPubKeyPtr(const unsigned char** data, long length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetPriKeyPtr_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 198,
+      "symbol": "DYN_CJGetPriKeyPtr",
+      "pattern": "extern void* DYN_CJGetPriKeyPtr(const unsigned char** data, long length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetPriKeyPtr_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 198,
+      "symbol": "DYN_CJGetPriKeyPtr",
+      "pattern": "extern void* DYN_CJGetPriKeyPtr(const unsigned char** data, long length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_GetX509ExtensionByNameType_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 333,
+      "symbol": "GetX509ExtensionByNameType",
+      "pattern": "static void GetX509ExtensionByNameType("
+    },
+    {
+      "model": "mem_der_cert_GetX509ExtensionByNameType_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 333,
+      "symbol": "GetX509ExtensionByNameType",
+      "pattern": "static void GetX509ExtensionByNameType("
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetX509KeyUsage_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 380,
+      "symbol": "DYN_CJGetX509KeyUsage",
+      "pattern": "extern uint16_t DYN_CJGetX509KeyUsage(const unsigned char* derBlob, size_t length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetX509KeyUsage_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 380,
+      "symbol": "DYN_CJGetX509KeyUsage",
+      "pattern": "extern uint16_t DYN_CJGetX509KeyUsage(const unsigned char* derBlob, size_t length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_StoreExtKeyUsageResult_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 447,
+      "symbol": "StoreExtKeyUsageResult",
+      "pattern": "static void StoreExtKeyUsageResult(EXTENDED_KEY_USAGE* extusage, struct UInt16Result* result, DynMsg"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetX509ExtKeyUsage_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 489,
+      "symbol": "DYN_CJGetX509ExtKeyUsage",
+      "pattern": "extern void DYN_CJGetX509ExtKeyUsage("
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetX509ExtKeyUsage_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 489,
+      "symbol": "DYN_CJGetX509ExtKeyUsage",
+      "pattern": "extern void DYN_CJGetX509ExtKeyUsage("
+    },
+    {
+      "model": "mem_der_cert_X509StoreRawCert_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 514,
+      "symbol": "X509StoreRawCert",
+      "pattern": "static int X509StoreRawCert(X509_STORE* chains, const unsigned char** raw, size_t size, DynMsg* dynM"
+    },
+    {
+      "model": "mem_der_cert_X509StoreRawCert_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 514,
+      "symbol": "X509StoreRawCert",
+      "pattern": "static int X509StoreRawCert(X509_STORE* chains, const unsigned char** raw, size_t size, DynMsg* dynM"
+    },
+    {
+      "model": "mem_der_cert_GetX509ReqExtensionByNameType_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 639,
+      "symbol": "GetX509ReqExtensionByNameType",
+      "pattern": "static void GetX509ReqExtensionByNameType("
+    },
+    {
+      "model": "mem_der_cert_GetX509ReqExtensionByNameType_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 639,
+      "symbol": "GetX509ReqExtensionByNameType",
+      "pattern": "static void GetX509ReqExtensionByNameType("
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetNamePtr_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 780,
+      "symbol": "DYN_CJGetNamePtr",
+      "pattern": "extern void* DYN_CJGetNamePtr(const unsigned char** data, long length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_der_cert_DYN_CJGetNamePtr_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "line": 780,
+      "symbol": "DYN_CJGetNamePtr",
+      "pattern": "extern void* DYN_CJGetNamePtr(const unsigned char** data, long length, DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_rootca_DYN_CJ_SystemRootCerts_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/rootca.c",
+      "line": 18,
+      "symbol": "DYN_CJ_SystemRootCerts",
+      "pattern": "extern const char* DYN_CJ_SystemRootCerts(DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_rootca_DYN_CJ_SystemRootCerts_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/rootca.c",
+      "line": 18,
+      "symbol": "DYN_CJ_SystemRootCerts",
+      "pattern": "extern const char* DYN_CJ_SystemRootCerts(DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_rootca_DYN_CJ_SystemRootCerts_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/rootca.c",
+      "line": 18,
+      "symbol": "DYN_CJ_SystemRootCerts",
+      "pattern": "extern const char* DYN_CJ_SystemRootCerts(DynMsg* dynMsg)"
+    },
+    {
+      "model": "mem_json_tape_CJ_JSON_TapeCreate_leak",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 63,
+      "symbol": "CJ_JSON_TapeCreate",
+      "pattern": "CjJsonTape* CJ_JSON_TapeCreate(int64_t size)"
+    },
+    {
+      "model": "mem_json_tape_CJ_JSON_TapeCreate_df",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 63,
+      "symbol": "CJ_JSON_TapeCreate",
+      "pattern": "CjJsonTape* CJ_JSON_TapeCreate(int64_t size)"
+    },
+    {
+      "model": "mem_json_tape_CJ_JSON_TapeCreate_null",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 63,
+      "symbol": "CJ_JSON_TapeCreate",
+      "pattern": "CjJsonTape* CJ_JSON_TapeCreate(int64_t size)"
+    },
+    {
+      "model": "mem_utils_copy_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/utils.cj",
+      "line": 170,
+      "symbol": "copy",
+      "pattern": "func copy(source!: CPointer<Byte>, destination!: Array<Byte>, count!: UIntNative) {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextBytes_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 87,
+      "symbol": "SecureRandom.nextBytes",
+      "pattern": "public func nextBytes(bytes: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextBits_shift",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 127,
+      "symbol": "SecureRandom.nextBits",
+      "pattern": "public func nextBits(bits: UInt64): UInt64 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextUInt8_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 251,
+      "symbol": "SecureRandom.nextUInt8",
+      "pattern": "public func nextUInt8(max: UInt8): UInt8 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextUInt16_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 270,
+      "symbol": "SecureRandom.nextUInt16",
+      "pattern": "public func nextUInt16(max: UInt16): UInt16 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextUInt32_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 289,
+      "symbol": "SecureRandom.nextUInt32",
+      "pattern": "public func nextUInt32(max: UInt32): UInt32 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextUInt64_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 308,
+      "symbol": "SecureRandom.nextUInt64",
+      "pattern": "public func nextUInt64(max: UInt64): UInt64 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextInt8_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 326,
+      "symbol": "SecureRandom.nextInt8",
+      "pattern": "public func nextInt8(max: Int8): Int8 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextInt16_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 345,
+      "symbol": "SecureRandom.nextInt16",
+      "pattern": "public func nextInt16(max: Int16): Int16 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextInt32_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 364,
+      "symbol": "SecureRandom.nextInt32",
+      "pattern": "public func nextInt32(max: Int32): Int32 {"
+    },
+    {
+      "model": "mem_secure_random_SecureRandom_nextInt64_div",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "line": 383,
+      "symbol": "SecureRandom.nextInt64",
+      "pattern": "public func nextInt64(max: Int64): Int64 {"
+    },
+    {
+      "model": "mem_sm4_SM4_init_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/sm4.cj",
+      "line": 77,
+      "symbol": "SM4.init",
+      "pattern": "public init("
+    },
+    {
+      "model": "mem_sm4_SM4_encryptArrayDirect_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/sm4.cj",
+      "line": 270,
+      "symbol": "SM4.encryptArrayDirect",
+      "pattern": "private func encryptArrayDirect(input: Array<Byte>, dst: Array<Byte>, knownDisjoint: Bool): Int64 {"
+    },
+    {
+      "model": "mem_sm4_SM4_decryptArrayDirect_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/sm4.cj",
+      "line": 394,
+      "symbol": "SM4.decryptArrayDirect",
+      "pattern": "private func decryptArrayDirect(input: Array<Byte>, dst: Array<Byte>, knownDisjoint: Bool): Int64 {"
+    },
+    {
+      "model": "mem_sm4_SM4_encrypt_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/sm4.cj",
+      "line": 507,
+      "symbol": "SM4.encrypt",
+      "pattern": "public func encrypt(input: InputStream, output: OutputStream): Unit {"
+    },
+    {
+      "model": "mem_sm4_SM4_decrypt_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/sm4.cj",
+      "line": 594,
+      "symbol": "SM4.decrypt",
+      "pattern": "public func decrypt(input: InputStream, output: OutputStream): Unit {"
+    },
+    {
+      "model": "mem_hmac_HMAC_equal_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/hmac.cj",
+      "line": 318,
+      "symbol": "HMAC.equal",
+      "pattern": "public static func equal(mac1: Array<Byte>, mac2: Array<Byte>): Bool {"
+    },
+    {
+      "model": "mem_hmac_hmacInitC_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/hmac.cj",
+      "line": 339,
+      "symbol": "hmacInitC",
+      "pattern": "func hmacInitC(ctx: CPointer<Unit>, key: Array<Byte>, len: Int32, algorithm: String): Unit {"
+    },
+    {
+      "model": "mem_hmac_hmacUpdateC_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/hmac.cj",
+      "line": 370,
+      "symbol": "hmacUpdateC",
+      "pattern": "func hmacUpdateC(ctx: CPointer<Unit>, data: Array<Byte>, len: UIntNative): Unit {"
+    },
+    {
+      "model": "mem_hmac_hmacFinalC_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/hmac.cj",
+      "line": 383,
+      "symbol": "hmacFinalC",
+      "pattern": "func hmacFinalC(ctx: CPointer<Unit>, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_md5_md5Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/md5.cj",
+      "line": 71,
+      "symbol": "md5Update",
+      "pattern": "func md5Update(c: MD5CTX, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_md5_md5Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/md5.cj",
+      "line": 87,
+      "symbol": "md5Final",
+      "pattern": "func md5Final(c: MD5CTX, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha1_sha1Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha1.cj",
+      "line": 71,
+      "symbol": "sha1Update",
+      "pattern": "func sha1Update(c: SHACTX, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha1_sha1Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha1.cj",
+      "line": 87,
+      "symbol": "sha1Final",
+      "pattern": "func sha1Final(c: SHACTX, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha224_sha224Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha224.cj",
+      "line": 71,
+      "symbol": "sha224Update",
+      "pattern": "func sha224Update(c: SHA224CTX, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha224_sha224Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha224.cj",
+      "line": 87,
+      "symbol": "sha224Final",
+      "pattern": "func sha224Final(c: SHA224CTX, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha256_sha256Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha256.cj",
+      "line": 71,
+      "symbol": "sha256Update",
+      "pattern": "func sha256Update(c: SHA256CTX, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha256_sha256Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha256.cj",
+      "line": 87,
+      "symbol": "sha256Final",
+      "pattern": "func sha256Final(c: SHA256CTX, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha384_sha384Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha384.cj",
+      "line": 71,
+      "symbol": "sha384Update",
+      "pattern": "func sha384Update(c: SHA384CTX, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha384_sha384Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha384.cj",
+      "line": 87,
+      "symbol": "sha384Final",
+      "pattern": "func sha384Final(c: SHA384CTX, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha512_sha512Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha512.cj",
+      "line": 71,
+      "symbol": "sha512Update",
+      "pattern": "func sha512Update(c: SHA512CTX, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sha512_sha512Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sha512.cj",
+      "line": 87,
+      "symbol": "sha512Final",
+      "pattern": "func sha512Final(c: SHA512CTX, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sm3_sm3Update_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sm3.cj",
+      "line": 101,
+      "symbol": "sm3Update",
+      "pattern": "func sm3Update(c: CPointer<Unit>, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_sm3_sm3Final_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/digest/sm3.cj",
+      "line": 117,
+      "symbol": "sm3Final",
+      "pattern": "func sm3Final(c: CPointer<Unit>, md: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_ecdsa_verify_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/ecdsa.cj",
+      "line": 255,
+      "symbol": "verify",
+      "pattern": "func verify(ctx: EVPKEYCTX, data: Array<Byte>, sig: Array<Byte>) {"
+    },
+    {
+      "model": "mem_keys_describeImpl_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/keys.cj",
+      "line": 34,
+      "symbol": "describeImpl",
+      "pattern": "protected unsafe func describeImpl("
+    },
+    {
+      "model": "mem_keys_GeneralPrivateKey_describeImpl_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/keys.cj",
+      "line": 388,
+      "symbol": "GeneralPrivateKey.describeImpl",
+      "pattern": "private static unsafe func describeImpl("
+    },
+    {
+      "model": "mem_rsa_verifyWithPadding_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/rsa.cj",
+      "line": 523,
+      "symbol": "verifyWithPadding",
+      "pattern": "func verifyWithPadding("
+    },
+    {
+      "model": "mem_sm2_verifySM2_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/sm2.cj",
+      "line": 416,
+      "symbol": "verifySM2",
+      "pattern": "func verifySM2(pkey: CPointer<UInt64>, data: Array<Byte>, sig: Array<Byte>, uid: Array<Byte>) {"
+    },
+    {
+      "model": "mem_sm2_setPkeyCtx_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/sm2.cj",
+      "line": 466,
+      "symbol": "setPkeyCtx",
+      "pattern": "func setPkeyCtx(ctx: CPointer<UInt64>, mdctx: CPointer<UInt64>, uid: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_der_parser_DerParser_parseDerLength_shift",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 117,
+      "symbol": "DerParser.parseDerLength",
+      "pattern": "mut func parseDerLength(): Int64 {"
+    },
+    {
+      "model": "mem_utils_runOnRawPtr_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/utils.cj",
+      "line": 58,
+      "symbol": "runOnRawPtr",
+      "pattern": "func runOnRawPtr<T, R>(data: Array<T>, action: (CPointer<T>, UIntNative) -> R): R where T <: CType {"
+    },
+    {
+      "model": "mem_buffered_conn_copyNative_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 286,
+      "symbol": "copyNative",
+      "pattern": "private unsafe func copyNative(dst: CPointer<Byte>, data: Array<Byte>): Unit {"
+    },
+    {
+      "model": "mem_cookie_isCookieValueValid_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie.cj",
+      "line": 232,
+      "symbol": "isCookieValueValid",
+      "pattern": "func isCookieValueValid(value: String): Bool {"
+    },
+    {
+      "model": "mem_cookie_isCookieDomainValid_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie.cj",
+      "line": 289,
+      "symbol": "isCookieDomainValid",
+      "pattern": "func isCookieDomainValid(domainStr: String): Bool {"
+    },
+    {
+      "model": "mem_cookie_jar_parseMaxAge_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "line": 789,
+      "symbol": "parseMaxAge",
+      "pattern": "func parseMaxAge(attributeValue: String): ?Int64 {"
+    },
+    {
+      "model": "mem_cookie_jar_parseCookieTimeToken_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "line": 848,
+      "symbol": "parseCookieTimeToken",
+      "pattern": "func parseCookieTimeToken(token: Array<Byte>): ?(Int64, Int64, Int64) {"
+    },
+    {
+      "model": "mem_cookie_jar_parseCookieDayToken_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "line": 878,
+      "symbol": "parseCookieDayToken",
+      "pattern": "func parseCookieDayToken(token: Array<Byte>): ?Int64 {"
+    },
+    {
+      "model": "mem_cookie_jar_parseCookieYearToken_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "line": 894,
+      "symbol": "parseCookieYearToken",
+      "pattern": "func parseCookieYearToken(token: Array<Byte>): ?Int64 {"
+    },
+    {
+      "model": "mem_cookie_jar_parseCookieMonthToken_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "line": 912,
+      "symbol": "parseCookieMonthToken",
+      "pattern": "func parseCookieMonthToken(token: Array<Byte>): ?Int64 {"
+    },
+    {
+      "model": "mem_cookie_jar_isIPAddress_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "line": 1067,
+      "symbol": "isIPAddress",
+      "pattern": "func isIPAddress(host: String): Bool {"
+    },
+    {
+      "model": "mem_http_client2_0_HttpClientEngine2_setActiveStreamWindow_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client2_0.cj",
+      "line": 1384,
+      "symbol": "HttpClientEngine2.setActiveStreamWindow",
+      "pattern": "private func setActiveStreamWindow(initialWindow: UInt32): Unit {"
+    },
+    {
+      "model": "mem_http_server1_1_HttpEngineConn1_parseUrl_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server1_1.cj",
+      "line": 957,
+      "symbol": "HttpEngineConn1.parseUrl",
+      "pattern": "func parseUrl(_requestTarget: String, method: String): URL {"
+    },
+    {
+      "model": "mem_http_server1_1_HttpEngineConn1_simpleOriginPath_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server1_1.cj",
+      "line": 1063,
+      "symbol": "HttpEngineConn1.simpleOriginPath",
+      "pattern": "private func simpleOriginPath(path: String): Bool {"
+    },
+    {
+      "model": "mem_message_utils_hasNoLeadingZeros_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/message_utils.cj",
+      "line": 207,
+      "symbol": "hasNoLeadingZeros",
+      "pattern": "private func hasNoLeadingZeros(s: String): Bool {"
+    },
+    {
+      "model": "mem_str_eqAsciiLowerRaw_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/str.cj",
+      "line": 114,
+      "symbol": "eqAsciiLowerRaw",
+      "pattern": "unsafe func eqAsciiLowerRaw(ptr: CPointer<Byte>, start: Int64, target: Array<Byte>): Bool {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_claimInitialHeaders_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 101,
+      "symbol": "ClientStream.claimInitialHeaders",
+      "pattern": "func claimInitialHeaders(): ClientInitialHeadersState {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_completeInitialHeaders_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 112,
+      "symbol": "ClientStream.completeInitialHeaders",
+      "pattern": "func completeInitialHeaders(): ClientInitialHeadersState {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_waitForInitialHeaders_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 125,
+      "symbol": "ClientStream.waitForInitialHeaders",
+      "pattern": "func waitForInitialHeaders(): Bool {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_rejectInitialHeadersOnGoaway_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 150,
+      "symbol": "ClientStream.rejectInitialHeadersOnGoaway",
+      "pattern": "func rejectInitialHeadersOnGoaway(): (ClientInitialHeadersState, Bool) {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_failInitialHeaders_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 169,
+      "symbol": "ClientStream.failInitialHeaders",
+      "pattern": "func failInitialHeaders(localAbort!: Bool): Unit {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_handlePeerReset_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 185,
+      "symbol": "ClientStream.handlePeerReset",
+      "pattern": "func handlePeerReset(errorCode: UInt32): Unit {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_markRequestBodyStarted_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 205,
+      "symbol": "ClientStream.markRequestBodyStarted",
+      "pattern": "func markRequestBodyStarted(): ClientRequestBodyAction {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_isGoawayRejected_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 219,
+      "symbol": "ClientStream.isGoawayRejected",
+      "pattern": "func isGoawayRejected(): Bool {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_isPeerReset_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 229,
+      "symbol": "ClientStream.isPeerReset",
+      "pattern": "func isPeerReset(): Bool {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_expireWriteTimeout_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 239,
+      "symbol": "ClientStream.expireWriteTimeout",
+      "pattern": "func expireWriteTimeout(error: HttpTimeoutException): Bool {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_completeRequestWrite_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 258,
+      "symbol": "ClientStream.completeRequestWrite",
+      "pattern": "func completeRequestWrite(): ?HttpTimeoutException {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_shouldStopRequestBody_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 276,
+      "symbol": "ClientStream.shouldStopRequestBody",
+      "pattern": "func shouldStopRequestBody(): Bool {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_blockForWindowUpdate_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 543,
+      "symbol": "ClientStream.blockForWindowUpdate",
+      "pattern": "private func blockForWindowUpdate(): Int64 {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_waitContinue_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 622,
+      "symbol": "ClientStream.waitContinue",
+      "pattern": "private func waitContinue() {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_notifyContinue_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 628,
+      "symbol": "ClientStream.notifyContinue",
+      "pattern": "private func notifyContinue() {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_onWindowUpdateRead_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 1047,
+      "symbol": "ClientStream.onWindowUpdateRead",
+      "pattern": "private func onWindowUpdateRead(frame: WindowUpdateFrame): Unit {"
+    },
+    {
+      "model": "mem_stream_client_ClientStream_closeConn_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 1103,
+      "symbol": "ClientStream.closeConn",
+      "pattern": "func closeConn() {"
+    },
+    {
+      "model": "mem_stream_server2_0_Stream_onWindowUpdateRead_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 328,
+      "symbol": "Stream.onWindowUpdateRead",
+      "pattern": "private func onWindowUpdateRead(frame: WindowUpdateFrame): Unit {"
+    },
+    {
+      "model": "mem_stream_server2_0_Stream_purgeStream_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 655,
+      "symbol": "Stream.purgeStream",
+      "pattern": "private func purgeStream(purge!: Bool = true, rstCount!: Bool = true): Unit {"
+    },
+    {
+      "model": "mem_stream_server2_0_HttpEngineConn2_waitIfWindowNegative_lock",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 1198,
+      "symbol": "HttpEngineConn2.waitIfWindowNegative",
+      "pattern": "private func waitIfWindowNegative(): Unit {"
+    },
+    {
+      "model": "mem_utils2_0_readUInt32_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 309,
+      "symbol": "readUInt32",
+      "pattern": "func readUInt32(src: Array<UInt8>): UInt32 {"
+    },
+    {
+      "model": "mem_utils2_0_readUInt16_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 328,
+      "symbol": "readUInt16",
+      "pattern": "func readUInt16(src: Array<UInt8>): UInt16 {"
+    },
+    {
+      "model": "mem_websocket_WebSocket_writeControlFrame_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/websocket.cj",
+      "line": 398,
+      "symbol": "WebSocket.writeControlFrame",
+      "pattern": "private func writeControlFrame(frameType: WebSocketFrameType, byteArray: Array<UInt8>): Unit {"
+    },
+    {
+      "model": "mem_websocket_generateAcceptValue_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/websocket.cj",
+      "line": 1122,
+      "symbol": "generateAcceptValue",
+      "pattern": "func generateAcceptValue(key: String): String {"
+    },
+    {
+      "model": "mem_alpn_setClientAlpnProtos_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/alpn.cj",
+      "line": 60,
+      "symbol": "setClientAlpnProtos",
+      "pattern": "func setClientAlpnProtos(clientCtx: CPointer<Ctx>, alpnList: Array<String>): Unit {"
+    },
+    {
+      "model": "mem_alpn_setServerAlpnProtos_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/alpn.cj",
+      "line": 81,
+      "symbol": "setServerAlpnProtos",
+      "pattern": "func setServerAlpnProtos(serverCtx: CPointer<Ctx>, alpnList: Array<String>): Unit {"
+    },
+    {
+      "model": "mem_cipher_suite_setCipherSuitesV1_2_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/cipher_suite.cj",
+      "line": 121,
+      "symbol": "setCipherSuitesV1_2",
+      "pattern": "func setCipherSuitesV1_2(ctx: CPointer<Ctx>, cipherSuites: Array<String>): Unit {"
+    },
+    {
+      "model": "mem_cipher_suite_setCipherSuitesV1_3_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/cipher_suite.cj",
+      "line": 144,
+      "symbol": "setCipherSuitesV1_3",
+      "pattern": "func setCipherSuitesV1_3(ctx: CPointer<Ctx>, cipherSuites: Array<String>): Unit {"
+    },
+    {
+      "model": "mem_handshake_TlsContext_setPrivateKeyImpl_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/handshake.cj",
+      "line": 195,
+      "symbol": "TlsContext.setPrivateKeyImpl",
+      "pattern": "private func setPrivateKeyImpl("
+    },
+    {
+      "model": "mem_handshake_TlsContext_withPemImpl_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/handshake.cj",
+      "line": 259,
+      "symbol": "TlsContext.withPemImpl",
+      "pattern": "private func withPemImpl<R>(entry: PemEntry, block: (CPointer<Unit>, UIntNative) -> R): R {"
+    },
+    {
+      "model": "mem_handshake_TlsContext_configureCustomCA_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/handshake.cj",
+      "line": 291,
+      "symbol": "TlsContext.configureCustomCA",
+      "pattern": "private func configureCustomCA("
+    },
+    {
+      "model": "mem_sessions_setServerSessionId_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/sessions.cj",
+      "line": 200,
+      "symbol": "setServerSessionId",
+      "pattern": "func setServerSessionId(serverCtx: CPointer<Ctx>, sessionId: String, stateful!: Bool = true): Unit {"
+    },
+    {
+      "model": "mem_stream_TlsRawSocket_tryReadImpl_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/stream.cj",
+      "line": 338,
+      "symbol": "TlsRawSocket.tryReadImpl",
+      "pattern": "private func tryReadImpl(dataBuffer: Array<Byte>): Int32 {"
+    },
+    {
+      "model": "mem_stream_TlsRawSocket_tryWriteImpl_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/stream.cj",
+      "line": 389,
+      "symbol": "TlsRawSocket.tryWriteImpl",
+      "pattern": "private func tryWriteImpl(dataBuffer: Array<Byte>): Int32 {"
+    },
+    {
+      "model": "mem_stream_TlsRawSocket_fill_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/stream.cj",
+      "line": 483,
+      "symbol": "TlsRawSocket.fill",
+      "pattern": "private func fill(): Unit {"
+    },
+    {
+      "model": "mem_tls_utils_stripTrailingDots_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 98,
+      "symbol": "stripTrailingDots",
+      "pattern": "func stripTrailingDots(name: String): String {"
+    },
+    {
+      "model": "mem_tls_utils_copy_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 178,
+      "symbol": "copy",
+      "pattern": "func copy(source!: CPointer<Byte>, destination!: Array<Byte>, count!: UIntNative) {"
+    },
+    {
+      "model": "mem_json_tape_scanTape_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 58,
+      "symbol": "scanTape",
+      "pattern": "func scanTape(tape: CPointer<Unit>, bytes: Array<Byte>): Bool {"
+    },
+    {
+      "model": "mem_json_tape_JsonTape_parse_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 184,
+      "symbol": "JsonTape.parse",
+      "pattern": "public static func parse(text: String): JsonTape {"
+    },
+    {
+      "model": "mem_native_scanJsonStringStopSwar_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 122,
+      "symbol": "scanJsonStringStopSwar",
+      "pattern": "private func scanJsonStringStopSwar(bytes: Array<Byte>, from: Int64, size: Int64): Int64 {"
+    },
+    {
+      "model": "mem_native_parseJsonNumberSlow_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 565,
+      "symbol": "parseJsonNumberSlow",
+      "pattern": "func parseJsonNumberSlow(parser: JsonParser): JsonValue {"
+    },
+    {
+      "model": "mem_json_reader_JsonReader_findStringStop_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 645,
+      "symbol": "JsonReader.findStringStop",
+      "pattern": "private static func findStringStop(buf: Array<Byte>, from: Int64, end: Int64): Int64 {"
+    },
+    {
+      "model": "mem_json_reader_JsonReader_findStructural_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 677,
+      "symbol": "JsonReader.findStructural",
+      "pattern": "private static func findStructural(buf: Array<Byte>, from: Int64, end: Int64): Int64 {"
+    },
+    {
+      "model": "mem_json_reader_JsonReader_readStringQuoted_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 1023,
+      "symbol": "JsonReader.readStringQuoted",
+      "pattern": "func readStringQuoted(): String {"
+    },
+    {
+      "model": "mem_json_serializable_Float64_toJson_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_serializable.cj",
+      "line": 103,
+      "symbol": "Float64.toJson",
+      "pattern": "public func toJson(w: JsonWriter): Unit {"
+    },
+    {
+      "model": "mem_write_buffer_cleanWordsEnd_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 51,
+      "symbol": "cleanWordsEnd",
+      "pattern": "func cleanWordsEnd(raw: Array<Byte>, htmlSafe: Bool): Int64 {"
+    },
+    {
+      "model": "mem_write_buffer_quotedJsonString_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 83,
+      "symbol": "quotedJsonString",
+      "pattern": "func quotedJsonString(value: String, htmlSafe: Bool): String {"
+    },
+    {
+      "model": "mem_write_buffer_WriteBuffer_appendQuoted_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 229,
+      "symbol": "WriteBuffer.appendQuoted",
+      "pattern": "func appendQuoted(str: String, htmlSafe!: Bool = true): WriteBuffer {"
+    },
+    {
+      "model": "mem_write_buffer_WriteBuffer_append_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 253,
+      "symbol": "WriteBuffer.append",
+      "pattern": "func append(fl: Float64): WriteBuffer {"
+    },
+    {
+      "model": "mem_write_buffer_WriteBuffer_appendEscape_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 304,
+      "symbol": "WriteBuffer.appendEscape",
+      "pattern": "func appendEscape(str: String, htmlSafe!: Bool = true) {"
+    },
+    {
+      "model": "mem_write_buffer_WriteBuffer_append_res_2",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 404,
+      "symbol": "WriteBuffer.append",
+      "pattern": "public exclave func append(this @local!, n: Int64): WriteBuffer @local! {"
+    },
+    {
+      "model": "mem_write_buffer_WriteBuffer_append_res_3",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 416,
+      "symbol": "WriteBuffer.append",
+      "pattern": "public exclave func append(this @local!, fl: Float64): WriteBuffer @local! {"
+    },
+    {
+      "model": "mem_write_buffer_WriteBuffer_appendEscapeOwned_res",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 481,
+      "symbol": "WriteBuffer.appendEscapeOwned",
+      "pattern": "private exclave func appendEscapeOwned(this @local!, materialised: String @local!, htmlSafe: Bool): "
+    },
+    {
+      "model": "mem_array_Array_step_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 1156,
+      "symbol": "Array.step",
+      "pattern": "public func step(count: Int64): Array<T> {"
+    },
+    {
+      "model": "mem_c_string_resource_CString_toString_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/c_string_resource.cj",
+      "line": 212,
+      "symbol": "CString.toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "mem_char_extension_Rune_utf8Size_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 111,
+      "symbol": "Rune.utf8Size",
+      "pattern": "public static func utf8Size(arr: Array<UInt8>, index: Int64): Int64 {"
+    },
+    {
+      "model": "mem_duration_tryU64Mul_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/duration.cj",
+      "line": 648,
+      "symbol": "tryU64Mul",
+      "pattern": "func tryU64Mul(left: UInt64, right: UInt64): ?UInt64 {"
+    },
+    {
+      "model": "mem_print_print_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/print.cj",
+      "line": 12,
+      "symbol": "print",
+      "pattern": "public func print(str: String, flush!: Bool = false): Unit {"
+    },
+    {
+      "model": "mem_print_print_res_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/print.cj",
+      "line": 25,
+      "symbol": "print",
+      "pattern": "public func print(str: String @local?, flush!: Bool = false): Unit {"
+    },
+    {
+      "model": "mem_print_println_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/print.cj",
+      "line": 42,
+      "symbol": "println",
+      "pattern": "public func println(str: String): Unit {"
+    },
+    {
+      "model": "mem_print_println_res_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/print.cj",
+      "line": 55,
+      "symbol": "println",
+      "pattern": "public func println(str: String @local?): Unit {"
+    },
+    {
+      "model": "mem_print_eprint_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/print.cj",
+      "line": 69,
+      "symbol": "eprint",
+      "pattern": "public func eprint(str: String, flush!: Bool = true): Unit {"
+    },
+    {
+      "model": "mem_print_eprintln_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/print.cj",
+      "line": 83,
+      "symbol": "eprintln",
+      "pattern": "public func eprintln(str: String): Unit {"
+    },
+    {
+      "model": "mem_reference_ReferenceQueue_enqueue_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 81,
+      "symbol": "ReferenceQueue.enqueue",
+      "pattern": "protected open func enqueue(reference: Reference): Bool {"
+    },
+    {
+      "model": "mem_reference_ReferenceQueue_poll_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 98,
+      "symbol": "ReferenceQueue.poll",
+      "pattern": "func poll(): Option<Reference> {"
+    },
+    {
+      "model": "mem_reference_ReferenceQueue_remove_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 119,
+      "symbol": "ReferenceQueue.remove",
+      "pattern": "func remove(timeout: Int64): Option<Reference> {"
+    },
+    {
+      "model": "mem_reference_ReferenceQueue_finishProducing_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 126,
+      "symbol": "ReferenceQueue.finishProducing",
+      "pattern": "func finishProducing(): Unit {"
+    },
+    {
+      "model": "mem_reference_ReferenceQueue_removeUntilFinished_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 134,
+      "symbol": "ReferenceQueue.removeUntilFinished",
+      "pattern": "func removeUntilFinished(): Option<Reference> {"
+    },
+    {
+      "model": "mem_reference_ReferenceQueue_remove_lock_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 149,
+      "symbol": "ReferenceQueue.remove",
+      "pattern": "func remove(): Reference {"
+    },
+    {
+      "model": "mem_reference_Finalizer_init_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 175,
+      "symbol": "Finalizer.init",
+      "pattern": "init(finalizee: Object) {"
+    },
+    {
+      "model": "mem_reference_Finalizer_runFinalizer_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/reference.cj",
+      "line": 187,
+      "symbol": "Finalizer.runFinalizer",
+      "pattern": "func runFinalizer(): Unit {"
+    },
+    {
+      "model": "mem_string_String_insertString_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1416,
+      "symbol": "String.insertString",
+      "pattern": "private func insertString(new: String): String {"
+    },
+    {
+      "model": "mem_string_String_padStart_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 2124,
+      "symbol": "String.padStart",
+      "pattern": "public func padStart(totalWidth: Int64, padding!: String = \" \"): String {"
+    },
+    {
+      "model": "mem_string_String_padStart_div_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 2167,
+      "symbol": "String.padStart",
+      "pattern": "public exclave func padStart(this @local!, totalWidth: Int64, padding!: String @local? = \" \"): Strin"
+    },
+    {
+      "model": "mem_string_String_padEnd_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 2203,
+      "symbol": "String.padEnd",
+      "pattern": "public func padEnd(totalWidth: Int64, padding!: String = \" \"): String {"
+    },
+    {
+      "model": "mem_string_String_padEnd_div_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 2238,
+      "symbol": "String.padEnd",
+      "pattern": "public exclave func padEnd(this @local!, totalWidth: Int64, padding!: String @local? = \" \"): String "
+    },
+    {
+      "model": "mem_string_String_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 2901,
+      "symbol": "String.*",
+      "pattern": "public operator const func *(count: Int64): String {"
+    },
+    {
+      "model": "mem_string_String_join_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3273,
+      "symbol": "String.join",
+      "pattern": "public static func join(strArray: Array<String>, delimiter!: String = String.empty): String {"
+    },
+    {
+      "model": "mem_string_swarProbeForward_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3974,
+      "symbol": "swarProbeForward",
+      "pattern": "func swarProbeForward("
+    },
+    {
+      "model": "mem_string_swarProbeBackward_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4012,
+      "symbol": "swarProbeBackward",
+      "pattern": "func swarProbeBackward("
+    },
+    {
+      "model": "mem_string_swarProbeForwardLocal_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4292,
+      "symbol": "swarProbeForwardLocal",
+      "pattern": "func swarProbeForwardLocal("
+    },
+    {
+      "model": "mem_string_builder_StringBuilder_append_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_builder.cj",
+      "line": 589,
+      "symbol": "StringBuilder.append",
+      "pattern": "public func append(n: Float64): Unit {"
+    },
+    {
+      "model": "mem_to_string_Float64_toString_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/to_string.cj",
+      "line": 268,
+      "symbol": "Float64.toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "mem_to_string_Float64_toString_shift_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/to_string.cj",
+      "line": 365,
+      "symbol": "Float64.toString",
+      "pattern": "public exclave func toString(this @local?): String @local! {"
+    },
+    {
+      "model": "mem_array_list_ArrayList_step_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 1050,
+      "symbol": "ArrayList.step",
+      "pattern": "public func step(count: Int64): ArrayList<T> {"
+    },
+    {
+      "model": "mem_array_list_shouldCompactPivotEquals_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 3098,
+      "symbol": "shouldCompactPivotEquals",
+      "pattern": "func shouldCompactPivotEquals(distance: Int64, equalCount: Int64): Bool {"
+    },
+    {
+      "model": "mem_array_blocking_queue_ArrayBlockingQueue_waitForWritableSlot_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "line": 125,
+      "symbol": "ArrayBlockingQueue.waitForWritableSlot",
+      "pattern": "private func waitForWritableSlot(): Unit {"
+    },
+    {
+      "model": "mem_array_blocking_queue_ArrayBlockingQueue_waitForWritableSlot_lock_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "line": 149,
+      "symbol": "ArrayBlockingQueue.waitForWritableSlot",
+      "pattern": "private func waitForWritableSlot(timeout: Duration): Duration {"
+    },
+    {
+      "model": "mem_array_blocking_queue_ArrayBlockingQueue_waitForReadableSlot_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "line": 212,
+      "symbol": "ArrayBlockingQueue.waitForReadableSlot",
+      "pattern": "private func waitForReadableSlot(): Unit {"
+    },
+    {
+      "model": "mem_array_blocking_queue_ArrayBlockingQueue_waitForReadableSlot_lock_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "line": 237,
+      "symbol": "ArrayBlockingQueue.waitForReadableSlot",
+      "pattern": "private func waitForReadableSlot(timeout: Duration): Duration {"
+    },
+    {
+      "model": "mem_array_blocking_queue_ArrayBlockingQueue_tryAdd_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "line": 330,
+      "symbol": "ArrayBlockingQueue.tryAdd",
+      "pattern": "public func tryAdd(element: E): Bool {"
+    },
+    {
+      "model": "mem_array_blocking_queue_ArrayBlockingQueue_releaseRemovedSlot_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "line": 418,
+      "symbol": "ArrayBlockingQueue.releaseRemovedSlot",
+      "pattern": "private func releaseRemovedSlot(index: Int64, lockedState: UInt8): Unit {"
+    },
+    {
+      "model": "mem_blocking_queue_LinkedBlockingQueue_add_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "line": 113,
+      "symbol": "LinkedBlockingQueue.add",
+      "pattern": "public func add(element: E): Unit {"
+    },
+    {
+      "model": "mem_blocking_queue_LinkedBlockingQueue_add_lock_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "line": 149,
+      "symbol": "LinkedBlockingQueue.add",
+      "pattern": "public func add(element: E, timeout: Duration): Bool {"
+    },
+    {
+      "model": "mem_blocking_queue_LinkedBlockingQueue_remove_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "line": 192,
+      "symbol": "LinkedBlockingQueue.remove",
+      "pattern": "public func remove(): E {"
+    },
+    {
+      "model": "mem_blocking_queue_LinkedBlockingQueue_tryAdd_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "line": 301,
+      "symbol": "LinkedBlockingQueue.tryAdd",
+      "pattern": "public func tryAdd(element: E): Bool {"
+    },
+    {
+      "model": "mem_blocking_queue_LinkedBlockingQueue_signalNotEmpty_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "line": 415,
+      "symbol": "LinkedBlockingQueue.signalNotEmpty",
+      "pattern": "private func signalNotEmpty(): Unit {"
+    },
+    {
+      "model": "mem_blocking_queue_LinkedBlockingQueue_signalNotFull_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "line": 427,
+      "symbol": "LinkedBlockingQueue.signalNotFull",
+      "pattern": "private func signalNotFull(): Unit {"
+    },
+    {
+      "model": "mem_linked_list_LinkedList_step_div",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "line": 269,
+      "symbol": "LinkedList.step",
+      "pattern": "public func step(count: Int64): LinkedList<T> {"
+    },
+    {
+      "model": "mem_common_exists_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/common.cj",
+      "line": 139,
+      "symbol": "exists",
+      "pattern": "public func exists(path: String): Bool {"
+    },
+    {
+      "model": "mem_common_exists_res_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/common.cj",
+      "line": 151,
+      "symbol": "exists",
+      "pattern": "public func exists(path: String @local?): Bool {"
+    },
+    {
+      "model": "mem_directory_Directory_createTemp_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/directory.cj",
+      "line": 59,
+      "symbol": "Directory.createTemp",
+      "pattern": "public static func createTemp(directoryPath: Path): Path {"
+    },
+    {
+      "model": "mem_directory_Directory_isEmpty_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/directory.cj",
+      "line": 82,
+      "symbol": "Directory.isEmpty",
+      "pattern": "public static func isEmpty(path: String): Bool {"
+    },
+    {
+      "model": "mem_file_File_createTemp_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file.cj",
+      "line": 480,
+      "symbol": "File.createTemp",
+      "pattern": "public static func createTemp(directoryPath: Path): File {"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 224,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(nativeFunction: CFunc<(CString) -> Int8>, shouldFixLongPath!: Bool = tru"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 243,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(nativeFunction: CFunc<(CString) -> Int8>, shouldFixLongPath!: Bool = tru"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res_3",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 266,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(nativeFunction: CFunc<(CString, Bool) -> Int8>, flag: Bool,"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res_4",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 290,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(nativeFunction: CFunc<(CString, Bool) -> Int8>, flag: Bool,"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res_5",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 317,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(nativeFunction: CFunc<(CString) -> Int64>, msg: String, shouldFixLongPat"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res_6",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 336,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(this @local?, nativeFunction: CFunc<(CString) -> Int64>, msg: String, sh"
+    },
+    {
+      "model": "mem_file_info_FileInfo_callNativeFunc_res_7",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "line": 355,
+      "symbol": "FileInfo.callNativeFunc",
+      "pattern": "private func callNativeFunc(nativeFunction: CFunc<(CString) -> Int64>, msg: String, shouldFixLongPat"
+    },
+    {
+      "model": "mem_path_Path_checkWindowsLeadingVolumeName_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 325,
+      "symbol": "Path.checkWindowsLeadingVolumeName",
+      "pattern": "private func checkWindowsLeadingVolumeName(path: String): Bool {"
+    },
+    {
+      "model": "mem_utils_isAbsolutePath_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 57,
+      "symbol": "isAbsolutePath",
+      "pattern": "func isAbsolutePath(path: String): Bool {"
+    },
+    {
+      "model": "mem_utils_skipEndSlash_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 106,
+      "symbol": "skipEndSlash",
+      "pattern": "func skipEndSlash(path: String): Int64 {"
+    },
+    {
+      "model": "mem_utils_isAbsolutePath_index_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 162,
+      "symbol": "isAbsolutePath",
+      "pattern": "func isAbsolutePath(path: String): Bool {"
+    },
+    {
+      "model": "mem_utils_getRootLen_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 349,
+      "symbol": "getRootLen",
+      "pattern": "func getRootLen(path: String): Int64 {"
+    },
+    {
+      "model": "mem_utils_skipEndSlash_index_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 616,
+      "symbol": "skipEndSlash",
+      "pattern": "func skipEndSlash(path: String): Int64 {"
+    },
+    {
+      "model": "mem_utils_fixLongPath_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 672,
+      "symbol": "fixLongPath",
+      "pattern": "func fixLongPath(path: String): String {"
+    },
+    {
+      "model": "mem_utils_concatPath_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 728,
+      "symbol": "concatPath",
+      "pattern": "func concatPath(prefix: String, old: String): String {"
+    },
+    {
+      "model": "mem_utils_callNativeFunc_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 822,
+      "symbol": "callNativeFunc",
+      "pattern": "func callNativeFunc(path: String, nativeFunc: CFunc<(CString) -> CPointer<FsError>>, errMsgPrefix: S"
+    },
+    {
+      "model": "mem_dns_isDomainValid_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/dns.cj",
+      "line": 23,
+      "symbol": "isDomainValid",
+      "pattern": "func isDomainValid(domainStr: String): Bool {"
+    },
+    {
+      "model": "mem_dns_isHexNumber_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/dns.cj",
+      "line": 77,
+      "symbol": "isHexNumber",
+      "pattern": "func isHexNumber(part: String): Bool {"
+    },
+    {
+      "model": "mem_ip_addess_IPAddress_readBigEndian_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_addess.cj",
+      "line": 164,
+      "symbol": "IPAddress.readBigEndian",
+      "pattern": "public static func readBigEndian(buffer: Array<Byte>): IPAddress {"
+    },
+    {
+      "model": "mem_ip_socket_address_IPSocketAddress_init_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_socket_address.cj",
+      "line": 19,
+      "symbol": "IPSocketAddress.init",
+      "pattern": "public init(address: Array<Byte>, port: UInt16) {"
+    },
+    {
+      "model": "mem_ipv4_address_IPv4Address_readBigEndian_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ipv4_address.cj",
+      "line": 45,
+      "symbol": "IPv4Address.readBigEndian",
+      "pattern": "public static func readBigEndian(buffer: Array<Byte>): IPv4Address {"
+    },
+    {
+      "model": "mem_ipv6_address_IPv6Address_init_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ipv6_address.cj",
+      "line": 32,
+      "symbol": "IPv6Address.init",
+      "pattern": "public init(octets: Array<Byte>, scopeId!: ?UInt32 = None) {"
+    },
+    {
+      "model": "mem_ipv6_address_IPv6Address_toString_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ipv6_address.cj",
+      "line": 161,
+      "symbol": "IPv6Address.toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraTcpSocketImpl_writeImpl_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 416,
+      "symbol": "DopraTcpSocketImpl.writeImpl",
+      "pattern": "private func writeImpl(buffer: Array<Byte>, offset: Int64): DopraAsyncResult {"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraTcpSocketImpl_readImpl_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 480,
+      "symbol": "DopraTcpSocketImpl.readImpl",
+      "pattern": "private func readImpl(buffer: Array<UInt8>): DopraAsyncResult {"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraOtherSocketImpl_write_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 702,
+      "symbol": "DopraOtherSocketImpl.write",
+      "pattern": "public override func write(buffer: Array<Byte>, timeout: ?Duration): Unit {"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraOtherSocketImpl_read_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 732,
+      "symbol": "DopraOtherSocketImpl.read",
+      "pattern": "public override func read(buffer: Array<Byte>, timeout: ?Duration): ?Int64 {"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraOtherSocketImpl_receiveFrom_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 751,
+      "symbol": "DopraOtherSocketImpl.receiveFrom",
+      "pattern": "public override func receiveFrom(buffer: Array<Byte>, timeout: ?Duration): ?(SocketAddress, Int64) {"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraOtherSocketImpl_send_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 775,
+      "symbol": "DopraOtherSocketImpl.send",
+      "pattern": "public override func send(buffer: Array<Byte>, timeout: ?Duration, destination: SocketAddress): Int6"
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraOtherSocketImpl_writeBuffered_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 842,
+      "symbol": "DopraOtherSocketImpl.writeBuffered",
+      "pattern": "private func writeBuffered(buffer: Array<Byte>, deadline: ?MonoTime, firstTimeoutNano: Int64): Unit "
+    },
+    {
+      "model": "mem_socket_ffi_cjnative_impl_DopraOtherSocketImpl_read_res_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "line": 888,
+      "symbol": "DopraOtherSocketImpl.read",
+      "pattern": "public override func read(buffer: Array<UInt8>, timeout: ?Duration): ?Int64 {"
+    },
+    {
+      "model": "mem_socket_holder_SocketHolder_tryCreate_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_holder.cj",
+      "line": 370,
+      "symbol": "SocketHolder.tryCreate",
+      "pattern": "private func tryCreate(): ?NS {"
+    },
+    {
+      "model": "mem_socket_impl_common_SocketCommon_computeConnectedRemoteAddress_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "line": 192,
+      "symbol": "SocketCommon.computeConnectedRemoteAddress",
+      "pattern": "private func computeConnectedRemoteAddress(): ?SocketAddress {"
+    },
+    {
+      "model": "mem_socket_impl_common_SocketCommon_toString_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "line": 637,
+      "symbol": "SocketCommon.toString",
+      "pattern": "public override func toString(): String {"
+    },
+    {
+      "model": "mem_socket_impl_common_ExternallyLockedLazy_putValue_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "line": 727,
+      "symbol": "ExternallyLockedLazy.putValue",
+      "pattern": "mut func putValue(lock: NonReentrantReadWriteMutex, value: T): Unit {"
+    },
+    {
+      "model": "mem_socket_impl_common_ExternallyLockedLazy_tryGet_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "line": 733,
+      "symbol": "ExternallyLockedLazy.tryGet",
+      "pattern": "private func tryGet(lock: NonReentrantReadWriteMutex): ?T {"
+    },
+    {
+      "model": "mem_socket_impl_common_ExternallyLockedLazy_doCompute_lock",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "line": 745,
+      "symbol": "ExternallyLockedLazy.doCompute",
+      "pattern": "private mut func doCompute(lock: NonReentrantReadWriteMutex, arg: Arg, provider: (Arg) -> T): T {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocket_init_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 116,
+      "symbol": "RawSocket.init",
+      "pattern": "public init(domain: SocketDomain, `type`: SocketType, protocol: ProtocolType) {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_sendToLoop_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 400,
+      "symbol": "RawSocketImpl.sendToLoop",
+      "pattern": "func sendToLoop(addr: Array<Byte>, buffer: Array<Byte>, flags: Int32, deadline: ?MonoTime): Unit {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_sendLoop_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 436,
+      "symbol": "RawSocketImpl.sendLoop",
+      "pattern": "func sendLoop(buffer: Array<Byte>, flags: Int32, deadline: ?MonoTime): Unit {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_receiveFromLoop_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 469,
+      "symbol": "RawSocketImpl.receiveFromLoop",
+      "pattern": "func receiveFromLoop(size: Int64, buffer: Array<Byte>, flags: Int32, deadline: ?MonoTime): (RawAddre"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_receiveLoop_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 500,
+      "symbol": "RawSocketImpl.receiveLoop",
+      "pattern": "func receiveLoop(buffer: Array<Byte>, flags: Int32, deadline: ?MonoTime): Int64 {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_sendTo_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 612,
+      "symbol": "RawSocketImpl.sendTo",
+      "pattern": "func sendTo(addr: Array<Byte>, buffer: Array<Byte>, flags: Int32, timeout: Int64): Unit {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_send_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 643,
+      "symbol": "RawSocketImpl.send",
+      "pattern": "func send(buffer: Array<Byte>, flags: Int32, timeout: Int64): Unit {"
+    },
+    {
+      "model": "mem_socket_raw_cjnative_RawSocketImpl_receive_res",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "line": 724,
+      "symbol": "RawSocketImpl.receive",
+      "pattern": "func receive(buffer: Array<Byte>, flags: Int32, timeout: Int64): Int64 {"
+    },
+    {
+      "model": "mem_unix_socket_address_UnixSocketAddress_init_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/unix_socket_address.cj",
+      "line": 64,
+      "symbol": "UnixSocketAddress.init",
+      "pattern": "public init(path: String) {"
+    },
+    {
+      "model": "dom_der_length_in_buffer",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 117,
+      "symbol": "DerParser.parseDerLength",
+      "pattern": "mut func parseDerLength(): Int64 {"
+    },
+    {
+      "model": "dom_der_length_long_form_minimal",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 117,
+      "symbol": "DerParser.parseDerLength",
+      "pattern": "mut func parseDerLength(): Int64 {"
+    },
+    {
+      "model": "dom_der_length_no_sign_wrap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 117,
+      "symbol": "DerParser.parseDerLength",
+      "pattern": "mut func parseDerLength(): Int64 {"
+    },
+    {
+      "model": "dom_der_length_rejects_indefinite",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 117,
+      "symbol": "DerParser.parseDerLength",
+      "pattern": "mut func parseDerLength(): Int64 {"
+    },
+    {
+      "model": "dom_der_length_progress",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 117,
+      "symbol": "DerParser.parseDerLength",
+      "pattern": "mut func parseDerLength(): Int64 {"
+    },
+    {
+      "model": "dom_der_skipDerField_containment",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 56,
+      "symbol": "DerParser.skipDerField",
+      "pattern": "mut func skipDerField(): DerType {"
+    },
+    {
+      "model": "dom_der_parseNextDerField_containment",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 40,
+      "symbol": "DerParser.parseNextDerField",
+      "pattern": "mut func parseNextDerField(depth: Int64): DerField {"
+    },
+    {
+      "model": "dom_der_base128_in_buffer",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 92,
+      "symbol": "DerParser.parseDerIntU64",
+      "pattern": "mut func parseDerIntU64(): UInt64 {"
+    },
+    {
+      "model": "dom_der_base128_no_truncation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 92,
+      "symbol": "DerParser.parseDerIntU64",
+      "pattern": "mut func parseDerIntU64(): UInt64 {"
+    },
+    {
+      "model": "dom_der_type_class_total",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 67,
+      "symbol": "DerParser.parseDerType",
+      "pattern": "mut func parseDerType(): DerType {"
+    },
+    {
+      "model": "dom_http_hex_digit_alphabet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 86,
+      "symbol": "Int64.fromHexByte",
+      "pattern": "static func fromHexByte(h: Byte): ?Int64 {"
+    },
+    {
+      "model": "dom_http_prev_slash_bound",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 152,
+      "symbol": "findPrevSlash",
+      "pattern": "func findPrevSlash(path: Array<Byte>, curIdx: Int64): Int64 {"
+    },
+    {
+      "model": "dom_http_boundary_charset",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 302,
+      "symbol": "checkBoundary",
+      "pattern": "func checkBoundary(boundary: String): Bool {"
+    },
+    {
+      "model": "dom_http_boundary_length",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 302,
+      "symbol": "checkBoundary",
+      "pattern": "func checkBoundary(boundary: String): Bool {"
+    },
+    {
+      "model": "dom_h2_stream_id_31_bit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 268,
+      "symbol": "streamIdOverflow",
+      "pattern": "func streamIdOverflow(id: UInt32): Bool {"
+    },
+    {
+      "model": "dom_h2_stream_id_nonzero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 273,
+      "symbol": "checkStreamId",
+      "pattern": "func checkStreamId(id: UInt32): Bool {"
+    },
+    {
+      "model": "dom_h2_padding_zero",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 278,
+      "symbol": "checkPad",
+      "pattern": "func checkPad(pad: Array<UInt8>): Bool {"
+    },
+    {
+      "model": "dom_h2_uint32_big_endian",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 304,
+      "symbol": "convertUInt32",
+      "pattern": "func convertUInt32(a: UInt8, b: UInt8, c: UInt8, d: UInt8): UInt32 {"
+    },
+    {
+      "model": "dom_hpack_insert_within_limit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 221,
+      "symbol": "HeaderTable.insert",
+      "pattern": "func insert(field: HeaderField): Unit {"
+    },
+    {
+      "model": "dom_hpack_get_live_entry",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 194,
+      "symbol": "HeaderTable.get",
+      "pattern": "func get(index: Int64): HeaderField {"
+    },
+    {
+      "model": "dom_hpack_integer_bound",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 315,
+      "symbol": "decodeIntAt",
+      "pattern": "private func decodeIntAt(b: Byte, n: Int64, block: Array<UInt8>, startPos: Int64, end: Int64): (Int6"
+    },
+    {
+      "model": "dom_utf8_decode_2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 59,
+      "symbol": "checkUtf8Of2Bytes",
+      "pattern": "func checkUtf8Of2Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: Int64): Rune {"
+    },
+    {
+      "model": "dom_utf8_decode_2_bool",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 84,
+      "symbol": "checkUtf8Of2BytesWithoutException",
+      "pattern": "func checkUtf8Of2BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endIndex: Int64): Bo"
+    },
+    {
+      "model": "dom_utf8_decode_3",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 103,
+      "symbol": "checkUtf8Of3Bytes",
+      "pattern": "func checkUtf8Of3Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: Int64): Rune {"
+    },
+    {
+      "model": "dom_utf8_decode_3_bool",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 160,
+      "symbol": "checkUtf8Of3BytesWithoutException",
+      "pattern": "func checkUtf8Of3BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endIndex: Int64): Bo"
+    },
+    {
+      "model": "dom_utf8_decode_4",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 183,
+      "symbol": "checkUtf8Of4Bytes",
+      "pattern": "func checkUtf8Of4Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: Int64): Rune {"
+    },
+    {
+      "model": "dom_utf8_decode_4_bool",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 252,
+      "symbol": "checkUtf8Of4BytesWithoutException",
+      "pattern": "func checkUtf8Of4BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endIndex: Int64): Bo"
+    },
+    {
+      "model": "dom_utf8_encode_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 240,
+      "symbol": "Rune.writeUtf8Unchecked",
+      "pattern": "static func writeUtf8Unchecked(ch: UInt32, arr: RawArray<UInt8>, index: Int64): Int64 {"
+    },
+    {
+      "model": "dom_utf8_size_scalar",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 146,
+      "symbol": "Rune.utf8Size",
+      "pattern": "public static func utf8Size(c: Rune): Int64 {"
+    },
+    {
+      "model": "dom_utf8_size_lead_octet",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 136,
+      "symbol": "Rune.utf8SizeUnchecked",
+      "pattern": "static func utf8SizeUnchecked(byte: Byte): Int64 {"
+    },
+    {
+      "model": "dom_json_utf8_output",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 499,
+      "symbol": "JsonReader.charToByteArr",
+      "pattern": "private func charToByteArr(ch: UInt32) {"
+    },
+    {
+      "model": "dom_json_control_rejected",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 527,
+      "symbol": "JsonReader.checkJsonStringCharacter",
+      "pattern": "private func checkJsonStringCharacter(b: Byte): Unit {"
+    },
+    {
+      "model": "dom_json_whitespace_set",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 523,
+      "symbol": "JsonReader.isJsonWhiteSpace",
+      "pattern": "private func isJsonWhiteSpace(b: Byte): Bool {"
+    },
+    {
+      "model": "dom_ipv4_no_overflow_no_oob",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_addess.cj",
+      "line": 203,
+      "symbol": "parseIPv4",
+      "pattern": "func parseIPv4(address: String, origin: String): Result<IPv4Address> {"
+    },
+    {
+      "model": "dom_ipv4_dotted_quad",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_addess.cj",
+      "line": 203,
+      "symbol": "parseIPv4",
+      "pattern": "func parseIPv4(address: String, origin: String): Result<IPv4Address> {"
+    },
+    {
+      "model": "dom_ipv4_no_leading_zero",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_addess.cj",
+      "line": 203,
+      "symbol": "parseIPv4",
+      "pattern": "func parseIPv4(address: String, origin: String): Result<IPv4Address> {"
+    },
+    {
+      "model": "dom_path_dotdot_above_root",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 415,
+      "symbol": "Path.processDotDot",
+      "pattern": "func processDotDot(newPath: Array<Byte>, newIdx: Int64, rootLen: Int64): Int64 {"
+    },
+    {
+      "model": "dom_swisstable_load_leaves_empty",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 69,
+      "symbol": "maxLoadForCap",
+      "pattern": "func maxLoadForCap(cap: Int64): Int64 {"
+    },
+    {
+      "model": "dom_swisstable_capacity_sufficient",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 76,
+      "symbol": "tableSizeForCapacity",
+      "pattern": "func tableSizeForCapacity(required: Int64): Int64 {"
+    },
+    {
+      "model": "dom_swisstable_empty_match_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 112,
+      "symbol": "swarMatchEmpty",
+      "pattern": "func swarMatchEmpty(word: UInt64): UInt64 {"
+    },
+    {
+      "model": "dom_swisstable_probe_stop",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 119,
+      "symbol": "swarHasEmpty2",
+      "pattern": "func swarHasEmpty2(w0: UInt64, w1: UInt64): Bool {"
+    },
+    {
+      "model": "dom_swisstable_h2_no_miss",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 103,
+      "symbol": "swarMatchH2",
+      "pattern": "func swarMatchH2(word: UInt64, splat: UInt64): UInt64 {"
+    },
+    {
+      "model": "dom_json_isHighSurrogate",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 42,
+      "symbol": "isHighSurrogate",
+      "pattern": "func isHighSurrogate(num: UInt32): Bool {"
+    },
+    {
+      "model": "dom_json_isLowSurrogate",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 46,
+      "symbol": "isLowSurrogate",
+      "pattern": "func isLowSurrogate(num: UInt32): Bool {"
+    },
+    {
+      "model": "dom_http_chunk_size_widest",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 58,
+      "symbol": "Int64.fromHexStr",
+      "pattern": "static func fromHexStr(hexRaw: Str): Int64 {"
+    },
+    {
+      "model": "dom_json_write_depth_limit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "line": 667,
+      "symbol": "checkJsonWriteDepth",
+      "pattern": "func checkJsonWriteDepth(depth: Int64): Unit {"
+    },
+    {
+      "model": "dom_json_stream_stack_bound",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_token.cj",
+      "line": 85,
+      "symbol": "JsonStateStack.put",
+      "pattern": "func put(v: Int64) {"
+    },
+    {
+      "model": "dom_pem_password_within_buffer",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 73,
+      "symbol": "DYN_CjPemPasswordCb",
+      "pattern": "static int DYN_CjPemPasswordCb(char* buf, int size, int rwflag, void* userdata)"
+    },
+    {
+      "model": "dom_oaep_label_copy_in_bounds",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 27,
+      "symbol": "DYN_CJ_KEYS_OAEPSetting",
+      "pattern": "extern int32_t DYN_CJ_KEYS_OAEPSetting("
+    },
+    {
+      "model": "dom_pss_mprime_in_bounds",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 236,
+      "symbol": "KeylessPssComputeDigest",
+      "pattern": "static int KeylessPssComputeDigest(const EVP_MD* hashMd, const unsigned char* mhash, size_t hashLen,"
+    },
+    {
+      "model": "dom_pem_decrypt_output_fits",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native/keys.c",
+      "line": 111,
+      "symbol": "DecryptKeyImpl",
+      "pattern": "static int DecryptKeyImpl(const void* keyBody, size_t keyLength, const EVP_CIPHER* cipher,"
+    }
+  ]
+}

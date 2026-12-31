@@ -30,6 +30,12 @@ PAIRED_SUITES = (
     "deep_stdlib_stdx",
     "deep_cjcj_llvm_backend",
     "deep_zgc_sched_bmc",
+    "chir_alive2_tv_wave35",
+    "deep_driver_build_wave35",
+    "deep_wasm_browser_e2e",
+    "deep_gc_safepoint_abi",
+    "deep_stdlib_stdx_safety",
+    "deep_stdx_json_syntax_w36",
 )
 
 REPO_ALIASES = {

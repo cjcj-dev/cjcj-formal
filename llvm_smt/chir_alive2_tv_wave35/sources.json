@@ -1,0 +1,402 @@
+{
+  "packages/chir/src/OverflowChecking.cj:192": {
+    "end": 202,
+    "sha256": "e6e4d4d23525974d445509b8505d0b1ba57a61581e625f8f56f9b41c93bbc281",
+    "symbol": "IsSignedAddOverflow"
+  },
+  "packages/chir/src/OverflowChecking.cj:204": {
+    "end": 214,
+    "sha256": "dda2fae60c51180ff3576e7b395dec9a897ba1f713344e2d73d0920311c1b1b0",
+    "symbol": "IsSignedSubOverflow"
+  },
+  "packages/chir/src/OverflowChecking.cj:248": {
+    "end": 259,
+    "sha256": "740161b8fcb4314dccfd61fe781bc120ef1049ee313b9475b23887fba122fcfb",
+    "symbol": "IsSignedModOverflow"
+  },
+  "packages/chir/src/OverflowChecking.cj:261": {
+    "end": 270,
+    "sha256": "4ab49ef2e34648979eb031728e89b6f3eae9698c75fe4c7310c148626ce666af",
+    "symbol": "IsUnsignedAddOverflow"
+  },
+  "packages/chir/src/OverflowChecking.cj:272": {
+    "end": 281,
+    "sha256": "02886217e1a5473822b0bf29dfdd93ddd35513227c345f341c9b6bb39132f494",
+    "symbol": "IsUnsignedSubOverflow"
+  },
+  "packages/chir/src/OverflowChecking.cj:362": {
+    "end": 371,
+    "sha256": "94f4a227d3182733fea3321a50dd5edb659b466b7b879be9e919011f650e75dd",
+    "symbol": "SignedWidth"
+  },
+  "packages/chir/src/OverflowChecking.cj:373": {
+    "end": 382,
+    "sha256": "93ff6b8f3ca9dfe837506b74c21db0abb8b8d93319347ed4c5e782976048a7e5",
+    "symbol": "UnsignedWidth"
+  },
+  "packages/chir/src/OverflowChecking.cj:48": {
+    "end": 68,
+    "sha256": "5febc5fe9249be43926f0209f2866b9f34d7bda518b8f34b32cb757ed70d9aab",
+    "symbol": "OverflowChecker.IsUIntOverflow"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:1186": {
+    "end": 1248,
+    "sha256": "a65d9f1fc03cf0f938f5f06bbe873fc8e585178c2c8f8360e547a1640ab2be39",
+    "symbol": "BCHIRInterpreter.EvaluateUnary"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:1281": {
+    "end": 1351,
+    "sha256": "c54d42ed52e3696d8c10200238633bf42bdf9c187eb3e939c9ccbf9f7a66db14",
+    "symbol": "BCHIRInterpreter.BinRegOpInt"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:1354": {
+    "end": 1376,
+    "sha256": "20a2c6b078924da0397ffcf9b61eecf2eb6eab7eabfe0259adf2f2dec3ed5a5c",
+    "symbol": "BCHIRInterpreter.PushIfNotOverflow"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:1596": {
+    "end": 1611,
+    "sha256": "1bd84d42cd5ca643e7137a13ae53d097aa2e8fd027531cd18e12db4bdccebded",
+    "symbol": "Float64Mod2Pow64"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:1613": {
+    "end": 1625,
+    "sha256": "ba04c028c2b41002cf46c1e006ad69738261dfd8c79f0d8fa3d9b0e57354e06e",
+    "symbol": "FloatCastWrappingInt"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:681": {
+    "end": 711,
+    "sha256": "428bf43664d18479e9dafee17449f49c3436f2b6603ec4c4e96c692fbb5816e3",
+    "symbol": "BCHIRInterpreter.CastOrRaiseExceptionForInt"
+  },
+  "packages/chir/src/bchir/BCHIRInterpreter.cj:714": {
+    "end": 748,
+    "sha256": "c91699791f7883ed05aaa2891241963fa7aa516cd2662e64e02642a2c38f38f9",
+    "symbol": "BCHIRInterpreter.CastOrRaiseExceptionForFloat"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:126": {
+    "end": 136,
+    "sha256": "6fd9a6c187ca5ea627a74415e73a39e423d4a1fda808cb7e72b6a954a4de204f",
+    "symbol": "IntegerWidth"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:779": {
+    "end": 804,
+    "sha256": "ee3c5890bc6631ce2a59080a91d5982fac6f8ac858df5420b10cd826848a809f",
+    "symbol": "ArenaConstFacts.Identity"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:341": {
+    "end": 353,
+    "sha256": "538b9c1b8351ceb2f263461492c722b59bfcf3d35ecf0af2527e148af69f9703",
+    "symbol": "CompareBounds"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:57": {
+    "end": 62,
+    "sha256": "d4dd852bfdab96be62668d6a6b5028116ca47469bffb71baa8e5de2a6ea004d4",
+    "symbol": "ArenaNumber.IndexTarget"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:69": {
+    "end": 69,
+    "sha256": "61e68f743f08aa6c03bcdbb8d4dc1351ec2bb58924575bd5bdcdd144c2a75e81",
+    "symbol": "ArenaNumber.Rank"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:70": {
+    "end": 73,
+    "sha256": "bf74c18bfc82d98e2c3a01dc4c2e3d665f817c1f54f64258732fd219f86bd3b7",
+    "symbol": "ArenaNumber.Bits"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:75": {
+    "end": 86,
+    "sha256": "0d56f33f6a0589a27a954af897c82781427bdb3b4477f4f8eaeee01f3e52f3d1",
+    "symbol": "ArenaNumber.PossibleBits"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:1137": {
+    "end": 1190,
+    "sha256": "6eaf02bb5bbb7b8f38d0afa6d8f9c36e578d565ec304aa0311b45d350973f44c",
+    "symbol": "PrimitiveLLVMLayout"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:321": {
+    "end": 359,
+    "sha256": "62486862acb8698fb130a6dbf4e34fb3e17c641cfe833e8efc4309ae830d8a1d",
+    "symbol": "ArenaCGTypeLayouts.CanUseStructNiche"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:361": {
+    "end": 391,
+    "sha256": "4b512c21fb8fcdd1693922c152cbf6f878bf8870acae198e7623c154bb1fc11f",
+    "symbol": "ArenaCGTypeLayouts.HasNonNullRefAtStart"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:748": {
+    "end": 748,
+    "sha256": "c9a4d710b9e10265753d3d8cbf27d5c72c64334deb58982970f295ed15018587",
+    "symbol": "ArenaCGType.IsAntiOptionLike"
+  },
+  "packages/codegen/src/ArithmeticOpImpl.cj:147": {
+    "end": 150,
+    "sha256": "95f5e465ebe8babc6a78ba86445323c1052fd7debd2cb35475072daeecc56142",
+    "symbol": "SmallPowerExponent"
+  },
+  "packages/codegen/src/ArithmeticOpImpl.cj:270": {
+    "end": 310,
+    "sha256": "b1fc807ba159acd38972f5ab2914061366c694d453ee3177602fb500d00aa15b",
+    "symbol": "EmitShiftCountGuard"
+  },
+  "packages/codegen/src/CGModule.cj:1236": {
+    "end": 1258,
+    "sha256": "2ada04ec0cbf45ec11e1c9fb857bb309e0fead219e604f7f709fb871bb8d9d5d",
+    "symbol": "CGModule.GetDataLayoutString"
+  },
+  "packages/codegen/src/IRBuilderAggregate.cj:514": {
+    "end": 522,
+    "sha256": "8592e928d2eaccbd452d504b49516d1e0d33175124dd5339e0c892cb9d430697",
+    "symbol": "IRBuilder2.GetOptionLikeReferenceTag"
+  },
+  "packages/codegen/src/IRBuilderArithmetic.cj:267": {
+    "end": 278,
+    "sha256": "38d2c6a5070e63866484a05734939c6f59e82ba37fac3ded8abf15329b997109",
+    "symbol": "IRBuilder2.CreateZExtOrTrunc"
+  },
+  "packages/codegen/src/IRBuilderArithmetic.cj:291": {
+    "end": 302,
+    "sha256": "7d9faf972aa93dc7f8c899dea1f1503472a7b97f2e71243b3601e95b9e7d6ae5",
+    "symbol": "IRBuilder2.CreateSExtOrTrunc"
+  },
+  "packages/codegen/src/IRBuilderArithmetic.cj:71": {
+    "end": 126,
+    "sha256": "36d019b9d3ea0634fec96599d285bd335e6cf981ed7c5d8617bf51e8fef817af",
+    "symbol": "IRBuilder2.CreateBinaryTyped"
+  },
+  "packages/codegen/src/IRBuilderIntrinsic.cj:267": {
+    "end": 274,
+    "sha256": "148d2095248e7e4fda1521f8face15aba4518ae7b18c1d1d4b35edfdbcd2c453",
+    "symbol": "IRBuilder2.CallIntrinsicFloatToIntegerSat"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:238": {
+    "end": 252,
+    "sha256": "b2f717c07cf9a319cc0d0d2f85dbcbff560b6a81e380a51e7a02016e5da365d9",
+    "symbol": "GenerateCheckedOverflowBinary"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:254": {
+    "end": 262,
+    "sha256": "80756933bff00f6ae6a8bf35b6f2c9ae9d612c040f0f6fc60af8691bf0df7faf",
+    "symbol": "EmitPowerProduct"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:264": {
+    "end": 272,
+    "sha256": "8bdddfa8962aa063aeed9ba39a9a60733193bdff505cbb7d6b06994105bbe9d3",
+    "symbol": "EmitSmallIntegerPower"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:274": {
+    "end": 308,
+    "sha256": "8c98c9e4a5cb1f4e86b0b13057dd84cd5f0a7e7efb660b26038a1e489016661d",
+    "symbol": "GenerateOverflowCheckPow"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:559": {
+    "end": 591,
+    "sha256": "3e027d4cd36d4f83027f8f87e70e0982b1229fbdbf62c335333f0f2b5e0dc3d3",
+    "symbol": "GenerateDivOrModThrowingOnZero"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:593": {
+    "end": 615,
+    "sha256": "476e8c6bc703d02e20a168882983d078ea95aacb08e8e6a299b09880a25b5a28",
+    "symbol": "EmitCheckedDivOrMod"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:637": {
+    "end": 707,
+    "sha256": "2c44fd028e4d60dce93d6fe862256eab8772a5ed002d1cfc495f3189a0a94088",
+    "symbol": "GenerateOverflowDivOrMod"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:757": {
+    "end": 781,
+    "sha256": "d5cdb1f5a75e59b8dbd2913d1697693fa6daf56207a370f06ddbc5520db2fd94",
+    "symbol": "SaturationLimit"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:798": {
+    "end": 804,
+    "sha256": "4119be28605b9b7435587a6aa0333e95e712fece954168edef99627509085134",
+    "symbol": "EmitIntegerOption"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:806": {
+    "end": 828,
+    "sha256": "fa12449d0f4f7c1cb0225177127009aaf5d3378564f307dd58338ba4d6303315",
+    "symbol": "EmitOverflowCheck"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:846": {
+    "end": 858,
+    "sha256": "bcd0496b25f1d210c6a744b2869dd3cecda68177bdd1b9d2b38c81aa5ded64d6",
+    "symbol": "OverflowIntrinsicName"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:860": {
+    "end": 869,
+    "sha256": "64a7d183e5303348e7df651490030f17e2b96b28e41e4bc33588cf27443c7d44",
+    "symbol": "SaturatingIntrinsicName"
+  },
+  "packages/codegen/src/TupleExprImpl.cj:478": {
+    "end": 484,
+    "sha256": "fc781e09273c7969c4d2c3c194bc666a911cc7c5bd719645ba04460558d03284",
+    "symbol": "GenerateOptionLikeRefEnum"
+  },
+  "packages/codegen/src/TupleExprImpl.cj:486": {
+    "end": 499,
+    "sha256": "85c4f8b3258048f6d74f67d38caa685c6b3f870bb00369476b5d8e344db65dc8",
+    "symbol": "GenerateStructNicheEnum"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:38": {
+    "end": 46,
+    "sha256": "f783b1a883f1df7793951912695f8b12bd96d7bcb00468288139d20b3486b149",
+    "symbol": "GetFloat2IntBound"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:738": {
+    "end": 747,
+    "sha256": "edc2c01f490a35a4da1824a1ded8210e833059b0dbf3c349a078199d0793854d",
+    "symbol": "GenerateFloatCondCheckLowerBound"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:812": {
+    "end": 821,
+    "sha256": "5d57b7d9ede6dd1733fbef1c57d5def2ad319046995669d703ac11ee01908fd7",
+    "symbol": "GenerateFloatCondCheckUpperBound"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:823": {
+    "end": 842,
+    "sha256": "ae8b5972aef21b36c5aab215b9ec3e2f0ccbb54b094448829b481184069870b7",
+    "symbol": "GenerateFloatToIntegerConvExpr"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:884": {
+    "end": 906,
+    "sha256": "7441586734c9cbbd2ddef0b02e17f21a200f6878e4fa5ddf665719a004e3e6f7",
+    "symbol": "GenerateIntegerConversionExpr"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:908": {
+    "end": 956,
+    "sha256": "c2f1168969a16011394fd81426d3a09366dfffc0b581ea4dee170c6f22ad13c7",
+    "symbol": "GenerateUnicodeScalarValueCheck"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:958": {
+    "end": 966,
+    "sha256": "79e8abcc1f3947eb2c6105e472645caa1e116b6df04a92ec50c2d96f2145374b",
+    "symbol": "GenerateIntegerToRuneTypeCast"
+  },
+  "packages/lltext/src/Layout.cj:122": {
+    "end": 128,
+    "sha256": "6d81a0ff9a1b98e2e9a665ab1a704b33ac99bc2cae2f74b89ee5e38ab0fa74dc",
+    "symbol": "LLLayout.FieldAlignment"
+  },
+  "packages/lltext/src/Layout.cj:145": {
+    "end": 156,
+    "sha256": "043a46216d3e9dba8feba4de97e2486430f0cbd113b51768a3439c07c4433a9c",
+    "symbol": "LLLayout.StructLayout"
+  },
+  "packages/lltext/src/Layout.cj:158": {
+    "end": 167,
+    "sha256": "b29f27e3c48ff7a1380c0ae1914e88d7e2052f036e9bac7449cc0298d8da6c7d",
+    "symbol": "LLLayout.ElementAt"
+  },
+  "packages/lltext/src/Layout.cj:24": {
+    "end": 47,
+    "sha256": "7f7a1c31218655cebfee739f091deedfc3adb02e4e14a1cce176bc2e4ccdbd0d",
+    "symbol": "LLLayout.init"
+  },
+  "packages/lltext/src/Layout.cj:49": {
+    "end": 54,
+    "sha256": "5c6ec3d98c6487bb454015d89830e199c1c15152e27036982d96da67a55c8845",
+    "symbol": "LLLayout.ParseAlignment"
+  },
+  "packages/lltext/src/Layout.cj:70": {
+    "end": 82,
+    "sha256": "4e0e750669c34e8348a50bb2fa45c0ab64beebb543480755e1b273973c63221a",
+    "symbol": "LLLayout.SizeBits"
+  },
+  "packages/lltext/src/Layout.cj:88": {
+    "end": 90,
+    "sha256": "85d35f341a884f392b1c712472a417ac4c76592622ebc4828255d107bfc0b20f",
+    "symbol": "LLLayout.AllocSize"
+  },
+  "packages/lltext/src/Layout.cj:92": {
+    "end": 94,
+    "sha256": "ed6416bfb725d1581de7562c0258ca373cc28d37b088b7e15cadb64fa39e3410",
+    "symbol": "LLLayout.AlignTo"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:1135": {
+    "end": 1140,
+    "sha256": "d31038caf73d8e2b6096e5d7e018388aeb7a51ed93d73fec418c31c0b6e96c51",
+    "symbol": "ChirWasmEmitter.emitDefaultConst"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:1273": {
+    "end": 1293,
+    "sha256": "e87bc6eb9cd099cf0947b165c3f3ececabd0c5d8065939596772bbe4a5981e40",
+    "symbol": "ChirWasmEmitter.nonTryEquivalent"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:1341": {
+    "end": 1766,
+    "sha256": "c1973efbf174d90d67d5792c2a7fc33885818ddf95fb5ab4020942ee80f2ccfe",
+    "symbol": "ChirWasmEmitter.emitExpr"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:1769": {
+    "end": 1825,
+    "sha256": "21bea15dc4e15cb4804253879beca4119dd7ae4ef1d936ce1f63e652560e2480",
+    "symbol": "ChirWasmEmitter.emitFinishSmallInt"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:1827": {
+    "end": 2205,
+    "sha256": "602a4b3a568e47e93a619f1243ac2dfbdc17eac5383a9a3dac129e2798b25bbb",
+    "symbol": "ChirWasmEmitter.emitBinaryOp"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:203": {
+    "end": 442,
+    "sha256": "d3cb35f79c2695c80af4ba9a4596920abc9d30c942e89714e7fbaba571110647",
+    "symbol": "ChirWasmEmitter.Run"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:2207": {
+    "end": 2379,
+    "sha256": "7b6eb8773936f37f44cc96801ea97d023b9aec6a0a4af41a79bbd6da0370452a",
+    "symbol": "ChirWasmEmitter.emitNumericCast"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:490": {
+    "end": 499,
+    "sha256": "b2f15e07518b4379427e4d555212462b443067ca9ccff399a50904f00060d9f1",
+    "symbol": "ChirWasmEmitter.intBitWidth"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:511": {
+    "end": 523,
+    "sha256": "a8ad2866b3f561fd8c24756c76605df97840c79cea95748349b62fb8ab2cc170",
+    "symbol": "ChirWasmEmitter.intBoundsI64"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:554": {
+    "end": 568,
+    "sha256": "47a772f4c700b9323342dddb894da8ef563cfc5f3d8bfde7ce5d27fc02e5287a",
+    "symbol": "ChirWasmEmitter.emitNarrowInt32"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:799": {
+    "end": 805,
+    "sha256": "a3c2275e44c889a1548bab473a01d60eadf6d26c298b9ec4789d147d56c95025",
+    "symbol": "ChirWasmEmitter.isSignedInt"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:822": {
+    "end": 830,
+    "sha256": "d3e3755941face496e3e7af0786fa5c8f2fa1972c9e10a01ca467db7592bd369",
+    "symbol": "ChirWasmEmitter.wasmValType"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:843": {
+    "end": 851,
+    "sha256": "a45565c30de664c8b6fc5ea8359ce850e8231abb136d6b26f2388dcf87ea1ed3",
+    "symbol": "ChirWasmEmitter.scalarByteSize"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:853": {
+    "end": 889,
+    "sha256": "8d036e8257d935bcfb628066200c5c46dd8f107882fb22840690b680720937a1",
+    "symbol": "ChirWasmEmitter.byteSizeOf"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:893": {
+    "end": 896,
+    "sha256": "517fa8d926f02a880b861d5b09184f34a03f2c435cfc7b078f06203fb2e997a6",
+    "symbol": "ChirWasmEmitter.fieldStorageSize"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:898": {
+    "end": 956,
+    "sha256": "b9e18ad2d6db4a8d21196d6ac9c84b9461afad58f3c2d5aeb7b3cedd37cb96a8",
+    "symbol": "ChirWasmEmitter.layoutOfDef"
+  },
+  "packages/wasmemit/src/ChirToWasm.cj:958": {
+    "end": 996,
+    "sha256": "c4a08df71a3864289d312cc60a4d08e67d1148fbf215168d400e9983ef5163a3",
+    "symbol": "ChirWasmEmitter.fieldOffsetAndType"
+  }
+}

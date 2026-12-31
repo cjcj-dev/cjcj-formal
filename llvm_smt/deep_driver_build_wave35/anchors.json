@@ -1,0 +1,1662 @@
+{
+  "suite": "deep_driver_build_wave35",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "cli_first_equals",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 244,
+      "symbol": "OptionTable.ParseArgumentName",
+      "pattern": "private func ParseArgumentName(argStr: String): (String, CoreOption<String>) {"
+    },
+    {
+      "model": "cli_attached_prefix",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 251,
+      "symbol": "OptionTable.matchesName",
+      "pattern": "private func matchesName(arg: String, hasValue: Bool, joined: Bool, name: String"
+    },
+    {
+      "model": "cli_exact_value",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 251,
+      "symbol": "OptionTable.matchesName",
+      "pattern": "private func matchesName(arg: String, hasValue: Bool, joined: Bool, name: String"
+    },
+    {
+      "model": "cli_backend_visibility",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 259,
+      "symbol": "OptionTable.matchesInfo",
+      "pattern": "private func matchesInfo(arg: String, hasValue: Bool, joined: Bool, info: Option"
+    },
+    {
+      "model": "cli_exact_beats_prefix",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 299,
+      "symbol": "OptionTable.ParseOptionArg",
+      "pattern": "public func ParseOptionArg(argStr: String): CoreOption<OptionArgInstance> {"
+    },
+    {
+      "model": "cli_partial_consumption",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 299,
+      "symbol": "OptionTable.ParseOptionArg",
+      "pattern": "public func ParseOptionArg(argStr: String): CoreOption<OptionArgInstance> {"
+    },
+    {
+      "model": "cli_missing_operand",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 342,
+      "symbol": "OptionTable.ParseArgs",
+      "pattern": "public func ParseArgs(argsStrs: Array<String>, argList: ArgList): Bool {"
+    },
+    {
+      "model": "cli_literal_tail",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "line": 342,
+      "symbol": "OptionTable.ParseArgs",
+      "pattern": "public func ParseArgs(argsStrs: Array<String>, argList: ArgList): Bool {"
+    },
+    {
+      "model": "cli_short_circuit_set",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 46,
+      "symbol": "ParsePreAction",
+      "pattern": "public func ParsePreAction(opts: GlobalOptions, arg: OptionArgInstance): ActionR"
+    },
+    {
+      "model": "cli_delayed_rejection",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 761,
+      "symbol": "GlobalOptions.ParseFromArgs",
+      "pattern": "public override func ParseFromArgs(argList: ArgList): Bool {"
+    },
+    {
+      "model": "cli_single_warning",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 878,
+      "symbol": "GlobalOptions.OccurrenceCheck",
+      "pattern": "private func OccurrenceCheck(arg: OptionArgInstance, argList: ArgList): Unit {"
+    },
+    {
+      "model": "cli_forward_scope",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 889,
+      "symbol": "GlobalOptions.GenerateFrontendOptions",
+      "pattern": "public func GenerateFrontendOptions(): Array<String> {"
+    },
+    {
+      "model": "cli_output_rewrite",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 889,
+      "symbol": "GlobalOptions.GenerateFrontendOptions",
+      "pattern": "public func GenerateFrontendOptions(): Array<String> {"
+    },
+    {
+      "model": "cli_output_before_sentinel",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 889,
+      "symbol": "GlobalOptions.GenerateFrontendOptions",
+      "pattern": "public func GenerateFrontendOptions(): Array<String> {"
+    },
+    {
+      "model": "cli_output_last_wins",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 429,
+      "symbol": "parseOutputType",
+      "pattern": "private func parseOutputType(opts: GlobalOptions, value: String): ActionResult {"
+    },
+    {
+      "model": "cli_hotreload_reset",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 429,
+      "symbol": "parseOutputType",
+      "pattern": "private func parseOutputType(opts: GlobalOptions, value: String): ActionResult {"
+    },
+    {
+      "model": "cli_object_abi_domain",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 464,
+      "symbol": "parseCompileTarget",
+      "pattern": "private func parseCompileTarget(opts: GlobalOptions, value: String): ActionResul"
+    },
+    {
+      "model": "jobs_clamp",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1063,
+      "symbol": "parseJobsValue",
+      "pattern": "private func parseJobsValue(optionName: String, value: String, clampToHardware!:"
+    },
+    {
+      "model": "jobs_decimal_width",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1063,
+      "symbol": "parseJobsValue",
+      "pattern": "private func parseJobsValue(optionName: String, value: String, clampToHardware!:"
+    },
+    {
+      "model": "jobs_bare_apc",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1092,
+      "symbol": "parseJobs",
+      "pattern": "private func parseJobs(opts: GlobalOptions, arg: OptionArgInstance, aggressive: "
+    },
+    {
+      "model": "wasip2_no_threads",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "wit_world_dependency",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "wit_output_domain",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "js_assets_target",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "macro_output_type",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "macro_filename",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "runtime_config_exe",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "interface_only_inputs",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "local_mode_lowering",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "apc_split_conflict",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "pgo_instrument_modes",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "pgo_sample_exclusion",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "pgo_sample_location",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "pgo_wasm_runtime",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "wpd_both_spellings",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "lto_ios_experimental",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "lto_ios_obfuscation",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "lto_foreign_archive",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "lto_size_modes",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "sanitizer_compatibility",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "lto_static_format",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1908,
+      "symbol": "GlobalOptions.CheckLTOStaticLibFormatOptions",
+      "pattern": "private func CheckLTOStaticLibFormatOptions(): Bool {"
+    },
+    {
+      "model": "wasm_vendor_and_profile",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1108,
+      "symbol": "ParseWasmTargetTriple",
+      "pattern": "private func ParseWasmTargetTriple(opts: GlobalOptions, parts: Array<String>): B"
+    },
+    {
+      "model": "wasm_profile_canonical",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1108,
+      "symbol": "ParseWasmTargetTriple",
+      "pattern": "private func ParseWasmTargetTriple(opts: GlobalOptions, parts: Array<String>): B"
+    },
+    {
+      "model": "wasm_component_width",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 145,
+      "symbol": "TripleInfo.IsWasiComponent",
+      "pattern": "public func IsWasiComponent(): Bool { return IsWasm() && (os == OSType.WASIP2 ||"
+    },
+    {
+      "model": "wasm_backend_triple",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 101,
+      "symbol": "TripleInfo.ToTripleString",
+      "pattern": "public func ToTripleString(): String {"
+    },
+    {
+      "model": "p3_codegen_downgrade",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 124,
+      "symbol": "TripleInfo.GetEffectiveTripleString",
+      "pattern": "public func GetEffectiveTripleString(): String {"
+    },
+    {
+      "model": "arch_roundtrip",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1178,
+      "symbol": "ParseTargetTriple",
+      "pattern": "public func ParseTargetTriple(opts: GlobalOptions, triple: String): Bool {"
+    },
+    {
+      "model": "target_environment_compatibility",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1178,
+      "symbol": "ParseTargetTriple",
+      "pattern": "public func ParseTargetTriple(opts: GlobalOptions, triple: String): Bool {"
+    },
+    {
+      "model": "android_version_range",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1178,
+      "symbol": "ParseTargetTriple",
+      "pattern": "public func ParseTargetTriple(opts: GlobalOptions, triple: String): Bool {"
+    },
+    {
+      "model": "windows_gnu_effective",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 124,
+      "symbol": "TripleInfo.GetEffectiveTripleString",
+      "pattern": "public func GetEffectiveTripleString(): String {"
+    },
+    {
+      "model": "ohos_linker_prefix",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 124,
+      "symbol": "TripleInfo.GetEffectiveTripleString",
+      "pattern": "public func GetEffectiveTripleString(): String {"
+    },
+    {
+      "model": "darwin_apple_arity",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 1145,
+      "symbol": "parseAppleTargetTriple",
+      "pattern": "private func parseAppleTargetTriple(opts: GlobalOptions, parts: Array<String>): "
+    },
+    {
+      "model": "apple_vendor_gate",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 141,
+      "symbol": "TripleInfo.IsMacOS",
+      "pattern": "public func IsMacOS(): Bool { return vendor == Vendor.APPLE && (os == OSType.DAR"
+    },
+    {
+      "model": "native_runtime_matrix",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 948,
+      "symbol": "GlobalOptions.SupportsNativeRuntimeABI",
+      "pattern": "public func SupportsNativeRuntimeABI(): Bool {"
+    },
+    {
+      "model": "opt_cli_dispatch",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 81,
+      "symbol": "ParseAction",
+      "pattern": "public func ParseAction(opts: GlobalOptions, arg: OptionArgInstance): ActionResu"
+    },
+    {
+      "model": "opt_chir_selection",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 922,
+      "symbol": "GlobalOptions.SetOptimizationLevel",
+      "pattern": "public func SetOptimizationLevel(level: OptimizationLevel): Bool {"
+    },
+    {
+      "model": "opt_coverage_override",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "opt_chir_disable",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 999,
+      "symbol": "GlobalOptions.IsCHIROptimizationLevelOverO2",
+      "pattern": "public func IsCHIROptimizationLevelOverO2(): Bool {"
+    },
+    {
+      "model": "opt_backend_disable",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "line": 14,
+      "symbol": "GetEffectiveOptimizationLevel",
+      "pattern": "func GetEffectiveOptimizationLevel(driverOptions: DriverOptions): OptimizationLe"
+    },
+    {
+      "model": "opt_hosted_pipeline",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "line": 63,
+      "symbol": "OPTSetOptimizationLevelOptions",
+      "pattern": "public func OPTSetOptimizationLevelOptions(setOptionHandler: (String) -> Unit, d"
+    },
+    {
+      "model": "opt_freestanding_wasm",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "line": 63,
+      "symbol": "OPTSetOptimizationLevelOptions",
+      "pattern": "public func OPTSetOptimizationLevelOptions(setOptionHandler: (String) -> Unit, d"
+    },
+    {
+      "model": "opt_llc_size",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "line": 243,
+      "symbol": "LLCSetOptimizationLevelOptions",
+      "pattern": "public func LLCSetOptimizationLevelOptions(setOptionHandler: (String) -> Unit, d"
+    },
+    {
+      "model": "opt_frontend_loop_width",
+      "repo": "cjcj",
+      "file": "packages/option/src/BackendConfig.cj",
+      "line": 343,
+      "symbol": "ShouldOptimizeFrontendLoops",
+      "pattern": "public func ShouldOptimizeFrontendLoops(options: GlobalOptions): Bool {"
+    },
+    {
+      "model": "opt_tier_exclusions",
+      "repo": "cjcj",
+      "file": "packages/option/src/BackendConfig.cj",
+      "line": 44,
+      "symbol": "CanUseTieredCGUOpt",
+      "pattern": "public func CanUseTieredCGUOpt(opts: GlobalOptions, pgoAction!: UInt8 = 0): Bool"
+    },
+    {
+      "model": "tier_ResolveTieredPassPipeline",
+      "repo": "cjcj",
+      "file": "packages/option/src/BackendConfig.cj",
+      "line": 86,
+      "symbol": "ResolveTieredPassPipeline",
+      "pattern": "public func ResolveTieredPassPipeline(opts: GlobalOptions, tier: CGUOptTier, bas"
+    },
+    {
+      "model": "tier_ResolveTieredLlcOptFlag",
+      "repo": "cjcj",
+      "file": "packages/option/src/BackendConfig.cj",
+      "line": 93,
+      "symbol": "ResolveTieredLlcOptFlag",
+      "pattern": "public func ResolveTieredLlcOptFlag(opts: GlobalOptions, tier: CGUOptTier, baseF"
+    },
+    {
+      "model": "diag_grammar",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "line": 472,
+      "symbol": "parseDiagFormat",
+      "pattern": "private func parseDiagFormat(opts: GlobalOptions, value: String): ActionResult {"
+    },
+    {
+      "model": "diag_driver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "line": 159,
+      "symbol": "ExecuteFrontendPhase",
+      "pattern": "public func ExecuteFrontendPhase(driver: Driver): Bool {"
+    },
+    {
+      "model": "diag_standalone",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 346,
+      "symbol": "ConfigureFrontendDiagnostics",
+      "pattern": "private func ConfigureFrontendDiagnostics(diag: DiagnosticEngine, globalOptions:"
+    },
+    {
+      "model": "remarks_format_precedence",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 249,
+      "symbol": "ExecuteCompile",
+      "pattern": "private func ExecuteCompile(instance: DefaultCompilerInstance): Bool {"
+    },
+    {
+      "model": "remarks_grammar",
+      "repo": "cjcj",
+      "file": "packages/option/src/Options.cj",
+      "line": 21,
+      "symbol": "optionValues",
+      "pattern": "private func optionValues(kind: OptionValueKind): Array<OptionValue> {"
+    },
+    {
+      "model": "remarks_finally",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 249,
+      "symbol": "ExecuteCompile",
+      "pattern": "private func ExecuteCompile(instance: DefaultCompilerInstance): Bool {"
+    },
+    {
+      "model": "darwin_canonical",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "line": 101,
+      "symbol": "TripleInfo.ToTripleString",
+      "pattern": "public func ToTripleString(): String {"
+    },
+    {
+      "model": "p3_async_transition",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "cli_function_sections_precedence",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "line": 1519,
+      "symbol": "GlobalOptions.PerformPostActions",
+      "pattern": "protected open func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "tool_user_search",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "line": 584,
+      "symbol": "ToolChain.FindOptionalUserToolPath",
+      "pattern": "protected func FindOptionalUserToolPath(toolName: String): String {"
+    },
+    {
+      "model": "tool_executable_filter",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "line": 559,
+      "symbol": "ToolChain.FindToolPath",
+      "pattern": "protected func FindToolPath(toolName: String, paths: ArrayList<String>): String "
+    },
+    {
+      "model": "gnu_ar_preference",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Gnu.cj",
+      "line": 65,
+      "symbol": "Gnu.PrepareDependencyPath",
+      "pattern": "public open override func PrepareDependencyPath(): Bool {"
+    },
+    {
+      "model": "gnu_special_linker",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Gnu.cj",
+      "line": 65,
+      "symbol": "Gnu.PrepareDependencyPath",
+      "pattern": "public open override func PrepareDependencyPath(): Bool {"
+    },
+    {
+      "model": "backend_required_tools",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "line": 82,
+      "symbol": "CJNATIVEBackend.ResolveCompilerTools",
+      "pattern": "private func ResolveCompilerTools(): Bool {"
+    },
+    {
+      "model": "backend_stream_bypass",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "line": 72,
+      "symbol": "CJNATIVEBackend.PrepareDependencyPath",
+      "pattern": "protected override func PrepareDependencyPath(): Bool {"
+    },
+    {
+      "model": "wasm_bundled_pair",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 201,
+      "symbol": "Wasm_CJNATIVE.PrepareDependencyPath",
+      "pattern": "public override func PrepareDependencyPath(): Bool {"
+    },
+    {
+      "model": "wasm_component_prepare",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 201,
+      "symbol": "Wasm_CJNATIVE.PrepareDependencyPath",
+      "pattern": "public override func PrepareDependencyPath(): Bool {"
+    },
+    {
+      "model": "wasi_libc_probe",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 201,
+      "symbol": "Wasm_CJNATIVE.PrepareDependencyPath",
+      "pattern": "public override func PrepareDependencyPath(): Bool {"
+    },
+    {
+      "model": "archiver_fastpath",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Gnu.cj",
+      "line": 277,
+      "symbol": "Gnu.UsesBundledArchiver",
+      "pattern": "protected func UsesBundledArchiver(objFiles: ArrayList<TempFileInfo>): Bool {"
+    },
+    {
+      "model": "gnu_partial_link",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Gnu.cj",
+      "line": 102,
+      "symbol": "Gnu.ProcessGeneration",
+      "pattern": "public open override func ProcessGeneration(input: ArrayList<TempFileInfo>): Boo"
+    },
+    {
+      "model": "gnu_output_route",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Gnu.cj",
+      "line": 119,
+      "symbol": "Gnu.FinishGeneration",
+      "pattern": "protected func FinishGeneration(objFiles: ArrayList<TempFileInfo>): Bool {"
+    },
+    {
+      "model": "artifact_kind_dispatch",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "line": 457,
+      "symbol": "ToolChain.GetOutputFileInfo",
+      "pattern": "protected func GetOutputFileInfo(objFiles: ArrayList<TempFileInfo>): TempFileInf"
+    },
+    {
+      "model": "lto_static_stop",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "line": 156,
+      "symbol": "CJNATIVEBackend.ProcessGenerationOfNormalCompile",
+      "pattern": "private func ProcessGenerationOfNormalCompile(bitCodeFiles: ArrayList<TempFileIn"
+    },
+    {
+      "model": "lto_replay_parity",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "line": 312,
+      "symbol": "CJNATIVEBackend.ProcessGenerationOfIncrementalNoChangeCompile",
+      "pattern": "private func ProcessGenerationOfIncrementalNoChangeCompile(bitCodeFiles: ArrayLi"
+    },
+    {
+      "model": "lto_final_opt_bc",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "line": 400,
+      "symbol": "CJNATIVEBackend.GeneratePreprocessTools",
+      "pattern": "private func GeneratePreprocessTools(bitCodeFiles: ArrayList<TempFileInfo>): Arr"
+    },
+    {
+      "model": "backend_successor_fanout",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "line": 383,
+      "symbol": "CJNATIVEBackend.ChainCompileAfterPreprocess",
+      "pattern": "private func ChainCompileAfterPreprocess(saveAssembly: Bool): Unit {"
+    },
+    {
+      "model": "backend_cjo_collision",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Backend.cj",
+      "line": 18,
+      "symbol": "Backend.Generate",
+      "pattern": "public func Generate(): Bool {"
+    },
+    {
+      "model": "relocs_elf_domain",
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "line": 176,
+      "symbol": "DriverOptions.PerformPostActions",
+      "pattern": "protected override func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "bbmap_target",
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "line": 176,
+      "symbol": "DriverOptions.PerformPostActions",
+      "pattern": "protected override func PerformPostActions(): Bool {"
+    },
+    {
+      "model": "sanitizer_rpath_conflict",
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "line": 293,
+      "symbol": "DriverOptions.CheckSanitizerRPath",
+      "pattern": "private func CheckSanitizerRPath(): Bool {"
+    },
+    {
+      "model": "link_unsigned_order",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "line": 73,
+      "symbol": "ToolChain.CompareInputOrderTuples",
+      "pattern": "private func CompareInputOrderTuples(left: (String, UInt64), right: (String, UIn"
+    },
+    {
+      "model": "link_stable_ties",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "line": 431,
+      "symbol": "ToolChain.SortInputlibraryFileAndAppend",
+      "pattern": "protected func SortInputlibraryFileAndAppend(tool: Tool, objFiles: ArrayList<Tem"
+    },
+    {
+      "model": "link_fragment_ordinal",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "line": 414,
+      "symbol": "ToolChain.AppendLinkOptionsFromInput",
+      "pattern": "protected func AppendLinkOptionsFromInput(inputOrderTuples: ArrayList<(String, U"
+    },
+    {
+      "model": "js_runtime_before_user_libc",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "js_runtime_before_default_libc",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "wasm_runtime_multiplicity",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "wasm_thread_libc",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "wasm_no_entry",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "wasm_strip",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "wasm_compress",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bool"
+    },
+    {
+      "model": "rsp_tool_threshold",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 16,
+      "symbol": "WindowsLinkerNeedsResponseFile",
+      "pattern": "func WindowsLinkerNeedsResponseFile(program: String, commandLength: Int64): Bool"
+    },
+    {
+      "model": "rsp_literal_quote",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 32,
+      "symbol": "AppendWindowsQuotedArgument",
+      "pattern": "private func AppendWindowsQuotedArgument(out: ArrayList<UInt8>, argument: String"
+    },
+    {
+      "model": "rsp_closing_quote",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 32,
+      "symbol": "AppendWindowsQuotedArgument",
+      "pattern": "private func AppendWindowsQuotedArgument(out: ArrayList<UInt8>, argument: String"
+    },
+    {
+      "model": "rsp_pending_run",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 32,
+      "symbol": "AppendWindowsQuotedArgument",
+      "pattern": "private func AppendWindowsQuotedArgument(out: ArrayList<UInt8>, argument: String"
+    },
+    {
+      "model": "rsp_payload_cardinality",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 60,
+      "symbol": "SerializeWindowsResponseFile",
+      "pattern": "func SerializeWindowsResponseFile(arguments: Array<String>): String {"
+    },
+    {
+      "model": "rsp_direct_separator",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 50,
+      "symbol": "BuildWindowsCommandLine",
+      "pattern": "func BuildWindowsCommandLine(arguments: Array<String>): String {"
+    },
+    {
+      "model": "rsp_launch_fallback",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "line": 72,
+      "symbol": "PrepareWindowsToolCommandLine",
+      "pattern": "func PrepareWindowsToolCommandLine(arguments: Array<String>): String {"
+    },
+    {
+      "model": "rsp_tracking_pair",
+      "repo": "cjcj",
+      "file": "packages/option/src/TempFileManager.cj",
+      "line": 190,
+      "symbol": "TempFileManager.CreateResponseFile",
+      "pattern": "public func CreateResponseFile(content: String): CoreOption<String> {"
+    },
+    {
+      "model": "rsp_write_failure_cleanup",
+      "repo": "cjcj",
+      "file": "packages/option/src/TempFileManager.cj",
+      "line": 190,
+      "symbol": "TempFileManager.CreateResponseFile",
+      "pattern": "public func CreateResponseFile(content: String): CoreOption<String> {"
+    },
+    {
+      "model": "cleanup_reverse_index",
+      "repo": "cjcj",
+      "file": "packages/option/src/TempFileManager.cj",
+      "line": 211,
+      "symbol": "TempFileManager.DeleteTempFiles",
+      "pattern": "public func DeleteTempFiles(): Unit {"
+    },
+    {
+      "model": "cleanup_rsp_child_first",
+      "repo": "cjcj",
+      "file": "packages/option/src/TempFileManager.cj",
+      "line": 211,
+      "symbol": "TempFileManager.DeleteTempFiles",
+      "pattern": "public func DeleteTempFiles(): Unit {"
+    },
+    {
+      "model": "cleanup_signal_bounds",
+      "repo": "cjcj",
+      "file": "packages/option/src/TempFileManager.cj",
+      "line": 234,
+      "symbol": "TempFileManager.DeleteTempFilesSignalSafe",
+      "pattern": "public func DeleteTempFilesSignalSafe(): Unit {"
+    },
+    {
+      "model": "cleanup_failure_precedence",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Main.cj",
+      "line": 27,
+      "symbol": "RunDriverMain",
+      "pattern": "public func RunDriverMain(args: Array<String>): Int64 {"
+    },
+    {
+      "model": "job_terminal_partition",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 10,
+      "symbol": "RecordFinishedTool",
+      "pattern": "private func RecordFinishedTool(command: Int64, state: ToolFutureState, future: "
+    },
+    {
+      "model": "job_successor_release",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 10,
+      "symbol": "RecordFinishedTool",
+      "pattern": "private func RecordFinishedTool(command: Int64, state: ToolFutureState, future: "
+    },
+    {
+      "model": "job_legacy_tokens",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 10,
+      "symbol": "RecordFinishedTool",
+      "pattern": "private func RecordFinishedTool(command: Int64, state: ToolFutureState, future: "
+    },
+    {
+      "model": "job_lease_exactly_once",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolFuture.cj",
+      "line": 301,
+      "symbol": "BudgetedToolFuture.SyncFromInner",
+      "pattern": "private func SyncFromInner(state: ToolFutureState): ToolFutureState {"
+    },
+    {
+      "model": "job_wait_any_progress",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 32,
+      "symbol": "CheckExecuteResult",
+      "pattern": "private func CheckExecuteResult(checklist: TreeMap<Int64, ToolFuture>, tools: Ha"
+    },
+    {
+      "model": "job_idle_wait",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 32,
+      "symbol": "CheckExecuteResult",
+      "pattern": "private func CheckExecuteResult(checklist: TreeMap<Int64, ToolFuture>, tools: Ha"
+    },
+    {
+      "model": "job_admission_mux",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 106,
+      "symbol": "Job.ExecuteBatch",
+      "pattern": "func ExecuteBatch(cmdBatch: ToolBatch, verbose: Bool): Bool {"
+    },
+    {
+      "model": "job_last_successor",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 106,
+      "symbol": "Job.ExecuteBatch",
+      "pattern": "func ExecuteBatch(cmdBatch: ToolBatch, verbose: Bool): Bool {"
+    },
+    {
+      "model": "job_duplicate_commands",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 106,
+      "symbol": "Job.ExecuteBatch",
+      "pattern": "func ExecuteBatch(cmdBatch: ToolBatch, verbose: Bool): Bool {"
+    },
+    {
+      "model": "job_failure_drain",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 106,
+      "symbol": "Job.ExecuteBatch",
+      "pattern": "func ExecuteBatch(cmdBatch: ToolBatch, verbose: Bool): Bool {"
+    },
+    {
+      "model": "job_join_before_cleanup",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 106,
+      "symbol": "Job.ExecuteBatch",
+      "pattern": "func ExecuteBatch(cmdBatch: ToolBatch, verbose: Bool): Bool {"
+    },
+    {
+      "model": "job_poll_conservation",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "line": 32,
+      "symbol": "CheckExecuteResult",
+      "pattern": "private func CheckExecuteResult(checklist: TreeMap<Int64, ToolFuture>, tools: Ha"
+    },
+    {
+      "model": "job_spawn_refund",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Tool.cj",
+      "line": 467,
+      "symbol": "Tool.RunImpl",
+      "pattern": "private func RunImpl(lease: Option<ConcurrencyLease>, verbose!: Bool = false): T"
+    },
+    {
+      "model": "posix_exit_status",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolFuture.cj",
+      "line": 416,
+      "symbol": "LinuxProcessFuture.FinalizeWait",
+      "pattern": "private func FinalizeWait(waitResult: Int32, status: Int32): ToolFutureState {"
+    },
+    {
+      "model": "posix_signal_status",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolFuture.cj",
+      "line": 416,
+      "symbol": "LinuxProcessFuture.FinalizeWait",
+      "pattern": "private func FinalizeWait(waitResult: Int32, status: Int32): ToolFutureState {"
+    },
+    {
+      "model": "posix_retry_eintr",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolFuture.cj",
+      "line": 452,
+      "symbol": "LinuxProcessFuture.Wait",
+      "pattern": "public override func Wait(): ToolFutureState {"
+    },
+    {
+      "model": "windows_wait_error",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolFuture.cj",
+      "line": 361,
+      "symbol": "WindowsProcessFuture.WaitWithTimeout",
+      "pattern": "private func WaitWithTimeout(timeoutMs: UInt32): ToolFutureState {"
+    },
+    {
+      "model": "stage_index_bijection",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 22,
+      "symbol": "CompileStageIndex",
+      "pattern": "public func CompileStageIndex(stage: CompileStage): Int64 {"
+    },
+    {
+      "model": "stage_dispatch_alignment",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 119,
+      "symbol": "PerformStage",
+      "pattern": "private func PerformStage(stages: CompilerStages, stage: CompileStage): Bool {"
+    },
+    {
+      "model": "stage_inclusive_cutoff",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_v2_export",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_lower_once",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_v2_publish_order",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_cjo_short_circuit",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_sema_halt",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_codegen_dependencies",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_first_failure",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 81,
+      "symbol": "RunPipeline",
+      "pattern": "private func RunPipeline(core: CompilerInstance, stages: CompilerStages, stage: "
+    },
+    {
+      "model": "stage_plugin_cleanup",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "line": 73,
+      "symbol": "RunCompileStages",
+      "pattern": "public func RunCompileStages(core: CompilerInstance, stages: CompilerStages, sta"
+    },
+    {
+      "model": "lex_lazy_parse",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "line": 388,
+      "symbol": "FullCompileStrategyImpl.ParseFilesWithTaskQueue",
+      "pattern": "public func ParseFilesWithTaskQueue(fileInfoQueue: ArrayList<(String, UInt64)>):"
+    },
+    {
+      "model": "parse_worker_budget",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "line": 388,
+      "symbol": "FullCompileStrategyImpl.ParseFilesWithTaskQueue",
+      "pattern": "public func ParseFilesWithTaskQueue(fileInfoQueue: ArrayList<(String, UInt64)>):"
+    },
+    {
+      "model": "parse_incremental_eligibility",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "line": 183,
+      "symbol": "FullCompileStrategy.Parse",
+      "pattern": "public override func Parse(): Bool {"
+    },
+    {
+      "model": "parse_queue_uniqueness",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "line": 253,
+      "symbol": "FullCompileStrategyImpl.ParseOnePackage",
+      "pattern": "public func ParseOnePackage(files: ArrayList<String>, defaultPackageName: String"
+    },
+    {
+      "model": "diagnostic_delta_ConditionCompile",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "line": 85,
+      "symbol": "CompileStrategy.ConditionCompile",
+      "pattern": "public func ConditionCompile(): Bool {"
+    },
+    {
+      "model": "diagnostic_delta_MacroExpand",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "line": 149,
+      "symbol": "CompileStrategy.MacroExpand",
+      "pattern": "public func MacroExpand(): Bool {"
+    },
+    {
+      "model": "sema_absolute_error_stop",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 538,
+      "symbol": "CompilerInstance.RunRealSema",
+      "pattern": "private func RunRealSema(): Bool {"
+    },
+    {
+      "model": "sema_combined_outcome",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 434,
+      "symbol": "CompilerInstance.PerformSema",
+      "pattern": "public func PerformSema(): Bool {"
+    },
+    {
+      "model": "macro_before_plugin",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 368,
+      "symbol": "CompilerInstance.PerformMacroExpand",
+      "pattern": "public func PerformMacroExpand(): Bool {"
+    },
+    {
+      "model": "plugin_diagnostic_halt",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "line": 171,
+      "symbol": "CompilerPlugins.run",
+      "pattern": "private func run(ci: CompilerInstance, stage: UInt32, name: String,"
+    },
+    {
+      "model": "plugin_stable_priority",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "line": 158,
+      "symbol": "CompilerPlugins.add",
+      "pattern": "func add(plugin: CompilerPlugin, opts: GlobalOptions): Unit {"
+    },
+    {
+      "model": "plugin_rollback_sticky",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "line": 158,
+      "symbol": "CompilerPlugins.add",
+      "pattern": "func add(plugin: CompilerPlugin, opts: GlobalOptions): Unit {"
+    },
+    {
+      "model": "plugin_chir_integrity",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "line": 240,
+      "symbol": "CompilerPlugins.chir",
+      "pattern": "func chir(ci: CompilerInstance, arena: ChirArenaPackage, stage: UInt32): Option<"
+    },
+    {
+      "model": "lowering_exception_class",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 253,
+      "symbol": "ToCHIR.LowerPackage",
+      "pattern": "private func LowerPackage(options: GlobalOptions, jobs: Int64): Option<ChirArena"
+    },
+    {
+      "model": "chir_opt_phase_gate",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 203,
+      "symbol": "ToCHIR.RunLoweredArenaPipeline",
+      "pattern": "func RunLoweredArenaPipeline(lowered: ChirArenaPackage, jobs: Int64): Option<Chi"
+    },
+    {
+      "model": "chir_postopt_freeze",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 203,
+      "symbol": "ToCHIR.RunLoweredArenaPipeline",
+      "pattern": "func RunLoweredArenaPipeline(lowered: ChirArenaPackage, jobs: Int64): Option<Chi"
+    },
+    {
+      "model": "chir_wire_materialization",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 203,
+      "symbol": "ToCHIR.RunLoweredArenaPipeline",
+      "pattern": "func RunLoweredArenaPipeline(lowered: ChirArenaPackage, jobs: Int64): Option<Chi"
+    },
+    {
+      "model": "chir_hierarchy_safety",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 376,
+      "symbol": "RunArenaOptimization",
+      "pattern": "private func RunArenaOptimization(arena: ChirArenaPackage, small: ArenaSmallOpts"
+    },
+    {
+      "model": "chir_lambda_inline",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 376,
+      "symbol": "RunArenaOptimization",
+      "pattern": "private func RunArenaOptimization(arena: ChirArenaPackage, small: ArenaSmallOpts"
+    },
+    {
+      "model": "chir_split_pass_once",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 376,
+      "symbol": "RunArenaOptimization",
+      "pattern": "private func RunArenaOptimization(arena: ChirArenaPackage, small: ArenaSmallOpts"
+    },
+    {
+      "model": "chir_range_diagnostic_stop",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 376,
+      "symbol": "RunArenaOptimization",
+      "pattern": "private func RunArenaOptimization(arena: ChirArenaPackage, small: ArenaSmallOpts"
+    },
+    {
+      "model": "interface_dispatch",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 262,
+      "symbol": "CompileInputs",
+      "pattern": "private func CompileInputs(instance: DefaultCompilerInstance): Bool {"
+    },
+    {
+      "model": "object_only_route",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 262,
+      "symbol": "CompileInputs",
+      "pattern": "private func CompileInputs(instance: DefaultCompilerInstance): Bool {"
+    },
+    {
+      "model": "frontend_codegen_cut",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 262,
+      "symbol": "CompileInputs",
+      "pattern": "private func CompileInputs(instance: DefaultCompilerInstance): Bool {"
+    },
+    {
+      "model": "frontend_result_barrier",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 262,
+      "symbol": "CompileInputs",
+      "pattern": "private func CompileInputs(instance: DefaultCompilerInstance): Bool {"
+    },
+    {
+      "model": "interface_prefix_consistency",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 119,
+      "symbol": "DefaultCompilerInstance.CompileCjoInterface",
+      "pattern": "public func CompileCjoInterface(): Bool {"
+    },
+    {
+      "model": "interface_no_codegen",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 119,
+      "symbol": "DefaultCompilerInstance.CompileCjoInterface",
+      "pattern": "public func CompileCjoInterface(): Bool {"
+    },
+    {
+      "model": "cjo_write_once",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 126,
+      "symbol": "DefaultCompilerInstance.PerformCjoSaving",
+      "pattern": "public open func PerformCjoSaving(): Bool {"
+    },
+    {
+      "model": "cjo_common_deferred",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 135,
+      "symbol": "DefaultCompilerInstance.PerformResultsSaving",
+      "pattern": "public open func PerformResultsSaving(): Bool {"
+    },
+    {
+      "model": "interface_debug_path",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 186,
+      "symbol": "DefaultCompilerInstance.SaveCjo",
+      "pattern": "public func SaveCjo(pkg: Package): Bool {"
+    },
+    {
+      "model": "cjo_write_failure",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 186,
+      "symbol": "DefaultCompilerInstance.SaveCjo",
+      "pattern": "public func SaveCjo(pkg: Package): Bool {"
+    },
+    {
+      "model": "cjo_package_batch",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 242,
+      "symbol": "DefaultCompilerInstance.SaveCjos",
+      "pattern": "protected func SaveCjos(pkgs: ArrayList<Package>): Bool {"
+    },
+    {
+      "model": "incremental_interface_domain",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 216,
+      "symbol": "DefaultCompilerInstance.ShouldSaveCjoForOutputMode",
+      "pattern": "protected func ShouldSaveCjoForOutputMode(): Bool {"
+    },
+    {
+      "model": "dump_error_barrier",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 296,
+      "symbol": "PerformDumpAction",
+      "pattern": "private func PerformDumpAction(instance: DefaultCompilerInstance, dumpAction: Du"
+    },
+    {
+      "model": "cache_disable_before_clone",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 207,
+      "symbol": "ConfigureIncrementalCompilation",
+      "pattern": "public func ConfigureIncrementalCompilation(opts: OptionBaseGlobalOptions): Unit"
+    },
+    {
+      "model": "cache_instance_eligibility",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 213,
+      "symbol": "NeedCreateIncrementalCompilerInstance",
+      "pattern": "public func NeedCreateIncrementalCompilerInstance(opts: GlobalOptions): Bool {"
+    },
+    {
+      "model": "cache_public_identity",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 369,
+      "symbol": "PublishedCjoMatchesCache",
+      "pattern": "func PublishedCjoMatchesCache(options: GlobalOptions, packageName: String): Bool"
+    },
+    {
+      "model": "cache_split_and_apc",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 389,
+      "symbol": "CheckCachedSplitInfo",
+      "pattern": "private func CheckCachedSplitInfo(packageName: String, options: GlobalOptions): "
+    },
+    {
+      "model": "cache_nochange_certificate",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 37,
+      "symbol": "IncrementalCompilerInstance.PerformIncrementalScopeAnalysis",
+      "pattern": "public override func PerformIncrementalScopeAnalysis(): Bool {"
+    },
+    {
+      "model": "cache_incremental_fallback",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 37,
+      "symbol": "IncrementalCompilerInstance.PerformIncrementalScopeAnalysis",
+      "pattern": "public override func PerformIncrementalScopeAnalysis(): Bool {"
+    },
+    {
+      "model": "cache_missing_object",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 37,
+      "symbol": "IncrementalCompilerInstance.PerformIncrementalScopeAnalysis",
+      "pattern": "public override func PerformIncrementalScopeAnalysis(): Bool {"
+    },
+    {
+      "model": "cache_missing_bitcode",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 37,
+      "symbol": "IncrementalCompilerInstance.PerformIncrementalScopeAnalysis",
+      "pattern": "public override func PerformIncrementalScopeAnalysis(): Bool {"
+    },
+    {
+      "model": "rollback_backend_barrier",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "line": 183,
+      "symbol": "ExecuteFrontendByDriver",
+      "pattern": "public func ExecuteFrontendByDriver(instance: DefaultCompilerInstance, driver: F"
+    },
+    {
+      "model": "rollback_full_codegen",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 268,
+      "symbol": "IncrementalCompilerInstance.PerformCodeGen",
+      "pattern": "public override func PerformCodeGen(): Bool {"
+    },
+    {
+      "model": "codegen_invalidation_barrier",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 268,
+      "symbol": "IncrementalCompilerInstance.PerformCodeGen",
+      "pattern": "public override func PerformCodeGen(): Bool {"
+    },
+    {
+      "model": "cache_partition_flag",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 353,
+      "symbol": "IncrementalCompilerInstance.LoadCachedCodegenResult",
+      "pattern": "private func LoadCachedCodegenResult(): Unit {"
+    },
+    {
+      "model": "incremental_full_chir",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "line": 246,
+      "symbol": "IncrementalCompilerInstance.PerformCHIRCompilation",
+      "pattern": "public override func PerformCHIRCompilation(): Bool {"
+    },
+    {
+      "model": "cache_diagnostic_priority",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 402,
+      "symbol": "CompilerInstance.CalculateASTCache",
+      "pattern": "public func CalculateASTCache(): Bool {"
+    },
+    {
+      "model": "cache_write_domain",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 1213,
+      "symbol": "CompilerInstance.ShouldWriteCacheFile",
+      "pattern": "private func ShouldWriteCacheFile(): Bool {"
+    },
+    {
+      "model": "cache_unlink_domain",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 939,
+      "symbol": "CompilerInstance.InvalidateCachedInfoOnDisk",
+      "pattern": "public func InvalidateCachedInfoOnDisk(): Bool {"
+    },
+    {
+      "model": "cache_stage_transaction",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "line": 950,
+      "symbol": "CompilerInstance.StageCachedInfoToDisk",
+      "pattern": "public func StageCachedInfoToDisk(updateCachedInfo: () -> Unit): (Bool, String, "
+    },
+    {
+      "model": "interface_copy_transaction",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "line": 302,
+      "symbol": "PublishFrontendCjoOutputs",
+      "pattern": "private func PublishFrontendCjoOutputs(opts: DriverOptions): Bool {"
+    },
+    {
+      "model": "driver_backend_dispatch",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "line": 124,
+      "symbol": "Driver.ExecuteCompilation",
+      "pattern": "public func ExecuteCompilation(): Bool {"
+    },
+    {
+      "model": "driver_commit_order",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "line": 124,
+      "symbol": "Driver.ExecuteCompilation",
+      "pattern": "public func ExecuteCompilation(): Bool {"
+    },
+    {
+      "model": "driver_atomic_copy_failure",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "line": 103,
+      "symbol": "Driver.CommitPendingCachedAst",
+      "pattern": "internal func CommitPendingCachedAst(): Bool {"
+    },
+    {
+      "model": "driver_discard_idempotence",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "line": 116,
+      "symbol": "Driver.DiscardPendingCachedAst",
+      "pattern": "internal func DiscardPendingCachedAst(): Unit {"
+    },
+    {
+      "model": "driver_toolchain_barrier",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "line": 174,
+      "symbol": "Driver.InvokeCompileToolchain",
+      "pattern": "public func InvokeCompileToolchain(): Bool {"
+    },
+    {
+      "model": "stream_planning_gate",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/FrontendOptions.cj",
+      "line": 35,
+      "symbol": "GlobalOptions.PlanFinalizedBitcode",
+      "pattern": "public func PlanFinalizedBitcode(packageName: String, total: Int64): Option<Arra"
+    },
+    {
+      "model": "stream_failure_latch",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/FrontendOptions.cj",
+      "line": 54,
+      "symbol": "GlobalOptions.PublishFinalizedBitcode",
+      "pattern": "public func PublishFinalizedBitcode(index: Int64, saved: Bool): Unit {"
+    },
+    {
+      "model": "codegen_work_bound",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "line": 254,
+      "symbol": "DefaultCompilerInstance.CodegenAllPackages",
+      "pattern": "protected func CodegenAllPackages(enableIncrement: Bool,"
+    }
+  ]
+}

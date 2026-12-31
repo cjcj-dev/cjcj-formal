@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **226 个验证套件**（共 **230 个执行步骤**：142 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 57 组 LLVM/SMT + 13 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **232 个验证套件**（共 **236 个执行步骤**：142 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 63 组 LLVM/SMT + 13 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -197,7 +197,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（57 组 / 29 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（63 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -258,6 +258,12 @@
 | `llvm_smt/tools_deep_wave34` | W34 | cjpm、cjlint、cjfmt、LSP、HLE 与计数器（187 对） |
 | `llvm_smt/deep_stdlib_stdx` | W35 | 标准库与 stdx 核心函数（61 对） |
 | `llvm_smt/deep_cjcj_llvm_backend` | W35 | cjcj-llvm 栈图编码与后端下降（132 对） |
+| `llvm_smt/chir_alive2_tv_wave35` | W35 | CHIR 原生/Wasm 下降、类型转换、分析与布局的翻译验证（518 对） |
+| `llvm_smt/deep_driver_build_wave35` | W35 | 编译器驱动的命令行、构建流水线与增量缓存（207 对） |
+| `llvm_smt/deep_wasm_browser_e2e` | W35 | Wasm 浏览器 ABI、VFS 与运行时宿主接口（182 对） |
+| `llvm_smt/deep_gc_safepoint_abi` | W35 | 编译器、cjcj-llvm 与运行时之间的 GC 安全点和布局 ABI（214 对） |
+| `llvm_smt/deep_stdlib_stdx_safety` | W35 | 标准库与 stdx 的内存、锁、索引与算术安全（383 对） |
+| `llvm_smt/deep_stdx_json_syntax_w36` | W36 | stdx JSON、编解码、日志与序列化（214 对） |
 
 ### Wave 34–35 自动验证条件生成（13 组）
 
@@ -271,7 +277,7 @@
 | cangjie-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls`（W35）1,125 |
 | cjcj-tools | `vcgen/vcgen_tools` 2,495、`vcgen/vcgen_tools_ext` 637 |
 
-Wave 34 共 55,199 对，Wave 35 新增 1,507 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
+Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 214 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
 
 ---
 

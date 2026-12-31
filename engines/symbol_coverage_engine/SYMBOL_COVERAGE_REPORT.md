@@ -5,15 +5,15 @@
 | cjcj-runtime | 14 | 142 | 4,840 | 399 | 3 | 4,438 | 0 | 91.69% | 13,434 | 2 |
 | cjcj | 24 | 802 | 25,186 | 1,508 | 8 | 23,655 | 15 | 93.98% | 94,381 | 114 |
 | cangjie-runtime | 49 | 568 | 14,084 | 1,169 | 61 | 12,669 | 185 | 91.27% | 24,186 | 121 |
-| cangjie-stdx | 48 | 358 | 8,843 | 445 | 37 | 8,029 | 332 | 94.55% | 19,520 | 21 |
+| cangjie-stdx | 48 | 358 | 8,843 | 444 | 37 | 8,030 | 332 | 94.56% | 19,520 | 9 |
 | cjcj-tools | 10 | 241 | 3,340 | 200 | 7 | 3,133 | 0 | 93.80% | 15,072 | 6 |
-| **合计** | 145 | 2,111 | 56,293 | 3,721 | 116 | 51,924 | 532 | 93.18% | 166,593 | 264 |
+| **合计** | 145 | 2,111 | 56,293 | 3,720 | 116 | 51,925 | 532 | 93.19% | 166,593 | 252 |
 
-仅统计有函数体的实现时，共 53,345 个，其中 L0 993 个、L1 36 个、L2 51,784 个、L3 532 个。
+仅统计有函数体的实现时，共 53,345 个，其中 L0 992 个、L1 36 个、L2 51,785 个、L3 532 个。
 
 ## 统计口径
 
-- 按声明位置去重，每个符号只计最高等级。共读取 225 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。176 个套件有可定位的正向验证与负对照记录。
+- 按声明位置去重，每个符号只计最高等级。共读取 231 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。182 个套件有可定位的正向验证与负对照记录。
 - **L0** 暂无可唯一归属的引用。仅文件命中、类型名、普通代码片段和无法区分的重载均不加分。
 - **L1** 有明确声明锚点或结构、ABI、MC 检查。未通过、超时或缺少对应负对照证据的模型最多计入此级。
 - **L2** 声明明确关联到形式模型，回放成功且有相应负对照被拒绝的记录。模型只覆盖选定性质。
@@ -192,56 +192,56 @@
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 12 | `Mgf1` | `src/stdx/net/tls/native/provider_signature.c:144:12` |
-| 2 | 8 | `ContextKey.init` | `src/stdx/net/tls/context_cache.cj:32:5` |
-| 3 | 1 | `CipherSuite.init` | `src/stdx/net/tls/cipher_suite.cj:14:5` |
-| 4 | 0 | `Mailbox.add` | `src/stdx/actors/mailbox.cj:26:5` |
-| 5 | 0 | `Mailbox.remove` | `src/stdx/actors/mailbox.cj:27:5` |
-| 6 | 0 | `CHIRAnno.create` | `src/stdx/chir/chir_anno.cj:44:12` |
-| 7 | 0 | `CHIRAnno.defaultValue` | `src/stdx/chir/chir_anno.cj:46:12` |
-| 8 | 0 | `CHIRAnno.get` | `src/stdx/chir/chir_anno.cj:48:5` |
-| 9 | 0 | `CHIRAnno.set` | `src/stdx/chir/chir_anno.cj:50:5` |
-| 10 | 0 | `FuncCall.getArgs` | `src/stdx/chir/expression.cj:1658:12` |
-| 11 | 0 | `Value.calculateHashCode` | `src/stdx/chir/value.cj:261:20` |
-| 12 | 0 | `CJ_TAR_GetMode` | `src/stdx/compress/tar/native.cj:90:9` |
-| 13 | 0 | `CJ_TAR_GetUid` | `src/stdx/compress/tar/native.cj:92:9` |
-| 14 | 0 | `CJ_TAR_GetGid` | `src/stdx/compress/tar/native.cj:94:9` |
-| 15 | 0 | `CJ_TAR_GetUserName` | `src/stdx/compress/tar/native.cj:96:9` |
-| 16 | 0 | `CJ_TAR_GetGroupName` | `src/stdx/compress/tar/native.cj:98:9` |
-| 17 | 0 | `CJ_TAR_GetDeviceMajor` | `src/stdx/compress/tar/native.cj:100:9` |
-| 18 | 0 | `CJ_TAR_GetDeviceMinor` | `src/stdx/compress/tar/native.cj:102:9` |
-| 19 | 0 | `CJ_TAR_SetMode` | `src/stdx/compress/tar/native.cj:105:9` |
-| 20 | 0 | `CJ_TAR_SetUid` | `src/stdx/compress/tar/native.cj:107:9` |
-| 21 | 0 | `CJ_TAR_SetGid` | `src/stdx/compress/tar/native.cj:109:9` |
-| 22 | 0 | `CJ_TAR_SetUserName` | `src/stdx/compress/tar/native.cj:111:9` |
-| 23 | 0 | `CJ_TAR_SetGroupName` | `src/stdx/compress/tar/native.cj:113:9` |
-| 24 | 0 | `CJ_TAR_SetAccessTime` | `src/stdx/compress/tar/native.cj:116:9` |
-| 25 | 0 | `CJ_TAR_SetChangeTime` | `src/stdx/compress/tar/native.cj:119:9` |
-| 26 | 0 | `CJ_CreateZlibStream` | `src/stdx/compress/zlib/native.cj:70:9` |
-| 27 | 0 | `CJ_SetInput` | `src/stdx/compress/zlib/native.cj:73:9` |
-| 28 | 0 | `CJ_SetOutput` | `src/stdx/compress/zlib/native.cj:76:9` |
-| 29 | 0 | `CJ_FreeZlibStream` | `src/stdx/compress/zlib/native.cj:79:9` |
-| 30 | 0 | `CJ_ZlibStreamEncodeInit` | `src/stdx/compress/zlib/native.cj:82:9` |
-| 31 | 0 | `CJ_ZlibStreamEncode` | `src/stdx/compress/zlib/native.cj:85:9` |
-| 32 | 0 | `CJ_ZlibStreamEncodeFini` | `src/stdx/compress/zlib/native.cj:99:9` |
-| 33 | 0 | `CJ_ZlibStreamDecodeInit` | `src/stdx/compress/zlib/native.cj:102:9` |
-| 34 | 0 | `CJ_ZlibStreamDecode` | `src/stdx/compress/zlib/native.cj:104:9` |
-| 35 | 0 | `CJ_ZlibStreamDecodeFini` | `src/stdx/compress/zlib/native.cj:118:9` |
-| 36 | 0 | `CryptoKit.getRandomGen` | `src/stdx/crypto/common/crypto_kit.cj:12:5` |
-| 37 | 0 | `CryptoKit.publicKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:13:5` |
-| 38 | 0 | `CryptoKit.publicKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:14:5` |
-| 39 | 0 | `CryptoKit.privateKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:15:5` |
-| 40 | 0 | `CryptoKit.privateKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:16:5` |
-| 41 | 0 | `CryptoKit.privateKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:17:5` |
-| 42 | 0 | `CryptoKit.privateKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:18:5` |
-| 43 | 0 | `CryptoKit.dhParametersFromDer` | `src/stdx/crypto/common/crypto_kit.cj:19:5` |
-| 44 | 0 | `CryptoKit.dhParametersFromPem` | `src/stdx/crypto/common/crypto_kit.cj:20:5` |
-| 45 | 0 | `CryptoKit.certificateFromDer` | `src/stdx/crypto/common/crypto_kit.cj:21:5` |
-| 46 | 0 | `CryptoKit.certificateFromPem` | `src/stdx/crypto/common/crypto_kit.cj:22:5` |
-| 47 | 0 | `Key.encodeToDer` | `src/stdx/crypto/common/keys.cj:19:5` |
-| 48 | 0 | `Key.encodeToPem` | `src/stdx/crypto/common/keys.cj:25:5` |
-| 49 | 0 | `Key.decodeDer` | `src/stdx/crypto/common/keys.cj:31:12` |
-| 50 | 0 | `Key.decodeFromPem` | `src/stdx/crypto/common/keys.cj:37:12` |
+| 1 | 8 | `ContextKey.init` | `src/stdx/net/tls/context_cache.cj:32:5` |
+| 2 | 1 | `CipherSuite.init` | `src/stdx/net/tls/cipher_suite.cj:14:5` |
+| 3 | 0 | `Mailbox.add` | `src/stdx/actors/mailbox.cj:26:5` |
+| 4 | 0 | `Mailbox.remove` | `src/stdx/actors/mailbox.cj:27:5` |
+| 5 | 0 | `CHIRAnno.create` | `src/stdx/chir/chir_anno.cj:44:12` |
+| 6 | 0 | `CHIRAnno.defaultValue` | `src/stdx/chir/chir_anno.cj:46:12` |
+| 7 | 0 | `CHIRAnno.get` | `src/stdx/chir/chir_anno.cj:48:5` |
+| 8 | 0 | `CHIRAnno.set` | `src/stdx/chir/chir_anno.cj:50:5` |
+| 9 | 0 | `FuncCall.getArgs` | `src/stdx/chir/expression.cj:1658:12` |
+| 10 | 0 | `Value.calculateHashCode` | `src/stdx/chir/value.cj:261:20` |
+| 11 | 0 | `CJ_TAR_GetMode` | `src/stdx/compress/tar/native.cj:90:9` |
+| 12 | 0 | `CJ_TAR_GetUid` | `src/stdx/compress/tar/native.cj:92:9` |
+| 13 | 0 | `CJ_TAR_GetGid` | `src/stdx/compress/tar/native.cj:94:9` |
+| 14 | 0 | `CJ_TAR_GetUserName` | `src/stdx/compress/tar/native.cj:96:9` |
+| 15 | 0 | `CJ_TAR_GetGroupName` | `src/stdx/compress/tar/native.cj:98:9` |
+| 16 | 0 | `CJ_TAR_GetDeviceMajor` | `src/stdx/compress/tar/native.cj:100:9` |
+| 17 | 0 | `CJ_TAR_GetDeviceMinor` | `src/stdx/compress/tar/native.cj:102:9` |
+| 18 | 0 | `CJ_TAR_SetMode` | `src/stdx/compress/tar/native.cj:105:9` |
+| 19 | 0 | `CJ_TAR_SetUid` | `src/stdx/compress/tar/native.cj:107:9` |
+| 20 | 0 | `CJ_TAR_SetGid` | `src/stdx/compress/tar/native.cj:109:9` |
+| 21 | 0 | `CJ_TAR_SetUserName` | `src/stdx/compress/tar/native.cj:111:9` |
+| 22 | 0 | `CJ_TAR_SetGroupName` | `src/stdx/compress/tar/native.cj:113:9` |
+| 23 | 0 | `CJ_TAR_SetAccessTime` | `src/stdx/compress/tar/native.cj:116:9` |
+| 24 | 0 | `CJ_TAR_SetChangeTime` | `src/stdx/compress/tar/native.cj:119:9` |
+| 25 | 0 | `CJ_CreateZlibStream` | `src/stdx/compress/zlib/native.cj:70:9` |
+| 26 | 0 | `CJ_SetInput` | `src/stdx/compress/zlib/native.cj:73:9` |
+| 27 | 0 | `CJ_SetOutput` | `src/stdx/compress/zlib/native.cj:76:9` |
+| 28 | 0 | `CJ_FreeZlibStream` | `src/stdx/compress/zlib/native.cj:79:9` |
+| 29 | 0 | `CJ_ZlibStreamEncodeInit` | `src/stdx/compress/zlib/native.cj:82:9` |
+| 30 | 0 | `CJ_ZlibStreamEncode` | `src/stdx/compress/zlib/native.cj:85:9` |
+| 31 | 0 | `CJ_ZlibStreamEncodeFini` | `src/stdx/compress/zlib/native.cj:99:9` |
+| 32 | 0 | `CJ_ZlibStreamDecodeInit` | `src/stdx/compress/zlib/native.cj:102:9` |
+| 33 | 0 | `CJ_ZlibStreamDecode` | `src/stdx/compress/zlib/native.cj:104:9` |
+| 34 | 0 | `CJ_ZlibStreamDecodeFini` | `src/stdx/compress/zlib/native.cj:118:9` |
+| 35 | 0 | `CryptoKit.getRandomGen` | `src/stdx/crypto/common/crypto_kit.cj:12:5` |
+| 36 | 0 | `CryptoKit.publicKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:13:5` |
+| 37 | 0 | `CryptoKit.publicKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:14:5` |
+| 38 | 0 | `CryptoKit.privateKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:15:5` |
+| 39 | 0 | `CryptoKit.privateKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:16:5` |
+| 40 | 0 | `CryptoKit.privateKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:17:5` |
+| 41 | 0 | `CryptoKit.privateKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:18:5` |
+| 42 | 0 | `CryptoKit.dhParametersFromDer` | `src/stdx/crypto/common/crypto_kit.cj:19:5` |
+| 43 | 0 | `CryptoKit.dhParametersFromPem` | `src/stdx/crypto/common/crypto_kit.cj:20:5` |
+| 44 | 0 | `CryptoKit.certificateFromDer` | `src/stdx/crypto/common/crypto_kit.cj:21:5` |
+| 45 | 0 | `CryptoKit.certificateFromPem` | `src/stdx/crypto/common/crypto_kit.cj:22:5` |
+| 46 | 0 | `Key.encodeToDer` | `src/stdx/crypto/common/keys.cj:19:5` |
+| 47 | 0 | `Key.encodeToPem` | `src/stdx/crypto/common/keys.cj:25:5` |
+| 48 | 0 | `Key.decodeDer` | `src/stdx/crypto/common/keys.cj:31:12` |
+| 49 | 0 | `Key.decodeFromPem` | `src/stdx/crypto/common/keys.cj:37:12` |
+| 50 | 0 | `PublicKey.decodeDer` | `src/stdx/crypto/common/keys.cj:48:12` |
 
 ## cjcj-tools · L0 决策点最多的 50 个符号
 
