@@ -55,6 +55,7 @@ def replay(base, report, names):
             raise ValueError('query metadata or digest mismatch for '+key)
 
     z3_bin = shutil.which('z3')
+    norm_smt = lambda s: re.sub(r'\b(bv[su](?:div|rem))_i\b', r'\1', s)
 
     def batch(keys):
         if not z3_bin:
@@ -62,7 +63,7 @@ def replay(base, report, names):
             for key in keys:
                 s = z3py.Solver()
                 s.set('timeout', 10000)
-                s.from_file(str(base/key))
+                s.from_string(norm_smt((base/key).read_text()))
                 res = s.check()
                 if res not in (z3py.sat, z3py.unsat):
                     raise RuntimeError(f'{key} inconclusive: {res}')
@@ -73,7 +74,7 @@ def replay(base, report, names):
             return
         # Reset the entire SMT context between files, including declarations.
         # Echo markers preserve an exact one-to-one correspondence with files.
-        data = ''.join((base/k).read_text()+'(echo "END")\n(reset)\n' for k in keys)
+        data = ''.join(norm_smt((base/k).read_text())+'(echo "END")\n(reset)\n' for k in keys)
         p = subprocess.run([z3_bin, '-in'], input=data, capture_output=True, text=True, timeout=10)
         chunks = p.stdout.split('END\n')
         if p.returncode or p.stderr or '(error' in p.stdout or len(chunks) != len(keys)+1 or chunks[-1]:
@@ -87,7 +88,7 @@ def replay(base, report, names):
             row['status'] = lines[0]
             if lines[0] == 'sat':
                 if len(lines) == 1:
-                    model = subprocess.check_output([z3_bin,'-in'], input=(base/key).read_text()+'(get-model)\n',
+                    model = subprocess.check_output([z3_bin,'-in'], input=norm_smt((base/key).read_text())+'(get-model)\n',
                                                     text=True, timeout=8)
                     lines = model.splitlines()
                 if 'define-fun' not in '\n'.join(lines[1:]):
