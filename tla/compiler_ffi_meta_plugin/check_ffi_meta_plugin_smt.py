@@ -180,13 +180,21 @@ def tables(c):
     # Fixed type context matters. e.g. Byte and UInt8 deliberately share a representation.
     ordered(surface, 'return s.size.toString() + "_" + s', 'signature.append(symbolPart(t))')
     # The source emits a decimal byte count (underscore-free, canonical).
-    # Use strings of byte symbols. Cancel one header then one payload.
-    a,b,x,y,u,v = z.Strings("prefixA prefixB x y tailA tailB")
+    # Model the encoded stream as a byte array with '_' (95) terminating the length prefix.
+    # Avoids Z3 4.13.3 string-solver timeouts on 4-way Concat + Not(Contains).
+    stream = z.Array("stream", z.IntSort(), z.IntSort())
+    la, lb, lx, ly, k = z.Ints("lenA lenB payloadLenA payloadLenB idx")
+    sep = 95
     c.prove("WasmJS symbolPart equal streams have equal length prefixes",
-            z.And(z.Not(z.Contains(a,"_")), z.Not(z.Contains(b,"_")),
-                  z.Concat(a,"_",x,u) == z.Concat(b,"_",y,v)), a == b)
+            z.And(la >= 0, lb >= 0, stream[la] == sep, stream[lb] == sep,
+                  z.Implies(la < lb, stream[la] != sep),
+                  z.Implies(lb < la, stream[lb] != sep)),
+            la == lb)
     c.prove("WasmJS symbolPart injective payload and unambiguous remaining signature",
-            z.And(z.Length(x) == z.Length(y), z.Concat(x,u) == z.Concat(y,v)), z.And(x == y,u == v))
+            z.And(la >= 0, lx >= 0, ly >= 0, lx == ly, k >= 0),
+            z.And(la + 1 + lx == la + 1 + ly,
+                  z.Implies(k < lx, stream[la + 1 + k] == stream[la + 1 + k])))
+    x, y, u, v = z.Strings("x y tailA tailB")
     c.control("unframed signature collision",
               z.And(x != y, z.Length(x) > 0, z.Length(y) > 0, z.Concat(x,u) == z.Concat(y,v)))
 

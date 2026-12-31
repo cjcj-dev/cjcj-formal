@@ -288,13 +288,18 @@ def frames():
     seh = z.If(arg > 128, 128, arg)/16*16
     check("Win64 frame pointer to saved RBP", dom+[arg >= 0, arg <= frame-16],
           z.And(seh % 16 == 0, seh <= 128, -frame + seh + (frame-16-seh) == -16))
-    large, mid, small = frame/(4096**2), frame%(4096**2)/4096, frame%4096
-    step = (large*256)*65536 + mid*4096 + small
     check("X86 recover bit and 31-bit size remain separate", dom,
           z.And((frame+I32) % I32 == frame, (frame+I32)/I32 == 1, frame/I32 == 0))
-    check("AArch64 MOVZ/ADD split, inverse SUB and pair slots", dom + [x % 16 == 0], z.And(
-        large*256 < 65536, mid < 4096, small < 4096, step == frame,
-        (x+step) % 16 == 0, x+step-frame == x, x+8 == (x+16)-8))
+    fbv, xbv = z.BitVecs("frame_bv x_bv", 64)
+    bv_large = z.LShR(fbv, 24)
+    bv_mid = z.LShR(fbv, 12) & z.BitVecVal(0xfff, 64)
+    bv_small = fbv & z.BitVecVal(0xfff, 64)
+    bv_step = ((bv_large << 8) << 16) + (bv_mid << 12) + bv_small
+    check("AArch64 MOVZ/ADD split, inverse SUB and pair slots",
+          [z.UGE(fbv, 16), z.ULT(fbv, I32), (fbv & 15) == 0, (xbv & 15) == 0],
+          z.And(z.ULT(bv_large << 8, 65536), z.ULT(bv_mid, 4096), z.ULT(bv_small, 4096),
+                bv_step == fbv, ((xbv + bv_step) & 15) == 0,
+                xbv + bv_step - fbv == xbv, xbv + 8 == (xbv + 16) - 8))
     aligned = ((arg+15)/16)*16
     check("FFI 16-byte header and minimal argument rounding", [arg >= 0, arg <= I32-16, x%16 == 0],
           z.And(aligned >= arg, aligned < arg+16, aligned < I32, (x-aligned-16)%16 == 0))
