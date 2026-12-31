@@ -257,7 +257,7 @@
       "repo": "cjcj",
       "file": "packages/modules/src/CjoSignatureMaterializer.cj",
       "symbols": [
-        "allFileIds[Int64(fileIndex - 1u32)]"
+        "fileId = allFileIds[idx]"
       ]
     },
     {
@@ -315,7 +315,7 @@
       "repo": "cjcj",
       "file": "packages/flatbuffers/src/CjoVerifier.cj",
       "symbols": [
-        "case Texts => verifier.VerifyString(Some(target))"
+        "case Texts => verifyString(target)"
       ]
     },
     {

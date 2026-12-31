@@ -1,0 +1,42 @@
+[OK] /root/cj_build/wt_010_stdlib — 146 symbols in 12 files
+[OK] integer codec dispatch, intrinsic wrappers, shift guards, all 8 bounded generators and exhaustive 8-bit histograms
+[OK] Unicode 13 reference only: XID_Start/Continue, 602 grapheme tests
+[OK] scanned 16 std.unicode tables, all case outputs scalar, 2799 UCD simple records
+[FIND] stdlib/libs/std/sort/unstable_sort.cj:238 Int64 pivot count 3037000500 squared wraps to -9223372036709301616, skipping duplicate compaction for [0,-1,0,...,0] of size 3037000503 (heuristic only)
+[FIND] stdlib/libs/std/sort/unstable_sort.cj:388 Int64 pivot count 3037000500 squared wraps to -9223372036709301616, skipping duplicate compaction for [0,-1,0,...,0] of size 3037000503 (heuristic only)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2304 CASE_IGNORABLE_RANGES missing 1457 scalars vs UCD 13, first U+005E
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2315 CASE_IGNORABLE_RANGES extra 326 scalars vs UCD 13, first U+05C0
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2544 ABOVE_COMBINING_MARK_RANGES missing 373 scalars vs UCD 13, first U+033D
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2546 ABOVE_COMBINING_MARK_RANGES extra 48 scalars vs UCD 13, first U+0345
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2567 Rune lower U+1C90 gives U+1C90, expected U+10D0 (79 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2567 Rune title U+0282 gives U+0282, expected U+A7C5 (36 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2567 Rune upper U+0282 gives U+0282, expected U+A7C5 (82 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2567 String lower U+1C90 gives U+1C90, expected U+10D0 (79 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2567 String title U+0282 gives U+0282, expected U+A7C5 (36 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2567 String upper U+0282 gives U+0282, expected U+A7C5 (82 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2886 Rune lower U+A7C0 gives U+A7C1, expected U+A7C0 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2886 Rune title U+A7C1 gives U+A7C0, expected U+A7C1 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2886 Rune upper U+A7C1 gives U+A7C0, expected U+A7C1 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2886 String lower U+A7C0 gives U+A7C1, expected U+A7C0 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2886 String title U+A7C1 gives U+A7C0, expected U+A7C1 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:2886 String upper U+A7C1 gives U+A7C0, expected U+A7C1 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3095 Rune upper U+1F80 gives U+1F80, expected U+1F88 (27 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3100 Rune lower U+0130 gives U+0130, expected U+0069 (1 mismatches)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3665 wrong final sigma in 'ⅠΣ' when lowercasing
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3771 TR/AZ I U+00AD U+0307 skips a blocker (CCC=0)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3771 TR/AZ I U+0345 U+0307 stops early (CCC=240)
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3145 TR/AZ Rune lower U+0130 returns U+0130, String lower and SpecialCasing give U+0069
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3806 LT upper of i U+0307 retains dot above, expected I
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3806 LT title of i U+0307 retains dot above, expected I
+[FIND] stdlib/libs/std/unicode/unicode_extension.cj:3786 LT lower I U+00AD U+0301 adds dot past a CCC=0 blocker
+[OK] BFS 2596 distinct states {'arith': 58, 'codec': 160, 'draw': 255, 'merge': 180, 'partition': 762, 'search': 404, 'stack': 777} 7/7 mutants rejected
+[OK] TLC and Python BFS agree on 2596 distinct states
+[OK] TLC rejected right-first equal keys
+[OK] 3736 tagged sort cases, heap, Intro/PDQ partitions, TimSort stack, descending merge
+[OK] SMT partition, pivot, heap, search, merge bounds, stability and permutation
+[OK] SMT 8-bit endian bijections and signed/unsigned arithmetic contracts
+[OK] SMT 16-bit endian bijections and signed/unsigned arithmetic contracts
+[OK] SMT 32-bit endian bijections and signed/unsigned arithmetic contracts
+[OK] SMT 64-bit endian bijections and signed/unsigned arithmetic contracts
+[OK] SMT uniform rejection under uniform independent draws, 93 UNSAT proofs, 4 SAT controls
+[PASS] 27 non-blocking finding groups, 3.50s

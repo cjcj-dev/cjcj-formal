@@ -86,8 +86,8 @@ CITES = {
         (FI, 458, "if (group.paramLen + 1 != body.FirstSuccessor(expr)) { return (false, false) }")],
     "inline_threshold": [
         (FI, 963, "threshold = max(threshold, min(boosted, 96i64))"),
-        (FI, 990, "threshold = 40"),
-        (FI, 995, "if (numeric) { threshold = if (singleCaller) { 40 } else { 32 } }")],
+        (FI, 990, "threshold = max(threshold, 40)"),
+        (FI, 995, "if (numeric) { threshold = max(threshold, if (singleCaller) { 40 } else { 32 }) }")],
     "escape_join": [(EA, 12, "if (IsGlobalEscape() || other.IsGlobalEscape()) { return GlobalEscape }")],
     "escape_propagation": [
         (EA, 649, "PropagateContents(location, contents)"),
@@ -346,8 +346,10 @@ def thresholds():
     def final(is_numeric, has_callback, cap=True):
         lifted = If(boosted < 96, boosted, 96) if cap else boosted
         t = If(And(profile_hot, lifted > start), lifted, start)
-        t = If(has_callback, If(direct, 96, 40), t)
-        return If(is_numeric, If(single, 40, 32), t)
+        cb_t = If(direct, 96, 40)
+        t = If(And(has_callback, cb_t > t), cb_t, t)
+        num_t = If(single, 40, 32)
+        return If(And(is_numeric, num_t > t), num_t, t)
     # A function-typed parameter is not numeric, so both cannot hold.
     rules = [scale >= 1, scale <= 4, Not(And(numeric, callback))]
     return rules, final, (single, profile_hot, numeric, callback, direct)

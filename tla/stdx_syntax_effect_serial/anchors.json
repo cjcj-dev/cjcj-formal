@@ -1,0 +1,397 @@
+{
+  "suite": "tla/stdx_syntax_effect_serial",
+  "repo": "cangjie-stdx",
+  "anchors": [
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "symbols": [
+        "DataModel",
+        "DataModelNull",
+        "DataModelInt",
+        "DataModelBool",
+        "DataModelFloat",
+        "DataModelString",
+        "DataModelSeq",
+        "DataModelStruct",
+        "Field",
+        "getFields",
+        "getItems",
+        "add",
+        "get",
+        "getValue",
+        "buildIndex",
+        "addIndexed",
+        "getIndexed",
+        "fieldsExposed",
+        "INDEX_THRESHOLD",
+        "createDataModelSeq"
+      ],
+      "patterns": [
+        "INDEX_THRESHOLD: Int64 = 8",
+        "!fieldsExposed && size > INDEX_THRESHOLD",
+        "map\\.addIfAbsent\\(name, i\\)",
+        "fieldsExposed = true\\s+fieldIndex = None",
+        "fields = list\\s+fieldsExposed = true"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "symbols": [
+        "Serializable",
+        "serialize",
+        "deserialize",
+        "DataModelException",
+        "checkSafeIntRange",
+        "Int8",
+        "Int16",
+        "Int32",
+        "Int64",
+        "UInt8",
+        "UInt16",
+        "UInt32",
+        "UInt64",
+        "Float16",
+        "Float32",
+        "Float64",
+        "Option",
+        "Rune",
+        "Array",
+        "HashMap"
+      ],
+      "patterns": [
+        "FLOAT16_MAX_SAFE_INT: Int64 = 2047",
+        "FLOAT32_MAX_SAFE_INT: Int64 = 16777215",
+        "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991",
+        "value > maxSafeInt \\|\\| value < -maxSafeInt",
+        "case Some\\(x\\) => x\\.serialize\\(\\)",
+        "case dmn: DataModelNull => Option<T>\\.None",
+        "checkSafeIntRange\\(value, FLOAT16_MAX_SAFE_INT,",
+        "checkSafeIntRange\\(value, FLOAT32_MAX_SAFE_INT,",
+        "checkSafeIntRange\\(value, FLOAT64_MAX_SAFE_INT,"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/to_json.cj",
+      "symbols": [
+        "ToJson",
+        "DataModel",
+        "JsonValue",
+        "fromJson",
+        "buildDMSeq",
+        "buildDMStruct",
+        "toJson"
+      ],
+      "patterns": [
+        "jo\\.put\\(fie\\.getName\\(\\), value\\)",
+        "jv\\.add\\(ji\\[i\\]\\.toJson\\(\\)\\)",
+        "list\\.add\\(fromJson\\(ji\\[i\\]\\)\\)",
+        "list\\.add\\(Field\\(str, dm\\)\\)",
+        "JsonBool => DataModelBool\\(",
+        "JsonInt => DataModelInt\\(",
+        "JsonString => DataModelString\\(",
+        "JsonFloat => DataModelFloat\\(",
+        "DataModelBool => return JsonBool\\(",
+        "DataModelInt => return JsonInt\\(",
+        "DataModelString => return JsonString\\(",
+        "DataModelFloat => return JsonFloat\\(",
+        "DataModelNull => return JsonNull\\("
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_object.cj",
+      "symbols": [
+        "JsonValue",
+        "JsonInt",
+        "JsonFloat",
+        "JsonString",
+        "JsonBool",
+        "JsonNull",
+        "JsonArray",
+        "JsonObject",
+        "put",
+        "getValue",
+        "jsonFloatToString"
+      ],
+      "patterns": [
+        "fields\\.add\\(key, v\\)"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "symbols": [
+        "isJsonFloatInfinite",
+        "isNaN",
+        "isInf"
+      ],
+      "patterns": [
+        "value\\.isNaN\\(\\) \\|\\| value\\.isInf\\(\\)"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "symbols": [
+        "WriteBuffer",
+        "append",
+        "isJsonFloatInfinite",
+        "JsonException"
+      ],
+      "patterns": [
+        "if \\(isJsonFloatInfinite\\(fl\\)\\) \\{\\s+throw JsonException"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/effect.cj",
+      "symbols": [
+        "Command",
+        "defaultImpl",
+        "UnhandledCommandException",
+        "DoubleResumeException"
+      ],
+      "patterns": [
+        "throw UnhandledCommandException\\(\\)"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/common.cj",
+      "symbols": [
+        "HandlerCase",
+        "HandlerFrame",
+        "FrameBox",
+        "ACTIVE_FRAME_KEY",
+        "getActiveFrameBox",
+        "setActiveFrame",
+        "parent",
+        "setFinally",
+        "addHandlerCase",
+        "setImmediateHandler",
+        "perf",
+        "ImmediateHandlerReturn"
+      ],
+      "patterns": [
+        "(?s)i--\\s+if .*rest\\[i\\]\\.tryHandle.*frame\\.second.*frame\\.first.*maybeFrame = frame\\.parent.*cmd\\.defaultImpl"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/immediate.cj",
+      "symbols": [
+        "ImmediateHandlerCase",
+        "tryHandle",
+        "ImmediateFrame",
+        "start",
+        "Result",
+        "Exc",
+        "Err",
+        "finalizer"
+      ],
+      "patterns": [
+        "(?s)let oldFrame = box.ref.*box.ref = frame.parent.*this.h\\(cmd\\).*finally\\s*\\{\\s*box.ref = oldFrame",
+        "box\\.ref = previous\\s+this\\.finalizer\\(\\)"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/intern_string.cj",
+      "symbols": [
+        "Internable",
+        "InternStringPoolHolder",
+        "poolRef",
+        "configInternPool",
+        "intern",
+        "config"
+      ],
+      "patterns": [
+        "poolRef\\.compareAndSwap\\(None,",
+        "capacity <= 0",
+        "strMaxLength <= 0"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/intern_string_pool.cj",
+      "symbols": [
+        "InternStringPool",
+        "intern",
+        "CacheProxy",
+        "_maxLength",
+        "getObject"
+      ],
+      "patterns": [
+        "evictionType: CacheEvictionType\\.LRU"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/cache_proxy.cj",
+      "symbols": [
+        "CacheProxy",
+        "putObject",
+        "getObject",
+        "LRUMemoryCache"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/base_memory_cache.cj",
+      "symbols": [
+        "BaseMemoryCache",
+        "cacheItemMap",
+        "HashMap",
+        "get",
+        "getSize",
+        "putIfAbsent",
+        "lock"
+      ],
+      "patterns": [
+        "(?s)synchronized\\(lock\\).*cacheItemMap.get\\(key\\).*adjustCacheAfterHit\\(value\\)"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/base_double_linked_list_memory_cache.cj",
+      "symbols": [
+        "BaseDoubleLinkedListMemoryCache",
+        "cacheKeyLinkList",
+        "release",
+        "put",
+        "spoolIfNeeded",
+        "remove"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/lru_memory_cache.cj",
+      "symbols": [
+        "LRUMemoryCache",
+        "adjustCacheAfterHit",
+        "adjustCacheAfterPut",
+        "makeFirst",
+        "prepend"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/concurrent_skiping_link_list.cj",
+      "symbols": [
+        "ConcurrentSkipingLinkList",
+        "valueMap",
+        "valueList",
+        "popLast",
+        "remove",
+        "prepend",
+        "makeFirst"
+      ],
+      "patterns": [
+        "(?s)valueList.removeLast\\(\\).*valueMap.remove\\(key\\)"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/data_provider.cj",
+      "symbols": [
+        "FuzzDataProvider",
+        "withCangjieData",
+        "withNativeData",
+        "offset",
+        "remainingBytes",
+        "consumeBytesInner",
+        "consumeByteInner",
+        "consumeInteger",
+        "validateIntegerArrayCount",
+        "consumeIntegerArray",
+        "consumeAsciiString",
+        "consumeString",
+        "consumeAllAsString",
+        "CJ_fix_to_utf8"
+      ],
+      "patterns": [
+        "(?s)count < 0.*remainingBytes < count.*data\\[offset\\.\\.offset \\+ count\\].*offset \\+= count.*remainingBytes -= count",
+        "(?s)count > remainingBytes / elemSize.*return count \\* elemSize",
+        "(?s)data\\[offset\\.\\.offset \\+ peekCount\\]\\.clone\\(\\).*CJ_fix_to_utf8\\(handler.pointer, fixedUtf8.size\\).*offset \\+= consumeCount.*fixedUtf8\\[0\\.\\.consumeCount\\]"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/native/utf8_fix.c",
+      "symbols": [
+        "countl_one",
+        "ForceContinuationByte",
+        "CJ_fix_to_utf8",
+        "data_len",
+        "offset"
+      ],
+      "patterns": [
+        "offset \\+ 2 > data_len",
+        "offset \\+ 3 > data_len",
+        "offset \\+ 4 > data_len",
+        "return offset;"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/callback.cj",
+      "symbols": [
+        "libfuzzerCallback",
+        "ExhaustedException",
+        "dpMaxLen",
+        "memcpy"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/fuzzer.cj",
+      "symbols": [
+        "Fuzzer",
+        "startFuzz",
+        "dpMaxLen",
+        "LLVMFuzzerRunDriver",
+        "LIBFUZZER_MAX_LEN"
+      ]
+    },
+    {
+      "model": "StdxEffectSerial.tla",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/lfu_memory_cache.cj",
+      "symbols": [
+        "LFUMemoryCache",
+        "adjustLFUcount",
+        "preprocess",
+        "countMap",
+        "adjustCacheAfterPut"
+      ],
+      "patterns": [
+        "(?s)countMap.add\\(newCount, key\\).*if \\(oldPreKey.isSome\\(\\)\\).*if \\(isFirst && !isNotOnly\\).*countMap.remove\\(oldCount\\)"
+      ]
+    }
+  ]
+}

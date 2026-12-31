@@ -1,0 +1,65 @@
+{
+  "suite": "tla/tools_trace_head_compat",
+  "anchors": [
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "symbols": ["symbolMap", "splitByChar", "byteArrayListToString", "getAllMapping", "getMapping", "needFilt", "getDemangle", "recoverTrace"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjhead/src/main.cj",
+      "symbols": ["compilePackage", "runHead", "writeHeader"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjhead/src/HeaderEmitter.cj",
+      "symbols": ["publicDecl", "openClass", "PackageVisibility", "addImport", "allows", "HeaderEmitter", "declaration", "signature", "functionSignature", "typePublic", "exportedExtension", "extensionMember", "container", "emitFiles"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjhead/src/LocalSignature.cj",
+      "symbols": ["localSignature", "modalBody", "modalTy", "modalType", "modalConstraints"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/Comparison.cj",
+      "symbols": ["Comparison", "SameType", "TypeName", "Identity", "Visible", "CollectVisible", "InsertVisible", "Emit", "CompareDecls", "CompareDecl", "Deleted", "Added", "AtEnd", "CompareFunction", "CheckReturn", "CompareGenerics", "CompareVariable", "CompareOrder", "CompareModifiers", "CompareAnnotations", "CompareImports"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/Rules.cj",
+      "symbols": ["Rule", "RuleCatalog"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/ModifierRules.cj",
+      "symbols": ["ReducedAccess", "AddedAttr", "RemovedAttr"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/FunctionRules.cj",
+      "symbols": ["HasDefault", "SameCallable"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/VariableRules.cj",
+      "symbols": ["SameValue", "OrderRelevant", "SameNamelessDecls"]
+    },
+    {
+      "model": "ToolsTraceHeadCompat.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/GenericRules.cj",
+      "symbols": ["BoundName", "Constraints"]
+    }
+  ]
+}

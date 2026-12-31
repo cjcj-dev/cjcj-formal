@@ -1,0 +1,271 @@
+{
+  "suite": "tla/stdx_actors_crypto_tls_x509",
+  "repo": "cangjie-stdx",
+  "anchors": [
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/actors.cj",
+      "symbols": [
+        "SequentialDispatcher",
+        "enableReceiverPriority",
+        "startActorLoop",
+        "hasPendingCancellation",
+        "post",
+        "threadHandle"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/actor_future.cj",
+      "symbols": [
+        "ActorFuture",
+        "isReady",
+        "result",
+        "get",
+        "tryGet",
+        "execute",
+        "FutureResult",
+        "Pending",
+        "Okay",
+        "Exc",
+        "Err",
+        "getOrThrow"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/mailbox.cj",
+      "symbols": [
+        "DEFAULT_MAILBOX_CAPACITY",
+        "Mailbox",
+        "BoundedMailbox",
+        "BoundedPriorityMailbox",
+        "add",
+        "remove"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/priority_queue.cj",
+      "symbols": [
+        "DEFAULT_NUM_OF_PRIORITIES",
+        "ConcurrentPriorityQueue",
+        "queuePool",
+        "semaphore",
+        "add",
+        "remove"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/semaphore.cj",
+      "symbols": [
+        "SingleConsumerSemaphore",
+        "cnt",
+        "signal",
+        "wait"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "symbols": [
+        "X509Certificate",
+        "VerifyOption",
+        "verify",
+        "matchDnsName",
+        "matchWildcard",
+        "verifyCertChain",
+        "dnsNames",
+        "IPAddresses",
+        "keyUsage",
+        "extKeyUsage"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_cert.cj",
+      "symbols": [
+        "X509Blob",
+        "KeyUsage",
+        "DecipherOnly",
+        "CertSign",
+        "ExtKeyUsage",
+        "AnyKey",
+        "ServerAuth",
+        "TimeStamping",
+        "UnknownKey",
+        "fromNative"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native/der_cert.c",
+      "symbols": [
+        "DYN_CJCreateCert",
+        "DYN_CJGetX509KeyUsage",
+        "DYN_CJGetX509ExtKeyUsage",
+        "DYN_CJVerifyX509Cert",
+        "X509StoreRawCert",
+        "StoreExtKeyUsageResult",
+        "MapExtKeyUsageNid"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_socket.cj",
+      "symbols": [
+        "TlsSocket",
+        "handshake",
+        "tryStartHandshake",
+        "read",
+        "write",
+        "close",
+        "isClosed",
+        "connect",
+        "handleAccepted",
+        "keylessCallback"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_socket_state.cj",
+      "symbols": [
+        "TlsSocketState",
+        "SocketReady",
+        "SocketInHandshake",
+        "SocketConnected",
+        "SocketClosed"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/stream.cj",
+      "symbols": [
+        "TlsRawSocket",
+        "handshake",
+        "checkFirstRecordType",
+        "tryRead",
+        "tryWrite",
+        "shutdownImpl",
+        "tryShutdown",
+        "close"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/handshake.cj",
+      "symbols": [
+        "HandshakeConfig",
+        "configureVerifyMode",
+        "configureCustomCA",
+        "setContextTrustAll",
+        "setContextCustomVerify",
+        "customVerifyCallback"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/alpn.cj",
+      "symbols": [
+        "alpnListToByteArray",
+        "setClientAlpnProtos",
+        "setServerAlpnProtos",
+        "getAlpnSelected"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "symbols": [
+        "isVersionEnabled",
+        "setProtoVersions",
+        "checkString",
+        "isIpLiteral",
+        "stripTrailingDots",
+        "hostnameInSNI",
+        "hostnameForVerify"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/sessions.cj",
+      "symbols": [
+        "TlsClientSession",
+        "SessionHolder",
+        "RefCounter",
+        "SessionStore",
+        "TlsServerSession",
+        "setServerSessionId"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls-impl.c",
+      "symbols": [
+        "SslReadFailed",
+        "SslRead",
+        "SslHandshake",
+        "SslShutdown",
+        "CJ_TLS_DYN_CreateContext"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/versions.c",
+      "symbols": [
+        "CJ_TLS_DYN_GetVersion",
+        "CJ_TLS_DYN_SetProtoVersions"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/alpn.c",
+      "symbols": [
+        "AlpnSelectCallback",
+        "CJ_TLS_DYN_SetClientAlpnProtocols",
+        "CJ_TLS_DYN_SetServerAlpnProtos",
+        "CJ_TLS_DYN_GetAlpnSelected"
+      ]
+    },
+    {
+      "model": "check_stdx_actors_tls_x509_smt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/hostname.c",
+      "symbols": [
+        "CJ_TLS_DYN_SetHostName",
+        "CJ_TLS_DYN_SetHostNameForVerify"
+      ]
+    },
+    {
+      "model": "StdxActorsTlsX509",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/tls_keys_certs.c",
+      "symbols": [
+        "CJ_TLS_DYN_Add_CA",
+        "CJ_TLS_DYN_SetTrustAll",
+        "CJ_TLS_DYN_VerifyCallback",
+        "CJ_TLS_DYN_SetCustomVerifyMode",
+        "CJ_TLS_DYN_GetPeerCertificate"
+      ]
+    }
+  ]
+}

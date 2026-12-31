@@ -12,11 +12,13 @@
 #include "opensslSymbols.h"
 #include <openssl/x509v3.h>
 #define malloc tk_malloc
+#define free tk_free
 #ifdef NEGATIVE_CONTROL
 #define DYN_X509_free(c, m) ((void)(c)) /* production code with the certificate release removed */
 #endif
 #include TK_SRC
 #undef malloc
+#undef free
 #undef DYN_X509_free
 
 _Static_assert(NID_key_usage == 83 && NID_subject_alt_name == 85 && NID_ext_key_usage == 126 && NID_server_auth == 129 && NID_client_auth == 130 &&
@@ -283,6 +285,8 @@ int DYN_i2d_X509_REQ(void* r, unsigned char** out, DynMsg* m) { return write_der
 /* ---- verification ---- */
 X509_STORE* DYN_X509_STORE_new(DynMsg* m) { X509_STORE* s = make(L_STORE, sizeof *s, m); if (s != NULL) { s->n = 0; } return s; }
 void DYN_X509_STORE_free(X509_STORE* s, DynMsg* m) { (void)m; obj_free(L_STORE, s); }
+unsigned long DYN_ERR_get_error(DynMsg* m) { (void)m; return 0; }
+char* DYN_ERR_clear_error(DynMsg* m) { (void)m; return NULL; }
 int DYN_X509_STORE_add_cert(X509_STORE* s, X509* c, DynMsg* m) { VERIFY_ASSERT_MSG(c->tag == 'r', "only roots become trust anchors"); if (bad(m)) { return 0; } s->n++; return 1; }
 X509_STORE_CTX* DYN_X509_STORE_CTX_new(DynMsg* m) { X509_STORE_CTX* c = make(L_CTX, sizeof *c, m); if (c != NULL) { c->ready = c->param.timed = false; } return c; }
 void DYN_X509_STORE_CTX_free(X509_STORE_CTX* c, DynMsg* m) { (void)m; obj_free(L_CTX, c); }
@@ -441,22 +445,27 @@ static void run_eku(unsigned mask)
             want[n++] = (uint16_t)k;
         }
     }
+    size_t want_n = n > 0 ? n : 1;
 #ifdef __CPROVER__
-    g_sizes[0] = n * sizeof(uint16_t);
+    g_sizes[0] = want_n * sizeof(uint16_t);
 #endif
     struct UInt16Result r = {want, 9};
 #ifdef FIND_EKU_RESULT_NULL
     DYN_CJGetX509ExtKeyUsage(der, 2, NULL, &g_msg);
 #endif
     DYN_CJGetX509ExtKeyUsage(der, 2, &r, &g_msg);
-    VERIFY_ASSERT_MSG(r.buffer == NULL ? r.size == 0 : g_extGiven && n > 0 && r.size == n, "the list is empty or has every known purpose");
-    VERIFY_ASSERT_MSG(g_failed || r.size == n, "without a failure every known purpose is there");
+    VERIFY_ASSERT_MSG(r.buffer == NULL ? r.size == 0 : g_extGiven && r.size == want_n, "the list is empty or has every known purpose (or unknown sentinel)");
+    VERIFY_ASSERT_MSG(g_failed || r.size == want_n, "without a failure every known purpose (or unknown sentinel) is there");
 #ifdef FIND_EKU_UNKNOWN_DROPPED
     VERIFY_ASSERT_MSG(!g_extGiven || r.size != 0 || n > 0, "a purpose list with only unknown OIDs differs from no list");
 #endif
     if (r.buffer != NULL) {
-        for (size_t i = 0; i < n; i++) {
-            VERIFY_ASSERT_MSG(r.buffer[i] == want[i], "purposes keep their order and meaning");
+        if (n == 0) {
+            VERIFY_ASSERT_MSG(r.size == 1 && r.buffer[0] == CJ_UNKNOWN_EXT_KEY_USAGE, "unknown-only EKU emits dedicated sentinel");
+        } else {
+            for (size_t i = 0; i < n; i++) {
+                VERIFY_ASSERT_MSG(r.buffer[i] == want[i], "purposes keep their order and meaning");
+            }
         }
     }
     tk_free(r.buffer);
@@ -470,8 +479,7 @@ static void run_usage(unsigned len)
     g_usageLen = len;
     tk_fill(g_usage, 4);
     unsigned got = DYN_CJGetX509KeyUsage(der, 2, &g_msg);
-    unsigned raw = (len > 0 ? g_usage[0] : 0U) | (len > 1 ? (unsigned)g_usage[1] << 8 : 0U);
-    unsigned want = (raw & 0x8000U) != 0 ? (raw & 0xffU) | 0x100U : raw;
+    unsigned want = (len > 0 ? g_usage[0] : 0U) | (len > 1 && (g_usage[1] & 0x80U) != 0 ? 0x100U : 0U);
     VERIFY_ASSERT(g_failed || g_extGiven);
     VERIFY_ASSERT_MSG(got == (g_extGiven ? want : 0U), "key usage bits, with decipherOnly moved to 0x100");
     expect_clean();

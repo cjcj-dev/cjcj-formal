@@ -1,0 +1,106 @@
+{
+  "suite": "tla/compiler_chir_translate_wasm",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorException.cj",
+      "symbols": [
+        "Visit",
+        "TranslateCatchBlocks",
+        "TranslateFinally",
+        "TranslateExceptionPattern",
+        "BindExceptionPatternValues",
+        "EmitFinallyBody",
+        "CurrentTryCatchBlock",
+        "StoreTryResult",
+        "GetExceptionsForTry",
+        "BaseExceptionObjectType"
+      ]
+    },
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorMatch.cj",
+      "symbols": [
+        "Visit",
+        "CanOptimizeMatchToSwitch",
+        "TranslateMatchWithSelector",
+        "TranslateMatchGuardCondition",
+        "TranslatePatternGuard",
+        "HasTypeOfNothing",
+        "SetSkipDceWarning"
+      ]
+    },
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorPattern.cj",
+      "symbols": [
+        "BindPatternValues",
+        "EnumPatternPayloadTypes",
+        "CastEnumValueToConstructorTupleType",
+        "CreateEnumSelectorConstantForName",
+        "GetEnumSelectorType",
+        "ExtractPatternField"
+      ]
+    },
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorCore.cj",
+      "symbols": [
+        "ArenaFinallyContext",
+        "FaithfulTranslatorGenerateLambdaFuncMangleName",
+        "EmitImplicitLambdaExit",
+        "FunctionOrLambdaReturn"
+      ]
+    },
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "symbols": [
+        "ChirWasmEmitter",
+        "StructLayout",
+        "emitFunctionBody",
+        "emitTerminator",
+        "nonTryEquivalent",
+        "layoutOfDef",
+        "fieldOffsetAndType",
+        "byteSizeOf",
+        "fieldStorageSize",
+        "getOrEmitCloneFunc",
+        "indexDispatchCandidate",
+        "dispatchKey",
+        "vtableDispatchMap",
+        "blockTargetIndex",
+        "callIndirect",
+        "brTable"
+      ]
+    },
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "symbols": [
+        "WasmRuntime",
+        "emitAlloc",
+        "emitPanicWithMsg",
+        "emitRawArrayNew",
+        "emitStrNew",
+        "finalizeHeapBase"
+      ]
+    },
+    {
+      "model": "ChirTranslateWasm",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "symbols": [
+        "WasmModuleBuilder",
+        "WasmFuncBuilder"
+      ]
+    }
+  ]
+}

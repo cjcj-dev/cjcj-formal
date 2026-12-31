@@ -1,0 +1,106 @@
+{
+  "repo": "cangjie-stdx",
+  "models": {
+    "StdxSyntaxAspectDynload": [
+      {
+        "file": "src/stdx/syntax/code_position.cj",
+        "symbols": ["CodePosition", "CodePositionRange", "FileInfos", "DEFAULT_START_POS"],
+        "patterns": ["this.line \\+ right.line, right.column"]
+      },
+      {
+        "file": "src/stdx/syntax/offset.cj",
+        "symbols": ["Offset", "move", "moveString", "moveNode"],
+        "patterns": ["str.toRuneArray\\(\\).size", "this.column = a.column"]
+      },
+      {
+        "file": "src/stdx/syntax/syntax_node_impl.cj",
+        "symbols": ["SyntaxNodeImpl", "SyntaxNodeImplID", "Terminal", "ValuedTerminal", "RepeatedTerminal", "NonTerminal", "getOffset", "preWhiteSpaceString", "flatter", "SyntaxNodeBuilder"],
+        "patterns": ["offset.moveNode\\(child\\)", "stack.add\\(nt.children\\[i\\]\\)"]
+      },
+      {
+        "file": "src/stdx/syntax/syntax_tree_node.cj",
+        "symbols": ["SyntaxTreeNode", "nodePos", "toString", "toTokens", "repeatedTerminalToTokens", "getIdentifierPos"],
+        "patterns": ["nodeImpl.preWhiteSpaceString\\(\\) \\+ nodeImpl.toString\\(\\)"]
+      },
+      {
+        "file": "src/stdx/syntax/parser_impl.cj",
+        "symbols": ["ParserImpl", "getPreChildren", "FlatbufferNodeTranslator", "isBetweenCursorAndDest", "addInnerComments", "addWhitespaceWithoutComment", "transBinaryExpr", "transRefExpr"],
+        "patterns": ["builder.buildNewline\\(Int64\\(line - cursorLine", "builder.buildSpace\\(Int64\\(column - scol"]
+      },
+      {
+        "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+        "symbols": ["SyntaxNodeImplTranslator", "getBeginPos", "transList", "transNode", "transSymbolRef", "transBinaryExpr", "LocalParser", "consumeWhitespace"]
+      },
+      {
+        "file": "src/stdx/syntax/syntax_node_impl_creator.cj",
+        "symbols": ["SyntaxNodeImplCreator", "createSymbolRefImpl", "createBinaryExprImpl"]
+      },
+      {
+        "file": "src/stdx/syntax/prop_info.cj",
+        "symbols": ["PropInfo"],
+        "patterns": ["Offset\\(offset.line, offset.column\\)"]
+      },
+      {
+        "file": "src/stdx/syntax/parser.cj",
+        "symbols": ["Parser", "parseFromTokens", "buildSyntaxTree"]
+      },
+      {
+        "file": "src/stdx/syntax/public_parse_apis.cj",
+        "symbols": ["parseText", "skipRedundancy", "parseTokens", "checkPos"],
+        "patterns": ["cur.moveString\\(token.value\\)", "set.contains\\(pos.fileID\\)"]
+      },
+      {
+        "file": "src/stdx/syntax/native/AstApi.cpp",
+        "symbols": ["CJ_ParseText", "CJ_ParseTokens", "getParseResult"]
+      },
+      {
+        "file": "src/stdx/syntax/expr.cj",
+        "symbols": ["SymbolRef", "BinaryExpr", "getIdentifierPos"]
+      },
+      {
+        "file": "src/stdx/syntax/decl.cj",
+        "symbols": ["LambdaParam", "FuncParam", "createPositionRange", "getIdentifierPos"]
+      },
+      {
+        "file": "src/stdx/syntax/type_annotation.cj",
+        "symbols": ["createTextRanges", "getLabelsPos"]
+      },
+      {
+        "file": "src/stdx/syntax/package.cj",
+        "symbols": ["ImportAlias", "getAliasNamePos", "getPrefixesPos", "getPackageIdentifiersPos"]
+      },
+      {
+        "file": "src/stdx/aspect_cj/aspect_cj.cj",
+        "symbols": ["InsertAtEntry", "InsertAtExit", "ReplaceFuncBody", "OutputInfo", "getFuncOuterTypeName", "isInsertAnno", "isReplaceBodyAnno"]
+      },
+      {
+        "file": "src/stdx/aspect_cj/plugins/collect_aspects/collect_aspects.cj",
+        "symbols": ["CollectAspects", "checkAndCollect", "checkAnnotationArgs", "checkInsertAnnoFuncType", "checkReplaceBodyAnnoFuncType", "funcExplicitParamSize"],
+        "patterns": ["hasInsertAnno && hasReplaceBodyAnno", "funcExplicitParamSize\\(f\\) == 0"]
+      },
+      {
+        "file": "src/stdx/aspect_cj/plugins/weave_aspects/weave_aspects.cj",
+        "symbols": ["WeaveAspects", "meets", "outerTypeNameMeets", "weaveFuncBody", "prepareArguments", "createBoundOriginal", "InsertAtExitVisitor"],
+        "patterns": ["expectedParamsNum -= 1", "e.isLambda\\(\\)", "InsertPosition.Before\\(e\\)"]
+      },
+      {
+        "file": "src/stdx/contract/macros/generate/constructor.cj",
+        "symbols": ["genConstructorBody", "splitConstructorSuperCall", "buildConstructorExpansion", "constructorNormalThrows", "genEnsures", "genConstructorCatch", "insertExitCheck", "insertExitCheckInChildren", "insertExitCheckInTry", "injectCtorInvariantsInChildren"],
+        "patterns": ["genRequiresChecks\\(contract", "exitTokens.append\\(ensuresChecks\\)", "refEq\\(_contract_ctor_exit_failure"]
+      },
+      {
+        "file": "src/stdx/contract/macros/validation/constructor.cj",
+        "symbols": ["validateConstructorContract", "reportConstructorEnsuresReturn"]
+      },
+      {
+        "file": "src/stdx/dynamicLoader/defineFunction.inc",
+        "symbols": ["TLS_client_method", "SSL_CTX_new", "d2i_SSL_SESSION", "OPENSSL_cipher_name", "EVP_CIPHER_free"]
+      },
+      {
+        "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+        "symbols": ["CJ_OpenSSL_SetPath", "GetConfiguredOpenSslPaths", "TryLoadBackendPair", "CloseHandle", "SelectBackendOnce", "EnsureBackendSelected", "EnsureLoadedImpl", "EnsureLoadedOnceCallback", "IsSslSymbol", "FindFunction", "FindDlopenedFunction", "LoadCachedFunctionBits", "PublishCachedFunctionBits", "CloseSymbolTable"],
+        "patterns": ["g_singletonHandleSsl = g_singletonHandle;", "g_singletonHandle = g_singletonHandleSsl;", "atomic_compare_exchange_strong_explicit", "g_singletonHandleSslOwned && &dlclose != NULL"]
+      }
+    ]
+  }
+}

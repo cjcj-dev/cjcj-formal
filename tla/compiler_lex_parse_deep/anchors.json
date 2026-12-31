@@ -1,0 +1,190 @@
+{
+  "suite": "tla/compiler_lex_parse_deep",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "Scan",
+        "ScanBase",
+        "Back",
+        "CheckIllegalUTF8InStringLiteral",
+        "ReadUTF8CharFromMultiBytes",
+        "ReadUTF8Char",
+        "DecodeUTF8At",
+        "TryConsumeIdentifierUTF8Char",
+        "LookupKeyword",
+        "ScanIdentifierContinue",
+        "ScanIdentifierOrKeyword",
+        "ProcessUnicodeEscape",
+        "ScanComment",
+        "ScanMultiLineComment",
+        "ScanMultiLineRawString",
+        "ConsumeNChar",
+        "ScanStringOrJString",
+        "ScanMultiLineString",
+        "ProcessStringInterpolation",
+        "ScanInterpolationString",
+        "ScanInterpolationStringLiteralHoleBalancedText",
+        "ScanInterpolationStringLiteralHoleBalancedTextString",
+        "ScanInterpolationStringLiteralHoleComment",
+        "ProcessInterpolationStringLiteralLineBreak",
+        "ScanNumber",
+        "ScanNumberIntegerPart",
+        "ScanNumberDecimalPart",
+        "IsIllegalStartDecimalPart",
+        "ProcessDigits",
+        "ProcessXdigit",
+        "ProcessNumberExponentPart",
+        "ScanNumberExponentPart",
+        "ProcessIntegerSuffix",
+        "ProcessFloatSuffix",
+        "ProcessNumberFloatSuffix",
+        "IsAdjacent",
+        "GetSuffix",
+        "ScanSymbolLessThan",
+        "ScanSymbolGreaterThan",
+        "ScanSymbolQuest",
+        "SetResetPoint",
+        "Reset"
+      ],
+      "patterns": [
+        "while \\(currentChar != -1 && level > 0\\)",
+        "count--\\s+tmp\\+\\+",
+        "interpolations\\.remove\\(at: interpolations.size - 1\\)",
+        "ProcessDigits\\(DEC_BASE, expHasDigit",
+        "ch < BYTE_3_BASE \\|\\| \\(ch >= 0xd800u32 && ch <= 0xdfffu32\\)",
+        "if \\(ch < BYTE_4_BASE \\|\\| ch > UTF8_4_MAX\\)",
+        "base <= DEC_BASE && currentChar >= Int64\\(b'0'\\) \\+ base",
+        "exp == b'p' && prefix == b'd'"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Tokens.cj",
+      "symbols": [
+        "TokenKindIndex",
+        "TOKEN_TO_OPERATOR_PRECEDENCE",
+        "TokenPrecedence",
+        "INVALID_PRECEDENCE",
+        "Len"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "ParseExpr",
+        "Precedence",
+        "INITIAL_DOT",
+        "IsAssignment",
+        "SeeingExprOperator",
+        "GetExprOperator",
+        "SkipExprOperator",
+        "CheckLeftExpression",
+        "ParseExprWithRightExprOrType",
+        "IsLegFollowForGenArgInExprWithComma",
+        "TypeArgsMaybeConfusedWithExprWithComma",
+        "TypesMaybeConfusedWithExprWithComma",
+        "ParseMemberAccess",
+        "ParseExpressionOrDeclarations",
+        "DiagForBlock"
+      ],
+      "patterns": [
+        "preP > curP",
+        "preP == curP",
+        "tok.kind != TokenKind.COALESCING && tok.kind != TokenKind.EXP"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserDiag.cj",
+      "symbols": [
+        "IsNoneAssociative",
+        "DiagNoneAssociativeOp"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseAtom.cj",
+      "symbols": [
+        "ParseRefExpr",
+        "ParseTypeArguments",
+        "ParseLitConst",
+        "ParseNegativeLiteral",
+        "ParseTupleLitForParenExpr",
+        "ParseTupleLitForParenExprComma",
+        "ParseInterpolationExpr"
+      ],
+      "patterns": [
+        "diag.ClearTransaction\\(\\)\\s+scope.ResetParserScope\\(\\)"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseType.cj",
+      "symbols": [
+        "ParseRefType",
+        "ParseQualifiedType",
+        "ParseBaseType",
+        "ParseType"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "PeekView",
+        "Next",
+        "SkipNLOrSemi",
+        "SkipBlank",
+        "ParserScope",
+        "ResetParserScope",
+        "bracketsStack",
+        "newlineSkipped",
+        "deadlocked"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserUtils.cj",
+      "symbols": [
+        "GetMemberAccessEndPos",
+        "SeeingIdentifierAndTargetOp",
+        "CombinedKind",
+        "SeeingCombinator",
+        "IsExprFollowedComma",
+        "LookupExprsFollowedCommas",
+        "CanMatchBracketInStack",
+        "SkipPairedBrackets",
+        "ConsumeCommon",
+        "ConsumeUntil",
+        "ConsumeUntilAny",
+        "ConsumeUntilDeclOrNL",
+        "TargetTokenConsumedControl",
+        "DetectPrematureEnd"
+      ],
+      "patterns": [
+        "SkipPairedBrackets\\(\\)\\s+skipNL = false\\s+Next\\(\\)"
+      ]
+    },
+    {
+      "model": "LexParseModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "ParseTopLevelDecls",
+        "ParseTopLevel"
+      ]
+    }
+  ]
+}

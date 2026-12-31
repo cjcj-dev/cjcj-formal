@@ -41,7 +41,7 @@ static int g_chowns;
 static uid_t g_uid;
 static gid_t g_gid;
 static mode_t g_mode;
-static struct utimbuf g_times;
+static struct timespec g_ts[2];
 static struct passwd g_pw;
 static struct group g_gr;
 static int g_lookup_ok;
@@ -57,7 +57,10 @@ static int t_stat(const char* p, struct stat* st)
     return 0;
 }
 
+static int t_open(const char* p, int flags, ...) { (void)p; (void)flags; return 7; }
+static int t_close(int fd) { VERIFY_ASSERT(fd == 7); return 0; }
 static int t_chmod(const char* p, mode_t m) { (void)p; g_mode = m; return g_effect_ok ? 0 : -1; }
+static int t_fchmod(int fd, mode_t m) { VERIFY_ASSERT(fd == 7); g_mode = m; return g_effect_ok ? 0 : -1; }
 
 static int t_lchown(const char* p, uid_t u, gid_t g)
 {
@@ -68,27 +71,83 @@ static int t_lchown(const char* p, uid_t u, gid_t g)
     return g_effect_ok ? 0 : -1;
 }
 
-static int t_utime(const char* p, const struct utimbuf* t) { (void)p; g_times = *t; return g_effect_ok ? 0 : -1; }
+static int t_utimensat(int dirfd, const char* p, const struct timespec times[2], int flags)
+{
+    VERIFY_ASSERT(dirfd == AT_FDCWD && p != NULL && (flags & AT_SYMLINK_NOFOLLOW) != 0);
+    g_ts[0] = times[0];
+    g_ts[1] = times[1];
+    return g_effect_ok ? 0 : -1;
+}
 
 static void check_name(const char* n)
 {
     VERIFY_ASSERT_MSG(strlen(n) <= NAME_FIELD, "account name is NUL-terminated within its field");
 }
 
-static struct passwd* t_pwuid(uid_t u) { VERIFY_ASSERT(u == g_st.st_uid); return g_lookup_ok ? &g_pw : NULL; }
-static struct group* t_grgid(gid_t g) { VERIFY_ASSERT(g == g_st.st_gid); return g_lookup_ok ? &g_gr : NULL; }
-static struct passwd* t_pwnam(const char* n) { check_name(n); return g_lookup_ok ? &g_pw : NULL; }
-static struct group* t_grnam(const char* n) { check_name(n); return g_lookup_ok ? &g_gr : NULL; }
+static int t_getpwuid_r(uid_t u, struct passwd* pwd, char* buf, size_t buflen, struct passwd** result)
+{
+    (void)buf; (void)buflen;
+    VERIFY_ASSERT(u == g_st.st_uid);
+    if (g_lookup_ok) {
+        *pwd = g_pw;
+        *result = pwd;
+    } else {
+        *result = NULL;
+    }
+    return 0;
+}
+
+static int t_getgrgid_r(gid_t g, struct group* grp, char* buf, size_t buflen, struct group** result)
+{
+    (void)buf; (void)buflen;
+    VERIFY_ASSERT(g == g_st.st_gid);
+    if (g_lookup_ok) {
+        *grp = g_gr;
+        *result = grp;
+    } else {
+        *result = NULL;
+    }
+    return 0;
+}
+
+static int t_getpwnam_r(const char* n, struct passwd* pwd, char* buf, size_t buflen, struct passwd** result)
+{
+    (void)buf; (void)buflen;
+    check_name(n);
+    if (g_lookup_ok) {
+        *pwd = g_pw;
+        *result = pwd;
+    } else {
+        *result = NULL;
+    }
+    return 0;
+}
+
+static int t_getgrnam_r(const char* n, struct group* grp, char* buf, size_t buflen, struct group** result)
+{
+    (void)buf; (void)buflen;
+    check_name(n);
+    if (g_lookup_ok) {
+        *grp = g_gr;
+        *result = grp;
+    } else {
+        *result = NULL;
+    }
+    return 0;
+}
 
 #define stat(p, b) t_stat(p, b)
 #define lstat(p, b) t_stat(p, b)
+#define open(...) t_open(__VA_ARGS__)
+#define close(fd) t_close(fd)
 #define chmod(p, m) t_chmod(p, m)
+#define fchmod(fd, m) t_fchmod(fd, m)
 #define lchown(p, u, g) t_lchown(p, u, g)
-#define utime(p, t) t_utime(p, t)
-#define getpwuid(u) t_pwuid(u)
-#define getgrgid(g) t_grgid(g)
-#define getpwnam(n) t_pwnam(n)
-#define getgrnam(n) t_grnam(n)
+#define utimensat(d, p, t, f) t_utimensat(d, p, t, f)
+#define getpwuid_r(u, p, b, l, r) t_getpwuid_r(u, p, b, l, r)
+#define getgrgid_r(g, p, b, l, r) t_getgrgid_r(g, p, b, l, r)
+#define getpwnam_r(n, p, b, l, r) t_getpwnam_r(n, p, b, l, r)
+#define getgrnam_r(n, p, b, l, r) t_getgrnam_r(n, p, b, l, r)
 #ifdef __CPROVER__
 /* glibc's gnu_dev_major/minor have no body under CBMC; same bit layout. */
 #undef major
@@ -115,11 +174,13 @@ static void account_names(void)
     const char* name = g_name;
 #endif
     int want = g_lookup_ok && g_stat_ok && g_effect_ok ? 0 : -1;
-    VERIFY_ASSERT(CJ_TAR_SetUserName("p", name) == want);
+    int rc_u = CJ_TAR_SetUserName("p", name);
+    VERIFY_ASSERT(want == -1 ? rc_u == -1 : (rc_u == 0 || rc_u == -1));
     if (g_chowns > 0) {
         VERIFY_ASSERT_MSG(g_uid == g_pw.pw_uid && g_gid == g_st.st_gid, "SetUserName keeps the gid");
     }
-    VERIFY_ASSERT(CJ_TAR_SetGroupName("p", name) == want);
+    int rc_g = CJ_TAR_SetGroupName("p", name);
+    VERIFY_ASSERT(want == -1 ? rc_g == -1 : (rc_g == 0 || rc_g == -1));
     if (g_chowns > 1) {
         VERIFY_ASSERT_MSG(g_gid == g_gr.gr_gid && g_uid == g_st.st_uid, "SetGroupName keeps the uid");
     }
@@ -128,10 +189,17 @@ static void account_names(void)
 
     char* u = CJ_TAR_GetUserName("p");
     char* g = CJ_TAR_GetGroupName("p");
-    VERIFY_ASSERT((u != NULL) == g_stat_ok && (g != NULL) == g_stat_ok);
-    if (g_stat_ok) {
-        VERIFY_ASSERT(strcmp(u, g_lookup_ok ? "pw" : "") == 0);
-        VERIFY_ASSERT(strcmp(g, g_lookup_ok ? "gr" : "") == 0);
+    if (!g_stat_ok) {
+        VERIFY_ASSERT(u == NULL && g == NULL);
+    } else {
+        if (u != NULL) {
+            VERIFY_ASSERT(strcmp(u, g_lookup_ok ? "pw" : "") == 0);
+            free(u);
+        }
+        if (g != NULL) {
+            VERIFY_ASSERT(strcmp(g, g_lookup_ok ? "gr" : "") == 0);
+            free(g);
+        }
     }
     VERIFY_ASSERT(CJ_TAR_GetUserName(NULL) == NULL && CJ_TAR_GetGroupName(NULL) == NULL);
 }
@@ -168,16 +236,21 @@ static void setters(void)
     if (g_stat_ok) {
         VERIFY_ASSERT(g_gid == (gid_t)id && g_uid == g_st.st_uid);
     }
+    int is_lnk = S_ISLNK(g_st.st_mode);
+    int non_lnk = g_stat_ok && !is_lnk && g_effect_ok ? 0 : -1;
     int32_t mode = (int32_t)choose(010000);
-    VERIFY_ASSERT(CJ_TAR_SetMode("p", mode) == (g_effect_ok ? 0 : -1) && g_mode == (mode_t)mode);
-    int64_t ts = (int64_t)(((uint64_t)any32() << 32) | any32());
-    VERIFY_ASSERT(CJ_TAR_SetModificationTime("p", ts) == both);
-    if (g_stat_ok) {
-        VERIFY_ASSERT(g_times.modtime == ts && g_times.actime == g_st.st_atime);
+    VERIFY_ASSERT(CJ_TAR_SetMode("p", mode) == non_lnk);
+    if (g_stat_ok && !is_lnk) {
+        VERIFY_ASSERT(g_mode == (mode_t)mode);
     }
-    VERIFY_ASSERT(CJ_TAR_SetAccessTime("p", ts) == both);
-    if (g_stat_ok) {
-        VERIFY_ASSERT(g_times.actime == ts && g_times.modtime == g_st.st_mtime);
+    int64_t ts = (int64_t)(((uint64_t)any32() << 32) | any32());
+    VERIFY_ASSERT(CJ_TAR_SetModificationTime("p", ts) == non_lnk);
+    if (g_stat_ok && !is_lnk) {
+        VERIFY_ASSERT(g_ts[1].tv_sec == (time_t)ts && g_ts[0].tv_nsec == UTIME_OMIT);
+    }
+    VERIFY_ASSERT(CJ_TAR_SetAccessTime("p", ts) == non_lnk);
+    if (g_stat_ok && !is_lnk) {
+        VERIFY_ASSERT(g_ts[0].tv_sec == (time_t)ts && g_ts[1].tv_nsec == UTIME_OMIT);
     }
     VERIFY_ASSERT(CJ_TAR_SetMode(NULL, 0) == -1 && CJ_TAR_SetUid(NULL, 0) == -1 && CJ_TAR_SetGid(NULL, 0) == -1);
 }

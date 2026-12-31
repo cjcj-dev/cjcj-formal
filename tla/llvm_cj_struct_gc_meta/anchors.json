@@ -1,0 +1,648 @@
+{
+  "suite": "tla/llvm_cj_struct_gc_meta",
+  "repo": "cjcj-llvm",
+  "anchors": [
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+      "symbols": [
+        "CJMetadataInfo",
+        "isRootlessCJLeaf",
+        "needsCJReturnPoll",
+        "recordCurrentFunc",
+        "recordGlobalVariable",
+        "processAggregateTypeOffsets",
+        "emitDatas",
+        "emitStackTraceInfo",
+        "emitEHTableOffset",
+        "emitMethodInfoTable",
+        "emitGCRoots",
+        "emitGlobalInitFuncTable",
+        "emitStackMaps",
+        "emitCJMetadata",
+        "emitStringPoolDictTable"
+      ],
+      "patterns": [
+        "BaseOff\\s+\\+\\s+SL\\->getElementOffset\\(I\\)",
+        "BaseOff\\s+\\+\\s+I\\s+\\*\\s+ElementSize",
+        "AP\\.MF\\->getFunctionNumber\\(\\),\\s+\\&F",
+        "emitDatas\\(std::get<4>\\(Method\\)",
+        "createSub\\(Desc,\\s+Entry,\\s+Context\\),\\s+4",
+        "createSub\\(Start,\\s+Entry,\\s+Context\\),\\s+4",
+        "OS\\.emitValue\\(FuncSize,\\s+4\\)",
+        "OS\\.emitIntValue\\(Flags,\\s+4\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/CJMetadata.h",
+      "symbols": [
+        "MethodEntry",
+        "MethodTable",
+        "ComdatMethodTable",
+        "InitMethodTable",
+        "FuncFlags",
+        "CJFuncFlagReturnPoll",
+        "CJFuncFlagPreciseStackPtrMap",
+        "CJFuncFlagMayHoldStackOutPtr"
+      ],
+      "patterns": [
+        "unsigned,\\s+const\\s+Function\\s+\\*>",
+        "CJFuncFlagReturnPoll = 1u << 0",
+        "CJFuncFlagPreciseStackPtrMap = 1u << 1",
+        "CJFuncFlagMayHoldStackOutPtr = 1u << 2"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h",
+      "symbols": [
+        "FuncDescReturnPollOffsetMachO",
+        "FuncDescReturnPollOffsetELF"
+      ],
+      "patterns": [
+        "FuncDescReturnPollOffsetMachO\\s+=\\s+32",
+        "FuncDescReturnPollOffsetELF\\s+=\\s+28"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/Mangler.cpp",
+      "symbols": [
+        "getNameWithPrefixImpl"
+      ],
+      "patterns": [
+        "OS\\s+<<\\s+Name\\.substr\\(1\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/GCMetadata.cpp",
+      "symbols": [
+        "GCModuleInfo",
+        "getFunctionInfo",
+        "getGCStrategy",
+        "GCFunctionAnalysis",
+        "CollectorMetadataAnalysis"
+      ],
+      "patterns": [
+        "FInfoMap\\.find\\(\\&F\\)",
+        "FInfoMap\\[\\&F\\]\\s+=\\s+GFI"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/GCMetadata.h",
+      "symbols": [
+        "GCStrategyList",
+        "GCStrategyMap",
+        "FInfoMap",
+        "finfo_map_type"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/BuiltinGCs.cpp",
+      "symbols": [
+        "CangjieGC",
+        "isGCManagedPointer"
+      ],
+      "patterns": [
+        "return\\s+cast<PointerType>\\(Ty\\)\\->getAddressSpace\\(\\)\\s+==\\s+1"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/SafepointIRVerifier.cpp",
+      "symbols": [
+        "isGCPointerType",
+        "containsGCPtrType"
+      ],
+      "patterns": [
+        "llvm::any_of\\(ST\\->elements\\(\\),\\s+containsGCPtrType\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/SROA.cpp",
+      "symbols": [
+        "SROA",
+        "runOnAlloca",
+        "containsGCPtrType"
+      ],
+      "patterns": [
+        "AI\\.getFunction\\(\\)\\->hasCangjieGC\\(\\)\\s+\\&\\&\\s+containsGCPtrType\\(AI\\.getAllocatedType\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+      "symbols": [
+        "CJStructTypeGCInfo",
+        "getOrInsertStructBarrierGCTib",
+        "getOrInsertTypeGCInfo",
+        "insertNonArrayTypeGCInfo",
+        "getOrInsertArrayTypeGCInfo",
+        "insertArrayTypeGCInfo",
+        "fillBMInfo",
+        "getOrInsertBitMap",
+        "insertBitMapU64",
+        "insertBitMapGV",
+        "getCopiedStructType",
+        "getCJPointeeType",
+        "isCJPlainStorage",
+        "isManagedAS1RefLoad",
+        "isManagedAS1RefStore"
+      ],
+      "patterns": [
+        "BaseOff\\s+\\+\\s+SubSL\\->getElementOffset\\(Idx\\)",
+        "BMInfo\\.BMStr\\[BaseOff\\s+/\\s+PtrSize\\]",
+        "CurSize\\s+=\\s+BaseOff\\s+\\+\\s+DL\\.getTypeAllocSize\\(Ty\\)\\.getFixedValue\\(\\)",
+        "BMStr\\.length\\(\\)\\s+<\\s+64",
+        "1\\s+<<\\s+\\(I\\s+%\\s+8\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/CJStructTypeGCInfo.h",
+      "symbols": [
+        "BitMapInfo",
+        "TypeGCInfo",
+        "isReferenceType",
+        "PtrSize"
+      ],
+      "patterns": [
+        "unsigned\\s+PtrSize",
+        "uint32_t\\s+ObjSize",
+        "T\\->getPointerAddressSpace\\(\\)\\s+==\\s+1"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJGCState.h",
+      "symbols": [
+        "CJGCStateBundle",
+        "getCJGCStateBundleID"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+      "symbols": [
+        "CJBarrierLowering",
+        "modelGCStateAtCalls",
+        "lowerCJMaybeLocalWriteStruct",
+        "lowerNoReferenceStructCopies",
+        "materializeManagedAS1Barriers",
+        "scalarizeManagedAS1VectorAccesses",
+        "getOrInsertStructBarrierGCTib"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+      "symbols": [
+        "lowerStatepointMetaArgs",
+        "lowerStructFieldsValue",
+        "keepsSafepointPollGCPointersInRegisters",
+        "AllocaPtrsIndexMap",
+        "GCPtrIndexMap",
+        "SpillRoots"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/FixupStatepointCallerSaved.cpp",
+      "symbols": [
+        "FixupStatepointCallerSavedImpl",
+        "keepsSafepointPollGCPointersInRegisters",
+        "SpillRoots"
+      ],
+      "patterns": [
+        "!SpillRoots\\s+\\&\\&\\s+\\(AllowGCPtrInCSR\\s+\\|\\|\\s+keepsSafepointPollGCPointersInRegisters\\(\\*I,\\s+MF\\)\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+      "symbols": [
+        "CJStackPointerInserter",
+        "canAlignStackPtrSlot",
+        "getCJArgRegs",
+        "getCJSRetReg",
+        "parseFuncArgPointers",
+        "filterGCPointer",
+        "computeStackPointerMap",
+        "rewriteStatepoint",
+        "isTrackableSPReg",
+        "isPointerInArray",
+        "isPointerInStruct",
+        "isPointerByLocalStack"
+      ],
+      "patterns": [
+        "ByteOffset\\s+%\\s+8\\s+!=\\s+0",
+        "X86SysV\\[\\]\\s+=\\s+\\{5,\\s+4,\\s+1,\\s+2,\\s+8,\\s+9\\}",
+        "X86Win64\\[\\]\\s+=\\s+\\{2,\\s+1,\\s+8,\\s+9\\}",
+        "AArch64\\[\\]\\s+=\\s+\\{0,\\s+1,\\s+2,\\s+3,\\s+4,\\s+5,\\s+6,\\s+7\\}",
+        "Precise && \\(Statepoints.empty\\(\\) \\|\\| EnableStackGrow\\)",
+        "HasLivePointers && HasOutArgPtrs",
+        "NextOffset <= Imm",
+        "return Offset == Imm",
+        "UOff % ElemSize"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/StackMaps.cpp",
+      "symbols": [
+        "getCJSlotSize",
+        "processAllocaStructType",
+        "processArrayType",
+        "parseAllocaOperand",
+        "parseStructArgsOperand",
+        "parseCangjieStatepointOpers",
+        "getOrInsertFnInfo",
+        "recordCJReturnMap",
+        "calculateStackSlots",
+        "setPrologueInfo",
+        "addItemInfo",
+        "prepareCompressedData",
+        "emitCangjieCompressedStackMaps",
+        "emitPrologueAndStackMapItemHeader",
+        "emitStackMapItem",
+        "X86CalleeSavedReg",
+        "X86WinCalleeSavedReg",
+        "AArch64CalleeSavedReg",
+        "getGCPointerMap",
+        "getStructArgMap",
+        "getNumStructArgEntriesIdx",
+        "getNumStackPtrsIdx",
+        "parseCallsiteRefs",
+        "getNextMetaArgIdx"
+      ],
+      "patterns": [
+        "return\\s+SM\\.isARM\\(\\)\\s+\\?\\s+4\\s+:\\s+8",
+        "RawDataWidth\\s+=\\s+31",
+        "getElementOffset\\(i\\)\\s+\\+\\s+RefOffset",
+        "RefOffset\\s+\\+\\s+Index\\s+\\*\\s+DerivedOffset",
+        "\\(MaxOffset\\s+\\-\\s+Offset\\)\\s+/\\s+SlotSize",
+        "1\\s+<<\\s+\\(BitIdx\\s+%\\s+64\\)",
+        "CS\\.second\\s+/\\s+Data\\.SlotSize",
+        "Data\\.MaxBits\\.SPSlotIdx\\s+\\+=\\s+PaddingBits"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+      "symbols": [
+        "CompressedInfo",
+        "DataEncoder",
+        "writeBits",
+        "writeBitVec",
+        "writeCompressedBitVec",
+        "writeBitsToPadding",
+        "getMinBytesForInt"
+      ],
+      "patterns": [
+        "SingleVarIntBits\\s+=\\s+4"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp",
+      "symbols": [
+        "verifyCJFrameSymmetry",
+        "collectSaves",
+        "checkPrologue",
+        "checkRestores",
+        "checkReturn",
+        "spillSlot",
+        "stepX86",
+        "stepAArch64"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/TargetFrameLoweringImpl.cpp",
+      "symbols": [
+        "preCJStackCheck",
+        "getFrameIndexRefForCJ"
+      ],
+      "patterns": [
+        "FrameSize\\s+\\|\\s+\\(1u\\s+<<\\s+31\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/PrologEpilogInserter.cpp",
+      "symbols": [
+        "replaceFrameIndexDebugInstr",
+        "getFrameIndexRefForCJ"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CallingConvLower.cpp",
+      "symbols": [
+        "AddAlignedCallFrameSizeMetaDataForCJFFI"
+      ],
+      "patterns": [
+        "alignTo\\(CallFrameSize,\\s+16u\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp",
+      "symbols": [
+        "emitCJMetadataInfo",
+        "tryEmitCangjieSpecificCallByMOSym",
+        "needsCJReturnPoll",
+        "emitCangjieStackCheck"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h",
+      "symbols": [
+        "CangjieMaxStackSize",
+        "checkCangjieStackSize"
+      ],
+      "patterns": [
+        "ReportedSize\\s+>=\\s+CangjieMaxStackSize"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64CallingConvention.td",
+      "symbols": [
+        "RetCC_AArch64_Cangjie_GCCheck",
+        "CSR_AArch64_Cangjie_AAPCS",
+        "CSR_AArch64_CangjieGC",
+        "CSR_AArch64_CangjieGC_Callee",
+        "CSR_Darwin_AArch64_CangjieGC_Callee",
+        "CSR_Win_AArch64_AAPCS"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64RegisterInfo.cpp",
+      "symbols": [
+        "getCalleeSavedRegs",
+        "getCallPreservedMask",
+        "getReservedRegs"
+      ],
+      "patterns": [
+        "markSuperRegs\\(Reserved,\\s+AArch64::W28\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64ISelLowering.cpp",
+      "symbols": [
+        "CCAssignFnForCall",
+        "CCAssignFnForReturn",
+        "LowerCall",
+        "LowerReturn",
+        "addCJReturnRootReg"
+      ],
+      "patterns": [
+        "return\\s+RetCC_AArch64_Cangjie_GCCheck"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64FrameLowering.cpp",
+      "symbols": [
+        "getFrameIndexRefForCJ",
+        "resolveFrameIndexReference"
+      ],
+      "patterns": [
+        "FrameReg\\s+!=\\s+AArch64::FP"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64PrologueEpilogue.cpp",
+      "symbols": [
+        "emitPrologue",
+        "emitEpilogue",
+        "preCJStackCheck",
+        "checkCangjieStackSize"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64AsmPrinter.h",
+      "symbols": [
+        "runOnMachineFunction",
+        "recordCurrentFunc"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+      "symbols": [
+        "emitCJStackCheck",
+        "emitStackOverflowCall",
+        "emitAddSP",
+        "emitSubSP",
+        "emitCJReturnPoll",
+        "emitCJReturnPollSlowPath",
+        "extendStackAndInsertFFIInfoForJmp"
+      ],
+      "patterns": [
+        "SM\\.recordCJReturnMap\\(\\*PC\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86CallingConv.td",
+      "symbols": [
+        "CC_X86_64_C",
+        "RetCC_X86_64_C",
+        "CSR_64",
+        "CSR_Win64"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86RegisterInfo.cpp",
+      "symbols": [
+        "getReservedRegs",
+        "getCallPreservedMask",
+        "getCalleeSavedRegs"
+      ],
+      "patterns": [
+        "Reserved\\.set\\(X86::R15\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86ISelLoweringCall.cpp",
+      "symbols": [
+        "LowerCall",
+        "LowerReturn",
+        "addCJReturnRootReg",
+        "AddAlignedCallFrameSizeMetaDataForCJFFI"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86FrameLowering.cpp",
+      "symbols": [
+        "emitPrologue",
+        "emitEpilogue",
+        "calculateSetFPREG",
+        "getFrameIndexRefForCJ",
+        "preCJStackCheck"
+      ],
+      "patterns": [
+        "MFI\\.setWin64FramePointerOffset\\(FrameSize\\s+\\-\\s+SEHFrameOffset\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86AsmPrinter.cpp",
+      "symbols": [
+        "recordCurrentFunc",
+        "emitFunctionBody",
+        "emitCJMetadataInfo"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86MCInstLower.cpp",
+      "symbols": [
+        "emitCangjieCallStubInstImpl"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+      "symbols": [
+        "emitCJStackCheck",
+        "emitSOFECall",
+        "emitCJReturnPoll",
+        "emitCJReturnPollStubs",
+        "extendStackAndInsertFFIInfoForJmp"
+      ],
+      "patterns": [
+        "SM\\.recordCJReturnMap\\(\\*PC\\)",
+        "alignDown\\(AddSize\\s+\\-\\s+Saved,\\s+16u\\)"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp",
+      "symbols": [
+        "isCangjieFunction",
+        "WebAssemblyCJLowerLandingPads",
+        "runOnFunction"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/MachineFunction.h",
+      "symbols": [
+        "addCJReturnRootReg",
+        "getCJReturnRootRegs",
+        "getCJFuncMetaFlags",
+        "setCJFuncMetaFlags"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/Statepoint.h",
+      "symbols": [
+        "gc_live_begin",
+        "struct_args_begin"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/DerivedTypes.h",
+      "symbols": [
+        "getArrayNumElements"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/Module.cpp",
+      "symbols": [
+        "getFunction",
+        "getNamedValue"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86FastISel.cpp",
+      "symbols": [
+        "X86SelectRet",
+        "addCJReturnRootReg"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64FastISel.cpp",
+      "symbols": [
+        "selectRet",
+        "addCJReturnRootReg"
+      ]
+    },
+    {
+      "model": "LlvmCjStructGcMeta",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/GISel/AArch64CallLowering.cpp",
+      "symbols": [
+        "lowerReturn",
+        "addCJReturnRootReg",
+        "recordCJFFICallFrameSize"
+      ]
+    }
+  ]
+}

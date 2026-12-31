@@ -1,0 +1,403 @@
+{
+  "suite": "tla/stdlib_fs_io_net_proc",
+  "anchors": [
+    {
+      "model": "Path",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "symbols": [
+        "Path",
+        "normalize",
+        "normalizePart",
+        "processDotDot",
+        "normalizedPath",
+        "checkWindowsMiddleVolumeName",
+        "checkWindowsLeadingVolumeName",
+        "checkWindowsSpecialPrefix",
+        "join",
+        "parent",
+        "extensionName",
+        "fileNameWithoutExtension",
+        "canonicalize",
+        "canonicalizePath"
+      ]
+    },
+    {
+      "model": "Path",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "symbols": [
+        "isAbsolutePath",
+        "isSlash",
+        "getParent",
+        "getFileName",
+        "getRootLen",
+        "countUncRootSegments",
+        "countSeparator",
+        "joinPathStrings",
+        "processPathHeader",
+        "toAbsolutePath"
+      ]
+    },
+    {
+      "model": "Path",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file_info.cj",
+      "symbols": [
+        "FileInfo",
+        "isSymbolicLink",
+        "toAbsolutePath"
+      ]
+    },
+    {
+      "model": "SymbolicLink",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/symboliclink.cj",
+      "symbols": [
+        "SymbolicLink",
+        "create",
+        "readFrom",
+        "canonicalizePath",
+        "CJ_FS_ReadLink"
+      ]
+    },
+    {
+      "model": "File",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/file.cj",
+      "symbols": [
+        "File",
+        "OpenMode",
+        "openFile",
+        "canSeek",
+        "canRead",
+        "canWrite",
+        "checkCanTruncate",
+        "setLength",
+        "seek",
+        "close"
+      ]
+    },
+    {
+      "model": "File",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/native/file_system_unix.c",
+      "symbols": [
+        "CJ_FS_NormalizePathInto",
+        "CJ_FS_OpenFileInto",
+        "CJ_FS_Seek",
+        "CJ_FS_Truncate"
+      ]
+    },
+    {
+      "model": "File",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/native/file_system_win.c",
+      "symbols": [
+        "CJ_FS_NormalizePath",
+        "CJ_FS_NormalizePathInto",
+        "GetCreationDisposition",
+        "OpenFile4Win32",
+        "CJ_FS_OpenFileInto",
+        "CJ_FS_Seek",
+        "CJ_FS_Truncate"
+      ]
+    },
+    {
+      "model": "ByteBuffer",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/byte_buffer.cj",
+      "symbols": [
+        "ByteBuffer",
+        "start",
+        "_length",
+        "myData",
+        "read",
+        "readByte",
+        "writeRange",
+        "writeLocal",
+        "writeByte",
+        "reserve",
+        "checkGrowSize",
+        "grow",
+        "setLength",
+        "seek"
+      ]
+    },
+    {
+      "model": "BufferedInputStream",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "symbols": [
+        "BufferedInputStream",
+        "curPos",
+        "availLen",
+        "fillInBuf",
+        "read",
+        "readByte",
+        "reset",
+        "unreadLength",
+        "seek",
+        "position"
+      ]
+    },
+    {
+      "model": "BufferedOutputStream",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "symbols": [
+        "BufferedOutputStream",
+        "outBuf",
+        "curPos",
+        "_closed",
+        "write",
+        "writeByte",
+        "flushOutBuf",
+        "flush",
+        "close",
+        "reset",
+        "seek"
+      ]
+    },
+    {
+      "model": "StringReader",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/string_reader.cj",
+      "symbols": [
+        "StringReader",
+        "read",
+        "readln",
+        "readToEnd",
+        "ensureAvailable",
+        "updateInBufInfo",
+        "readCharFromInbuf"
+      ]
+    },
+    {
+      "model": "StringWriter",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/string_writer.cj",
+      "symbols": [
+        "StringWriter",
+        "write",
+        "writeln",
+        "ensureEnoughOutBuf",
+        "ioCalcNumLen",
+        "ioWriteDigits64ToArray"
+      ]
+    },
+    {
+      "model": "ChainedInputStream",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/chained_input_stream.cj",
+      "symbols": [
+        "ChainedInputStream",
+        "inputArr",
+        "curIndex",
+        "read"
+      ]
+    },
+    {
+      "model": "Stream",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/stream.cj",
+      "symbols": [
+        "DEFAULT_BUFFER_CAPACITY",
+        "Seekable",
+        "InputStream",
+        "OutputStream"
+      ]
+    },
+    {
+      "model": "IP",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_addess.cj",
+      "symbols": [
+        "IPAddress",
+        "tryParse",
+        "parseIPv4",
+        "parseIPv6",
+        "parseIPv6Scope",
+        "expandIPv6Ellipsis",
+        "validateMappedIPv4Position",
+        "ipDigits"
+      ]
+    },
+    {
+      "model": "IP",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ipv4_address.cj",
+      "symbols": [
+        "IPv4Address",
+        "formatIPv4",
+        "toBits",
+        "toString",
+        "writeBigEndian"
+      ]
+    },
+    {
+      "model": "IP",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ipv6_address.cj",
+      "symbols": [
+        "IPv6Address",
+        "countZeros",
+        "toString",
+        "scopeId",
+        "segments",
+        "toBigEndian"
+      ]
+    },
+    {
+      "model": "IP",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "symbols": [
+        "writeEndian",
+        "writeLittleEndian",
+        "writeBigEndian"
+      ]
+    },
+    {
+      "model": "CIDR",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_prefix.cj",
+      "symbols": [
+        "IPPrefix",
+        "IPv4Prefix",
+        "IPv6Prefix",
+        "parse",
+        "tryParse",
+        "prefixLength",
+        "hostmaskBits",
+        "netmaskBits",
+        "network",
+        "broadcast",
+        "masked",
+        "contains",
+        "overlaps"
+      ]
+    },
+    {
+      "model": "CIDR",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/uint128.cj",
+      "symbols": [
+        "UInt128",
+        "checkedShl",
+        "checkedShr"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_enum.cj",
+      "symbols": [
+        "throwIfNegative",
+        "bumpAtLeast",
+        "toNanosecondGranularity"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_util.cj",
+      "symbols": [
+        "MAX_TIMEOUT_NS",
+        "MAX_TIMEOUT_DURATION",
+        "clampIn",
+        "toUInt32In",
+        "atLeast"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "symbols": [
+        "toDopraTimeout",
+        "streamTimeout",
+        "visibleStreamTimeout",
+        "initialDeadline",
+        "retryDeadline"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_keep_alive.cj",
+      "symbols": [
+        "SocketKeepAliveConfig",
+        "idle",
+        "interval",
+        "count"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/tcp_server.cj",
+      "symbols": [
+        "TcpServerSocket",
+        "backlogSize",
+        "backlogSize_"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/linger.cj",
+      "symbols": [
+        "Linger",
+        "setLinger",
+        "getLinger"
+      ]
+    },
+    {
+      "model": "Process",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "symbols": [
+        "Process",
+        "ProcessRedirect",
+        "launch",
+        "launchImpl",
+        "matchRedirectFileHandle",
+        "buildSubProcess",
+        "initStdStream",
+        "reapFailedChild",
+        "executeImpl"
+      ]
+    },
+    {
+      "model": "Process",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/sub_process.cj",
+      "symbols": [
+        "SubProcess",
+        "_waitMutex",
+        "_stdStreamMutex",
+        "_waitReaped",
+        "_waitExitCode",
+        "subProcessWait",
+        "subProcessWaitOutput",
+        "subProcessCloseStdStream",
+        "getWaitExitCode",
+        "timeoutToMilliseconds",
+        "reapSubProcessAfterTimeout",
+        "cachedWaitExitCode",
+        "rememberWaitExitCode",
+        "pollSubProcessExit"
+      ]
+    },
+    {
+      "model": "Socket",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative.cj",
+      "symbols": [
+        "boundedSocketSize",
+        "socketChunkSize"
+      ]
+    }
+  ]
+}

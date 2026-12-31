@@ -1,0 +1,187 @@
+{
+  "suite": "tla/compiler_codegen_aarch64_win64",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGCFunctionType.cj",
+      "symbols": [
+        "SupportsSmallAggregateRegisterABI",
+        "IsSmallRegisterAggregate",
+        "CTargetABI",
+        "NarrowScalarExtAttr",
+        "NeedsIntegerParamNoUndef",
+        "ABIArgInfo",
+        "ArenaCGCFunctionType",
+        "ReturnType",
+        "AddParam",
+        "ProcessParam",
+        "ProcessInvocation",
+        "ProcessRetValue",
+        "ProcessCallRet",
+        "StoreCoercion",
+        "LoadCoercion",
+        "Classify",
+        "Homogeneous",
+        "SetAttributes",
+        "IsZeroSizedTypeInC"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ApplyImpl.cj",
+      "symbols": [
+        "AddSubWordIntParamAttrsForWrapper",
+        "AddAttributeForWrapper",
+        "GenerateWrapperFuncBody",
+        "GetIndirectCFuncCallWrapper",
+        "UpdateCFuncCalleeAndArgs",
+        "CreateCFuncCallArgs",
+        "CopyCalleeDeclAttrsToCallSite",
+        "AddSubWordIntParamAttrsForDirectCall",
+        "CreateCFuncCallOrInvoke",
+        "HandleVarargTypePromotion",
+        "HandleApplyCFunc"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGModule.cj",
+      "symbols": [
+        "SetCangjieGC",
+        "SetCFFIStub",
+        "GetExceptionIntrinsicPersonality",
+        "SetExceptionIntrinsicPersonality",
+        "MaybeAttachExceptionPersonality",
+        "MapFunctionParameters",
+        "MapCFuncParameters",
+        "GetDataLayoutString",
+        "GetTargetTripleString"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "symbols": [
+        "FinishRecord",
+        "PrimitiveLLVMLayout",
+        "AppendStructAlignmentPadding",
+        "AlignedStructFieldType",
+        "GetLandingPadType"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderGC.cj",
+      "symbols": [
+        "IsPlainLocalReferenceAddress",
+        "KeepsIntrinsicBaseObj",
+        "IsProvenManagedHeapBase",
+        "CreateRefStore",
+        "CreateVArrayStore",
+        "CallGCWrite",
+        "CallGCReadRef",
+        "CallGCWriteStruct",
+        "CallGCWriteAgg",
+        "CallGCReadAgg",
+        "SetHeapSlotMetadata"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArrayImpl.cj",
+      "symbols": [
+        "GenerateStore",
+        "GenerateStoreElementRef",
+        "StoreRawArrayElement",
+        "StoreRawArrayAggregateElement",
+        "TryStoreStructPtrValueForAddress",
+        "TryStoreStaticAggregateValueForAddress"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitPackageIR.cj",
+      "symbols": [
+        "CreateCJEntryFunction",
+        "CreateCJEntryTryScope",
+        "CreateUnwindBlockForTryCatchWrapper",
+        "CreatePackageInitResetFunction",
+        "CreatePackageInitFlagResetFunction",
+        "RetainCrossModuleODROwner",
+        "AttachComdatIfSupported"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderControlFlow.cj",
+      "symbols": [
+        "GetLandingPadType",
+        "CreateLandingPad",
+        "AddLandingPadClause",
+        "AddLandingPadCatchAllClause",
+        "SetLandingPadCleanup",
+        "CreateResume",
+        "CreateCleanupRet",
+        "CreateCatchRet",
+        "CreateCatchPad",
+        "CreateCleanupPad",
+        "CreateCatchSwitch",
+        "CallExceptionIntrinsicThrow",
+        "CallExceptionIntrinsicGetExceptionValue",
+        "CallPostThrowExceptionIntrinsic"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaEmitFunctionIR.cj",
+      "symbols": [
+        "EmitArenaBasicBlocks",
+        "EmitLandingPad"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitCjStringLiteralIR.cj",
+      "symbols": [
+        "GetCjStringMaterializeFunction",
+        "InitializeCjStringLiteral",
+        "EmitCjStringMaterializationBody"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderCall.cj",
+      "symbols": [
+        "CreateCall",
+        "CreateInvoke",
+        "CreateCallOrInvoke",
+        "NeedsAArch64GlobalStructTag",
+        "TagAArch64GlobalStructPtr",
+        "GetUntrackedFuncArgBasePtr"
+      ]
+    },
+    {
+      "model": "CodegenAarch64Win64.tla",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "TripleInfo",
+        "GetEffectiveTripleString",
+        "IsMinGW",
+        "IsMacOS"
+      ]
+    }
+  ]
+}

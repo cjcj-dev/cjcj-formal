@@ -1,0 +1,66 @@
+{
+  "suite": "tla/compiler_sema_generics_coherence",
+  "anchors": [
+    {
+      "model": "SemaGenericsCoherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "symbols": [
+        "public func CheckExtendOrphanRule(",
+        "func CheckExtendInterfaces(ty: Ty, extendDecls: ArrayList<ExtendDecl>)",
+        "func CheckSpecializationExtendDupImstantation(extendedDeclTy: Ty, compareExtend: ExtendDecl,",
+        "func CheckSpecializationExtend(extendedDecl: InheritableDecl, extendDecl: ExtendDecl,",
+        "let _ = checkParent",
+        "public func TypeCheckExtendCheckSpecializationExtend(",
+        "private func TypeCheckExtendCheckSpecializationExtendDupInstantiation(",
+        "public func CheckExtendGenerics(",
+        "public func TypeCheckExtendCheckDupDefImplByDiffTypArgs("
+      ]
+    },
+    {
+      "model": "SemaGenericsCoherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func GetInstantiatedTy(ty: Ty, typeMapping: TypeSubst): Ty {",
+        "public func GetAllSuperTys(ty: Ty,",
+        "public func IsTyEqual(subTy: Ty, baseTy: Ty): Bool {"
+      ]
+    },
+    {
+      "model": "SemaGenericsCoherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Promotion.cj",
+      "symbols": [
+        "public class Promotion {",
+        "public func Promote(from: Ty, target: Ty): TySet {"
+      ]
+    },
+    {
+      "model": "SemaGenericsCoherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "symbols": [
+        "public func GenerateTypeMappingByTy(genericTy: Option<Ty>, instantTy: Option<Ty>): TypeSubst {",
+        "public func GenerateTypeMapping(decl: Decl, typeArgs: ArrayList<Ty>): TypeSubst {",
+        "public func InverseMapping(typeMapping: TypeSubst): TypeSubst {"
+      ]
+    },
+    {
+      "model": "SemaGenericsCoherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/ImplUtils.cj",
+      "symbols": [
+        "public func GetDeclTy(decl: Decl): Option<Ty> {"
+      ]
+    },
+    {
+      "model": "SemaGenericsCoherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "symbols": [
+        "public func RequireInstantiation(decl: Decl,"
+      ]
+    }
+  ]
+}

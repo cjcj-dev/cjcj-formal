@@ -1,0 +1,313 @@
+{
+  "suite": "tla/tools_cjpm_workspace_lock",
+  "repo": "cjcj-tools",
+  "anchors": [
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/workspace.cj",
+      "symbols": [
+        "CommonInfo",
+        "WorkSpace",
+        "checkForWorkspace",
+        "verifyMembers",
+        "verifyBuildMembers",
+        "verifyTestMembers",
+        "searchModuleFromWorkspace",
+        "buildCheckFfi"
+      ],
+      "patterns": [
+        "checkParentDir\\(COMMON_INFO\\.members\\[k\\], COMMON_INFO\\.members\\[v\\]\\)",
+        "!COMMON_INFO\\.buildMembers\\.contains\\(mem\\)"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/toml.cj",
+      "symbols": [
+        "TomlInfo",
+        "ModuleTomlDocument",
+        "loadModuleDocument",
+        "loadModuleFile",
+        "verifyModuleConfig",
+        "verifyModuleConfigPre",
+        "verifyModuleConfigPost",
+        "replaceCommonInfo",
+        "replaceTargetConfig",
+        "replaceNativeConfig"
+      ],
+      "patterns": [
+        "only one of 'workspace' or 'package' fields can exist",
+        "the member module can't be another workspace"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lock.cj",
+      "symbols": [
+        "ModuleLock",
+        "loadLockFile",
+        "creatLockFile",
+        "serializeLockDep",
+        "serializeLockDeps",
+        "writeLockSection",
+        "deserializeLockDeps",
+        "isFullGitCommit",
+        "validateLockSource",
+        "gitLockSource",
+        "encodeLockRef",
+        "decodeLockRef"
+      ],
+      "patterns": [
+        "if \\(depInfo\\.isGitDep\\(\\) && depInfo\\.pathDepInGit\\)",
+        "let parts = source\\.removePrefix\\(\"git\\+\"\\)\\.split\\(\"#\"\\)",
+        "source\\.startsWith\\(\"registry\\+\"\\)",
+        "sha256:\\[0-9a-f\\]\\{64\\}"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dependencies.cj",
+      "symbols": [
+        "DepInfo",
+        "isCenterRepoDep",
+        "isPathDep",
+        "isGitDep",
+        "isSameDep",
+        "checkGitUrl",
+        "isAlternative",
+        "updateWith",
+        "verifyDependencyConfig"
+      ],
+      "patterns": [
+        "incompatible output type",
+        "incompatible git dependency",
+        "incompatible central repository dependency"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "symbols": [
+        "SingleVersion",
+        "RequireRange",
+        "RequireVersion",
+        "upgrade",
+        "downgrade",
+        "isSingleVersion",
+        "isMatchWith"
+      ],
+      "patterns": [
+        "if \\(!ceilStr\\.isEmpty\\(\\) && \\(ceilSign == \"\\)\"\\)\\)"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "symbols": [
+        "FinalDepModule",
+        "DepAnalysisEngine",
+        "DepRecord",
+        "DepAnalysisState",
+        "recordLock",
+        "analyseRepoDeps",
+        "doStateProcessing",
+        "backjump",
+        "resetState",
+        "pushNewDep",
+        "pushExistedDep",
+        "collectDepMap",
+        "downloadRepoDeps",
+        "checkRegistryLock",
+        "getDepMap",
+        "combineRecords",
+        "getNextAvailable",
+        "addNewRequirement"
+      ],
+      "patterns": [
+        "if \\(locked\\.source\\.isSome\\(\\)\\) \\{ return \"\" \\}",
+        "let expectedSource = \"registry\\+\\$\\{this\\.depot\\.baseUrl\\.removeSuffix\\(\"/\"\\)\\}\""
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_model.cj",
+      "symbols": [
+        "DepModel",
+        "resolve",
+        "depCheck",
+        "repoDepCheck",
+        "moduleCheck",
+        "buildCheckBinDependencies",
+        "checkTargetMacros",
+        "processDependencyModule",
+        "scanCjoInfo",
+        "scanPkgInfo",
+        "loadDepIncrementalCache",
+        "updateDepIncrementalCache",
+        "checkGitLocalDep"
+      ],
+      "patterns": [
+        "if \\(isWasmCrossCompile\\(\\) && !allTargetMacros\\.isEmpty\\(\\)\\)",
+        "let someTargetMacros = targetConfigMap\\[crossCompileTarget\\]\\.commonTargetInfo\\.someTargetMacros"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/check.cj",
+      "symbols": [
+        "resolve",
+        "doCheck",
+        "checkAccessLevel",
+        "checkParentChildPkg"
+      ],
+      "patterns": [
+        "depMap\\.removeIf \\{_, v => v\\.path\\.isSome\\(\\)\\}",
+        "if \\(!topoSort\\(dm\\)\\)"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/update.cj",
+      "symbols": [
+        "doUpdate",
+        "updateDepMap",
+        "updateDepModule",
+        "checkGitLocalDep",
+        "updateIndex"
+      ],
+      "patterns": [
+        "UPDATE_ANALYSIS_ENGINE\\.addDepInfo\\(name, v\\)"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/online.cj",
+      "symbols": [
+        "freshGitPathDep",
+        "getDepPath",
+        "checkGitWorkspace"
+      ],
+      "patterns": [
+        "depInfo\\.pathDepInGit = true"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/cross_compile.cj",
+      "symbols": [
+        "appendNativeData",
+        "wasmOutputType",
+        "wasmGuestImportPaths"
+      ],
+      "patterns": [
+        "item\\.nativePlatform = true",
+        "item\\.targetPlatform = false"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_script.cj",
+      "symbols": [
+        "runScript",
+        "getScriptDeps",
+        "writeScriptLock",
+        "writeResolvedLocks",
+        "buildScriptExe",
+        "getScriptDepLink"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "symbols": [
+        "setFinalTargetDirectory",
+        "prepareBuild",
+        "constructCjcInvocation",
+        "appendImportPaths",
+        "selectBinDepMap",
+        "fingerprintLinkInputFile",
+        "externalDependencyCacheOptions",
+        "compilerInputCacheOptions"
+      ],
+      "patterns": [
+        "if \\(isCrossCompile\\) \\{ target \\} else \\{ host \\}"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "symbols": [
+        "parallelBuild",
+        "pluginDependencyTargets",
+        "pluginHostDependencies",
+        "createCompileTasksFromResolves",
+        "registerCompileTasks",
+        "createArtifactGroup",
+        "hashArtifactFile",
+        "TaskId",
+        "linkConsumesTransitiveArchives",
+        "persistentDependencies",
+        "IncrementalEngine",
+        "createPackageCompileTasks",
+        "Rebuilder",
+        "IncrementalCache",
+        "computeDependenciesHash"
+      ],
+      "patterns": [
+        "let dirtyGraph = graph\\.filterGraph \\{ it: TaskId, _ => dirtyTasks\\.contains\\(it\\) \\}",
+        "let hashDeps = persistentDependencies\\(id, graph, taskContext\\.taskStorage\\)"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/topological_sorting.cj",
+      "symbols": [
+        "topoSort",
+        "checkSubPkgDep",
+        "retainSourceCodePkg",
+        "lackPackageCheck",
+        "dependencyAnalysis",
+        "reverseEdges",
+        "outDegreeAnalysis",
+        "printCyclicDependency",
+        "cyclicSearch",
+        "packageReruiresSort",
+        "getPackageRequireDependency"
+      ],
+      "patterns": [
+        "if \\(topoData\\.readyPkgs\\.size != numModules\\)",
+        "sort\\(queue, by: cmpStr, stable: true\\)"
+      ]
+    },
+    {
+      "model": "CjpmWorkspaceLock.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "symbols": [
+        "DAGBuilder",
+        "DAG",
+        "filterGraph",
+        "filterVertices",
+        "traverseReverse",
+        "incomingClosure"
+      ],
+      "patterns": []
+    }
+  ]
+}

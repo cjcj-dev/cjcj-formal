@@ -1,14 +1,95 @@
 {
   "suite": "llvm_smt/compiler_wasm_eh_jspi",
   "anchors": [
-    {"case": "alloc/array guards", "repo": "cjcj", "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj", "symbols": ["emitAlloc", "emitRawArrayNew"]},
-    {"case": "scalar memops, field layout, box lowering", "repo": "cjcj", "file": "packages/wasmemit/src/ChirToWasm.cj", "symbols": ["private func emitLoadScalar(", "private func emitStoreScalar(", "private func scalarByteSize(", "private func wasmValType(", "case ExprKind.UNBOX_TO_REF =>", "off = (off + al - 1u32) & (!(al - 1u32))"]},
-    {"case": "memory limit", "repo": "cjcj", "file": "packages/wasmemit/src/WasmBinary.cj", "symbols": ["public var maxPages: UInt32 = 1024u32"]},
-    {"case": "suspending imports only are pivoted", "repo": "cjcj", "file": "packages/codegen/src/WasmJspiCodeGen.cj", "symbols": ["where binding.suspends", "cj-wasm-frameless"]},
-    {"case": "EH trampolines", "repo": "rt", "file": "packages/rt_wasm/asm/wasm_eh_jspi.cj", "symbols": ["try_table (catch_all_ref 0)", "rethrow 0", "throw_ref", "call cjw_fiber_resume_unwind", "call cjw_fiber_destroy_unwind"]},
-    {"case": "fibers", "repo": "rt", "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj", "symbols": ["func checkFiberStack(fiberAddr: UInt32, sp: UInt32)", "func enterFiberEx(", "func destroyFiberEx(", "public func cjw_fiber_suspend(", "g_activeFiber = parent"]},
-    {"case": "context switch", "repo": "rt", "file": "packages/rt_wasm/wasm_threads.cj", "symbols": ["cjw_switch_context", "parkedTop"]},
-    {"case": "frame scan", "repo": "rt", "file": "packages/rt_wasm/wasm_roots.cj", "symbols": ["markFrameWord", "let k = ((a - start) * magic) >> 24", "markChain"]},
-    {"case": "size classes", "repo": "rt", "file": "packages/rt_wasm/wasm_heap.cj", "symbols": ["p_classDivMagic", "CJW_BLOCK_BYTES"]}
+    {
+      "case": "alloc/array guards",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "symbols": [
+        "emitAlloc",
+        "emitRawArrayNew"
+      ]
+    },
+    {
+      "case": "scalar memops, field layout, box lowering",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "symbols": [
+        "private func emitLoadScalar(",
+        "private func emitStoreScalar(",
+        "private func scalarByteSize(",
+        "private func wasmValType(",
+        "case ExprKind.UNBOX_TO_REF =>",
+        "off = (off + al - 1u32) & (!(al - 1u32))"
+      ]
+    },
+    {
+      "case": "memory limit",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "symbols": [
+        "public var maxPages: UInt32 = 1024u32"
+      ]
+    },
+    {
+      "case": "suspending imports only are pivoted",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/WasmJspiCodeGen.cj",
+      "symbols": [
+        "where binding.suspends",
+        "cj-wasm-frameless"
+      ]
+    },
+    {
+      "case": "EH trampolines",
+      "repo": "rt",
+      "file": "packages/rt_wasm/asm/wasm_eh_jspi.cj",
+      "symbols": [
+        "try_table (catch_all_ref 0)",
+        "rethrow 0",
+        "throw_ref",
+        "call cjw_fiber_resume_unwind",
+        "call cjw_fiber_destroy_unwind"
+      ]
+    },
+    {
+      "case": "fibers",
+      "repo": "rt",
+      "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+      "symbols": [
+        "func checkFiberStack(fiberAddr: UInt32, sp: UInt32)",
+        "func enterFiberEx(",
+        "func destroyFiberEx(",
+        "public func cjw_fiber_suspend("
+      ]
+    },
+    {
+      "case": "context switch",
+      "repo": "rt",
+      "file": "packages/rt_wasm/wasm_threads.cj",
+      "symbols": [
+        "cjw_switch_context",
+        "parkedTop"
+      ]
+    },
+    {
+      "case": "frame scan",
+      "repo": "rt",
+      "file": "packages/rt_wasm/wasm_roots.cj",
+      "symbols": [
+        "markFrameWord",
+        "let k = ((a - start) * magic) >> 24",
+        "markChain"
+      ]
+    },
+    {
+      "case": "size classes",
+      "repo": "rt",
+      "file": "packages/rt_wasm/wasm_heap.cj",
+      "symbols": [
+        "p_classDivMagic",
+        "CJW_BLOCK_BYTES"
+      ]
+    }
   ]
 }

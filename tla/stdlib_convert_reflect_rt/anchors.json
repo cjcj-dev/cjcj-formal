@@ -1,0 +1,522 @@
+{
+  "suite": "tla/stdlib_convert_reflect_rt",
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "symbols": [
+        "TypeBase",
+        "MAXVAL_I8",
+        "MAXVAL_UI8",
+        "MAXVAL_I16",
+        "MAXVAL_UI16",
+        "MAXVAL_I32",
+        "MAXVAL_UI32",
+        "MAXVAL_I64",
+        "MAXVAL_UI64",
+        "MAXABSVAL_I8",
+        "MAXABSVAL_I16",
+        "MAXABSVAL_I32",
+        "MAXABSVAL_I64",
+        "DECIMAL_OVERFLOW_LIMIT_UI64",
+        "decodeDigit",
+        "radixDigitByte",
+        "getMaxAbsVal",
+        "getBaseInfosFromPrefix",
+        "tryGetBaseInfosFromPrefix",
+        "getBaseInfosWithRadix",
+        "strToChar",
+        "unicodeToChar",
+        "charsToInteger",
+        "charToNumber",
+        "MAXVAL_F16",
+        "MINVAL_F16"
+      ],
+      "patterns": [
+        "n > 0x10FFFF \\|\\| \\(n >= 0xD800 \\&\\& n <= 0xDFFF\\)",
+        "maxAbsVa / radixUint64"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "symbols": [
+        "Parsable",
+        "RadixConvertible",
+        "Int8",
+        "Int16",
+        "Int32",
+        "Int64",
+        "UInt8",
+        "UInt16",
+        "UInt32",
+        "UInt64",
+        "Float16",
+        "Float32",
+        "Float64",
+        "Rune",
+        "Bool",
+        "parse",
+        "tryParse",
+        "toString",
+        "parseCompInt",
+        "tryParseCompInt",
+        "eightDigits",
+        "parseHexPrefix",
+        "fastParseSignedCore",
+        "fastParseUnsignedCore",
+        "parseSignedSlow",
+        "parseUnsignedSlow",
+        "getDataAndFlagCore",
+        "getTryDataAndFlagCore",
+        "isValidParseRadix",
+        "toRadixString",
+        "toRadixStringCom",
+        "clz64",
+        "parseFloat64Core",
+        "parseFloat64",
+        "tryParseFloat64",
+        "parseFloat32",
+        "roundedFloat32",
+        "parseFloat16",
+        "tryParseFloat16",
+        "fromFloat64",
+        "eiselLemireFloat64",
+        "umul128",
+        "parseFloatFromCffiBytes"
+      ],
+      "patterns": [
+        "radix >= 2 \\&\\& radix <= 36",
+        "digitCount == 0 \\|\\| lastWasUnderscore",
+        "num > multmin",
+        "maxAbsVal \\- num < digit",
+        "digits > 19",
+        "0x1fff_ffffu64\\) != 0x1000_0000u64",
+        "prefixPlusAllowed",
+        "v \\- q \\* r",
+        "v \\& mask",
+        "if \\(digits > 19\\) \\{\\s+return parseFloatFromCffiBytes",
+        "if \\(mantissa == 0u64\\)",
+        "acc > DECIMAL_OVERFLOW_LIMIT_UI64"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/float_pow5_table.cj",
+      "symbols": [
+        "FLOAT_POW5_MIN_EXP",
+        "FLOAT_POW5_MAX_EXP",
+        "FLOAT_POW10_EXACT",
+        "FLOAT_POW5_HI",
+        "FLOAT_POW5_LO"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/native/floatparse.c",
+      "symbols": [
+        "ParseCLocale",
+        "ParseNumber",
+        "CJ_STRTOD_LEN",
+        "CJ_STRTOF_LEN"
+      ],
+      "patterns": [
+        "\\(size_t\\)\\(p \\- buf\\) == len"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "symbols": [
+        "Formattable",
+        "format",
+        "formatIntFast",
+        "formatRuneFast",
+        "formatFloat64Fast",
+        "formatFixedSmall",
+        "tryFormatFixedFast",
+        "tryFormatSciOrGenFast",
+        "finishFloatFormatFromBytes",
+        "MAX_FORMAT_WIDTH",
+        "MAX_FLOAT_PRECISION"
+      ],
+      "patterns": [
+        "let sp = width \\- 1",
+        "rest == half \\&\\& \\(rounded \\& 1u64\\) != 0u64",
+        "width \\- extra",
+        "MAX_FORMAT_WIDTH: Int64 = 100000",
+        "MAX_FLOAT_PRECISION: Int64 = 350"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/to_string.cj",
+      "symbols": [
+        "ToString",
+        "Int64",
+        "UInt64",
+        "Bool",
+        "Rune",
+        "toString"
+      ],
+      "patterns": [
+        "return String\\(\\[this\\]\\)",
+        "writeDigits64\\(unum, numLen, raw\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_builder.cj",
+      "symbols": [
+        "DIGITS100_STR",
+        "NEG_DIGITS10_STR",
+        "calcNumLen",
+        "writeDigits64",
+        "writeFourDigits",
+        "writeLeadingDigits"
+      ],
+      "patterns": [
+        "value / 100_000_000u64"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "symbols": [
+        "TypeInfo",
+        "TypeMemo",
+        "TypeTemplateParser",
+        "parseGenericString",
+        "getOrCreate",
+        "publish",
+        "getOrPublish",
+        "getOrPublishBox",
+        "qualifiedName",
+        "superInterfaces",
+        "modifiers",
+        "isSubtypeOf",
+        "collectInstanceMembers",
+        "collectStaticMembers",
+        "getInstanceFunction",
+        "getStaticFunction"
+      ],
+      "patterns": [
+        "memo\\.uuid == uuid \\&\\& memo\\.info\\._info == typeInfoPointer",
+        "this\\.qualifiedName == other\\.qualifiedName",
+        "slot\\.compareAndSwap\\(None, Some\\(value\\)\\)",
+        "supertype\\.qualifiedName == \"Any\""
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/class_type_info_cjnative.cj",
+      "symbols": [
+        "ClassTypeInfo",
+        "constructorName",
+        "constructors",
+        "superClass",
+        "sealedSubclasses",
+        "construct",
+        "getConstructor",
+        "isOpen",
+        "isAbstract",
+        "isSealed"
+      ],
+      "patterns": [
+        "if \\(this\\.isAbstract\\(\\)\\)",
+        "getConstructor\\(parameterTypes\\)\\.apply\\(args\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/function_info_cjnative.cj",
+      "symbols": [
+        "GenericTypeInfo",
+        "InstanceFunctionInfo",
+        "StaticFunctionInfo",
+        "GlobalFunctionInfo",
+        "ConstructorInfo",
+        "InstancePropertyInfo",
+        "StaticPropertyInfo",
+        "apply",
+        "checkMethodDeclaringClassType",
+        "checkStaticDeclaringType",
+        "checkApplyWithGenericTypeArgs",
+        "checkParamaterSize",
+        "checkMethodGenericArgs",
+        "getParameters",
+        "getGenericParameters"
+      ],
+      "patterns": [
+        "isAbstract\\(\\) \\&\\& nullEntryPointer",
+        "isAbstract \\|\\| nullEntryPointer",
+        "genericTypeParameters\\.size != genericParams\\.size",
+        "args\\.size != actualParamSize",
+        "declaringClassTypeInfo != instanceTypeInfo",
+        "thisType\\.qualifiedName != name",
+        "if \\(methodEntryPointIsNull\\(_info\\)\\)",
+        "if \\(genericParams\\.size == 0\\)",
+        "checkArgsSizeAndType\\(parameters, args\\)",
+        "checkMethodGenericArgs\\(_info, gArgs, args\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/function_type_info_cjnative.cj",
+      "symbols": [
+        "FunctionTypeInfo",
+        "getSignatureTypes",
+        "parameters",
+        "returnType",
+        "apply"
+      ],
+      "patterns": [
+        "signatureTypes\\[idx \\+ 1\\]",
+        "signatureTypes\\[0\\]"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/modifier_info.cj",
+      "symbols": [
+        "ModifierInfo",
+        "byMask",
+        "isAbstract",
+        "isPublic",
+        "isMutable",
+        "getMask",
+        "containsModifier"
+      ],
+      "patterns": [
+        "mask \\& 0x1 << 3",
+        "mask \\& 0x1 << 10",
+        "mask \\& 0x1 << 9",
+        "\\(mask \\& finalMask\\) == 0"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/package_info_cjnative.cj",
+      "symbols": [
+        "PackageInfo",
+        "getTypeInfos",
+        "loadTypeInfos",
+        "getFunction"
+      ],
+      "patterns": [
+        "!ModifierInfo\\.isPublic\\(getTypeInfoModifier\\(pointer\\)\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/utils.cj",
+      "symbols": [
+        "parseParameterTypes",
+        "matchesParameters",
+        "getByNameAndParamTypes",
+        "checkArgsSizeAndType",
+        "checkValueType"
+      ],
+      "patterns": [
+        "params\\.size != types\\.size",
+        "parameters\\.size != args\\.size",
+        "TypeInfo\\.of\\(args\\[i\\]\\)\\.isSubtypeOf\\(parameters\\[i\\]\\.typeInfo\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/variable_info_cjnative.cj",
+      "symbols": [
+        "InstanceVariableInfo",
+        "StaticVariableInfo",
+        "GlobalVariableInfo",
+        "isMutable",
+        "checkDeclaringClassType",
+        "setValue"
+      ],
+      "patterns": [
+        "checkValueType\\(newValue, typeInfo\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/runtime/runtime_gc.cj",
+      "symbols": [
+        "GC",
+        "gc",
+        "invokeGC",
+        "setGCThreshold",
+        "setCjGCThreshold",
+        "getGCCount",
+        "getGCTime",
+        "getGCFreedSize",
+        "SetGCThreshold",
+        "getCjGCCount",
+        "getCjGCTime",
+        "getCjGCFreedSize"
+      ],
+      "patterns": [
+        "invokeGC\\(heavy\\)",
+        "setCjGCThreshold\\(value\\)",
+        "Int64\\(getCjGCCount\\(\\)\\)",
+        "return getCjGCTime\\(\\)",
+        "Int64\\(getCjGCFreedSize\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/runtime/runtime_processorInfo.cj",
+      "symbols": [
+        "ProcessorInfo",
+        "processorCount",
+        "getProcessorCount",
+        "startCPUProfiling",
+        "stopCPUProfiling",
+        "ProfilingInfoException"
+      ],
+      "patterns": [
+        "return unsafe \\{ CJ_OS_ProcessorCount\\(\\) \\}",
+        "if \\(!success\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/runtime/native/runtime_ffi.c",
+      "symbols": [
+        "CJ_OS_ProcessorCount"
+      ],
+      "patterns": [
+        "sysconf\\(_SC_NPROCESSORS_ONLN\\)",
+        "numCPU = 1"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/runtime/runtime_memoryInfo.cj",
+      "symbols": [
+        "MemoryInfo",
+        "MemoryInfoException",
+        "getMaxHeapSize",
+        "getAllocatedHeapSize",
+        "getUsedHeapSize",
+        "validatePathString",
+        "MAX_PATH_LENGTH",
+        "dumpHeapData",
+        "executeWithWindowsFd",
+        "CJ_Runtime_OpenFileForFd",
+        "CJ_Runtime_CloseFd"
+      ],
+      "patterns": [
+        "Int64\\(getRealHeapSize\\(\\)\\)",
+        "Int64\\(getMaxCjHeapSize\\(\\)\\)",
+        "Int64\\(getAllocatedCjHeapSize\\(\\)\\)",
+        "ret >= 0 => return ret",
+        "case ret == \\-1",
+        "case ret == \\-2",
+        "pathStr\\.size > MAX_PATH_LENGTH",
+        "finally \\{\\s+CJ_Runtime_CloseFd\\(fd\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/concurrent/thread_group.cj",
+      "symbols": [
+        "ThreadGroup",
+        "ThreadGroupIterator",
+        "threadScope",
+        "launch",
+        "cancelAll",
+        "nextResult",
+        "silentWaitForAll",
+        "unconsumed"
+      ],
+      "patterns": [
+        "unconsumed\\.fetchAdd\\(1\\)",
+        "if \\(cancelled\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/timer.cj",
+      "symbols": [
+        "Timer",
+        "TimerScheduler",
+        "TimerHeap",
+        "TimerQueue",
+        "TimerBlock",
+        "CatchupStyle",
+        "after",
+        "once",
+        "repeat",
+        "repeatTimes",
+        "repeatDuring",
+        "cancel",
+        "isEnabled",
+        "reload",
+        "delayStyleTick",
+        "burstStyleTick",
+        "skipStyleTick",
+        "tickTimes",
+        "tickDuring",
+        "getScheduler",
+        "add",
+        "schedule",
+        "execute",
+        "clearCancelledTimers",
+        "cancelCount",
+        "siftUp",
+        "siftDown",
+        "getMinIndex"
+      ],
+      "patterns": [
+        "isEnabled\\.compareAndSwap\\(true, false\\)",
+        "if \\(!timer\\.isEnabled\\.load\\(\\)\\)",
+        "cnt\\.value >= count",
+        "interval <= Duration\\.Zero",
+        "period <= Duration\\.Zero",
+        "count <= 0",
+        "time >= timer\\.endTime",
+        "nextTickTime > finalTime",
+        "NODE_SIZE = 4",
+        "if \\(!timer\\.isEnabled\\.load\\(\\)\\) \\{\\s+return\\s+\\}\\s+let duration = timer\\.task\\(\\)",
+        "let cnt = Box<Int64>\\(1\\)",
+        "cnt\\.value\\+\\+",
+        "if \\(!isEnabled\\.load\\(\\)\\) \\{\\s+return\\s+\\}\\s+scheduler\\.add\\(this\\)"
+      ]
+    },
+    {
+      "model": "ConvertReflectRt",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/mono_time.cj",
+      "symbols": [
+        "MonoTime",
+        "now"
+      ],
+      "patterns": [
+        "r > Duration\\.Max \\- d"
+      ]
+    }
+  ]
+}

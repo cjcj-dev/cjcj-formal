@@ -30,9 +30,9 @@ TYPES = (("Int8", 8, True), ("Int64", 64, True), ("UInt64", 64, False))
 OPS = ("Add", "Sub", "Mul", "Div", "Mod", "Neg")
 HASHES = {
     "core/string.cj": "2bec38f7adeb8d574c90c957a4f90497d5d2b5fed41a94a8b1f789b8d5d0cacb",
-    "core/string_common.cj": "75de0d170d9042caf617b12d2947b1207fddb13afd400ea59de1758d3576785e",
+    "core/string_common.cj": "baee62607126888328a85b01683e6e61e168dcc15d56e64361edcd9520ed0b44",
     "core/char_extension.cj": "0b2b9fbd4dc767c7927dc1e86730a90a38ce3f9ff32e519a889c483e4463b397",
-    "core/duration.cj": "7249bb48a5a5a0fc6e9c378369682b3254c60c9ae37bdca290ae75d421819dfe",
+    "core/duration.cj": "250166bda8d699925bb42c02370911d5bac94adcd76dd8214a29b91bd3b9b6c4",
     "math/math_funcs.cj": "b59a561c6453bc18ecfc07691629677187ec623315a773011d5a006d01958967",
     "math/math_funcs_cjnative.cj": "475306f2f34a103121fe890db6048eb2c649e2e90b65260cfa6d11727a1e7d65",
     "overflow/checked_op_cjnative.cj": "a195de2665973e97fca9402ecefec2973c8e0483d15b7bf869391fb3d4d95199",
@@ -890,13 +890,13 @@ def duration_probes():
         require(float_duration_guard((0, 0), op, value) == "IllegalArgumentException",
                 ("fixed Duration float guard regression", op, value))
 
-    # getResult subtracts nanoseconds from an Int64 limit in target units.
+    # getResult now computes scaled subUnit = nanosecond * div / NS_PER_SEC before bound checks.
     for unit, factor in (("Milliseconds", 1000), ("Microseconds", 1000000)):
         sec, ns = MAX // factor, 1000000
+        sub_unit = ns * factor // NS
         expected = (sec*NS + ns)*factor // NS
-        if sec > (MAX-ns) // factor and expected <= MAX:
-            print(f"[FIND] {path}:564 Duration.getResult / to{unit}({sec}s + {ns}ns)"
-                  f" rejects {expected}, which fits Int64 (documented limitation)")
+        require(not (sec > (MAX - sub_unit) // factor) and sec * factor + sub_unit == expected,
+                ("fixed Duration.getResult regression", unit, sec, ns, expected))
 
 
 def proof_calendar():

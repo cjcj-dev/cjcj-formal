@@ -8,7 +8,7 @@
     {"model": "IoUringSubmission", "repo": "cjcj-runtime",
      "file": "packages/rt_net/src/iouring_worker.cj",
      "symbols": ["socketCompletion", "checkCancellations", "drainWorker", "pumpWorkerRing", "startStream",
-                 "armStream", "rescanOwner", "popStream", "streamWait", "streamCompletion", "retireStreams",
+                 "armStreamWithUd", "rescanOwner", "popStream", "streamWait", "streamCompletion", "retireStreams",
                  "wakeStream", "flushWithSend", "signalRingClose", "g_ioCloseEpoch", "OP_REFS", "OP_REASON",
                  "IO_RESCAN", "IO_NEXT_DEADLINE", "ST_ARMED", "ST_CANCEL"]},
     {"model": "IoUringSubmission", "repo": "cjcj-runtime",

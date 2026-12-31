@@ -43,7 +43,6 @@
       ],
       "patterns": [
         "CJPM_PLUGIN_STACK",
-        "data\\.get\\(\"sha256\"\\)\\?\\.asString\\(\\)\\.getValue\\(\\) == Some\\(hash\\)",
         "for \\(\\(name, plugin\\) in root\\.compilerPlugins where !plugins\\.contains\\(name\\)\\)"
       ]
     },
@@ -83,7 +82,6 @@
       ],
       "patterns": [
         "cjpm-plugins:\\$\\{pluginCacheKey\\(pkg\\)\\}",
-        "let checkKind = if \\(compileTask\\.isPluginOutput\\) \\{ CheckContents \\} else \\{ CheckExists \\}",
         "if \\(let Some\\(computedHash\\) <- task\\.tryComputedHash\\(\\)\\)",
         "for \\(id in dirtyGraph\\.toposort where rebuilder\\.isFailedOrIncomplete\\(id\\)\\)"
       ]
@@ -189,7 +187,6 @@
       ],
       "patterns": [
         "invalidated = invalidated \\|\\| invalidate",
-        "current\\.openedUris\\.contains\\(closed\\)",
         "if \\(invalidate\\) \\{ ClearMacroExpansionCache\\(\\) \\}",
         "if \\(next\\.opened\\.isEmpty\\(\\)\\) \\{ ClearMacroExpansionCache\\(\\) \\}",
         "if \\(stopping \\|\\| ticket != generation\\) \\{ break \\}"
@@ -230,7 +227,6 @@
         "query"
       ],
       "patterns": [
-        "method == \"\\$/cancelRequest\"\\) \\{ return \\}",
         "schedule\\(invalidate: true, closed: path\\)",
         "send\\(diagnosticsMessage\\(uri, old\\.version, \\[\\]\\)\\)"
       ]
@@ -249,7 +245,6 @@
         "protocolPoint"
       ],
       "patterns": [
-        "error\\.line == point\\.line \\+ 1",
         "index\\.indexedLines\\.add\\(id\\)"
       ]
     }

@@ -13,7 +13,6 @@
         "zFreePage"
       ],
       "patterns": [
-        "if \\(wanted - max > zLd\\(h \\+ ZH_CACHED\\)\\)",
         "if \\(needsCommit && !vmemCommitReserved\\("
       ]
     },
@@ -42,9 +41,7 @@
         "zUncommit",
         "evict"
       ],
-      "patterns": [
-        "let want = zAlign\\(bytes - done, Z_GRANULE_SIZE\\)"
-      ]
+      "patterns": []
     },
     {
       "model": "check_page_alloc_smt.py",

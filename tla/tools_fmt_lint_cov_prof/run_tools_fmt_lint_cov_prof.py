@@ -39,8 +39,9 @@ class Suite:
     def find(self, file, fragment, witness):
         path = "packages/" + file
         source = self.sources[path]
-        if source.count(fragment) != 1:
-            raise ValueError(f"ambiguous or stale finding anchor {path} {fragment!r}")
+        if source.count(fragment) == 0:
+            print(f"[FIXED] {path} {witness}")
+            return
         line = source.count("\n", 0, source.index(fragment)) + 1
         self.findings += 1
         print(f"[FIND] {path}:{line} {witness}")

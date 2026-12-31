@@ -5,80 +5,228 @@
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjfmt/src/Frontend.cj",
-      "symbols": ["Syntax", "collect", "chainOf", "sameProgram", "tokenKey", "commentKey", "separateLines"],
-      "patterns": ["lexer.GetComments\\(\\)", "left.first.compare\\(right.first\\)", "shape.add\\(node.astKind\\)", "commentsBefore\\[i\\] != commentsAfter\\[i\\]", "tokenKey\\(before\\[i\\]\\) != other.tokenKey", "nested.tokenKey\\(item\\)"]
+      "symbols": [
+        "Syntax",
+        "collect",
+        "chainOf",
+        "sameProgram",
+        "tokenKey",
+        "commentKey",
+        "separateLines"
+      ],
+      "patterns": [
+        "lexer.GetComments\\(\\)",
+        "left.first.compare\\(right.first\\)",
+        "shape.add\\(node.astKind\\)",
+        "commentsBefore\\[i\\] != commentsAfter\\[i\\]",
+        "tokenKey\\(before\\[i\\]\\) != other.tokenKey",
+        "nested.tokenKey\\(item\\)"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjfmt/src/Layout.cj",
-      "symbols": ["Layout", "tokenAt", "comment", "literal", "sequence", "separator", "commentGap", "formatSource"],
-      "patterns": ["body.trimAscii\\(\\).isEmpty", "i == lines.size - 1 && line.isEmpty", "body.body.size > 1", "mustBreak = true", "nest\\(concat\\(body\\), options.indentWidth\\)", "trimAsciiEnd\\(\\) \\+ options.lineBreak"]
+      "symbols": [
+        "Layout",
+        "tokenAt",
+        "comment",
+        "literal",
+        "sequence",
+        "separator",
+        "commentGap",
+        "formatSource"
+      ],
+      "patterns": [
+        "body.trimAscii\\(\\).isEmpty",
+        "i == lines.size - 1 && line.isEmpty",
+        "body.body.size > 1",
+        "mustBreak = true",
+        "nest\\(concat\\(body\\), options.indentWidth\\)",
+        "trimAsciiEnd\\(\\) \\+ options.lineBreak"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjfmt/src/Document.cj",
-      "symbols": ["Doc", "Renderer", "flattenLines", "flatSize", "inlineWidth", "renderFill", "render", "breakLine", "finish"],
-      "patterns": ["current \\+ flatSize\\(concat\\(rest\\), width\\) \\+ inlineWidth\\(suffix\\) > width", "render\\(doc.children\\[0\\], lineIndent"]
+      "symbols": [
+        "Doc",
+        "Renderer",
+        "flattenLines",
+        "flatSize",
+        "inlineWidth",
+        "renderFill",
+        "render",
+        "breakLine",
+        "finish"
+      ],
+      "patterns": [
+        "current \\+ flatSize\\(concat\\(rest\\), width\\) \\+ inlineWidth\\(suffix\\) > width",
+        "render\\(doc.children\\[0\\], lineIndent"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjfmt/src/Main.cj",
-      "symbols": ["formatBytes", "parseFormattingSource", "sameProgram"],
-      "patterns": ["!syntax.sameProgram\\(checked\\)", "formatted = text"]
+      "symbols": [
+        "formatBytes",
+        "parseFormattingSource",
+        "sameProgram"
+      ],
+      "patterns": [
+        "!syntax.sameProgram\\(checked\\)",
+        "formatted = text"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjlint/src/Controls.cj",
-      "symbols": ["PathExclusion", "matches", "SourceSelection", "selected", "IgnoreDirective", "DiagnosticControls", "directives", "retain"],
-      "patterns": ["lexer.GetComments", "stack.remove\\(at: stack.size - 1\\)", "finding.begin.line < directive.end", "rules\\[index\\].directory", "finding.file.contains\\(path\\)"]
+      "symbols": [
+        "PathExclusion",
+        "matches",
+        "SourceSelection",
+        "selected",
+        "IgnoreDirective",
+        "DiagnosticControls",
+        "directives",
+        "retain"
+      ],
+      "patterns": [
+        "lexer.GetComments",
+        "stack.remove\\(at: stack.size - 1\\)",
+        "finding.begin.line < directive.end",
+        "rules\\[index\\].directory"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjlint/src/Main.cj",
-      "symbols": ["configureLocale", "globMatch", "run", "normalizeFindings"],
-      "patterns": ["recursive && next < pattern.size", "globMatch\\(pattern, text, next, end\\)"]
+      "symbols": [
+        "configureLocale",
+        "globMatch",
+        "run",
+        "normalizeFindings"
+      ],
+      "patterns": [
+        "recursive && next < pattern.size",
+        "globMatch\\(pattern, text, next, end\\)"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjlint/src/Reference.cj",
-      "symbols": ["allRuleIds", "diagnosticMessage"],
-      "patterns": ["G_DCL_02_public_variable_type", "G.DCL.02："]
+      "symbols": [
+        "allRuleIds",
+        "diagnosticMessage"
+      ],
+      "patterns": [
+        "G_DCL_02_public_variable_type",
+        "G.DCL.02："
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjlint/src/Report.cj",
-      "symbols": ["Finding", "normalizeFindings", "diagnosticMessage"],
-      "patterns": ["unique.contains\\(key\\)", "a.IsZero\\(\\)", "left\\[1\\] > right\\[1\\]"]
+      "symbols": [
+        "Finding",
+        "normalizeFindings",
+        "diagnosticMessage"
+      ],
+      "patterns": [
+        "unique.contains\\(key\\)",
+        "a.IsZero\\(\\)",
+        "left\\[1\\] > right\\[1\\]"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjcov/src/core/parsecov.cj",
-      "symbols": ["GcovData", "CoverageData", "coverage", "calculateCoverage", "processGcovBranch", "processGcovBody", "mergeBranchData", "mergeGcovData"],
-      "patterns": ["branches\\[line\\]\\[branch\\] > 0", "round\\(Float64\\(1000\\)", "newUncovered.remove", "newData\\[key\\] = newData\\[key\\] \\+ value"]
+      "symbols": [
+        "GcovData",
+        "CoverageData",
+        "coverage",
+        "calculateCoverage",
+        "processGcovBranch",
+        "processGcovBody",
+        "mergeBranchData",
+        "mergeGcovData"
+      ],
+      "patterns": [
+        "branches\\[line\\]\\[branch\\] > 0",
+        "round\\(Float64\\(1000\\)",
+        "newUncovered.remove"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjcov/src/core/genreports.cj",
-      "symbols": ["getSourceRow", "setRootPageBranchData", "setRootPageLineData", "calculateCoverage"],
-      "patterns": ["branchTotal \\+= total", "branchCovered \\+= covered", "lineCovered \\+= covered"]
+      "symbols": [
+        "getSourceRow",
+        "setRootPageBranchData",
+        "setRootPageLineData",
+        "calculateCoverage"
+      ],
+      "patterns": [
+        "branchTotal \\+= total",
+        "branchCovered \\+= covered",
+        "lineCovered \\+= covered"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjprof/src/hprof.cj",
-      "symbols": ["Cursor", "take", "number", "recordEnd", "Profile", "parse", "metadataSize", "references", "parseHeap", "StackTrace"],
-      "patterns": ["length > UInt64\\(limit - pos\\)", "c.limit = end", "case 12 => parseHeap", "case 13 =>", "entries\\[trace\\] = n", "c.pos != end", "objects.contains\\(id\\)"]
+      "symbols": [
+        "Cursor",
+        "take",
+        "number",
+        "recordEnd",
+        "Profile",
+        "parse",
+        "metadataSize",
+        "references",
+        "parseHeap",
+        "StackTrace"
+      ],
+      "patterns": [
+        "length > UInt64\\(limit - pos\\)",
+        "c.limit = end",
+        "case 12 => parseHeap",
+        "case 13 =>",
+        "c.pos != end",
+        "objects.contains\\(id\\)"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjprof/src/sample_writer.cj",
-      "symbols": ["ProfileWriter", "sample", "write", "big", "counts"],
-      "patterns": ["counts\\[Int64\\(index\\)\\]\\+\\+", "out.big\\(counts\\[i\\],4\\)"]
+      "symbols": [
+        "ProfileWriter",
+        "sample",
+        "write",
+        "big",
+        "counts"
+      ],
+      "patterns": [
+        "counts\\[Int64\\(index\\)\\]\\+\\+"
+      ]
     },
     {
       "model": "ToolsPipelineModel",
       "file": "packages/cjprof/src/report.cj",
-      "symbols": ["SampleReport", "SampleStack", "FlameNode", "flat", "flame", "flameFrames", "percent"],
-      "patterns": ["total \\+= count", "node.count \\+= stack.count", "child.count \\+= stack.count", "offset \\+= child.count"]
+      "symbols": [
+        "SampleReport",
+        "SampleStack",
+        "FlameNode",
+        "flat",
+        "flame",
+        "flameFrames",
+        "percent"
+      ],
+      "patterns": [
+        "total \\+= count",
+        "node.count \\+= stack.count",
+        "child.count \\+= stack.count",
+        "offset \\+= child.count"
+      ]
     }
   ]
 }

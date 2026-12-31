@@ -131,8 +131,7 @@
         "public func SubstituteTypeAliasInTy(",
         "private func expandAlias(",
         "if (let Some(result) <- resolved.get(ty.objectId)) { return result }",
-        "if (decl.TestAttr(Attribute.IN_REFERENCE_CYCLE)) {",
-        "let instAliasedTy = GetInstantiatedTy(targetTy, aliasMapping)"
+        "if (decl.TestAttr(Attribute.IN_REFERENCE_CYCLE)) {"
       ]
     }
   ]

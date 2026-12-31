@@ -264,6 +264,8 @@ int DYN_i2d_X509(void* x, unsigned char** out, DynMsg* m)
 void DYN_CRYPTO_free(void* p, DynMsg* m) { (void)m; obj_free(L_DER, p); }
 
 /* ---- SSL_CTX ---- */
+unsigned long DYN_ERR_get_error(DynMsg* m) { (void)m; return 0; }
+char* DYN_ERR_clear_error(DynMsg* m) { (void)m; return NULL; }
 X509_STORE* DYN_SSL_CTX_get_cert_store(const SSL_CTX* c, DynMsg* m) { (void)m; return tk_fail() ? NULL : (X509_STORE*)&c->store; }
 int DYN_X509_STORE_add_cert(X509_STORE* s, X509* x, DynMsg* m)
 {
@@ -578,15 +580,25 @@ static void run_custom_verify(int count, bool haveChain)
     SSL_CTX ctx = {0};
     SSL ssl = {&ctx};
     DynMsg m = {true, NULL};
+    g_stack.items[0] = &g_peer;
     X509_STORE_CTX store = {&ssl, &g_peer, haveChain ? &g_stack : NULL, NULL, -1};
     g_chainCount = count;
     g_approved = 0;
     if (CJ_TLS_DYN_SetCustomVerifyMode(&ctx, custom_verify, &m) == 1) {
         int ret = ctx.verify(&store, ctx.verifyArg);
         VERIFY_ASSERT_MSG(ret == g_approved, "accepts only when the callback accepted");
+        if (store.verified != NULL) { /* X509_STORE_CTX_free releases the verified chain */
+            for (int i = 0; i < 2; i++) {
+                if (i < store.verified->num) {
+                    x509_unref(store.verified->items[i]);
+                }
+            }
+            obj_free(L_STACK, store.verified);
+        }
     } else {
         VERIFY_ASSERT(ctx.verify == NULL && !m.found);
     }
+    VERIFY_ASSERT_MSG(g_peer.refs == 1, "peer certificate references are balanced");
     expect_clean();
 }
 

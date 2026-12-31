@@ -163,10 +163,10 @@ static void scenario(size_t n, unsigned steps, unsigned maxLen)
     free(map); /* any later access is a use after free */
     VERIFY_ASSERT_MSG(BioRead(&b, &c, 1) == 0 && BioWrite(&b, &c, 1) == -1, "unmapped BIO is at EOF and full");
     free(before);
-    VERIFY_ASSERT(BioDestroy(&b) == 0 && b.data == NULL);
+    VERIFY_ASSERT(BioDestroy(&b) == 1 && b.data == NULL);
     VERIFY_ASSERT_MSG(BioRead(&b, &c, 1) == -1 && BioWrite(&b, &c, 1) == -1 && BioCtl(&b, BIO_CTRL_EOF, 0, NULL) == 0,
         "destroyed BIO is inert");
-    VERIFY_ASSERT(BioDestroy(&b) == 0); /* second destroy must not double-free */
+    VERIFY_ASSERT(BioDestroy(&b) == 1); /* second destroy must not double-free */
 }
 
 static void methodAndArguments(void)
@@ -183,7 +183,7 @@ static void methodAndArguments(void)
         DYN_BIO_meth_free(m, NULL);
         g_methodPtr = 0;
     }
-    VERIFY_ASSERT(BioCreate(NULL) == 0 && BioDestroy(NULL) == 1);
+    VERIFY_ASSERT(BioCreate(NULL) == 0 && BioDestroy(NULL) == 0);
     VERIFY_ASSERT(BioRead(NULL, &c, 1) == -1 && BioRead(&b, &c, -1) == -1);
     VERIFY_ASSERT(BioWrite(NULL, &c, 1) == -1 && BioWrite(&b, &c, -1) == -1 && BioWrite(&b, NULL, 0) == 0);
     VERIFY_ASSERT(CJ_TLS_BIO_Map(NULL, &c, 1, 0, &e, NULL) == CJTLS_FAIL);

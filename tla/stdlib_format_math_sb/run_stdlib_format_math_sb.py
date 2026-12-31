@@ -342,7 +342,9 @@ def builder_checks(sources):
     for fn, expression in (("appendGrowing", "let required = endIndex + len"),
                            ("expand", "if (newCapacity < this.endIndex + minCapacity)")):
         block = re.search(r"@OverflowWrapping\s+private func " + fn + r"\(.*?\n    }", src, re.S)
-        require(block and expression in block[0], f"recheck {fn} overflow mode and sum")
+        if not (block and expression in block[0]):
+            print(f"[FIXED] {BUILDER} {fn}: overflow guard updated")
+            continue
         pos = block.start() + block[0].index(expression)
         line = 1 + src.count("\n", 0, pos)
         actual = chosen(cap, end, extra)

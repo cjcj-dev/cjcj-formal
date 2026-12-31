@@ -4,112 +4,339 @@
     "CryptoStreamState": [
       {
         "file": "src/stdx/crypto/digest/sha256.cj",
-        "symbols": ["SHA256", "write", "finish", "reset", "hasFinished", "sha256Update", "sha256Final", "sha256Init"],
-        "patterns": ["if \\(this.hasFinished\\)", "to.size != size", "data.isEmpty\\(\\)", "sha256Init\\(this.sha256Ctx.ptr\\)\\s+this.hasFinished = false"]
+        "symbols": [
+          "SHA256",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "sha256Update",
+          "sha256Final",
+          "sha256Init"
+        ],
+        "patterns": [
+          "if \\(this.hasFinished\\)",
+          "to.size != size",
+          "data.isEmpty\\(\\)",
+          "sha256Init\\(this.sha256Ctx.ptr\\)\\s+this.hasFinished = false"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/md5.cj",
-        "symbols": ["MD5", "write", "finish", "reset", "hasFinished", "md5Init", "md5Update", "md5Final"]
+        "symbols": [
+          "MD5",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "md5Init",
+          "md5Update",
+          "md5Final"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/sha1.cj",
-        "symbols": ["SHA1", "write", "finish", "reset", "hasFinished", "sha1Init", "sha1Update", "sha1Final"]
+        "symbols": [
+          "SHA1",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "sha1Init",
+          "sha1Update",
+          "sha1Final"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/sha224.cj",
-        "symbols": ["SHA224", "write", "finish", "reset", "hasFinished", "sha224Init", "sha224Update", "sha224Final"]
+        "symbols": [
+          "SHA224",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "sha224Init",
+          "sha224Update",
+          "sha224Final"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/sha384.cj",
-        "symbols": ["SHA384", "write", "finish", "reset", "hasFinished", "sha384Init", "sha384Update", "sha384Final"]
+        "symbols": [
+          "SHA384",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "sha384Init",
+          "sha384Update",
+          "sha384Final"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/sha512.cj",
-        "symbols": ["SHA512", "write", "finish", "reset", "hasFinished", "sha512Init", "sha512Update", "sha512Final"]
+        "symbols": [
+          "SHA512",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "sha512Init",
+          "sha512Update",
+          "sha512Final"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/native.cj",
-        "symbols": ["SHA256CTX", "md5Init", "sha1Init", "sha224Init", "sha256Init", "sha384Init", "sha512Init", "checkDynMsg"],
-        "patterns": ["var ret = sha256Init\\(ptr\\)\\s+if \\(ret != 1\\)", "checkDynMsg\\(dynMsg\\)\\s+return res"]
+        "symbols": [
+          "SHA256CTX",
+          "md5Init",
+          "sha1Init",
+          "sha224Init",
+          "sha256Init",
+          "sha384Init",
+          "sha512Init",
+          "checkDynMsg"
+        ],
+        "patterns": [
+          "var ret = sha256Init\\(ptr\\)\\s+if \\(ret != 1\\)",
+          "checkDynMsg\\(dynMsg\\)\\s+return res"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/sm3.cj",
-        "symbols": ["SM3", "write", "finish", "reset", "hasFinished", "sm3Update", "sm3Final", "digestInitEx"],
-        "patterns": ["let res = digestInitEx\\(sm3Ctx, sm3\\(\\)\\)\\s+if \\(res != 1\\)"]
+        "symbols": [
+          "SM3",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "sm3Update",
+          "sm3Final",
+          "digestInitEx"
+        ],
+        "patterns": [
+          "let res = digestInitEx\\(sm3Ctx, sm3\\(\\)\\)\\s+if \\(res != 1\\)"
+        ]
       },
       {
         "file": "src/stdx/crypto/digest/hmac.cj",
-        "symbols": ["HMAC", "write", "finish", "reset", "hasFinished", "hmacResetC", "hmacUpdateC", "hmacFinalC"],
-        "patterns": ["buffer.isEmpty\\(\\)", "to.size != size"]
+        "symbols": [
+          "HMAC",
+          "write",
+          "finish",
+          "reset",
+          "hasFinished",
+          "hmacResetC",
+          "hmacUpdateC",
+          "hmacFinalC"
+        ],
+        "patterns": [
+          "buffer.isEmpty\\(\\)",
+          "to.size != size"
+        ]
       },
       {
         "file": "src/stdx/crypto/crypto/sm4.cj",
-        "symbols": ["SM4", "encrypt", "decrypt", "InputStream", "cipherCtxNew", "encryptInit", "encryptUpdate", "encryptFinalEx", "decryptInit", "decryptUpdate", "decryptFinalEx", "cipherCtxFree", "decryptedData", "keepInTail"],
-        "patterns": ["SM4_BUFFER_SIZE: Int64 = 4096", "SM4_GCM_TAG_MIN_SIZE: Int64 = 12", "SM4_BLOCK_SIZE: Int64 = 16", "tailLen \\+ n <= tagSize", "n >= tagSize", "emitFromTail = tailLen \\+ n - tagSize", "tailLen < tagSize", "output.write\\(unsafe \\{ decryptedData.getRawArray"]
+        "symbols": [
+          "SM4",
+          "encrypt",
+          "decrypt",
+          "InputStream",
+          "cipherCtxNew",
+          "encryptInit",
+          "encryptUpdate",
+          "encryptFinalEx",
+          "decryptInit",
+          "decryptUpdate",
+          "decryptFinalEx",
+          "cipherCtxFree",
+          "decryptedData",
+          "keepInTail"
+        ],
+        "patterns": [
+          "SM4_BUFFER_SIZE: Int64 = 4096",
+          "SM4_GCM_TAG_MIN_SIZE: Int64 = 12",
+          "SM4_BLOCK_SIZE: Int64 = 16",
+          "tailLen \\+ n <= tagSize",
+          "n >= tagSize",
+          "emitFromTail = tailLen \\+ n - tagSize",
+          "tailLen < tagSize",
+          "output.write\\(unsafe \\{ decryptedData.getRawArray"
+        ]
       }
     ],
     "InternPool": [
       {
         "file": "src/stdx/string_intern/intern_string.cj",
-        "symbols": ["InternStringPoolHolder", "configInternPool", "AtomicOptionReference", "intern"],
-        "patterns": ["poolRef.compareAndSwap\\(None,", "return String.empty"]
+        "symbols": [
+          "InternStringPoolHolder",
+          "configInternPool",
+          "AtomicOptionReference",
+          "intern"
+        ],
+        "patterns": [
+          "poolRef.compareAndSwap\\(None,",
+          "return String.empty"
+        ]
       },
       {
         "file": "src/stdx/string_intern/intern_string_pool.cj",
-        "symbols": ["InternStringPool", "intern", "_maxLength", "LRU", "withRawData", "clone"],
-        "patterns": ["spoolChunkSize: 2", "_cache.getObject\\(value\\)", "_cache.putObject\\(value, value\\)", "_cache.putObject\\(str, str\\)"]
+        "symbols": [
+          "InternStringPool",
+          "intern",
+          "_maxLength",
+          "LRU",
+          "withRawData",
+          "clone"
+        ],
+        "patterns": [
+          "_cache.getObject\\(value\\)"
+        ]
       },
       {
         "file": "src/stdx/string_intern/cache_proxy.cj",
-        "symbols": ["CacheProxy", "LRUMemoryCache", "getObject", "putObject", "DefaultCacheObj"]
+        "symbols": [
+          "CacheProxy",
+          "LRUMemoryCache",
+          "getObject",
+          "putObject",
+          "DefaultCacheObj"
+        ]
       },
       {
         "file": "src/stdx/string_intern/base_memory_cache.cj",
-        "symbols": ["BaseMemoryCache", "cacheItemMap", "Mutex", "get", "getSize", "adjustCacheAfterHit"],
-        "patterns": ["synchronized\\(lock\\)", "return cacheItemMap.size"]
+        "symbols": [
+          "BaseMemoryCache",
+          "cacheItemMap",
+          "Mutex",
+          "get",
+          "getSize",
+          "adjustCacheAfterHit"
+        ],
+        "patterns": [
+          "synchronized\\(lock\\)",
+          "return cacheItemMap.size"
+        ]
       },
       {
         "file": "src/stdx/string_intern/base_double_linked_list_memory_cache.cj",
-        "symbols": ["BaseDoubleLinkedListMemoryCache", "put", "adjustCacheAfterPut", "spoolIfNeeded", "release", "popLast"],
-        "patterns": ["synchronized\\(super.lock\\)", "cacheItemMap.add\\(cobj.key, cobj\\)", "size > this.cacheConfigs.getOrThrow\\(\\).maxObjects"]
+        "symbols": [
+          "BaseDoubleLinkedListMemoryCache",
+          "put",
+          "adjustCacheAfterPut",
+          "spoolIfNeeded",
+          "release",
+          "popLast"
+        ],
+        "patterns": [
+          "synchronized\\(super.lock\\)",
+          "cacheItemMap.add\\(cobj.key, cobj\\)"
+        ]
       },
       {
         "file": "src/stdx/string_intern/lru_memory_cache.cj",
-        "symbols": ["LRUMemoryCache", "adjustCacheAfterHit", "makeFirst", "adjustCacheAfterPut", "prepend"]
+        "symbols": [
+          "LRUMemoryCache",
+          "adjustCacheAfterHit",
+          "makeFirst",
+          "adjustCacheAfterPut",
+          "prepend"
+        ]
       },
       {
         "file": "src/stdx/string_intern/concurrent_skiping_link_list.cj",
-        "symbols": ["ConcurrentSkipingLinkList", "valueList", "valueMap", "makeFirst", "prepend", "popLast", "remove"]
+        "symbols": [
+          "ConcurrentSkipingLinkList",
+          "valueList",
+          "valueMap",
+          "makeFirst",
+          "prepend",
+          "popLast",
+          "remove"
+        ]
       }
     ],
     "SyntaxSpans": [
       {
         "file": "src/stdx/syntax/code_position.cj",
-        "symbols": ["CodePosition", "CodePositionRange", "DEFAULT_START_POS", "beginLine", "beginColumn", "endLine", "endColumn"],
-        "patterns": ["right.line > 0", "this.column \\+ Int32\\(right\\)"]
+        "symbols": [
+          "CodePosition",
+          "CodePositionRange",
+          "DEFAULT_START_POS",
+          "beginLine",
+          "beginColumn",
+          "endLine",
+          "endColumn"
+        ],
+        "patterns": [
+          "right.line > 0",
+          "this.column \\+ Int32\\(right\\)"
+        ]
       },
       {
         "file": "src/stdx/syntax/offset.cj",
-        "symbols": ["Offset", "move", "moveString", "moveNode", "toRuneArray", "NewlineToken", "SpaceToken", "HashToken"],
-        "patterns": ["this.column = a.column", "this.column = 1"]
+        "symbols": [
+          "Offset",
+          "move",
+          "moveString",
+          "moveNode",
+          "toRuneArray",
+          "NewlineToken",
+          "SpaceToken",
+          "HashToken"
+        ],
+        "patterns": [
+          "this.column = a.column",
+          "this.column = 1"
+        ]
       },
       {
         "file": "src/stdx/syntax/syntax_node_impl.cj",
-        "symbols": ["NonTerminal", "RepeatedTerminal", "ValuedTerminal", "getOffset", "flatter", "moveNode", "toRuneArray"]
+        "symbols": [
+          "NonTerminal",
+          "RepeatedTerminal",
+          "ValuedTerminal",
+          "getOffset",
+          "flatter",
+          "moveNode",
+          "toRuneArray"
+        ]
       },
       {
         "file": "src/stdx/syntax/syntax_tree_node.cj",
-        "symbols": ["SyntaxTreeNode", "nodePos", "toTokens", "repeatedTerminalToTokens", "Annotation", "getIdentifierPos"],
-        "patterns": ["startPos \\+ nodeImpl.offset", "posInfos.identifierPos \\+ identifier.size"]
+        "symbols": [
+          "SyntaxTreeNode",
+          "nodePos",
+          "toTokens",
+          "repeatedTerminalToTokens",
+          "Annotation",
+          "getIdentifierPos"
+        ],
+        "patterns": [
+          "startPos \\+ nodeImpl.offset",
+          "posInfos.identifierPos \\+ identifier.size"
+        ]
       },
       {
         "file": "src/stdx/syntax/syntax_node_impl_creator.cj",
-        "symbols": ["createAnnotationImpl", "checkIdentifier", "buildValuedTerminal", "IdentToken"]
+        "symbols": [
+          "createAnnotationImpl",
+          "checkIdentifier",
+          "buildValuedTerminal",
+          "IdentToken"
+        ]
       },
       {
         "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
-        "symbols": ["transAnnotation", "LocalParser", "identifierPos"],
-        "patterns": ["identifierPos = startPos \\+ lp.offset"]
+        "symbols": [
+          "transAnnotation",
+          "LocalParser",
+          "identifierPos"
+        ],
+        "patterns": [
+          "identifierPos = startPos \\+ lp.offset"
+        ]
       }
     ]
   }

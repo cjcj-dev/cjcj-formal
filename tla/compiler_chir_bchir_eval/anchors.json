@@ -1,0 +1,209 @@
+{
+  "suite": "tla/compiler_chir_bchir_eval",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "ChirBchirEval",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "symbols": [
+        "BCHIRInterpreter",
+        "Run",
+        "UnwindToHandler",
+        "EnterCall",
+        "TryDispatchBuiltinException",
+        "CastOrRaiseExceptionForInt",
+        "CastOrRaiseExceptionForFloat",
+        "InterpretTypeCast",
+        "InterpretSwitch",
+        "InterpretSwitchWithType",
+        "EvaluateUnary",
+        "BinOp",
+        "BinRegOpInt",
+        "PushIfNotOverflow",
+        "BinShiftOpIntCase",
+        "IsTypecastOverflowForFloat",
+        "FloatCastWrappingInt"
+      ],
+      "patterns": [
+        "private static let MAX_CALL_DEPTH: Int64 = 1024",
+        "private static let MAX_STEPS: Int64 = 1_000_000",
+        "let invalid = codePoint > 0x10FFFFu64 \\|\\| \\(codePoint >= 0xD800u64 && codePoint <= 0xDFFFu64\\)"
+      ]
+    },
+    {
+      "model": "ChirBchirEval",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/InterpreterStack.cj",
+      "symbols": [
+        "ControlState",
+        "InterpreterStack",
+        "ArgsPush",
+        "ArgsPopIVal",
+        "ArgsRemoveAfter",
+        "CtrlPush",
+        "CtrlSize",
+        "CtrlPop"
+      ]
+    },
+    {
+      "model": "ChirBchirEval",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/InterpreterEnv.cj",
+      "symbols": [
+        "InterpreterEnv",
+        "SetLocal",
+        "AllocateLocalVarsForFrame",
+        "SetGlobal",
+        "GetLocal",
+        "GetGlobal",
+        "StartStackFrame",
+        "RestoreStackFrameTo",
+        "GetBP"
+      ],
+      "patterns": [
+        "while \\(localValues\\.size > basePointer\\)"
+      ]
+    },
+    {
+      "model": "ChirBchirEval",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/InterpreterArena.cj",
+      "symbols": [
+        "InterpreterArena",
+        "Allocate",
+        "Get",
+        "Set"
+      ]
+    },
+    {
+      "model": "ChirBchirEval",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/InterpreterValue.cj",
+      "symbols": [
+        "InterpreterValue",
+        "NormalizeIntegerForKind",
+        "NormalizeSignedInteger",
+        "NormalizeUnsignedInteger"
+      ]
+    },
+    {
+      "model": "ChirBchirEval",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRLinker.cj",
+      "symbols": [
+        "BCHIRLinker",
+        "Run",
+        "RunForConstEval",
+        "LinkInstructionArguments",
+        "CopyExceptionOpArgs",
+        "LinkSwitch"
+      ]
+    },
+    {
+      "model": "Numeric and overflow soundness",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "OverflowChecker",
+        "IsIntOverflow",
+        "IsUIntOverflow",
+        "IsExpOverflow",
+        "IsTypecastOverflowForInt",
+        "CutOffHighBits",
+        "IsSignedAddOverflow",
+        "IsSignedSubOverflow",
+        "IsSignedMulOverflow",
+        "IsSignedDivOverflow",
+        "IsSignedModOverflow",
+        "IsUnsignedAddOverflow",
+        "IsUnsignedSubOverflow",
+        "IsUnsignedMulOverflow"
+      ]
+    },
+    {
+      "model": "Numeric and overflow soundness",
+      "repo": "cjcj",
+      "file": "packages/chir/src/Arithmetic.cj",
+      "symbols": [
+        "SignExtend64",
+        "BCHIRCellFromUInt64",
+        "BCHIRUInt64FromCell"
+      ]
+    },
+    {
+      "model": "Opcode framing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OpCodes.cj",
+      "symbols": [
+        "GetOpCodeArgSize",
+        "OpHasExceptionHandler"
+      ]
+    },
+    {
+      "model": "CR01 serialization framing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ConstructorABI.cj",
+      "symbols": [
+        "HasCurrentConstructorABI"
+      ],
+      "patterns": [
+        "const CONSTRUCTOR_ABI_CHIR_IDENTIFIER: String = \"CR01\""
+      ]
+    },
+    {
+      "model": "CR01 serialization framing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/ChirArenaSerializer.cj",
+      "symbols": [
+        "ChirArenaSerializer",
+        "Serialize",
+        "WireUnionRows",
+        "ArenaWireWriter",
+        "WireOverflow",
+        "ArenaWireOpcode"
+      ]
+    },
+    {
+      "model": "CR01 serialization framing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/ChirArenaDeserializer.cj",
+      "symbols": [
+        "ChirArenaDeserializer",
+        "Deserialize",
+        "LoadCommonChirArena",
+        "VerifyWireMatchCaseId",
+        "WireDirectory",
+        "ArenaWireDecoder",
+        "WireBodyDecoder",
+        "ArenaReadWireOpcode"
+      ],
+      "patterns": [
+        "ArenaRequire\\(HasCurrentConstructorABI\\(data\\), \"invalid CR01 file identifier\"\\)",
+        "ArenaRequire\\(!pendingTypes\\.contains\\(id\\), \"cyclic CR01 structural type\"\\)"
+      ]
+    },
+    {
+      "model": "CR01 serialization framing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferBindingsCore.cj",
+      "symbols": [
+        "VerifyAnnotation",
+        "VerifyAnnotationVector",
+        "VerifyTypeElem",
+        "VerifyTypeElemVector",
+        "VerifyCustomTypeDefElem",
+        "VerifyCustomTypeDefElemVector"
+      ]
+    },
+    {
+      "model": "CR01 serialization framing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferBindingsPackage.cj",
+      "symbols": [
+        "PackageFormat_CHIRPackage",
+        "Verify"
+      ]
+    }
+  ]
+}

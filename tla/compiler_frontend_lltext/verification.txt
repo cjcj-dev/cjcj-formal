@@ -1,0 +1,59 @@
+[PASS] 145 declarations across 15 files in /root/cj_build/wt_010_cjcj
+[PASS] 15 stage indices and dispatch targets, tool stops, hook order and cache gates
+[PASS] BFS 1419 states, all 40 request/lowering combinations reach success
+[NEG] BFS order violates PhaseOrder at Front(request=4, lower=False, todo=(), trace=(-1, 0, 1, 2, 3, 6), failed=0, closed=True)
+[NEG] BFS gate violates FailClosed at Front(request=0, lower=False, todo=(0,), trace=(-1,), failed=1, closed=False)
+[NEG] BFS tool violates FailClosed at Front(request=16, lower=False, todo=(14,), trace=(-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13), failed=15, closed=True)
+[NEG] BFS slash violates RoundTrip at Payload(raw=b'\\', wire=b'\\', plain=False)
+[NEG] BFS slot violates Metadata at Metadata(edges=(2, 0, 0), queue=(1, 2), pos=1, slots=(0, -1, -1), clean=False)
+[SMT] unsat exact requested prefix and lowering exception
+[SMT] unsat unique dispatch and pairwise order including macro, sema, CHIR
+[SMT] unsat strict gate stops at first false return or error diagnostic
+[SMT] unsat success iff all requested stages are clean
+[SMT] unsat source RunPipeline false return halts all later core calls
+[SMT] unsat source tool never returns success after codegen failure
+[SMT] unsat new counted macro error prevents AST diff
+[SMT] unsat full sema rejects outstanding errors before CHIR
+[CONTROL] sat preexisting diagnostics can cross a delta-only macro gate
+[CONTROL] sat source tool calls save after failed codegen
+[CONTROL] sat return-only gate admits parse diagnostics
+[CONTROL] sat mutant sema before macro
+[SMT] unsat Escape and QuoteName empty bases
+[SMT] unsat wire alphabet and clean fast path
+[SMT] unsat Escape round-trip induction step
+[SMT] unsat Escape prefix code even with unrelated following bytes
+[SMT] unsat plain suffix induction step
+[SMT] unsat QuoteName round-trip induction step
+[SMT] unsat Escape injectivity
+[SMT] unsat QuoteName injectivity across plain, quoted and empty names
+[CONTROL] sat mutant duplicates high nibble
+[CONTROL] sat mutant raw quote collides with empty quoted name
+[SMT] unsat LLContext.Signed for all widths 1..64
+[SMT] unsat i128 negative-wide and unsigned rendering
+[PASS] 65,793 byte strings of length 0..2, full alphabet and UTF-8 fixtures
+[PASS] linkage, cc and attribute placement, 256 memory masks, constants and metadata
+[FIND] packages/frontend/src/CompileStrategy.cj:287 Duplicate file ID diagnoses a conflict but leaves success true. A PARSE-only request can succeed with errors at packages/frontend/src/CompileStages.cj:116. Later sema can reject them.
+[FIND] packages/frontend/src/CompileStrategy.cj:264 A conflicting cached file ID is also diagnosed without setting success=false. This branch still enqueues the duplicate for parsing.
+[FIND] packages/frontend/src/CompileStages.cj:106 The return-only gate can continue with a prior error. With count 1 before and after, conditional compilation and macro expansion both pass their delta checks at packages/frontend/src/CompileStrategy.cj:94 and packages/frontend/src/CompileStrategy.cj:159.
+[FIND] packages/frontend_tool/src/FrontendTool.cj:285 DUMP_TOKENS bypasses the diagnostic check. A readable file with a lexer error can return true at packages/frontend/src/CompilerInstance.cj:794.
+[FIND] packages/frontend_tool/src/FrontendTool.cj:277 Native codegen=false still invokes result saving. Incremental compilation can write a CJO signature at packages/frontend_tool/src/IncrementalCompilerInstance.cj:343. The final return remains false.
+[FIND] packages/lltext/src/Printer.cj:655 Adding an unnamed global beside @.lltext.unnamed.0 produces two identical names. Direct assignment also bypasses the module symbol table.
+[FIND] packages/lltext/src/Printer.cj:342 GVar emits identical text for dllStorage=0 and 1, dropping the import storage class.
+[FIND] packages/lltext/src/Printer.cj:375 Function emits identical text for dllStorage=0 and 1, dropping the import storage class.
+[FIND] packages/lltext/src/Printer.cj:281 EnumAttr accepts allocsize, but distinct argument indices both serialize as bare allocsize.
+[FIND] packages/lltext/src/Printer.cj:619 cmpxchg loses volatile and singleThread. Toggling either LLInst flag leaves the output unchanged.
+[FIND] packages/lltext/src/Printer.cj:622 atomicrmw loses volatile and singleThread. Toggling either LLInst flag leaves the output unchanged.
+[FIND] packages/lltext/src/Printer.cj:706 COMDAT selection values in LLModule.comdats are ignored. Entries with 0 and 1 both emit any.
+[FIND] packages/lltext/src/Printer.cj:670 NamedMD("a b") emits the unescaped name !a b, splitting the metadata identifier.
+[FIND] packages/lltext/src/Printer.cj:336 An attachment kind "a b" also emits !a b without escaping the space.
+[FIND] packages/lltext/src/Context.cj:433 NodeOf(MDValue(MDString("x"))) returns a bare !"x" where an attachment requires a node.
+[FIND] packages/lltext/src/Printer.cj:687 An exception after assigning !0 skips slot reset. Retrying after fixing an unsupported linkage reuses !0 without enqueuing its definition.
+[FIND] packages/lltext/src/Context.cj:356 ReplaceAll(a,b) then ReplaceAll(b,c) leaves ValueMD(a) pointing to b. The map lost the new owner.
+[FIND] packages/lltext/src/Context.cj:266 Folding i64 1152921573326323713 to float via Float64 gives 1152921504606846976, nearest binary32 is 1152921642045800448.
+[PASS] TLC agrees with BFS on 1419 distinct states
+[NEG] TLC order violates PhaseOrder
+[NEG] TLC gate violates FailClosed
+[NEG] TLC tool violates FailClosed
+[NEG] TLC slash violates RoundTrip
+[NEG] TLC slot violates Metadata
+[PASS] FrontendLltext in 3.93s, 18 non-blocking findings

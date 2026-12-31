@@ -1,0 +1,338 @@
+{
+  "suite": "tla/stdlib_sync_atomic_conc",
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/lock_interface.cj",
+      "symbols": [
+        "Lock",
+        "UniqueLock",
+        "Condition",
+        "lock",
+        "tryLock",
+        "unlock",
+        "condition",
+        "wait",
+        "waitUntil",
+        "notify",
+        "notifyAll"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/ireentrant_mutex.cj",
+      "symbols": [
+        "IReentrantMutex",
+        "IllegalSynchronizationStateException"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/mutex_cjnative.cj",
+      "symbols": [
+        "Mutex",
+        "MutexCondition",
+        "newMutexCarrier",
+        "checkMutexOwned",
+        "throwMutexNotOwned",
+        "syncTimeoutNanos",
+        "throwInvalidSyncTimeout",
+        "lock",
+        "tryLock",
+        "unlock",
+        "condition",
+        "wait",
+        "waitUntil",
+        "notify",
+        "notifyAll"
+      ],
+      "patterns": [
+        "timeout > MAX_TIMEOUT_DURATION",
+        "timeout <= Duration\\.Zero",
+        "let success = monitorWait\\(monitor, timeoutNanos - spentTime\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/reentrant_mutex.cj",
+      "symbols": [
+        "ReentrantMutex",
+        "lock",
+        "tryLock",
+        "unlock",
+        "checkMutexStatus"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/monitor.cj",
+      "symbols": [
+        "Monitor",
+        "MultiConditionMonitor",
+        "ConditionID",
+        "WaitQueue",
+        "newMonitorCarrier",
+        "newCondition",
+        "wait",
+        "notify",
+        "notifyAll"
+      ],
+      "patterns": [
+        "!refEq\\(this, condID\\.monitor\\)",
+        "multiConditionMonitorWait\\(this, condID\\.waitQueue, timeoutNanos\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/native.cj",
+      "symbols": [
+        "multiConditionMonitorWait",
+        "multiConditionMonitorNotify",
+        "multiConditionMonitorNotifyAll",
+        "waitQueueInit"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/read_write_lock.cj",
+      "symbols": [
+        "ReadWriteLock",
+        "ReadLock",
+        "WriteLock",
+        "ReadWriteLockCondition",
+        "isFair",
+        "readLock",
+        "writeLock",
+        "condition",
+        "wait",
+        "waitUntil",
+        "notify",
+        "notifyAll"
+      ],
+      "patterns": [
+        "lock\\.checkWriteLockStatus\\(\\)",
+        "lock\\.checkNoReadLockHeld\\(\\)",
+        "waitQueue\\.waitInLock"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+      "symbols": [
+        "ReadWriteMutexMode",
+        "ReentrantReadWriteMutex",
+        "ReentrantReadMutex",
+        "ReentrantWriteMutex",
+        "ReadHold",
+        "ReadWriteLockImpl",
+        "SHARE_UNIT",
+        "WRITE_UNIT",
+        "MAX_WRITE_COUNT",
+        "NO_THREAD",
+        "decodeWriteCount",
+        "decodeShareCount",
+        "getWriteCount",
+        "incWriteCount",
+        "decWriteCount",
+        "getShareCount",
+        "incShareCount",
+        "decShareCount",
+        "writeOwner",
+        "waitingWriters",
+        "threadReadCount",
+        "readerSyncList",
+        "writerSyncList",
+        "readLock",
+        "tryReadLock",
+        "readUnlock",
+        "writeLock",
+        "tryWriteLock",
+        "writeUnlock",
+        "checkWriteLockStatus",
+        "checkNoReadLockHeld"
+      ],
+      "patterns": [
+        "SHARE_UNIT: UInt64 = 1 << 32",
+        "MAX_WRITE_COUNT: Int64 = 0xFFFFFFFF",
+        "writeCount > MAX_WRITE_COUNT - currWriteCount",
+        "waitingWriters\\.fetchAdd\\(1\\)",
+        "waitingWriters\\.fetchSub\\(1\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_list.cj",
+      "symbols": [
+        "MAX_TIMEOUT_NS",
+        "MAX_TIMEOUT_DURATION",
+        "NotifyOnce",
+        "SyncNode",
+        "SyncList",
+        "notified",
+        "abandoned",
+        "hasWaiters",
+        "addWaiter",
+        "removeWaiter",
+        "waitIf",
+        "waitInLock",
+        "notifyOne",
+        "notifyAll"
+      ],
+      "patterns": [
+        "if \\(!notified && !abandoned\\)",
+        "hasWaiters\\.store\\(true\\)",
+        "if \\(!hasWaiters\\.load\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "symbols": [
+        "Semaphore",
+        "countValue",
+        "monitor",
+        "initValue",
+        "waiters",
+        "acquire",
+        "tryAcquire",
+        "release"
+      ],
+      "patterns": [
+        "amount > initValue - oldValue",
+        "countValue\\.fetchSub\\(amount\\)",
+        "monitor\\.notifyAll\\(\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_counter.cj",
+      "symbols": [
+        "SyncCounter",
+        "countValue",
+        "syncList",
+        "dec",
+        "waitUntilZero"
+      ],
+      "patterns": [
+        "countValue\\.compareAndSwap\\(cur, cur - 1\\)",
+        "if \\(cur == 1\\)",
+        "syncList\\.waitIf\\(\\{=> countValue\\.load\\(\\) > 0\\}, timeout: timeout\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/barrier.cj",
+      "symbols": [
+        "Barrier",
+        "syncCounter",
+        "wait"
+      ],
+      "patterns": [
+        "syncCounter\\.dec\\(\\)",
+        "syncCounter\\.waitUntilZero\\(timeout: timeout\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "symbols": [
+        "MemoryOrder",
+        "DefaultMemoryOrder",
+        "atomicSeqCst",
+        "AtomicInt8",
+        "AtomicInt16",
+        "AtomicInt32",
+        "AtomicInt64",
+        "AtomicUInt8",
+        "AtomicUInt16",
+        "AtomicUInt32",
+        "AtomicUInt64",
+        "AtomicBool",
+        "AtomicReference",
+        "AtomicOptionReference",
+        "transBoolToInt8",
+        "transInt8ToBool"
+      ],
+      "patterns": [
+        "private const atomicSeqCst: Int32 = 5",
+        "return v == 1"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/timer.cj",
+      "symbols": [
+        "Timer",
+        "CatchupStyle",
+        "TimerScheduler",
+        "TimerHeap",
+        "TimerBlock",
+        "TimerQueue",
+        "TimerList",
+        "after",
+        "once",
+        "repeat",
+        "repeatDuring",
+        "repeatTimes",
+        "cancel",
+        "reload",
+        "delayStyleTick",
+        "burstStyleTick",
+        "skipStyleTick",
+        "tickDuring",
+        "tickTimes",
+        "getScheduler",
+        "add",
+        "start",
+        "consume",
+        "schedule",
+        "execute",
+        "addCancelCount",
+        "clearCancelledTimers",
+        "siftUp",
+        "siftDown",
+        "newBlock",
+        "nextBlock"
+      ],
+      "patterns": [
+        "isEnabled\\.compareAndSwap\\(true, false\\)",
+        "cancelCount\\.fetchSub\\(1\\)"
+      ]
+    },
+    {
+      "model": "StdlibSyncConc.tla",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/concurrent/thread_group.cj",
+      "symbols": [
+        "ThreadGroup",
+        "ThreadGroupIterator",
+        "Result",
+        "threadScope",
+        "launch",
+        "cancelAll",
+        "waitForAll",
+        "silentWaitForAll",
+        "nextResult",
+        "unconsumed"
+      ],
+      "patterns": [
+        "unconsumed\\.fetchAdd\\(1\\)"
+      ]
+    }
+  ]
+}

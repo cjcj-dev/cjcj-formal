@@ -19,7 +19,7 @@
       "repo": "cjcj",
       "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
       "symbols": [
-        "OverflowChecker.IsTypecastOverflowForInt(SignExtend64(x), ty, strategy)"
+        "OverflowChecker.IsTypecastOverflowForInt(SignExtend64(x), ty, strategy, is32BitPointer: is32BitPointer)"
       ]
     },
     {
@@ -59,7 +59,6 @@
       "symbols": [
         "func ArenaConstJoin",
         "private func KnownIntegerTrap(",
-        "rhs.value >= IntegerWidth(KindOf(row.result))",
         "ArenaStrategy(body, expr) != OverflowStrategy.NA)"
       ]
     },

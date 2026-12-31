@@ -55,7 +55,8 @@ def findings(sources):
     def at(name, line):
         path = "stdlib/libs/std/regex/" + name
         lines = sources[path].splitlines()
-        return f"{path}:{next(i for i, s in enumerate(lines, 1) if s.strip() == line)}"
+        hit = next((i for i, s in enumerate(lines, 1) if s.strip() == line), None)
+        return f"{path}:{hit}" if hit is not None else None
 
     text, begin, end = "ba", 0, 1
     start = text.index("a", begin)
@@ -72,14 +73,16 @@ def findings(sources):
     if count and not found:
         byte = at("regex.cj", "while (cursor <= end) {")
         native = at("native/regex_match.c", "while (startOffset != PCRE2_UNSET && startOffset <= end &&")
-        print(f"[FIND] {byte}, {native} — Matcher.allCount checks the cursor only. "
-              f"Pattern 'a' on 'ba' in [0,1) counts {count}, while find rejects [1,2).")
+        if byte and native:
+            print(f"[FIND] {byte}, {native} — Matcher.allCount checks the cursor only. "
+                  f"Pattern 'a' on 'ba' in [0,1) counts {count}, while find rejects [1,2).")
     new_begin = min(finish, len(text))
     if new_begin > end:
         search = at("matcher.cj", "let md = regex.findFrom(input, begin, group: false) ?? return replaced")
         update = at("matcher.cj", "begin = if (replacedAtEnd) { input.size } else { next }")
-        print(f"[FIND] {search}, {update} — With the same region, replace('X') returns "
-              f"'{text[:start]}X{text[finish:]}' and leaves region [{new_begin},{end}).")
+        if search and update:
+            print(f"[FIND] {search}, {update} — With the same region, replace('X') returns "
+                  f"'{text[:start]}X{text[finish:]}' and leaves region [{new_begin},{end}).")
 
 
 def tlc_command():

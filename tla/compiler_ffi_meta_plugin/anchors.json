@@ -1,0 +1,506 @@
+{
+  "suite": "tla/compiler_ffi_meta_plugin",
+  "anchors": [
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/meta_transformation/src/CompilerPlugin.cj",
+      "symbols": [
+        "PluginHostRegistry",
+        "register",
+        "load",
+        "PLUGIN_ALL_STAGES",
+        "CompilerPlugin"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/meta_transformation/src/MetaTransform.cj",
+      "symbols": [
+        "MetaTransformKindIndex",
+        "MetaTransformConcept",
+        "IsForFunc",
+        "IsForPackage"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/meta_transformation/src/MetaTransformPluginBuilder.cj",
+      "symbols": [
+        "RegisterCHIRPluginCallback",
+        "BuildCHIRPluginManager"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/meta_transformation/src/MetaTransformPluginManager.cj",
+      "symbols": [
+        "MoveAssignFrom",
+        "AddMetaTransform",
+        "ForEachMetaTransformConcept",
+        "RunCHIRMetaTransforms",
+        "TryRunCHIRMetaTransforms"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Hooks.cj",
+      "symbols": [
+        "CompilerPlugin",
+        "DeclarationGeneratorRegistry",
+        "SemaCheckerRegistry",
+        "IrLoweringRegistry",
+        "onPreOpt",
+        "onPostOpt"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Ir.cj",
+      "symbols": [
+        "IrPatchPlan",
+        "serialize",
+        "appendHiddenParam"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Model.cj",
+      "symbols": [
+        "PluginMeta",
+        "SymbolRef",
+        "IncrementalMode"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/PluginJson.cj",
+      "symbols": [
+        "PluginJsonReader",
+        "stringValue",
+        "list"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "symbols": [
+        "decodeFieldLength",
+        "readField",
+        "writeField",
+        "dispatchNative",
+        "dispatch",
+        "PluginRuntime"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Wire.cj",
+      "symbols": [
+        "descriptor",
+        "readType",
+        "symbol",
+        "readMap"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/ArkTSLowering.cj",
+      "symbols": [
+        "ArkTSClassifyPosition",
+        "ArkTSClassifyValuePosition",
+        "CheckExported"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeBodyTypeCheck/LowerFunctions.cj",
+      "symbols": [
+        "Signature",
+        "LowerArkTSFunctions"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSource.cj",
+      "symbols": [
+        "ArkTSWrapperSignatureSupported",
+        "ToJSScalar",
+        "ToJSOptional",
+        "FromJSOptional",
+        "ScalarFromJSNarrow",
+        "ScalarFromJSBigInt",
+        "ScalarFromJSRune",
+        "ArkTSRestPosition"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSourcePreset.cj",
+      "symbols": [
+        "ArkTSNarrowBounds",
+        "ArkTSFloatBounds"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/TypeMapper.cj",
+      "symbols": [
+        "ArkTSScalarName",
+        "ArkTSClassifyType",
+        "ArkTSTypeDescGeneratable",
+        "ArkTSTypeDescContainsNothing",
+        "ArkTSTypeDescContainsInterfaceReference",
+        "ArkTSInterfaceImpl"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/InteropLibBridge.cj",
+      "symbols": [
+        "GetJavaEntityDecl",
+        "GetJavaEntityTy"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/InteropPasses.cj",
+      "symbols": [
+        "BeginInteropTypeCheck",
+        "LowerInteropDeclarations",
+        "CheckInteropExports"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirrorReferenceWrapperClass.cj",
+      "symbols": [
+        "InsertSuperTypes",
+        "ShouldHaveMirrorReferenceWrapper",
+        "GenerateWrapperClass"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaClassSignature.cj",
+      "symbols": [
+        "FromDecl",
+        "GetJniClassName",
+        "GetFQName",
+        "hashCode"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaImplAfterTypeCheck.cj",
+      "symbols": [
+        "ConvertJavaCompatibleToCTypeParam",
+        "CreateInstanceMethodBridge"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaInteropManager.cj",
+      "symbols": [
+        "IsJavaMirrorSubtype",
+        "CheckInheritance",
+        "CheckNonJavaSuperType",
+        "CheckJavaMirrorSubtypeAttrClassLikeDecl",
+        "CheckImplRedefinition"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaMemberSignature.cj",
+      "symbols": [
+        "FromMethod",
+        "FromConstructor",
+        "FromProperty",
+        "GetClassTypeJniName",
+        "hashCode"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaSourceCodeGenerator.cj",
+      "symbols": [
+        "MapCJTypeToJavaType"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JniBridge.cj",
+      "symbols": [
+        "JniTypeTag",
+        "ConvertCangjieToJniTy",
+        "CreateNativeJavaABIFunc"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/TypeCheckJavaInterop.cj",
+      "symbols": [
+        "IsSupported",
+        "IsJavaCompatible",
+        "CheckJavaCompatibleDeclSignature",
+        "CheckParamTypes",
+        "CheckMethodTypes",
+        "CheckPropType"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/JavaAfterTypeCheckUtils.cj",
+      "symbols": [
+        "GetJavaTypeSignature",
+        "GetJavaObjectTypeName",
+        "GetJavaPackage",
+        "NormalizeJavaSignature",
+        "GetJavaFQName",
+        "GetJavaJniClassName"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/ASTQuery.cj",
+      "symbols": [
+        "IsObjCCompatible",
+        "IsObjCCompatibleFuncTy",
+        "IsObjCMirrorSubtype",
+        "IsValidObjCMirror",
+        "IsValidObjCMirrorSubtype",
+        "HasObjCImplBaseCtorSignature",
+        "GetObjCImplRegDataCtor",
+        "IsObjCImplRegDataCtor",
+        "HasNativeHandleBaseCtorSignature"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/AfterTypeCheck.cj",
+      "symbols": [
+        "FindMirrors",
+        "CheckMirrorTypes",
+        "CheckImplTypes",
+        "CheckObjCFuncTypeArguments"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/AfterTypeCheckASTTransformer.cj",
+      "symbols": [
+        "TransformToObjCImplBaseCtorDecl",
+        "TransformToObjCImplBaseCtorBody"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/BeforeTypeCheckDesugar.cj",
+      "symbols": [
+        "TransformToHandleWrapper",
+        "InsertHandleWrapperDecl"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckForeignName.cj",
+      "symbols": [
+        "MustHaveForeignName",
+        "HasForeignName"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckImplAttr.cj",
+      "symbols": [
+        "CheckImplAttr",
+        "HandleImpl"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckImplInheritMirror.cj",
+      "symbols": [
+        "CheckImplInheritMirror",
+        "HandleImpl"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckMemberTypes.cj",
+      "symbols": [
+        "CheckFuncTypes",
+        "CheckFuncRetType",
+        "CheckFuncParamTypes",
+        "CheckPropTypes"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckMirrorInheritMirror.cj",
+      "symbols": [
+        "CheckMirrorInheritMirror",
+        "HandleImpl"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckTopLevelFuncTypes.cj",
+      "symbols": [
+        "CheckTopLevelFuncTypes",
+        "HandleImpl"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/GenerateInMirrorInterfaceHandleWrappers.cj",
+      "symbols": [
+        "GenerateHandleWrapperClassStub",
+        "GenerateMirrorInterfaceHandleWrapperAbstractMemberImplStubs"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/InteropLibBridge.cj",
+      "symbols": [
+        "GetRegistryIdTy",
+        "GetNativeObjCIdMarkerTy"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/NameGenerator.cj",
+      "symbols": [
+        "GetObjCDeclName",
+        "GetUserDefinedObjCName",
+        "GetObjCDeclSelectorComponents"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/ObjCParamMapper.cj",
+      "symbols": [
+        "GenerateArgumentCast",
+        "ConvertParamsListToArgsList",
+        "MapCJTypeToObjCType"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/Transpiler.cj",
+      "symbols": [
+        "CollectDependencies",
+        "ProcessMemberDecls",
+        "GetObjCClassMetainfo",
+        "GetObjCFuncMetainfo"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/TypeMapper.cj",
+      "symbols": [
+        "Cj2CType",
+        "Cj2ObjCForObjC",
+        "BuildFunctionalCType"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Utils.cj",
+      "symbols": [
+        "IsJArray",
+        "GetArrayOperationKind"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/InteropSurface.cj",
+      "symbols": [
+        "coreScalar",
+        "boundaryType",
+        "boundaryValue",
+        "appendParameters",
+        "symbolPart",
+        "WasmJsSurface"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ManagedValues.cj",
+      "symbols": [
+        "copiedValue",
+        "buildDescriptorRead",
+        "buildDescriptorWrite",
+        "buildDescriptorFree"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "symbols": [
+        "checkedNumber",
+        "optionField",
+        "lower",
+        "lift",
+        "kind",
+        "dispatch"
+      ]
+    },
+    {
+      "model": "FfiMetaPlugin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "symbols": [
+        "resolveType",
+        "observable",
+        "overlaps",
+        "validate"
+      ]
+    }
+  ]
+}

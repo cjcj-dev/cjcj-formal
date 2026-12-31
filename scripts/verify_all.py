@@ -102,6 +102,30 @@ BFS_SCRIPTS = [
     ("tla:stdlib_format_math_sb", ROOT / "tla/stdlib_format_math_sb/run_stdlib_format_math_sb.py"),
     ("tla:tools_fmt_lint_cov_prof", ROOT / "tla/tools_fmt_lint_cov_prof/run_tools_fmt_lint_cov_prof.py"),
     ("tla:compiler_mangle_when_ast", ROOT / "tla/compiler_mangle_when_ast/run_compiler_mangle_when_ast.py"),
+    ("tla:compiler_incr_driver_opt", ROOT / "tla/compiler_incr_driver_opt/run_compiler_incr_driver_opt.py"),
+    ("tla:compiler_chir_opt_deep", ROOT / "tla/compiler_chir_opt_deep/run_compiler_chir_opt_deep.py"),
+    ("tla:compiler_lex_parse_deep", ROOT / "tla/compiler_lex_parse_deep/run_compiler_lex_parse_deep.py"),
+    ("tla:rt_obj_diag_sys_deep", ROOT / "tla/rt_obj_diag_sys_deep/run_rt_obj_diag_sys_deep.py"),
+    ("tla:stdlib_sort_unicode_binary", ROOT / "tla/stdlib_sort_unicode_binary/run_stdlib_sort_unicode_binary.py"),
+    ("tla:stdx_syntax_effect_serial", ROOT / "tla/stdx_syntax_effect_serial/run_stdx_syntax_effect_serial.py"),
+    ("tla:tools_trace_head_compat", ROOT / "tla/tools_trace_head_compat/run_tools_trace_head_compat.py"),
+    ("tla:stdlib_fs_io_net_proc", ROOT / "tla/stdlib_fs_io_net_proc/run_stdlib_fs_io_net_proc.py"),
+    ("tla:llvm_zgc_statepoint_deep", ROOT / "tla/llvm_zgc_statepoint_deep/run_llvm_zgc_statepoint_deep.py"),
+    ("tla:compiler_chir_translate_wasm", ROOT / "tla/compiler_chir_translate_wasm/run_compiler_chir_translate_wasm.py"),
+    ("tla:compiler_ffi_meta_plugin", ROOT / "tla/compiler_ffi_meta_plugin/run_compiler_ffi_meta_plugin.py"),
+    ("tla:compiler_frontend_lltext", ROOT / "tla/compiler_frontend_lltext/run_compiler_frontend_lltext.py"),
+    ("tla:stdlib_convert_reflect_rt", ROOT / "tla/stdlib_convert_reflect_rt/run_stdlib_convert_reflect_rt.py"),
+    ("tla:stdx_syntax_aspect_dynload", ROOT / "tla/stdx_syntax_aspect_dynload/run_stdx_syntax_aspect_dynload.py"),
+    ("tla:rt_api_mem_asm_deep", ROOT / "tla/rt_api_mem_asm_deep/run_rt_api_mem_asm_deep.py"),
+    ("tla:llvm_cj_struct_gc_meta", ROOT / "tla/llvm_cj_struct_gc_meta/run_llvm_cj_struct_gc_meta.py"),
+    ("tla:compiler_sema_generics_coherence", ROOT / "tla/compiler_sema_generics_coherence/run_compiler_sema_generics_coherence.py"),
+    ("tla:rt_zgc_relocate_mark_race", ROOT / "tla/rt_zgc_relocate_mark_race/run_rt_zgc_relocate_mark_race.py"),
+    ("tla:compiler_chir_bchir_eval", ROOT / "tla/compiler_chir_bchir_eval/run_compiler_chir_bchir_eval.py"),
+    ("tla:compiler_codegen_aarch64_win64", ROOT / "tla/compiler_codegen_aarch64_win64/run_compiler_codegen_aarch64_win64.py"),
+    ("tla:rt_wasm_jspi_linear_mem", ROOT / "tla/rt_wasm_jspi_linear_mem/run_rt_wasm_jspi_linear_mem.py"),
+    ("tla:stdlib_sync_atomic_conc", ROOT / "tla/stdlib_sync_atomic_conc/run_stdlib_sync_atomic_conc.py"),
+    ("tla:stdx_actors_crypto_tls_x509", ROOT / "tla/stdx_actors_crypto_tls_x509/run_stdx_actors_crypto_tls_x509.py"),
+    ("tla:tools_cjpm_workspace_lock", ROOT / "tla/tools_cjpm_workspace_lock/run_tools_cjpm_workspace_lock.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -118,6 +142,7 @@ CBMC_SCRIPTS = [
     ("cbmc:stdlib_posix_net_proc_c", ROOT / "cbmc/stdlib_posix_net_proc_c/run_cbmc_stdlib_posix_net_proc_c.py"),
     ("cbmc:stdx_crypto_compress_c", ROOT / "cbmc/stdx_crypto_compress_c/run_cbmc_stdx_crypto_compress_c.py"),
     ("cbmc:stdlib_remaining_c", ROOT / "cbmc/stdlib_remaining_c/run_cbmc_stdlib_remaining_c.py"),
+    ("cbmc:cjcj_runtime_c_abi", ROOT / "cbmc/cjcj_runtime_c_abi/run_cbmc_cjcj_runtime_c_abi.py"),
 ]
 
 SMT_SCRIPTS = [
@@ -202,7 +227,7 @@ def script_supported_flags(script: Path) -> set[str]:
     """Inspect `--help` output so optional flags are forwarded safely."""
     try:
         src = script.read_text(encoding="utf-8", errors="replace")
-        if "argparse" not in src and "--help" not in src:
+        if not any(tok in src for tok in ("argparse", "--help", "smt.arguments(", "smt.options(", "smt.sources(")):
             return set()
         p = subprocess.run(
             [sys.executable, str(script), "--help"],
@@ -302,10 +327,12 @@ def main() -> int:
     parser.add_argument("--coverage-md", type=Path, help="optional path to write Markdown coverage report")
     parser.add_argument(
         "--suite",
-        choices=("all", "tla", "cbmc", "llvm", "abi"),
+        choices=("all", "tla", "tla-bfs", "tla-tlc", "cbmc", "llvm", "abi"),
         default="all",
         help="run only a specific suite (default: all)",
     )
+    parser.add_argument("--shard-index", type=int, default=0, help="0-based shard index for --suite tla-bfs")
+    parser.add_argument("--shard-count", type=int, default=1, help="total shards for --suite tla-bfs")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -324,16 +351,22 @@ def main() -> int:
         flags = script_supported_flags(script)
         out: list[str] = []
         for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
-            if key in repos and f"--{key}" in flags:
-                out.extend([f"--{key}", str(repos[key])])
+            if key in repos:
+                if f"--{key}" in flags:
+                    out.extend([f"--{key}", str(repos[key])])
+                elif key == "rt" and "--runtime" in flags:
+                    out.extend(["--runtime", str(repos[key])])
         return out
 
     start = time.time()
     summary: list[tuple[str, str, float]] = []
 
     # ---- Suite 1: TLA+ BFS & TLC ----
-    if args.suite in ("all", "tla"):
-        for name, script in BFS_SCRIPTS:
+    if args.suite in ("all", "tla", "tla-bfs"):
+        bfs_list = BFS_SCRIPTS
+        if args.suite == "tla-bfs" and args.shard_count > 1:
+            bfs_list = [item for idx, item in enumerate(BFS_SCRIPTS) if idx % args.shard_count == args.shard_index]
+        for name, script in bfs_list:
             if not script.is_file():
                 print(f"\n>>> [{name}] SKIP ({script.relative_to(ROOT)} not present)", flush=True)
                 summary.append((name, "SKIP", 0.0))
@@ -348,6 +381,7 @@ def main() -> int:
             st, dt = run_step(name, cmd)
             summary.append((name, st, dt))
 
+    if args.suite in ("all", "tla", "tla-tlc"):
         # Run TLC across all additional TLA+ specs under tla/**
         st, dt = run_tlc_on_new_specs(args.require_tlc)
         summary.append(("tla:tlc-specs", st, dt))

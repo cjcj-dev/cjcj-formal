@@ -1,0 +1,509 @@
+{
+  "suite": "tla/compiler_incr_driver_opt",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTCacheCalculator.cj",
+      "symbols": [
+        "ASTCacheCalculator",
+        "PackageInputHash",
+        "VisitTopLevelDeclMembers",
+        "VisitMember",
+        "HashLocalBody"
+      ],
+      "patterns": [
+        "ASTHasher\\.SigHash\\(decl\\)",
+        "result\\.members\\.add\\(VisitMember\\(member\\)\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTDiff.cj",
+      "symbols": [
+        "ASTDiff",
+        "ASTDiffImpl",
+        "CommonCompare",
+        "CompareMembers",
+        "CompareCommonDecls",
+        "CompareCurPkgASTCache",
+        "CompareImportedASTCache",
+        "CollectDeletedTopLevelDecl",
+        "CompareTypeDecl"
+      ],
+      "patterns": [
+        "left\\.sigHash != right\\.sigHash",
+        "left\\.srcUse != right\\.srcUse",
+        "left\\.bodyHash != right\\.bodyHash"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/Utils.cj",
+      "symbols": [
+        "GetMembers",
+        "IsUntyped"
+      ],
+      "patterns": [
+        "propDecl\\.getters"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PollutionMapGen.cj",
+      "symbols": [
+        "PollutionMapGen",
+        "CollectUseInfo",
+        "CollectPopulation",
+        "CollectCHIROpt",
+        "CollectSourceImportedPopulation"
+      ],
+      "patterns": [
+        "resp\\.directUses\\[index\\]\\[usedDecl\\]\\.add\\(decl\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PollutionAnalyzer.cj",
+      "symbols": [
+        "PollutionAnalyzer",
+        "IncreKind",
+        "PollutionForChangedNonTypeDecl",
+        "PollutionForBodyChangedDecl",
+        "PollutionForSigChangedDecl",
+        "PollutionForSrcUseChangedDecl",
+        "PollutionForDeletedDecl",
+        "PolluteBodyOfDecl",
+        "PolluteAPIOfDecl",
+        "PollutePreciseUsages",
+        "PolluteCHIROptAffectDecl",
+        "FallBack"
+      ],
+      "patterns": [
+        "visitedAPIPollutedDecls\\.add\\(decl\\)",
+        "visitedBodyPollutedDecls\\.add\\(decl\\)",
+        "chirOptMap\\.get\\(decl\\.rawMangleName\\)",
+        "result\\.kind = IncreKind\\.NO_CHANGE"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+      "symbols": [
+        "IncrementalScopeAnalysis",
+        "LoadCacheInfo",
+        "TerminateAnalysisAndRollback",
+        "IsCCOutFuncNeedToRecompileOrDelete",
+        "BuildMangleMapForCachedInfo",
+        "GetCgManglesForDelete"
+      ],
+      "patterns": [
+        "!FileUtil\\.FileExist\\(cjoPath\\)",
+        "serializedArgs\\[idx\\] != previousCache\\.compileArgs\\[idx\\]",
+        "PackageInputHash\\(args\\.srcPackage\\) != previousCache\\.specs",
+        "result\\.kind = IncreKind\\.ROLLBACK"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CompilationCacheSerialization.cj",
+      "symbols": [
+        "TryDeserializeData",
+        "LoadSemanticInfos",
+        "LoadCachedAST"
+      ],
+      "patterns": [
+        "usage\\.bodyUsages = GetUseInfo\\(usageOff\\.bodyUsage\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedDataSerialization.cj",
+      "symbols": [
+        "WriteCache",
+        "LoadCHIROptInfo",
+        "WriteCachedAST"
+      ],
+      "patterns": [
+        "writer\\.SetCHIROptInfo\\(cachedInfo\\.chirOptInfo\\)",
+        "members\\.add\\(Write\\(builder, member\\)\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CodeGenSplitCache.cj",
+      "symbols": [
+        "ReadCodeGenSplitCounts",
+        "Decode"
+      ],
+      "patterns": [
+        "index >= splits"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "symbols": [
+        "PerformIncrementalScopeAnalysis",
+        "SaveCompilationResult",
+        "CheckCachedSplitInfo",
+        "CheckCachedObjFile",
+        "CheckCachedBitcodeInfoForLTO",
+        "PublishedCjoMatchesCache",
+        "LoadCachedCodegenResult",
+        "PerformCodeGen"
+      ],
+      "patterns": [
+        "bytes == output",
+        "!core\\.pluginsSupportIncremental",
+        "!core\\.declsWithDuplicatedRawMangleName\\.isEmpty\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "symbols": [
+        "ExecuteFrontendByDriver",
+        "ConfigureIncrementalCompilation",
+        "NeedCreateIncrementalCompilerInstance",
+        "ExecuteCompile"
+      ],
+      "patterns": [
+        "instance\\.StageCachedInfoToDisk\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "CacheCompileArgs",
+        "StageCachedInfoToDisk",
+        "InvalidateCachedInfoOnDisk"
+      ],
+      "patterns": [
+        "invocation\\.globalOptions\\.ToSerialized\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "symbols": [
+        "Driver",
+        "ParseArgs",
+        "ExecuteCompilation",
+        "InvokeCompileToolchain",
+        "CommitPendingCachedAst",
+        "DiscardPendingCachedAst"
+      ],
+      "patterns": [
+        "driverOptions\\.outputMode == OutputMode\\.CJO",
+        "return job\\.Execute\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "symbols": [
+        "ExecuteFrontendPhase",
+        "ApplyFrontendOutputs",
+        "PublishFrontendCjoOutputs"
+      ],
+      "patterns": [
+        "opts\\.incrementalCompileNoChange = frontendOpts\\.incrementalCompileNoChange"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "symbols": [
+        "Job",
+        "Assemble",
+        "Execute",
+        "ExecuteBatch"
+      ],
+      "patterns": [
+        "driverOptions\\.backend != BackendType\\.CJNATIVE"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "symbols": [
+        "CJNATIVEBackend",
+        "GenerateToolChain",
+        "BackendPassPipeline",
+        "GetFrontendOutputs",
+        "ProcessGenerationOfNormalCompile",
+        "ProcessGenerationOfIncrementalNoChangeCompile",
+        "GenerateObjectCacheCopies",
+        "GeneratePreprocessTools",
+        "ChainCompileAfterPreprocess"
+      ],
+      "patterns": [
+        "GenerateCacheCopyTool\\(bitCodeFiles, \"\\.bc\"\\)",
+        "driverOptions\\.incrementalCompileNoChange",
+        "driverOptions\\.target\\.IsWasm\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "symbols": [
+        "ToolChain",
+        "ComputeBinPaths",
+        "FindOptionalUserToolPath",
+        "FindToolInToolchainDirs",
+        "GetDynamicLinkerPath"
+      ],
+      "patterns": [
+        "driverOptions\\.customizedSysroot"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Gnu.cj",
+      "symbols": [
+        "Gnu",
+        "PrepareDependencyPath",
+        "ProcessGeneration",
+        "FinishGeneration"
+      ],
+      "patterns": [
+        "driverOptions\\.IsLTOEnabled\\(\\) \\|\\| driverOptions\\.EnableHwAsan\\(\\)",
+        "FindToolInToolchainDirs\\(toolPrefix \\+ ToolName\\(ToolID\\.LD\\)\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/MachO.cj",
+      "symbols": [
+        "MachO",
+        "PrepareDependencyPath"
+      ],
+      "patterns": [
+        "ToolName\\(ToolID\\.LD64_LLD\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "symbols": [
+        "Wasm_CJNATIVE",
+        "PrepareDependencyPath",
+        "WasiSysrootLibPath"
+      ],
+      "patterns": [
+        "ToolName\\(ToolID\\.WASM_LD\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/MinGW_CJNATIVE.cj",
+      "symbols": [
+        "MinGW_CJNATIVE",
+        "PrepareDependencyPath"
+      ],
+      "patterns": [
+        "ToolName\\(ToolID\\.LLD\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Ohos_CJNATIVE.cj",
+      "symbols": [
+        "Ohos_CJNATIVE",
+        "PrepareDependencyPath"
+      ],
+      "patterns": [
+        "ToolName\\(ToolID\\.LLD\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Android_CJNATIVE.cj",
+      "symbols": [
+        "Android_CJNATIVE",
+        "PrepareDependencyPath",
+        "InitializeLibraryPaths",
+        "DeduceToolchainLibPath"
+      ],
+      "patterns": [
+        "ToolName\\(ToolID\\.LLD\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "symbols": [
+        "SetMtripleOption",
+        "GetEffectiveOptimizationLevel"
+      ],
+      "patterns": [
+        "driverOptions\\.target\\.GetEffectiveTripleString\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "symbols": [
+        "DriverOptions",
+        "ParseOption",
+        "PerformPostActions",
+        "SetupSysroot",
+        "CheckStaticOption",
+        "CheckSanitizerRPath",
+        "ReprocessObfuseOption",
+        "IsObfuscationEnabled"
+      ],
+      "patterns": [
+        "target\\.IsWasiComponent\\(\\) \\&\\& invalidSysroot",
+        "target\\.IsMacOS\\(\\) \\&\\& environment\\.macOSSDKRoot\\.hasValue"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "symbols": [
+        "OptionTable",
+        "ParseOptionArg",
+        "ParseArgs",
+        "checkValue"
+      ],
+      "patterns": [
+        "arg\\.argType == ArgType\\.PartiallyParsed",
+        "argStr == \"\\-\\-\""
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/option/src/Options.cj",
+      "symbols": [
+        "CreateOptionDefinitions",
+        "optionValues"
+      ],
+      "patterns": [
+        "OptionDefinition\\(\"\\-\\-target\", ID\\.TARGET",
+        "OptionDefinition\\(\"\\-\\-sanitize\", ID\\.SANITIZE"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "symbols": [
+        "ParsePreAction",
+        "ParseAction",
+        "ParseTargetTriple",
+        "ParseWasmTargetTriple",
+        "parseAppleTargetTriple",
+        "parseOutputType",
+        "parseLto",
+        "parseSanitizer",
+        "parseCustomOptimization"
+      ],
+      "patterns": [
+        "arg\\.value == \"llvm\"",
+        "opts\\.outputMode = OutputMode\\.SHARED_LIB"
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "TripleInfo",
+        "ToTripleString",
+        "ToFullTripleString",
+        "GetEffectiveTripleString",
+        "IsWasiComponent"
+      ],
+      "patterns": [
+        "triple == \"wasm32\\-unknown\\-wasip3\""
+      ]
+    },
+    {
+      "model": "IncrDriverOpt",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "symbols": [
+        "GlobalOptions",
+        "ParseFromArgs",
+        "TryParseOption",
+        "OccurrenceCheck",
+        "PerformPostActions",
+        "ReprocessOutputs",
+        "SetOptimizationLevel",
+        "CheckLTOStaticLibFormatOptions",
+        "ToSerialized",
+        "GetHashedObjFileName"
+      ],
+      "patterns": [
+        "SetOptimizationLevel\\(OptimizationLevel\\.O0\\)",
+        "compileMacroPackage \\&\\& enableOutputType",
+        "enableWpd \\&\\& ltoMod != LTOMode\\.THIN_LTO",
+        "EnableHwAsan\\(\\) \\&\\& target\\.arch != ArchType\\.AARCH64"
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "IncrDriverOpt",
+      "file": "packages/driver/src/IOS_CJNATIVE.cj",
+      "symbols": [
+        "GenerateStaticLibObjects",
+        "AppendPlatformVersionArgs"
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "IncrDriverOpt",
+      "file": "packages/option/src/TempFileManager.cj",
+      "symbols": [
+        "CreateNewFileInfo",
+        "CreateTempFileInfo"
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "IncrDriverOpt",
+      "file": "packages/option/src/OptionSupport.cj",
+      "symbols": [
+        "Errorln"
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "IncrDriverOpt",
+      "file": "packages/basic/src/Print.cj",
+      "symbols": [
+        "Errorln"
+      ]
+    }
+  ]
+}

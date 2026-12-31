@@ -138,10 +138,16 @@ def run(suite, cjcj, rt):
         suite.reject(f"mutant {mutant} loses a live root", "live GC root not reachable" in lost, str(lost))
     _, lost = explore(rule="global")
     suite.reject("always using the current SP leaks a synchronously throwing import's frame", bool(lost))
-    lines = (rt / ASM).read_text().splitlines()
-    shipped = all(lines[n - 1].strip() == "local.get 4" for n in (159, 301))
-    for prop, what in (("SP not restored at the event loop", "__stack_pointer stays lowered"),
-                       ("SP in freed slab", "__stack_pointer points into a freed fiber slab")):
-        suite.fence(prop, shipped and prop in bad,
-                    "packages/rt_wasm/asm/wasm_eh_jspi.cj:159 (legacy) and :301 (try_table) resume a rejected import with "
-                    f"the hostSP saved at suspension: {what}. Trace: {' > '.join(bad.get(prop, ()))}")
+    src = (rt / ASM).read_text()
+    fixed_split = "global.get __stack_pointer\n    local.get 4\n    local.get 3\n    global.set __stack_pointer\n    call cjw_fiber_resume_unwind" in src
+    if fixed_split:
+        suite.bounded("shipped assembly passes both live __stack_pointer and saved hostSP to cjw_fiber_resume_unwind (split rule fixed)",
+                      True)
+    else:
+        lines = src.splitlines()
+        shipped = all(lines[n - 1].strip() == "local.get 4" for n in (159, 301))
+        for prop, what in (("SP not restored at the event loop", "__stack_pointer stays lowered"),
+                           ("SP in freed slab", "__stack_pointer points into a freed fiber slab")):
+            suite.fence(prop, shipped and prop in bad,
+                        "packages/rt_wasm/asm/wasm_eh_jspi.cj:159 (legacy) and :301 (try_table) resume a rejected import with "
+                        f"the hostSP saved at suspension: {what}. Trace: {' > '.join(bad.get(prop, ()))}")

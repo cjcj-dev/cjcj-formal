@@ -1,0 +1,281 @@
+{
+  "suite": "tla/rt_wasm_jspi_linear_mem",
+  "repo": "cjcj-runtime",
+  "anchors": [
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_heap.cj",
+      "symbols": [
+        "CJW_WASM_PAGE",
+        "CJW_BLOCK_SHIFT",
+        "CJW_BLOCK_BYTES",
+        "CJW_GRANULE_SHIFT",
+        "CJW_GRANULE",
+        "CJW_CHUNK_BYTES",
+        "CJW_SMALL_MAX",
+        "CJW_NCLASSES",
+        "CJW_PAGE_DIR_LEN",
+        "CJW_OBJECT_HEADER_SIZE",
+        "CJW_ARRAY_LENGTH_OFFSET",
+        "CJW_ARRAY_HEADER_SIZE",
+        "initClassTables",
+        "takeRun",
+        "releaseRun",
+        "linkRun",
+        "unlinkRun",
+        "newChunk",
+        "sizeClassOf",
+        "allocFast",
+        "refreshFastBudget",
+        "tryAllocSmall",
+        "tryAllocLarge",
+        "allocSlow",
+        "cjw_heap_alloc",
+        "cjw_alloc",
+        "arrayElemBytes",
+        "newArrayOf",
+        "CJ_MCC_NewObject",
+        "CJ_MCC_NewArray8",
+        "CJ_MCC_NewArray16",
+        "CJ_MCC_NewArray32",
+        "CJ_MCC_NewArray64",
+        "CJ_MCC_NewObjArray",
+        "CJ_MCC_NewArray",
+        "CJ_MCC_NewArrayGeneric",
+        "ensureHeap"
+      ],
+      "patterns": [
+        "CJW_WASM_PAGE: UInt32 = 65536u32",
+        "CJW_OBJECT_HEADER_SIZE: UInt32 = 8u32",
+        "CJW_ARRAY_HEADER_SIZE: UInt32 = 16u32",
+        "if \\(size > 0x80000000u32\\)",
+        "let cls = sizeClassOf\\(size \\+ 1u32\\)",
+        "let maxPayload: UInt64 = 0x7FFFFFFFu64 - UInt64\\(CJW_ARRAY_HEADER_SIZE\\)"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_atomics.cj",
+      "symbols": [
+        "wasmAtomicLoadU32",
+        "wasmAtomicStoreU32",
+        "wasmAtomicCasU32",
+        "wasmAtomicFetchAddU32",
+        "wasmAtomicLoadU64",
+        "wasmAtomicStoreU64",
+        "wasmAtomicCasU64",
+        "cjw_selfhost_memory_size",
+        "cjw_selfhost_memory_grow",
+        "initSelfhostDiagnostics",
+        "cjw_selfhost_prepare",
+        "cjw_selfhost_env",
+        "cjw_selfhost_alloc_redzone",
+        "cjw_selfhost_gc_hook",
+        "CjwFinalizerRootFrame",
+        "cjw_selfhost_invoke_finalizer"
+      ],
+      "patterns": [
+        "if \\(pages >= 0x8000u32\\)"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_roots.cj",
+      "symbols": [
+        "CJW_FRAME_PREV_OFFSET",
+        "CJW_FRAME_RANGES_OFFSET",
+        "CJW_FRAME_NSLOTS_OFFSET",
+        "CJW_FRAME_SLOTS_OFFSET",
+        "markFrameWord",
+        "markChain",
+        "traceRuntimeRoots",
+        "markAllRoots",
+        "cjw_handle_acquire",
+        "cjw_handle_release",
+        "cjw_static_root_table_register",
+        "cjw_add_root",
+        "cjw_remove_root"
+      ],
+      "patterns": [
+        "let k = \\(\\(a - start\\) \\* magic\\) >> 24",
+        "if \\(prev != 0u32 && prev <= f\\)"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_gc.cj",
+      "symbols": [
+        "checkType",
+        "checkTypeSlow",
+        "markRef",
+        "markRefInChunk",
+        "visitGCTibEx",
+        "traceArray",
+        "traceObject",
+        "clearWeakRefs",
+        "selectFinalizable",
+        "drainLocked",
+        "sweepHeap",
+        "collectLocked",
+        "cjw_gc_collect",
+        "cjw_gc_verify_heap"
+      ],
+      "patterns": [
+        "g_gcMemEnd = UInt64\\(wasmMemorySizePages\\(\\)\\) \\* UInt64\\(CJW_WASM_PAGE\\)",
+        "unsafe \\{ cjw_selfhost_gc_hook\\(1i32\\) \\}"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+      "symbols": [
+        "CJ_MCC_ThrowException",
+        "CJ_MCC_WasmRethrow",
+        "CJ_MCC_GetExceptionWrapper",
+        "CJ_MCC_EndCatch",
+        "CJ_MCC_PackageInitBegin",
+        "finishPackageInit",
+        "validMetadataHeader",
+        "cjw_reactor_check_ready",
+        "cjw_reactor_leave",
+        "leaveExportThunk",
+        "CjwJspiFiber",
+        "CjwJspiSuspension",
+        "g_suspendedList",
+        "checkFiberStack",
+        "enterFiberEx",
+        "cjw_fiber_create",
+        "cjw_fiber_suspend",
+        "cjw_fiber_resume",
+        "cjw_fiber_resume_unwind",
+        "destroyFiberEx",
+        "cjw_fiber_destroy",
+        "cjw_fiber_destroy_unwind",
+        "cjw_jspi_entry",
+        "cjw_fiber_import",
+        "jspiEnterSuspend",
+        "jspiExitSuspend",
+        "cjw_jspi_call",
+        "cjw_trace_suspended"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/asm/wasm_eh_jspi.cj",
+      "symbols": [
+        "__stack_pointer",
+        "__cpp_exception",
+        "cjw_wasm_throw",
+        "cjw_wasm_sp",
+        "cjw_call_catching",
+        "cjw_call_with_cleanup",
+        "cjw_jspi_entry",
+        "cjw_fiber_import",
+        "cjw_fiber_create",
+        "cjw_fiber_suspend",
+        "cjw_fiber_resume",
+        "cjw_fiber_resume_unwind",
+        "cjw_fiber_destroy",
+        "cjw_fiber_destroy_unwind"
+      ],
+      "patterns": [
+        "global\\.get __stack_pointer",
+        "global\\.set __stack_pointer",
+        "call cjw_fiber_resume_unwind",
+        "call cjw_fiber_destroy_unwind"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_threads.cj",
+      "symbols": [
+        "CjwExecContext",
+        "WORKER_ROOT",
+        "WORKER_CONTEXT",
+        "WORKER_HEAP_DEPTH",
+        "WORKER_EXCLUSIVE_DEPTH",
+        "WORKER_CATCH_DEPTH",
+        "WASM_THREADS",
+        "g_registryLock",
+        "g_heapLock",
+        "g_stopping",
+        "lockRegistry",
+        "unlockRegistry",
+        "attachContext",
+        "cjw_park_activity",
+        "cjw_restore_activity",
+        "cjw_switch_context",
+        "cjw_enter_host",
+        "cjw_leave_host",
+        "cjw_safepoint",
+        "cjw_heap_lock",
+        "cjw_heap_unlock",
+        "cjw_world_stop",
+        "cjw_world_resume",
+        "cjw_trace_contexts",
+        "cjw_thread_detach",
+        "defaultAtomicWait32",
+        "defaultAtomicNotify",
+        "cjw_wait_word",
+        "cjw_notify_word",
+        "CJ_MCC_MutexTryLock",
+        "CJ_MCC_MutexLock",
+        "CJ_MCC_MutexUnlock",
+        "awaitSignalWord",
+        "monitorNotifyImpl",
+        "reenterMonitor",
+        "monitorWaitImpl",
+        "leaveMonitorThunk",
+        "runTask",
+        "finishTaskThunk",
+        "spawnTask"
+      ],
+      "patterns": [
+        "let timeout = if \\(ns < 0i64 \\|\\| ns == 0x7FFFFFFFFFFFFFFFi64\\) \\{ -1i64 \\} else \\{ ns \\}",
+        "let _ = wasmAtomicFetchAddU32\\(ptr \\+ MTX_SEQ_OFF, 1u32\\)"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/asm/wasm_worker.cj",
+      "symbols": [
+        "cjw_memory_max_pages",
+        "__tls_base",
+        "cjw_worker_base",
+        "cjw_default_spawn",
+        "cjw_default_atomic_wait32",
+        "cjw_default_atomic_notify",
+        "__cj_root_top"
+      ],
+      "patterns": [
+        "global\\.get __tls_base",
+        "memory\\.atomic\\.wait32 0",
+        "memory\\.atomic\\.notify 0",
+        "\\.section \\.tbss\\.cjw_worker"
+      ]
+    },
+    {
+      "model": "RtWasmJspiMem",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_wasip3.cj",
+      "symbols": [
+        "cjw_wasip3_wait_word",
+        "cjw_wasip3_run_fiber",
+        "p3LeaveFiberThunk",
+        "cabi_realloc"
+      ],
+      "patterns": [
+        "let allocSize = \\(newSize \\+ unit - 1u32\\) & \\(!\\(unit - 1u32\\)\\)"
+      ]
+    }
+  ]
+}

@@ -350,7 +350,7 @@ def is_dead(arms, op, strat, never, rune):
     if "!= 3u64" in rule:
         return strat != 3 and not ("TYPE_RUNE" in rule and rune)
     if "NEVER_OVERFLOW" in rule:
-        return never or ("WRAPPING" in rule and strat in (2, 4))
+        return (never or ("WRAPPING" in rule and strat in (2, 4))) and not ("TYPE_RUNE" in rule and rune)
     if "ALLOCATE" in rule:
         return True
     raise ValueError(f"unrecognised rule for {op}: {rule}")

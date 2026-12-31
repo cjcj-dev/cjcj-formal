@@ -1,0 +1,55 @@
+[PASS] 22 source files, 237 symbols under /root/cj_build/wt_010_stdlib
+[PASS] 58905 integer spellings, all 8-bit values, separators, prefixes, packed lanes and layout
+[FIND] stdlib/libs/std/convert/base.cj:234 Rune '\u{}' has no hex digits but the empty fold returns U+0000.
+[PASS] Bool spellings, Rune escapes, scalar boundaries and UTF-8 padding
+[PASS] 651 pow5 pairs, 3167 Float64 fast conversions, Float32 midpoint and fixed rounding
+[FIND] stdlib/libs/std/convert/parsable.cj:1839 Float16.parse('NaN') maps unordered comparisons to negative infinity.
+[FIND] stdlib/libs/std/convert/parsable.cj:1834 65505 overflows prematurely to +Inf under nearest-even binary16 semantics (expected 65504).
+[FIND] stdlib/libs/std/convert/parsable.cj:1815 1.00048828125000001 rounds twice to 1 via binary64, direct nearest binary16 is 1.0009765625.
+[FIND] stdlib/libs/std/reflect/utils.cj:52 parseParameterTypes treats the arrow in (Int64)->Bool,Int64 as a closing angle and rejects the list.
+[FIND] stdlib/libs/std/reflect/utils.cj:43 parseParameterTypes skips the final ')' in Int64) and forwards an unbalanced name to TypeInfo.get.
+[FIND] stdlib/libs/std/reflect/type_info_cjnative.cj:97 parseGenericString closes Array<(Int64)->Bool> at the arrow and extracts '(Int64)-'.
+[FIND] stdlib/libs/std/reflect/type_info_cjnative.cj:691 superInterfaces filters self but appends Any back for Any, creating a self-edge.
+[PASS] 8192 modifier masks, overload lookup, signature indexing, parameter splitting
+[PASS] GC forwarding, processor fallback/profiling, memory result codes and path boundaries
+[FIND] stdlib/libs/std/sync/timer.cj:356 Skip with last=0, interval=10 and two clock samples at 30 requests two immediate catch-ups.
+[FIND] stdlib/libs/std/sync/timer.cj:394 repeatDuring admits 8+2 at cutoff 10, then reload at 9 sets endTime=11 past the cutoff.
+[FIND] stdlib/libs/std/sync/timer.cj:57 init halves an overflowing delay, allowing an early deadline (scaled maximum 100, now 10, delay 100 gives 60).
+[FIND] stdlib/libs/std/sync/timer.cj:236 reload halves an overflowing delay, allowing an early deadline (scaled maximum 100, now 10, delay 100 gives 60).
+[FIND] stdlib/libs/std/sync/timer.cj:427 getScheduler negates Int64.Min before taking modulo 64, exceeding Int64.Max at ID wrap.
+[FIND] stdlib/libs/std/sync/timer.cj:523 cleaning only the heap drops credits for 11 cancelled queued timers, later polls leave cancelCount=-11.
+[PASS] 6561 four-way heap traces, Delay/Skip/Burst and cutoff boundary checks
+[BFS] Parse: 331 distinct, 331 generated
+[NEG] BFS fault 1 caught in 2 steps: Parse(base=3, limit=3, word='11', acc=4, sep=False, bad=False)
+[BFS] Reflect: 990 distinct, 990 generated
+[NEG] BFS fault 2 caught in 2 steps: Reflect(member='instance', abstract=False, missing=False, owner=True, arity=0, argc=1, compatible=True, pc='invoke')
+[BFS] Timer: 400 distinct, 681 generated
+[NEG] BFS fault 3 caught in 4 steps: Timer(count=1, pc='task', now=1, due=1, runs=1, enabled=False, frozen=0, cancels=1)
+[NEG] BFS fault 4 caught in 4 steps: Timer(count=1, pc='reload', now=1, due=1, runs=1, enabled=True, frozen=-1, cancels=0)
+[BFS] Memory: 12 distinct, 12 generated
+[NEG] BFS fault 5 caught in 1 steps: Memory(ret=-2, result='unknown')
+[BFS] Float: 40 distinct, 40 generated
+[NEG] BFS fault 6 caught in 1 steps: Float(length=20, nonzero=False, zero_low=True, negative=False, route='+zero')
+[BFS] Rune: 14 distinct, 14 generated
+[NEG] BFS fault 7 caught in 1 steps: Rune(code=55296, pc='scalar')
+[BFS] Profile: 10 distinct, 10 generated
+[NEG] BFS fault 8 caught in 2 steps: Profile(opened=True, success=False, pc='error', closed=False)
+[BFS] Publication: 10 distinct, 13 generated
+[NEG] BFS fault 9 caught in 4 steps: Publication(slot=1, readers=(1, 2))
+[BFS] Group: 40 distinct, 81 generated
+[NEG] BFS fault 10 caught in 2 steps: Group(launched=1, cancelled=True, requested=0, completed=0, consumed=0, unconsumed=1)
+[SMT] alphabet: 8 UNSAT
+[SMT] integers: 594 UNSAT
+[SMT] reflection: 9 UNSAT
+[SMT] timers: 10 UNSAT
+[PASS] Z3 5.5.0 timeout=15000 ms, 621 proofs, 9 SAT controls/witnesses, 8 integer types x radices 2..36
+[PASS] TLC matches BFS: 1797 distinct, 2078 generated
+[NEG] TLC fault 1 violated Safety
+[NEG] TLC fault 2 violated Safety
+[NEG] TLC fault 3 violated Safety
+[NEG] TLC fault 4 violated Safety
+[NEG] TLC fault 5 violated Safety
+[NEG] TLC fault 6 violated Safety
+[NEG] TLC fault 7 violated Safety
+[NEG] TLC fault 8 violated Safety
+[PASS] suite complete in 6.50s, 14 non-blocking findings

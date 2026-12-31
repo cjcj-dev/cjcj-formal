@@ -3,73 +3,288 @@
   "anchors": [
     {
       "file": "stdlib/libs/std/database/sql/pooled_datasource.cj",
-      "symbols": ["PooledDatasource", "connect", "isClosed", "close", "isclosed", "maxSize", "maxIdleSize", "maxLifeTime", "idleTimeout", "keepaliveTime", "connectionTimeout", "DEFAULT_MAX_IDLE_CONNS", "DEFAULT_MAX_CONNS"],
-      "patterns": ["DEFAULT_MAX_IDLE_CONNS = 0i32", "pool[.]acquire[(]_connTimeout[)]", "case Some[(]entry[)] => return ProxyConnection", "pool[.]close[(][)]\\s+datasource[.]close[(][)]"]
+      "symbols": [
+        "PooledDatasource",
+        "connect",
+        "isClosed",
+        "close",
+        "isclosed",
+        "maxSize",
+        "maxIdleSize",
+        "maxLifeTime",
+        "idleTimeout",
+        "keepaliveTime",
+        "connectionTimeout",
+        "DEFAULT_MAX_IDLE_CONNS",
+        "DEFAULT_MAX_CONNS"
+      ],
+      "patterns": [
+        "DEFAULT_MAX_IDLE_CONNS = 0i32",
+        "pool[.]acquire[(]_connTimeout[)]",
+        "case Some[(]entry[)] => return ProxyConnection",
+        "pool[.]close[(][)]\\s+datasource[.]close[(][)]"
+      ]
     },
     {
       "file": "stdlib/libs/std/database/sql/resource_pool.cj",
-      "symbols": ["ResourcePool", "mux", "entryCount", "idleEntry", "liveEntries", "acquire", "createEntry", "getIdleEntry", "release", "discard", "removeLiveEntryLocked", "close", "checkLife", "checkMaxLifeTime", "checkIdleTimeout", "appendLegalIdleEntry", "backgroundCheckIdleLife"],
-      "patterns": ["idleEntry[.]size == 0 && entryCount < options[.]maxSize", "entryCount\\+\\+", "entryCount--", "idleEntry[.]tryAdd[(]entry[)]", "Int32[(]list.size[)] >= options.maxIdleSize", "options.maxIdleSize = Int32.Max", "idle > options.idleTimeout", "isclosed.compareAndSwap[(]false, true[)]", "idleEntry.tryRemove[(][)]", "newValue > options.maxSize", "idleEntry = newIdleEntry", "newIdleEntry.tryAdd[(]e[)]", "idleEntry.remove[(]timeout[)]"]
+      "symbols": [
+        "ResourcePool",
+        "mux",
+        "entryCount",
+        "idleEntry",
+        "liveEntries",
+        "acquire",
+        "createEntry",
+        "getIdleEntry",
+        "release",
+        "discard",
+        "removeLiveEntryLocked",
+        "close",
+        "checkLife",
+        "checkMaxLifeTime",
+        "checkIdleTimeout",
+        "appendLegalIdleEntry",
+        "backgroundCheckIdleLife"
+      ],
+      "patterns": [
+        "idleEntry[.]size == 0 && entryCount < options[.]maxSize",
+        "entryCount\\+\\+",
+        "entryCount--",
+        "idleEntry[.]tryAdd[(]entry[)]",
+        "options.maxIdleSize = Int32.Max",
+        "idle > options.idleTimeout",
+        "isclosed.compareAndSwap[(]false, true[)]",
+        "idleEntry.tryRemove[(][)]",
+        "idleEntry.remove[(]timeout[)]"
+      ]
     },
     {
       "file": "stdlib/libs/std/database/sql/pool_option.cj",
-      "symbols": ["Options", "maxSize", "maxIdleSize", "constructor", "destructor"],
-      "patterns": ["this.maxIdleSize = maxIdleSize"]
+      "symbols": [
+        "Options",
+        "maxSize",
+        "maxIdleSize",
+        "constructor",
+        "destructor"
+      ],
+      "patterns": [
+        "this.maxIdleSize = maxIdleSize"
+      ]
     },
     {
       "file": "stdlib/libs/std/database/sql/pool.cj",
-      "symbols": ["Pool", "Entry", "isValid", "isIdle", "discarded", "creationTime", "lastAccessed", "release", "idleDuration"],
-      "patterns": ["return now - this.lastAccessed"]
+      "symbols": [
+        "Pool",
+        "Entry",
+        "isValid",
+        "isIdle",
+        "discarded",
+        "creationTime",
+        "lastAccessed",
+        "release",
+        "idleDuration"
+      ],
+      "patterns": [
+        "return now - this.lastAccessed"
+      ]
     },
     {
       "file": "stdlib/libs/std/database/sql/proxy_conn.cj",
-      "symbols": ["ProxyConnection", "isReleased", "close", "createTransaction", "poolEntry"],
-      "patterns": ["isReleased.compareAndSwap[(]false, true[)]", "poolEntry.release[(][)]", "return delegate.createTransaction[(][)]"]
+      "symbols": [
+        "ProxyConnection",
+        "isReleased",
+        "close",
+        "createTransaction",
+        "poolEntry"
+      ],
+      "patterns": [
+        "isReleased.compareAndSwap[(]false, true[)]",
+        "poolEntry.release[(][)]",
+        "return delegate.createTransaction[(][)]"
+      ]
     },
     {
       "file": "stdlib/libs/std/database/sql/transaction.cj",
-      "symbols": ["Transaction", "begin", "commit", "rollback", "save", "release"],
-      "patterns": ["public interface Transaction", "func rollback[(][)]: Unit", "func rollback[(]savePointName: String[)]"]
+      "symbols": [
+        "Transaction",
+        "begin",
+        "commit",
+        "rollback",
+        "save",
+        "release"
+      ],
+      "patterns": [
+        "public interface Transaction",
+        "func rollback[(][)]: Unit",
+        "func rollback[(]savePointName: String[)]"
+      ]
     },
     {
       "file": "stdlib/libs/std/argopt/arg_opt.cj",
-      "symbols": ["ArgOpt", "ParserHelper", "argsParser", "checkShortStr", "doLongParser", "doShortParser", "parseArguments", "ArgumentSpec", "ArgumentMode", "ArgParser", "ParseState", "addSpec", "checkDuplicateShortOption", "checkDuplicateLongOption", "optionKey", "parseOption", "parseLongOption", "parseShortOption", "generateNoValueSpecForShortOption", "parseNoValueForShortOption", "addOptionAndExecuteAction", "executeCallbacks", "NoValue", "OptionalValue", "RequiredValue"],
-      "patterns": ["s.size == 1 && _shortOptionSpecs.contains", "!set.contains[(]c[)] && !_options.contains[(]spec.optionKey[)]", "runeArray.size - 1 == noValueSpecs.size", "let cur = runeArray\\[0\\]", "longOptionOnly: true", "case ParseState.End => _nonOptions.add", "next \\?\\? throw ArgumentParseException"]
+      "symbols": [
+        "ArgOpt",
+        "ParserHelper",
+        "argsParser",
+        "checkShortStr",
+        "doLongParser",
+        "doShortParser",
+        "parseArguments",
+        "ArgumentSpec",
+        "ArgumentMode",
+        "ArgParser",
+        "ParseState",
+        "addSpec",
+        "checkDuplicateShortOption",
+        "checkDuplicateLongOption",
+        "optionKey",
+        "parseOption",
+        "parseLongOption",
+        "parseShortOption",
+        "generateNoValueSpecForShortOption",
+        "parseNoValueForShortOption",
+        "addOptionAndExecuteAction",
+        "executeCallbacks",
+        "NoValue",
+        "OptionalValue",
+        "RequiredValue"
+      ],
+      "patterns": [
+        "s.size == 1 && _shortOptionSpecs.contains",
+        "runeArray.size - 1 == noValueSpecs.size",
+        "longOptionOnly: true",
+        "case ParseState.End => _nonOptions.add",
+        "next \\?\\? throw ArgumentParseException"
+      ]
     },
     {
       "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
-      "symbols": ["LinkedBlockingQueue", "tryAdd", "remove", "waitForData", "capacity"],
-      "patterns": ["while [(]count.load[(][)] == 0[)]", "if [(]count.load[(][)] == capacity[)]"]
+      "symbols": [
+        "LinkedBlockingQueue",
+        "tryAdd",
+        "remove",
+        "waitForData",
+        "capacity"
+      ],
+      "patterns": [
+        "while [(]count.load[(][)] == 0[)]",
+        "if [(]count.load[(][)] == capacity[)]"
+      ]
     },
     {
       "file": "stdlib/libs/std/core/string.cj",
-      "symbols": ["String", "size", "split", "splitOfByte"],
-      "patterns": ["Int64[(]length[)]", "size == 0 \\|\\| maxSplits == 0"]
+      "symbols": [
+        "String",
+        "size",
+        "split",
+        "splitOfByte"
+      ],
+      "patterns": [
+        "Int64[(]length[)]",
+        "size == 0 \\|\\| maxSplits == 0"
+      ]
     },
     {
       "file": "stdlib/libs/std/unittest/filtration.cj",
-      "symbols": ["FilterOption", "fromString", "FilterOptionTestFilter", "dynamicFullMatch", "TagsTestFilter", "containsCount", "CompositeTestFilter", "BenchTestFilter", "WorkerTestFilter", "registerRegularTestClass", "registerParallelTestClass", "registerRegularTestCase", "registerParallelTestCase", "acquireEntityIdx", "acquireTestCaseIdx", "entityBelongsToCurrentWorker", "caseIsSkipped", "shouldSkipTestClass", "shouldSkipTestCase"],
-      "patterns": ["includeFilters.add[(]FilterOption.ACCEPTING[)]", "dp\\[i - 1\\] \\|\\| [(]row >= 1 && dp\\[i - n\\][)]", "entityIdx % nWorkers == workerId", "caseIdx < nCasesSkip"]
+      "symbols": [
+        "FilterOption",
+        "fromString",
+        "FilterOptionTestFilter",
+        "dynamicFullMatch",
+        "TagsTestFilter",
+        "containsCount",
+        "CompositeTestFilter",
+        "BenchTestFilter",
+        "WorkerTestFilter",
+        "registerRegularTestClass",
+        "registerParallelTestClass",
+        "registerRegularTestCase",
+        "registerParallelTestCase",
+        "acquireEntityIdx",
+        "acquireTestCaseIdx",
+        "entityBelongsToCurrentWorker",
+        "caseIsSkipped",
+        "shouldSkipTestClass",
+        "shouldSkipTestCase"
+      ],
+      "patterns": [
+        "includeFilters.add[(]FilterOption.ACCEPTING[)]",
+        "dp\\[i - 1\\] \\|\\| [(]row >= 1 && dp\\[i - n\\][)]",
+        "entityIdx % nWorkers == workerId",
+        "caseIdx < nCasesSkip"
+      ]
     },
     {
       "file": "stdlib/libs/std/unittest/suite_executor.cj",
-      "symbols": ["TestSuiteExecutor", "execute", "shallNotRunLifecycle", "allSkipped", "tryRun", "runSkip", "runNoRun", "runSingleCase", "runBeforeAll", "runAfterAll", "runBeforeEach", "runAfterEach", "runLifecycleStep", "allCasesToBeExecuted"],
-      "patterns": ["testCases.isEmpty[(][)] \\|\\| allSkipped[(]testCases[)]", "filterService.userFilter.shouldSkipTestCase", "!beforeAllResult.hasFailures", "!beforeEachResult.hasFailures", "!result.hasFailures[(][)] && afterEachResult.hasFailures"]
+      "symbols": [
+        "TestSuiteExecutor",
+        "execute",
+        "shallNotRunLifecycle",
+        "allSkipped",
+        "tryRun",
+        "runSkip",
+        "runNoRun",
+        "runSingleCase",
+        "runBeforeAll",
+        "runAfterAll",
+        "runBeforeEach",
+        "runAfterEach",
+        "runLifecycleStep",
+        "allCasesToBeExecuted"
+      ],
+      "patterns": [
+        "testCases.isEmpty[(][)] \\|\\| allSkipped[(]testCases[)]",
+        "filterService.userFilter.shouldSkipTestCase",
+        "!beforeAllResult.hasFailures",
+        "!beforeEachResult.hasFailures",
+        "!result.hasFailures[(][)] && afterEachResult.hasFailures"
+      ]
     },
     {
       "file": "stdlib/libs/std/unittest/parallel.cj",
-      "symbols": ["ParallelInfo", "Parallel", "NoParallel", "nWorkers", "crop", "MAX_N_PROCESSES"],
-      "patterns": ["case NoParallel => 1", "case Parallel[(]n[)] => n"]
+      "symbols": [
+        "ParallelInfo",
+        "Parallel",
+        "NoParallel",
+        "nWorkers",
+        "crop",
+        "MAX_N_PROCESSES"
+      ],
+      "patterns": [
+        "case NoParallel => 1",
+        "case Parallel[(]n[)] => n"
+      ]
     },
     {
       "file": "stdlib/libs/std/unittest/framework.cj",
-      "symbols": ["Framework", "onLifecycleStart", "onTestCaseStarted", "onFinished"],
-      "patterns": ["let header = LifecycleExecutionResultHeader", "let header = TestCaseExecutionResultHeader"]
+      "symbols": [
+        "Framework",
+        "onLifecycleStart",
+        "onTestCaseStarted",
+        "onFinished"
+      ],
+      "patterns": [
+        "let header = LifecycleExecutionResultHeader",
+        "let header = TestCaseExecutionResultHeader"
+      ]
     },
     {
       "file": "stdlib/libs/std/unittest/execution.cj",
-      "symbols": ["executeSmart", "initWorkersMain", "executeMain", "executeWorker", "registerTestSuites", "WorkerProcess", "executeRestarting", "commitCrashResult", "isCase"],
-      "patterns": ["mapParallelOrdered[(]ctx.nWorkers[)]", "for [(]suite in suitesToBeExecuted[)]", "currentTestIdx \\+= nSkipPassed \\+ nSkipCrashed"]
+      "symbols": [
+        "executeSmart",
+        "initWorkersMain",
+        "executeMain",
+        "executeWorker",
+        "registerTestSuites",
+        "WorkerProcess",
+        "executeRestarting",
+        "commitCrashResult",
+        "isCase"
+      ],
+      "patterns": [
+        "mapParallelOrdered[(]ctx.nWorkers[)]",
+        "for [(]suite in suitesToBeExecuted[)]",
+        "currentTestIdx \\+= nSkipPassed \\+ nSkipCrashed"
+      ]
     }
   ]
 }

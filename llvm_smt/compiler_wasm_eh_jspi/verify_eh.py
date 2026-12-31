@@ -6,7 +6,7 @@ from z3 import And, BitVec, BitVecVal
 
 ASM = "packages/rt_wasm/asm/wasm_eh_jspi.cj"
 SIG = {"cjw_fiber_create": (1, 1), "cjw_fiber_destroy": (2, 0), "cjw_fiber_destroy_unwind": (2, 0),
-       "cjw_fiber_suspend": (2, 1), "cjw_fiber_resume": (2, 0), "cjw_fiber_resume_unwind": (2, 0)}
+       "cjw_fiber_suspend": (2, 1), "cjw_fiber_resume": (2, 0), "cjw_fiber_resume_unwind": (3, 0)}
 HOST_SP = z3.Function("fiber_hostSP", z3.BitVecSort(32), z3.BitVecSort(32))
 
 
@@ -271,7 +271,7 @@ SPECS = [
      [("cjw_fiber_suspend", [A[0], SP], SP), ("indirect", [A[2], A[1]], HOST), ("cjw_fiber_resume", [A[0], R0], SP)]),
     ("cjw_fiber_import", ["throw"], "throw", [], SP, "exn0",
      [("cjw_fiber_suspend", [A[0], SP], SP), ("indirect", [A[2], A[1]], HOST),
-      ("cjw_fiber_resume_unwind", [A[0], HOST], SP)]),
+      ("cjw_fiber_resume_unwind", [A[0], T0, HOST], SP)]),
 ]
 
 

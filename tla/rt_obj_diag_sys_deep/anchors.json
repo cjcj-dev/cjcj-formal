@@ -1,0 +1,457 @@
+{
+  "suite": "tla/rt_obj_diag_sys_deep",
+  "anchors": [
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/object_header.cj",
+      "symbols": [
+        "StateWord",
+        "ObjectState",
+        "encodeWithState",
+        "isValidTypeInfoAddress",
+        "typeInfoAddr",
+        "typeInfoLow32",
+        "typeInfoHigh16",
+        "stateBits",
+        "withTypeInfoAddr",
+        "initObjectHeaderRelease",
+        "loadStateWordAcquire",
+        "setObjectInvisibleRelease",
+        "ArrayHeader",
+        "WasmObjectHeader",
+        "calculateArrayByteSize",
+        "OBJECT_HEADER_SIZE",
+        "ARRAY_HEADER_SIZE",
+        "MAX_MANAGED_ARRAY_BYTES",
+        "TYPE_KIND_RAWARRAY",
+        "TypeInfoRaw",
+        "Wasm32TypeInfoRaw",
+        "typeInfoPublishSuperBeforeUuid",
+        "typeInfoPublishUuidRelease",
+        "typeInfoGetUuidAcquire",
+        "typeInfoIsSuperReady",
+        "typeInfoGetSuperAcquire",
+        "typeInfoIsClassSubTypeFast"
+      ],
+      "patterns": [
+        "typeInfoAddr\\s+\\&\\s+STATE_WORD_ADDR48_MASK",
+        "\\(UInt64\\(stateBits\\)\\s+\\&\\s+STATE_WORD_STATE_MASK\\)\\s+<<\\s+48",
+        "return\\s+\\(high\\s+<<\\s+32\\)\\s+\\|\\s+low",
+        "\\(maxArrayBytes\\s+\\-\\s+headerBytes\\)\\s+/\\s+eb",
+        "if\\s+\\(count\\s+>=\\s+maxLength\\)",
+        "return\\s+count\\s+\\*\\s+eb\\s+\\+\\s+headerBytes",
+        "__atomic_store_8\\(superSlotPtr,\\s+UInt64\\(superTi\\.toUIntNative\\(\\)\\),\\s+RT_ATOMIC_RELEASE\\)",
+        "__atomic_store_4\\(uuidPtr,\\s+uuid,\\s+RT_ATOMIC_RELEASE\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/stackmap.cj",
+      "symbols": [
+        "rtStackMapDecodeLineNum",
+        "STACKMAP_MAX_ROW_BITS",
+        "STACKMAP_PC_OFF_BITS",
+        "findRow"
+      ],
+      "patterns": [
+        "let\\s+mid\\s+=\\s+left\\s+\\+\\s+\\(\\(right\\s+\\-\\s+left\\)\\s+>>\\s+1\\)",
+        "if\\s+\\(mid\\s+==\\s+0u32\\)",
+        "lineNumIdx\\s+>\\s+lineRecs"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_entrypoints.cj",
+      "symbols": [
+        "rtApiAlignUp8",
+        "rtApiAllocRawZeroed",
+        "rtApiNewObject",
+        "rtApiNewArray",
+        "rtApiNewArrayDefault"
+      ],
+      "patterns": [
+        "if\\s+\\(n\\s+>\\s+0xFFFF_FFFF_FFFF_FFFFu64\\s+\\-\\s+add\\)",
+        "calculateArrayByteSize\\(nElems,\\s+elemBytes,\\s+MAX_MANAGED_ARRAY_BYTES\\)",
+        "rawWriteU64\\(arrAddr\\s+\\+\\s+UInt64\\(ARRAY_LENGTH_OFFSET\\),\\s+UInt64\\(nElems\\)\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_granule_map.cj",
+      "symbols": [
+        "Z_PAGE_SIZE_SMALL",
+        "Z_PAGE_SIZE_SMALL_SHIFT",
+        "Z_GRANULE_SIZE_SHIFT"
+      ],
+      "patterns": [
+        "Z_GRANULE_SIZE_SHIFT:\\s+UInt64\\s+=\\s+21u64"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_heap.cj",
+      "symbols": [
+        "zAlign"
+      ],
+      "patterns": [
+        "\\(value\\s+\\+\\s+align\\s+\\-\\s+1u64\\)\\s+\\&\\s+\\(!\\(align\\s+\\-\\s+1u64\\)\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_alloc.cj",
+      "symbols": [
+        "zMccNewObject",
+        "zCalcArrayBytes",
+        "zMulCheckedU64",
+        "zMccNewArray8",
+        "zAllocArrayWithWidth"
+      ],
+      "patterns": [
+        "if\\s+\\(prod\\s+<\\s+lo\\s+\\|\\|\\s+prod\\s+>\\s+limit\\)",
+        "MAX_MANAGED_ARRAY_BYTES\\s+\\-\\s+hdr\\s+\\-\\s+8u64",
+        "return\\s+zAlign\\(hdr\\s+\\+\\s+payload,\\s+8u64\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+      "symbols": [
+        "zMccStringDedupCanonical",
+        "zFnv1aBytes",
+        "zBytesEqual",
+        "ZRT_DEDUP_CAP",
+        "ZRT_DEDUP_MASK",
+        "ZRT_DEDUP_ENTRY_BYTES"
+      ],
+      "patterns": [
+        "elemSize\\s+!=\\s+1u64",
+        "zLd\\(candidate\\s+\\+\\s+8u64\\)",
+        "candidate\\s+\\+\\s+UInt64\\(ARRAY_HEADER_SIZE\\)",
+        "while\\s+\\(i\\s+\\+\\s+8u64\\s+<=\\s+len\\)",
+        "\\(hash\\s+\\+\\s+probe\\)\\s+\\&\\s+ZRT_DEDUP_MASK"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_diag/src/diag.cj",
+      "symbols": [
+        "diagBuffer",
+        "diagSampleBuffer",
+        "diagWrite",
+        "diagWriteHeader",
+        "diagWriteU64",
+        "diagDumpHeap",
+        "diagStartCpuProfiling",
+        "diagRecordCpuSample",
+        "diagGetCpuSampleCount",
+        "diagStopCpuProfiling",
+        "diagIsCpuProfiling",
+        "DIAG_MAX_CPU_SAMPLES",
+        "DIAG_SAMPLE_TAG_OFFSET",
+        "DIAG_SAMPLE_BUF_BYTES",
+        "g_diagSessionWord",
+        "g_diagSampleCountWord",
+        "g_diagActiveSamplersWord"
+      ],
+      "patterns": [
+        "written\\s+==\\s+0u64\\s+\\|\\|\\s+written\\s+>\\s+remaining",
+        "cursor\\s+=\\s+cursor\\s+\\+\\s+written",
+        "remaining\\s+=\\s+remaining\\s+\\-\\s+written",
+        "DIAG_MAX_CPU_SAMPLES\\s+\\*\\s+DIAG_SAMPLE_ENTRY_BYTES",
+        "DIAG_SAMPLE_TAG_OFFSET\\s+\\+\\s+DIAG_MAX_CPU_SAMPLES\\s+\\*\\s+8u64",
+        "idx\\s+>=\\s+DIAG_MAX_CPU_SAMPLES",
+        "atomicStoreU64\\(tagPtr,\\s+sess,\\s+MEMORY_ORDER_RELEASE\\)",
+        "if\\s+\\(raw\\s+>\\s+DIAG_MAX_CPU_SAMPLES\\)\\s+\\{\\s+DIAG_MAX_CPU_SAMPLES\\s+\\}\\s+else\\s+\\{\\s+raw\\s+\\}",
+        "while\\s+\\(atomicLoadU64\\(activePtr,\\s+MEMORY_ORDER_ACQUIRE\\)\\s+!=\\s+0u64\\)",
+        "committedMask:\\s+VArray<UInt64,\\s+\\$16>",
+        "committedMask\\[Int64\\(i\\s+>>\\s+6u64\\)\\]",
+        "1u64\\s+<<\\s+\\(i\\s+\\&\\s+63u64\\)",
+        "while\\s+\\(i\\s+<\\s+rawCount\\)",
+        "diagWrite\\(fd,\\s+hdrAddr,\\s+24u64\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/exception_state.cj",
+      "symbols": [
+        "EH_MAX_TRACE_FRAMES",
+        "EH_SLOT_OFF_TRACE_PCS",
+        "EH_SAVED_CONTEXT",
+        "EH_SLOT_BYTES"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/stack_unwind.cj",
+      "symbols": [
+        "unwindCapturePcs",
+        "unwindDecodePc",
+        "ehDecodeLineNumber",
+        "UNWIND_MAX_RAW_STEPS",
+        "UNWIND_MAX_FRAME_STRIDE"
+      ],
+      "patterns": [
+        "count\\s+<\\s+maxFrames\\s+\\&\\&\\s+steps\\s+<\\s+UNWIND_MAX_RAW_STEPS",
+        "retPc\\s+\\-\\s+1u64",
+        "nextFp\\s+<=\\s+fp\\s+\\|\\|\\s+\\(nextFp\\s+\\-\\s+fp\\)\\s+>\\s+UNWIND_MAX_FRAME_STRIDE"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/eh_api.cj",
+      "symbols": [
+        "ehMccFillInStackTraceRaw",
+        "ehMccDecodeStackTraceRaw",
+        "ehCopyCStr",
+        "ehFindCStrLen",
+        "ehSplitClassAndMethod"
+      ],
+      "patterns": [
+        "maxFrames\\s+>\\s+EH_MAX_TRACE_FRAMES",
+        "pcsBuf:\\s+VArray<UInt64,\\s+\\$64>",
+        "outTriplesAddr\\s+\\+\\s+UInt64\\(i\\)\\s+\\*\\s+24u64",
+        "UInt64\\(dstCap\\s+\\-\\s+1\\)",
+        "rawWriteU8\\(dst\\s+\\+\\s+n,\\s+0u8\\)",
+        "ehFindCStrLen\\(nameAddr,\\s+1023u64\\)",
+        "ehFindCStrLen\\(fileAddr,\\s+255u64\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/func_desc.cj",
+      "symbols": [
+        "appendDictSegment",
+        "strPoolDecode",
+        "funcDescDecodeString",
+        "FD_DECODE_MALFORMED_ULEB",
+        "FD_DECODE_TRUNCATED"
+      ],
+      "patterns": [
+        "if\\s+\\(pos\\s+<\\s+cap\\s+\\-\\s+1\\)\\s+\\{\\s+pos\\s+\\}\\s+else\\s+\\{\\s+cap\\s+\\-\\s+1\\s+\\}",
+        "out\\.write\\(term,\\s+0u8\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/syscall_linux.cj",
+      "symbols": [
+        "SysResult",
+        "isErr",
+        "isOk",
+        "errno",
+        "valU64",
+        "sysSyscall2",
+        "sysSyscall3",
+        "sysSyscall6",
+        "SYS_NR_KILL",
+        "SYS_NR_TGKILL",
+        "SYS_NR_RT_SIGPROCMASK",
+        "SYS_NR_RT_SIGACTION",
+        "SYS_NR_MMAP",
+        "SYS_NR_CLOCK_GETTIME"
+      ],
+      "patterns": [
+        "raw\\s+<\\s+0\\s+\\&\\&\\s+raw\\s+>=\\s+\\-4095",
+        "asmSyscall6\\(nr,\\s+a0,\\s+a1,\\s+a2,\\s+a3,\\s+a4,\\s+a5\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/futex.cj",
+      "symbols": [
+        "KernelTimespec",
+        "fromNanos",
+        "osAddrWait32",
+        "osAddrWaitTimed32",
+        "sysFutexWaitRelNanos"
+      ],
+      "patterns": [
+        "Int64\\(nanos\\s+/\\s+1000000000u64\\)",
+        "Int64\\(nanos\\s+%\\s+1000000000u64\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/clock_tls.cj",
+      "symbols": [
+        "sysClockGettime",
+        "sysClockMonotonicNanos",
+        "sysNanosleep",
+        "sysKill",
+        "sysTgkill"
+      ],
+      "patterns": [
+        "sysSyscall2\\(SYS_NR_KILL,\\s+Int64\\(pid\\),\\s+Int64\\(sig\\)\\)",
+        "sysSyscall3\\(SYS_NR_TGKILL,\\s+Int64\\(tgid\\),\\s+Int64\\(tid\\),\\s+Int64\\(sig\\)\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/vmem.cj",
+      "symbols": [
+        "sysMmap",
+        "sysMunmap",
+        "sysMprotect",
+        "sysWrite",
+        "vmemReserve",
+        "vmemCommitAnon",
+        "vmemCommitReserved",
+        "vmemGuardPages",
+        "vmemRelease",
+        "SYS_DEFAULT_PAGE_SIZE",
+        "VMEM_MAP_FIXED_NOREPLACE"
+      ],
+      "patterns": [
+        "flags\\s+=\\s+flags\\s+\\|\\s+VMEM_MAP_FIXED_NOREPLACE",
+        "sysMprotect\\(addr,\\s+sizeBytes,\\s+VMEM_PROT_RW\\)",
+        "sysMprotect\\(addr,\\s+sizeBytes,\\s+VMEM_PROT_NONE\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/poller.cj",
+      "symbols": [
+        "sysPoll1",
+        "sysPrctl"
+      ],
+      "patterns": [
+        "if\\s+\\(r\\.errno\\(\\)\\s+==\\s+SYS_EINTR\\)\\s+\\{\\s+continue\\s+\\}"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/signal_live.cj",
+      "symbols": [
+        "sigSetAddBit",
+        "sigSetDelBit",
+        "sigSetIsMember",
+        "SIG_NSIG",
+        "SIGSET_BYTES"
+      ],
+      "patterns": [
+        "sig\\s+<=\\s+0i32\\s+\\|\\|\\s+sig\\s+>=\\s+SIG_NSIG",
+        "1u32\\s+<<\\s+UInt32\\(sig\\s+\\-\\s+1i32\\)",
+        "1u64\\s+<<\\s+\\(bit\\s+\\&\\s+63u64\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/platform_android_ohos.cj",
+      "symbols": [
+        "PLATFORM_IS_OHOS",
+        "PLATFORM_PAC_VA_MASK",
+        "sysMobileStripPac",
+        "sysMobileSafeMemfdCreate",
+        "vmemReserveMobileSafe",
+        "sysMobileSetVmaAnonName"
+      ],
+      "patterns": [
+        "\\(1u64\\s+<<\\s+48u64\\)\\s+\\-\\s+1u64",
+        "return\\s+ptr\\s+\\&\\s+PLATFORM_PAC_VA_MASK",
+        "if\\s+\\(got\\s+!=\\s+addrHint\\)",
+        "sysMunmap\\(got,\\s+sizeBytes\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/platform_darwin.cj",
+      "symbols": [
+        "darwinNormalizeErrno",
+        "sysDarwinErrno",
+        "sysSyscall6",
+        "sysSigaction",
+        "sysSigaltstack",
+        "sysSigprocmask",
+        "sysPthreadKill",
+        "DARWIN_SIGUSR2",
+        "darwinTranslateClockId",
+        "sysClockGettime",
+        "sysClockMonotonicNanos",
+        "sysMachAbsoluteNanos",
+        "osAddrWaitTimed32",
+        "sysMmap",
+        "sysMunmap",
+        "sysMprotect",
+        "vmemReserveTagged",
+        "vmemCommitAnon",
+        "vmemCommitReserved",
+        "vmemGuardPages",
+        "vmemRelease",
+        "sysDarwinPageSize",
+        "DARWIN_DEFAULT_PAGE_SIZE"
+      ],
+      "patterns": [
+        "DARWIN_DEFAULT_PAGE_SIZE:\\s+UInt64\\s+=\\s+16384u64",
+        "DARWIN_DEFAULT_PAGE_SIZE:\\s+UInt64\\s+=\\s+4096u64",
+        "if\\s+\\(alignedSize\\s+<\\s+sizeBytes\\)",
+        "addrHint\\s+!=\\s+0u64\\s+\\&\\&\\s+r\\.valU64\\(\\)\\s+!=\\s+addrHint",
+        "sysMunmap\\(r\\.valU64\\(\\),\\s+alignedSize\\)",
+        "if\\s+\\(nsec\\s+>=\\s+!0u64\\s+\\-\\s+secNs\\)",
+        "if\\s+\\(e\\s+>\\s+0i32\\s+\\&\\&\\s+e\\s+<=\\s+4095i32\\)"
+      ]
+    },
+    {
+      "model": "RtObjDiagSys",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/platform_windows.cj",
+      "symbols": [
+        "sysWindowsError",
+        "sysSyscall6",
+        "sysVehInstall",
+        "sysVehRemove",
+        "sysVehExtractFault",
+        "sysClockGettime",
+        "sysClockMonotonicNanos",
+        "sysNanosleep",
+        "osAddrWait32",
+        "osAddrWaitTimed32",
+        "sysMmap",
+        "sysMunmap",
+        "sysMprotect",
+        "winProtect",
+        "vmemReserve",
+        "vmemCommitReserved",
+        "vmemGuardPages",
+        "vmemRelease",
+        "winMapViewOfFileAt",
+        "winCreatePagingFileMapping",
+        "sysWinPageSize",
+        "sysWinEnumModules",
+        "sysRead",
+        "sysWrite",
+        "WIN_INFINITE",
+        "WIN_EPOCH_DELTA_100NS"
+      ],
+      "patterns": [
+        "if\\s+\\(nparams\\s+>=\\s+2u32\\)",
+        "fileOffset\\s+>>\\s+32u64",
+        "if\\s+\\(nsec\\s+>=\\s+!0u64\\s+\\-\\s+secNs\\)",
+        "if\\s+\\(nsecMs\\s+>=\\s+!0u64\\s+\\-\\s+secMs\\)",
+        "WIN_INFINITE\\s+\\-\\s+1u32",
+        "e\\s+>\\s+0i64\\s+\\&\\&\\s+e\\s+<=\\s+4095i64",
+        "let\\s+sig\\s+=\\s+if\\s+\\(nr\\s+==\\s+SYS_NR_KILL\\)\\s+\\{\\s+Int32\\(a1\\)\\s+\\}\\s+else\\s+\\{\\s+Int32\\(a2\\)\\s+\\}"
+      ]
+    }
+  ]
+}

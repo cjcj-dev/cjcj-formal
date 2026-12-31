@@ -23,10 +23,7 @@
       "repo": "cjcj",
       "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
       "symbols": [
-        "if (superClasses.contains(superClass)) {",
-        "(left.astKind == ASTKind.REF_EXPR && !target.TestAttr(Attribute.INITIALIZED))",
-        "private func CheckInitInConstructors(",
-        "if (!IsOtherInit(fd.constructorCall)) {"
+        "private func CheckInitInConstructors("
       ]
     },
     {
@@ -37,9 +34,7 @@
         "private func AccessIsVisible(",
         "public func SearchTargetDeclForProtectMember(",
         "public func IsLegalAccess(",
-        "(let None <- (target as ClassLikeDecl))) {",
-        "public func IsTargetMemberVisibleToNode(",
-        "if (IsSameFile(node, target)) {"
+        "public func IsTargetMemberVisibleToNode("
       ]
     },
     {
@@ -69,7 +64,6 @@
       "repo": "cjcj",
       "file": "packages/sema/src/TypeCheckExpr/DeclCheck.cj",
       "symbols": [
-        "if ((inheritedType as RefType).isSome() && inheritedType.GetTarget().isSome()) {",
         "TypeCheckClassLikeCheckSealedInheritance(diagValue, classDecl, inheritedType)"
       ]
     },
@@ -80,8 +74,7 @@
       "symbols": [
         "public func IsCompatibleAccessLevel(",
         "private func IsAccessible(tyValue: Ty",
-        "public func CheckNominalDeclAccessLevelValidity(",
-        "if (id.astKind == ASTKind.EXTEND_DECL) {"
+        "public func CheckNominalDeclAccessLevelValidity("
       ]
     },
     {
@@ -92,10 +85,8 @@
         "public func CheckExtendGenerics(",
         "public func CheckExtendOrphanRule(",
         "public func SetExtendExternalAttr(",
-        "if (!TypeCheckClassLikeCheckSealedInheritance(diag, decl, inheritedType)) {",
         "func CheckExtendInterfaces(",
-        "func CheckSpecializationExtendDupImstantation(",
-        "if (compareSuperInterfaceTy.HasGeneric() || compareSuperInterfaceTy.typeArgs.isEmpty()) {"
+        "func CheckSpecializationExtendDupImstantation("
       ]
     },
     {
@@ -115,8 +106,7 @@
       "repo": "cjcj",
       "file": "packages/sema/src/TypeManager.cj",
       "symbols": [
-        "public func IsExtendInheritRelation(r: ExtendDecl, l: ExtendDecl): (Bool, Bool) {",
-        "let mapping = GenerateTypeMappingByTy(r.GetTy(), l.GetTy())"
+        "public func IsExtendInheritRelation(r: ExtendDecl, l: ExtendDecl): (Bool, Bool) {"
       ]
     },
     {
@@ -136,7 +126,6 @@
         "private func IsUnsignedAddOverflow(",
         "private func IsUnsignedSubOverflow(",
         "private func IsUnsignedMulOverflow(",
-        "let width = if (targetIsSigned) { SignedWidth(targetKind) } else { UnsignedWidth(targetKind) }",
         "case _ => throw IllegalArgumentException(\"expected unsigned integer type kind\")"
       ]
     },
@@ -155,9 +144,7 @@
         "private func PushIfNotOverflow(",
         "private func BinShiftOpIntCase(",
         "if (shiftValue < 0 || shiftValue >= IValUtils.SizeOf(left.kind, is32BitPointer: is32BitPointer)) {",
-        "private func IsTypecastOverflowForFloat(",
-        "case TypeKind.TYPE_INT64 => (Float64(Int64.Min), Float64(Int64.Max))",
-        "case TypeKind.TYPE_UINT64 => (0.0, Float64(UInt64.Max))"
+        "private func IsTypecastOverflowForFloat("
       ]
     },
     {

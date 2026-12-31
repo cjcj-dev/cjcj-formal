@@ -5,73 +5,184 @@
     {
       "model": "FormatterIdempotence",
       "file": "packages/cjfmt/src/FormattingInput.cj",
-      "symbols": ["FormattingInput", "HasErrors", "parseFormattingFile", "ParseTopLevel"]
+      "symbols": [
+        "FormattingInput",
+        "HasErrors",
+        "parseFormattingFile",
+        "ParseTopLevel"
+      ]
     },
     {
       "model": "FormatterIdempotence",
       "file": "packages/cjfmt/src/Frontend.cj",
-      "symbols": ["Syntax", "collect", "Lexeme", "sameProgram", "tokenKey", "commentKey"],
-      "patterns": ["lexer\\.GetComments\\(\\)", "shape\\.add\\(node\\.astKind\\)", "commentsBefore\\[i\\] != commentsAfter\\[i\\]", "tokenKey\\(before\\[i\\]\\) != other\\.tokenKey\\(after\\[i\\]\\)", "i > 0 && line\\.startsWith\\(\"\\*\"\\)"]
+      "symbols": [
+        "Syntax",
+        "collect",
+        "Lexeme",
+        "sameProgram",
+        "tokenKey",
+        "commentKey"
+      ],
+      "patterns": [
+        "lexer\\.GetComments\\(\\)",
+        "shape\\.add\\(node\\.astKind\\)",
+        "commentsBefore\\[i\\] != commentsAfter\\[i\\]",
+        "tokenKey\\(before\\[i\\]\\) != other\\.tokenKey\\(after\\[i\\]\\)",
+        "i > 0 && line\\.startsWith\\(\"\\*\"\\)"
+      ]
     },
     {
       "model": "FormatterIdempotence",
       "file": "packages/cjfmt/src/Layout.cj",
-      "symbols": ["Layout", "separator", "comment", "commentGap", "openerForEmpty", "sequence", "formatSource"],
-      "patterns": ["i == lines\\.size - 1 && line\\.isEmpty\\(\\)", "nest\\(concat\\(body\\), options\\.indentWidth\\)", "trimAsciiEnd\\(\\) \\+ options\\.lineBreak"]
+      "symbols": [
+        "Layout",
+        "separator",
+        "comment",
+        "commentGap",
+        "openerForEmpty",
+        "sequence",
+        "formatSource"
+      ],
+      "patterns": [
+        "i == lines\\.size - 1 && line\\.isEmpty\\(\\)",
+        "nest\\(concat\\(body\\), options\\.indentWidth\\)",
+        "trimAsciiEnd\\(\\) \\+ options\\.lineBreak"
+      ]
     },
     {
       "model": "FormatterIdempotence",
       "file": "packages/cjfmt/src/Document.cj",
-      "symbols": ["Renderer", "nest", "hard", "breakLine", "render", "finish"],
-      "patterns": ["indent \\+ doc\\.amount", "spaces\\(pendingIndent\\)"]
+      "symbols": [
+        "Renderer",
+        "nest",
+        "hard",
+        "breakLine",
+        "render",
+        "finish"
+      ],
+      "patterns": [
+        "indent \\+ doc\\.amount",
+        "spaces\\(pendingIndent\\)"
+      ]
     },
     {
       "model": "FormatterIdempotence",
       "file": "packages/cjfmt/src/Options.cj",
-      "symbols": ["indentWidth", "lineBreak", "readOptions"],
-      "patterns": ["n < 0 \\|\\| n > 8"]
+      "symbols": [
+        "indentWidth",
+        "lineBreak",
+        "readOptions"
+      ],
+      "patterns": [
+        "n < 0 \\|\\| n > 8"
+      ]
     },
     {
       "model": "FormatterIdempotence",
       "file": "packages/cjfmt/src/Main.cj",
-      "symbols": ["formatBytes", "parseFormattingSource", "formatSource"],
-      "patterns": ["!syntax\\.sameProgram\\(checked\\)", "formatted = text"]
+      "symbols": [
+        "formatBytes",
+        "parseFormattingSource",
+        "formatSource"
+      ],
+      "patterns": [
+        "!syntax\\.sameProgram\\(checked\\)",
+        "formatted = text"
+      ]
     },
     {
       "model": "cjlint",
       "file": "packages/cjlint/src/Rules.cj",
-      "symbols": ["RuleEngine", "checkDeclarationTypes", "checkFunctionNames", "emitIdentifier", "emit", "runParse", "run"],
-      "patterns": ["Walker\\(root, visitPre:", "return VisitAction\\.SKIP_CHILDREN", "selected\\.contains\\(\"G\\.NAM\\.04\"\\)"]
+      "symbols": [
+        "RuleEngine",
+        "checkDeclarationTypes",
+        "checkFunctionNames",
+        "emitIdentifier",
+        "emit",
+        "runParse",
+        "run"
+      ],
+      "patterns": [
+        "Walker\\(root, visitPre:",
+        "return VisitAction\\.SKIP_CHILDREN",
+        "selected\\.contains\\(\"G\\.NAM\\.04\"\\)"
+      ]
     },
     {
       "model": "cjlint",
       "file": "packages/cjlint/src/FrontendPipeline.cj",
-      "symbols": ["analyzeWithFrontend", "RuleEngine", "runParse", "PerformSema"],
-      "patterns": ["!inputs\\.contains\\(finding\\.file\\)", "controls\\.retain\\(finding, controls\\.directives\\(source\\)\\)"]
+      "symbols": [
+        "analyzeWithFrontend",
+        "RuleEngine",
+        "runParse",
+        "PerformSema"
+      ],
+      "patterns": [
+        "!inputs\\.contains\\(finding\\.file\\)",
+        "controls\\.retain\\(finding, controls\\.directives\\(source\\)\\)"
+      ]
     },
     {
       "model": "cjlint",
       "file": "packages/cjlint/src/Controls.cj",
-      "symbols": ["DiagnosticControls", "IgnoreDirective", "directives", "retain", "allRuleIds"],
-      "patterns": ["lexer\\.GetComments\\(\\)", "indexOf\\(\"cjlint-ignore\"\\)", "stack\\.remove\\(at: stack\\.size - 1\\)", "first\\.line < directive\\.line", "finding\\.description\\.split\\(\":\"\\)\\[0\\]", "finding\\.begin\\.line < directive\\.end", "finding\\.file\\.contains\\(path\\)"]
+      "symbols": [
+        "DiagnosticControls",
+        "IgnoreDirective",
+        "directives",
+        "retain",
+        "allRuleIds"
+      ],
+      "patterns": [
+        "lexer\\.GetComments\\(\\)",
+        "indexOf\\(\"cjlint-ignore\"\\)",
+        "stack\\.remove\\(at: stack\\.size - 1\\)",
+        "first\\.line < directive\\.line",
+        "finding\\.begin\\.line < directive\\.end"
+      ]
     },
     {
       "model": "cjlint",
       "file": "packages/cjlint/src/Reference.cj",
-      "symbols": ["allRuleIds", "diagnosticMessage", "G_DCL_02_public_variable_type", "G_NAM_04_function_naming_information"],
-      "patterns": ["G\\.DCL\\.02：", "G\\.DCL\\.02:"]
+      "symbols": [
+        "allRuleIds",
+        "diagnosticMessage",
+        "G_DCL_02_public_variable_type",
+        "G_NAM_04_function_naming_information"
+      ],
+      "patterns": [
+        "G\\.DCL\\.02：",
+        "G\\.DCL\\.02:"
+      ]
     },
     {
       "model": "cjlint",
       "file": "packages/cjlint/src/Report.cj",
-      "symbols": ["Finding", "normalizeFindings", "diagnosticMessage", "renderReport"],
-      "patterns": ["!point\\.IsZero\\(\\)", "finding\\.file\\.size\\}:\\$\\{finding\\.file\\}", "unique\\.contains\\(key\\)", "a\\.fileID < b\\.fileID", "left\\[1\\] > right\\[1\\]"]
+      "symbols": [
+        "Finding",
+        "normalizeFindings",
+        "diagnosticMessage",
+        "renderReport"
+      ],
+      "patterns": [
+        "!point\\.IsZero\\(\\)",
+        "finding\\.file\\.size\\}:\\$\\{finding\\.file\\}",
+        "unique\\.contains\\(key\\)",
+        "a\\.fileID < b\\.fileID",
+        "left\\[1\\] > right\\[1\\]"
+      ]
     },
     {
       "model": "cjlint",
       "file": "packages/cjlint/src/Main.cj",
-      "symbols": ["configureLocale", "loadRules", "run", "normalizeFindings"],
-      "patterns": ["let outputFindings = normalizeFindings\\(findings\\)"]
+      "symbols": [
+        "configureLocale",
+        "loadRules",
+        "run",
+        "normalizeFindings"
+      ],
+      "patterns": [
+        "let outputFindings = normalizeFindings\\(findings\\)"
+      ]
     }
   ]
 }

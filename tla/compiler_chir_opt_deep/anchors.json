@@ -1,0 +1,270 @@
+{
+  "suite": "tla/compiler_chir_opt_deep",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "ArenaConstCell",
+        "ArenaStrategy",
+        "IntegerWidth",
+        "FoldInteger",
+        "ArenaConstAnalysis",
+        "BranchOperand",
+        "KnownIntegerTrap",
+        "ArenaConstFacts"
+      ],
+      "patterns": [
+        "let checked = strategy != OverflowStrategy\\.WRAPPING && strategy != OverflowStrategy\\.SATURATING",
+        "if \\(checked && result\\.isOverflow\\) \\{ return unknown \\}",
+        "else if \\(scalarOp != kind && KnownIntegerTrap\\(expr, scalarOp, row\\)\\)"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstEval.cj",
+      "symbols": [
+        "ArenaConstEval",
+        "RunOnPackage",
+        "EvaluateInitializers",
+        "CollectSafeConstBodiesAndFilter",
+        "RewriteInitializers"
+      ],
+      "patterns": [
+        "CollectSafeConstBodiesAndFilter\\(pkg, wire, dependencies, initFuncs\\)",
+        "if \\(ArenaExprKind\\(row\\.kind\\) == ExprKind\\.TRY_APPLY\\)"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "OverflowChecker",
+        "IsIntOverflow",
+        "IsUIntOverflow",
+        "IsExpOverflow",
+        "IsTypecastOverflowForInt",
+        "CutOffHighBits",
+        "SignedWidth",
+        "UnsignedWidth"
+      ],
+      "patterns": [
+        "if \\(x == minValue && y == -1\\)",
+        "@When\\[arch == \"x86_64\" \\|\\| arch == \"aarch64\"\\]"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "ArenaDispatchTables",
+        "Resolve",
+        "NonOverridableTarget",
+        "GuardTargets",
+        "ExactSetGuardTargets",
+        "DeclaringReceiver",
+        "IsClosed",
+        "ExactTarget",
+        "ArenaDevirtualization",
+        "VerifyDevirtRewrite",
+        "ArenaDevirtImplOwnerApplies",
+        "ArenaDevirtOwnerApplies"
+      ],
+      "patterns": [
+        "method != target \\|\\| self != thisType",
+        "if \\(!ArenaDevirtOwnerApplies\\(types, id, receiver\\)\\) \\{ return ARENA_INVALID_ID \\}",
+        "if \\(!ArenaDevirtImplOwnerApplies\\(types, found, receiver\\)\\) \\{ return ARENA_INVALID_ID \\}"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaCFGSimplify.cj",
+      "symbols": [
+        "ArenaDeadIfUnused",
+        "ArenaLiveCode",
+        "Mark",
+        "Sweep",
+        "ArenaCFGSimplify",
+        "RunDCE",
+        "RunMergeBlocks"
+      ],
+      "patterns": [
+        "producer == ExprKind\\.ALLOCATE \\|\\| producer == ExprKind\\.TRY_ALLOCATE",
+        "strategy == OverflowStrategy\\.WRAPPING \\|\\| strategy == OverflowStrategy\\.SATURATING",
+        "if \\(!ArenaDeadIfUnused\\(body, expr\\)\\) \\{ Expr\\(expr\\) \\}"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "symbols": [
+        "ArenaSmallOpts",
+        "RunMergeBlocks",
+        "RunRemoveUnreachableBlocks",
+        "ConstantSuccessor",
+        "RunDeadCodeElimination",
+        "IsDead",
+        "RunUselessFuncElimination",
+        "CollectExternalReachableRoots"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "symbols": [
+        "ArenaEscapeState",
+        "ArenaEscapeSummary",
+        "ArenaEscapeFunctionFacts",
+        "ArenaEscapeAnalysis",
+        "ArenaEscapeGraph",
+        "Propagate",
+        "PropagateContents",
+        "ClassRejection",
+        "FixedTypeLayout"
+      ],
+      "patterns": [
+        "if \\(let Some\\(reason\\) <- location\\.heap\\) \\{ Heap\\(child, reason\\) \\}",
+        "if \\(owner\\.DeclaresFinalizer\\(\\)\\) \\{ return Some\\(ArenaEscapeReason\\.WeakOrFinalizable\\) \\}"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaScalarReplacement.cj",
+      "symbols": [
+        "ArenaScalarReplacement",
+        "DropNoopRegistrations",
+        "IsNeverFinalized",
+        "ArenaFieldScalarizer",
+        "Plan",
+        "RewriteCFG"
+      ],
+      "patterns": [
+        "if \\(facts\\.RegionEscape\\(value\\) \\|\\| facts\\.LocalMode\\(value\\) != CHIRMode\\.NONE\\) \\{ continue \\}",
+        "if \\(owner\\.NeverFinalized\\(\\)\\) \\{ return true \\}"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaUselessAllocateElimination.cj",
+      "symbols": [
+        "ArenaUselessAllocateElimination",
+        "HasFinalizer",
+        "IsUpcast",
+        "OnlyWritten",
+        "RemoveUsers"
+      ],
+      "patterns": [
+        "if \\(!returns\\.contains\\(result\\) && !HasFinalizer\\(arena, expr\\) &&"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRedundantLoadElimination.cj",
+      "symbols": [
+        "ArenaLocalFlow",
+        "ArenaRedundantLoadElimination",
+        "ArenaReachingLoads",
+        "Escapes",
+        "InvalidateAliased",
+        "ImmutablePath",
+        "ReadOnlyIntrinsic",
+        "PrepareLambda"
+      ],
+      "patterns": [
+        "if \\(ExpressionGroup\\(user\\) != group\\) \\{ return true \\}",
+        "if \\(slot < 0\\) \\{\\s+InvalidateAliased\\(\\)"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangePropagation.cj",
+      "symbols": [
+        "ArenaVArrayTarget",
+        "ArenaRangePropagation",
+        "CollectEdits",
+        "ApplyEdits",
+        "ProvesNoOverflow",
+        "FoldConstant"
+      ],
+      "patterns": [
+        "if \\(dimension == 1 \\|\\| target == 0\\) \\{ target = dimension \\}",
+        "if \\(y\\.lo <= num\\.sign && y\\.hi >= num\\.sign\\) \\{ return false \\}"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "ArenaInterval",
+        "ArenaNumber",
+        "ArenaJoinFact",
+        "ArenaRangeAnalysis",
+        "VArrayTarget",
+        "ExceptionalTarget"
+      ],
+      "patterns": [
+        "if \\(r\\.lo >= sign && Bits\\(r\\.hi\\) < length\\) \\{ return 0 \\}",
+        "case 5 => if \\(width == 32\\) \\{ TypeKind\\.TYPE_INT32 \\} else \\{ TypeKind\\.TYPE_INT64 \\}"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRedundantGetOrThrowElimination.cj",
+      "symbols": [
+        "ArenaRedundantGetOrThrowElimination",
+        "IsArenaGetOrThrow",
+        "ArenaGetOrThrowFlow"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "ArenaClosureConversion",
+        "ArenaClosureConversionResult",
+        "ArenaClosureConversionPass",
+        "CanLiftDirectCaptures",
+        "LiftLambda",
+        "ReturnCopyPoints",
+        "BoxMutableCapture"
+      ],
+      "patterns": [
+        "let captures = rawCaptures\\.map\\(\\{ capture => BoxMutableCapture\\(source, capture\\) \\}\\)",
+        "ClosureClassKind\\.CAPTURED_BOX"
+      ]
+    },
+    {
+      "model": "ChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ChirPassManager.cj",
+      "symbols": [
+        "ChirPassManager",
+        "Canonicalize",
+        "Run",
+        "ConvertClosures",
+        "Finish"
+      ],
+      "patterns": [
+        "small\\.RunDeadCodeElimination\\(\\)",
+        "ArenaClosureConversion\\.RunOnPackage\\(arena, opts: options\\)"
+      ]
+    }
+  ]
+}

@@ -161,7 +161,7 @@
       "symbols": [
         "if (body.IsDeleted(expr) || body.IsTerminator(expr)) { return false }",
         "case ExprKind.DIV | ExprKind.MOD | ExprKind.LSHIFT | ExprKind.RSHIFT => false",
-        "body.WordAt(body.Payload(expr), 0) != 3u64",
+        "strategy == OverflowStrategy.WRAPPING || strategy == OverflowStrategy.SATURATING ||",
         "!ArenaOptKind(types, body.ReadValue(row.result).typeId, TypeKind.TYPE_RUNE)"
       ]
     },

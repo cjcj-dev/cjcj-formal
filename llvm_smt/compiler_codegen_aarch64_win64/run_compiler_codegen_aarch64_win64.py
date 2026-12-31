@@ -208,18 +208,26 @@ def anchors(rep, root):
 def findings(rep, root):
     path = "packages/codegen/src/ArenaCGCFunctionType.cj"
     lines = open(os.path.join(root, path), encoding="utf-8").read().split("\n")
-    at = lambda text: "%s:%d" % (path, 1 + next(i for i, l in enumerate(lines) if text in l))
+    def at(text):
+        hit = next((i for i, l in enumerate(lines) if text in l), None)
+        return "%s:%d" % (path, 1 + hit) if hit is not None else None
     f = rep.facts
     if f.get("clang_relies_x86_64-apple-macosx12") and f.get("clang_relies_x86_64-linux-gnu") and f.get("sysv_narrow_ext", True):
-        rep.find("confirmed rule mismatch", at("if (sysV || windows) {"),
-                 "x86-64 SysV (Darwin, Linux, Android, OHOS) marks only Bool; Clang marks Int8/16 and UInt8/16 signext/zeroext and its\n"
-                 "         callees read %edi unextended, so a C callee can see garbage upper bits. Win64 needs no such marking.")
+        loc = at("if (sysV || windows) {")
+        if loc:
+            rep.find("confirmed rule mismatch", loc,
+                     "x86-64 SysV (Darwin, Linux, Android, OHOS) marks only Bool; Clang marks Int8/16 and UInt8/16 signext/zeroext and its\n"
+                     "         callees read %edi unextended, so a C callee can see garbage upper bits. Win64 needs no such marking.")
     if f.get("winarm_is_aapcs"):
-        rep.find("latent, target not in the 11 platforms", at("sysV = !windows"),
-                 "aarch64 + WINDOWS falls through to sysV (byval, i64/i32 split); Clang uses the AAPCS64 shape. ParseTargetTriple accepts it.")
+        loc = at("sysV = !windows")
+        if loc:
+            rep.find("latent, target not in the 11 platforms", loc,
+                     "aarch64 + WINDOWS falls through to sysV (byval, i64/i32 split); Clang uses the AAPCS64 shape. ParseTargetTriple accepts it.")
     if f.get("clang_zero_member_not_hfa") and f.get("zero_member_hfa", True):
-        rep.find("unconfirmed, needs a zero-length VArray in a @C struct", at("if (size == 0) { continue }"),
-                 "a zero-size member is skipped, so {Float32, [0 x Float32]} is an HFA (s0); Clang passes it in x0.")
+        loc = at("if (size == 0) { continue }")
+        if loc:
+            rep.find("unconfirmed, needs a zero-length VArray in a @C struct", loc,
+                     "a zero-size member is skipped, so {Float32, [0 x Float32]} is an HFA (s0); Clang passes it in x0.")
 
 
 def main():

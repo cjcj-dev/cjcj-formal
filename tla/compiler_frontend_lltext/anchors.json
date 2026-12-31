@@ -1,0 +1,324 @@
+{
+  "suite": "tla/compiler_frontend_lltext",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "symbols": [
+        "CompileStage",
+        "CompileStageIndex",
+        "CompilerStages",
+        "RunCompileStages",
+        "RunPipeline",
+        "PerformStage"
+      ],
+      "patterns": [
+        "finally\\s*\\{\\s*core\\.plugins\\.close\\(\\)",
+        "if \\(!stages\\.InitCompilerInstance\\(\\)\\) \\{\\s*core\\.diag\\.ReportErrorAndWarningCount\\(\\)\\s*return false",
+        "stage == CompileStage\\.COMPILE_STAGE_NUMBER\\) \\{ pipeline\\.size - 1 \\} else \\{ CompileStageIndex\\(stage\\) \\}",
+        "while \\(idx <= endStageNum\\)",
+        "pipeline\\[idx\\] == CompileStage\\.SAVE_CJO && core\\.plugins\\.lowering",
+        "success = stages\\.PerformCHIRCompilation\\(\\) && stages\\.PerformCjoSaving\\(\\)\\s*if \\(!success\\) \\{ break \\}\\s*idx \\+= 2\\s*continue",
+        "if \\(!PerformStage\\(stages, pipeline\\[idx\\]\\)\\) \\{\\s*success = false\\s*break\\s*\\}\\s*idx\\+\\+"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "CompilerInstance",
+        "PerformParse",
+        "PerformConditionCompile",
+        "PerformImportPackage",
+        "PerformMacroExpand",
+        "PerformIncrementalScopeAnalysis",
+        "CalculateASTCache",
+        "PerformSema",
+        "RunRealSema",
+        "PerformDesugarAfterSema",
+        "PerformGenericInstantiation",
+        "PerformOverflowStrategy",
+        "PerformMangling",
+        "GenerateCHIRForPkg",
+        "PerformCHIRCompilation",
+        "DumpTokens"
+      ],
+      "patterns": [
+        "getCompileStrategy\\(\\)\\.MacroExpand\\(\\) && plugins\\.parse\\(this\\)",
+        "ret && RunRealSema\\(\\) && plugins\\.sema\\(this\\)",
+        "return diag\\.GetErrorCount\\(\\) == 0",
+        "ret = ret && GenerateCHIRForPkg\\(pkg\\)"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "symbols": [
+        "CompileStrategy",
+        "FullCompileStrategy",
+        "FullCompileStrategyImpl",
+        "Parse",
+        "ParseOnePackage",
+        "CheckPackageConsistency",
+        "ConditionCompile",
+        "ImportPackages",
+        "MacroExpand",
+        "Sema"
+      ],
+      "patterns": [
+        "expansion\\.Execute\\(ci\\.srcPkgs\\)",
+        "return beforeErrCnt == ci\\.diag\\.GetErrorCount\\(\\)"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "symbols": [
+        "CompilerPlugins",
+        "load",
+        "add",
+        "run",
+        "runAst",
+        "parse",
+        "sema",
+        "chir",
+        "close"
+      ],
+      "patterns": [
+        "if \\(ci\\.diag\\.GetErrorCount\\(\\) != 0\\) \\{ return false \\}",
+        "lowering = true"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "symbols": [
+        "BuildArenaCHIRForASTPackage",
+        "ToCHIR",
+        "RunArenaPipeline",
+        "RunLoweredArenaPipeline",
+        "LowerPackage",
+        "PerformPlugin",
+        "EmitCHIR"
+      ],
+      "patterns": [
+        "if \\(instance\\.diag\\.GetErrorCount\\(\\) != 0\\) \\{ return None \\}",
+        "PLUGIN_STAGE_CHIR_POST_OPT\\) \\?\\? return None"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/DiagnosticEngine.cj",
+      "symbols": [
+        "DiagnosticEngine",
+        "GetErrorCount",
+        "EmitCategoryGroup",
+        "ReportErrorAndWarningCount"
+      ],
+      "patterns": [
+        "return impl\\.GetErrorCount\\(\\)"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "symbols": [
+        "ExecuteFrontendWithResult",
+        "ExecuteFrontendByDriver",
+        "CreateCompilerInstance",
+        "ExecuteCompile",
+        "PerformDumpAction"
+      ],
+      "patterns": [
+        "if \\(!instance\\.Compile\\(stage: CompileStage\\.CHIR\\)\\) \\{\\s*return false",
+        "!isEmitCHIR && globalOptions\\.outputMode != OutputMode\\.CHIR",
+        "return ret && instance\\.diag\\.GetErrorCount\\(\\) == 0"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "symbols": [
+        "DefaultCompilerInstance",
+        "Compile",
+        "CompileCjoInterface",
+        "PerformMacroExpand",
+        "PerformSema",
+        "PerformCHIRCompilation",
+        "PerformCjoSaving",
+        "PerformCodeGen",
+        "PerformResultsSaving",
+        "SaveCjos",
+        "CodegenAllPackages"
+      ],
+      "patterns": [
+        "return RunCompileStages\\(core, this, stage\\)",
+        "!Compile\\(stage: CompileStage\\.SAVE_CJO\\) \\|\\| diag\\.GetErrorCount\\(\\) != 0"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "symbols": [
+        "IncrementalCompilerInstance",
+        "PerformIncrementalScopeAnalysis",
+        "PerformSema",
+        "PerformCHIRCompilation",
+        "PerformCodeGen",
+        "PerformCjoSaving",
+        "PerformResultsSaving"
+      ],
+      "patterns": [
+        "kind == IncreKind\\.NO_CHANGE \\|\\| kind == IncreKind\\.EMPTY_PKG"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/CjdCompilerInstance.cj",
+      "symbols": [
+        "CjdCompilerInstance",
+        "PerformCHIRCompilation",
+        "PerformCodeGen",
+        "PerformResultsSaving"
+      ],
+      "patterns": [
+        "func PerformCHIRCompilation\\(\\): Bool \\{\\s*return true"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Printer.cj",
+      "symbols": [
+        "LLPrinter",
+        "Print",
+        "HEX",
+        "AppendHex",
+        "Escape",
+        "QuoteName",
+        "V",
+        "TV",
+        "FpText",
+        "M",
+        "MDBody",
+        "ModRef",
+        "MemoryText",
+        "Attr",
+        "Attrs",
+        "Linkage",
+        "Visibility",
+        "Unnamed",
+        "GVar",
+        "Function",
+        "Attachments",
+        "CallText",
+        "InstText",
+        "Instruction",
+        "NameAnonymousGlobals",
+        "Run"
+      ],
+      "patterns": [
+        "HEX: String = \"0123456789ABCDEF\"",
+        "\\(value >> UInt64\\(\\(i - 1\\) \\* 4\\)\\) & 15",
+        "AppendHex\\(sb, UInt64\\(b\\), 2\\)",
+        "m\\.slot = mdQueue\\.size\\s*mdQueue\\.add\\(m\\)",
+        "while \\(next < mdQueue\\.size\\)",
+        "m\\.slot = -1",
+        "case _ => throw UnsupportedException\\(\\\"lltext: linkage"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Context.cj",
+      "symbols": [
+        "LLContext",
+        "NamedStruct",
+        "ConstInt",
+        "Signed",
+        "ConstBytes",
+        "ConstFp",
+        "FoldCast",
+        "ReplaceAll",
+        "ValueMD",
+        "MDString",
+        "MDValue",
+        "MDNode",
+        "NodeOf",
+        "DINode",
+        "StringAttr",
+        "EnumAttr"
+      ],
+      "patterns": [
+        "raw & \\(\\(1u64 << bits\\) - 1\\)",
+        "bits > 64 && signExtend && \\(raw >> 63\\) == 1",
+        "Int64\\(v.intBits \\^ sign\\) - Int64\\(sign\\)"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Model.cj",
+      "symbols": [
+        "LLType",
+        "LLValue",
+        "LLSymtab",
+        "Add",
+        "LLGlobal",
+        "LLInst",
+        "LLMD",
+        "LLNamedMD",
+        "LLModule",
+        "NamedMD",
+        "AddFunction",
+        "AddGlobal",
+        "Rename",
+        "LLAttrs",
+        "LLAttr"
+      ],
+      "patterns": [
+        "var slot: Int64 = -1"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Build.cj",
+      "symbols": [
+        "Call",
+        "Invoke",
+        "MemTransfer",
+        "MemSet"
+      ],
+      "patterns": [
+        "i\\.AddOp\\(normal\\)\\s*i\\.AddOp\\(unwind\\)\\s*i\\.AddOp\\(callee\\)"
+      ]
+    },
+    {
+      "model": "FrontendLltext",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Handles.cj",
+      "symbols": [
+        "LLNames",
+        "ENUM_ATTRS",
+        "AttrId",
+        "Id",
+        "Name"
+      ],
+      "patterns": [
+        "ENUM_ATTRS\\.contains\\(name\\)"
+      ]
+    }
+  ]
+}

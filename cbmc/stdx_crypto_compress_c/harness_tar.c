@@ -32,10 +32,22 @@ static bool sys(const char* path)
     return !tk_fail();
 }
 static int m_lstat(const char* p, struct stat* s) { if (!sys(p)) { return -1; } *s = g_link; return 0; }
-static int m_stat(const char* p, struct stat* s) { if (!sys(p)) { return -1; } *s = g_target; return 0; }
+static int m_open(const char* p, int flags, ...) { (void)flags; VERIFY_ASSERT_MSG(p == g_path, "the kernel gets the caller's path"); g_calls++; return 7; }
+static void* m_malloc(size_t n) { void* p = malloc(n); if (p == NULL) { g_failed = true; } return p; }
+static char* m_strdup(const char* s) { char* p = strdup(s); if (p == NULL) { g_failed = true; } return p; }
+static int m_close(int fd) { VERIFY_ASSERT(fd == 7); return 0; }
 static int m_chmod(const char* p, mode_t mode)
 {
     if (!sys(p)) {
+        return -1;
+    }
+    g_target.st_mode = (g_target.st_mode & ~(mode_t)07777) | (mode & 07777);
+    return 0;
+}
+static int m_fchmod(int fd, mode_t mode)
+{
+    VERIFY_ASSERT(fd == 7);
+    if (tk_fail()) {
         return -1;
     }
     g_target.st_mode = (g_target.st_mode & ~(mode_t)07777) | (mode & 07777);
@@ -50,40 +62,73 @@ static int m_lchown(const char* p, uid_t u, gid_t g)
     g_link.st_gid = g;
     return 0;
 }
-static int m_utime(const char* p, const struct utimbuf* t)
+static int m_utimensat(int dirfd, const char* p, const struct timespec t[2], int flags)
 {
+    VERIFY_ASSERT(dirfd == AT_FDCWD && (flags & AT_SYMLINK_NOFOLLOW) != 0);
     if (!sys(p)) {
         return -1;
     }
-    g_target.st_atim = (struct timespec){t->actime, 0};
-    g_target.st_mtim = (struct timespec){t->modtime, 0};
+    if (t[0].tv_nsec != UTIME_OMIT) {
+        g_target.st_atim = t[0];
+    }
+    if (t[1].tv_nsec != UTIME_OMIT) {
+        g_target.st_mtim = t[1];
+    }
     return 0;
 }
-static struct passwd* m_getpwuid(uid_t u) { if (tk_fail()) { return NULL; } g_name[0] = (char)('a' + u % 16); g_pw.pw_uid = u; g_pw.pw_name = g_name; return &g_pw; }
-static struct group* m_getgrgid(gid_t g) { if (tk_fail()) { return NULL; } g_groupName[0] = (char)('a' + g % 16); g_gr.gr_gid = g; g_gr.gr_name = g_groupName; return &g_gr; }
-static struct passwd* m_getpwnam(const char* n) { VERIFY_ASSERT(n != NULL); if (tk_fail()) { return NULL; } g_pw.pw_uid = any32(); return &g_pw; }
-static struct group* m_getgrnam(const char* n) { VERIFY_ASSERT(n != NULL); if (tk_fail()) { return NULL; } g_gr.gr_gid = any32(); return &g_gr; }
+static int m_getpwuid_r(uid_t u, struct passwd* pwd, char* buf, size_t len, struct passwd** res)
+{
+    (void)buf; (void)len;
+    if (tk_fail()) { *res = NULL; return 0; }
+    g_name[0] = (char)('a' + u % 16); g_name[1] = '\0';
+    g_pw.pw_uid = u; g_pw.pw_name = g_name; *pwd = g_pw; *res = pwd; return 0;
+}
+static int m_getgrgid_r(gid_t g, struct group* grp, char* buf, size_t len, struct group** res)
+{
+    (void)buf; (void)len;
+    if (tk_fail()) { *res = NULL; return 0; }
+    g_groupName[0] = (char)('a' + g % 16); g_groupName[1] = '\0';
+    g_gr.gr_gid = g; g_gr.gr_name = g_groupName; *grp = g_gr; *res = grp; return 0;
+}
+static int m_getpwnam_r(const char* n, struct passwd* pwd, char* buf, size_t len, struct passwd** res)
+{
+    (void)buf; (void)len; VERIFY_ASSERT(n != NULL);
+    if (tk_fail()) { *res = NULL; return 0; }
+    g_pw.pw_uid = any32(); *pwd = g_pw; *res = pwd; return 0;
+}
+static int m_getgrnam_r(const char* n, struct group* grp, char* buf, size_t len, struct group** res)
+{
+    (void)buf; (void)len; VERIFY_ASSERT(n != NULL);
+    if (tk_fail()) { *res = NULL; return 0; }
+    g_gr.gr_gid = any32(); *grp = g_gr; *res = grp; return 0;
+}
 static unsigned m_major(dev_t d) { return (unsigned)((d >> 8) & 0xfff) | (unsigned)((d >> 32) & ~(dev_t)0xfff); }
 static unsigned m_minor(dev_t d) { return (unsigned)(d & 0xff) | (unsigned)((d >> 12) & ~(dev_t)0xff); }
 
 #define lstat(p, s) m_lstat((p), (s))
-#define stat(p, s) m_stat((p), (s)) /* struct stat is not followed by a parenthesis */
+#define open(...) m_open(__VA_ARGS__)
+#define close(fd) m_close(fd)
 #define chmod(p, m) m_chmod((p), (m))
+#define fchmod(fd, m) m_fchmod((fd), (m))
+#define malloc(n) m_malloc(n)
+#define strdup(s) m_strdup(s)
 #ifdef NEGATIVE_CONTROL
 #define lchown(p, u, g) m_lchown((p), (g), (u)) /* production code with the two ids swapped */
 #else
 #define lchown(p, u, g) m_lchown((p), (u), (g))
 #endif
-#define utime(p, t) m_utime((p), (t))
-#define getpwuid(u) m_getpwuid(u)
-#define getgrgid(g) m_getgrgid(g)
-#define getpwnam(n) m_getpwnam(n)
-#define getgrnam(n) m_getgrnam(n)
+#define utimensat(d, p, t, f) m_utimensat((d), (p), (t), (f))
+#define getpwuid_r(u, p, b, l, r) m_getpwuid_r((u), (p), (b), (l), (r))
+#define getgrgid_r(g, p, b, l, r) m_getgrgid_r((g), (p), (b), (l), (r))
+#define getpwnam_r(n, p, b, l, r) m_getpwnam_r((n), (p), (b), (l), (r))
+#define getgrnam_r(n, p, b, l, r) m_getgrnam_r((n), (p), (b), (l), (r))
 #undef major
 #undef minor
 #define major(d) m_major(d)
 #define minor(d) m_minor(d)
 #include TK_SRC
+#undef malloc
+#undef strdup
 
 #define OWNER "an owner change touches only the requested id"
 
@@ -128,21 +173,24 @@ static void run_get(void)
     VERIFY_ASSERT_MSG(g_failed ? maj == -1 : maj >= 0 && (unsigned)maj == m_major(link.st_rdev), "a device number is not negative");
     int32_t min = CALL(CJ_TAR_GetDeviceMinor(g_path));
     VERIFY_ASSERT_MSG(g_failed ? min == -1 : min >= 0 && (unsigned)min == m_minor(link.st_rdev), "a device number is not negative");
-    const char* user = CALL(CJ_TAR_GetUserName(g_path));
-    VERIFY_ASSERT_MSG(g_failed || user == g_name, "without a failure there is a name");
-    VERIFY_ASSERT_MSG(user == NULL || user[0] == '\0' || (user == g_name && user[0] == (char)('a' + link.st_uid % 16)), "the name belongs to the link's uid");
+    char* user = CALL(CJ_TAR_GetUserName(g_path));
+    VERIFY_ASSERT_MSG(g_failed || user != NULL, "without a failure there is a name");
+    VERIFY_ASSERT_MSG(user == NULL || user[0] == '\0' || user[0] == (char)('a' + link.st_uid % 16), "the name belongs to the link's uid");
 #ifdef FIND_STATIC_NAME
     char before = user != NULL ? user[0] : '\0';
     g_link.st_uid = any32(); /* the next entry, or another thread, has another owner */
-    (void)CJ_TAR_GetUserName(g_path);
+    char* other = CJ_TAR_GetUserName(g_path);
+    free(other);
     g_link.st_uid = link.st_uid;
 #endif
-    const char* group = CALL(CJ_TAR_GetGroupName(g_path));
-    VERIFY_ASSERT_MSG(g_failed || group == g_groupName, "without a failure there is a name");
-    VERIFY_ASSERT_MSG(group == NULL || group[0] == '\0' || (group == g_groupName && group[0] == (char)('a' + link.st_gid % 16)), "the name belongs to the link's gid");
+    char* group = CALL(CJ_TAR_GetGroupName(g_path));
+    VERIFY_ASSERT_MSG(g_failed || group != NULL, "without a failure there is a name");
+    VERIFY_ASSERT_MSG(group == NULL || group[0] == '\0' || group[0] == (char)('a' + link.st_gid % 16), "the name belongs to the link's gid");
 #ifdef FIND_STATIC_NAME
     VERIFY_ASSERT_MSG(user == NULL || user[0] == before, "a returned name survives the next lookup");
 #endif
+    free(user);
+    free(group);
     VERIFY_ASSERT_MSG(same(&link, &g_link) && same(&target, &g_target), "a getter changes nothing");
 }
 
@@ -181,27 +229,36 @@ static void run_mode_time(void)
     start();
     struct stat link = g_link, old = g_target;
     int32_t mode = (int32_t)any32();
+    /* Symlink mode/time mutations are now refused (no longer follow the link). */
     int rc = CALL(CJ_TAR_SetMode(g_path, mode));
+    VERIFY_ASSERT_MSG(rc == -1 && same(&g_target, &old), "SetMode refuses symlinks without modifying target");
+    int64_t when = (int64_t)any64();
+    rc = CALL(CJ_TAR_SetModificationTime(g_path, when));
+    VERIFY_ASSERT_MSG(rc == -1 && same(&g_target, &old), "SetModificationTime refuses symlinks");
+    when = (int64_t)any64();
+    rc = CALL(CJ_TAR_SetAccessTime(g_path, when));
+    VERIFY_ASSERT_MSG(rc == -1 && same(&g_target, &old), "SetAccessTime refuses symlinks");
+    VERIFY_ASSERT(same(&link, &g_link));
+
+    /* Non-symlink regular entry: mode and timestamps update with nanosecond preservation. */
+    any_node(&g_link, S_IFREG);
+    link = g_link;
+    old = g_target;
+    rc = CALL(CJ_TAR_SetMode(g_path, mode));
     if (rc == 0) {
         old.st_mode = S_IFREG | ((mode_t)mode & 07777);
     }
     VERIFY_ASSERT_MSG(rc == (g_failed ? -1 : 0) && same(&g_target, &old), "chmod changes the permission bits or fails");
-#ifdef FIND_CHMOD_FOLLOWS_LINK
-    VERIFY_ASSERT_MSG(rc != 0 || (g_link.st_mode & 07777) == ((mode_t)mode & 07777), "the mode lands on the archive entry itself");
-#endif
-    int64_t when = (int64_t)any64();
+    when = (int64_t)any64();
     old = g_target;
     rc = CALL(CJ_TAR_SetModificationTime(g_path, when));
     VERIFY_ASSERT(rc == (g_failed ? -1 : 0));
-    VERIFY_ASSERT_MSG(rc == 0 ? g_target.st_mtim.tv_sec == when && g_target.st_atim.tv_sec == old.st_atim.tv_sec : same(&g_target, &old), "mtime is set and atime kept");
-#ifdef FIND_TIME_TRUNCATED
-    VERIFY_ASSERT_MSG(g_target.st_atim.tv_nsec == old.st_atim.tv_nsec, "the other timestamp keeps its nanoseconds");
-#endif
+    VERIFY_ASSERT_MSG(rc == 0 ? g_target.st_mtim.tv_sec == when && g_target.st_atim.tv_sec == old.st_atim.tv_sec && g_target.st_atim.tv_nsec == old.st_atim.tv_nsec : same(&g_target, &old), "mtime is set and atime kept");
     old = g_target;
     when = (int64_t)any64();
     rc = CALL(CJ_TAR_SetAccessTime(g_path, when));
     VERIFY_ASSERT(rc == (g_failed ? -1 : 0));
-    VERIFY_ASSERT_MSG(rc == 0 ? g_target.st_atim.tv_sec == when && g_target.st_mtim.tv_sec == old.st_mtim.tv_sec : same(&g_target, &old), "atime is set and mtime kept");
+    VERIFY_ASSERT_MSG(rc == 0 ? g_target.st_atim.tv_sec == when && g_target.st_mtim.tv_sec == old.st_mtim.tv_sec && g_target.st_mtim.tv_nsec == old.st_mtim.tv_nsec : same(&g_target, &old), "atime is set and mtime kept");
     VERIFY_ASSERT(same(&link, &g_link));
 }
 

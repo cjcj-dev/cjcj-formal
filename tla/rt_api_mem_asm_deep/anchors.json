@@ -1,0 +1,369 @@
+{
+  "suite": "tla/rt_api_mem_asm_deep",
+  "anchors": [
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_entrypoints.cj",
+      "symbols": [
+        "InitCJRuntime",
+        "FiniCJRuntime",
+        "CJ_MRT_CjRuntimeInit",
+        "CJ_MRT_CjRuntimeInitWithConfigV1",
+        "CJ_MRT_CjRuntimeStart",
+        "CJ_MRT_SetCommandLineArgs",
+        "CJ_MRT_GetCommandLineArgs",
+        "CJCJ_MRT_CjRuntimeInit",
+        "CJCJ_MRT_CjRuntimeFini",
+        "rtApiInitWithConfig",
+        "rtInitConfigured",
+        "rtApiIsInitialized",
+        "rtRunTaskEntry",
+        "rtApiRunTaskPure",
+        "RunCJTask"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_runtime_state.cj",
+      "symbols": [
+        "RT_TRANSITION",
+        "g_runtimeUsers",
+        "rtRetainRuntime",
+        "rtReleaseRuntime",
+        "rtInitStateWithHeap",
+        "rtBuildState",
+        "rtApiStateShutdown"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_live_api.cj",
+      "symbols": [
+        "rtApiLiveSetRuntimeInitFlag",
+        "rtApiLiveSetRuntimeFiniFlag",
+        "rtApiLiveInitCJRuntime",
+        "rtApiLiveFiniCJRuntime",
+        "rtApiCheckInitConfig",
+        "rtApiCmdArgsSet",
+        "rtApiCmdArgsGet",
+        "MIN_CO_STACK_KB",
+        "MAX_CO_STACK_KB",
+        "RT_API_CMD_ARGS_MAX",
+        "ONE_SECOND_NS"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_base_os.cj",
+      "symbols": [
+        "apiLiveSlab",
+        "parseUnsignedDec",
+        "rtApiParsePosNumFromEnv",
+        "rtApiParseSizeFromEnv",
+        "rtApiParseTimeFromEnv",
+        "rtApiOsInitProcessorCount"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_mn.cj",
+      "symbols": [
+        "rtStartMn",
+        "RT_DEFAULT_STACK_GROW",
+        "imgStackGrow",
+        "rtWorkerHook",
+        "rtManagedMain"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_transition.cj",
+      "symbols": [
+        "rtExtendStack",
+        "rtC2nTryGrowStack",
+        "rtStackGrow"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_trace.cj",
+      "symbols": [
+        "CJ_MCC_InitCJthreadStackInfo",
+        "rtFillTrace"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_carrier.cj",
+      "symbols": [
+        "CJ_MCC_GetJSLambdaAddr",
+        "CJ_MRT_SetForeignThreadCleanerRegistrarV1"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/mmap_arena.cj",
+      "symbols": [
+        "MmapBumpArena",
+        "mmapBumpArenaInit",
+        "mmapBumpArenaAlloc",
+        "mmapBumpArenaDestroy",
+        "MmapSlabPageHeader",
+        "MmapSlabAllocator",
+        "mmapSlabInit",
+        "mmapSlabAlloc",
+        "mmapSlabFree",
+        "mmapSlabDestroy",
+        "mmapSlabMappedPages",
+        "packPageCounts",
+        "unpackFreeCount",
+        "unpackTotalSlots",
+        "PAGE_HDR_OFF_FREE_HEAD",
+        "PAGE_HDR_OFF_COUNTS_PACKED",
+        "SLAB_OFF_LOCK",
+        "SLAB_OFF_STRIDE",
+        "SLAB_OFF_MAPPED_PAGES",
+        "SLAB_OFF_FULL_PAGES"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/raw_ptr.cj",
+      "symbols": [
+        "RawAddr",
+        "alignUp",
+        "alignDown",
+        "isAligned"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/intrusive_list.cj",
+      "symbols": [
+        "intrusiveListInit",
+        "intrusiveInsertAfterNode",
+        "intrusiveListInsertFirst",
+        "intrusiveListRemove",
+        "intrusiveListFirst",
+        "intrusiveListPopFirst",
+        "intrusiveListVerify"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/vmem.cj",
+      "symbols": [
+        "SYS_DEFAULT_PAGE_SIZE",
+        "vmemCommitAnon",
+        "vmemRelease"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "schedLiveScheduleAttrInitWithParams",
+        "schedLiveScheduleNew",
+        "CJT_CTX_SIZE",
+        "CJT_CTX_PC_OFF",
+        "CJT_CTX_FP_OFF",
+        "cjthreadMake",
+        "cjthreadMemAlloc",
+        "SLOT_LIMIT",
+        "schedLiveStackSizeForLow"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "symbols": [
+        "CJTHREAD_STACK_ALIGN",
+        "CJTHREAD_MAX_STACK_SIZE"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/rt_asm.cj",
+      "symbols": [
+        "CjContextX64",
+        "CjContextA64",
+        "CjSafepointFrameX64",
+        "asmCtxInit",
+        "asmCtxSwap",
+        "asmSetSafepointHandler"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/00_context.cj",
+      "symbols": [
+        "LX64_CTX_RSP",
+        "LX64_CTX_RBX",
+        "LX64_CTX_MXCSR",
+        "LX64_CTX_FPU_CW",
+        "LX64_CTX_XMM6",
+        "LX64_CTX_XMM15",
+        "LX64_CTX_GS_STACK_DEALLOC",
+        "LA64_CTX_X18",
+        "LA64_CTX_X30_LR",
+        "LA64_CTX_SP",
+        "LA64_CTX_D8",
+        "LA64_CTX_D15",
+        "LA64_CTX_FPCR"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/x86_64.cj",
+      "symbols": [
+        "cj_ctx_init",
+        "cj_ctx_swap",
+        "CJThreadContextInit",
+        "CJThreadContextGet",
+        "CJThreadContextSet",
+        "CJThreadMcall",
+        "CJThreadExecute",
+        "cj_stack_pivot_call",
+        "cj_safepoint_poll_trampoline",
+        "CjCtxSave",
+        "CjCtxResume"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/aarch64.cj",
+      "symbols": [
+        "cj_ctx_init",
+        "cj_ctx_swap",
+        "CJThreadContextInit",
+        "CJThreadContextGet",
+        "CJThreadContextSet",
+        "CJThreadMcall",
+        "CJThreadExecute",
+        "cj_stack_pivot_call",
+        "cj_safepoint_poll_trampoline",
+        "CjCtxSave",
+        "CjCtxResume"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/x86_64_darwin.cj",
+      "symbols": [
+        "_cj_ctx_init",
+        "_cj_ctx_swap",
+        "_CJThreadContextInit",
+        "_CJThreadContextGet",
+        "_CJThreadContextSet",
+        "_CJThreadMcall",
+        "_CJThreadExecute",
+        "_cj_stack_pivot_call",
+        "_cj_safepoint_poll_trampoline",
+        "CjCtxSave",
+        "CjCtxResume",
+        "CJ_MCC_NewObject",
+        "CalleeSavedStubX64"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/aarch64_darwin.cj",
+      "symbols": [
+        "_cj_ctx_init",
+        "_cj_ctx_swap",
+        "_CJThreadContextInit",
+        "_CJThreadContextGet",
+        "_CJThreadContextSet",
+        "_CJThreadMcall",
+        "_CJThreadExecute",
+        "_cj_stack_pivot_call",
+        "_cj_safepoint_poll_trampoline",
+        "CjCtxSave",
+        "CjCtxResume",
+        "CJ_MCC_NewObject",
+        "CalleeSavedStubA64"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/x86_64_win.cj",
+      "symbols": [
+        "cj_ctx_init",
+        "cj_ctx_swap",
+        "CJThreadContextInit",
+        "CJThreadContextGet",
+        "CJThreadContextSet",
+        "CJThreadMcall",
+        "CJThreadExecute",
+        "cj_stack_pivot_call",
+        "cj_safepoint_poll_trampoline",
+        "WinCjCtxSave",
+        "WinCjCtxResume",
+        "CalleeSavedRegistersStub",
+        "CalleeSavedRegistersStubWithMoreArgs",
+        "CJ_MCC_NewObject"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/rt_stubs_x86_64.cj",
+      "symbols": [
+        "CalleeSavedRegistersStub",
+        "CJ_MCC_NewObject",
+        "CJ_MCC_StackGrowStub"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj",
+      "symbols": [
+        "CalleeSavedRegistersStub",
+        "CJ_MCC_NewObject",
+        "CJ_MCC_StackGrowStub"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/locks.cj",
+      "symbols": [
+        "futexMutexLock",
+        "futexMutexUnlock",
+        "FUTEX_MUTEX_CONTENDED"
+      ]
+    },
+    {
+      "model": "RtApiMemAsm",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_mem/src/atomics.cj",
+      "symbols": [
+        "atomicCasBoolU64",
+        "atomicCasValU32",
+        "atomicFetchSubU32"
+      ]
+    }
+  ]
+}

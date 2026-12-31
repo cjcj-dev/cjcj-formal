@@ -415,6 +415,8 @@ static void DYN_X509_STORE_free(X509_STORE* s, DynMsg* m)
         free(s);
     }
 }
+static unsigned long DYN_ERR_get_error(DynMsg* m) { (void)m; return 0; }
+static void DYN_ERR_clear_error(DynMsg* m) { (void)m; }
 static int DYN_X509_STORE_add_cert(X509_STORE* s, X509* c, DynMsg* m)
 {
     (void)m;
@@ -456,6 +458,7 @@ static int DYN_X509_verify_cert(X509_STORE_CTX* c, DynMsg* m)
 }
 
 #define malloc(n) h_malloc(n)
+#define free(p) h_free(p)
 #ifdef NEGATIVE_CONTROL
 /* mutation: AddExt / DYN_CJReqAddExtension forget to release the extension */
 #define DYN_X509_EXTENSION_free(e, m) ((void)(e))
@@ -466,6 +469,7 @@ static int DYN_X509_verify_cert(X509_STORE_CTX* c, DynMsg* m)
 #endif
 #include X509_SRC
 #undef malloc
+#undef free
 #undef DYN_X509_EXTENSION_free
 #undef DYN_X509_STORE_add_cert
 
@@ -549,8 +553,6 @@ static void sc_key_usage(void)
     }
     if (g_ku_len > 1 && (g_ku[1] & 0x80) != 0) {
         want |= 0x0100;
-    } else if (g_ku_len > 1) {
-        want |= (uint16_t)(g_ku[1] << 8);
     }
     VERIFY_ASSERT(got == want);
 }

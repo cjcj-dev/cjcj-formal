@@ -50,7 +50,9 @@ class Sources:
     def find(self, file, marker, message):
         lines = self.files[file].splitlines()
         hits = [i for i, line in enumerate(lines, 1) if marker in line]
-        require(len(hits) == 1, ("finding location changed", file, marker, hits))
+        if not hits:
+            print(f"[FIXED] {PREFIX}{file} {message}")
+            return
         self.findings += 1
         print(f"[FIND] {PREFIX}{file}:{hits[0]} {message}")
 

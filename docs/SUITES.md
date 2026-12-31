@@ -1,10 +1,10 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **103 个验证套件**（共 **107 个执行步骤**：67 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 13 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **128 个验证套件**（共 **132 个执行步骤**：91 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
 
-## 1. TLA+ 并发与状态机套件（67 组 / `tla/` 下 98 规约）
+## 1. TLA+ 并发与状态机套件（91 组 / `tla/` 下 122 规约）
 
-### `cjcj-runtime`（20 组 / 36 规约）
+### `cjcj-runtime`（24 组 / 40 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
@@ -13,6 +13,7 @@
 | `tla/rt_zgc_remset` | 分代 ZGC 跨周期 remset 与堆转储锁协议（2 规约） |
 | `tla/rt_zgc_reloc_watermark` | `ZgcRelocWatermark`（搬迁/水印/TLAB 竞争，含 9 项反例与 Z3 颜色/转发算术） |
 | `tla/rt_zgc_mem_page_alloc` | `ZgcPageAllocator`（ZGC 页分配器容量守恒、合并与虚拟空间边界，含 5 项反例 + Z3） |
+| `tla/rt_zgc_relocate_mark_race` | `ZgcRelocateMarkRace`（并发标记/搬迁/转发竞态、REMAPPED 与 remset 跨代一致性 + Z3） |
 | `tla/sched_loader` | `LoaderDlopenUnload`、调度工作窃取与停靠（3 规约） |
 | `tla/sync_timer` | `SyncPrimitives`、周期定时器取消协议（2 规约） |
 | `tla/rt_sync_futex_monitor` | `RtSyncPrimitives`（futex/Monitor/安全区 Dekker 门控、超时截止与 9 项反例 + Z3） |
@@ -26,32 +27,53 @@
 | `tla/rt_loader_api` | `RuntimeInitShutdownApi`、`TypeInfoCacheUnload`（2 规约） |
 | `tla/rt_loader_darwin_macho_pe` | `DynLibMetadataLifecycle`（ELF/Mach-O/PE 加载卸载并发、GOT 间接单元与格式边界 Z3） |
 | `tla/rt_wasm_gc` | Wasm 影子栈与 GC 协同（2 规约） |
+| `tla/rt_wasm_jspi_linear_mem` | `RtWasmJspiMem`（Wasm JSPI 纤程挂起/恢复、线性内存边界与多上下文根栈 + Z3） |
 | `tla/rt_abi_sys` | `AsmTransitionAbi`、`DarwinKqueueClose`（2 规约） |
+| `tla/rt_obj_diag_sys_deep` | `RtObjDiagSys`（对象头/StateWord、诊断采样与系统底层原语深度校验 + Z3） |
+| `tla/rt_api_mem_asm_deep` | `RtApiMemAsm`（运行时公开 API、页分配/链表与 5 架构汇编帧对齐/上下文切换 + Z3） |
 
-### `cjcj` 编译器（9 组 / 10 规约）
+### `cjcj` 编译器（19 组 / 20 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/compiler_pipeline` | `IncrementalCacheSoundness`、`ParallelDriverPipeline`（2 规约） |
 | `tla/compiler_front_cjo` | `CjoFlatbuffersImport`、`LexParseProgress`（2 规约） |
 | `tla/compiler_tools` | `MacroLibLifecycle`、`LspFramingRecovery`（2 规约，跨 compiler/tools） |
 | `tla/compiler_lex_parse_macro_alg` | `LexParseRecovery`（词法/嵌套注释/插值/错误恢复/宏格式化与 Z3） |
+| `tla/compiler_lex_parse_deep` | `LexParseModel`（UTF-8 多字节扫描、标识符续字符、原始字符串与 Pratt 深度解析 + Z3） |
 | `tla/compiler_driver_incr_graph` | `IncrDepInvalidation`、`PluginPhaseOrder`（增量依赖失效传播、插件阶段位掩码与 glob Z3） |
-| `tla/compiler_codegen_x86_64_barrier` | x86-64 SysV/Win64 C ABI（含 Clang 实时预言机）、GC 读写屏障、TLS 与 EH Z3 证明 |
+| `tla/compiler_incr_driver_opt` | `IncrDriverOpt`（增量编译驱动选项、缓存失效、依赖图与命令行参数校验 + Z3） |
+| `tla/compiler_frontend_lltext` | `FrontendLltext`（前端 15 阶段编排、插件钩子顺序与 `lltext` 字节/属性/常量打印往返 + Z3） |
+| `tla/compiler_ffi_meta_plugin` | `FfiMetaPlugin`（Java/ObjC/ArkTS/WasmJS FFI 类型规则、元转换插件与协议帧编码 + Z3） |
 | `tla/compiler_sema_init_vis_extend` | Sema 确定赋值初始化、可见性/`sealed` 继承、孤儿扩展与常量求值 Z3 证明 |
+| `tla/compiler_sema_generics_coherence` | `SemaGenericsCoherence`（泛型扩展孤儿规则、重叠检测与类型替换组合一致性 + Z3） |
+| `tla/compiler_chir_opt_deep` | `ChirOptDeep`（CHIR 常量折叠、范围传播、内联燃料与支配性深度验证 + Z3） |
+| `tla/compiler_chir_translate_wasm` | `ChirTranslateWasm`（CHIR 到 Wasm 翻译、堆对象/异常处理与内存布局 + Z3） |
+| `tla/compiler_chir_bchir_eval` | `ChirBchirEval`（BCHIR 字节码求值器、异常帧、常量折叠与编译期求值边界 + Z3） |
+| `tla/compiler_codegen_x86_64_barrier` | x86-64 SysV/Win64 C ABI（含 Clang 实时预言机）、GC 读写屏障、TLS 与 EH Z3 证明 |
+| `tla/compiler_codegen_aarch64_win64` | `CodegenAarch64Win64`（AArch64/Win64 调用约定、结构体聚合传递与栈帧生成状态机 + Z3） |
 | `tla/compiler_runtime_vtable_apply` | 编译器/运行时 vtable 接口分发与 5 架构 `rt_apply` 汇编桩 ABI Z3 证明 |
 | `tla/compiler_mangle_when_ast` | `MangleWhenModel`（符号修饰/反修饰、`@When` 15 目标配置、AST 克隆与位置比较 + Z3） |
 
-### `cangjie-runtime` 标准库（16 组 / 24 规约）
+### `cjcj-llvm` 后端 Pass（2 组 / 2 规约）
+| 套件目录 | 规约 / 验证重点 |
+|---|---|
+| `tla/llvm_zgc_statepoint_deep` | `LlvmZgcStatepoint`（ZGC 屏障消除、BDV 格、StackMap 槽位对齐与 Spill/Reload 不变量 + Z3） |
+| `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
+
+### `cangjie-runtime` 标准库（20 组 / 28 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
+| `tla/stdlib_sync_atomic_conc` | `StdlibSyncConc`（读写锁/监视器/条件变量/信号量/计时器/线程组并发同步模型 + Z3） |
 | `tla/stdlib_collections` | 核心容器结构与迭代器失效（2 规约） |
 | `tla/stdlib_swisstable_sync` | `SwissTableHashMap`、`StdSyncPrimitives`（探测链/扩容/同步原语 + Z3） |
 | `tla/stdlib_io_ref` | `ObjectPoolWeakRef`、`BufferedStreamCursor`（2 规约） |
 | `tla/stdlib_time_io_fs_alg` | `BufferedStreamSeek`（缓冲流 seek/unread、日历代数与 POSIX/Windows 路径归一化 Z3） |
+| `tla/stdlib_fs_io_net_proc` | `StdlibFsIoNetProc`（文件系统、缓冲 I/O、网络套接字与子进程状态机深度模型 + Z3） |
 | `tla/stdlib_net_process_time` | `NetSocketLifecycle`、`ProcessLifecycle`（2 规约） |
 | `tla/stdlib_regex_sort` | `SortInvariant`、`RegexMatcher`（2 规约） |
 | `tla/stdlib_utf8_string_sort` | `SortTreeOrder`（TimSort 归并栈、Introsort、B-Tree/AVL 与 UTF-8 字符串切分/重复 Z3） |
+| `tla/stdlib_sort_unicode_binary` | `SortUnicodeBinary`（排序稳定性/枢轴、Unicode 13 码点表对照与二进制字节序编解码 + Z3） |
 | `tla/stdlib_regex_pool_random` | `ObjectPoolHandoff`、`RegexMatcherProgress`（对象池交接、正则区段进展与 8 种整数范围采样 Z3） |
 | `tla/stdlib_binary_convert_math` | `BigIntDecimalOps` 基础模型（1 规约） |
 | `tla/stdlib_math_numeric_bigint` | `BigIntDecimalOps` 深度模型（大整数试商修正、浮点 10^k 幂表与数值边界 Z3） |
@@ -60,8 +82,9 @@
 | `tla/stdlib_deque_list_tree` | `DequeListTreeOps`（`ArrayDeque`/`LinkedList`/`TreeMap` 环形扩容、节点重平衡与 `modCount` + Z3） |
 | `tla/stdlib_format_math_sb` | `StringBuilderFormat`（`StringBuilder` 扩容、`format` 宽度精度与 `math` 常量表 + Z3） |
 | `tla/stdlib_reflect_random_unittest` | `RandomRangeSampling`（反射、随机采样与单元测试钩子，1 规约） |
+| `tla/stdlib_convert_reflect_rt` | `ConvertReflectRt`（数值字符串转换、反射元数据与运行时桥接深度验证 + Z3） |
 
-### `cangjie-stdx`（16 组 / 22 规约）
+### `cangjie-stdx`（19 组 / 25 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/wasm_tls` | `TlsSessionWatchdog` 等 2 规约 |
@@ -74,26 +97,31 @@
 | `tla/stdx_crypto_digest_mac` | `DigestStreamState`（摘要/HMAC 状态机、常量时间比较与 JSON 数值边界 + Z3） |
 | `tla/stdx_actors_encoding` | Actor 邮箱与编码状态（1 规约） |
 | `tla/stdx_actors_tls_state` | `ActorFutureMailbox`、`TlsSessionAlpn`（Actor Future 超时、TLS 会话缓存/ALPN/SAN 与日志写入栈 + Z3） |
+| `tla/stdx_actors_crypto_tls_x509` | `StdxActorsTlsX509`（Actor 并发调度、TLS 握手状态机与 X.509 证书链校验 + Z3） |
 | `tla/stdx_encoding_compress` | `JsonParserState`、`TarArchiveState`（2 规约） |
 | `tla/stdx_json_url_ser` | `JsonStreamState`、`UrlNormalizeModel`（流式 JSON、URL 路径规范化与序列化模型 + Z3） |
 | `tla/stdx_compress_hex_base64` | `TarZlibStream`（Base64/Hex 双射编解码、Tar 八进制/PAX 与 Zlib 流进展 + Z3） |
 | `tla/stdx_log_serialization_effect` | `EffectHandlerStack`（效应处理器栈、日志与序列化，1 规约） |
 | `tla/stdx_syntax_intern_crypto` | `CryptoStreamState`（驻留池、语法注解与加密流，1 规约） |
+| `tla/stdx_syntax_effect_serial` | `StdxEffectSerial`（效应处理器、序列化 `Option`/`DataModel`、驻留池与 Fuzz 数据提供器 + Z3） |
+| `tla/stdx_syntax_aspect_dynload` | `StdxSyntaxAspectDynload`（语法树遍历、切面拦截与动态库加载生命周期 + Z3） |
 | `tla/stdx_fuzz_contract_loader` | `FuzzDataProviderState`（Fuzz 输入消费、契约与动态加载，1 规约） |
 
-### `cjcj-tools`（6 组 / 6 规约）
+### `cjcj-tools`（8 组 / 8 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/cjpm_resolver` | `CjpmBuildGraph`（CJPM 依赖解析、环检测、锁文件与增量构建图） |
 | `tla/tools_cjpm_lsp_deep` | `CjpmLspConcurrency`（CJPM 并行任务/锁竞争与 LSP 文档取消、工作线程并发协议 + Z3） |
+| `tla/tools_cjpm_workspace_lock` | `CjpmWorkspaceLock`（CJPM 工作区成员解析、锁文件一致性与测试成员隔离 + Z3） |
 | `tla/tools_lsp_lint_fmt` | `LspDocumentSync`（LSP 文档版本同步、取消与诊断发布） |
 | `tla/tools_cjlint_cjfmt` | `FormatterIdempotence`（代码格式化幂等性与静态检查过滤） |
 | `tla/tools_prof_trace_compat` | `TraceRecoverModel`（性能剖析追踪恢复与兼容性判定） |
 | `tla/tools_fmt_lint_cov_prof` | `ToolsPipelineModel`（`cjfmt`/`cjlint`/`cjcov`/`cjprof` 端到端管线与边界统计 + Z3） |
+| `tla/tools_trace_head_compat` | `ToolsTraceHeadCompat`（追踪文件头解析、版本兼容性与多工具边界校验 + Z3） |
 
 ---
 
-## 2. CBMC 源码直连验证桩（13 组 / 45 桩）
+## 2. CBMC 源码直连验证桩（14 组 / 46 桩）
 
 | 套件目录 | 桩数 | 验证目标 |
 |---|---:|---|
@@ -110,6 +138,7 @@
 | `cbmc/stdlib_posix_net_proc_c` | 3 | 直连 `process_ffi_unix.c`、`process_impl_linux.c`、`std/net/native/utils.c`（FD 平衡、参数/环境解析） |
 | `cbmc/stdx_crypto_compress_c` | 3 | 直连 `zlib.c`、`tar_native_unix.c`、`der_cert.c`（流指针生命周期、符号链接与 X.509 SAN/EKU） |
 | `cbmc/stdlib_remaining_c` | 3 | 直连 `regex_match.c`、`socket_buffer.c`、`time_common.c`（PCRE2 堆限、环形缓冲与时区文件解析） |
+| `cbmc/cjcj_runtime_c_abi` | 1 | 直连 `cjcj-runtime` C ABI 结构体布局、对象头、`TypeInfo`、`CjFileHeader`、EH/Net PAL（CBMC + ASan/UBSan + Z3） |
 
 ---
 
@@ -146,5 +175,5 @@
 ## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 102 份 `anchors.json`，验证 1,172 条文件锚点与 7,601 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 127 份 `anchors.json`，验证 1,626 条文件锚点与 10,825 个符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。

@@ -1,0 +1,32 @@
+{
+  "suite": "tla/llvm_zgc_statepoint_deep",
+  "anchors": [
+    {"model": "LlvmZgcStatepoint", "repo": "cjcj-llvm",
+     "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+     "symbols": ["elideDominatedBarrier", "elideDominatedBarriers", "analyzeDominatingBarriers",
+                 "hasSafepointBetween", "blockHasSafepoint", "hasNativeStubTransition",
+                 "modelGCStateAtCalls", "CJGCStateBundle", "ThreadGCDataABI",
+                 "LoadBadMask", "MarkBadMask", "StoreGoodMask", "StoreBadMask",
+                 "StoreBarrierBuffer", "GCDataPointer"]},
+    {"model": "LlvmZgcStatepoint", "repo": "cjcj-llvm",
+     "file": "llvm/lib/Transforms/Scalar/RewriteStatepointsForGC.cpp",
+     "symbols": ["findBasePointer", "findBaseDefiningValue", "isKnownBase",
+                 "BDVState", "computeLiveInValues", "GCPtrLivenessData",
+                 "DefiningValueMapTy"]},
+    {"model": "LlvmZgcStatepoint", "repo": "cjcj-llvm",
+     "file": "llvm/lib/CodeGen/StackMaps.cpp",
+     "symbols": ["calculateStackSlots", "recordCJStackMap", "emitStackmapHeader",
+                 "emitCallsiteEntries", "CJStackMapFormat", "StatepointOpers"]},
+    {"model": "LlvmZgcStatepoint", "repo": "cjcj-llvm",
+     "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+     "symbols": ["CJStackPointerInserter", "runOnMachineFunction",
+                 "findPointerArgFI", "canAlignStackPtrSlot",
+                 "getPointerRegFromDwarf", "getCJArgRegs", "parseFuncArgPointers"]},
+    {"model": "LlvmZgcStatepoint", "repo": "cjcj-llvm",
+     "file": "llvm/lib/CodeGen/CJGCState.h",
+     "symbols": ["CJGCStateBundle", "getCJGCStateBundleID"]},
+    {"model": "LlvmZgcStatepoint", "repo": "cjcj-llvm",
+     "file": "llvm/lib/IR/BuiltinGCs.cpp",
+     "symbols": ["CangjieGC"]}
+  ]
+}

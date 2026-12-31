@@ -65,11 +65,16 @@ jobs:
                   print(f"{k}={v}")
           PY
 
-  verify-tla:
-    name: Suite 1 — TLA+ BFS, Z3 & TLC
+  verify-tla-bfs:
+    name: Suite 1a — TLA+ BFS & Z3 (Shard ${{ matrix.shard }}/${{ matrix.total }})
     needs: pins
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+        total: [2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -102,11 +107,67 @@ jobs:
           ref: ${{ needs.pins.outputs.tools_sha }}
           path: repos/cjcj-tools
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-      - name: Install OpenJDK 17, Clang, Z3 & TLA+ TLC
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-llvm
+          ref: ${{ needs.pins.outputs.llvm_sha }}
+          path: repos/cjcj-llvm
+          sparse-checkout: |
+            llvm/include/llvm/CodeGen/CJMetadata.h
+            llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h
+            llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h
+            llvm/include/llvm/CodeGen/GCMetadata.h
+            llvm/include/llvm/CodeGen/MachineFunction.h
+            llvm/include/llvm/CodeGen/StackMapEncode.h
+            llvm/include/llvm/IR/CJStructTypeGCInfo.h
+            llvm/include/llvm/IR/DerivedTypes.h
+            llvm/include/llvm/IR/Statepoint.h
+            llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp
+            llvm/lib/CodeGen/CJBarrierLowering.cpp
+            llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp
+            llvm/lib/CodeGen/CJGCState.h
+            llvm/lib/CodeGen/CJMetadata.cpp
+            llvm/lib/CodeGen/CJStackPointerInserter.cpp
+            llvm/lib/CodeGen/CallingConvLower.cpp
+            llvm/lib/CodeGen/FixupStatepointCallerSaved.cpp
+            llvm/lib/CodeGen/GCMetadata.cpp
+            llvm/lib/CodeGen/PrologEpilogInserter.cpp
+            llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp
+            llvm/lib/CodeGen/StackMaps.cpp
+            llvm/lib/CodeGen/TargetFrameLoweringImpl.cpp
+            llvm/lib/IR/BuiltinGCs.cpp
+            llvm/lib/IR/CJStructTypeGCInfo.cpp
+            llvm/lib/IR/Mangler.cpp
+            llvm/lib/IR/Module.cpp
+            llvm/lib/IR/SafepointIRVerifier.cpp
+            llvm/lib/MC/MCObjectFileInfo.cpp
+            llvm/lib/Target/AArch64/AArch64AsmPrinter.h
+            llvm/lib/Target/AArch64/AArch64CallingConvention.td
+            llvm/lib/Target/AArch64/AArch64FastISel.cpp
+            llvm/lib/Target/AArch64/AArch64FrameLowering.cpp
+            llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
+            llvm/lib/Target/AArch64/AArch64PrologueEpilogue.cpp
+            llvm/lib/Target/AArch64/AArch64RegisterInfo.cpp
+            llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp
+            llvm/lib/Target/AArch64/GISel/AArch64CallLowering.cpp
+            llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp
+            llvm/lib/Target/X86/CangjieX86MCInstLower.cpp
+            llvm/lib/Target/X86/X86AsmPrinter.cpp
+            llvm/lib/Target/X86/X86CallingConv.td
+            llvm/lib/Target/X86/X86FastISel.cpp
+            llvm/lib/Target/X86/X86FrameLowering.cpp
+            llvm/lib/Target/X86/X86ISelLoweringCall.cpp
+            llvm/lib/Target/X86/X86MCInstLower.cpp
+            llvm/lib/Target/X86/X86RegisterInfo.cpp
+            llvm/lib/Transforms/Scalar/RewriteStatepointsForGC.cpp
+            llvm/lib/Transforms/Scalar/SROA.cpp
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - name: Install OpenJDK 17, GCC, Clang, Z3 & TLA+ TLC
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             openjdk-17-jre-headless \
+            gcc \
             clang \
             curl \
             python3-z3
@@ -115,11 +176,13 @@ jobs:
             -o "${TLA2TOOLS_JAR}"
           java -version
           python3 -c "import z3; print('z3', z3.get_version_string())"
-      - name: Run TLA+ suites (BFS + Z3 + TLC)
+      - name: Run TLA+ BFS/Z3 shard ${{ matrix.shard }}/${{ matrix.total }}
         run: |
           set -o pipefail
           python3 scripts/verify_all.py \
-            --suite tla \
+            --suite tla-bfs \
+            --shard-index ${{ matrix.shard }} \
+            --shard-count ${{ matrix.total }} \
             --no-siblings \
             --require-tlc \
             --rt repos/cjcj-runtime \
@@ -127,22 +190,65 @@ jobs:
             --stdlib repos/cangjie-runtime \
             --stdx repos/cangjie-stdx \
             --tools repos/cjcj-tools \
-            | tee formal_tla.log
-      - name: Publish TLA+ Summary
+            --llvm repos/cjcj-llvm \
+            | tee formal_tla_bfs_${{ matrix.shard }}.log
+      - name: Publish TLA+ BFS Summary
         if: always()
         run: |
           {
-            echo "## TLA+ Verification Summary"
+            echo "## TLA+ BFS/Z3 Shard ${{ matrix.shard }}/${{ matrix.total }} Summary"
             echo '```text'
-            tail -n 80 formal_tla.log || true
+            tail -n 80 formal_tla_bfs_${{ matrix.shard }}.log || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload TLA+ log
+      - name: Upload TLA+ BFS log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: formal-tla-log
-          path: formal_tla.log
+          name: formal-tla-bfs-${{ matrix.shard }}-log
+          path: formal_tla_bfs_${{ matrix.shard }}.log
+          retention-days: 14
+
+  verify-tla-tlc:
+    name: Suite 1b — TLA+ TLC Model Checker (All Specs)
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenJDK 17 & TLA+ TLC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            openjdk-17-jre-headless \
+            curl
+          sudo curl -fsSL \
+            "https://github.com/tlaplus/tlaplus/releases/download/${TLA2TOOLS_VERSION}/tla2tools.jar" \
+            -o "${TLA2TOOLS_JAR}"
+          java -version
+      - name: Run TLC on all TLA+ specs
+        run: |
+          set -o pipefail
+          python3 scripts/verify_all.py \
+            --suite tla-tlc \
+            --no-siblings \
+            --require-tlc \
+            | tee formal_tla_tlc.log
+      - name: Publish TLA+ TLC Summary
+        if: always()
+        run: |
+          {
+            echo "## TLA+ TLC Verification Summary"
+            echo '```text'
+            tail -n 80 formal_tla_tlc.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload TLA+ TLC log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-tla-tlc-log
+          path: formal_tla_tlc.log
           retention-days: 14
 
   verify-cbmc:
@@ -170,10 +276,10 @@ jobs:
           ref: ${{ needs.pins.outputs.stdx_sha }}
           path: repos/cangjie-stdx
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-      - name: Install GCC, Clang & CBMC 6.6.0
+      - name: Install GCC, Clang, Z3 & CBMC 6.6.0
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc clang curl
+          sudo apt-get install -y --no-install-recommends gcc clang curl python3-z3
           if curl -fsSL \
             "https://github.com/diffblue/cbmc/releases/download/cbmc-6.6.0/ubuntu-24.04-cbmc-6.6.0-Linux.deb" \
             -o /tmp/cbmc-6.6.0.deb; then
@@ -254,17 +360,54 @@ jobs:
           ref: ${{ needs.pins.outputs.llvm_sha }}
           path: repos/cjcj-llvm
           sparse-checkout: |
+            llvm/include/llvm/CodeGen/CJMetadata.h
             llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h
+            llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h
+            llvm/include/llvm/CodeGen/GCMetadata.h
+            llvm/include/llvm/CodeGen/MachineFunction.h
+            llvm/include/llvm/CodeGen/StackMapEncode.h
+            llvm/include/llvm/IR/CJStructTypeGCInfo.h
+            llvm/include/llvm/IR/DerivedTypes.h
+            llvm/include/llvm/IR/Statepoint.h
+            llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp
             llvm/lib/CodeGen/CJBarrierLowering.cpp
             llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp
+            llvm/lib/CodeGen/CJGCState.h
             llvm/lib/CodeGen/CJMetadata.cpp
             llvm/lib/CodeGen/CJStackPointerInserter.cpp
+            llvm/lib/CodeGen/CallingConvLower.cpp
+            llvm/lib/CodeGen/FixupStatepointCallerSaved.cpp
+            llvm/lib/CodeGen/GCMetadata.cpp
+            llvm/lib/CodeGen/PrologEpilogInserter.cpp
+            llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp
             llvm/lib/CodeGen/StackMaps.cpp
+            llvm/lib/CodeGen/TargetFrameLoweringImpl.cpp
+            llvm/lib/IR/BuiltinGCs.cpp
             llvm/lib/IR/CJStructTypeGCInfo.cpp
+            llvm/lib/IR/Mangler.cpp
+            llvm/lib/IR/Module.cpp
+            llvm/lib/IR/SafepointIRVerifier.cpp
             llvm/lib/MC/MCObjectFileInfo.cpp
+            llvm/lib/Target/AArch64/AArch64AsmPrinter.h
+            llvm/lib/Target/AArch64/AArch64CallingConvention.td
+            llvm/lib/Target/AArch64/AArch64FastISel.cpp
+            llvm/lib/Target/AArch64/AArch64FrameLowering.cpp
+            llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
+            llvm/lib/Target/AArch64/AArch64PrologueEpilogue.cpp
+            llvm/lib/Target/AArch64/AArch64RegisterInfo.cpp
             llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp
+            llvm/lib/Target/AArch64/GISel/AArch64CallLowering.cpp
             llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp
             llvm/lib/Target/X86/CangjieX86MCInstLower.cpp
+            llvm/lib/Target/X86/X86AsmPrinter.cpp
+            llvm/lib/Target/X86/X86CallingConv.td
+            llvm/lib/Target/X86/X86FastISel.cpp
+            llvm/lib/Target/X86/X86FrameLowering.cpp
+            llvm/lib/Target/X86/X86ISelLoweringCall.cpp
+            llvm/lib/Target/X86/X86MCInstLower.cpp
+            llvm/lib/Target/X86/X86RegisterInfo.cpp
+            llvm/lib/Transforms/Scalar/RewriteStatepointsForGC.cpp
+            llvm/lib/Transforms/Scalar/SROA.cpp
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - name: Install GCC, Clang, LLVM tools & Z3
         run: |

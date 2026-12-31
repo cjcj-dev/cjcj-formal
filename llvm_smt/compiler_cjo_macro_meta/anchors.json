@@ -89,7 +89,6 @@
       "file": "packages/modules/src/CjoSignatureMaterializer.cj",
       "symbols": [
         "func GetFormatExprByIndex(exprIndex: UInt32): PackageFormat_Expr {",
-        "CJC_ASSERT(exprIndex != 0u32)",
         "reader.VectorOffsetElement(flatAllExprs, Int64(exprIndex) - 1)"
       ]
     },

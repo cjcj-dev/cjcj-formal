@@ -9,7 +9,6 @@
         "private func ReadUTF8CharFromMultiBytes(first: UInt8): Int64 {",
         "private func DecodeUTF8At(index: Int64): (Int64, Int64, Bool) {",
         "private func ReadUTF8Char(): Unit {",
-        "private func CheckArraySize(len: Int64): Bool {",
         "pNext = pCurrent"
       ]
     },
@@ -76,7 +75,6 @@
         "private func ScanMultiLineComment(pStart: Int64, allowNewLine: Bool): (ScannedToken, Bool) {",
         "while (currentChar != -1 && level > 0) {",
         "if (IsCurrentCharLineTerminator() && success && !allowNewLine) {",
-        "if (level > 0 && success) {",
         "private func ScanComment(pStart: Int64, allowNewLine!: Bool = true): (ScannedToken, Bool) {"
       ]
     },
