@@ -44,7 +44,7 @@ def run_job(cmd, timeout=TIMEOUT_PER_JOB, cwd=None):
         return -2, "", f"NOT FOUND: {cmd[0]}"
 
 def compile_and_run(compiler, mutant, tmpdir):
-    out = tmpdir / f"{compiler}_m{mutant}"
+    out = tmpdir / f"{Path(compiler).name}_m{mutant}"
     flags = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all",
              "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
              f"-DMUTANT={mutant}", "-o", str(out), str(HARNESS)]
@@ -60,7 +60,7 @@ def compile_and_run(compiler, mutant, tmpdir):
         return ("negative", compiler, mutant, rc2, stdout2, stderr2)
 
 def run_cbmc(harness, mutant):
-    cbmc = find_tool("cbmc")
+    cbmc = os.environ.get("CBMC") or find_tool("cbmc")
     if not cbmc:
         return ("skip", "cbmc", mutant, "CBMC not installed")
     flags = ["--bounds-check", "--pointer-check", "--signed-overflow-check",
