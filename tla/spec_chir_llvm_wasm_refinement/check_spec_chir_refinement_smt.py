@@ -579,11 +579,10 @@ def solve(idx):
     return mode, name, r == want, str(r), time.time() - t0
 
 
-def run(jobs=16, verbose=False):
-    with ProcessPoolExecutor(jobs) as ex:
-        sweeps = [ex.submit(corner_sweep, a) for a in WIDTHS]
-        res = list(ex.map(solve, range(len(CASES))))
-        sweeps = [f.result() for f in sweeps]
+def run(jobs=1, verbose=False):
+    # Run sequentially to avoid fork()-after-Z3 deadlocks on Linux libz3 (wall ~4s).
+    sweeps = [corner_sweep(a) for a in WIDTHS]
+    res = [solve(i) for i in range(len(CASES))]
     bad = [b for _, bs in sweeps for b in bs]
     for b in bad[:5]:
         print(f"  [FAIL] CORNER {b}")
