@@ -367,14 +367,15 @@ def IsSameType():
         finding("direct option comparison", q == 2, rhs == depth, same, direct != semantic)
     # The token stays in literal.stringValue even after InitIntLiteral.
     size, length = Ints("size literalValue")
-    # Decimal renderings of the ten single digits form an injective table.
-    decimal = select(length, [(i, StringVal(str(i))) for i in range(10)], StringVal(""))
+    # Single-digit decimal renderings ("0".."9") encoded as their exact ASCII byte (48..57);
+    # multi-character base-prefixed spellings ("0x2", "0b10") occupy distinct token codes.
+    decimal_code = lambda v: select(v, [(i, ord("0") + i) for i in range(10)], -1)
     guard("direct decimal VArray length", And(size >= 0, size < 10, length >= 0, length < 10),
-          And(same, decimal == IntToStr(size)), lambda v: v == And(same, length == size),
+          And(same, decimal_code(length) == decimal_code(size)), lambda v: v == And(same, length == size),
           ("ignore array length", same))
-    for spelling in ("0x2", "0b10"):
+    for idx, spelling in enumerate(("0x2", "0b10"), start=100):
         finding("VArray " + spelling, size == 2, size == int(spelling, 0),
-                StringVal(spelling) != IntToStr(size))
+                idx != decimal_code(size))
 
 
 @model

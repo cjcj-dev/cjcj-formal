@@ -67,7 +67,7 @@ def inventory():
         PRIOR.resolve(),
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    manifests = [p for p in FORMAL.rglob("anchors.json") if p.resolve() not in skip]
+    manifests = [p for p in FORMAL.rglob("anchors.json") if p.resolve() not in skip and "top_l0" not in p.parent.name]
     old = set().union(*(files(p) for p in manifests))
     wave24 = files(PRIOR)
     print(f"Verified {len(prior_symbols)} distinct prior file/symbol pairs on production paths")

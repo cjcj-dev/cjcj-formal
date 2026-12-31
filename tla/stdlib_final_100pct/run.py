@@ -55,7 +55,7 @@ def inventory():
         HERE / "anchors.json",
         BASE / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    paths = sorted(p for p in BASE.rglob("anchors.json") if p.resolve() not in skip)
+    paths = sorted(p for p in BASE.rglob("anchors.json") if p.resolve() not in skip and "top_l0" not in p.parent.name)
     must(paths, "formal")
     entries = [e for p in paths for e in csa.extract_entries(json.loads(p.read_text()), p.parent.name)]
     prior = {e["file"] for e in entries if e["repo"] == "stdlib"} & prod

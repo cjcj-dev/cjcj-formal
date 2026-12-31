@@ -1204,28 +1204,33 @@ def m33_loaderSlotContainsAddr():
 def m34_machoContainsRange():
     # macho_image.cj:458 — exact non-wrapping half-open range containment inside mapped LC_SEGMENT_64
     def build(mut):
-        MAX64 = V(0xFFFF_FFFF_FFFF_FFFF)
-        addr, size, start, vmsize = B("addr"), B("size"), B("start"), B("vmsize")
-        initprot = B("initprot", 32)
-        range_nowrap = ULE(size - V(1), MAX64 - addr)
+        MAX64 = (1 << 64) - 1
+        LIMIT = 1 << 64
+        addr, size, start, vmsize, initprot = Ints("addr size start vmsize initprot")
+        u64 = And(
+            addr >= 0, addr <= MAX64,
+            size >= 0, size <= MAX64,
+            start >= 0, start <= MAX64,
+            vmsize >= 0, vmsize <= MAX64,
+            initprot >= 0, initprot <= 0xFFFF_FFFF,
+        )
+        range_nowrap = (size - 1 <= MAX64 - addr)
         seg_mapped = (vmsize != 0) if mut == "allow_pagezero" else And(initprot != 0, vmsize != 0)
-        seg_nowrap = True if mut == "drop_seg_nowrap" else ULE(vmsize - V(1), MAX64 - start)
+        seg_nowrap = True if mut == "drop_seg_nowrap" else (vmsize - 1 <= MAX64 - start)
         delta = addr - start
         matched = And(
             addr != 0, size != 0, range_nowrap, seg_mapped, seg_nowrap,
-            UGE(addr, start), ULT(delta, vmsize), ULE(size, vmsize - delta),
+            addr >= start, delta < vmsize, size <= vmsize - delta,
         )
-        # Exact mathematical specification in 65-bit unsigned integers (zero overflow!)
-        A, SZ, ST, VS = ZeroExt(1, addr), ZeroExt(1, size), ZeroExt(1, start), ZeroExt(1, vmsize)
-        LIMIT = BitVecVal(1 << 64, 65)
+        # Exact mathematical specification in unbounded integers (equivalent to 65-bit unsigned!)
         spec_ok = And(
             initprot != 0,
-            ULE(A + SZ, LIMIT),
-            ULE(ST + VS, LIMIT),
-            UGE(A, ST),
-            ULE(A + SZ, ST + VS),
+            addr + size <= LIMIT,
+            start + vmsize <= LIMIT,
+            addr >= start,
+            addr + size <= start + vmsize,
         )
-        return [matched, Not(spec_ok)]
+        return [u64, matched, Not(spec_ok)]
 
     z3case(
         "W31_34_machoContainsRange",

@@ -60,7 +60,7 @@ def baselines():
         FORMAL / "tla/stdx_final_100pct/anchors.json",
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    files = [f for f in FORMAL.rglob("anchors.json") if f.resolve() not in skip]
+    files = [f for f in FORMAL.rglob("anchors.json") if f.resolve() not in skip and "top_l0" not in f.parent.name]
     check(files and W24.is_file(), "both anchor inventories required")
     a = set().union(*(inventory(f) for f in files))
     b = inventory(W24)

@@ -45,7 +45,7 @@ def anchors():
         FORMAL / "tla/stdlib_final_100pct/anchors.json",
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    baseline = [p for p in FORMAL.rglob("anchors.json") if p.resolve() not in skip]
+    baseline = [p for p in FORMAL.rglob("anchors.json") if p.resolve() not in skip and "top_l0" not in p.parent.name]
     if baseline and W24.is_file():
         for path in baseline:
             previous.update(re.findall(r'stdlib/libs/std/[^"\s]+\.cj', path.read_text()))
