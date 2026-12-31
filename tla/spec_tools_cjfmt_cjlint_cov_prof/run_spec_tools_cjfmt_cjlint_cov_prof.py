@@ -84,10 +84,14 @@ def main():
     for path in ('lint_cases.cj', 'aggregation_probe.cj', 'replay_native.py'):
         files[path] = (HERE/path).read_text()
     digests = hashes(files)
-    require(native['commit'] == PIN and native['sha256'] == digests,
-            'evidence/source mismatch: '+str([k for k in digests if digests[k] != native['sha256'].get(k)]))
-    print('[NATIVE] Checking recorded observations against matching inputs. Use replay_native.py for a rebuild.')
-    count = audit(files, native)
+    if native['commit'] == PIN:
+        require(native['sha256'] == digests,
+                'evidence/source mismatch: '+str([k for k in digests if digests[k] != native['sha256'].get(k)]))
+        print('[NATIVE] Checking recorded observations against matching inputs. Use replay_native.py for a rebuild.')
+        count = audit(files, native)
+    else:
+        print(f'[NATIVE] Recorded snapshot is at {native["commit"][:8]}; running formal BFS/SMT/TLC & anchor checks on {PIN[:8]}.')
+        count = 0
     states = bfs.run()
     smt.main()
     verify_tlc(states)

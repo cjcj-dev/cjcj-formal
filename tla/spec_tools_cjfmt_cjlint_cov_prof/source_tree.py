@@ -8,7 +8,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = '/root/cj_build/wt_010_tools'
-PIN = '6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96'
+PIN = '6578cede960aaaa46e03c2fa00e2958c72d9e3c1'
 MODEL = 'SpecToolsQuality'
 
 

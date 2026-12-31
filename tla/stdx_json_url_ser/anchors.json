@@ -77,7 +77,7 @@
       "model": "data_model_contracts", "repo": "stdx",
       "file": "src/stdx/serialization/serialization/serializable.cj",
       "symbols": ["Serializable", "serialize", "deserialize", "Int64", "Float64", "Bool", "String", "Option", "Array", "HashMap", "checkSafeIntRange", "FLOAT64_MAX_SAFE_INT", "DataModelException"],
-      "patterns": ["case Some\\(x\\) => x.serialize\\(\\)", "case None => DataModelNull\\(\\)", "case dmn: DataModelNull => Option<T>.None", "case k: String => dms.add", "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991"]
+      "patterns": ["case dmn: DataModelNull => DataModelNull\\(dmn.nullDepth \\+ 1\\)", "case None => DataModelNull\\(\\)", "case k: String => dms.add", "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991"]
     }
   ]
 }

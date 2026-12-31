@@ -29,7 +29,7 @@ ROOT = "stdlib/libs/std/"
 TYPES = (("Int8", 8, True), ("Int64", 64, True), ("UInt64", 64, False))
 OPS = ("Add", "Sub", "Mul", "Div", "Mod", "Neg")
 HASHES = {
-    "core/string.cj": "2bec38f7adeb8d574c90c957a4f90497d5d2b5fed41a94a8b1f789b8d5d0cacb",
+    "core/string.cj": "d5a554a3dc5db19e7424ff72368ebb19c3e503ed87e79bac85f05a07b12f1870",
     "core/string_common.cj": "baee62607126888328a85b01683e6e61e168dcc15d56e64361edcd9520ed0b44",
     "core/char_extension.cj": "0b2b9fbd4dc767c7927dc1e86730a90a38ce3f9ff32e519a889c483e4463b397",
     "core/duration.cj": "250166bda8d699925bb42c02370911d5bac94adcd76dd8214a29b91bd3b9b6c4",
@@ -39,7 +39,7 @@ HASHES = {
     "overflow/wrapping_op.cj": "b6d07aa099ea30cc2c713e611b27702c3b110bac514adf4036255c9eabdf5876",
     "overflow/saturating_op.cj": "1abba9e5564f1476c001966ec863a9c86d901f7e8d529d26e7e0068384d3a34b",
     "time/constants.cj": "3c8dc9429597ead3ca4fce2a0dbb61ccd5df30553b4e9d46eded043d7a054aeb",
-    "time/date_time.cj": "d053c09a1852a5ad644f225dd158a288e7d2d1df34634d0cadae44e58c8e8cae",
+    "time/date_time.cj": "c1bbe440503ff6d46bd7bb9f42bf6bd379b1caa4a78ec5c0321e0dc9e5a78d03",
 }
 
 

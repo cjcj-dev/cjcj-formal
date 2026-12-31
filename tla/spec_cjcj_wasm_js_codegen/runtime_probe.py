@@ -171,7 +171,15 @@ def module(binary, runtime):
         return int(re.search(rf"{name}: UInt32 = (\d+)u32", binary)[1])
 
     start, minimum, maximum = map(setting, ["nextDataOffset", "initialPages", "maxPages"])
-    for name, literal in re.findall(r"(data\w+) = mod.addData\((.+), align: 1u32\)", runtime):
+    data_matches = re.findall(r"(data\w+) = mod.addData\((.+), align: 1u32\)", runtime)
+    if not data_matches:
+        for name, prop_body in re.findall(
+            r"public prop (data\w+): UInt32 \{ get\(\) \{\n(.*?)\n    \} \}", runtime, re.DOTALL
+        ):
+            m_data = re.search(r"mod\.addData\((.+?), align: 1u32\)", prop_body)
+            if m_data:
+                data_matches.append((name, m_data[1]))
+    for name, literal in data_matches:
         data = b"\n" if literal == "[10u8]" else json.loads(literal.removesuffix(".toArray()")).encode()
         env[name] = start
         segments.append(b"\0" + constant(start) + sized(data))
@@ -183,14 +191,31 @@ def module(binary, runtime):
         )
     }
     used = set()
-    for symbol, name, argv in re.findall(
-        r"^ +([a-zA-Z]+\w*) = (emit\w+)\((.*)\)$", runtime, re.MULTILINE
-    ):
+    calls = [
+        (symbol, name, argv, {})
+        for symbol, name, argv in re.findall(
+            r"^ +([a-zA-Z]+\w*) = (emit\w+)\((.*)\)$", runtime, re.MULTILINE
+        )
+    ]
+    if not calls:
+        for symbol, prop_body in re.findall(
+            r"public prop (fn\w+): UInt32 \{ get\(\) \{\n(.*?)\n    \} \}", runtime, re.DOTALL
+        ):
+            m_call = re.search(r"let v = (emit\w+)\(([^)]+)\)", prop_body)
+            if not m_call:
+                continue
+            extra = {}
+            m_len = re.search(r"let len: Int32 = if \(compactTraps\) \{ \d+ \} else \{ (\d+) \}", prop_body)
+            if m_len:
+                extra["len"] = int(m_len[1])
+            calls.append((symbol, m_call[1], m_call[2], extra))
+    for symbol, name, argv, extra in calls:
         params, body = defs[name]
         actual = argv.split(", ")
         assert_equal((len(actual), actual[0]), (len(params), "mod"))
         local = env.copy()
-        local.update((key, number(val, env)) for key, val in zip(params[1:], actual[1:]))
+        local.update(extra)
+        local.update((key, number(val, local)) for key, val in zip(params[1:], actual[1:]))
         sig, code = helper(body, local, ops, mem)
         env[symbol] = len(types)
         exports.append(sized(symbol.encode()) + b"\0" + leb(len(types)))

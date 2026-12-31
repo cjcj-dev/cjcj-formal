@@ -128,7 +128,12 @@ class Recovery:
 
     def recover(self, raw, table, fault=None):
         line = runes(raw)
-        found = self.frame.search(line)
+        matcher = (
+            re.compile(self.frame.pattern.lstrip("^").rstrip("$"))
+            if fault == "partial match"
+            else self.frame
+        )
+        found = matcher.search(line)
         if not found or (found.group() != line and fault != "partial match"):
             return line
         key = self.name.search(line).group()[3:-1].removeprefix("_")

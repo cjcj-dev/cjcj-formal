@@ -1,0 +1,260 @@
+{
+  "suite": "mc/rt_asm_mc_binary_lowering",
+  "repo": "cjcj-runtime",
+  "anchors": [
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/00_context.cj",
+      "symbols": [
+        "LX64_CTX_RSP",
+        "LX64_CTX_RBX",
+        "LX64_CTX_R15",
+        "LX64_CTX_MXCSR",
+        "LA64_CTX_X18",
+        "LA64_CTX_X28",
+        "LA64_CTX_X30_LR",
+        "LA64_CTX_SP",
+        "LA64_CTX_FPCR"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "CJT_OFF_CONTEXT",
+        "CJT_CTX_PC_OFF",
+        "CJT_CTX_FP_OFF"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/00_x86_64.cj",
+      "symbols": [
+        ".Lx86_64_vocabulary",
+        "Func",
+        "EndFunc",
+        "Enter",
+        "Leave",
+        "SpillXMM",
+        "ReloadXMM",
+        "SaveCallee",
+        "RestoreCallee",
+        "ReadThreadBase"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/ir/atomics_and_hooks.ll",
+      "symbols": [
+        "@cj_atomic_load_u32",
+        "@cj_atomic_store_u32",
+        "@cj_atomic_cas_u32",
+        "@cj_atomic_load_u64",
+        "@cj_atomic_store_u64",
+        "@cj_atomic_cas_u64",
+        "@__atomic_load_8",
+        "@__atomic_store_8",
+        "@cj_atomic_fence_seqcst",
+        ";--- darwin",
+        ";--- bounds"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjstart_x86_64_darwin.cj",
+      "symbols": [
+        "__CJ_Init_Start",
+        "__CJ_Fini_End",
+        "__CJMetadataStart"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjstart_aarch64_darwin.cj",
+      "symbols": [
+        "__CJ_Init_Start",
+        "__CJ_Fini_End",
+        "__CJMetadataStart"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/x86_64.cj",
+      "symbols": [
+        "cj_sys_syscall6",
+        "cj_ctx_init",
+        "cj_ctx_swap",
+        "CJThreadMcall",
+        "CJThreadMcallNosave",
+        "CjCtxSave",
+        "CjCtxResume",
+        "CjRebind"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cpu_gate_x86_64.cj",
+      "symbols": [
+        "_CGP_cjcj_cpu_gate",
+        "CJCJ_GATE_CHECK"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/rt_stubs_x86_64.cj",
+      "symbols": [
+        ".LSTUB_GPR_BYTES",
+        ".LSTUB_VECTOR_BYTES",
+        "StubPushGPRs",
+        "StubXMMs",
+        "CJ_MCC_HandleSafepoint",
+        "CJ_MCC_HandleReturnSafepoint",
+        "CJ_MCC_StackGrowStub",
+        "CJ_MCC_C2NStub",
+        "CJ_MCC_N2CStub",
+        "CJ_MCC_I2NStub",
+        "CJ_MCC_ExclusiveScope",
+        "CalleeSavedRegistersStub",
+        "CJ_MCC_StartLocalRegion"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjstart_x86_64.cj",
+      "symbols": [
+        "__CJ_ImageRetainV1",
+        "__CJMetadataStart",
+        "CJMETA_RANGE"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjpgo_x86_64.cj",
+      "symbols": [
+        "__CJ_Register_PGO",
+        "CJ_MRT_RegisterProfDumpFunc"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/aarch64.cj",
+      "symbols": [
+        "cj_sys_syscall6",
+        "cj_ctx_init",
+        "cj_ctx_swap",
+        "CJThreadMcall",
+        "CJThreadMcallNosave",
+        "CjCtxSave",
+        "CjCtxResume",
+        "CjRebind"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cpu_gate_aarch64.cj",
+      "symbols": [
+        "_CGP_cjcj_cpu_gate"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj",
+      "symbols": [
+        ".LSTUB_FRAME_BYTES",
+        "A64AllRegsSave",
+        "A64AllRegsRestore",
+        "CJ_MCC_HandleSafepoint",
+        "CJ_MCC_HandleReturnSafepoint",
+        "CJ_MCC_StackGrowStub",
+        "CJ_MCC_C2NStub",
+        "CJ_MCC_N2CStub",
+        "CJ_MCC_I2NStub",
+        "CJ_MCC_ExclusiveScope",
+        "CalleeSavedStubFrameSize",
+        "LocalRegionStub"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjstart_aarch64.cj",
+      "symbols": [
+        "__CJ_ImageRetainV1",
+        "__CJMetadataStart",
+        "CJMETA_RANGE"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjpgo_aarch64.cj",
+      "symbols": [
+        "__CJ_Register_PGO",
+        "CJ_MRT_RegisterProfDumpFunc"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/x86_64_win.cj",
+      "symbols": [
+        ".LSafepointStubFrameSize",
+        ".LReturnSafepointStubFrameSize",
+        ".LStackGrowStubFrame",
+        "CJ_MCC_HandleSafepoint",
+        "CJ_MCC_HandleReturnSafepoint",
+        "CJ_MCC_StackGrowStub",
+        "CJ_MCC_C2NStub",
+        "CJ_MCC_N2CStub",
+        "CJ_MCC_I2NStub",
+        "CJ_MCC_ExclusiveScope",
+        "CalleeSavedRegistersStub",
+        "LocalRegionStub",
+        "cj_ctx_swap"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjstart_x86_64_win.cj",
+      "symbols": [
+        "__CJMetadataStart",
+        "__CJ_NativeRegistrationV1",
+        "CJMETA_COFF_BOUNDS"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/asm/cjstartdllentry_x86_64_win.cj",
+      "symbols": [
+        "__CJ_DllMainCRTStartupV1"
+      ]
+    },
+    {
+      "model": "RtAsmMcBinaryLowering",
+      "repo": "cjcj-runtime",
+      "file": "src/cjcj_abi_bridge.S",
+      "symbols": [
+        "PreserveTlsBridge",
+        "GlibcForward",
+        "cjcj_throw",
+        "cjcj_wrap_MCC_NewObject"
+      ]
+    }
+  ]
+}

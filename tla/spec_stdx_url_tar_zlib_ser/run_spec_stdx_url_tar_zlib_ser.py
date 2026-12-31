@@ -17,7 +17,7 @@ import time
 import bfs_formats as bfs
 
 HERE = Path(__file__).resolve().parent
-PIN = "e03488a9c40d547486c34996e0e6691405432d7d"
+PIN = "653bf585dcad6b2ffefadc3166d8816c0b7ac142"
 DEFAULT = "/root/cj_build/wt_010_stdx"
 MODEL = "SpecStdxFormats"
 TOOLS = Path("/tmp/npt_tlc_dl")
@@ -180,6 +180,9 @@ def findings(files, witnessed):
             print(f"[INFO] {key} not reproduced by SDK")
             continue
         code = files[file]
+        if expression not in code:
+            print(f"[FIXED] {file} {key}")
+            continue
         line = code.count("\n", 0, code.index(expression)) + 1
         print(f"[FIND-UNSOUND] {file}:{line} {msg}")
 

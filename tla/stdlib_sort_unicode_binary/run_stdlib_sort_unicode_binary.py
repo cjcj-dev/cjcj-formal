@@ -99,7 +99,7 @@ def check_numeric_sources(src):
 def tlc(expected):
     tool_dir = HERE/'.tools'
     local = tool_dir/'jre/jdk4py/java-runtime/bin/java'
-    java = shutil.which('java') or (str(local) if local.is_file() else None)
+    java = os.getenv('JAVA') or shutil.which('java') or (str(local) if local.is_file() else None)
     jar = os.getenv('TLA2TOOLS_JAR') or os.getenv('TLA2TOOLS')
     if not jar:
         jar = next((str(p) for p in (tool_dir/'tla2tools.jar', HERE/'tla2tools.jar',

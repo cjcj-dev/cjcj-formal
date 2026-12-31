@@ -63,7 +63,7 @@
       "repo": "cjcj",
       "file": "packages/lex/src/Lexer.cj",
       "symbols": [
-        "private func ScanMultiLineRawString(pStart: Int64): (ScannedToken, Bool) {",
+        "private func ScanMultiLineRawString(pStart: Int64, allowNewline!: Bool = true): (ScannedToken, Bool) {",
         "pNext = pStart + 1"
       ]
     },

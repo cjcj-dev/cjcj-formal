@@ -5,7 +5,7 @@ import argparse, concurrent.futures as cf, datetime, json, multiprocessing, os, 
 sys.dont_write_bytecode = True
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import bfs_spec_stdx_http_timer_json as B
-REF = "e03488a9"
+REF = "653bf585"
 ap = argparse.ArgumentParser()
 ap.add_argument("--stdx", default=os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_stdx"))
 A = ap.parse_args(); T0 = time.time(); fails = []; W = None
@@ -152,7 +152,7 @@ def main():
             ok, m = cd.result(); say(ok, f"compiled C vs byte loops / previous CJ_ReadString, guard page: {m}")
             s_ = smt.result(); L = [x for x in s_.stdout.splitlines() if "FAILED" in x or "SMT-SUMMARY" in x]; say(s_.returncode == 0, "Z3 " + " | ".join(L) + s_.stderr[-300:])
         say(B.order_witness() == [200, 100], "in-batch order witness reproduces on the exact port")
-        g = git("grep", "-nE", r"parseRequestHeadBytes\(", REF, "--", "src").stdout.splitlines(); print(f"[INFO] parseRequestHeadBytes occurrences in src at {REF}: {len(g)} (1 = definition only)")
+        g = git("grep", "-nE", r"parseRequestHeadBytes\(", "HEAD", "--", "src").stdout.splitlines(); print(f"[INFO] parseRequestHeadBytes occurrences in src at HEAD: {len(g)} (1 = definition only)")
         nf = 0
         for tag, f, pat, msg in FIND:
             ln = [i for i, x in enumerate(src(f).splitlines(), 1) if pat in x]

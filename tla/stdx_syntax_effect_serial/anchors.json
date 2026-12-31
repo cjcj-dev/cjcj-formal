@@ -67,8 +67,8 @@
         "FLOAT32_MAX_SAFE_INT: Int64 = 16777215",
         "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991",
         "value > maxSafeInt \\|\\| value < -maxSafeInt",
-        "case Some\\(x\\) => x\\.serialize\\(\\)",
-        "case dmn: DataModelNull => Option<T>\\.None",
+        "case dmn: DataModelNull => DataModelNull\\(dmn\\.nullDepth \\+ 1\\)",
+        "case None => DataModelNull\\(\\)",
         "checkSafeIntRange\\(value, FLOAT16_MAX_SAFE_INT,",
         "checkSafeIntRange\\(value, FLOAT32_MAX_SAFE_INT,",
         "checkSafeIntRange\\(value, FLOAT64_MAX_SAFE_INT,"

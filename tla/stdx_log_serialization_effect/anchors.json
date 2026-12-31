@@ -41,7 +41,7 @@
       "repo": "stdx",
       "file": "src/stdx/serialization/serialization/serializable.cj",
       "symbols": ["Serializable", "serialize", "deserialize", "checkSafeIntRange", "UInt64", "Int8", "Float16", "Float32", "Float64", "Rune", "Option", "Array", "ArrayList", "HashSet", "HashMap"],
-      "patterns": ["FLOAT16_MAX_SAFE_INT: Int64 = 2047", "FLOAT32_MAX_SAFE_INT: Int64 = 16777215", "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991", "case Some\\(x\\) => x\\.serialize\\(\\)", "case dmn: DataModelNull => Option<T>\\.None", "case k: String => dms\\.add"]
+      "patterns": ["FLOAT16_MAX_SAFE_INT: Int64 = 2047", "FLOAT32_MAX_SAFE_INT: Int64 = 16777215", "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991", "case dmn: DataModelNull => DataModelNull\\(dmn\\.nullDepth \\+ 1\\)", "case None => DataModelNull\\(\\)", "case k: String => dms\\.add"]
     },
     {
       "model": "Logger",

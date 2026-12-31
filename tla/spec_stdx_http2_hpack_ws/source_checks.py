@@ -10,7 +10,7 @@ from string import ascii_letters, digits
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = "/root/cj_build/wt_010_stdx"
-PIN = "e03488a9c40d547486c34996e0e6691405432d7d"
+PIN = "653bf585dcad6b2ffefadc3166d8816c0b7ac142"
 PREFIX = "src/stdx/net/http/"
 ALNUM = ascii_letters + digits
 TOKEN = ALNUM + "!#$%&'*+-.^_`|~"
@@ -33,7 +33,7 @@ def sources(opts):
             ["git", "--no-optional-locks", "--no-lazy-fetch", "-C", str(root), *args], text=True
         ).strip()
 
-    rev = opts.revision or (PIN if root == Path(DEFAULT) else "WORKTREE")
+    rev = opts.revision or "WORKTREE"
     work = {Path(a["file"]).stem: (root / a["file"]).read_text() for a in anchors}
     if rev == "WORKTREE":
         print(f"[source] {root} WORKTREE")

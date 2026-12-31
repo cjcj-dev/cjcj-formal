@@ -1,7 +1,7 @@
 {
   "suite": "tla/spec_tools_cjfmt_cjlint_cov_prof",
   "repo": "cjcj-tools",
-  "pinned_commit": "6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96",
+  "pinned_commit": "6578cede960aaaa46e03c2fa00e2958c72d9e3c1",
   "anchors": [
     {
       "model": "SpecToolsQuality.tla",
@@ -15,9 +15,8 @@
         "collectLocalFuncs",
         "resolveCalleeIds",
         "isSleepCall",
-        "isDirectCheckNode",
-        "callHasAnyCheck",
-        "callMustCheck",
+        "isAssertionMacro",
+        "callChecks",
         "nodeHasAnyCheck",
         "evalSeq",
         "evalFlow",
@@ -28,8 +27,8 @@
       ],
       "patterns": [
         "while \\(changed \\&\\& iter <= n\\)",
-        "if \\(helperAny\\[id\\]\\)",
-        "if \\(!helperMust\\[id\\]\\)",
+        "if \\(!must \\&\\& helperAny\\[id\\]\\)",
+        "if \\(must \\&\\& !helperMust\\[id\\]\\)",
         "if \\(!entry\\.skipped",
         "selected\\.contains\\(\"G\\.TST\\.02\"\\)",
         "node as JumpExpr",
@@ -72,7 +71,6 @@
         "RatchetResult",
         "normalizeSourcePrefixes",
         "normalizePathForRatchet",
-        "matchBaselinePath",
         "replaceLineNumbersAfterMarker",
         "normalizeDescriptionForRatchet",
         "ruleKeyFromFields",
@@ -84,7 +82,7 @@
         "remaining\\[fp\\] = credit \\- 1",
         "newFindings\\.add\\(finding\\)",
         "resolved \\+= left",
-        "if \\(count == 1\\) \\{ return matched \\}"
+        "baselineCounts\\[fp\\] = \\(baselineCounts\\.get\\(fp\\) \\?\\? 0\\) \\+ 1"
       ]
     },
     {
@@ -222,8 +220,8 @@
         "saturatingAdd"
       ],
       "patterns": [
-        "newLine\\.contains\\(\"@Test\"\\)",
-        "Int64\\.tryParse\\(fields\\[3\\]\\) \\?\\? 0",
+        "source\\[i\\.\\.\\]\\.startsWith\\(\"@Test\"\\)",
+        "Int64\\.tryParse\\(fields\\[1\\]\\) \\?\\? return false",
         "newUncovered\\.remove\\(uncovered\\)",
         "saturatingAdd\\(newData\\[key\\], value\\)",
         "this\\.branches\\[line\\]\\[branch\\] > 0"
@@ -244,7 +242,7 @@
       "patterns": [
         "maps\\.clear\\(\\)",
         "names\\.get\\(address\\)",
-        "address\\-s\\.address<s\\.size"
+        "address \\- s\\.address < s\\.size"
       ]
     },
     {

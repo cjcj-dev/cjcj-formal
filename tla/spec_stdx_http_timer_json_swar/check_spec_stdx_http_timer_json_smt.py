@@ -5,7 +5,7 @@ Any `unknown` counts as a failure."""
 import argparse, os, re, subprocess, sys, time
 from z3 import *
 
-REF = "e03488a9"
+REF = "653bf585"
 ap = argparse.ArgumentParser()
 ap.add_argument("--stdx", default=os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_stdx"))
 A = ap.parse_args()

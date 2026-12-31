@@ -1,0 +1,254 @@
+{
+  "suite": "tla/spec_chir_llvm_wasm_refinement",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "ArenaNumber",
+        "Rank",
+        "Bits",
+        "PossibleBits",
+        "FromPossibleBits",
+        "ArenaReverseOrder",
+        "SymbolicIndex",
+        "TransitiveOrder",
+        "QuerySymbolicGap",
+        "AffineOffset",
+        "GapCompare",
+        "RangeWithSymbolicBounds",
+        "RefinedRange",
+        "DivRemBounds",
+        "AssumeAffineGap",
+        "ARENA_MAX_SYMBOLIC_GAP",
+        "ARENA_MAX_DIFF_BRIDGE_EDGES"
+      ],
+      "patterns": [
+        "private let ARENA_MAX_SYMBOLIC_GAP: Int64 = 1_000_000_000",
+        "let gap = loff - roff \\+ \\(if \\(strict\\) \\{ 1i64 \\} else \\{ 0i64 \\}\\)",
+        "if \\(gap <= 0 \\|\\| gap > ARENA_MAX_SYMBOLIC_GAP\\) \\{ return \\}",
+        "else \\{ lhsRange\\.lo >= num\\.sign && rhsRange\\.lo > num\\.sign \\}",
+        "if \\(\\(op == ExprKind\\.DIV \\|\\| op == ExprKind\\.MOD\\) && y\\.lo <= num\\.sign && y\\.hi >= num\\.sign\\) \\{ return num\\.Top\\(\\) \\}",
+        "if \\(x\\.lo == 0 && y\\.lo <= num\\.sign - 1 && y\\.hi >= num\\.sign - 1\\) \\{ return num\\.Top\\(\\) \\}",
+        "return ArenaInterval\\(0u64, min\\(x\\.hi, y\\.hi - 1u64\\)\\)",
+        "let rlo = if \\(x\\.lo >= num\\.sign\\) \\{ num\\.sign \\} else \\{ max\\(x\\.lo, num\\.sign - cap\\) \\}",
+        "let rhi = if \\(x\\.hi <= num\\.sign\\) \\{ num\\.sign \\} else \\{ min\\(x\\.hi, num\\.sign \\+ cap\\) \\}",
+        "let bits = num\\.FromPossibleBits\\(num\\.PossibleBits\\(x\\) \\| num\\.PossibleBits\\(y\\)\\)",
+        "if \\(op == ExprKind\\.BITOR && x\\.lo >= num\\.sign && y\\.lo >= num\\.sign\\) \\{"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangePropagation.cj",
+      "symbols": [
+        "ArenaRangePropagation",
+        "RunOnPackage",
+        "CollectEdits",
+        "ApplyEdits",
+        "ProvesNoOverflow"
+      ],
+      "patterns": [
+        "if \\(y\\.lo <= num\\.sign && y\\.hi >= num\\.sign\\) \\{ return false \\}",
+        "return num\\.sign == 0 \\|\\| x\\.lo != 0 \\|\\| y\\.lo > num\\.sign - 1 \\|\\| y\\.hi < num\\.sign - 1"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "OverflowChecker",
+        "IsIntOverflow",
+        "IsUIntOverflow"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "symbols": [
+        "RunOnPackage",
+        "targetPtrBits"
+      ],
+      "patterns": [
+        "let targetPtrBits = if \\(options\\.target\\.Is32BitPointer\\(\\)\\) \\{ 32u64 \\} else \\{ 64u64 \\}"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "symbols": [
+        "SubCHIRPackage",
+        "IsInitOnlyCHIRFunc",
+        "IsColdOrGlueCHIRFunc",
+        "ClassifySubCHIRPackageOptTier"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitPackageIR.cj",
+      "symbols": [
+        "ClassifyLLVMModuleOptTier",
+        "StreamFinalizedModule"
+      ],
+      "patterns": [
+        "let config = ResolveTieredBackendConfig\\(baseConfig, tier, options\\)",
+        "let hash = ComputeCGUContentHash\\(handle, options, Some\\(config\\), pkgName, cguIdx, splitNum\\)",
+        "if \\(definedCount == 0 \\|\\| allInitOnly\\) \\{ return CGUOptTier\\.MetadataOnly \\}",
+        "if \\(!isCjInit && !isColdAttr && !isOdrOrAvailExt\\) \\{",
+        "if \\(allColdOrGlue\\) \\{ return CGUOptTier\\.ColdGlue \\}"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IncrementalGen.cj",
+      "symbols": [
+        "ComputeCGUContentHash",
+        "CGU_CACHE_FORMAT_TAG"
+      ],
+      "patterns": [
+        "hasher\\.UpdateString\\(config\\.passes\\)",
+        "hasher\\.UpdateInt32\\(config\\.cgOptLevel\\)",
+        "let serialized = options\\.ToSerialized\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGContext.cj",
+      "symbols": [
+        "GetArrayLengthRange"
+      ],
+      "patterns": [
+        "LLVMConstInt\\(i64, 1u64 << 63, 0\\)"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/option/src/BackendConfig.cj",
+      "symbols": [
+        "CGUOptTier",
+        "CanUseTieredCGUOpt",
+        "TieredCGUPassPipeline",
+        "ResolveTieredBackendConfig",
+        "InProcessBackendConfig"
+      ],
+      "patterns": [
+        "if \\(opts\\.disableBackendOpt \\|\\| opts\\.enableCoverage \\|\\| opts\\.EnableAsan\\(\\) \\|\\| opts\\.EnableTsan\\(\\) \\|\\|",
+        "opts\\.EnableHwAsan\\(\\) \\|\\| !opts\\.optPassOptions\\.isEmpty\\(\\) \\|\\| pgoAction != 0 \\|\\|",
+        "opts\\.enablePgoInstrGen \\|\\| opts\\.enablePgoInstrUse \\|\\| !opts\\.sampleProfileFile\\.isEmpty\\(\\) \\|\\|",
+        "opts\\.IsLTOEnabled\\(\\)\\) \\{",
+        "return opts\\.optimizationLevel == OptimizationLevel\\.O2 \\|\\| opts\\.optimizationLevel == OptimizationLevel\\.O3"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "symbols": [
+        "TempFileInfo",
+        "cguOptTier",
+        "ToSerialized",
+        "OptimizationLevelToSerializedString"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "symbols": [
+        "ShouldUseInProcessBackend",
+        "BuildInProcessBackendConfig"
+      ],
+      "patterns": [
+        "opts\\.IsSancovOptionEnabled\\(\\) \\|\\|",
+        "!opts\\.optArg\\.isEmpty\\(\\) \\|\\| !opts\\.llcArg\\.isEmpty\\(\\) \\|\\| !opts\\.optPassOptions\\.isEmpty\\(\\) \\|\\|"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "symbols": [
+        "ResolveTieredPassPipeline",
+        "ResolveTieredLlcOptFlag",
+        "cguOptTier"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "symbols": [
+        "compactTraps",
+        "hasNeverOverflowAnnotation",
+        "needsArrayBoundCheck",
+        "intBitWidth"
+      ],
+      "patterns": [
+        "annotationBits\\(body, eid, CHIRFB_ANNOTATION_NEVER_OVERFLOW_INFO, 0u64\\) != 0u64",
+        "annotationBits\\(body, eid, CHIRFB_ANNOTATION_NEED_CHECK_ARRAY_BOUND, 1u64\\) != 0u64",
+        "f\\.op\\(0x5Au8\\) // i64\\.ge_u"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "symbols": [
+        "WasmRuntime",
+        "compactTrapTable",
+        "dataPanicMsg",
+        "dataOverflowMsg",
+        "dataOobMsg",
+        "dataDivByZeroMsg",
+        "fnPanicDefault",
+        "fnPanicOverflow",
+        "fnPanicOob",
+        "fnPanicDivByZero",
+        "emitPanicWithMsg"
+      ],
+      "patterns": [
+        "mod\\.addData\\(\"POBD\"\\.toArray\\(\\), align: 1u32\\)",
+        "f\\.i32Const\\(Int32\\(dataMsg\\)\\); f\\.i32Const\\(msgLen\\); f\\.call\\(impPanic\\)",
+        "let len: Int32 = if \\(compactTraps\\) \\{ 1 \\} else \\{ 13 \\}",
+        "let len: Int32 = if \\(compactTraps\\) \\{ 1 \\} else \\{ 17 \\}",
+        "let len: Int32 = if \\(compactTraps\\) \\{ 1 \\} else \\{ 25 \\}",
+        "let len: Int32 = if \\(compactTraps\\) \\{ 1 \\} else \\{ 19 \\}"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "Is32BitPointer"
+      ],
+      "patterns": [
+        "func Is32BitPointer\\(\\): Bool \\{ return arch == ArchType\\.ARM32 \\|\\| arch == ArchType\\.WASM32 \\}"
+      ]
+    },
+    {
+      "model": "SpecChirRefinement",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/BinaryExprDispatcher.cj",
+      "symbols": [
+        "HandleBinaryExpression"
+      ],
+      "patterns": [
+        "if \\(kind == ExprKind\\.DIV \\|\\| ty\\.IsUnsignedInteger\\(\\)\\) \\{"
+      ]
+    }
+  ]
+}

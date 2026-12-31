@@ -6,8 +6,8 @@
       "model": "SwissTableHashMap.tla",
       "repo": "stdlib",
       "file": "stdlib/libs/std/collection/hash_map.cj",
-      "symbols": ["HashMap", "HashMapTable", "HashMapSlot", "ctrl", "free", "mixHash", "shiftForCap", "maxLoadForCap", "tableSizeForCapacity", "HASHMAP_MIN_CAPACITY", "HASHMAP_MAX_CAPACITY", "HASHMAP_MAX_LOAD_LIMIT", "HASHMAP_NARROW_LIMIT", "HASHMAP_LONG_PROBE", "packedBucket", "position", "bucketFor", "writeIndex", "insert", "erase", "get", "add", "tryHomeSwapInsert", "addGrowAndInsert", "insertAbsentFresh", "removeAtSlot", "reserve", "rehash"],
-      "patterns": ["return cap - \\(cap >> 2\\)", "idx = \\(idx \\+ 1\\) & mask", "distance >= gap", "ctrl.setUnchecked\\(hole, 0\\)"]
+      "symbols": ["HashMap", "HashMapTable", "HashMapEntry", "ctrl", "mixHash", "shiftForCap", "maxLoadForCap", "tableSizeForCapacity", "HASHMAP_MIN_CAPACITY", "HASHMAP_MAX_CAPACITY", "HASHMAP_MAX_LOAD_LIMIT", "swarMatchH2", "swarMatchEmpty", "swarFirstLane", "writeCtrlByte", "insertSlot", "erase", "get", "add", "rehash", "reserve", "removeAtSlot"],
+      "patterns": ["return cap - \\(cap >> 2\\)", "g2 = \\(g2 \\+ step2\\) & g2Mask", "growthLeft", "CTRL_EMPTY"]
     },
     {
       "model": "SwissTableHashMap.tla",

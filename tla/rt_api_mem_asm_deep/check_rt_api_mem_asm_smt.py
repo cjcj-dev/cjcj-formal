@@ -765,7 +765,15 @@ def config(src):
 # line prologues/normal epilogues. Reject incomplete register sets. No assembler,
 # executable runtime, platform libraries or native stack are needed.
 def block(text, name, macro=False):
-    start = r"^\s*\.macro\s+" + name + r"\b[^\n]*\n" if macro else r"^(?:\.?L|_)?" + name + r":\s*\n"
+    if not macro:
+        inline = re.search(r"^\s*(?:FnOpU|LeafOp)\s+" + name + r"\s*,\s*([^\n]+)", text, re.MULTILINE)
+        if inline:
+            return re.sub(r"//[^\n]*", "", inline[1])
+    start = (
+        r"^\s*\.macro\s+" + name + r"\b[^\n]*\n"
+        if macro
+        else r"^(?:(?:\.?L|_)?|\s*(?:Func|Leaf|Label|A64Func|A64Leaf|FnU)\s+)" + name + r"(?::|\s*,[^\n]*)?[ \t]*\n"
+    )
     match = re.search(start, text, re.MULTILINE)
     require(match, f"missing block {name}")
     body = text[match.end() :]
@@ -773,7 +781,7 @@ def block(text, name, macro=False):
         body = body.split(".endm", 1)[0]
     else:
         body = re.split(
-            r"^\s*(?:retq?\b|ud2\b|brk\b|jmpq?\s+\*|\.cfi_endproc|\.seh_endproc|\.def\s)",
+            r"^\s*(?:retq?\b|ud2\b|brk\b|jmpq?\s+\*|\.cfi_endproc|\.seh_endproc|\.def\s|EndFunc\b|EndLeaf\b|A64End\b|A64LeafEnd\b)",
             body,
             maxsplit=1,
             flags=re.MULTILINE,
@@ -804,13 +812,56 @@ def record(fields, reg, offset):
 
 
 def xslots(body, eq, base, mode, delta=0):
-    """Decode AT&T loads and stores. Offsets are relative to frame bottom."""
+    """Decode AT&T loads and stores (and unified 00_x86_64.cj macros). Offsets are relative to frame bottom."""
     stores, loads = {}, {}
     for line in body.splitlines():
         tokens = line.strip().split(None, 1)
         if len(tokens) != 2:
             continue
         op, args = tokens
+        if op in ("SpillAt", "ReloadAt", "Spill", "Reload", "SaveCallee", "RestoreCallee", "SpillSeh"):
+            parts = [v.strip() for v in args.split(",")]
+            is_save = op in ("SpillAt", "Spill", "SaveCallee", "SpillSeh")
+            if op == "SpillSeh":
+                off0, step, breg = value(parts[1], eq), value(parts[2], eq), "%" + parts[3]
+                rlist = parts[4:]
+            elif op in ("SpillAt", "ReloadAt"):
+                off0, step, breg = value(parts[0], eq), value(parts[1], eq), "%" + parts[2]
+                rlist = parts[3:]
+            elif op in ("Spill", "Reload"):
+                off0, step, breg = value(parts[0], eq), -8, "%rbp"
+                rlist = parts[1:]
+            else:
+                off0, step, breg = value(parts[0], eq), -8, "%rbp"
+                rlist = ["r15", "r14", "r13", "r12", "rbx"]
+            if breg != base:
+                continue
+            for idx, r in enumerate(rlist):
+                off = delta + off0 + idx * step
+                if mode == "callee" and off >= delta:
+                    continue
+                reg = r.lstrip("%")
+                if mode == "ctx" and reg in ("r11", "r10", "rax"):
+                    reg = "rsp" if (is_save and off == 0) else "rip"
+                record(stores if is_save else loads, reg, off)
+            continue
+        if op in ("SpillXMM", "ReloadXMM", "SpillXmmSeh"):
+            parts = [v.strip() for v in args.split(",")]
+            is_save = op in ("SpillXMM", "SpillXmmSeh")
+            if op == "SpillXmmSeh":
+                first, last, off0 = value(parts[0], eq), value(parts[1], eq), value(parts[3], eq)
+                step = value(parts[4], eq)
+                breg = "%" + parts[5]
+            else:
+                first, last, off0 = value(parts[0], eq), value(parts[1], eq), value(parts[2], eq)
+                step = value(parts[3], eq) if len(parts) > 3 else -16
+                breg = "%" + (parts[4] if len(parts) > 4 else "rbp")
+            if breg != base:
+                continue
+            for n in range(first, last + 1):
+                off = delta + off0 + step * (n - first)
+                record(stores if is_save else loads, f"xmm{n}", off)
+            continue
         if op not in ("movq", "movdqu", "stmxcsr", "ldmxcsr", "fnstcw", "fldcw"):
             continue
         parts = [v.strip() for v in args.split(",")]
@@ -846,10 +897,24 @@ def xslots(body, eq, base, mode, delta=0):
 
 def aslots(body, eq, mode):
     stores, loads = {}, {}
+    expanded = re.sub(
+        r"^\s*A64QRegs\s+(stp|ldp)\s*$",
+        lambda m: "\n".join(
+            f"    {m[1]} q{i}, q{i + 1}, [sp, #0x{0x110 + 16 * i:x}]" for i in range(0, 32, 2)
+        ),
+        body,
+        flags=re.MULTILINE,
+    )
+    expanded = re.sub(
+        r"^\s*A64(Stp|Ldp)\s+([xdq]\d+),\s*([xdq]\d+),\s*([.\w-]+)\s*$",
+        lambda m: f"    {m[1].lower()} {m[2]}, {m[3]}, [sp, #{m[4]}]",
+        expanded,
+        flags=re.MULTILINE,
+    )
     for m in re.finditer(
         r"^\s*(stp|ldp|str|ldr)\s+([xdq]\d+),\s*(?:([xdq]\d+),\s*)?"
         r"\[(sp|\\c)(?:,\s*#([.\w-]+))?\](!?)",
-        body,
+        expanded,
         re.MULTILINE,
     ):
         op, r1, r2, base, disp, pre = m.groups()
@@ -930,13 +995,19 @@ def context(src, file, eq, arm, darwin, win):
         require(macro + "Save" in swap and macro + "Resume" in swap, label + " swap")
     if arm:
         required = regs("x", 18, 30) | regs("d", 8, 15) | {"pc", "sp", "fpcr"}
-        for variant in ["darwin"] if darwin else ["linux", "android/ohos"]:
+        for variant in ["linux", "android/ohos", "darwin"]:
 
-            def select(m, variant=variant):
+            def select_skip(m, variant=variant):
                 return m[1] if variant == "android/ohos" else m[2]
 
+            def select_linux(m, variant=variant):
+                return m[1] if variant == "linux" else m[2]
+
             body = re.sub(
-                r"\.ifdef .Lskip_x18(.*?)\.else(.*?)\.endif", select, save + resume, flags=re.DOTALL
+                r"\.ifdef \.Lskip_x18(.*?)\.else(.*?)\.endif", select_skip, save + resume, flags=re.DOTALL
+            )
+            body = re.sub(
+                r"\.ifdef \.Llinux(.*?)\.else(.*?)\.endif", select_linux, body, flags=re.DOTALL
             )
             a, b = aslots(body, eq, "ctx")
             frame(
@@ -945,7 +1016,7 @@ def context(src, file, eq, arm, darwin, win):
                 a,
                 b,
                 required - ({"x18"} if variant == "android/ohos" else set()),
-                {"x18"} if darwin else set(),
+                {"x18"} if variant == "darwin" else set(),
             )
             for name, offset in a.items():
                 field = {"x29": "X29_FP", "x30": "X30_LR"}.get(name, name.upper())
@@ -999,7 +1070,9 @@ def poll(src, file, eq, arm, darwin, win):
             expected = schema["xmmWords"] + 16 * int(reg[3:]) if reg.startswith("xmm") else schema[reg]
             require(off == expected, f"{label} {reg} disagrees with CjSafepointFrameX64")
         require(
-            size - shadow == 384 and re.search(r"pushq\s+%rbp", body) and re.search(r"popq\s+%rbp", body),
+            size - shadow == 384
+            and re.search(r"pushq\s+%rbp|\bEnter\b|\bPush\s+rbp\b", body)
+            and re.search(r"popq\s+%rbp|\bLeave\b|\bReturn\b", body),
             label,
         )
         require(re.search(r"leaq\s+32\(%rsp\),\s*%rcx" if win else r"movq\s+%rsp,\s*%rdi", body), label)
@@ -1050,14 +1123,22 @@ def callee(src, file, arm, darwin, win, extra=False):
     macro = (
         "CalleeSavedStub" + ("A64" if arm else "X64")
         if darwin
-        else "CalleeSavedRegistersStub" + ("WithMoreArgs" if extra else "")
+        else ("C2RStub" if arm else "CalleeSavedRegistersStub" + ("WithMoreArgs" if extra else ""))
     )
     text = src[file]
     body = block(text, macro, True)
+    if win and "CalleeSavedStub " in body:
+        m_del = re.search(r"CalleeSavedStub\s+[^,]+,\s*[^,]+,\s*[^,]+,\s*([^,\s]+),\s*(\d+)", body)
+        require(m_del, f"unexpected Win64 CalleeSavedStub delegation in {macro}")
+        body = block(text, "CalleeSavedStub", True).replace(r"\frame", m_del[1])
+        if m_del[2] == "0":
+            body = re.sub(r"\.if \\more.*?\.endif", "", body, flags=re.DOTALL)
     # Normal return, Linux arm/x64 select the direct TLS path.
-    body = re.sub(r"\.ifdef .Llinux(.*?)\.else.*?\.endif", r"\1", body, flags=re.DOTALL)
+    body = re.sub(r"\.ifdef \.Llinux(.*?)\.else.*?\.endif", r"\1", body, flags=re.DOTALL)
+    if not darwin:
+        body = re.sub(r"\.ifdef \.Ldarwin\b.*?(?:\.if\b.*?\.endif\s*)*\.endif", "", body, flags=re.DOTALL)
     body = (
-        body.split("retq")[0]
+        re.split(r"^\s*(?:retq|\bReturn\b)", body, maxsplit=1, flags=re.MULTILINE)[0]
         if win
         else re.split(
             r"^\s*(?:retq|\.ifdef .Ldirect_throw|\.if \\allocation)", body, maxsplit=1, flags=re.MULTILINE
@@ -1076,8 +1157,13 @@ def callee(src, file, arm, darwin, win, extra=False):
         required = regs("x", 19, 30)
         tls, out = "x28", "x0"
     else:
-        size = value(re.search(r"subq\s+\$([^,]+),\s*%rsp", body)[1], eq)
-        require(re.search(r"pushq\s+%rbp", body) and re.search(r"popq\s+%rbp", body), label)
+        m_size = re.search(r"subq\s+\$([^,]+),\s*%rsp|\b(?:Enter|Alloc)\s+([^\s,]+)", body)
+        size = value(m_size[1] or m_size[2], eq)
+        require(
+            re.search(r"pushq\s+%rbp|\bEnter\b|\bPush\s+rbp\b", body)
+            and (win or re.search(r"popq\s+%rbp|\bLeave\b", body)),
+            label,
+        )
         a, b = xslots(body, eq, "%rbp", "callee", size)
         required = regs("r", 12, 15) | {"rbx"}
         if win:
@@ -1116,7 +1202,7 @@ def stack(src, file, eq, arm, win, sizes):
     else:
         for body in (init, pivot):
             require(re.search(r"andq\s+\$-16,", body), label)
-        require(re.search(r"movq\s+%rbp,\s*%rsp", pivot) and re.search(r"popq\s+%rbp", pivot), label)
+        require(re.search(r"movq\s+%rbp,\s*%rsp", pivot) and re.search(r"popq\s+%rbp|\bLeave\b", pivot), label)
         require(re.search(r"callq\s+\*%r12", tramp) and re.search(r"callq\s+\*%rax", pivot), label)
 
         def sub(body):
@@ -1175,10 +1261,10 @@ def assembly(src):
     payload, pfields = struct_layout(src, "CjSafepointFrameX64")
     require((small, large, payload) == (80, 192, 384), "typed layout changed")
     byte = z.Int("byteOffset")
-    for name in ("x86_64", "aarch64", "x86_64_darwin", "aarch64_darwin", "x86_64_win"):
+    for name in ("x86_64", "aarch64", "x86_64_win"):
         file = ASM + name + ".cj"
         arm = name.startswith("aarch64")
-        darwin = name.endswith("_darwin")
+        darwin = False
         win = name.endswith("_win")
         fields = context(src, file, eq, arm, darwin, win)
         pollsize = poll(src, file, eq, arm, darwin, win)

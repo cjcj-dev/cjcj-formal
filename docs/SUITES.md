@@ -1,8 +1,8 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **156 个验证套件**（共 **160 个执行步骤**：119 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **159 个验证套件**（共 **163 个执行步骤**：121 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 24 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
 
-## 1. TLA+ 并发、状态机与语言规范套件（119 组 / `tla/` 下 150 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（121 组 / `tla/` 下 152 规约）
 
 ### `cjcj-runtime`（26 组 / 42 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -34,7 +34,7 @@
 | `tla/spec_rt_schmon_width_iouring` | `SpecRtSchmonIoUring`（Wave 20 规范双向：`schmon` 空闲解臂、自适应 cgroup/PSI 宽度控制、128B 填充与 `io_uring` 排空/代际安全 + 活性与 Z3） |
 | `tla/spec_rt_zgc_barriers_stackmap` | `SpecRtZgcBarriers`（Wave 21 规范双向：ZGC 染色指针屏障、StateWord 位域、并发挂起栈扫描/StackMap 根与无锁转发 CAS + Z3） |
 
-### `cjcj` 编译器（24 组 / 25 规约）
+### `cjcj` 编译器（25 组 / 26 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/compiler_pipeline` | `IncrementalCacheSoundness`、`ParallelDriverPipeline`（2 规约） |
@@ -60,6 +60,7 @@
 | `tla/spec_cjcj_chir_opt_devirt_inline` | `SpecChirOptDeep`（Wave 22 规范双向：CHIR 去虚化、内联、常量传播、DCE、RLE 与值域/BCE 异常边优化 + Z3） |
 | `tla/spec_cjcj_wasm_js_codegen` | `SpecWasmJsCodegen`（Wave 22 规范双向：Wasm/JS 代码生成、UTF-8 编码、WASI 内存布局、WIT 签名与 P3 组件 + V8 校验与 Z3） |
 | `tla/spec_cjcj_plugin_driver_options` | `SpecPluginDriver`（Wave 22 规范双向：编译器插件阶段调度、Wasm 插件主机帧协议、驱动选项与目标三元组解析 + Z3） |
+| `tla/spec_chir_llvm_wasm_refinement` | `SpecChirRefinement`（Wave 20 规范双向：Blood P0 CGU 分级调度、CHIR 2-hop 差分界传播与 Wasm 紧凑 Trap 表精化 + Z3） |
 
 ### `cjcj` 语言规范双向验证（Wave 19，覆盖 `cangjie_spec` 全 18 章，10 组 / 10 规约）
 | 套件目录 | 规约 / 覆盖章节与双向验证重点（Soundness + Completeness） |
@@ -82,7 +83,7 @@
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
 | `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
-### `cangjie-runtime` 标准库（24 组 / 32 规约）
+### `cangjie-runtime` 标准库（25 组 / 33 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
@@ -109,6 +110,7 @@
 | `tla/spec_stdlib_math_convert_regex` | `SpecStdlibMathConvRegex`（Wave 21 规范双向：`BigInt`/`Decimal`/`convert` 651 项 5^q 幂表、原生浮点/PCRE2 差分与 251 对双向 Z3） |
 | `tla/spec_stdlib_time_sort_sync_pool` | `SpecStdlibTimeSortSync`（Wave 21 规范双向：`time` 400 年历法、`TimSort`/`IntroSort`、同步原语与 `ObjectPool` CAS + 205 项 Z3） |
 | `tla/spec_stdlib_collections_deep` | `SpecStdlibCollections`（Wave 22 规范双向：`TreeMap`/`TreeSet` 6 阶 B-树、`ArrayList`/`ArrayDeque`/`LinkedList`/`ConcurrentHashMap` 并发与边界 + Z3） |
+| `tla/spec_stdlib_swisstable_string` | `SpecStdlibSwissString`（Wave 20 规范双向：SwissTable 哈希表控制字节/扩容/探查链与重叠字 `String.==` 等价精化 + Z3） |
 
 ### `cangjie-stdx`（23 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -174,7 +176,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库 SMT 套件（23 组 / 20 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（24 组 / 20 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -201,11 +203,12 @@
 | `llvm_smt/compiler_sema_overload_inference` | Compiler | 重载特化偏序、局部类型实参综合与参数个数/命名匹配 |
 | `llvm_smt/compiler_chir_closure_eh_cfg` | Compiler | CHIR 可变捕获装箱别名、异常边 SSA 支配性、常量折叠与无副作用 DCE |
 | `llvm_smt/stdlib_core_math` | Stdlib | UTF-8 扫描/切片、54 项溢出策略（`QF_BV` + `QF_LIA`）、`gcd`/`lcm`/`pow`/`sqrt`、日历与 `Duration` 算术 |
+| `llvm_smt/rt_asm_mc_binary_lowering` | Runtime MC | 5 平台（Linux/Darwin x86-64 & AArch64、Win64 COFF）统一汇编与 `atomics_and_hooks.ll` 经 Clang/LLVM-MC 降级逐指令解码与 6 项对抗反例验证 |
 
 ---
 
 ## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 155 份 `anchors.json`，验证 2,117 条文件锚点与 13,620 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 158 份 `anchors.json`，验证 2,156 条文件锚点与 13,836 个符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。

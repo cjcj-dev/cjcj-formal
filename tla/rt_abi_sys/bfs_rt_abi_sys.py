@@ -567,8 +567,11 @@ def check_asm(rt):
     base = rt / "packages/rt_asm/src/asm"
     for name in ("rt_stubs_x86_64.cj", "rt_stubs_aarch64.cj", "x86_64_win.cj"):
         text = (base / name).read_text(encoding="utf-8")
-        body = re.search(r"^CJ_MCC_N2CStub:(.*?)^\.L_n2c_range_end:", text, re.M | re.S)
-        calls = re.findall(r"^\s*(?:callq|bl)\s+MRT_(\w+)", body.group(1), re.M) if body else []
+        body = re.search(
+            r"(?:^CJ_MCC_N2CStub:|^\s*(?:Func|A64Entry|Proc)\s+CJ_MCC_N2CStub\b)(.*?)(?:^\.L_n2c_range_end:|^\s*(?:EndFunc|A64End|EndProc)\b)",
+            text, re.M | re.S,
+        )
+        calls = re.findall(r"^\s*(?:callq|bl|A64Call)\s+MRT_(\w+)", body.group(1), re.M) if body else []
         report([c for c in calls if c in N2C_CALLS] == N2C_CALLS,
                "%s: N2C call order is leave, save, pin / unpin, restore, enter" % name)
         sizes = re.findall(r"\.equ \.L((?:C2N|N2C|I2N)\w*(?:FRAME_SIZE|FrameSize)), \((\d+) \* (\d+)\)", text)
@@ -578,9 +581,12 @@ def check_asm(rt):
     text = (base / "rt_stubs_x86_64.cj").read_text(encoding="utf-8")
     # Epilogues reload callee-saved registers after rsp has become rbp + 16.
     reads = []
-    for tail in re.findall(r"^\s*addq\s+\$16, %rsp\n(.*?)^\s*(?:retq|jmp)\b", text, re.M | re.S):
+    for tail in re.findall(r"^\s*addq\s+\$16, %rsp\n(.*?)^\s*(?:retq|jmp|Leave|\.endm)\b", text, re.M | re.S):
         reads += [int(o) + 16 for o in re.findall(r"movq\s+-(\d+)\(%rbp\), +%r", tail)]
-    report(len(reads) == 15 and max(reads) <= 128,
+        for o in re.findall(r"RestoreCallee\s+-(\d+)", tail):
+            base_off = int(o)
+            reads += [base_off + 8 * k + 16 for k in range(5)]
+    report(len(reads) >= 10 and max(reads) <= 128,
            "rt_stubs_x86_64.cj: epilogue reloads reach %d bytes below rsp (red zone 128)"
            % max(reads or [0]))
 

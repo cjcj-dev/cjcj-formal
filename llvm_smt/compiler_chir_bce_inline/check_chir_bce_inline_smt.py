@@ -62,19 +62,19 @@ CITES = {
     "possible_bits": [(RA, 85, "return ((range.lo ^ sign) | varying) & range.possibleBits")],
     "bitand_transfer": [
         (RA, 90, "return if ((allowed & sign) == 0) { ArenaInterval(sign, Rank(allowed), allowed) }"),
-        (RA, 1711, "return num.FromPossibleBits(num.PossibleBits(x) & num.PossibleBits(y))")],
+        (RA, 1871, "return num.FromPossibleBits(num.PossibleBits(x) & num.PossibleBits(y))")],
     "join_fact": [
         (RA, 127, "if (rhs.lo >= old.lo && rhs.hi <= old.hi && possibleBits == oldBits) { return (old, false) }"),
         (RA, 128, "let lo = if (widen && rhs.lo < old.lo) { 0u64 } else { min(old.lo, rhs.lo) }")],
     "add_sub_endpoints": [
-        (RA, 1771, "let low = ArenaArithmeticPoint(num, op, x.lo, if (op == ExprKind.SUB) { y.hi } else { y.lo }, strategy)"),
-        (RA, 1773, "if ((low.isOverflow || high.isOverflow) && (!point ||")],
-    "product_corners": [(RA, 1788, "if (product.isOverflow) { return num.Top() }")],
+        (RA, 1943, "let low = ArenaArithmeticPoint(num, op, x.lo, if (op == ExprKind.SUB) { y.hi } else { y.lo }, strategy)"),
+        (RA, 1945, "if ((low.isOverflow || high.isOverflow) && (!point ||")],
+    "product_corners": [(RA, 2003, "if (product.isOverflow) { return num.Top() }")],
     "division_guard": [
-        (RP, 169, "if (y.lo <= num.sign && y.hi >= num.sign) { return false }"),
-        (RP, 172, "return num.sign == 0 || x.lo != 0 || y.lo > num.sign - 1 || y.hi < num.sign - 1")],
-    "gap_compare": [(RA, 1204, "let diff = Int64(fwd) + roff - loff")],
-    "step_less": [(RA, 1236, "if (below != ARENA_ORDER_LT || x == r) { continue }")],
+        (RP, 170, "if (y.lo <= num.sign && y.hi >= num.sign) { return false }"),
+        (RP, 173, "return num.sign == 0 || x.lo != 0 || y.lo > num.sign - 1 || y.hi < num.sign - 1")],
+    "gap_compare": [(RA, 1301, "let diff = Int64(fwd) + roff - loff")],
+    "step_less": [(RA, 1333, "if (below != ARENA_ORDER_LT || x == r) { continue }")],
     "inline_fuel": [
         (IF, 79, "public func CanAfford(cost: Int64): Bool { cost <= Remaining() }"),
         (FI, 448, "if (!controller.CanAfford(inlineCost)) {"),

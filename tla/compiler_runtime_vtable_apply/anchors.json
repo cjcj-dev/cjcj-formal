@@ -23,15 +23,15 @@
       "sretArg = sretBuf",
       "const MODIFIER_SRET_MASK: UInt32 = 0x001E_0000u32"]},
     {"case": "apply_stub_linux_x86_64", "repo": "rt", "file": "packages/rt_asm/src/asm/rt_stubs_x86_64.cj", "symbols": [
-      ".global ApplyCangjieMethodStub", ".L_apply_copy_args:", ".L_apply_copy_args_end:"]},
-    {"case": "apply_stub_darwin_x86_64", "repo": "rt", "file": "packages/rt_asm/src/asm/x86_64_darwin.cj", "symbols": [
-      ".globl _ApplyCangjieMethodStub", "L_apply_copy_args:", "L_apply_copy_args_end:"]},
+      "Func    ApplyCangjieMethodStub", ".L_apply_copy_args:", ".L_apply_copy_args_end:"]},
+    {"case": "apply_stub_darwin_x86_64", "repo": "rt", "file": "packages/rt_asm/src/asm/00_x86_64.cj", "symbols": [
+      ".globl _\\name", ".set _\\name, _\\target", ".macro Func name"]},
     {"case": "apply_stub_win64", "repo": "rt", "file": "packages/rt_asm/src/asm/x86_64_win.cj", "symbols": [
       ".globl ApplyCangjieMethodStub", ".L_apply_copy_args:", ".L_apply_copy_end:"]},
     {"case": "apply_stub_linux_aarch64", "repo": "rt", "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj", "symbols": [
       ".global ApplyCangjieMethodStub", ".L_apply_copy_args:"]},
-    {"case": "apply_stub_darwin_aarch64", "repo": "rt", "file": "packages/rt_asm/src/asm/aarch64_darwin.cj", "symbols": [
-      ".globl _ApplyCangjieMethodStub", "L_apply_copy_args:"]},
+    {"case": "apply_stub_darwin_aarch64", "repo": "rt", "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj", "symbols": [
+      ".globl _ApplyCangjieMethodStub", ".L_apply_copy_args:"]},
     {"case": "typeinfo_offsets_reader", "repo": "rt", "file": "packages/rt_loader/src/type_info.cj", "symbols": [
       "public const TI_OFF_NAME: UInt64 = 0u64", "public const TI_OFF_SUPER: UInt64 = 64u64",
       "public const TI_OFF_VEXT: UInt64 = 72u64", "public const TI_OFF_MTABLE_DESC: UInt64 = 80u64",

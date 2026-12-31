@@ -352,7 +352,7 @@ class Audit:
                 )
             lit(q + "${a" + q, "!", HOLE, "func ScanInterpolationStringLiteralHoleBalancedText(")
             lit(q + r"\${}" + q, "string_literal", STR, "func ScanStringOrJString")
-        lit('"${#"a\nb"#}"', "!", STR, "if (!ScanMultiLineRawString(pCurrent)")
+        lit('"${#"a\nb"#}"', "!", STR, "if (!ScanMultiLineRawString(pCurrent,")
         lit('"${"""\nx"""}"', "!", STR, "return ScanMultiLineString(pCurrent")
         lit(
             'J"x"',

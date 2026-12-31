@@ -49,7 +49,7 @@ CITES = [
     ("replace parent", SEMA + "InheritanceChecker/StructInheritanceChecker.cj", 1282, "var replaceParent = "),
     ("return compatibility", SEMA + "InheritanceChecker/StructInheritanceChecker.cj", 1449, "func AreReturnTypesCompatible("),
     ("generic return guard", SEMA + "InheritanceChecker/StructInheritanceChecker.cj", 1464, "func CheckReturnOverrideByGeneric("),
-    ("visibility", SEMA + "InheritanceChecker/StructInheritanceChecker.cj", 2171, "func CheckAccessVisibility("),
+    ("visibility", SEMA + "InheritanceChecker/StructInheritanceChecker.cj", 2246, "func CheckAccessVisibility("),
     ("sealed", SEMA + "TypeCheckClassLike.cj", 120, "func TypeCheckClassLikeCheckSealedInheritance("),
     ("superclass", SEMA + "TypeCheckClassLike.cj", 250, "sema_non_inheritable_super_class"),
     ("smallest", SEMA + "JoinAndMeet.cj", 118, "func FindSmallestTy("),

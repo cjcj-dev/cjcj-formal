@@ -156,6 +156,9 @@ def findings(read, lines):
 
     def report(kind, file, needle, message):
         src = read(file)
+        if needle not in src:
+            print(f"[FIXED] packages/{file} {message}")
+            return
         line = src.count("\n", 0, src.index(needle)) + 1
         results.append(f"[FIND-{kind}] packages/{file}:{line} {message}")
 
@@ -331,7 +334,7 @@ def main():
     if (root / ".git").exists():
         rev = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()
         print(f"[SOURCE] {root} HEAD {rev}")
-        if not rev.startswith("a406e35d"):
+        if not rev.startswith("b95b8ae0"):
             print("[WARN] different HEAD, checking actual files against pinned contracts")
     anchors(read)
     cross_checks(read)

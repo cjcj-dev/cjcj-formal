@@ -101,7 +101,7 @@
         "mergeBranchData"
       ],
       "patterns": [
-        "newLine\\.contains\\(\"@Test\"\\)",
+        "startsWith\\(\"@Test\"\\)",
         "gcovData\\.covered\\.add\\(lineno\\)",
         "newUncovered\\.remove\\(uncovered\\)"
       ]

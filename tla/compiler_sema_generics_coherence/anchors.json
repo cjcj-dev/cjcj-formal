@@ -10,7 +10,7 @@
         "func CheckExtendInterfaces(ty: Ty, extendDecls: ArrayList<ExtendDecl>)",
         "func CheckSpecializationExtendDupImstantation(extendedDeclTy: Ty, compareExtend: ExtendDecl,",
         "func CheckSpecializationExtend(extendedDecl: InheritableDecl, extendDecl: ExtendDecl,",
-        "let _ = checkParent",
+        "if (checkParent)",
         "public func TypeCheckExtendCheckSpecializationExtend(",
         "private func TypeCheckExtendCheckSpecializationExtendDupInstantiation(",
         "public func CheckExtendGenerics(",

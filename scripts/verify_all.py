@@ -154,6 +154,8 @@ BFS_SCRIPTS = [
     ("tla:spec_tools_cjfmt_cjlint_cov_prof", ROOT / "tla/spec_tools_cjfmt_cjlint_cov_prof/run_spec_tools_cjfmt_cjlint_cov_prof.py"),
     ("tla:spec_cjcj_plugin_driver_options", ROOT / "tla/spec_cjcj_plugin_driver_options/run_spec_cjcj_plugin_driver_options.py"),
     ("tla:spec_stdx_actors_syntax_log", ROOT / "tla/spec_stdx_actors_syntax_log/run_spec_stdx_actors_syntax_log.py"),
+    ("tla:spec_stdlib_swisstable_string", ROOT / "tla/spec_stdlib_swisstable_string/run_spec_stdlib_swisstable_string.py"),
+    ("tla:spec_chir_llvm_wasm_refinement", ROOT / "tla/spec_chir_llvm_wasm_refinement/run_spec_chir_llvm_wasm_refinement.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -197,6 +199,7 @@ SMT_SCRIPTS = [
     ("llvm_smt:compiler_cjo_flatbuffers_abi", ROOT / "llvm_smt/compiler_cjo_flatbuffers_abi/run_compiler_cjo_flatbuffers_abi.py"),
     ("llvm_smt:compiler_sema_overload_inference", ROOT / "llvm_smt/compiler_sema_overload_inference/run_compiler_sema_overload_inference.py"),
     ("llvm_smt:compiler_chir_closure_eh_cfg", ROOT / "llvm_smt/compiler_chir_closure_eh_cfg/run_compiler_chir_closure_eh_cfg.py"),
+    ("llvm_smt:rt_asm_mc_binary_lowering", ROOT / "llvm_smt/rt_asm_mc_binary_lowering/run_rt_asm_mc_binary_lowering.py"),
 ]
 
 SIBLING_PROBES = {

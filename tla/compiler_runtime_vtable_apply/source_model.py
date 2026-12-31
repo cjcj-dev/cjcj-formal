@@ -95,7 +95,7 @@ def stub_segments(tree, rel):
 
 def x86_stub(tree, rel, abi):
     before, loop, after = stub_segments(tree, rel)
-    bases = {int(x) for x in re.findall(r"(?:addq\s+\$|leaq\s+)(\d+)(?:,\s*%r|\(%r)", before)}
+    bases = {int(x) for x in re.findall(r"(?:addq\s+\$|leaq\s+)(\d+)(?:,\s*%r(?!sp\b)|\(%r(?!sp\b))", before)}
     if len(bases) != 1 or not re.search(r"subq\s+\$8,", loop) or "pushq" not in loop:
         raise SourceDrift(f"{rel}: unexpected spill copy {sorted(bases)}")
     off, gpr, fpr, shadow = {}, {}, {}, 0
@@ -106,6 +106,17 @@ def x86_stub(tree, rel, abi):
             shadow += 8
         elif m := re.search(r"subq\s+\$(\d+),\s*%rsp", line):
             shadow += int(m.group(1))
+        elif m := re.search(r"ReloadAt\s+(-?\d+),\s*(-?\d+),\s*(\w+),\s*(.+)", line):
+            slot = off.get(m.group(3), 0) + int(m.group(1))
+            step = int(m.group(2))
+            for r in (x.strip() for x in m.group(4).split(",") if x.strip()):
+                if r in X86_GPR[abi]:
+                    gpr[X86_GPR[abi].index(r)] = slot
+                slot += step
+        elif m := re.search(r"ReloadXMM\s+(\d+),\s*(\d+),\s*(-?\d+),\s*(-?\d+),\s*(\w+)", line):
+            lo, hi, base_off, step, base_reg = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)), m.group(5)
+            for n in range(lo, hi + 1):
+                fpr[n] = off.get(base_reg, 0) + base_off + step * (n - lo)
         elif m := re.search(r"mov\w+\s+(\d*)\(%(\w+)\),\s*%(\w+)", line):
             at, dst = off.get(m.group(2), 0) + int(m.group(1) or 0), m.group(3)
             if dst in X86_GPR[abi]:
@@ -135,10 +146,10 @@ def arm_stub(tree, rel):
 
 TARGETS = [
     ("x86_64-linux", "x86_64", "Linux", "sysv", "rt_stubs_x86_64.cj"),
-    ("x86_64-darwin", "x86_64", "macOS", "sysv", "x86_64_darwin.cj"),
+    ("x86_64-darwin", "x86_64", "macOS", "sysv", "rt_stubs_x86_64.cj"),
     ("x86_64-windows", "x86_64", "Windows", "win64", "x86_64_win.cj"),
     ("aarch64-linux", "aarch64", "Linux", "aapcs64", "rt_stubs_aarch64.cj"),
-    ("aarch64-darwin", "aarch64", "macOS", "aapcs64", "aarch64_darwin.cj"),
+    ("aarch64-darwin", "aarch64", "macOS", "aapcs64", "rt_stubs_aarch64.cj"),
 ]
 
 TI_FIELDS = [  # compiler name, rt_loader name, rt_obj name, byte width

@@ -267,41 +267,28 @@
     {
       "model": "RtApiMemAsm",
       "repo": "cjcj-runtime",
-      "file": "packages/rt_asm/src/asm/x86_64_darwin.cj",
+      "file": "packages/rt_asm/src/asm/00_x86_64.cj",
       "symbols": [
-        "_cj_ctx_init",
-        "_cj_ctx_swap",
-        "_CJThreadContextInit",
-        "_CJThreadContextGet",
-        "_CJThreadContextSet",
-        "_CJThreadMcall",
-        "_CJThreadExecute",
-        "_cj_stack_pivot_call",
-        "_cj_safepoint_poll_trampoline",
-        "CjCtxSave",
-        "CjCtxResume",
-        "CJ_MCC_NewObject",
-        "CalleeSavedStubX64"
+        "Lx86_64_vocabulary",
+        "Func",
+        "EndFunc",
+        "Enter",
+        "Leave",
+        "SaveCallee",
+        "RestoreCallee",
+        "ReadThreadBase"
       ]
     },
     {
       "model": "RtApiMemAsm",
       "repo": "cjcj-runtime",
-      "file": "packages/rt_asm/src/asm/aarch64_darwin.cj",
+      "file": "packages/rt_asm/src/ir/atomics_and_hooks.ll",
       "symbols": [
-        "_cj_ctx_init",
-        "_cj_ctx_swap",
-        "_CJThreadContextInit",
-        "_CJThreadContextGet",
-        "_CJThreadContextSet",
-        "_CJThreadMcall",
-        "_CJThreadExecute",
-        "_cj_stack_pivot_call",
-        "_cj_safepoint_poll_trampoline",
-        "CjCtxSave",
-        "CjCtxResume",
-        "CJ_MCC_NewObject",
-        "CalleeSavedStubA64"
+        "cj_atomic_load_u64",
+        "cj_atomic_store_u64",
+        "cj_atomic_cas_u64",
+        "__atomic_load_8",
+        "__atomic_store_8"
       ]
     },
     {
@@ -340,7 +327,7 @@
       "repo": "cjcj-runtime",
       "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj",
       "symbols": [
-        "CalleeSavedRegistersStub",
+        "CalleeSavedStubFrameSize",
         "CJ_MCC_NewObject",
         "CJ_MCC_StackGrowStub"
       ]

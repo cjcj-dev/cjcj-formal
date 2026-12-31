@@ -1,0 +1,82 @@
+{
+  "suite": "tla/spec_stdlib_swisstable_string",
+  "anchors": [
+    {
+      "model": "SpecStdlibSwissString",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "symbols": [
+        "const CTRL_EMPTY: UInt64 = 0x80u64",
+        "const CTRL_DELETED: UInt64 = 0xFEu64",
+        "const SWAR_LANE_MUL: UInt64 = 0x0001_0203_0405_0607u64",
+        "func mixHash(hashCode: Int64): Int64",
+        "func h2Tag(h: Int64): UInt64",
+        "func shiftForCap(cap: Int64): UInt64",
+        "func maxLoadForCap(cap: Int64): Int64",
+        "func tableSizeForCapacity(required: Int64): Int64",
+        "func swarMatchH2(word: UInt64, splat: UInt64): UInt64",
+        "func swarMatchEmpty(word: UInt64): UInt64",
+        "func swarHasEmpty2(w0: UInt64, w1: UInt64): Bool",
+        "func swarMatchEmptyOrDeleted(word: UInt64): UInt64",
+        "func swarFirstLane(mask: UInt64): Int64",
+        "class HashMapTable<K, V>",
+        "var growthLeft: Int64 = 0",
+        "func writeCtrlByte(idx: Int64, tag: UInt64): Unit",
+        "func insertSlot(idx: Int64, h: Int64, k: K, v: V): Unit",
+        "func erase(idx: Int64): Unit",
+        "public func get(key: K): ?V",
+        "private func getOverflow(",
+        "private func getReentrant(h: Int64, key: K): ?V",
+        "public func add(key: K, value: V): Option<V>",
+        "private func addGrowAndInsert(h: Int64, key: K, value: V): Option<V>",
+        "private func addRehashAndInsert(h: Int64, key: K, value: V): Option<V>",
+        "private func addReentrant(h: Int64, key: K, value: V): Option<V>",
+        "public func addIfAbsent(key: K, value: V): ?V",
+        "public func replace(key: K, value: V): ?V",
+        "protected func putWithoutResize(key: K, value: V): Unit",
+        "public func entryView(key: K): MapEntryView<K, V>",
+        "public func remove(key: K): Option<V>",
+        "private func removeReentrant(h: Int64, key: K): Option<V>",
+        "public func removeIf(predicate: (K, V) -> Bool): Unit",
+        "public func clear(): Unit",
+        "public func reserve(additional: Int64): Unit",
+        "public func contains(key: K): Bool",
+        "private func rehash(newCap: Int64): Unit",
+        "func insertAbsentWithHash(h: Int64, key: K, value: V): Int64",
+        "func removeAtSlot(slotIdx: Int64): Unit",
+        "public class HashMapIterator<K, V>"
+      ]
+    },
+    {
+      "model": "SpecStdlibSwissString",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/collection/hash_set.cj",
+      "symbols": [
+        "public func contains(element: T): Bool",
+        "public func add(element: T): Bool",
+        "public func remove(element: T): Bool",
+        "public func retain(all!: Set<T>): Unit",
+        "public func reserve(additional: Int64): Unit",
+        "this.myMap.putWithoutResize(i, ())"
+      ]
+    },
+    {
+      "model": "SpecStdlibSwissString",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/core/string.cj",
+      "symbols": [
+        "func vectorCompare32(",
+        "const IS_SIMD_SUPPORTED: Bool",
+        "private static const func readU32LE(data: RawArray<Byte>, offset: Int64): UInt32",
+        "private static const func readU64LE(data: RawArray<Byte>, offset: Int64): UInt64",
+        "private static const func equalLongBlocks(",
+        "private static const func equalBlocks(",
+        "private static const func firstUnequalVector(",
+        "private const func sameStorage(other: String): Bool",
+        "public operator const func ==(other: String): Bool",
+        "private const func sameVector(other: String): Bool",
+        "private const func equalBytes(other: String): Bool"
+      ]
+    }
+  ]
+}

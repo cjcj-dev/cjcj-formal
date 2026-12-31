@@ -378,9 +378,9 @@
         "DataModelException"
       ],
       "patterns": [
-        "case Some\\(x\\) => x.serialize\\(\\)",
+        "case dmn: DataModelNull => DataModelNull\\(dmn\\.nullDepth \\+ 1\\)",
         "case None => DataModelNull\\(\\)",
-        "case dmn: DataModelNull => Option<T>.None",
+        "if \\(dmn\\.nullDepth > 0\\)",
         "case k: String => dms.add"
       ]
     },
