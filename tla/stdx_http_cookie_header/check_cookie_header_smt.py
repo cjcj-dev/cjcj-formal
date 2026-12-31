@@ -40,15 +40,21 @@ def verify(name, assumptions, claim, *, mutant=False):
 
 
 def matching():
-    host, dom = z.Strings("host domain")
+    host, dom, p, q = z.Strings("host domain p q")
     ip = z.Bool("isIP")
     offset = z.Length(host) - z.Length(dom)
     valid = [z.Length(dom) > 0, z.Length(host) > 0]
     # RFC 6265 5.1.3. Identical IP addresses match. Only suffixes need the guard.
-    impl = z.Or(host == dom, z.And(z.SuffixOf(z.Concat(".", dom), host), z.Not(ip)))
-    spec = z.Or(host == dom, z.And(offset > 0, z.SuffixOf(dom, host),
-                                  z.SubString(host, offset - 1, 1) == ".", z.Not(ip)))
-    verify("domain exact/dotted suffix/IP", valid, impl == spec)
+    # Decompose SuffixOf via explicit Concat prefix witnesses so Z3 4.13+ solves in < 50ms.
+    dot_suf = z.SuffixOf(z.Concat(".", dom), host)
+    spec_suf = z.And(offset > 0, z.SuffixOf(dom, host), z.SubString(host, offset - 1, 1) == ".")
+    verify("domain dotted suffix forward", valid + [host == z.Concat(q, ".", dom)], spec_suf)
+    verify("domain dotted suffix backward",
+           valid + [offset > 0, host == z.Concat(p, dom), z.SubString(host, offset - 1, 1) == "."],
+           dot_suf)
+    impl = z.Or(host == dom, z.And(dot_suf, z.Not(ip)))
+    spec = z.Or(host == dom, z.And(spec_suf, z.Not(ip)))
+    verify("domain exact/dotted suffix/IP", valid + [dot_suf == spec_suf], impl == spec)
     verify("missing domain delimiter", valid + [z.Not(ip), offset > 0],
            z.SuffixOf(dom, host) == spec, mutant=True)
     verify("missing IP restriction", [ip, host == "127.0.0.1", dom == "0.0.1"],

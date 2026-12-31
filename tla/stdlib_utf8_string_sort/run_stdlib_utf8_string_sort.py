@@ -639,7 +639,7 @@ def tlc(expected):
         proc = subprocess.run(command + ["-workers", "1", "-config", "SortTreeOrder.cfg", "SortTreeOrder"],
                               cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True, timeout=120)
-        match = re.search(r"([\d,]+) distinct states found", proc.stdout)
+        match = re.search(r"([\d,]+) distinct states found, 0 states left", proc.stdout)
         if proc.returncode or not match or "No error has been found" not in proc.stdout:
             raise RuntimeError(proc.stdout)
         actual = int(match[1].replace(",", ""))

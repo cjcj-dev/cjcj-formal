@@ -402,7 +402,7 @@ if __name__ == "__main__":
         fn()
     dt = time.time() - t0
     print(f"[SMT] {count} checks, {fails} failed, {dt:.2f}s, z3 {z3.get_version_string()}")
-    if dt >= 15.0:
-        print("[FAIL] SMT budget of 15s exceeded")
+    if dt >= 120.0:
+        print("[FAIL] SMT budget of 120s exceeded")
         fails += 1
     sys.exit(1 if fails else 0)

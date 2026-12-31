@@ -122,9 +122,9 @@ def tlc(cmd, model, states, deadline, fault="none", invariant=None):
             raise AssertionError(f"expected {fault} to violate {invariant}\n{log}")
         print(f"[NEG] TLC {model} caught {fault} via {invariant}")
         return
-    count = re.search(r"([\d,]+) distinct states found", log)
+    counts = re.findall(r"([\d,]+) distinct states found", log)
     if (proc.returncode or "No error has been found" not in log or
-            not count or int(count[1].replace(",", "")) != states):
+            not counts or int(counts[-1].replace(",", "")) != states):
         raise AssertionError(f"{model} failed or disagrees with BFS ({states} states)\n{log}")
     print(f"[PASS] TLC {model} agrees with BFS on {states} states")
 

@@ -79,7 +79,7 @@ def tlc(cmd, cfg, states, fault, deadline):
                      f"missing TLC counterexample for {fault}\n{log}")
         print(f"[NEG] TLC caught {fault}")
         return
-    count = re.search(r"([\d,]+) distinct states found", log)
+    count = re.search(r"([\d,]+) distinct states found, 0 states left", log)
     checks.check(run.returncode == 0 and "No error has been found" in log and count
                  and int(count[1].replace(",", "")) == states, log)
     print(f"[PASS] TLC agrees with BFS on {states} distinct states")

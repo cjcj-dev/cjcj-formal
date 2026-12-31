@@ -617,7 +617,7 @@ def check_tlc(states, required, controls):
                                cwd=wd, env=env, text=True, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, timeout=120)
             if bug == "none":
-                count = re.search(r"([\d,]+) distinct states found", p.stdout)
+                count = re.search(r"([\d,]+) distinct states found, 0 states left", p.stdout)
                 require(p.returncode == 0 and count and int(count[1].replace(",", "")) == states
                         and "No error has been found" in p.stdout, p.stdout)
                 print(f"[OK] TLC {states} distinct states, agrees with BFS")

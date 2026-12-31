@@ -215,7 +215,7 @@ def run_tlc(cmd, expected_states: int, faults, deadline: float):
             )
         log = proc.stdout
         if fault == "none":
-            m = re.search(r"([\d,]+) distinct states found", log)
+            m = re.search(r"([\d,]+) distinct states found, 0 states left", log)
             require(proc.returncode == 0 and "No error has been found" in log and m, log)
             count = int(m.group(1).replace(",", ""))
             require(count == expected_states, f"TLC states {count} != BFS states {expected_states}")

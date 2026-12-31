@@ -54,7 +54,7 @@ def tlc(expected):
                 require(proc.returncode!=0 and 'Invariant Safety is violated' in proc.stdout,
                         f'TLC {fault} expected a Safety counterexample\n'+proc.stdout[-1600:])
                 continue
-            count = re.search(r'([\d,]+) distinct states found', proc.stdout)
+            count = re.search(r'([\d,]+) distinct states found, 0 states left', proc.stdout)
             require(proc.returncode==0 and 'No error has been found' in proc.stdout and count,
                     proc.stdout[-2500:])
             states = int(count[1].replace(',',''))
