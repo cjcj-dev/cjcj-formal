@@ -2,7 +2,7 @@
   "suite": "tla/tools_final_100pct",
   "wave": 28,
   "repo": "cjcj-tools",
-  "revision": "985f9bad987f898278bec15630207dc1d09b08fa",
+  "revision": "dfb2f15e2f50b857ee8a7caacef53fad6a7d6baa",
   "formal_revision": "98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee",
   "anchors": [
     {
@@ -179,10 +179,41 @@
       ],
       "patterns": [
         "if\\ \\(arg\\ ==\\ \"\\-p\"\\)\\ \\{\\ packageMode\\ =\\ true;\\ i\\+\\+;\\ continue\\ \\}",
-        "if\\ \\(i\\ \\+\\ 1\\ >=\\ args\\.size\\)\\ \\{\\ throw\\ Exception\\(tr\\(\"Missing\\ value\\ for\\ \",\\ \"\u7f3a\u5c11\u9009\u9879\u503c\uff1a\"\\)\\ \\+\\ arg\\)\\ \\}",
+        "if\\ \\(i\\ \\+\\ 1\\ >=\\ args\\.size\\)\\ \\{\\ throw\\ Exception\\(tr\\(\"Missing\\ value\\ for\\ \",\\ \"缺少选项值：\"\\)\\ \\+\\ arg\\)\\ \\}",
         "i\\ \\+=\\ 2"
       ],
       "sha256": "9290e51b88978921133c651164a3bf76dd03ff559dac61097e58f3a9310b1ef7"
+    },
+    {
+      "model": "changed_lines",
+      "file": "packages/cjlint/src/ChangedLines.cj",
+      "symbols": [
+        "addPatch",
+        "contains"
+      ],
+      "declarations": {
+        "addPatch": [
+          25
+        ],
+        "contains": [
+          67
+        ]
+      },
+      "lines": [
+        42,
+        43,
+        44,
+        46,
+        70
+      ],
+      "patterns": [
+        "let\\ first\\ =\\ Int64\\.parse\\(added\\[0\\]\\)",
+        "let\\ count\\ =\\ if\\ \\(added\\.size\\ ==\\ 1\\)\\ \\{\\ 1i64\\ \\}\\ else\\ \\{\\ Int64\\.parse\\(added\\[1\\]\\)\\ \\}",
+        "if\\ \\(count\\ ==\\ 0\\)\\ \\{\\ continue\\ \\}",
+        "ranges\\[path\\]\\.add\\(\\(first,\\ first\\ \\+\\ count\\)\\)",
+        "if\\ \\(first\\ <=\\ finding\\.begin\\.line\\ \\&\\&\\ finding\\.begin\\.line\\ <\\ end\\)\\ \\{\\ return\\ true\\ \\}"
+      ],
+      "sha256": "ab89456c6ceb490b467b6ccdea7eef7cd0af0cc888fff86a23842f03d52d8d2e"
     },
     {
       "model": "inherited_member",
@@ -240,23 +271,32 @@
       ],
       "declarations": {
         "stagePreBuild": [
-          25,
-          34
+          17
         ]
       },
       "lines": [
-        26,
-        35,
-        38,
-        41
+        11,
+        12,
+        14,
+        15,
+        19,
+        20,
+        22,
+        24,
+        28
       ],
       "patterns": [
-        "let\\ \\(returnCode,\\ stdOut,\\ stdError\\)\\ =\\ executeWithOutput\\(\"python3\",\\ NATIVE_BUILD_ARGS,\\ workingDirectory:\\ Path\\(\"\\./build\"\\)\\)",
-        "let\\ args\\ =\\ if\\ \\(isWindows\\(\\)\\)\\ \\{",
-        "CROSS_WIN_BUILD_ARGS",
-        "println\\(returnCode\\.toString\\(\\)\\)"
+        "@When\\[target\\ !=\\ \"x86_64\\-w64\\-mingw32\"\\ \\|\\|\\ os\\ ==\\ \"Windows\"\\]",
+        "let\\ BUILD_ARGS\\ =\\ \\[\"build\",\\ \"\\-t\",\\ \"release\",\\ \"\\-\\-native\\-only\"\\]",
+        "@When\\[target\\ ==\\ \"x86_64\\-w64\\-mingw32\"\\ \\&\\&\\ os\\ !=\\ \"Windows\"\\]",
+        "let\\ BUILD_ARGS\\ =\\ \\[\"build\",\\ \"\\-t\",\\ \"release\",\\ \"\\-\\-target\",\\ \"windows\\-x86_64\",\\ \"\\-\\-native\\-only\"\\]",
+        "let\\ \\(command,\\ script\\)\\ =\\ if\\ \\(exists\\(dir\\.join\\(\"build\\.mjs\"\\)\\)\\)\\ \\{",
+        "\\(\"node\",\\ \"build\\.mjs\"\\)",
+        "\\(\"python3\",\\ \"build\\.py\"\\)",
+        "let\\ \\(returnCode,\\ stdOut,\\ stdError\\)\\ =\\ executeWithOutput\\(command,\\ \\[script\\]\\.concat\\(BUILD_ARGS\\),\\ workingDirectory:\\ dir\\)",
+        "returnCode"
       ],
-      "sha256": "411cd65c8dbf043219af87aeb576ceb4ac00e01ac5cd5ac34aa42d6039359602"
+      "sha256": "6c741c736764b77cb762c599220ee8006aa60fd88b6a3dcbadf8d5723d4cbf33"
     },
     {
       "model": "bench",
@@ -356,19 +396,19 @@
       ],
       "declarations": {
         "isHelp": [
-          81,
-          127
+          83,
+          129
         ]
       },
       "lines": [
-        82,
-        131
+        84,
+        133
       ],
       "patterns": [
         "if\\ \\(this\\.arguments\\.isEmpty\\(\\)\\)\\ \\{",
         "return\\ this\\.arguments\\[0\\]\\ ==\\ \"\\-h\"\\ \\|\\|\\ this\\.arguments\\[0\\]\\ ==\\ \"\\-\\-help\""
       ],
-      "sha256": "5a23a63f2a3d45ec6e1708387265e98b2381065d923ed697fc11eb45c80e96ac"
+      "sha256": "498e7e579810bb02380e8556fcdb5f8a60868ddeed8fa80327c4da8c47e3d50e"
     },
     {
       "model": "clean_options",
@@ -406,13 +446,13 @@
       },
       "lines": [
         17,
-        31
+        32
       ],
       "patterns": [
         "case\\ \"build\"\\ =>\\ BuildCommand\\(args\\)",
         "case\\ _\\ =>\\ CpmCommand\\(args\\)"
       ],
-      "sha256": "578a44abcd5b1361dc9cd9b821ade607020fd318b662e5771c8a74f1becf6af4"
+      "sha256": "d8bfae2996a39ecaf36ed380f39f8cd504121a0e1978304d140c7a1c549a41f5"
     },
     {
       "model": "init_options",
@@ -447,18 +487,18 @@
       ],
       "declarations": {
         "handleInstallType": [
-          213
+          217
         ]
       },
       "lines": [
-        216,
-        226
+        220,
+        230
       ],
       "patterns": [
         "if\\ \\(pathFlag\\ \\&\\&\\ gitFlag\\)\\ \\{",
         "if\\ \\(pathFlag\\ \\|\\|\\ gitFlag\\)\\ \\{"
       ],
-      "sha256": "7b30cdfc4608e76eb39558ae61844a395d5039c12a5ec9fbe25027acc5bb3665"
+      "sha256": "3e73e667b82ba389f67c12bb76e46cc0e60560836b62ee2c0181a290eea29254"
     },
     {
       "model": "strict_arguments",
@@ -480,6 +520,33 @@
         "return\\ doPublish\\(isVerbose\\)"
       ],
       "sha256": "8acf6acdf7b8e41dc97a3d0069b9be64ed0c80cae3aeba4200a599becea03e13"
+    },
+    {
+      "model": "show_arguments",
+      "file": "packages/cjpm/src/command/show.cj",
+      "symbols": [
+        "handleCommand"
+      ],
+      "declarations": {
+        "handleCommand": [
+          43
+        ]
+      },
+      "lines": [
+        44,
+        45,
+        48,
+        50,
+        51
+      ],
+      "patterns": [
+        "let\\ \\(options,\\ names\\)\\ =\\ getParseOption\\(arguments,\\ shortOptionSpec,\\ longOptionSpecs\\)",
+        "if\\ \\(names\\.size\\ !=\\ 1\\ \\|\\|\\ names\\[0\\]\\.trimAscii\\(\\)\\.isEmpty\\(\\)\\ \\|\\|\\ names\\[0\\]\\.startsWith\\(\"\\-\"\\)\\)\\ \\{",
+        "return\\ false",
+        "return\\ doShow\\(names\\[0\\],\\ getBoolOption\\(options,\\ \"\\-\\-sig\"\\),\\ getBoolOption\\(options,\\ \"\\-\\-callers\"\\),",
+        "getBoolOption\\(options,\\ \"\\-\\-json\"\\),\\ getBoolOption\\(options,\\ \"\\-\\-no\\-tests\"\\)\\)"
+      ],
+      "sha256": "8002a289ac17e03e5b0c5298d9a51be8099488b5ea9272f050b54a44684cbc3a"
     },
     {
       "model": "test_options",
@@ -867,7 +934,7 @@
         "if\\ \\(tomlInfo\\.pkg\\.includeRules\\.isEmpty\\(\\)\\)\\ \\{",
         "for\\ \\(rule\\ in\\ tomlInfo\\.pkg\\.excludeRules\\)\\ \\{"
       ],
-      "sha256": "ef42df85d1377162e6e4a33c5c57e8241c41264b903873b28b90f5f4f8dab84e"
+      "sha256": "fd8d31c85c68e02e59c6dabe96be0afdb47d27833e503e66550ff129e448b41f"
     },
     {
       "model": "clean_order",
@@ -1062,16 +1129,49 @@
       "lines": [
         124,
         125,
-        130,
-        131
+        126,
+        127,
+        132,
+        133
       ],
       "patterns": [
-        "if\\ \\(size\\ >\\ Int64\\(Int32\\.Max\\)\\)\\ \\{",
-        "eprintln\\(tr\\(\"Error:\\ size\\ of\\ \\$\\{dataType\\}\\ cannot\\ be\\ over\\ 4GB\",\\ \"\u9519\u8bef\uff1a\\$\\{dataType\\}\\ \u7684\u5927\u5c0f\u4e0d\u80fd\u8d85\u8fc7\\ 4GB\"\\)\\)",
+        "let\\ limit\\ =\\ Int64\\(Int32\\.Max\\)",
+        "if\\ \\(size\\ >\\ limit\\)\\ \\{",
+        "reportError\\(tr\\(\"Error:\\ size\\ of\\ \\$\\{dataType\\}\\ cannot\\ exceed\\ \\$\\{limit\\}\\ bytes\",",
+        "\"错误：\\$\\{dataType\\}\\ 的大小不能超过\\ \\$\\{limit\\}\\ 字节\"\\)\\)",
         "let\\ _\\ =\\ Int32\\(size\\)\\.writeBigEndian\\(buffer\\)",
         "buffer\\.reverse\\(\\)"
       ],
-      "sha256": "8d8cfe55980955cfeb2648d548047b59de78053a74577eeed70d864020b4386b"
+      "sha256": "6e1514bd17ce6c5df42d097eb1165b626276404c4add3619b7b5450e5197c94e"
+    },
+    {
+      "model": "show_definition",
+      "file": "packages/cjpm/src/implement/show.cj",
+      "symbols": [
+        "definition",
+        "memberName"
+      ],
+      "declarations": {
+        "definition": [
+          48
+        ],
+        "memberName": [
+          6
+        ]
+      },
+      "lines": [
+        7,
+        49,
+        51,
+        52
+      ],
+      "patterns": [
+        "if\\ \\(owner\\.isEmpty\\(\\)\\)\\ \\{\\ name\\ \\}\\ else\\ \\{\\ owner\\ \\+\\ \"\\.\"\\ \\+\\ name\\ \\}",
+        "if\\ \\(symbol\\.name\\ !=\\ simpleName\\)\\ \\{\\ return\\ \\}",
+        "if\\ \\(name\\ !=\\ simpleName\\ \\&\\&\\ name\\ !=\\ local\\ \\&\\&\\ name\\ !=\\ memberName\\(symbol\\.pkg,\\ local\\)\\)\\ \\{\\ return\\ \\}",
+        "definitions\\.add\\(SymbolHit\\(symbol,\\ owner,\\ symbol\\.line,\\ signature:\\ content\\[start\\.\\.end\\]\\.trimAscii\\(\\)\\)\\)"
+      ],
+      "sha256": "ce3abd5f43d82109bbfd0852b1b4afb8a4f6c1fa27d3782797b902907ef7d6ac"
     },
     {
       "model": "print_depth",
@@ -1106,28 +1206,36 @@
       "model": "uninstall_result",
       "file": "packages/cjpm/src/implement/uninstall.cj",
       "symbols": [
-        "doUninstall"
+        "doUninstall",
+        "uninstallBinaries"
       ],
       "declarations": {
         "doUninstall": [
           15
+        ],
+        "uninstallBinaries": [
+          26
         ]
       },
       "lines": [
-        26,
+        23,
         27,
-        34,
-        35,
-        37
+        29,
+        30,
+        36,
+        37,
+        39
       ],
       "patterns": [
-        "var\\ uninstallRes\\ =\\ uninstallBinary\\(root,\\ binName\\)",
-        "res\\ \\|\\|=\\ uninstallRes",
-        "if\\ \\(isSuccessedUninstall\\)\\ \\{",
-        "saveInstallList\\(root\\)",
-        "return\\ res"
+        "return\\ uninstallBinaries\\(root,\\ uninstallList\\)",
+        "var\\ removed\\ =\\ 0",
+        "if\\ \\(uninstallBinary\\(root,\\ binName\\)\\)\\ \\{",
+        "removed\\+\\+",
+        "if\\ \\(removed\\ ==\\ 0\\ \\|\\|\\ !saveInstallList\\(root\\)\\)\\ \\{",
+        "return\\ false",
+        "return\\ removed\\ ==\\ uninstallList\\.size"
       ],
-      "sha256": "9c56c264617f7d6e7f6086a1eb4072d9e8ddeb4b6d76870b34dc56878e3f90eb"
+      "sha256": "3d4ba30fb967b2cf60a2e01b2a0adb59ecab1c1d8dedd10925cb3b948d000964"
     },
     {
       "model": "lifecycle",
@@ -1328,12 +1436,12 @@
         440
       ],
       "patterns": [
-        "case\\ c\\ ==\\ r','\\ =>\\ return\\ lex\\.errorf\\(tr\\(\"unexpected\\ comma\",\\ \"\u610f\u5916\u7684\u9017\u53f7\"\\)\\)",
+        "case\\ c\\ ==\\ r','\\ =>\\ return\\ lex\\.errorf\\(tr\\(\"unexpected\\ comma\",\\ \"意外的逗号\"\\)\\)",
         "case\\ c\\ ==\\ r'\\]'\\ =>\\ return\\ LEXARRAYEND",
         "return\\ LEXARRAYVALUE",
         "case\\ _\\ =>\\ return\\ lex\\.errorf\\(tr\\(\"expected\\ a\\ comma\\ \\(','\\)\\ or\\ array\\ terminator\\ \\('\\]'\\),\\ but\\ got\\ \\$\\{charOrEOF\\(c\\)\\}\","
       ],
-      "sha256": "11454c4800d4d389b6810ac39283beacc164a79eaa106bd08073bf1e1b169a1c"
+      "sha256": "10ad348a7fb7f86661b7b9ce2ad0610cb90d82dfdd9a281132950c581b2df32a"
     },
     {
       "model": "stack",
@@ -1394,6 +1502,7 @@
         48,
         64,
         105,
+        112,
         113
       ],
       "patterns": [
@@ -1401,9 +1510,10 @@
         "ordering\\.addLast\\(key\\)",
         "ordering\\.removeIf\\(compare\\)",
         "LinkedHashMapIterator<K,\\ V>\\(ordering\\.iterator\\(\\),\\ table\\)",
-        "table\\.add\\(key,\\ value\\)"
+        "public\\ operator\\ func\\ \\[\\]\\(key:\\ K,\\ value!:\\ V\\):\\ Unit\\ \\{",
+        "add\\(key,\\ value\\)"
       ],
-      "sha256": "af2c2ba4e19fdc76183789efb45d8cd45235cdf5fe452d7dbef78e08cf395493"
+      "sha256": "3c75e8ff23db8459778fd54adf6848802fcc7f44a5d1db95c460a85fb40024ac"
     },
     {
       "model": "exception_tags",
@@ -1451,7 +1561,7 @@
       "patterns": [
         "assertEqual\\(typ,\\ it\\.typ\\)",
         "if\\ \\(expected\\ !=\\ got\\)\\ \\{",
-        "throw\\ ParseException\\(tr\\(\"Expected\\ '\\$\\{expected\\}'\\ but\\ got\\ '\\$\\{got\\}'\\.\",\\ \"\u5e94\u4e3a\\ '\\$\\{expected\\}'\uff0c\u5b9e\u9645\u4e3a\\ '\\$\\{got\\}'\u3002\"\\)\\)"
+        "throw\\ ParseException\\(tr\\(\"Expected\\ '\\$\\{expected\\}'\\ but\\ got\\ '\\$\\{got\\}'\\.\",\\ \"应为\\ '\\$\\{expected\\}'，实际为\\ '\\$\\{got\\}'。\"\\)\\)"
       ],
       "sha256": "32e0cb5dafa719011efe208ae620de821cc53bec6d40288896dc9814a04b327b"
     },
@@ -1467,16 +1577,14 @@
         ]
       },
       "lines": [
-        52,
-        53,
-        56
+        50,
+        51
       ],
       "patterns": [
-        "for\\ \\(i\\ in\\ 0\\.\\.this\\.size\\)\\ \\{",
-        "if\\ \\(!prefix\\.contains\\(s\\[i\\.\\.\\]\\)\\)\\ \\{",
-        "s\\ =\\ s\\[1\\.\\.\\]"
+        "func\\ stripLeft\\(prefix:\\ String\\):\\ String\\ \\{",
+        "this\\.trimStart\\(prefix\\)"
       ],
-      "sha256": "7fcaec987595ab2c0be558c6e838f0f23bb56997c58e37158c6bb71f478a255a"
+      "sha256": "3a23211addc8b73ae90338f899a1ec11e7a22bdadb679fcad6b8f8efc48c955c"
     },
     {
       "model": "primitive_roundtrip",
@@ -1603,9 +1711,9 @@
       ],
       "patterns": [
         "case\\ v:\\ TomlBoolean\\ =>\\ v",
-        "case\\ _\\ =>\\ throw\\ TomlException\\(tr\\(\"Fail\\ to\\ convert\\ to\\ TomlBoolean\",\\ \"\u65e0\u6cd5\u8f6c\u6362\u4e3a\\ TomlBoolean\"\\)\\)",
+        "case\\ _\\ =>\\ throw\\ TomlException\\(tr\\(\"Fail\\ to\\ convert\\ to\\ TomlBoolean\",\\ \"无法转换为\\ TomlBoolean\"\\)\\)",
         "case\\ v:\\ TomlObject\\ =>\\ v",
-        "case\\ _\\ =>\\ throw\\ TomlException\\(tr\\(\"Fail\\ to\\ convert\\ to\\ TomlObject\",\\ \"\u65e0\u6cd5\u8f6c\u6362\u4e3a\\ TomlObject\"\\)\\)"
+        "case\\ _\\ =>\\ throw\\ TomlException\\(tr\\(\"Fail\\ to\\ convert\\ to\\ TomlObject\",\\ \"无法转换为\\ TomlObject\"\\)\\)"
       ],
       "sha256": "54893c11cde9de4a9e9d0d01a3ed72f5981036d40a641c5721fb8bcb75be78cf"
     },
@@ -1728,18 +1836,26 @@
         ]
       },
       "lines": [
-        130,
+        128,
         131,
+        132,
         133,
-        136
+        134,
+        137,
+        138,
+        140
       ],
       "patterns": [
-        "\\.inspectErr\\ \\{\\ e\\ =>\\ errors\\.add\\(all:\\ e\\)\\ \\}",
-        "\\.inspect\\ \\{\\ r\\ =>\\ result\\.add\\(r\\)\\}",
-        "if\\ \\(errors\\.size\\ !=\\ 0\\)\\ \\{",
+        "var\\ failed\\ =\\ false",
+        "case\\ Ok\\(value\\)\\ =>\\ result\\.add\\(value\\)",
+        "case\\ Err\\(e\\)\\ =>",
+        "failed\\ =\\ true",
+        "errors\\.add\\(all:\\ e\\)",
+        "if\\ \\(failed\\)\\ \\{",
+        "Err\\(errors\\.toArray\\(\\)\\)",
         "Ok\\(result\\.toArray\\(\\)\\)"
       ],
-      "sha256": "44dd7f196e268b2a833286ecce592e3f6c0219ffa889dbc4642078adbabf6d8d"
+      "sha256": "aea6a76d715b1daabbe94f31d47291e8f7a22b2374f250b9e5f348b2200927bf"
     },
     {
       "model": "windows_live",
@@ -2082,16 +2198,24 @@
         ]
       },
       "lines": [
-        397,
-        400,
-        404
+        401,
+        402,
+        403,
+        414,
+        415,
+        422,
+        425
       ],
       "patterns": [
-        "let\\ fileName\\ =\\ Regex\\(\\#\\#\"\\[\"'\\]\\?\\\\s\\*\\[types\\|typings\\]\\\\s\\*\\[\"'\\]\\?\\\\s\\*:\\\\s\\*\\[\"'\\]\\?\\(\\\\w\\+\\)\\.d\\.ts\\\\s\\*\"\\#\\#,",
-        "return\\ v\\.matchString\\(1\\)\\+\\ \"\\.d\\.ts\"",
+        "let\\ comments\\ =\\ \\#\\#\"//\\[\\^\\\\r\\\\n\\]\\*\\|/\\\\\\*\\[\\\\s\\\\S\\]\\*\\?\\\\\\*/\"\\#\\#",
+        "let\\ strings\\ =\\ \\#\\#\"\"\\(\\?:\\\\\\\\\\.\\|\\[\\^\"\\\\\\\\\\]\\)\\*\"\\|'\\(\\?:\\\\\\\\\\.\\|\\[\\^'\\\\\\\\\\]\\)\\*'\"\\#\\#",
+        "let\\ tokens\\ =\\ Regex\\(comments\\ \\+\\ \"\\|\"\\ \\+\\ strings\\ \\+\\ \\#\\#\"\\|\\[\\{\\}\\\\\\[\\\\\\]:,\\]\\|\\[\\^\\\\s\\{\\}\\\\\\[\\\\\\]:,/\"'\\]\\+\"\\#\\#\\)",
+        "if\\ \\(expectDeclaration\\ \\&\\&\\ quoted\\ \\&\\&\\ value\\.endsWith\\(\"\\.d\\.ts\"\\)\\)\\ \\{",
+        "return\\ value",
+        "expectDeclaration\\ =\\ depth\\ ==\\ 1\\ \\&\\&\\ token\\ ==\\ \":\"\\ \\&\\&\\ \\(previous\\ ==\\ \"types\"\\ \\|\\|\\ previous\\ ==\\ \"typings\"\\)",
         "return\\ \"index\\.d\\.ts\""
       ],
-      "sha256": "e89bd3ab2b764205dbf3e829c95cae69e4d38d579ab6cf6742ec99e34d5c8525"
+      "sha256": "d3c94d99c4bcf809b6fdb20e60205f4dabd7ac3f45463c6296a0cca541fa8cf0"
     },
     {
       "model": "scalar",
@@ -2262,7 +2386,7 @@
         "\\}\\ else\\ if\\ \\(this\\.moduleMeta\\.interfaces\\.contains\\(input\\)\\)\\ \\{",
         "throw\\ IllegalArgumentException\\(\"Invalid\\ object\\ category\"\\)"
       ],
-      "sha256": "21c64ba810deb6fed46e101a164af023c499e21b2799def3d010b466ab4f0367"
+      "sha256": "d7be18b545b06370f088c753234ec3be5d85ebef4f160e2d2da66c3206ba0e92"
     },
     {
       "model": "implicit_enum",
@@ -2360,7 +2484,7 @@
         "public\\ static\\ func\\ fromSExp\\(exp:\\ String\\):\\ TsType\\ \\{",
         "TypeParser\\(exp\\)\\.parse\\(\\)"
       ],
-      "sha256": "36dc4a694ac3b7d760e22daa0e1e76f62df8094ac888da37f8f244ccbdc5350d"
+      "sha256": "901ed0a1b6feff148f6b6a842411836d1f3549e8a2a0991a152f8d83efeec7ba"
     },
     {
       "model": "normalize_type",
@@ -2460,7 +2584,7 @@
         "let\\ end\\ =\\ ProtocolOffset\\(text,\\ next\\)",
         "return\\ end\\ ==\\ ProtocolOffset\\(saved,\\ next\\)\\ \\&\\&\\ text\\[0\\.\\.end\\]\\ ==\\ saved\\[0\\.\\.end\\]"
       ],
-      "sha256": "b2507708644362c458138cd1076071e0aaf217c1a49e38aa758d6c18e9018f13"
+      "sha256": "f8e107f7d7729f17251bec52429813ef46efe3cefe2423e9ea12c7e7367f638d"
     },
     {
       "model": "language_split",

@@ -74,6 +74,7 @@ def paired(suite, names, text):
         "cjcj_codegen_driver_top_l0", "cjcj_parse_macro_meta_top_l0",
         "rt_top_l0_wave32", "stdlib_top_l0_wave32", "stdx_tools_top_l0_wave32",
         "chir_sema_top_l0_wave32", "codegen_wasm_top_l0_wave32",
+        "rt_top_l0_wave33", "cjcj_top_l0_wave33", "llvm_passes_32bit_align_invariant",
         "wasm_host_import_abi_contract", "browser_reentrancy_and_index_refinement",
     }
 
@@ -125,7 +126,7 @@ def paired(suite, names, text):
             for l in lines:
                 if m := re.match(r"^PASS \d+ (\w+) .* UNSAT \| KILLED .* SAT\b", l):
                     add(m[1], l, l)
-        if base_name == "rt_top_l0_wave32":
+        if base_name in ("rt_top_l0_wave32", "rt_top_l0_wave33"):
             for name in names:
                 mark = "[PASS] " + name
                 pos = next((l for l in lines if l.startswith(mark + "/fixed: z3 UNSAT")), None)
@@ -275,6 +276,18 @@ def paired(suite, names, text):
     # Named output formats used by drivers whose proof labels differ from
     # their anchors. Both substrings must exist in the successful transcript.
     aliases = {
+        "llvm_smt/wasm_host_import_abi_contract": [
+            ("wasm_host_import_abi_contract", "wasi_snapshot_preview1, negation UNSAT",
+             "PASS 123 negative controls (61 reparsed source edits"),
+        ],
+        "llvm_smt/llvm_passes_32bit_align_invariant": [
+            ("Wave 32D llvm_passes_32bit_align_invariant", "wasm32 T1 op <= commonAlignment",
+             "[PASS] negative controls: 39/39 killed"),
+        ],
+        "llvm_smt/browser_reentrancy_and_index_refinement": [
+            ("OptRemarks_GlobalState", "T04a_BrowserCleanup (UNSAT)", "mut_keep_remarks rejected"),
+            ("BrowserCompiler_Reentrancy", "T04a_BrowserCleanup (UNSAT)", "mut_skip_error_cache_clear rejected"),
+        ],
         "tla/cjpm_resolver": [
             ("CjpmBuildGraph.tla", "distinct, 10927 generated", "CONTROL early-monitor detected")
         ],

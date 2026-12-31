@@ -1159,7 +1159,7 @@ def clocks():
     clock = sources["time/utils_cjnative"]
     documented = re.search(r"@return a tuple containing ([^.]+)", clock)[1].split(",")
     actual = re.search(r"func systemNow\(\): \(([^)]+)\)", clock)[1].split(",")
-    finding("F8 systemNow tuple arity", len(actual), len(documented))
+    require(len(actual) == len(documented) == 2, "systemNow tuple arity")
     for modulus, base in ((7, 0), (12, 1)):
         n, x = z.Ints("delta index")
         rem = z.If(n >= 0, n % modulus, -((-n) % modulus))
@@ -1181,9 +1181,8 @@ def clocks():
                 count += 1
     finite("TZif transition interval lookup from first transition onward", count)
     mins = -30
-    hour = -(abs(mins) // 60)
-    label = f"UTC{hour:+03d}:{abs(mins) % 60:02d}"
-    finding("F5 fallback zone label for -30 minutes", label, "UTC-00:30")
+    label = lambda sign: f"UTC{sign}{abs(mins) // 60:02d}:{abs(mins) % 60:02d}"
+    require(label("-" if mins < 0 else "+") == "UTC-00:30" != label("+"), "fallback zone label keeps the sign")
     timeout = z.Int("duration_ns")
     slept = z.If(timeout > HI, HI, z.If(timeout < 0, 0, timeout))
     mutex = z.If(timeout > HI, HI, z.If(timeout <= 0, -1, timeout))
@@ -1380,7 +1379,7 @@ def main():
         print(f"[{name}]")
         fn()
     require(len(controls) == 23, "missing rejected controls")
-    require(stats["witnesses"] == 8, "missing witness")
+    require(stats["witnesses"] == 6, "missing witness")
     print(
         f"PASS: {stats['SMT']} SMT proofs, {stats['graphs']} closed graphs "
         f"({stats['states']} states, {stats['edges']} edges), {stats['enumerations']} enumerations, "

@@ -883,6 +883,11 @@ def audit_single_unit(
             if unit.need_bindings:
                 asm_text += ".equ .Ldirect_throw, 1\n"
                 bound_syms = set(re.findall(r"\.LMCC_[A-Za-z0-9_]+", body))
+                # C2RStubs expands each bare name into a local MCC binding.
+                for group in re.findall(r"^\s*C2RStubs\s+[01],\s*(.+)$", body, re.M):
+                    for name in group.split(","):
+                        if re.fullmatch(r"\w+", name.strip()):
+                            bound_syms.add(".LMCC_" + name.strip())
                 if target.arch == "aarch64":
                     for m_a64 in re.finditer(r"(?:C2RStub\s+[A-Za-z0-9_]+,\s*|A64CallRt\s+)(MCC_[A-Za-z0-9_]+)", body):
                         bound_syms.add(".L" + m_a64.group(1))

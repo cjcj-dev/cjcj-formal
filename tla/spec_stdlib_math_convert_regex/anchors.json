@@ -4,78 +4,314 @@
     {
       "model": "SpecStdlibMathConvRegex",
       "file": "stdlib/libs/std/math/numeric/big_int.cj",
-      "symbols": ["BigInt", "sign", "negSign", "intArr", "addAbs", "subAbs", "mul", "div", "divAndMod", "privateDivAndMod", "euclideanDivAndMod", "mod", "modPow", "modOption", "isNoLessThan", "getAbsBit", "modPowMontgomery", "shiftRightToUInt64", "shiftLeftInSitu", "compareDouble", "isOdd", "toInt64", "toUInt64", "toInt64Wrapping", "toUInt64Wrapping"],
-      "patterns": ["operator func >>\\(n: Int64\\)", "operator func <<\\(n: Int64\\)", "subOne\\(int, intArr, false\\)", "q != 0 && this\\.negSign != thatNegSign", "rem != 0 && this\\.negSign", "m\\?\\.int == 1", "powerArr\\) = modOption", "resultArr\\) = modOption", "isNeg = \\(\\(n.int & 1\\) == 1 && negSign\\)"]
+      "symbols": [
+        "BigInt",
+        "sign",
+        "negSign",
+        "intArr",
+        "addAbs",
+        "subAbs",
+        "mul",
+        "div",
+        "divAndMod",
+        "privateDivAndMod",
+        "euclideanDivAndMod",
+        "mod",
+        "modPow",
+        "modOption",
+        "isNoLessThan",
+        "getAbsBit",
+        "modPowMontgomery",
+        "shiftRightToUInt64",
+        "shiftLeftInSitu",
+        "compareDouble",
+        "isOdd",
+        "toInt64",
+        "toUInt64",
+        "toInt64Wrapping",
+        "toUInt64Wrapping"
+      ],
+      "patterns": [
+        "operator func >>\\(n: Int64\\)",
+        "operator func <<\\(n: Int64\\)",
+        "subOne\\(int, intArr, false\\)",
+        "q != 0 && this\\.negSign != thatNegSign",
+        "rem != 0 && this\\.negSign",
+        "m\\?\\.int == 1",
+        "powerArr\\) = modOption",
+        "resultArr\\) = modOption",
+        "isNeg = \\(\\(n.int & 1\\) == 1 && negSign\\)"
+      ]
     },
     {
       "model": "SpecStdlibMathConvRegex",
       "file": "stdlib/libs/std/math/numeric/decimal.cj",
-      "symbols": ["Decimal", "scale", "precision", "checkScaleOverFlow", "checkAndRtnScale", "reScale", "divideAndRound", "needIncrement", "needCarry", "roundWithPrecision", "toBigInt", "handleScaleOverflow", "toInt8", "toInt16", "toInt32", "toInt64", "toIntNative", "toUInt8", "toUInt16", "toUInt32", "toUInt64", "toUIntNative", "sqrtWithPrecision", "sqrt", "toString"],
-      "patterns": ["halfFlag == 0 && isOdd", "Int64\\(this.value.bitLen\\) \\* 693 < Int64\\(drop\\) \\* 2302 - 693", "reScale\\(0, roundingMode: RoundingMode.Down\\)", "case Wrapping => zeroVal", "Int64\\(this.scale\\) >= this.precision"]
+      "symbols": [
+        "Decimal",
+        "scale",
+        "precision",
+        "checkScaleOverFlow",
+        "checkAndRtnScale",
+        "reScale",
+        "divideAndRound",
+        "needIncrement",
+        "needCarry",
+        "roundWithPrecision",
+        "toBigInt",
+        "handleScaleOverflow",
+        "toInt8",
+        "toInt16",
+        "toInt32",
+        "toInt64",
+        "toIntNative",
+        "toUInt8",
+        "toUInt16",
+        "toUInt32",
+        "toUInt64",
+        "toUIntNative",
+        "sqrtWithPrecision",
+        "sqrt",
+        "toString"
+      ],
+      "patterns": [
+        "halfFlag == 0 && isOdd",
+        "Int64\\(this.value.bitLen\\) \\* 693 < Int64\\(drop\\) \\* 2302 - 693",
+        "reScale\\(0, roundingMode: RoundingMode.Down\\)",
+        "case Wrapping => zeroVal",
+        "Int64\\(this.scale\\) >= this.precision"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/math/numeric/decimal_context.cj",
-      "symbols": ["OverflowStrategy", "Throwing", "Wrapping", "Saturating"]
+      "symbols": [
+        "OverflowStrategy",
+        "Throwing",
+        "Wrapping",
+        "Saturating"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/math/math_enum.cj",
-      "symbols": ["RoundingMode", "Up", "Down", "Ceiling", "Floor", "HalfUp", "HalfEven"]
+      "symbols": [
+        "RoundingMode",
+        "Up",
+        "Down",
+        "Ceiling",
+        "Floor",
+        "HalfUp",
+        "HalfEven"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/convert/base.cj",
-      "symbols": ["MAXVAL_I8", "MAXVAL_I16", "MAXVAL_I32", "MAXVAL_I64", "MAXVAL_UI8", "MAXVAL_UI16", "MAXVAL_UI32", "MAXVAL_UI64", "MAXABSVAL_I8", "MAXABSVAL_I16", "MAXABSVAL_I32", "MAXABSVAL_I64", "DECIMAL_OVERFLOW_LIMIT_UI64", "decodeDigit", "radixDigitByte", "getMaxAbsVal", "getBaseInfosWithRadix"],
-      "patterns": ["maxAbsVa / radixUint64", "MAXABSVAL_I64: UInt64 = MAXVAL_I64 \\+ 1"]
+      "symbols": [
+        "MAXVAL_I8",
+        "MAXVAL_I16",
+        "MAXVAL_I32",
+        "MAXVAL_I64",
+        "MAXVAL_UI8",
+        "MAXVAL_UI16",
+        "MAXVAL_UI32",
+        "MAXVAL_UI64",
+        "MAXABSVAL_I8",
+        "MAXABSVAL_I16",
+        "MAXABSVAL_I32",
+        "MAXABSVAL_I64",
+        "DECIMAL_OVERFLOW_LIMIT_UI64",
+        "decodeDigit",
+        "radixDigitByte",
+        "getMaxAbsVal",
+        "getBaseInfosWithRadix"
+      ],
+      "patterns": [
+        "maxAbsVa / radixUint64",
+        "MAXABSVAL_I64: UInt64 = MAXVAL_I64 \\+ 1"
+      ]
     },
     {
       "model": "SpecStdlibMathConvRegex",
       "file": "stdlib/libs/std/convert/parsable.cj",
-      "symbols": ["Parsable", "RadixConvertible", "parseCompInt", "tryParseCompInt", "eightDigits", "fastParseUnsignedCore", "fastParseSignedCore", "getDataAndFlagWithRadix", "isValidParseRadix", "toRadixString", "toRadixStringCom", "parseFloat64Core", "parseFloatFromCffiBytes", "eiselLemireFloat64", "roundedFloat32", "cmpExactAbsToDyadic", "roundedFloat16", "parseFloat16", "tryParseFloat16"],
-      "patterns": ["num > multmin", "maxAbsVal - num < digit", "radix >= 2 && radix <= 36", "radix < 2 \\|\\| radix > 36", "acc > DECIMAL_OVERFLOW_LIMIT_UI64", "digits > 19", "exp10 >= -22 && exp10 <= 22", "0x8000_0000_0000_0000u64", "0x1fff_ffffu64\\) != 0x1000_0000u64", "exp64 >= 1009 && exp64 <= 1038", "exp64 >= 998 && exp64 <= 1008", "0x0000_03ff_ffff_ffffu64\\) != 0x0000_0200_0000_0000u64", "shift = 27 - e64", "cmpExactAbsToDyadic\\(data, sig, -25\\)"]
+      "symbols": [
+        "Parsable",
+        "RadixConvertible",
+        "parseCompInt",
+        "tryParseCompInt",
+        "eightDigits",
+        "fastParseUnsignedCore",
+        "fastParseSignedCore",
+        "getDataAndFlagWithRadix",
+        "isValidParseRadix",
+        "toRadixString",
+        "toRadixStringCom",
+        "parseFloat64Core",
+        "parseFloatFromCffiBytes",
+        "eiselLemireFloat64",
+        "roundedFloat32",
+        "cmpExactAbsToDyadic",
+        "roundedFloat16",
+        "parseFloat16",
+        "tryParseFloat16"
+      ],
+      "patterns": [
+        "num > multmin",
+        "maxAbsVal - num < digit",
+        "radix >= 2 && radix <= 36",
+        "radix < 2 \\|\\| radix > 36",
+        "acc > DECIMAL_OVERFLOW_LIMIT_UI64",
+        "digits > 19",
+        "exp10 >= -22 && exp10 <= 22",
+        "0x8000_0000_0000_0000u64",
+        "0x1fff_ffffu64\\) != 0x1000_0000u64",
+        "exp64 >= 1009 && exp64 <= 1038",
+        "exp64 >= 998 && exp64 <= 1008",
+        "0x0000_03ff_ffff_ffffu64\\) != 0x0000_0200_0000_0000u64",
+        "shift = 27 - e64",
+        "cmpExactAbsToDyadic\\(data, sig, -25\\)"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/convert/float_pow5_table.cj",
-      "symbols": ["FLOAT_POW5_MIN_EXP", "FLOAT_POW5_MAX_EXP", "FLOAT_POW10_EXACT", "FLOAT_POW5_HI", "FLOAT_POW5_LO"],
-      "patterns": ["FLOAT_POW5_MIN_EXP: Int64 = -342", "FLOAT_POW5_MAX_EXP: Int64 = 308"]
+      "symbols": [
+        "FLOAT_POW5_MIN_EXP",
+        "FLOAT_POW5_MAX_EXP",
+        "FLOAT_POW10_EXACT",
+        "FLOAT_POW5_HI",
+        "FLOAT_POW5_LO"
+      ],
+      "patterns": [
+        "FLOAT_POW5_MIN_EXP: Int64 = -342",
+        "FLOAT_POW5_MAX_EXP: Int64 = 308"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/convert/formattable.cj",
-      "symbols": ["Formattable", "formatIntFast", "formatFloat64Fast", "formatFloat64CFallback", "formatFixedSmall", "finishFloatFormatFromBytes", "MAX_FORMAT_WIDTH", "MAX_FLOAT_PRECISION"],
-      "patterns": ["MAX_FORMAT_WIDTH: Int64 = 100000", "MAX_FLOAT_PRECISION: Int64 = 350", "0u64 - arg", "bits >> 63\\) != 0u64\\) && !isNaN", "isNeg = negative \\|\\| hasLeadingMinus", "width - payloadLen", "return Float64\\(this\\).format\\(fmt\\)"]
+      "symbols": [
+        "Formattable",
+        "formatIntFast",
+        "formatFloat64Fast",
+        "formatFloat64CFallback",
+        "formatFixedSmall",
+        "finishFloatFormatFromBytes",
+        "MAX_FORMAT_WIDTH",
+        "MAX_FLOAT_PRECISION"
+      ],
+      "patterns": [
+        "MAX_FORMAT_WIDTH: Int64 = 100000",
+        "MAX_FLOAT_PRECISION: Int64 = 350",
+        "0u64 - arg",
+        "bits >> 63\\) != 0u64\\) && !isNaN",
+        "isNeg = negative \\|\\| hasLeadingMinus",
+        "width - payloadLen",
+        "return Float64\\(this\\).format\\(fmt\\)"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/convert/native/floatparse.c",
-      "symbols": ["ParseCLocale", "ParseNumber", "CJ_STRTOF_LEN", "CJ_STRTOD_LEN"],
-      "patterns": ["\\(p - buf\\) == len", "len >= sizeof\\(stackBuf\\)"]
+      "symbols": [
+        "ParseCLocale",
+        "ParseNumber",
+        "CJ_STRTOF_LEN",
+        "CJ_STRTOD_LEN"
+      ],
+      "patterns": [
+        "\\(p - buf\\) == len",
+        "len >= sizeof\\(stackBuf\\)"
+      ]
     },
     {
       "model": "check_spec_stdlib_math_conv_regex_smt",
       "file": "stdlib/libs/std/convert/native/string.c",
-      "symbols": ["CJ_FORMAT_Float64ToBuf", "CJ_FORMAT_Float64Formatter"],
-      "patterns": ["prec > 350"]
+      "symbols": [
+        "CJ_FORMAT_Float64ToBuf",
+        "CJ_FORMAT_Float64Formatter"
+      ],
+      "patterns": [
+        "prec > 350"
+      ]
     },
     {
       "model": "SpecStdlibMathConvRegex",
       "file": "stdlib/libs/std/regex/regex.cj",
-      "symbols": ["BytePattern", "parse", "wordByte", "first", "next", "count", "find", "findAll", "allCount", "nextMatchOffset", "SHORT_SUBJECT_LIMIT", "CJ_REGEX_GetCaptureCount", "CJ_REGEX_TryCompileCached"],
-      "patterns": ["options != REGEX_NORMAL", "length == 0 \\|\\| length > 16", "SHORT_SUBJECT_LIMIT = 64", "CJ_REGEX_UsesLF\\(re\\)", "cursor = start \\+ 1", "capCount > 0", "pos.end > end"]
+      "symbols": [
+        "BytePattern",
+        "parse",
+        "wordByte",
+        "first",
+        "next",
+        "count",
+        "find",
+        "findAll",
+        "allCount",
+        "nextMatchOffset",
+        "SHORT_SUBJECT_LIMIT",
+        "CJ_REGEX_GetCaptureCount",
+        "CJ_REGEX_TryCompileCached"
+      ],
+      "patterns": [
+        "options != REGEX_NORMAL",
+        "length == 0 \\|\\| length > 16",
+        "SHORT_SUBJECT_LIMIT = 64",
+        "CJ_REGEX_UsesLF\\(re\\)",
+        "cursor = start \\+ 1",
+        "pairCount > 1",
+        "pos.end > end"
+      ]
     },
     {
       "model": "SpecStdlibMathConvRegex",
       "file": "stdlib/libs/std/regex/regex_option.cj",
-      "symbols": ["REGEX_NORMAL", "REGEX_IGNORECASE", "RegexFlag", "getValue"],
-      "patterns": ["REGEX_NORMAL = 0x00000000u32", "REGEX_IGNORECASE = 0x00000008u32"]
+      "symbols": [
+        "REGEX_NORMAL",
+        "REGEX_IGNORECASE",
+        "RegexFlag",
+        "getValue"
+      ],
+      "patterns": [
+        "REGEX_NORMAL = 0x00000000u32",
+        "REGEX_IGNORECASE = 0x00000008u32"
+      ]
     },
     {
       "model": "SpecStdlibMathConvRegex",
       "file": "stdlib/libs/std/regex/native/regex_match.c",
-      "symbols": ["RegexHandle", "CacheEntry", "HashPattern", "GlobalCacheIndex", "LockCompileCache", "UnlockCompileCache", "GetCachedCode", "StoreTlsCompileCache", "lastIndex", "CJ_REGEX_TryCompileCached", "CJ_REGEX_Compile", "CJ_REGEX_FreeCode", "CJ_REGEX_GetCaptureCount", "CJ_REGEX_MatchSpan", "CJ_REGEX_MatchGroups", "CJ_REGEX_MatchBatch", "NextMatchOffset", "CJ_REGEX_Count"],
-      "patterns": ["CJ_REGEX_CACHE_SLOTS \\(64\\)", "CJ_REGEX_CACHE_STRIPES \\(8\\)", "CJ_REGEX_CACHE_PATTERN_LIMIT \\(256\\)", "CJ_REGEX_CACHE_CODE_LIMIT \\(4096\\)", "hash \\^ \\(hash >> 16\\)", "index % CJ_REGEX_CACHE_STRIPES", "entry->options == options && entry->length == length", "memcmp\\(entry->pattern, pattern, length\\) == 0", "atomic_fetch_add_explicit\\(&handle->refs", "ovector\\[1\\] > end"]
+      "symbols": [
+        "RegexHandle",
+        "CacheEntry",
+        "HashPattern",
+        "GlobalCacheIndex",
+        "LockCompileCache",
+        "UnlockCompileCache",
+        "GetCachedCode",
+        "StoreTlsCompileCache",
+        "lastIndex",
+        "CJ_REGEX_TryCompileCached",
+        "CJ_REGEX_Compile",
+        "CJ_REGEX_FreeCode",
+        "CJ_REGEX_GetCaptureCount",
+        "CJ_REGEX_MatchSpan",
+        "CJ_REGEX_MatchGroups",
+        "CJ_REGEX_MatchBatch",
+        "NextMatchOffset",
+        "CJ_REGEX_Count"
+      ],
+      "patterns": [
+        "CJ_REGEX_CACHE_SLOTS \\(64\\)",
+        "CJ_REGEX_CACHE_STRIPES \\(8\\)",
+        "CJ_REGEX_CACHE_PATTERN_LIMIT \\(256\\)",
+        "CJ_REGEX_CACHE_CODE_LIMIT \\(4096\\)",
+        "hash \\^ \\(hash >> 16\\)",
+        "index % CJ_REGEX_CACHE_STRIPES",
+        "entry->options == options && entry->length == length",
+        "memcmp\\(entry->pattern, pattern, length\\) == 0",
+        "atomic_fetch_add_explicit\\(&handle->refs",
+        "ovector\\[1\\] > end"
+      ]
     }
   ]
 }

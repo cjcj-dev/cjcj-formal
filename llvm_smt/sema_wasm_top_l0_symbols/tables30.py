@@ -67,14 +67,14 @@ def decode():
 def ids():
     tags = enum(source["ids"], "ID")
     a = pairs(r"case ID\.(\w+) => (\d+)", body["ids"])
-    require(len(tags) == 198 and set(tags) == set(a), "ID coverage")
+    require(len(tags) == 201 and set(tags) == set(a), "ID coverage")
     holes = {45, 46, 59, 60, 168, 193, 194}
-    valid = sorted(set(range(205)) - holes)
+    valid = sorted(set(range(208)) - holes)
     # Case order is the stable allocation order, unlike enum order.
     expected = {tags.index(k): v for k, v in zip(a, valid)}
     actual = {tags.index(k): int(v) for k, v in a.items()}
     x, e = dispatch(actual, expected, "IDIndex")
-    prove("no holes used", z.And(e >= 0, e <= 204, z.Not(one(e, holes))), x >= 0, x < len(tags))
+    prove("no holes used", z.And(e >= 0, e <= 207, z.Not(one(e, holes))), x >= 0, x < len(tags))
     prove("no equal IDs", z.Distinct(*map(z.IntVal, actual.values())))
     reject(
         "use declaration ordinal",

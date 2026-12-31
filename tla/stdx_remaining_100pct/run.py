@@ -181,7 +181,7 @@ def syntax():
     require_source("syntax/offset", "this.column = a.column", "this.column + a.column")
     require_source("syntax/syntax_node_impl_creator", "subPatterns.size <= 1",
                    "i < subPatterns.size - 1", "parts.add(builder.buildSpace(1))")
-    require_source("syntax/ffi", "BUFFER_HEADER_SIZE: Int64 = 4", "bufferSize <= 0",
+    require_source("syntax/ffi", "BUFFER_HEADER_SIZE: Int64 = 4", "bufferSize < BUFFER_HEADER_SIZE",
                    "flatBuf[BUFFER_HEADER_SIZE..]")
     line, col, dl, dc, el, ec = z.Ints("line col dl dc el ec")
     pre = [line > 0, col > 0, dl >= 0, dc >= 0, el >= 0, ec >= 0,
@@ -284,7 +284,8 @@ def syntax():
     require_source("syntax/parser", "Parser(\"\").parseFromText(text)")
 
     # A same-kind RefExpr replacement followed by unchanged macro input tokens.
-    require_source("syntax/ast_rewriter", "hasRewritedChild = walkAndRewriteSpecialNode(",
+    require_source("syntax/ast_rewriter", "let specialRewrited = walkAndRewriteSpecialNode(",
+                   "hasRewritedChild = hasRewritedChild || specialRewrited",
                    "case SyntaxNodeKind.TokenList => newNodeImpl.add(impl)",
                    "let rewritedNode = if (hasRewritedChild)")
     creator = SRC["syntax/syntax_node_impl_creator"].split("func createMacroExpandExprImpl(")[1]
@@ -292,19 +293,20 @@ def syntax():
     check(creator.index("parts.add(calleeMacro.nodeImpl)") <
           creator.index("case MacroExpandInput.WithParens") <
           creator.rindex("buildNonTerminal(SyntaxNodeKind.TokenList"), "macro child order")
-    def rewrite_macro(old, replacement):
+    def rewrite_macro(old, replacement, keep=True):
         changed, trace = False, []
         for child in ("@", "RefExpr", "(", "TokenList", ")"):
             if child == "RefExpr":
                 changed = changed or old != replacement
             elif child == "TokenList":
-                changed = False  # helper returns its local flag
+                changed = changed and keep  # helper reports only its own subtree
             trace.append(changed)
         return replacement if changed else old, trace
 
     returned, trace = rewrite_macro("M", "N")
-    check(trace[1] and not trace[-1] and returned == "M", "review rewrite finding")
-    print("  FINDING syntax/ast_rewriter.cj:73  macro change flag:", trace)
+    check(trace[1] and trace[-1] and returned == "N", "macro rewrite flag is sticky")
+    check(rewrite_macro("M", "M")[0] == "M", "unchanged macro is kept")
+    check(rewrite_macro("M", "N", keep=False)[0] == "M", "overwritten flag must lose the rewrite")
 
 
 @model
@@ -556,14 +558,15 @@ def redirect():
     src = SRC["net/http/client"]
     require_source("net/http/client", "var reqsCnt = 0", "reqsCnt++", "Redirect loop exceeded 10 times.",
                    'response.headers.getInternal("location").isNone()', 'case 303 => "GET"')
-    threshold = int(re.search(r"if \(reqsCnt > (\d+)\)", src)[1])
-    check(src.index("reqsCnt >") < src.index("reqsCnt++") < src.index("= redirectOnce("), "guard order")
+    # The guard is `reqsCnt >= limit`, so the largest admitted count is limit - 1.
+    threshold = int(re.search(r"if \(reqsCnt >= (\d+)\)", src)[1])
+    check(src.index("reqsCnt >=") < src.index("reqsCnt++") < src.index("= redirectOnce("), "guard order")
     require_source("net/http/utils", "code >= 300 && code < 400 && code != HttpStatusCode.STATUS_NOT_MODIFIED")
     require_source("net/http/http_client2_0", "retryOnDeadConn: false, retryOnClosing: false",
                    "retryOnDeadConn: retryOnDeadConn, retryOnClosing: false")
     hops = z.Int("hops")
-    prove("actual redirect bound", [hops >= 0, hops <= threshold+1],
-          z.If(hops > threshold, hops, hops+1) <= threshold+1)
+    prove("actual redirect bound", [hops >= 0, hops <= threshold],
+          z.If(hops >= threshold, hops, hops+1) <= threshold)
     # Model successful single-Location redirects, terminal outcomes and retry tokens.
     def edges(s):
         hops, method, trailers, dead, closing, phase, attempts = s
@@ -581,7 +584,7 @@ def redirect():
                 yield "closing", (hops,method,trailers,dead,False,phase,attempts+1)
             if dead and method in ("GET","HEAD","PUT"):  # reused, dead, no GOAWAY
                 yield "dead", (hops,method,trailers,False,False,phase,attempts+1)
-        if hops > threshold:
+        if hops >= threshold:
             yield stop("limit")
             return
         for status, same in it.product([301,302,303,307,308], [True,False]):
@@ -592,7 +595,7 @@ def redirect():
 
     def inv(s):
         hops, method, trailers, dead, closing, phase, attempts = s
-        return (hops <= 11 and attempts <= 4 and (method != "GET" or not trailers)
+        return (hops <= 10 and attempts <= 4 and (method != "GET" or not trailers)
                 and (phase != "h2" or attempts+int(dead)+int(closing) <= 3))
 
     for method in ("HEAD","POST","PUT"):
@@ -606,8 +609,7 @@ def redirect():
             break
         state = choices["follow"]
         trace.append(state[0])
-    check(trace[-1] == 11, "review redirect finding")
-    print("  FINDING client.cj:556  followed redirects before rejection:", trace)
+    check(trace[-1] == 10, "at most ten redirects are followed")
 
 
 @model

@@ -275,7 +275,7 @@ need(26, "readOnly = readOnly || !(maTarget as AstVarDecl).getOrThrow().isVar")
 check(26, "readonly_is_sticky", lambda r: r == Or(a, Not(b)), Or(a, Not(b)), Not(b), And(a, Not(b)))
 
 # ---- 27 ResolveX86RegSpec
-need(27, "ParseSmallNonNegInt(numStr) && n >= 8 && n <= 15", "ParseSmallNonNegInt(spec[3..spec.size]) && n >= 0 && n <= 15")
+need(27, "ParseRegisterNumber(numStr) && n >= 8 && n <= 15", "ParseRegisterNumber(spec[3..spec.size]) && n >= 0 && n <= 15")
 check(27, "extended_gpr_number_exists", lambda ok: Implies(ok, And(n >= 8, n < 16)),
       And(n >= 8, n <= 15), And(n >= 8, n <= 16), And(n >= 0, n <= 15))
 
@@ -297,7 +297,7 @@ check(30, "only_constructors_are_exempt", lambda conv: conv == Not(And(a, b)),
       Not(If(a, b, False)), Not(If(a, b, True)), If(a, b, False))
 
 # ---- 31 EvaluateAsmConstExprImpl
-need(31, "case TokenKind.SUB => Some(AsmConstVal(0u64 - v.bits, w, s))", "case TokenKind.BITNOT => Some(AsmConstVal(!v.bits, w, s))",
+need(31, "case TokenKind.SUB => Some(AsmConstVal(0u64 - v.bits, w, s))", "case TokenKind.NOT | TokenKind.BITNOT => Some(AsmConstVal(!v.bits, w, s))",
      "if (v.isSigned) { UInt64(SignExtendAsmBits(v.bits, v.width)) } else { MaskAsmBits(v.bits, v.width) }")
 bits = BitVec("bits", 64)
 low = Extract(7, 0, bits)
@@ -399,47 +399,46 @@ check(48, "ill_typed_argument_is_sticky", lambda r: Implies(Not(And(a, b)), Not(
 need(50, "let firstArg = if (staticCall) { 2u32 } else { 1u32 }", "sig.argLen != dataEnd - firstArg + 1")
 check(50, "arity_matches", lambda fa: Implies(i == n - fa + 1, i - 1 == n - If(a, 2, 1)), If(a, 2, 1), IntVal(1), pre=n >= 2)
 
-# ==== findings: contract violated by the current source ====
+# ==== inline assembly regression controls ====
 ASM = "packages/sema/src/TypeCheckExpr/InlineAsmExpr.cj"
 UT = "packages/sema/src/Utils.cj"
 need_at(ASM, 55, "acc = acc * 10 + Int64(b - b'0')")
-need_at(ASM, 111, "n >= 0 && n <= 15")
+need_at(ASM, 62, "s.size > 1 && s[0] == b'0'")
+need_at(ASM, 117, "n >= 0 && n <= 15")
 d0, d1 = Ints("d0 d1")
-digits = And(d0 >= 0, d0 <= 9, d1 >= 0, d1 <= 9)
-# Two-digit xmm suffix that the parser accepts although x86 spells the register with one digit.
-finding("F1", And(digits, n == 10 * d0 + d1, n <= 15, n < 10), dict(digit0=d0, digit1=d1, parsed=n))
-need_at(ASM, 886, "out.append(Rune(UInt32(ch)))")
+digits = And(d0 >= 0, d0 <= 9, d1 >= 0, d1 <= 9, n == 10 * d0 + d1)
+check(27, "canonical_two_digit_register", lambda r: r == And(n >= 10, n <= 15),
+      And(d0 != 0, n <= 15), n <= 15, pre=digits)
+need_at(ASM, 910, "joined[i] >= 0x80u8")
+need_at(ASM, 911, "out.append(joined[start..i])")
 ch = BitVec("ch", 8)
-first = If(ULT(ch, 0x80), ch, Concat(BitVecVal(0b110000, 6), Extract(7, 6, ch)))
-length = If(ULT(ch, 0x80), 1, 2)
-finding("F2", And(ch == 0xC3, Or(length != 1, first != ch)), dict(input_byte=ch, output_len=length, output_byte0=first))
-check(39, "ascii_bytes_copied_exactly", lambda p: Implies(p, And(length == 1, first == ch)), ULT(ch, 0x80), ULE(ch, 0x80))
-need_at(ASM, 501, "case TokenKind.BITNOT")
-need_at(ASM, 502, "case _ => None")
+converted = If(ULT(ch, 0x80), ch, Concat(BitVecVal(0b110000, 6), Extract(7, 6, ch)))
+check(39, "preserve_template_bytes", lambda b: b == ch, ch, converted)
+need_at(ASM, 521, "case TokenKind.NOT | TokenKind.BITNOT")
 need_at("packages/parse/src/ParseExpr.cj", 346, "Seeing(TokenKind.SUB) || Seeing(TokenKind.NOT)")
-if "TokenKind.NOT" in body(31):
-    errors.append("F3: evaluator now mentions TokenKind.NOT, re-audit")
-tok = Int("tok")  # 0 SUB, 1 NOT, 2 ADD, 3 BITNOT
-finding("F3", And(Or(tok == 0, tok == 1), Not(Or(tok == 0, tok == 2, tok == 3))), dict(parsed_unary_token=tok))
-need_at(UT, 284, "TYPE_INT_NATIVE | TypeKind.TYPE_UINT_NATIVE => Some(8)")
-need_at(UT, 327, "return Some(8)")
-need_at("packages/codegen/src/ArenaCGTypeLayouts.cj", 1149, "archType == ArchType.WASM32")
-finding("F4", And(n == 268435456, 8 * n > LIM, 4 * n <= LIM), dict(elements=n, estimated=8 * n, actual_wasm32=4 * n))
+tok = Int("tok")  # SUB, NOT, ADD, BITNOT
+check(31, "parsed_unary_tokens_evaluated", lambda accepted: Implies(Or(tok == 0, tok == 1), accepted),
+      Or(tok == 0, tok == 1, tok == 2, tok == 3), Or(tok == 0, tok == 2, tok == 3))
+need_at(UT, 292, "TYPE_INT_NATIVE | TypeKind.TYPE_UINT_NATIVE => Some(PointerLayoutSize())")
+need_at(UT, 278, "Is32BitPointer()) { 4 } else { 8 }")
+need_at("packages/codegen/src/ArenaCGTypeLayouts.cj", 1153, "archType == ArchType.WASM32")
+# a: 32-bit target. The estimate must never exceed the real pointer width.
+real_width = If(a, 4, 8)
+check(33, "pointer_width_is_a_lower_bound", lambda w: And(n * w <= n * real_width, w >= 4), If(a, 4, 8), IntVal(8),
+      pre=And(n >= 0, n <= LIM))
 need_at("packages/mangle/src/StdPkg.cj", 77, 'case "std.interop.arkts" => "cs"')
 canon = dict(r for r in arms(5, "packages/mangle/src/StdPkg.cj") if r[0].startswith('"std.'))
 local = dict(r for r in arms(5) if r[0] != "_")
 names = sorted(canon)
-missing = Or([And(i == k, BoolVal(canon[x] != local.get(x))) for k, x in enumerate(names)])
-finding("F5", missing, dict(package=i))
-if "F5" in witnesses:
-    k = int(witnesses["F5"].split("=")[1])
-    witnesses["F5"] = f"package={names[k]}, canonical={canon[names[k]]}, chir={local.get(names[k])}"
-need_at("packages/sema/src/TypeCheckUtil.cj", 525, 'field == "%/"')
+agree = lambda rows: Or([And(i == k, BoolVal(canon[x] == rows.get(x))) for k, x in enumerate(names)])
+check(5, "chir_table_matches_canonical_mangling", lambda r: Implies(And(i >= 0, i < len(names)), r), agree(local),
+      agree({k: v for k, v in local.items() if k != '"std.interop.arkts"'}))
+need_at("packages/sema/src/TypeCheckUtil.cj", 525, 'field == "%="')
 need_at("packages/lex/src/Tokens.cj", 388, '"%="')
 assign = ["+=", "-=", "*=", "**=", "/=", "%=", "<<=", ">>=", "&=", "|=", "^="]
-finding("F6", Or([And(i == k, BoolVal(o not in ops)) for k, o in enumerate(assign)]), dict(operator=i))
-if "F6" in witnesses:
-    witnesses["F6"] = "operator=" + assign[int(witnesses["F6"].split("=")[1])]
+covered = lambda known: Or([And(i == k, BoolVal(o in known)) for k, o in enumerate(assign)])
+check(32, "compound_assignments_are_operator_fields", lambda r: Implies(And(i >= 0, i < len(assign)), r),
+      covered(ops), covered([o for o in ops if o != "%="]))
 
 for kind in ("theorem", "mutant"):
     absent = set(range(1, 51)) - ranks[kind]

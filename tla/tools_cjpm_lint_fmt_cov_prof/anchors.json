@@ -1,7 +1,7 @@
 {
   "suite": "tla/tools_cjpm_lint_fmt_cov_prof",
   "repo": "cjcj-tools",
-  "revision": "985f9bad987f898278bec15630207dc1d09b08fa",
+  "revision": "dfb2f15e2f50b857ee8a7caacef53fad6a7d6baa",
   "baseline": "cjcj-formal/scripts/check_source_anchors.py (SCAN_DIRS)",
   "anchors": [
     {
@@ -522,8 +522,10 @@
       "patterns": [
         "if \\(!point\\.IsZero\\(\\)\\)",
         "\\$\\{point\\.fileID\\}/\\$\\{finding\\.file\\.size\\}:\\$\\{finding\\.file\\}/\\$\\{point\\.line\\}/\\$\\{point\\.column\\}/\\$\\{finding\\.description\\}",
-        "return left\\[1\\] > right\\[1\\]",
-        "return left\\[1\\] > right\\[1\\]"
+        "retained\\.reverse\\(\\)",
+        "stable: true",
+        "retained\\.reverse\\(\\)",
+        "stable: true"
       ],
       "new": false
     },
@@ -1404,7 +1406,7 @@
         "threads"
       ],
       "patterns": [
-        "javaInt\\(frame\\.line\\)",
+        "setLong\\(fr,\"line\",Int64\\(frame\\.line\\)\\)",
         "location\\[1\\] == UInt64\\(depth\\)",
         "add\\(frames,fr\\)",
         "@OverflowWrapping\\\nfunc javaInt\\(value: UInt64\\)"
@@ -1418,7 +1420,7 @@
         "Frame"
       ],
       "patterns": [
-        "private int line;"
+        "private long line;"
       ],
       "new": true
     },

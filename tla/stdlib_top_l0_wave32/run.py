@@ -13,7 +13,7 @@ from z3 import And, Bool, Bools, If, Implies, Int, Ints, Not, Or, Sum
 
 ROOT = Path(os.environ.get("STDLIB_ROOT") or Path(__file__).resolve().parents[3] / "cangjie-runtime")
 MANIFEST = Path(__file__).with_name("anchors.json")
-RECEIPT = "8655a39d433779623c49d752ac87fb4414c6474cf295958c7d8f6f48e061c755"
+RECEIPT = "531c7dcee8ac9c70df1d4a91c065c9526484905a6ab91ca457f96eb36cdeeef6"
 rows, bodies, results, support = {}, {}, {}, {}
 findings = []
 

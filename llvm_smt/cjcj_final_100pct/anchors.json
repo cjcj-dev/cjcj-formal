@@ -2,7 +2,7 @@
   "suite": "cjcj_final_100pct",
   "repo": "cjcj",
   "wave": 27,
-  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "revision": "cc2b1bf7f3eb36b9f63b58c9e07cec346a24d99d",
   "baseline": {
     "inputs": {
       "formal": {
@@ -434,15 +434,15 @@
         {
           "name": "jsonSeverity",
           "kind": "declaration",
-          "line": 12
+          "line": 30
         },
         {
           "name": "appendField",
           "kind": "declaration",
-          "line": 129
+          "line": 250
         }
       ],
-      "sha256": "dccf407bd126131e0562690ff1389700355a9ccabe2f793da6a6aa0a2b942fa4"
+      "sha256": "b532167072eec0ecb4015424da6e5dda3f11829e3097dc1a0b70c3bc8e9cc7e8"
     },
     {
       "repo": "cjcj",
@@ -529,12 +529,12 @@
       "file": "packages/basic/src/Display.cj",
       "model": "encoding",
       "symbols": [
-        "isValidDisplayUtf8",
+        "isValidUtf8",
         "isUtf8Continuation"
       ],
       "sites": [
         {
-          "name": "isValidDisplayUtf8",
+          "name": "isValidUtf8",
           "kind": "declaration",
           "line": 272
         },
@@ -544,7 +544,7 @@
           "line": 264
         }
       ],
-      "sha256": "eb04a95553b6052bef4f5af62e11e621c4d1af8527e02516a7641faafb7f7fbe"
+      "sha256": "03c6a582f7976e3d334bb1a86c40b5518f4a602d1379314705bf5f27708d93e3"
     },
     {
       "repo": "cjcj",
@@ -624,6 +624,22 @@
     },
     {
       "repo": "cjcj",
+      "file": "packages/basic/src/OptRemarks.cj",
+      "model": "remarks",
+      "symbols": [
+        "Record"
+      ],
+      "sites": [
+        {
+          "name": "Record",
+          "kind": "declaration",
+          "line": 52
+        }
+      ],
+      "sha256": "922a5a2be66731d4bf436cfb28b1c8b2ed040ddfd56276299676427aa4c2c963"
+    },
+    {
+      "repo": "cjcj",
       "file": "packages/basic/src/SourceManager.cj",
       "model": "positions",
       "symbols": [
@@ -649,34 +665,34 @@
       "file": "packages/basic/src/StringConvertor.cj",
       "model": "encoding",
       "symbols": [
-        "isUTF8",
+        "isGBK",
         "GetStringEncoding",
         "NormalizeStringToUTF8",
         "EscapeToJsonString"
       ],
       "sites": [
         {
-          "name": "isUTF8",
+          "name": "isGBK",
           "kind": "declaration",
-          "line": 159
+          "line": 125
         },
         {
           "name": "GetStringEncoding",
           "kind": "declaration",
-          "line": 375
+          "line": 336
         },
         {
           "name": "NormalizeStringToUTF8",
           "kind": "declaration",
-          "line": 402
+          "line": 363
         },
         {
           "name": "EscapeToJsonString",
           "kind": "declaration",
-          "line": 264
+          "line": 225
         }
       ],
-      "sha256": "c5108e8d31741f3277468fd12c5ac41b258d3f2e1a3022f46f84f54e5826d805"
+      "sha256": "41d88198002a9caf8249c4ec2104c53eb4c515beb669eef6581bee8025c4ae6d"
     },
     {
       "repo": "cjcj",
@@ -704,7 +720,7 @@
           "line": 115
         }
       ],
-      "sha256": "0371c2b8dbfeec51fa5d521d7d299c5a572abe3d749cab7a793bd74330db9c53"
+      "sha256": "f98ba2c22420242c74fdd8bb5f166585709e8aa0495b4a90b5047e3cca2412ac"
     },
     {
       "repo": "cjcj",
@@ -772,7 +788,7 @@
       "model": "paths",
       "symbols": [
         "VfsNormalize",
-        "vfsAddParentDirs",
+        "vfsEnsureDir",
         "VfsWriteFile",
         "VfsIsDir",
         "VfsIsFile"
@@ -781,30 +797,30 @@
         {
           "name": "VfsNormalize",
           "kind": "declaration",
-          "line": 35
+          "line": 34
         },
         {
-          "name": "vfsAddParentDirs",
+          "name": "vfsEnsureDir",
           "kind": "declaration",
           "line": 71
         },
         {
           "name": "VfsWriteFile",
           "kind": "declaration",
-          "line": 79
+          "line": 83
         },
         {
           "name": "VfsIsDir",
           "kind": "declaration",
-          "line": 98
+          "line": 102
         },
         {
           "name": "VfsIsFile",
           "kind": "declaration",
-          "line": 93
+          "line": 97
         }
       ],
-      "sha256": "b6ab9ad4351a4078e64f1f68fdef33513bfac2c955e96528947e7ba66b42c9a6"
+      "sha256": "42cc0d9579d51e6cfdbf9eb52b55cdc047034d18ac15641422cbb31d9fa4684e"
     },
     {
       "repo": "cjcj",
@@ -855,6 +871,22 @@
         }
       ],
       "sha256": "54545d7051d57df479bec67c7e7336be513745d93bd4ed5e6c9e1c33d78a0c9d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaOptRemarks.cj",
+      "model": "remarks",
+      "symbols": [
+        "ArenaCallRemark"
+      ],
+      "sites": [
+        {
+          "name": "ArenaCallRemark",
+          "kind": "declaration",
+          "line": 16
+        }
+      ],
+      "sha256": "1bb7aed73a46b71677bb9451ac2975db79e66fdca86ac77fcd4c23662fb8063d"
     },
     {
       "repo": "cjcj",
@@ -915,6 +947,22 @@
         }
       ],
       "sha256": "07e319caba59d54f20eae00cf96339835ab32f224a522607efad6107c303d46f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/HomePlan.cj",
+      "model": "sole_user",
+      "symbols": [
+        "SoleUser"
+      ],
+      "sites": [
+        {
+          "name": "SoleUser",
+          "kind": "declaration",
+          "line": 80
+        }
+      ],
+      "sha256": "39178bb6d4ff116bfa86692a128ef568dc3961b56a2576029af5303c11415563"
     },
     {
       "repo": "cjcj",
@@ -1045,10 +1093,10 @@
         {
           "name": "ParseFunction",
           "kind": "declaration",
-          "line": 291
+          "line": 297
         }
       ],
-      "sha256": "a4ae241f00276de76520bcccb1acc73a9ea934ae1201618681dac82bffd68b17"
+      "sha256": "d97ce699ec1b42dfad4a7be45e35c18e4b20006ac3d6c510e611bcf381010ae7"
     },
     {
       "repo": "cjcj",
@@ -1168,6 +1216,22 @@
     },
     {
       "repo": "cjcj",
+      "file": "packages/modules/src/CjoExportHashes.cj",
+      "model": "export_bodies",
+      "symbols": [
+        "RecordExport"
+      ],
+      "sites": [
+        {
+          "name": "RecordExport",
+          "kind": "declaration",
+          "line": 51
+        }
+      ],
+      "sha256": "6aecd24206317f5575add4f31400535cc282d7b48e80f736bc824d109a0814f3"
+    },
+    {
+      "repo": "cjcj",
       "file": "packages/option/src/BuildConfiguration.cj",
       "model": "options",
       "symbols": [
@@ -1199,10 +1263,10 @@
         {
           "name": "OptionHelpZh",
           "kind": "declaration",
-          "line": 242
+          "line": 245
         }
       ],
-      "sha256": "6095751e50e707a294e56c896956c47a73a35f4b88d81f14d047feb6f6acf337"
+      "sha256": "2639e76b4114fe23ba30bb854cb344f69ede8870ce90a762e8adc839d169e4fa"
     },
     {
       "repo": "cjcj",
@@ -1572,7 +1636,7 @@
           "line": 182
         }
       ],
-      "sha256": "15b567657ad7f3fe4d872953f0429080753f13aee1a826f9b405b568c7502ed4"
+      "sha256": "bbd1903d1bf1b5e51f24184c1d3d9c279463ffcb62b57632987ae08e71f5f2c9"
     },
     {
       "repo": "cjcj",
@@ -1695,10 +1759,10 @@
         {
           "name": "Float32ToFloat16",
           "kind": "declaration",
-          "line": 7
+          "line": 6
         }
       ],
-      "sha256": "d7581e2f0feebb051235239fc35e2c1486b027021a4ad71562f44332abd92a7f"
+      "sha256": "126c93f3ae909059b14203a5fce21e4fee8fc18dbd3b21de5d9b27fa4ad4e5ab"
     },
     {
       "repo": "cjcj",
@@ -2199,20 +2263,20 @@
         {
           "name": "RecordInfo",
           "kind": "declaration",
-          "line": 19
+          "line": 20
         },
         {
           "name": "GetJson",
           "kind": "declaration",
-          "line": 23
+          "line": 24
         },
         {
           "name": "GetSuffix",
           "kind": "declaration",
-          "line": 40
+          "line": 41
         }
       ],
-      "sha256": "5a794a2fbfca0b10865ef0bbd2f7bae4c402f92967a1f207c2d3dd929bd5f967"
+      "sha256": "93d0619c0a2a04926f854b4968662cc9dbbc079e99f9a81ee836d29e0da9e911"
     },
     {
       "repo": "cjcj",
@@ -2227,20 +2291,20 @@
         {
           "name": "GetJson",
           "kind": "declaration",
-          "line": 75
+          "line": 83
         },
         {
           "name": "GetSuffix",
           "kind": "declaration",
-          "line": 106
+          "line": 114
         },
         {
           "name": "Sampling",
           "kind": "declaration",
-          "line": 110
+          "line": 119
         }
       ],
-      "sha256": "679faf42f935386eb283683b37e7636d0c75180f571e836eb22bf7045b08624e"
+      "sha256": "131d374dec4ad49b4155bbefcc995e093908e154617b29327ab819369dd83f89"
     },
     {
       "repo": "cjcj",
@@ -2255,20 +2319,42 @@
         {
           "name": "GetJson",
           "kind": "declaration",
-          "line": 81
+          "line": 82
         },
         {
           "name": "GetDataAndOrder",
           "kind": "declaration",
-          "line": 111
+          "line": 112
         },
         {
           "name": "GetSuffix",
           "kind": "declaration",
-          "line": 133
+          "line": 134
         }
       ],
-      "sha256": "de252dd5ee307947a44b7539f25ffc0e72a0d39e067e9e044cb7175e646ce2d2"
+      "sha256": "1cf1414e7344d98c3132e781d1bf7609d8218333ba3bed3ca2a6882a59bdf3ba"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmFloat16.cj",
+      "model": "half",
+      "symbols": [
+        "emitPackFloat16",
+        "emitUnpackFloat16"
+      ],
+      "sites": [
+        {
+          "name": "emitPackFloat16",
+          "kind": "declaration",
+          "line": 5
+        },
+        {
+          "name": "emitUnpackFloat16",
+          "kind": "declaration",
+          "line": 40
+        }
+      ],
+      "sha256": "abdd9161aef82db1cccaa4afcaa0940359e3b016f81d7b062ec235a45184a3af"
     }
   ]
 }

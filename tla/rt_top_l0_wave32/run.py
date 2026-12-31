@@ -18,14 +18,14 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from z3 import (
-    And, BitVec, BitVecVal, Bool, BoolVal, Distinct, Extract, If, Implies, Int, LShR, Not, Or,
+    UDiv, And, BitVec, BitVecVal, Bool, BoolVal, Distinct, Extract, If, Implies, Int, LShR, Not, Or,
     Solver, Sum, UGE, UGT, ULE, ULT, ZeroExt, sat, unsat,
 )
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_RT = Path(__file__).resolve().parents[3] / "cjcj-runtime"
 SOLVER_TIMEOUT_MS = 5000
-STAT = {"pos": 0, "neg": 0, "findings": 0}
+STAT = {"pos": 0, "neg": 0, "fixed": 0}
 FAILS = []
 MODELS = []
 
@@ -76,10 +76,14 @@ def run_model(name, build, mutants, desc):
         out(r == sat, f"{name}/neg:{mu}: z3 {str(r).upper()} - {show(m)}")
 
 
-def witness(fid, cons, text):
-    r, m = solve(cons)
-    STAT["findings"] += r == sat
-    out(r == sat, f"{fid} witness: z3 {str(r).upper()} - {show(m)} - {text}")
+def regression(fid, build, text):
+    r, m = solve(build(True))
+    STAT["pos"] += r == unsat
+    STAT["fixed"] += r == unsat
+    out(r == unsat, f"{fid}/fixed: z3 {str(r).upper()} - {text if r == unsat else show(m)}")
+    r, m = solve(build(False))
+    STAT["neg"] += r == sat
+    out(r == sat, f"{fid}/neg:before_fix: z3 {str(r).upper()} - {show(m)}")
 
 
 def bind_sources(root):
@@ -286,9 +290,9 @@ def _(mu):
     return [ULE(n, 3), ULE(size, 3), And(st == 2, dep) != And(st == 2, spec)]
 
 
-@model("W32_13_netDarwinSockOptFromLinux", ["type_aliases_error"], "the eight translated SOL_SOCKET options map to distinct Darwin options")
+@model("W32_13_netDarwinSockOptFromLinux", ["type_aliases_error"], "the nine translated SOL_SOCKET options map to distinct Darwin options")
 def _(mu):
-    table = {2: 0x4, 3: 0x1007 if mu else 0x1008, 4: 0x1007, 7: 0x1001, 8: 0x1002, 9: 0x8, 13: 0x1080, 15: 0x200}
+    table = {2: 0x4, 3: 0x1007 if mu else 0x1008, 4: 0x1007, 6: 0x20, 7: 0x1001, 8: 0x1002, 9: 0x8, 13: 0x1080, 15: 0x200}
 
     def f(o):
         e = o
@@ -661,31 +665,50 @@ def _(mu):
             Not(And(ULE(name - idx, ln), ULE(fn - flag, ln)))]
 
 
-def run_findings():
-    key = [B(f"k{i}", 8) for i in range(9)]
-    pre = [key[i] == c for i, c in enumerate(b"cjPro")]
-    other = Or(*[key[5 + i] != c for i, c in enumerate(b"cess")])
-    witness("F1", [*pre, other, *[key[5 + i] == c for i, c in enumerate(b"file")]],
-            "key 'cjProfile' passes the 5-byte match for cjProcessorNum")
+def run_regressions():
+    """F1-F5 are fixed at cjcj-runtime c9732ffd10: the new branch is UNSAT, the old one stays SAT."""
+    key = [B(f"k{i}", 8) for i in range(15)]
+
+    def f1(fixed):
+        out_ = []
+        for name in (b"cjProcessorNum\0", b"cjStackSize\0"):
+            used = len(name) if fixed else 5
+            hit = And(*[key[i] == name[i] for i in range(used)])
+            out_.append(And(hit, Or(*[key[i] != c for i, c in enumerate(name)])))
+        return [Or(*out_)]
+
+    regression("F1", f1, "a key matches only when all its bytes and the NUL match")
     w = 68
-    v19, d = B("v19", w), B("lastDigit", w)
-    true = v19 * 10 + d
-    low = Extract(63, 0, true)
-    witness("F2", [UGE(v19, V(10**18, w)), ULT(v19, V(10**19, w)), ULE(d, V(9, w)), UGE(true, V(2**64, w)), low == 8],
-            "a 20-digit value >= 2^64 wraps to 8 and passes the 1..1024 check")
-    num, cap = B("number"), B("outCap")
-    n = LShR(num, 10)
-    pos = V(3)
-    witness("F3", [num == 512000, UGT(num, 1024), UGE(n, 100), ULE(n, 999), UGE(cap, 4), Not(ULT(pos + 2, cap)), ULT(pos + 1, cap)],
-            "512000 with unit B and outCap 5 prints 500B: Ki dropped, unit kept")
+    v, dg = B("v", w), B("digit", w)
+
+    def f2(fixed):
+        accept = ULE(v, UDiv(V(2**64 - 1, w) - dg, V(10, w))) if fixed else BoolVal(True)
+        return [ULT(v, V(2**64, w)), ULE(dg, V(9, w)), accept, UGE(v * 10 + dg, V(2**64, w))]
+
+    regression("F2", f2, "an accepted decimal step never wraps UInt64")
+    order, pos, cap = B("order", 32), B("pos"), B("outCap")
+
+    def f3(fixed):
+        fits = Or(order == 0, ULT(pos + 2, cap))
+        prefix = And(UGT(order, 0), fits)
+        unit = fits if fixed else BoolVal(True)
+        return [ULT(pos, V(1 << 40)), UGT(order, 0), unit, Not(prefix)]
+
+    regression("F3", f3, "a scaled number never keeps its unit after losing its prefix")
     opt = B("optname", 32)
-    mapped = Or(*[opt == k for k in (2, 3, 4, 7, 8, 9, 13, 15)])
-    witness("F4", [opt == 6, Not(mapped), opt != 0x20], "Linux SO_BROADCAST 6 is returned as 6; Darwin SO_BROADCAST is 0x20")
-    name, kl, ln = B("nameIdx"), B("kLen"), B("len")
-    flag = name + 1 + kl
-    nxt = name + 1
-    witness("F5", [name == 4, kl == 2, ULT(flag, ln), ln == 8, nxt != flag + 1, UGT(nxt - flag, ln)],
-            "3fooK0_U: file-number scan restarts at the K digits, so next - flag wraps")
+
+    def f4(fixed):
+        translated = opt == 6 if fixed else BoolVal(False)
+        return [opt == 6, If(translated, V(0x20, 32), opt) != 0x20]
+
+    regression("F4", f4, "Linux SO_BROADCAST 6 becomes Darwin 0x20")
+    flag, nxt, ln = B("flag"), B("next"), B("len")
+
+    def f5(fixed):
+        pushed = UGT(nxt, flag + 1) if fixed else nxt != flag + 1
+        return [ULT(flag, ln), ULT(ln, V(1 << 40)), ULE(nxt, ln), pushed, UGT(nxt - flag, ln)]
+
+    regression("F5", f5, "the pushed file-number span never wraps or passes the end")
 
 
 def main():
@@ -697,9 +720,9 @@ def main():
     if not FAILS:
         for m in MODELS:
             run_model(*m)
-        run_findings()
+        run_regressions()
         out(STAT["pos"] >= 50 and STAT["neg"] >= 50, f"coverage floor: {STAT['pos']} theorems, {STAT['neg']} mutants")
-    print(f"SUMMARY theorems={STAT['pos']} rejected_mutants={STAT['neg']} finding_witnesses={STAT['findings']} "
+    print(f"SUMMARY theorems={STAT['pos']} rejected_mutants={STAT['neg']} fixed_findings={STAT['fixed']} open=0 "
           f"symbols={len(MODELS)} failures={len(FAILS)} elapsed={time.monotonic() - t0:.3f}s")
     return 1 if FAILS else 0
 

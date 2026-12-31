@@ -62,39 +62,39 @@ CITES = {
     "possible_bits": [(RA, 85, "return ((range.lo ^ sign) | varying) & range.possibleBits")],
     "bitand_transfer": [
         (RA, 90, "return if ((allowed & sign) == 0) { ArenaInterval(sign, Rank(allowed), allowed) }"),
-        (RA, 1871, "return num.FromPossibleBits(num.PossibleBits(x) & num.PossibleBits(y))")],
+        (RA, 1885, "return num.FromPossibleBits(num.PossibleBits(x) & num.PossibleBits(y))")],
     "join_fact": [
         (RA, 127, "if (rhs.lo >= old.lo && rhs.hi <= old.hi && possibleBits == oldBits) { return (old, false) }"),
         (RA, 128, "let lo = if (widen && rhs.lo < old.lo) { 0u64 } else { min(old.lo, rhs.lo) }")],
     "add_sub_endpoints": [
-        (RA, 1943, "let low = ArenaArithmeticPoint(num, op, x.lo, if (op == ExprKind.SUB) { y.hi } else { y.lo }, strategy)"),
-        (RA, 1945, "if ((low.isOverflow || high.isOverflow) && (!point ||")],
-    "product_corners": [(RA, 2003, "if (product.isOverflow) { return num.Top() }")],
+        (RA, 1957, "let low = ArenaArithmeticPoint(num, op, x.lo, if (op == ExprKind.SUB) { y.hi } else { y.lo }, strategy)"),
+        (RA, 1959, "if ((low.isOverflow || high.isOverflow) && (!point ||")],
+    "product_corners": [(RA, 2017, "if (product.isOverflow) { return num.Top() }")],
     "division_guard": [
         (RP, 170, "if (y.lo <= num.sign && y.hi >= num.sign) { return false }"),
         (RP, 173, "return num.sign == 0 || x.lo != 0 || y.lo > num.sign - 1 || y.hi < num.sign - 1")],
-    "gap_compare": [(RA, 1301, "let diff = Int64(fwd) + roff - loff")],
-    "step_less": [(RA, 1333, "if (below != ARENA_ORDER_LT || x == r) { continue }")],
+    "gap_compare": [(RA, 1315, "let diff = Int64(fwd) + roff - loff")],
+    "step_less": [(RA, 1347, "if (below != ARENA_ORDER_LT || x == r) { continue }")],
     "inline_fuel": [
         (IF, 79, "public func CanAfford(cost: Int64): Bool { cost <= Remaining() }"),
-        (FI, 448, "if (!controller.CanAfford(inlineCost)) {"),
-        (FI, 465, "if (let Some(controller) <- fuel) { controller.Spend(inlineCost) }")],
+        (FI, 453, "if (!controller.CanAfford(inlineCost)) {"),
+        (FI, 470, "if (let Some(controller) <- fuel) { controller.Spend(inlineCost) }")],
     "inline_eligibility": [
-        (FI, 403, "if (target == body.FunctionId() || graph.IsDirectRecursive(target)) {"),
-        (FI, 411, "if (waveBodies.isNone() && HasThrowBoundary(target, source)) {"),
-        (FI, 417, "if (row.signature == ARENA_INVALID_ID || Blacklisted(types, row)) { return (false, false) }"),
-        (FI, 458, "if (group.paramLen + 1 != body.FirstSuccessor(expr)) { return (false, false) }")],
+        (FI, 406, "if (target == body.FunctionId() || graph.IsDirectRecursive(target)) {"),
+        (FI, 414, "if (waveBodies.isNone() && HasThrowBoundary(target, source)) {"),
+        (FI, 420, "if (row.signature == ARENA_INVALID_ID || Blacklisted(types, row)) { return InlineMiss(body, expr, target) }"),
+        (FI, 463, "if (group.paramLen + 1 != body.FirstSuccessor(expr)) { return InlineMiss(body, expr, target) }")],
     "inline_threshold": [
-        (FI, 963, "threshold = max(threshold, min(boosted, 96i64))"),
-        (FI, 990, "threshold = max(threshold, 40)"),
-        (FI, 995, "if (numeric) { threshold = max(threshold, if (singleCaller) { 40 } else { 32 }) }")],
-    "escape_join": [(EA, 12, "if (IsGlobalEscape() || other.IsGlobalEscape()) { return GlobalEscape }")],
+        (FI, 984, "threshold = max(threshold, min(boosted, 96i64))"),
+        (FI, 1011, "threshold = max(threshold, 40)"),
+        (FI, 1016, "if (numeric) { threshold = max(threshold, if (singleCaller) { 40 } else { 32 }) }")],
+    "escape_join": [(EA, 13, "if (IsGlobalEscape() || other.IsGlobalEscape()) { return GlobalEscape }")],
     "escape_propagation": [
-        (EA, 649, "PropagateContents(location, contents)"),
-        (EA, 659, "if (let Some(reason) <- location.heap) { Heap(child, reason) }"),
-        (EA, 749, "HeapValue(source, ArenaEscapeReason.GlobalStorage)")],
+        (EA, 689, "PropagateContents(location, contents)"),
+        (EA, 699, "if (let Some(reason) <- location.heap) { Heap(child, reason) }"),
+        (EA, 789, "HeapValue(source, ArenaEscapeReason.GlobalStorage)")],
     "escape_projection": [
-        (EA, 701, "let precise = field < ESCAPE_FIELD_LIMIT && field < LayoutFields(baseTy) && rootTy == baseTy")],
+        (EA, 741, "let precise = field < ESCAPE_FIELD_LIMIT && field < LayoutFields(baseTy) && rootTy == baseTy")],
     "zero_init_elision": [
         (SO, 216, "if (zero == ARENA_INVALID_ID || !OptIntrinsic(body, zero, IntrinsicKind.OBJECT_ZERO_VALUE) ||"),
         (SO, 218, "if (!ArenaIsFreshArrayFill(body, expr, body.Operand(expr, 0), body.Operand(expr, 1))) { return false }"),
@@ -107,14 +107,14 @@ CITES = {
         (MF, 133, "let fn = arena.typeArena.ReadFunction(caller ?? return false)"),
         (MF, 134, "return item.isConst && ArenaHasAttr((fn.attrBits, fn.attrHigh), Attribute.CONST) &&")],
     "devirt_resolve": [
-        (DV, 360, "if (!IsClosed(base, closedWorld, packageName)) {"),
-        (DV, 374, "if (!ArenaOptFinal(types, def.typeId) && !IsClosed(def, closedWorld, packageName)) {"),
-        (DV, 382, "(method != target || self != thisType))) { return (ARENA_INVALID_ID, ARENA_INVALID_ID) }"),
-        (DV, 725, "def.packageName == packageName &&")],
+        (DV, 361, "if (!IsClosed(base, closedWorld, packageName)) {"),
+        (DV, 375, "if (!ArenaOptFinal(types, def.typeId) && !IsClosed(def, closedWorld, packageName)) {"),
+        (DV, 383, "(method != target || self != thisType))) { return (ARENA_INVALID_ID, ARENA_INVALID_ID) }"),
+        (DV, 726, "def.packageName == packageName &&")],
     "devirt_exhaustive": [
-        (DV, 475, "if (targets.size == limit || def.packageName != packageName || def.extendedType != ARENA_INVALID_ID ||"),
-        (DV, 512, "let exhaustive = closedWorld && targets.size >= 2 && IsPlainClass(root) &&"),
-        (DV, 514, "ArenaOptAttr(root.attrBits, root.attrHigh, Attribute.ABSTRACT) &&")],
+        (DV, 476, "if (targets.size == limit || def.packageName != packageName || def.extendedType != ARENA_INVALID_ID ||"),
+        (DV, 513, "let exhaustive = closedWorld && targets.size >= 2 && IsPlainClass(root) &&"),
+        (DV, 515, "ArenaOptAttr(root.attrBits, root.attrHigh, Attribute.ABSTRACT) &&")],
 }
 
 stats = {"proofs": 0, "controls": 0, "failed": []}

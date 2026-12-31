@@ -82,7 +82,7 @@ def inventory():
     require(len(actual) == len(entries), "duplicate file in Wave 28")
     require(actual == gap,
             f"coverage mismatch, missing {sorted(gap-actual)}, extra {sorted(actual-gap)}")
-    require(len(gap) == 100 and len(old | wave24 | gap) == len(prod),
+    require(len(gap) == 103 and len(old | wave24 | gap) == len(prod),
             f"baseline changed, recompute Wave 28: prod={len(prod)} old={len(old)} w24={len(wave24-old)} gap={len(gap)}")
     count = 0
     for e in entries:
@@ -107,7 +107,7 @@ def inventory():
             require(pattern == re.escape(lines[n-1].strip()) and re.search(pattern, text),
                     f"anchor mismatch {f}:{n}")
         sources[e["model"]].append(text)
-    require(count == 139, "unexpected Wave 28 symbol count")
+    require(count == 145, "unexpected Wave 28 symbol count")
     src = {p for p in prod if "src" in Path(p).parts}
     direct = {p for p in prod if Path(p).parts[2] == "src"}
     print(f"{len(manifests)} formal manifests: {len(old)} files, Wave 24: "
@@ -182,9 +182,9 @@ def machine(name, start, edges, invariant):
 
 
 def witness(label, condition):
-    require(condition, "missing discrepancy " + label)
+    require(condition, "missing regression witness " + label)
     witnesses.add(label)
-    print("  reproduced " + label)
+    print("  regression passed " + label)
 
 
 def count(*flags):
@@ -252,12 +252,21 @@ def shared():
 def commands():
     windows, cross = Bools("windows mingw_target")
     equivalent("prebuild", If(cross, If(windows, 0, 1), 0), If(And(cross, Not(windows)), 1, 0))
-    # Only the target-specific selection is proved. A nonzero child status is lost.
-    hooks = re.findall(r"func stagePreBuild\(\): Int64 \{(.*?)\n\}", source("prebuild"), re.S)
-    witness("F1", len(hooks) == 2 and all("println(returnCode.toString())" in h and
-            int(h.strip().splitlines()[-1]) == 0 != 7 for h in hooks))
+    hook = re.search(r"func stagePreBuild\(\): Int64 \{(.*?)\n\}", source("prebuild"), re.S)[1]
+    witness("F1", "executeWithOutput(command," in hook and hook.strip().endswith("returnCode"))
+    first, hunk_count, line = Ints("first hunk_count line")
+    equivalent("changed_lines", And(hunk_count != 0, first <= line, line < first + hunk_count),
+               And(line - first >= 0, line - first < hunk_count), And(first <= line, line <= first+hunk_count),
+               And(hunk_count >= 0, first >= 0))
+    blank, option = Bools("blank option")
+    argc = Int("argc")
+    equivalent("show_arguments", Not(Or(argc != 1, blank, option)),
+               And(argc == 1, Not(blank), Not(option)), And(argc == 1, Not(blank)))
+    simple, bare, local, qualified = Bools("simple bare local qualified")
+    equivalent("show_definition", If(simple, Not(And(Not(bare), Not(local), Not(qualified))), False),
+               And(simple, Or(bare, local, qualified)), simple)
     names = dict(re.findall(r'case "(\w+)" => (\w+)Command', source("factory")))
-    expected = "build clean init update test bench check run tree map install uninstall bundle publish".split()
+    expected = "build clean init update test bench check run tree map show install uninstall bundle publish".split()
     require(set(names) == set(expected), "factory command coverage")
     finite("factory", (names.get(k, "Cpm") == (k.capitalize() if k in expected else "Cpm")
                        for k in expected + ["", "unknown"]))
@@ -436,22 +445,27 @@ def implementation():
     for j, b in enumerate(encoded):
         decoded = decoded | (z.ZeroExt(24, b) << (8*j))
     equivalent("publish_length", decoded, length, z.Concat(*encoded), z.ULE(length, 2**31-1))
-    limit = int(re.search(r"size > Int64\(Int(\d+).Max\)", source("publish_length"))[1])
-    advertised = int(re.search(r"cannot be over (\d+)GB", source("publish_length"))[1])
-    witness("F2", 2**(limit-1)-1 < 2**31 < advertised*10**9)
+    publish = source("publish_length")
+    limit = int(re.search(r"let limit = Int64\(Int(\d+).Max\)", publish)[1])
+    witness("F2", limit == 32 and "if (size > limit)" in publish and
+            "cannot exceed ${limit} bytes" in publish and "${limit} 字节" in publish)
     level, depth = Ints("level depth")
     equivalent("print_depth", Not(And(depth >= 0, depth == level)), level+1 <= depth,
                level <= depth, And(level >= 0, depth >= level, depth < 2**31))
-    # Track both OR accumulator and the independent save trigger.
-    def uninstall(s):
-        success, saved, failures = s
-        for yes in (False, True):
-            yield success or yes, True if yes else saved, failures or not yes
+    # A partial removal is persisted, but cannot be reported as full success.
+    def uninstall(state):
+        total, removed, failed = state
+        if total < 4:
+            for ok in (False, True):
+                yield total + 1, removed + int(ok), failed or not ok
 
-    machine("uninstall_result", (False, False, False), uninstall, lambda s: s[0] == s[1])
-    mixed = next(s for s in uninstall((True, True, False)) if s[2])
-    witness("F3", mixed == (True, True, True) and "res ||= uninstallRes" in source("uninstall_result")
-            and re.search(r"\{\s*saveInstallList\(root\)\s*\}\s*return res", source("uninstall_result")))
+    machine("uninstall_result", (0, 0, False), uninstall, lambda s: (s[0] != s[1]) == s[2])
+    total, removed = Ints("requested removed")
+    saved = Bool("saved")
+    equivalent("uninstall_result", If(Or(removed == 0, Not(saved)), False, removed == total),
+               And(total > 0, total == removed, saved), removed > 0, And(removed >= 0, removed <= total))
+    witness("F3", (2, 1, True) in uninstall((1, 1, False)) and
+            "if (removed == 0 || !saveInstallList(root))" in source("uninstall_result"))
 
 
 def toml():
@@ -521,22 +535,17 @@ def toml():
         return set(order) == keys and len(keys) == len(order)
 
     machine("ordered_map", (frozenset(), ()), mutate, consistent)
-    # Indexed assignment uses the backing table directly, bypassing ordering.addLast.
     setter = source("ordered_map").split("func [](key: K, value!: V): Unit {")[1].split("}")[0]
-    witness("F4", setter.strip() == "table.add(key, value)" and not consistent(({0}, ())))
+    witness("F4", setter.strip() == "add(key, value)" and not consistent(({0}, ())))
 
-    def strip_left(value, prefix):
-        s = value
-        for i in range(len(value)):
-            if s[i:] not in prefix:
-                break
-            s = s[1:]
-        return s
+    def strip_left(value):
+        while value.startswith(" "):
+            value = value[1:]
+        return value
 
     words = ["".join(a) for n in range(6) for a in product(" ab", repeat=n)]
-    finite("strip_left", (s.endswith(strip_left(s, " ")) and
-                          (strip_left(s, " ") == s if not s.startswith(" ") else True) for s in words))
-    witness("F5", strip_left(" abc", " ") == " abc" != " abc".lstrip(" "))
+    finite("strip_left", (strip_left(s) == s.lstrip(" ") for s in words))
+    witness("F5", "this.trimStart(prefix)" in source("strip_left") and strip_left(" abc") == "abc")
 
     conversion = source("primitive_roundtrip")
     forward = dict(re.findall(r"case v: Toml(\w+) => DataModel(\w+)\(v.value\)", conversion))
@@ -565,17 +574,12 @@ def toml():
     debug, throws, result = Bools("debug throws predicate")
     equivalent("debug_assertion", If(debug, If(throws, True, Not(result)), False),
                And(debug, Or(throws, Not(result))))
-    # Err([]) adds zero errors and still drops the success value.
+    # Error tags are independent of the size of the error payload.
+    ok1, ok2 = Bools("ok1 ok2")
     e1, e2 = Ints("errors1 errors2")
-    equivalent("all_results", e1+e2 != 0, Or(e1 > 0, e2 > 0),
-               And(e1 > 0, e2 > 0), And(e1 >= 0, e2 >= 0))
-    values, errors = [], []
-    for ok, payload in [(False, []), (True, 42)]:
-        if ok:
-            values.append(payload)
-        else:
-            errors.extend(payload)
-    witness("F6", not errors and values == [42] and "if (errors.size != 0)" in source("all_results"))
+    equivalent("all_results", If(ok2, Not(ok1), True), Not(And(ok1, ok2)),
+               e1 + e2 != 0, And(e1 >= 0, e2 >= 0, Implies(ok1, e1 == 0), Implies(ok2, e2 == 0)))
+    witness("F6", "failed = true" in source("all_results") and "if (failed)" in source("all_results"))
 
 
 def profiler():
@@ -647,16 +651,31 @@ def generators():
     big, ctx, table = Bools("bigint context hashmap")
     mask = If(big, 1, 0)+If(ctx, 2, 0)+If(table, 4, 0)
     prove("imports", True, And((mask%2 == 1) == big, (mask/2%2 == 1) == ctx, (mask >= 4) == table))
-    # Reuse the exact expression on the ASCII, single-line fragment shared by the engines.
-    pattern = re.compile(re.search(r'Regex\(##"(.*?)"##', source("declaration_file"))[1])
+    # Use the source token patterns so strings and comments remain atomic.
+    body = source("declaration_file").split("func getTypeDeclFile(")[1]
+    comments, strings, rest = re.findall(r'##"(.*?)"##', body)[:3]
+    tokens = re.compile(comments + "|" + strings + rest)
 
     def declaration(s):
-        found = pattern.search(s)
-        return found[1] + ".d.ts" if found else "index.d.ts"
+        depth, previous, expect = 0, "", False
+        for item in tokens.finditer(s):
+            token = item[0]
+            if token.startswith("/"):
+                continue
+            quoted = token.startswith(("'", '"'))
+            value = token[1:-1] if quoted else token
+            if expect and quoted and value.endswith(".d.ts"):
+                return value
+            depth += int(token in ("{", "[")) - int(token in ("}", "]"))
+            expect = depth == 1 and token == ":" and previous in ("types", "typings")
+            previous = value
+        return "index.d.ts"
 
     finite("declaration_file", (declaration(json.dumps({k: name + ".d.ts"})) == name + ".d.ts"
                                 for k in ("types", "typings") for name in ("a", "A_x", "api2")))
-    witness("F7", declaration('{"status":"wrong.d.ts","types":"api.d.ts"}') == "wrong.d.ts")
+    witness("F7", declaration('{"status":"wrong.d.ts","types":"api.d.ts"}') == "api.d.ts"
+            and declaration("{a:{types:'wrong.d.ts'}, /*types:'x.d.ts'*/ typings:'a/b.d.ts'}") == "a/b.d.ts"
+            and declaration('{"status":"wrong.d.ts"}') == "index.d.ts")
 
     # Model code emitted by HLE templates, assuming successful spawn and callback.
     def dispatch(s):
@@ -805,7 +824,7 @@ def main():
     require(witnesses == {f"F{i}" for i in range(1, 8)}, "missing witnesses")
     print(f"PASS {len(checked)} models, {totals['SMT']} SMT obligations, {totals['FSM']} FSMs, "
           f"{totals['cases']} finite cases, {len(controls)} rejected controls, "
-          f"{len(witnesses)} discrepancy witnesses")
+          f"{len(witnesses)} regression witnesses")
     print(f"PASS production .cj coverage {coverage} (100%)")
 
 

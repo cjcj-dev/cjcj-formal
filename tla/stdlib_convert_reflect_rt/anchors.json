@@ -263,7 +263,7 @@
         "isAbstract \\|\\| nullEntryPointer",
         "genericTypeParameters\\.size != genericParams\\.size",
         "args\\.size != actualParamSize",
-        "declaringClassTypeInfo != instanceTypeInfo",
+        "!instanceTypeInfo\\.isSubtypeOf\\(declaringClassTypeInfo\\)",
         "thisType\\.qualifiedName != name",
         "if \\(methodEntryPointIsNull\\(_info\\)\\)",
         "if \\(genericParams\\.size == 0\\)",

@@ -154,15 +154,16 @@ def IsPureBitcodeOrArchive():
           ("count metadata", (step[0], seen + 1, nxt)),
           ("forget padding", (step[0], step[1], payload_end)))
     # Source checks payload_end <= end before rounding, then exits on pos >= end.
-    finding("missing archive pad", valid, pos == 8, size == 5, end == 73,
-            seen == 0, Not(special), magic, step[0], step[1] > 0, nxt > end)
-    prefix_bytes = re.findall(r"== 0x([\dA-F]{2})u8", body.split("nameLen >= 9")[1].split("if (!isSpecial)")[0])
-    prefix = bytes.fromhex("".join(prefix_bytes)).decode("ascii")
-    require(len(prefix) == 9, "archive index prefix")
-    name = StringVal("__.SYMDEFfoo.o/")
-    finding("ordinary member mistaken for index", valid, pos == 1428, size == 952,
-            end == 2440, seen == 1, Not(magic), special == PrefixOf(prefix, name),
-            name != "__.SYMDEF", step[0], step[1] > 0, nxt == end)
+    # A payload that ends the file leaves no room for the pad byte: the reader must stop there.
+    guard("next member stays inside the file", valid, If(nxt < end, nxt, end),
+          lambda p: And(p <= end, p > pos), ("round without a bound", nxt))
+    require("!IsArchiveMetadata(data[pos..nameEnd])" in body, "archive metadata dispatch")
+    helper = (ROOT / "packages/driver/src/DriverLLVM.cj").read_text().split("func IsArchiveMetadata(")[1].split("\n}")[0]
+    indexes = re.findall(r'bare == "([^"]+)".toArray', helper)
+    require(indexes == ["__.SYMDEF", "__.SYMDEF SORTED", "__.SYMDEF_64"], "BSD indexes")
+    name = StringVal("__.SYMDEFfoo.o")
+    guard("ordinary member sharing index prefix", valid, Or(*[name == k for k in indexes]),
+          lambda metadata: Not(metadata), ("prefix only", PrefixOf(indexes[0], name)))
 
 
 @model

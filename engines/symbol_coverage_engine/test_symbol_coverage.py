@@ -154,7 +154,7 @@ class Report(unittest.TestCase):
     def test_rollups_and_evidence(self):
         data = json.loads((sc.HERE / "coverage_summary.json").read_text())
         self.assertEqual(set(data["repos"]), {repo[0] for repo in sc.REPOS.values()})
-        self.assertEqual(data["audit"]["manifest_count"], 194)
+        self.assertEqual(data["audit"]["manifest_count"], 197)
         lines = (sc.HERE / "SYMBOL_COVERAGE_REPORT.md").read_text().splitlines()
         for probe in data["audit"]["live_probes"]:
             self.assertEqual(probe["matched"], probe.get("executed", probe.get("bindings")))

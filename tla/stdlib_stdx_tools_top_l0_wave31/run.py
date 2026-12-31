@@ -16,7 +16,7 @@ ROOTS = {
     'stdx': Path(os.environ.get('STDX_ROOT') or '/root/cj_build/wt_010_perf_stdx').resolve(),
     'tools': Path(os.environ.get('TOOLS_ROOT') or os.environ.get('CJCJ_TOOLS_ROOT') or '/root/cj_build/wt_010_fix_tools').resolve(),
 }
-MANIFEST_SHA256 = '05564e64b43da1a09f25f2312b8b206d079ce6890aeca49b5d5db14372eb55c1'
+MANIFEST_SHA256 = '4aa3a9a476caa8c0a48037d3b4e8d91569a8197546aba2636e7905b7c1d6d31a'
 anchors, body = {}, {}
 checked, findings = set(), set()
 

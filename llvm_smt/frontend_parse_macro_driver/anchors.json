@@ -1,7 +1,7 @@
 {
   "suite": "frontend_parse_macro_driver",
   "repo": "cjcj",
-  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "revision": "cc2b1bf7f3eb36b9f63b58c9e07cec346a24d99d",
   "baseline": "cjcj-formal, 158 anchors.json manifests via check_source_anchors.extract_entries",
   "anchors": [
     {
@@ -123,12 +123,12 @@
       "lines": {
         "ProcessStringInterpolation": 2322,
         "ScanInterpolationStringLiteralHoleBalancedText": 2287,
-        "ScanMultiLineComment": 2470,
+        "ScanMultiLineComment": 2476,
         "ScanMultiLineString": 2344,
         "ScanStringOrJString": 2185
       },
       "previously_uncovered": false,
-      "sha256": "06dccd45048a3c40805ce57964c69242a73e111ab15b592383a16709cde21634"
+      "sha256": "44d614f3c6d461d9210b8ea571a2a5f6185489a8f82d31f17761d3ced05c6ca7"
     },
     {
       "repo": "cjcj",
@@ -171,12 +171,12 @@
         "CheckStrInterpolationExpr"
       ],
       "lines": {
-        "CheckAST": 176,
-        "CheckInterpolationExpr": 1088,
-        "CheckStrInterpolationExpr": 1089
+        "CheckAST": 199,
+        "CheckInterpolationExpr": 1111,
+        "CheckStrInterpolationExpr": 1112
       },
       "previously_uncovered": true,
-      "sha256": "a19313325eedac1871a0e1346d95df6a404b6b3a87a7c63d39eac7d923ee738f"
+      "sha256": "f3e1e51511ab4d38ac7dafb4168ba41e29526c63569b1f439451a9f03a4731a3"
     },
     {
       "repo": "cjcj",
@@ -188,11 +188,11 @@
         "HashStrInterpolationExpr"
       ],
       "lines": {
-        "HashInterpolationExpr": 924,
-        "HashStrInterpolationExpr": 931
+        "HashInterpolationExpr": 952,
+        "HashStrInterpolationExpr": 959
       },
       "previously_uncovered": true,
-      "sha256": "812b51447009731e1981f0d8605092fc23aef3b990b6696b671677ca7a1d15e5"
+      "sha256": "1ebc7aa7bb5b040a51017f94826c5afb0ca1b37ac0a982c492a029f429a57fcc"
     },
     {
       "repo": "cjcj",
@@ -208,7 +208,7 @@
         "VisitToken": 66
       },
       "previously_uncovered": true,
-      "sha256": "87e1d131f9a0df2015b73fd37b514dad7565e412ed6d0eea90a29a1f83c69a8f"
+      "sha256": "27295cc85d92d5015b1a57c8b13d409481ba720f4bf5276b4df1f952bd1f780a"
     },
     {
       "repo": "cjcj",
@@ -474,11 +474,11 @@
         "SerializeBinaryExpr"
       ],
       "lines": {
-        "FlatPosCreateHelper": 31,
-        "SerializeBinaryExpr": 1176
+        "FlatPosCreateHelper": 30,
+        "SerializeBinaryExpr": 1171
       },
       "previously_uncovered": true,
-      "sha256": "9db4bc4a4bc42791463a411ff70f85039de6fc2efea4dd5b673009f675e8d52f"
+      "sha256": "3247292de75c5fa84dcd00035da92e9e48f76ca1e314d085dbd369e00ca62c2b"
     },
     {
       "repo": "cjcj",
@@ -580,13 +580,13 @@
       ],
       "lines": {
         "positionBytes": 11,
-        "workerPosition": 15,
-        "workerTokens": 19,
-        "readWorkerTokens": 98,
-        "installSdkResult": 169
+        "workerPosition": 17,
+        "workerTokens": 21,
+        "readWorkerTokens": 100,
+        "installSdkResult": 171
       },
       "previously_uncovered": true,
-      "sha256": "b3499419fad6a5ceed22dfd3293cbe3102012d97169e59cc1ddc1fc1b304552c"
+      "sha256": "306e2f12edd577ab69fdfbac402824ddeb99bfacebfe4746a2b44855b6f69ae5"
     },
     {
       "repo": "cjcj",
@@ -604,7 +604,7 @@
         "IsIfAvailable": 46
       },
       "previously_uncovered": true,
-      "sha256": "75c05a21efca4c40e02a522b6c1dec15d7cb3c9e459c9eb09e9ca7010659566d"
+      "sha256": "d26d40ee2f40c9bd31e5b9d15ce9ff72697f5e081d9708abac68b9b54087b64d"
     },
     {
       "repo": "cjcj",
@@ -622,7 +622,7 @@
         "UpdateMacroInfo": 283
       },
       "previously_uncovered": true,
-      "sha256": "d5801b1cc2efd7a4f8282c0621d27a39f43c5337b510fe511ca21ff950795c76"
+      "sha256": "4d3af39595c224b5c4e41d3ddb1d09c4b3c9eed345f04b77e3ba50b6acc27908"
     },
     {
       "repo": "cjcj",
@@ -889,12 +889,12 @@
         "PerformImportPackage"
       ],
       "lines": {
-        "Compile": 338,
-        "PerformMacroExpand": 385,
-        "PerformImportPackage": 373
+        "Compile": 321,
+        "PerformMacroExpand": 368,
+        "PerformImportPackage": 356
       },
       "previously_uncovered": false,
-      "sha256": "6ab74a098b85b97960b76787c4625f932b6cf7eb4a181959ac449b5d69666808"
+      "sha256": "1b05c620abf7c963e692859b7e1535f02d9e7c2b5819dce96f785cf258399fa3"
     },
     {
       "repo": "cjcj",
@@ -976,11 +976,11 @@
       ],
       "lines": {
         "ShouldUseInProcessBackend": 20,
-        "ExecuteFrontendPhase": 156,
-        "PrepareFinalizedBitcode": 141
+        "ExecuteFrontendPhase": 159,
+        "PrepareFinalizedBitcode": 144
       },
       "previously_uncovered": false,
-      "sha256": "69c5a85ebe4e0d518cb651b55bd785c8dade9d0f8997e779ab46ce0391c269a8"
+      "sha256": "b2b71f40c602f531dd0340973829ecad09f6cdd1ed01b4746a9cf2ba9a91b04f"
     },
     {
       "repo": "cjcj",
@@ -1068,7 +1068,7 @@
         "GetFullArgs": 289
       },
       "previously_uncovered": true,
-      "sha256": "749f7b3a7899ea95cb8f16fcef6762ea8cff5de0c556b459108302959c01cd9f"
+      "sha256": "c264f385869b0269f43e6fa19bcc8056e47f047390c8fbd2a716fb66bb025f79"
     },
     {
       "repo": "cjcj",
@@ -1082,11 +1082,11 @@
       ],
       "lines": {
         "IsStaticStdLink": 14,
-        "CheckStaticOption": 307,
-        "PerformPostActions": 168
+        "CheckStaticOption": 315,
+        "PerformPostActions": 176
       },
       "previously_uncovered": false,
-      "sha256": "54e9eb1d41ae639cca3f8517747435a130f7b02b23bd2b9d39fd64bc12b393b7"
+      "sha256": "8f064efeed8883f70893f7610a3679b2d027b06709b96374be06d97c537c55b6"
     },
     {
       "repo": "cjcj",
@@ -1118,7 +1118,7 @@
         "ShouldApplyElfLtoPackageVisibility": 58
       },
       "previously_uncovered": true,
-      "sha256": "a4589f8f135955def89195c2cd526172d7107650e57daf8f10faa939be1864a6"
+      "sha256": "c293a83b58df55d6bc81878f5de556d128b3372195201a6ca2f184b0e343ed75"
     },
     {
       "repo": "cjcj",
@@ -1150,7 +1150,7 @@
         "GetImportedPackageName": 112
       },
       "previously_uncovered": true,
-      "sha256": "06038abdefde436d07ee52421a750420e6fad3b3c2cc10cd1651935ee07037cf"
+      "sha256": "f028bbb3902fe19d3eb7699dae191d51a953637af9ea00aa3d8ac45b141d70cf"
     },
     {
       "repo": "cjcj",
@@ -1220,7 +1220,7 @@
         "GetDependentPackageNames": 450
       },
       "previously_uncovered": false,
-      "sha256": "19bc15bb0a497a9ce8cf409b4df1fd471ba9da0829589eb9c73fa4290aad2273"
+      "sha256": "7606b9dbc16769dfadecc3b60c1920351f5abe7dd9cf13494073dcda3a222c8e"
     },
     {
       "repo": "cjcj",

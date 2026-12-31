@@ -156,9 +156,17 @@ def layout(s, src):
         ),
     )
     # Concrete ctor metadata boundary for A(UInt8, Int64) | B(UInt32) | C.
+    align = Int("ctor_align")
+    ctor = src["EnumCtorTIOrTTGenerator"]
+    require("return ComputeLLVMLayout(fields, tiName, className)" in ctor, "enum layout path")
+    s.check(
+        "layout/packed or padded ctor storage contains last field",
+        And(Or(align == 1, align == 8), addr == up(5, align), size == 8, n == up(addr + size, align)),
+        addr + size <= n,
+    )
     default_size = number(src["EnumCtorTIOrTTGenerator"], r"var size: UInt32 = (\d+)")
     s.check(
-        "observed/non-Android ctor size does not contain last field",
+        "mutant/default ctor size does not contain last field",
         And(addr == 4 + 1, size == 8, n == default_size),
         addr + size <= n,
         addr,
@@ -658,8 +666,13 @@ def debug(s, src):
     multiplier = int(re.search(r"\* (\d+)", rhs)[1]) if "*" in rhs else 1
     emitted = Int("align_in_bits")
     s.check(
-        "observed/byte-valued DI struct alignment fails bit contract",
-        And(align == 8, emitted == align * multiplier),
+        "debug/struct alignment in bits",
+        And(align > 0, emitted == align * multiplier),
+        emitted == 8 * align,
+    )
+    s.check(
+        "mutant/byte-valued DI struct alignment fails bit contract",
+        And(align == 8, emitted == align),
         emitted == 8 * align,
         align,
         emitted,

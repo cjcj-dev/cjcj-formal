@@ -200,9 +200,13 @@ def sql(src):
 
     # Source-specific probes outside the fixed-cap, disciplined-client model.
     code = src.files[resource]
-    if code.count("backgroundCheckIdleLife()") == 2 and code.count("options.keepaliveTime") == 1:
-        src.find(ds, "pool.options.keepaliveTime = value",
-                 "Changing keepaliveTime leaves the existing Timer.repeat interval unchanged.")
+    # The keepaliveTime setter replaces the running timer under the pool lock.
+    steps = ["synchronized(mux)", "Timer.repeat(Duration.second, value, checkLife", "ticker.cancel()",
+             "ticker = next", "options.keepaliveTime = value"]
+    setter = code.split("mut prop keepaliveTime")[1].split("set(value)")[1]
+    at = [setter.find(s) for s in steps]
+    if -1 in at or at != sorted(at):
+        raise AssertionError(("keepaliveTime setter", at))
     resize_checks(src, resource)
     # Drop the caller discipline for a distinct source-level probe. A proxy
     # CAS prevents double return, but is local to the old proxy only.

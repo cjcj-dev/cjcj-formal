@@ -1,0 +1,20 @@
+{
+  "model": "Wave 32D llvm_passes_32bit_align_invariant",
+  "anchors": [
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJSupport.cpp", "symbols": ["getBarrierCopyAlign", "getKnownAlignment"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJBarrierOpt.cpp", "symbols": ["createStoreOrMems", "replaceBarrier", "CreateMemCpy", "CreateMemMove"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJBarrierSplit.cpp", "symbols": ["createMemoryByOffset", "commonAlignment", "getPointerABIAlignment"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp", "symbols": ["initializeAlloca", "insertInitializerAfterLifetime", "CreateMemSet"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJRuntimeLowering.cpp", "symbols": ["inlineCangjieRuntimeLeaves", "typeInfoPtrLoad", "storeSyncField", "PayloadAlign"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJWasmRoots.cpp", "symbols": ["CreateMemSet", "getAlign"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJScalarizeGCPtrVectors.cpp", "symbols": ["commonAlignment", "setAlignment"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/CJPipeline.cpp", "symbols": ["addCangjiePost", "CJSpecificOpt", "CJBarrierOpt", "CJRewriteStatepoint"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp", "symbols": ["getRefSlotAlign", "alignEight"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/Transforms/Scalar/CJGenericIntrinsicOpt.cpp", "symbols": ["PayloadAlign", "getFieldAlign"]},
+    {"repo": "cjcj", "file": "llvm_passes/lib/Transforms/Scalar/CJSpecificOpt.cpp", "symbols": ["insertStackCheck", "getOrCreateTIGOTCell"]},
+    {"repo": "cjcj", "file": "packages/chir/src/ArenaMethodIndex.cj", "symbols": ["ArenaMethodKey", "owner", "name", "isStatic", "arity", "params"]},
+    {"repo": "cjcj", "file": "packages/codegen/src/IRBuilderMemory.cj", "symbols": ["CreateMemCpy", "CreateMemMove", "CreateMemSet"]},
+    {"repo": "cjcj", "file": "packages/codegen/src/CGModule.cj", "symbols": ["GetPointerSize", "GetIntPtrType"]},
+    {"repo": "cjcj", "file": "packages/codegen/src/RuntimeLayout.cj", "symbols": ["ObjectHeaderSize"]}
+  ]
+}

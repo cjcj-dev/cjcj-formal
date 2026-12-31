@@ -767,7 +767,7 @@
       "patterns": [
         "checkHeapMallocAlias",
         "DT->dominates\\(I, CB\\)",
-        "isGCPointerOrGlobalBase\\(V, --MaxLookup\\)",
+        "isGCPointerOrGlobalBase\\(V, MaxLookup - 1\\)",
         "CJAAResult::getModRefInfo"
       ]
     },
@@ -791,8 +791,8 @@
         "scanPathLoop",
         "scanPreForSafepoint",
         "BarriersCheck",
-        "hasProvenNonHeapDestination",
-        "hasGlobalOrArgumentOrigin",
+        "hasNonHeapSlotOrigin",
+        "isGCPointerOrGlobal",
         "optFreshHeapRefBarrier",
         "optStructBarrier",
         "optNativeStackAccess",
@@ -801,8 +801,9 @@
       ],
       "patterns": [
         "scanPreForSafepoint\\(CurLoop->getHeader\\(\\)",
-        "bool hasProvenNonHeapDestination\\(",
-        "bool hasGlobalOrArgumentOrigin\\(",
+        "bool\\ hasNonHeapSlotOrigin\\(",
+        "bool\\ isGCPointerOrGlobal\\(",
+        "getPointerAddressSpace\\(\\)\\ !=\\ 1\\ \\|\\|\\ isa<AllocaInst>\\(V\\)",
         "propagateManagedHeapSlotMetadata"
       ]
     },
@@ -1036,7 +1037,7 @@
         "getMallocType"
       ],
       "patterns": [
-        "return TBAAUnit\\.SrcTy == nullptr;",
+        "return TBAAUnit\\.SrcTy != nullptr;",
         "prepareCJTBAA"
       ]
     },
@@ -1062,7 +1063,8 @@
       ],
       "patterns": [
         "PlaceSafepoints::run",
-        "TrueInt / FalseInt",
+        "FitsBudget\\(SE\\->getConstantMaxBackedgeTakenCount\\(L\\)\\)",
+        "return\\ /\\*\\ not\\ finite\\ \\*/\\ false;",
         "CJAggressiveSafepoint"
       ]
     },
@@ -1102,11 +1104,12 @@
       "file": "llvm_passes/lib/Transforms/Instrumentation/CJThreadSanitizer.cpp",
       "symbols": [
         "CJThreadSanitizerPass",
-        "rewriteAtomic"
+        "instrumentAtomic"
       ],
       "patterns": [
         "CJThreadSanitizerPass",
-        "__tsan_atomic"
+        "instrumentAtomic\\(M,\\ \\*CI\\)",
+        "Report\\(AtomicLoad::Field,\\ false\\)"
       ]
     },
     {
@@ -1275,7 +1278,7 @@
       ],
       "patterns": [
         "isStackToStackCopy",
-        "!isGCPointerType\\(SrcBaseTy\\) && !isGCPointerType\\(DstBaseTy\\)",
+        "return\\ isa<AllocaInst>\\(findMemoryBasePointer\\(Src\\)\\)\\ \\&\\&\\s+isa<AllocaInst>\\(findMemoryBasePointer\\(Dst\\)\\);",
         "processGenericBarrier"
       ]
     },

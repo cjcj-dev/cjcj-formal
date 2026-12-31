@@ -167,8 +167,9 @@
         "!point\\.IsZero\\(\\)",
         "finding\\.file\\.size\\}:\\$\\{finding\\.file\\}",
         "unique\\.contains\\(key\\)",
-        "a\\.fileID < b\\.fileID",
-        "left\\[1\\] > right\\[1\\]"
+        "a\\.fileID\\.compare\\(b\\.fileID\\)",
+        "retained\\.reverse\\(\\)",
+        "stable: true"
       ]
     },
     {
@@ -181,7 +182,7 @@
         "normalizeFindings"
       ],
       "patterns": [
-        "var outputFindings = normalizeFindings\\(findings\\)"
+        "normalizeFindings\\(findings, fromEmissionOrder: true\\)"
       ]
     }
   ]

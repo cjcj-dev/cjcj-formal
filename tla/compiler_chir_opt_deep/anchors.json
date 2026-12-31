@@ -149,7 +149,7 @@
         "RewriteCFG"
       ],
       "patterns": [
-        "if \\(facts\\.RegionEscape\\(value\\) \\|\\| facts\\.LocalMode\\(value\\) != CHIRMode\\.NONE\\) \\{ continue \\}",
+        "if \\(facts\\.RegionEscape\\(value\\) \\|\\| facts\\.LocalMode\\(value\\) != CHIRMode\\.NONE\\) \\{[\\s\\S]{0,400}?\\bcontinue\\b",
         "if \\(owner\\.NeverFinalized\\(\\)\\) \\{ return true \\}"
       ]
     },

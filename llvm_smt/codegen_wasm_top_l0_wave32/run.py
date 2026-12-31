@@ -135,7 +135,7 @@ def m2():
           ("truncate instead of clamp", SignExt(56, Extract(7, 0, s))))
 
 
-@model("SplitCallGraph_Assign", "let limit = parts[best].backendCost + slack",
+@model("SplitCallGraph_Assign", "let limit = SplitMin(remaining, parts[best].backendCost + slack)",
        "coldCount >= 2 && hotCount >= parts.size - 1 && coldCost <= hotCost")
 def m3():
     # v0.0.9 semantics. The remaining-capacity clamp only exists from v0.0.10 on.
@@ -148,7 +148,7 @@ def m3():
             dom, best + size <= 6144, part <= best + slack, part + size > 6144)
 
 @model("CHIRSplitter_ComputeAdaptiveSplitNumFromStats", "bodyFuncCount >= 384 && rest >= 12000",
-       "if (options.adaptiveOptimizedAPC && target > 1 && restWeightedOps > CGU_MAX_WEIGHTED_OPS) {",
+       "if (options.adaptiveOptimizedAPC && restWeightedOps > CGU_MAX_WEIGHTED_OPS) {",
        "let count = SplitMin(target, availJobs)", "rest < 2000 || rest * 100 < totalExprs * 15",
        "target = SplitMin(CGU_ADAPTIVE_MAX_SHARDS, SplitMax(target, wopTarget))")
 def m5():
@@ -194,42 +194,38 @@ def m6():
 WS = " \t\n\r"
 
 
-@model("parseCompileRequest", "while (c.pos < c.bytes.size && c.peek() != b'}')", "while (c.pos < c.bytes.size && c.peek() != b']')",
-       "let _ = c.eat(b',')")
+@model("parseCompileRequest", "var more = c.enter(b'}')", "while (more) {", "more = c.next(b'}')")
 def m7():
-    b = BitVec("byte", 8)
-    skip_moves = Not(one_of(b, ",}] \n\r\t"))
-    moved = Or(b == byte('"'), b == byte(":"), skip_moves, b == byte(","))
-    top = And(Not(one_of(b, WS)), b != byte("}"))
-    guard("object loop consumes input at every byte except ']'", top, moved,
-          lambda m: Implies(b != byte("]"), m), ("drop trailing eat(',')", Or(b == byte('"'), b == byte(":"), skip_moves)))
-    aux("packages/browser/src/BrowserCompiler.cj", "if (pos >= bytes.size || bytes[pos] != b'\"') { return \"\" }",
-        "if (b == b',' || b == b'}' || b == b']' || b == b' '", "let req = parseCompileRequest(requestJson)")
-    finding("F1a", "object loop makes no progress ({])", top, Not(moved))
-    arr = And(Not(one_of(b, WS)), b != byte("]"))
-    finding("F1b", "files loop makes no progress ({\"files\":[})", arr,
-            Not(Or(b == byte("{"), b == byte('"'), b == byte("["), skip_moves, b == byte(","))))
-    for text in ("{]", '{"files":[}', '{"flags":{]', '{"x":[}'):
-        require(not replay(text), f"cursor replay unexpectedly terminated on {text}")
-        print(f"  [REPLAY] {text}: cursor stuck after 1000 loop iterations")
-    require(replay('{"files":[{"path":"a.cj","content":"x"}],"flags":{"jspi":true}}'), "valid request must terminate")
+    # Every loop turn ends in JsonCursor.next: it consumes a separator, consumes the
+    # closer, or calls fail, which moves the cursor to the end of input.
+    aux("packages/browser/src/BrowserCompiler.cj", "pos = bytes.size", "if (eat(b',')) { return true }",
+        "if (!eat(close)) { fail(", "return !eat(close)", "let req = parseCompileRequest(requestJson)")
+    b, close = BitVec("byte", 8), BitVec("close", 8)
+    pos, size = Ints("pos size")
+    comma, closer = b == byte(","), And(b != byte(","), b == close)
+    dom = And(pos >= 0, pos < size, Or(close == byte("}"), close == byte("]")))
+    after = If(Or(comma, closer), pos + 1, size)
+    guard("separator step always advances", dom, after, lambda p: And(p > pos, p <= size),
+          ("fail leaves the cursor in place", If(Or(comma, closer), pos + 1, pos)))
+    guard("loop continues only after a comma", dom, comma, lambda more: more == (b == byte(",")),
+          ("continue after an unknown byte", Not(closer)))
+    for text in ("{]", '{"files":[}', '{"flags":{]', '{"x":[}', '{"files":[{"path":"a.cj",'):
+        require(replay(text) == "error", f"malformed request must fail: {text}")
+    require(replay('{"files":[{"path":"a.cj","content":"x"}],"flags":{"jspi":true}}') == "ok", "valid request")
 
 
 def replay(text, fuel=1000):
-    """Direct port of JsonCursor control flow; True iff parsing terminates within fuel."""
-    data, pos, left = text.encode(), 0, fuel
+    """Port of the JsonCursor container walk. Returns ok or error, or raises when it does not terminate."""
+    data, pos, left, error = text.encode(), 0, fuel, False
 
-    class Stuck(Exception):
-        pass
-
-    def tick():
-        nonlocal left
-        left -= 1
-        if left < 0:
-            raise Stuck
+    def fail():
+        nonlocal pos, error
+        pos, error = len(data), True
 
     def peek():
-        nonlocal pos
+        nonlocal pos, left
+        left -= 1
+        require(left > 0, f"cursor stuck on {text}")
         while pos < len(data) and data[pos] in b" \t\n\r":
             pos += 1
         return data[pos:pos + 1]
@@ -244,39 +240,41 @@ def replay(text, fuel=1000):
     def string():
         nonlocal pos
         if not eat(b'"'):
-            return b""
-        start = pos
-        while pos < len(data) and data[pos:pos + 1] != b'"':
-            pos += 1
-        pos += 1
-        return data[start:pos - 1]
+            return fail()
+        end = data.find(b'"', pos)
+        if end < 0:
+            return fail()
+        pos = end + 1
 
     def value():
         nonlocal pos
-        c = peek()
-        if c == b'"':
+        head = peek()
+        if head in (b"{", b"["):
+            close = b"}" if head == b"{" else b"]"
+            pos += 1
+            more = not eat(close)
+            while more:
+                if head == b"{":
+                    string()
+                    if not eat(b":"):
+                        fail()
+                value()
+                if eat(b","):
+                    continue
+                if not eat(close):
+                    fail()
+                more = False
+        elif head == b'"':
             string()
-        elif c == b"{":
-            pos += 1
-            while pos < len(data) and peek() != b"}":
-                tick(); string(); eat(b":"); value(); eat(b",")
-            eat(b"}")
-        elif c == b"[":
-            pos += 1
-            while pos < len(data) and peek() != b"]":
-                tick(); value(); eat(b",")
-            eat(b"]")
         else:
+            start = pos
             while pos < len(data) and data[pos] not in b",}] \n\r\t":
                 pos += 1
+            if pos == start:
+                fail()
 
-    try:
-        if eat(b"{"):
-            while pos < len(data) and peek() != b"}":
-                tick(); string(); eat(b":"); value(); eat(b",")
-        return True
-    except Stuck:
-        return False
+    value()
+    return "error" if error else "ok"
 
 
 @model("SplitCallGraph_Coalesce", "domWeight[v] * CGU_DOM_CALLER_DEN >= totalIn[v] * CGU_DOM_CALLER_NUM",
@@ -341,7 +339,7 @@ def m14():
           lambda ti: Implies(ti, Not(cfunc)), ("omit CFunc early return", static))
 
 
-@model("JsonCursor_readString", "else { 0u32 }", "cp = (cp << 4) | d", "out.add(UInt8(0xE0u32 | (cp >> 12)))", "} else if (cp < 0x800u32) {")
+@model("JsonCursor_readString", "if (let Some(cp) <- readUnicodeEscape()) {", "appendUtf8(out, cp)")
 def m15():
     cp = BitVec("cp", 32)
     b8 = lambda e: Extract(7, 0, e)
@@ -362,18 +360,21 @@ def m15():
     scalar = And(ULE(cp, 0xFFFF), Or(ULT(cp, 0xD800), UGT(cp, 0xDFFF)))
     guard("non-surrogate \\uXXXX round-trips through UTF-8", scalar, enc(0x800), valid, ("widen two-byte range to 0x1000", enc(0x1000)))
     hi, lo = BitVecs("hi lo", 32)
-    finding("F2a", "surrogate pair becomes two ED-prefixed three-byte sequences", UGE(hi, 0xD800), ULE(hi, 0xDBFF), UGE(lo, 0xDC00),
-            ULE(lo, 0xDFFF), 0x10000 + ((hi - 0xD800) << 10) + (lo - 0xDC00) == 0x1F600,
-            b8(0xE0 | LShR(hi, 12)) == 0xED, b8(0xE0 | LShR(lo, 12)) == 0xED)
-    h = BitVec("hex_byte", 8)
-    rng = lambda a, b: And(UGE(h, ord(a)), ULE(h, ord(b)))
-    digit = If(rng("0", "9"), h - 48, If(rng("a", "f"), h - 87, If(rng("A", "F"), h - 55, z)))
-    finding("F2b", "invalid hex digit is accepted as zero", Not(Or(rng("0", "9"), rng("a", "f"), rng("A", "F"))), h == ord("G"), digit == 0)
-    aux("packages/browser/src/BrowserCompiler.cj", "if (pos + 4 <= bytes.size && bytes[pos] == b't') { pos += 4; return true }")
-    c1, c2, c3 = BitVecs("c1 c2 c3", 8)
-    accepted = BitVecVal(ord("t"), 8) == byte("t")
-    finding("F3", "readBool returns true for a non-true word such as 'typo'", accepted, c1 == byte("y"), c2 == byte("p"), c3 == byte("o"),
-            Not(And(c1 == byte("r"), c2 == byte("u"), c3 == byte("e"))))
+    pair = And(UGE(hi, 0xD800), ULE(hi, 0xDBFF), UGE(lo, 0xDC00), ULE(lo, 0xDFFF))
+    joined = 0x10000 + ((hi - 0xD800) << 10) + (lo - 0xDC00)
+    aux("packages/browser/src/BrowserCompiler.cj", "value = (value << 4) | d",
+        "out.add(UInt8(0xE0u32 | (cp >> 12)))", "if (cp < 0x800u32) {",
+        "return Some(0x10000u32 + ((unit - 0xD800u32) << 10) + (low - 0xDC00u32))",
+        "out.add(UInt8(0xF0u32 | (cp >> 18)))", "if (low < 0xDC00u32 || low > 0xDFFFu32) { return None }",
+        'fail("expected true or false")', "let low = readHex4() ?? return None")
+    four = lambda c: (b8(0xF0 | LShR(c, 18)), b8(0x80 | (LShR(c, 12) & 0x3F)), b8(0x80 | (LShR(c, 6) & 0x3F)), b8(0x80 | (c & 0x3F)))
+
+    def whole(e):
+        x, y, w, v = (ZeroExt(24, q) for q in e)
+        code = ((x & 7) << 18) | ((y & 0x3F) << 12) | ((w & 0x3F) << 6) | (v & 0x3F)
+        return And(UGE(x, 0xF0), ULE(x, 0xF4), code == joined, UGE(code, 0x10000), ULE(code, 0x10FFFF))
+    guard("surrogate pair becomes one four-byte sequence", pair, four(joined), whole,
+          ("omit the 0x10000 offset", four(joined - 0x10000)))
 
 
 @model("ArenaCGFunctionSignature_SetManagedObjectAttributes", "let isReceiver = i == 0 && hasReceiver",
@@ -456,7 +457,7 @@ def m24():
           ("only exclude THROWING", And(Not(uses), st != 3)), ("ignore return-slot operand", Or(st == 0, st == 2)))
 
 
-@model("LLPrinter_EscapeMDName", 'sb.append("\\\\") AppendHex(sb, UInt64(b), 2)', "b == b'-' || b == b'$' || b == b'.' || b == b'_'")
+@model("LLPrinter_EscapeMDName", "name[0] < b'0' || name[0] > b'9'", "i > 0 && b >= b'0'", 'sb.append("\\\\") AppendHex(sb, UInt64(b), 2)', "b == b'-' || b == b'$' || b == b'.' || b == b'_'")
 def m25():
     b = BitVec("byte", 8)
     rng = lambda x, y: And(UGE(b, ord(x)), ULE(b, ord(y)))
@@ -466,7 +467,9 @@ def m25():
     hexed = Concat(Extract(7, 4, b), Extract(3, 0, b))
     guard("two hex nibbles reconstruct an escaped byte", Not(ok), hexed, lambda v: v == b,
           ("swap nibbles", Concat(Extract(3, 0, b), Extract(7, 4, b))))
-    finding("F4", "leading digit is printed without an escape", rng("0", "9"), ok)
+    index = Int("index")
+    guard("escape a digit only at the start", [rng("0", "9"), index >= 0],
+          And(ok, index > 0), lambda raw: raw == (index != 0), ("omit first-digit escape", ok))
 
 
 @model("ArenaCGTypeUse_Name", 'ArgNames(row.argLen - 1, forTI, genericName) + ")->" + Arg(row.argLen - 1)')
@@ -571,8 +574,8 @@ def m35():
               (f"wrong {name} extension or operation", low(bad)))
 
 
-@model("GetCpuGateRequirements", "if (feature.isEmpty() || feature[0] != b'+') { continue }", 'cpu == "znver3"',
-       'cpu == "x86-64-v4"')
+@model("GetCpuGateRequirements", "required = CpuGateX86Cpu(cpu)",
+       "required = AddCpuGateFeature(required, name)", "required = RemoveCpuGateFeature(required, name)")
 def m36():
     aux("packages/codegen/src/EmitPackageIR.cj", "CPU_GATE_AVX2: UInt64 = 1u64 << 11", "CPU_GATE_AVX512F: UInt64 = 1u64 << 13",
         "return CpuGateX86V3() | CPU_GATE_AVX512F")
@@ -581,16 +584,18 @@ def m36():
     guard("x86-64 levels are cumulative", True, (v2, v3, v4),
           lambda v: And(Implies(f & v[0] == f, f & v[1] == f), Implies(f & v[1] == f, f & v[2] == f)),
           ("v3 without v2", (v2, v3 & ~v2, v4)))
-    cpu, first, second = Int("cpu"), *Bools("first_enables_avx2 last_enables_avx2")
-    text = squash((ROOT / "packages/codegen/src/EmitPackageIR.cj").read_text(encoding="utf-8"))
-    require('"znver4"' not in text and '"aes"' not in text, "gate now lists znver4 or aes: revisit finding F5")
-    required = If(And(cpu >= 2, cpu <= 4), 1, 0)  # 2..4 modelled as listed levels, 5 = znver4
-    finding("F5a", "unlisted AVX-512 CPU (cpu=5, znver4) needs no gate bits", cpu == 5, required == 0)
-    finding("F5b", "+avx2,-avx2 still requires AVX2", first, Not(second), Or(first, second) != second)
+    aux("packages/codegen/src/EmitPackageIR.cj",
+        '"x86-64-v4" | "znver4" | "znver5" | "znver6" => CpuGateX86V4()',
+        'case "avx2" => CPU_GATE_AVX2 | avx512', 'return required & !removed')
+    guard("znver4 requires AVX-512F", True, BitVecVal(v4, 64),
+          lambda mask: mask & (1 << 13) != 0, ("use v3 mask", BitVecVal(v3, 64)))
+    avx2, avx512 = 1 << 11, 31 << 13
+    guard("minus avx2 clears dependent features", True, (f | avx2) & ~(avx2 | avx512),
+          lambda mask: mask & (avx2 | avx512) == 0, ("ignore disable", f | avx2))
 
 
 @model("IRBuilder2_IsFreshHeapAllocPayloadPointer", "idxVal > (maxOffset - totalOffset) / elemSize",
-       "let idxVal = unsafe { LLVMConstIntGetZExtValue(operand) }", "return totalOffset >= headerSize")
+       "let idxVal = unsafe { LLVMConstIntGetZExtValue(operand) }", "(idxVal >> (idxWidth - 1u32)) != 0u64", "return totalOffset >= headerSize")
 def m37():
     t, i, s = BitVecs("total index elem", 8)
     mx = BitVecVal(0x7F, 8)
@@ -599,8 +604,9 @@ def m37():
           And(ULE(i, mx), ULE(i, UDiv(mx - t, s))), lambda ok: Implies(ok, ULE(w(t) + w(i) * w(s), 0x7F)),
           ("compare wrapped sum", And(ULE(i, mx), ULE(t + i * s, mx))))
     idx = BitVec("i32_index", 32)
-    finding("F6", "negative i32 GEP index is accepted as fresh payload", idx == -8, ULE(ZeroExt(32, idx), (1 << 63) - 1),
-            UGE(ZeroExt(32, idx), 8), SignExt(32, idx) < 0)
+    guard("GEP index sign checked at operand width", True, LShR(idx, 31) == 0,
+          lambda accepted: accepted == (SignExt(32, idx) >= 0),
+          ("check after zero extension", ZeroExt(32, idx) >= 0))
 
 
 @model("ArenaCGModuleDeclarations_GlobalStorage", "ret.kind == TypeKind.TYPE_VARRAY || (ret.kind != TypeKind.TYPE_GENERIC &&")
@@ -621,18 +627,33 @@ def m39():
           lambda r: And(r >= 1, r <= n, Implies(single, r == 1)), ("skip body clamp", raw), ("ignore forced single", imin(want, n)))
 
 
+@model("scanRuntimeImportNeeds", "case ExprKind.TRY_APPLY => ExprKind.APPLY",
+       "if (ArenaValueTag(calleeVal) == 4u8)", "if (!definedFuncs.contains(calleeFid))",
+       'fname.startsWith("_CNat7println")', "needPrint = true",
+       "if (needPrint && needPanic) { return (true, true) }")
+def m40():
+    prior, panic, direct, defined, printing = Bools("prior_print panic direct defined printing")
+    external = And(direct, Not(defined))
+    updated = Or(prior, And(external, printing))
+    guard("only direct external print calls introduce a new print import", True, updated,
+          lambda out: And(Implies(prior, out), Implies(Not(prior), out == And(external, printing))),
+          ("count a locally defined print", Or(prior, And(direct, printing))),
+          ("drop previously collected print", And(external, printing)))
+    guard("early return requires both imports", True, And(updated, panic),
+          lambda stop: Implies(stop, And(updated, panic)), ("stop on first import", Or(updated, panic)))
 
 
-
-@model("IRBuilder2_CountPureScalarStructLeaves", "(kind >= 1 && kind <= 6) || kind == 16", "if (total > 8) { return None")
+@model("IRBuilder2_CountPureScalarStructLeaves", "(kind >= 1 && kind <= 6) || kind == BUILDER_LLVM_BFLOAT_TYPE_KIND", "if (total > 8) { return None")
 def m41():
     a, b, k = Ints("total leaf kind")
     guard("accepted scalar copy has at most eight leaves", And(a >= 0, a <= 8, b >= 0, b <= 8), a + b <= 8,
           lambda ok: Implies(ok, a + b < 9), ("compare before adding leaf", a <= 8))
-    scalar = lambda v: Or(v == 8, And(v >= 1, v <= 6), v == 16)
+    scalar = lambda v: Or(v == 8, And(v >= 1, v <= 6), v == 18)
     guard("label, function, struct, array, pointer and vector kinds are not scalar leaves", And(k >= 7, k <= 13, k != 8), scalar(k),
           lambda r: Not(r), ("accept the whole 1..13 range", k <= 13))
-    finding("F7", "LLVMBFloatTypeKind (18) is rejected while LLVMTokenTypeKind (16) is accepted", k == 18, Not(scalar(k)), scalar(k - 2))
+    aux("packages/codegen/src/IRBuilder.cj", "BUILDER_LLVM_BFLOAT_TYPE_KIND: Int32 = 18")
+    guard("bfloat is scalar and token is not", Or(k == 16, k == 18), scalar(k),
+          lambda accepted: accepted == (k == 18), ("use token kind", k == 16))
 
 
 @model("IRBuilder2_StripAS0PointerOffsets", "unsafe { LLVMConstIntGetZExtValue(op) } != 0u64) { zeroOffset = false", "steps < 32")
@@ -693,6 +714,24 @@ def m48():
           lambda go: Implies(go, And(operands >= 1, path >= 1)), ("omit empty-path return", operands > 0))
 
 
+@model("HomePlan_PlanBlock", "if (!positions.contains(user.id)) { continue }",
+       "if (SameLayout(FieldLayout(user, i), Some(layout)))",
+       "let first = min(firstWrites.get(expr.id) ?? positions[expr.id], positions[expr.id])",
+       "firstWrites[user.id] = min(firstWrites.get(user.id) ?? first, first)")
+def m49():
+    # A matching field propagates its earliest write to the containing tuple.
+    pos, child, parent = Ints("position child_write tuple_write")
+    have_child, have_parent = Bools("have_child have_parent")
+    first = imin(If(have_child, child, pos), pos)
+    previous = If(have_parent, parent, first)
+    guard("tuple storage starts at the earliest producer or field write",
+          And(pos >= 0, child >= 0, parent >= 0), imin(previous, first),
+          lambda out: And(out <= pos, Implies(have_child, out <= child),
+                          Implies(have_parent, out <= parent),
+                          Or(out == pos, And(have_child, out == child), And(have_parent, out == parent))),
+          ("forget an earlier sibling", first), ("ignore child writes", imin(If(have_parent, parent, pos), pos)))
+
+
 @model("GenerateOverflowDivOrMod", "UInt64.Max, 1", "constRhs.toUIntNative() != minusOne.toUIntNative()")
 def m50():
     a, b = BitVecs("lhs rhs", 8)
@@ -711,9 +750,7 @@ def main():
     start = monotonic()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     rows = manifest["anchors"]
-    for row in manifest["deferred_v0_0_10"]:
-        print(f"[SKIP] {row['model']} deferred to v0.0.10 pins ({row['reason']})")
-    require(len(rows) == 48 and {r["model"] for r in rows} == MODELS.keys(),
+    require(len(rows) == 50 and {r["model"] for r in rows} == MODELS.keys(),
             f"model/manifest mismatch: {({r['model'] for r in rows} ^ MODELS.keys())}")
     seen = set()
     for row in rows:

@@ -34,7 +34,7 @@
         "ASTVisitor.visit"
       ],
       "decisions": 103,
-      "sha256": "49af3afd18f7e8ad07fbe0b778ef729dba5f6f4f7d2af3463e08dde3c2d7a673"
+      "sha256": "bca6344cdc34a0bd6ac6ae930c39983a59509098ed55500b8e0075a62b856481"
     },
     {
       "model": "nonterminal",
@@ -58,7 +58,7 @@
         "FlatbufferNodeTranslator.getSyntaxImplKind"
       ],
       "decisions": 58,
-      "sha256": "5a15a4bb6234e017d9115ae8c9e0e9dc58f82382a64bea84c55fe2c057c9ec48"
+      "sha256": "723a0b587fb47d175643a84fff0c6f9da2be60a62ad3bc6201d3dca2055f732b"
     },
     {
       "model": "severity",
@@ -160,13 +160,13 @@
       "model": "external_flow",
       "repo": "tools",
       "file": "packages/cjlint/src/TaintRules.cj",
-      "line": 146,
-      "end": 239,
+      "line": 157,
+      "end": 250,
       "symbols": [
         "ExternalFlowCheck.analyze"
       ],
       "decisions": 45,
-      "sha256": "a0b4d5b43424857fce2262766a1da3638c826d79141aa11a9591209fc0c01107"
+      "sha256": "7a8704c5e4e3af99e921f67abe1b93ed5349a758760e5f2010f4d673f656b4bb"
     },
     {
       "model": "lex_state",
@@ -178,7 +178,7 @@
         "LEXSTATE.value"
       ],
       "decisions": 44,
-      "sha256": "11454c4800d4d389b6810ac39283beacc164a79eaa106bd08073bf1e1b169a1c"
+      "sha256": "10ad348a7fb7f86661b7b9ce2ad0610cb90d82dfdd9a281132950c581b2df32a"
     },
     {
       "model": "flat_expr",
@@ -190,19 +190,19 @@
         "FlatbufferNodeTranslator.transExpr"
       ],
       "decisions": 42,
-      "sha256": "5a15a4bb6234e017d9115ae8c9e0e9dc58f82382a64bea84c55fe2c057c9ec48"
+      "sha256": "723a0b587fb47d175643a84fff0c6f9da2be60a62ad3bc6201d3dca2055f732b"
     },
     {
       "model": "list_partition",
       "repo": "stdlib",
       "file": "stdlib/libs/std/collection/array_list.cj",
-      "line": 3102,
-      "end": 3233,
+      "line": 3107,
+      "end": 3238,
       "symbols": [
         "Array.getPartition"
       ],
       "decisions": 41,
-      "sha256": "226650b195afe5a55552d43989434996e80b475d1dc8f66e16aaa0bcf4604ebc"
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8"
     },
     {
       "model": "sort_partition",
@@ -232,13 +232,13 @@
       "model": "qualified_token",
       "repo": "tools",
       "file": "packages/lsp/server/src/Completion.cj",
-      "line": 24,
-      "end": 83,
+      "line": 46,
+      "end": 99,
       "symbols": [
         "qualifiedTokenAt"
       ],
       "decisions": 39,
-      "sha256": "b2507708644362c458138cd1076071e0aaf217c1a49e38aa758d6c18e9018f13"
+      "sha256": "f8e107f7d7729f17251bec52429813ef46efe3cefe2423e9ea12c7e7367f638d"
     },
     {
       "model": "collect",
@@ -268,25 +268,25 @@
       "model": "win_rename",
       "repo": "stdlib",
       "file": "stdlib/libs/std/fs/native/file_system_win.c",
-      "line": 1238,
-      "end": 1381,
+      "line": 1274,
+      "end": 1415,
       "symbols": [
         "CJ_FS_Rename"
       ],
       "decisions": 38,
-      "sha256": "8edda1d329059f8730a2a3f562b6f8505289f2875a033b9e345e998b3ac111d4"
+      "sha256": "85fff4642b0dcc34d7f98f247aca1cddaf25d9fb18fd4a936f8ee42aa64804d8"
     },
     {
       "model": "serialize_base",
       "repo": "stdx",
       "file": "src/stdx/chir/serialize.cj",
       "line": 191,
-      "end": 295,
+      "end": 292,
       "symbols": [
         "CHIRSerializerImpl.serializeBase"
       ],
       "decisions": 38,
-      "sha256": "62b91ed0c60339bcf367ab7d7031a1c65ef8d1147cfc57738b7eb1a49d8c6fb3"
+      "sha256": "3b7f6dbdb66e3bbe9faaa39ec0ed10b2abf56e18d9769bec08859af0b331c571"
     },
     {
       "model": "shadow",

@@ -531,9 +531,82 @@ def hook_install():
     explore("LoaderHooks", ("install",0,0),steps,bad,[("shortClear","Leftover")])
 
 
+def shard_accept():
+    """One shard: init, armed multishot accept, stop. A CQE that is stale or
+    lands after stop closes its descriptor instead of publishing it."""
+    # state, armed, live kernel request, open descriptors, tracked connections
+    def steps(s, fault):
+        state, armed, kernel, fds, active = s
+        if state == "init":
+            yield "init fails", ("failed", False, False, 0, 0)
+            yield "init", ("running", False, False, 0, 0)
+        if state == "running":
+            if not armed and not kernel:
+                yield "arm", (state, True, True, fds, active)
+            yield "stop", ("draining", armed, kernel, fds, active)
+        if kernel and fds < 3:
+            take = (state == "running" and armed) or fault == "publishStale"
+            if take:
+                yield "accept", (state, armed, kernel, fds + 1, active + 1)
+            else:
+                yield "close stale", (state, armed, kernel, fds, active)
+        if kernel:
+            yield "terminal CQE", (state, False, False, fds, active)
+        if active:
+            yield "conn closed", (state, armed, kernel, fds - 1, active - 1)
+        if state == "draining" and not kernel and (active == 0 or fault == "stopEarly"):
+            yield "stopped", ("stopped", False, False, fds, active)
+
+    def bad(s):
+        state, armed, kernel, fds, active = s
+        if fds != active:
+            return "Accounting"
+        if state in ("stopped", "failed") and (kernel or fds):
+            return "StopLeak"
+
+    explore("ShardAccept", ("init", False, False, 0, 0), steps, bad, [("stopEarly", "StopLeak")])
+
+
+def lock_order():
+    """Three locks, two threads. An edge held -> target is inserted only when
+    target cannot already reach a held lock, so the order graph stays acyclic."""
+    n = 3
+
+    def reach(edges, a, b):
+        seen, todo = {a}, [a]
+        while todo:
+            x = todo.pop()
+            if x == b:
+                return True
+            for y in range(n):
+                if (x, y) in edges and y not in seen:
+                    seen.add(y)
+                    todo.append(y)
+        return False
+
+    def steps(s, fault):
+        edges, held = s
+        for t in range(2):
+            for lock in range(n):
+                if lock in held[t]:
+                    yield f"unlock {t}", (edges, put(held, t, tuple(x for x in held[t] if x != lock)))
+                    continue
+                cycle = any(reach(edges, lock, h) for h in held[t])
+                if cycle and fault != "addAnyway":
+                    continue
+                added = edges | {(h, lock) for h in held[t]}
+                yield f"check {t}", (frozenset(added), put(held, t, (*held[t], lock)))
+
+    def bad(s):
+        if any(reach(s[0], b, a) for a, b in s[0]):
+            return "CyclicOrder"
+
+    explore("LockOrder", (frozenset(), ((), ())), steps, bad, [("addAnyway", "CyclicOrder")])
+
+
 def run():
     for model in (package, typeinfo, metadata, mutex, publication, exception_handling, gc, wasm,
-                  signal_scan, borrow, hook_install):
+                  signal_scan, borrow, hook_install, shard_accept, lock_order):
         model()
 
 

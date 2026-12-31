@@ -30,7 +30,11 @@ ABI.update({
     W+"fd_write": sig(4), W+"fd_read": sig(4), W+"poll_oneoff": sig(4),
     W+"proc_exit": sig(1, ""), W+"clock_time_get": (("i32","i64","i32"), "i32"),
     W+"fd_seek": (("i32","i64","i32","i32"), "i32"),
-    "cj.print": sig(3, ""), "cj.panic": sig(2, ""), THREAD: sig(1), SPAWN: sig(1),
+    # Native JavaScript host of wasm32-js, 15 functions.
+    "cj.write": sig(3), "cj.print": sig(3, ""), "cj.read": sig(3), "cj.clock_wall_ns": ((), "i64"),
+    "cj.clock_mono_ns": ((), "i64"), "cj.random_fill": sig(2), "cj.sleep_ms": (("i64",), "i32"),
+    "cj.exit": sig(1, ""), "cj.panic": sig(2, ""), "cj.args_count": sig(0), "cj.args_len": sig(1),
+    "cj.args_read": sig(2), "cj.env_count": sig(0), "cj.env_len": sig(1), "cj.env_read": sig(2), THREAD: sig(1), SPAWN: sig(1),
     "env.cjw_host_retain": sig(1), "env.cjw_host_release": sig(1, ""),
     "env.cjw_import_release": sig(1, ""),
 })
@@ -159,6 +163,8 @@ def runtime(inv, files):
             inv.foreign[site] = (name,shape,provider)
     names = {row[0] for row in inv.foreign.values()}
     check(not LIBC.keys()-names, f"lost libc declarations {sorted(LIBC.keys()-names)}")
+    # wasm32-js links these over the wasi-libc preview1 layer, so libc is their only caller.
+    names = names | {"__wasi_proc_exit", "__wasi_sched_yield", "__wasi_thread_spawn", "cjw_js_exit", "cjw_js_panic"}
     check(not local.keys()-names, f"unpaired runtime assembly exports {sorted(local.keys()-names)}")
     check({SPAWN,THREAD} <= inv.guest.keys(), "lost thread import branch")
     # crt1-command supplies argv. stdin and entropy are explicit SDK contracts,
@@ -280,7 +286,7 @@ def extract(root,rt_root):
         # templates, import calls and LLVM attributes.
         rest = WAT.sub('',ATTR.sub('',EMIT.sub('',ASM.sub('',text))))
         if str(path)==ADAPTER:
-            rest = rest.replace("ns('wasi_snapshot_preview1')","",1)
+            rest = rest.replace("ns('cj')","",1)
             check("jsAdapterRuntime + jsAdapterImports + jsAdapterLoader" in text,
                   "generator no longer includes the parsed adapter")
         if str(path)==PLUGIN:

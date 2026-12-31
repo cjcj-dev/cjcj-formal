@@ -39,7 +39,7 @@ Progress == r.mode = "scan" =>
 
 \* rc counts returned pairs including the whole match. A resolved name
 \* can address a trailing optional capture beyond the returned vector.
-\* The name overload relies on checked array indexing at match_data.cj:106.
+\* The name overload calls the numeric one, so it gets the same checks.
 GroupInit ==
     \E rc \in {1,2,3,64,65}, enabled, named \in BOOLEAN : \E g \in (-1)..(rc+1) :
         /\ named => enabled /\ g > 0
@@ -48,17 +48,14 @@ GroupInit ==
 Group ==
     /\ r.mode = "group" /\ r.result = "ask"
     /\ r' = [r EXCEPT !.result =
-               IF r.named THEN
-                   IF ~r.positions THEN "missing"
-                   ELSE IF r.g >= r.rc THEN "arrayBounds" ELSE "read"
-               ELSE IF r.g = 0 THEN "whole"
+               IF r.g = 0 THEN "whole"
                ELSE IF ~r.positions /\ r.rc > 1 /\ r.g > 0 THEN "disabled"
                ELSE IF r.g < 0 \/ r.g > r.rc \/ (r.g = r.rc /\ Fault # "onePast")
                     THEN "invalid" ELSE "read"]
 GroupBounds == r.mode = "group" /\ r.result # "ask" =>
     /\ (r.result = "read") <=> (r.positions /\ r.g \in 1..(r.rc-1))
     /\ (r.result = "whole") <=> (r.g = 0)
-    /\ (r.result = "arrayBounds") <=> (r.named /\ r.positions /\ r.g >= r.rc)
+    /\ (r.result = "invalid") => (r.g < 0 \/ r.g >= r.rc)
 
 \* One direct-mapped collision class of the 64-slot cache, two threads.
 \* Handle generations with the same key are distinct after eviction.

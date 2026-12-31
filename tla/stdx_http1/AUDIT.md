@@ -1,5 +1,9 @@
 # stdx HTTP/1.1 framing and keep-alive audit
 
+## Status at v0.0.10
+
+`fromHexStr` now accepts any number of leading zeros. The parser mirror and its cases were updated to match.
+
 Source: cangjie-stdx `1d65f0de`, `src/stdx/net/http`. Four bugs are open.
 
 Each one was found by reading the source, is a counterexample in the model, and

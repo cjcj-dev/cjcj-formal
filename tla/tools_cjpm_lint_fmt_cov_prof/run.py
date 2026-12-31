@@ -718,17 +718,17 @@ def lines():
     merged = If(newpath == 0, path, newpath)
     solve("compatible paths merge in either order without erasing detail",
           [ok], And(merged == If(path == 0, newpath, path), Implies(path != 0, merged == path)))
-    # Wire order follows Cursor.number(4). JNI stores the low 32 bits in Java int.
+    # Wire order follows Cursor.number(4). JNI stores the value in a Java long.
     bytes_ = [z.BitVec(f"octet{i}", 8) for i in range(4)]
     word = z.BitVecVal(0, 64)
     for b in bytes_:
         word = (word << 8) | z.ZeroExt(56, b)
     wire = z.Concat(*bytes_)
-    java = z.Extract(31, 0, word)
-    solve("big-endian frame decoding and Java line equality in signed range",
-          [z.ULT(wire, 2**31)], And(word == z.ZeroExt(32, wire), z.SignExt(32, java) == word))
-    violate("F5 unsigned frame line outside Java int range", [wire == 2**31],
-            z.SignExt(32, java) == word, finding=True, wire=word, java=z.BV2Int(java, is_signed=True))
+    java = word
+    solve("big-endian frame decoding and Java line equality for every wire value",
+          [], And(java == z.ZeroExt(32, wire), java >= 0))
+    violate("Java int line field truncates large lines", [wire == 2**31],
+            z.SignExt(32, z.Extract(31, 0, word)) == java, wire=word)
     tid, owner, depth, slot = Ints("thread localThread depth slot")
     found, resolves = Bools("frameFound objectFound")
     local = And(found, resolves, tid == owner, slot == depth)
@@ -787,7 +787,7 @@ def main():
     for model in models:
         print(f"\n[{model.__name__}]")
         model()
-    require(counts["mutant"] >= 6 and counts["finding"] == 8 and counts["machines"] == 6,
+    require(counts["mutant"] >= 7 and counts["finding"] == 7 and counts["machines"] == 6,
             "missing expected checks")
     print(f"\nPASS  {counts['proved']} SMT proofs, {counts['machines']} finite machines,"
           f" {counts['mutant']} killed mutants, {counts['finding']} expected discrepancy witnesses")

@@ -28,7 +28,7 @@ def inventory():
             hit, reason = sc.resolve(files[key, path]['symbols'], symbol, lines)
             require(len(hit) == 1 and hit[0]['branches'] == anchor['decisions'], symbol + ' ' + reason)
             targets[symbol] = (model, hit[0])
-    require(len(targets) == 12 and sum(s['branches'] for _, s in targets.values()) == 2083, 'inventory')
+    require(len(targets) == 12 and sum(s['branches'] for _, s in targets.values()) == 2084, 'inventory')
     return files, targets
 
 
@@ -62,7 +62,7 @@ def verify():
     sc.score(files, args)
     for symbol, (model, row) in targets.items():
         require(any(e == dict(level='L2', suite=suite, scope=model) for e in row.get('evidence', [])), symbol)
-    print('symbol_coverage.score verified 12/12 L0 -> L2 (2083 static decisions, local evidence)')
+    print('symbol_coverage.score verified 12/12 L0 -> L2 (2084 static decisions, local evidence)')
 
 
 if __name__ == '__main__':

@@ -183,10 +183,10 @@
         "PATTERN_LIST"
       ],
       "lines": {
-        "generateNode": 113,
+        "generateNode": 111,
         "EXPR_LIST": 13,
-        "DECL_LIST": 59,
-        "PATTERN_LIST": 76
+        "DECL_LIST": 57,
+        "PATTERN_LIST": 74
       },
       "patterns": [
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+generateNode\\b",
@@ -194,7 +194,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DECL_LIST\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+PATTERN_LIST\\b"
       ],
-      "sha256": "b3d5fffb8650f5c5c36fa6116a51710f837b138d24632f0260f42ab424ba39bf"
+      "sha256": "fba48a9075b342fd2762b07271d643cf0206d5692a58cbfb24305bd38f1fa96d"
     },
     {
       "file": "stdlib/libs/std/ast/parse_pattern.cj",
@@ -302,8 +302,8 @@
       "lines": {
         "Token": 11,
         "addPosition": 90,
-        "refreshPos": 194,
-        "getSize": 177
+        "refreshPos": 196,
+        "getSize": 179
       },
       "patterns": [
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Token\\b",
@@ -311,7 +311,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+refreshPos\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getSize\\b"
       ],
-      "sha256": "07db7758952b83d944c35d90cac650c038f4c883a1bc0832c24ed72a85dc2bf5"
+      "sha256": "3f7f4c4bd2ee72bded8ee1cc47113367c6bc66a7a278345ab53b677907dda7e3"
     },
     {
       "file": "stdlib/libs/std/ast/token_kind.cj",
@@ -374,7 +374,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ToTokens\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+toTokens\\b"
       ],
-      "sha256": "f03f6017cdbd29b5c6e5bc3062f180ce8e6025e402c5c2729445774ec60c0b96"
+      "sha256": "3ded66e94e275aa9860a486d8f7010b9f18e81f4c664f3734886db9de8f0996d"
     },
     {
       "file": "stdlib/libs/std/ast/types.cj",
@@ -794,7 +794,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+StepIterator\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ZipIterator\\b"
       ],
-      "sha256": "c664c7e27c0b3a2165540ed3b8de3e304c7f2134af02f9fd7a10639735261c19"
+      "sha256": "ba7d34c31fa8b5fc4de9c04e909e6e4a967334469325ce496e7b0ca827450352"
     },
     {
       "file": "stdlib/libs/std/core/libc.cj",
@@ -806,13 +806,13 @@
       ],
       "lines": {
         "LibC": 37,
-        "mallocCString": 54
+        "mallocCString": 55
       },
       "patterns": [
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+LibC\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+mallocCString\\b"
       ],
-      "sha256": "7b448342483f5e55cf19dc1c43d8ad7d4671bb163a7d924169f4eb12948080bf"
+      "sha256": "1da6c54b364c8cdca57cf15ff589f1bc375de856d9973fbbc6e12fa7e32f9a19"
     },
     {
       "file": "stdlib/libs/std/core/local_region_out_of_memory_error.cj",
@@ -971,7 +971,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getIsFolded\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+printStackTrace\\b"
       ],
-      "sha256": "2eaeaa44ac08ab3e0c99de3581b3615ea7c1a3e6f2f9363908c581242e3e2e3c"
+      "sha256": "a726ed32d679cefaa30ddd75f8d1caa107e1b28196dd64479d6410da60533b26"
     },
     {
       "file": "stdlib/libs/std/core/stack_trace_element.cj",
@@ -1136,7 +1136,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+finish\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+digest\\b"
       ],
-      "sha256": "bdd8a0ca8ee499d710fdd24df32995d871a9a6415a99844d75edb224d9f32060"
+      "sha256": "cbd527378f6339663afd2141951c69bca911709fc1d584b6e1c8cd0bdfd29274"
     },
     {
       "file": "stdlib/libs/std/deriving/Derive.cj",
@@ -1154,7 +1154,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Derive\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+reportNonDeclInput\\b"
       ],
-      "sha256": "9748c2d46cf6ce4c00f7cff35eda5f370a61cb3f8c0511125d3bd817da8b1b6e"
+      "sha256": "69b32d51be5455a12e33524558c758e555fe70858c0ff8f09d719fa804eaaecc"
     },
     {
       "file": "stdlib/libs/std/deriving/DeriveExclude.cj",
@@ -1175,7 +1175,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveExcludeData\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Key\\b"
       ],
-      "sha256": "eff568ba980a4570609bfe6b99e13e00c3fd42eaf63699450fb4f8548a060949"
+      "sha256": "48a175d0bf68720e85e5ea4955be02a6ef1f1b9e4737e85a7ac9c61962e816b1"
     },
     {
       "file": "stdlib/libs/std/deriving/DeriveInclude.cj",
@@ -1416,7 +1416,7 @@
         "interfacesBySimpleName"
       ],
       "lines": {
-        "Registration": 72,
+        "Registration": 69,
         "registerDeriving": 17,
         "findDerivings": 44,
         "interfacesBySimpleName": 65
@@ -1427,7 +1427,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+findDerivings\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+interfacesBySimpleName\\b"
       ],
-      "sha256": "3132142b853471d72100afe099b57a9b629654f2a1e95d064642176f5fd95951"
+      "sha256": "60da21a24f535140677d255a0c7bb137e3d7ac0c7f9b401c68912e7430e94bec"
     },
     {
       "file": "stdlib/libs/std/deriving/api/typeQuery.cj",
@@ -1643,7 +1643,7 @@
       "patterns": [
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+settingsForEnum\\b"
       ],
-      "sha256": "99b3c0a9d3f2cda879296e1788be41cd8984a2f0d5751e885699e4a47bd86608"
+      "sha256": "e98b2de5bd3378863edb8a21225cbb1cb71e3b50ba1946cb732b48cd340cd587"
     },
     {
       "file": "stdlib/libs/std/deriving/impl/extract.cj",
@@ -1739,7 +1739,7 @@
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+mark\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+rewindTo\\b"
       ],
-      "sha256": "9bb40c045117365b257fdede3de73a9c7514fc46b18d7c53eb28092e49b77807"
+      "sha256": "fcbc3b13af88c2a68b4692d38e6e66060ed00c7665653751f2d0b97dd0568740"
     },
     {
       "file": "stdlib/libs/std/deriving/impl/utils.cj",
@@ -1861,14 +1861,14 @@
       "lines": {
         "Types": 13,
         "isSame": 30,
-        "unionApprox": 136
+        "unionApprox": 137
       },
       "patterns": [
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Types\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isSame\\b",
         "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+unionApprox\\b"
       ],
-      "sha256": "15054f333564c933ef385cf0b6e72c8610f888a34368e5c0b29137044cde2f76"
+      "sha256": "de6a4466a5441c46d0d5a0fc4affcb30024f9b9c5d222a1202f418c2f96e397e"
     },
     {
       "file": "stdlib/libs/std/deriving/resolve/utils_resolve.cj",

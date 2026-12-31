@@ -1,7 +1,7 @@
 {
   "suite": "stdx_protocols_codecs_actors",
   "repo": "cangjie-stdx",
-  "revision": "653bf585dcad6b2ffefadc3166d8816c0b7ac142",
+  "revision": "dcdb1b6ea822827579028bf3c037e45c2eef8064",
   "baseline": "cjcj-formal@98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee",
   "anchors": [
     {
@@ -141,7 +141,7 @@
         "initialWindowSize": 227,
         "build": 258
       },
-      "sha256": "03d01eb9c80eaf8765a57caf3857f6663235aa00715b9d25536aafa311fe727b",
+      "sha256": "d6080949788dfacec2082f5f8202770714fe6181b8664501dfa00938d8bb31c6",
       "new_to_baseline": true
     },
     {
@@ -168,10 +168,10 @@
       ],
       "lines": {
         "parseFrame": 621,
-        "onWindowUpdateRead": 1291,
-        "setActiveStreamWindow": 1383
+        "onWindowUpdateRead": 1292,
+        "setActiveStreamWindow": 1384
       },
-      "sha256": "9bdea35a9b25266c9bf9fd1fbbb5bf9b4326de1d473f0b461f29e3da7ef8aead",
+      "sha256": "54b9ca4f41e884333fafbfc9a1ceb1bf16a5e78fdee660dac15b515e96dd4290",
       "new_to_baseline": false
     },
     {
@@ -222,9 +222,9 @@
       ],
       "lines": {
         "onWindowUpdateRead": 328,
-        "writeBody": 1146
+        "writeBody": 1145
       },
-      "sha256": "454ad9c90f3551cba700a3096857f067f7362ca4db4c902150d7f781e887275c",
+      "sha256": "292674550536e6f01c3aea17f6e26bc31b05a8a3edbc9920a046f835e026abe7",
       "new_to_baseline": false
     },
     {
@@ -317,10 +317,10 @@
         "stripTerminator"
       ],
       "lines": {
-        "writeChunk": 1259,
-        "stripTerminator": 1140
+        "writeChunk": 1490,
+        "stripTerminator": 1360
       },
-      "sha256": "1fa0aca67f23e8dec48aaa38bb2f1aa2e60088bcc2b908ed1138e97826d2a455",
+      "sha256": "3916ec28bf3c4227695873daed48999af3f5a2eaf0f1b5483551f41c416de023",
       "new_to_baseline": false
     },
     {
@@ -347,10 +347,10 @@
         "writeResponseByWriter"
       ],
       "lines": {
-        "writeBodyByChunk": 970,
-        "writeResponseByWriter": 1247
+        "writeBodyByChunk": 1208,
+        "writeResponseByWriter": 1481
       },
-      "sha256": "5524efc8ca4bf05ad8bb46aaa3c044e941e60e39f20d38849b8b7ac5b692d90b",
+      "sha256": "1594f36da5209e76d4f11a84aee1b0fd59a4e12cc505fe8ad01f2c953a417e11",
       "new_to_baseline": false
     },
     {
@@ -363,7 +363,7 @@
       "lines": {
         "splitFirst": 242
       },
-      "sha256": "12e38d10ba13f6dbf2eda9ec4d188fafa181fd9c871e5d0190713d8714433d47",
+      "sha256": "e4a5f5436f8f13df31cd4ca8dbd214ff4bf56a37965f78d1006b5c578f20ad25",
       "new_to_baseline": false
     },
     {
@@ -378,7 +378,7 @@
         "fromHexStr": 58,
         "toHexString": 32
       },
-      "sha256": "f56ec697e0471968c05d017a85a92dc56bca4c16d7de111e8299481826410bd6",
+      "sha256": "4206e5e78c791417833b7741b7cdf647d61e5543cd2405326a6597703dfe970f",
       "new_to_baseline": false
     },
     {
@@ -652,12 +652,12 @@
         "decodeByTuple"
       ],
       "lines": {
-        "encodeComponent": 1108,
-        "decodeComponent": 1154,
-        "encodeByTuple": 1112,
-        "decodeByTuple": 1158
+        "encodeComponent": 1123,
+        "decodeComponent": 1169,
+        "encodeByTuple": 1127,
+        "decodeByTuple": 1173
       },
-      "sha256": "9766d036491364e484f3f1ff6e563fcf02a0176a5211e1aa9d249d07a064cede",
+      "sha256": "74fa5a5f7f7f0b03ae4a91b02adfb8a50488f8cd3916a719badb9e60ff028d4e",
       "new_to_baseline": false
     },
     {
@@ -790,14 +790,14 @@
         "readUInt"
       ],
       "lines": {
-        "readValue": 65,
-        "readName": 281,
-        "peek": 145,
-        "endArray": 221,
-        "afterRead": 339,
-        "readUInt": 1078
+        "readValue": 70,
+        "readName": 286,
+        "peek": 150,
+        "endArray": 226,
+        "afterRead": 344,
+        "readUInt": 1148
       },
-      "sha256": "347f623dc53dbb88c12859f89d707e0d6635f5a75c9de693518d2d1b14bc9aaa",
+      "sha256": "f21e4d44a4a9604825f8e5364df51d4899faf65067dea7a0e8db7a9883e26cb2",
       "new_to_baseline": false
     },
     {

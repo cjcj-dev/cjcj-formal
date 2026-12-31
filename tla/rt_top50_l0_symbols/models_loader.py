@@ -9,10 +9,10 @@ def enum_tag(mut):
     un = [Bool("ctor%d_unassoc" % i) for i in range(2)]
     hit = [(u != ref0) if mut == "ctor_match_inverted" else (u == ref0) for u in un]
     r = If(And(notemp, optref), If(hit[0], V(0, 32), If(hit[1], V(1, 32), V(0, 32))),
-           If(And(notemp, kind2), SignExt(24, byte), word))
+           If(And(notemp, kind2), (SignExt if mut == "tag_sign_extended" else ZeroExt)(24, byte), word))
     want_opt = If(un[0] == ref0, V(0, 32), V(1, 32))
     spec = If(temp, word, If(optref, want_opt, If(kind2, ZeroExt(24, byte), word)))
-    return [un[0] != un[1], ULT(byte, 128), r != spec]
+    return [un[0] != un[1], r != spec]
 
 
 def resolve(mut):
@@ -195,8 +195,8 @@ def gctib(mut):
 
 
 def run():
-    z3case("A30_GetEnumTag", enum_tag, ["temp_enum_guard_dropped", "ctor_match_inverted"],
-           "tag decoding equals the layout table when KIND2 tag bytes are below 128 (F1 covers bytes >= 128)")
+    z3case("A30_GetEnumTag", enum_tag, ["temp_enum_guard_dropped", "ctor_match_inverted", "tag_sign_extended"],
+           "tag decoding equals the layout table for every KIND2 tag byte")
     z3case("A30_MethodResolveGeneric", resolve, ["view_sum_wraps", "index_check_dropped", "inline_limit_dropped"],
            "generic-argument reads stay inside the array view and the single inline component slot")
     z3case("A30_ParseEnumInfo", parse_enum, ["offset_not_rebased", "v2_table_not_sized"],

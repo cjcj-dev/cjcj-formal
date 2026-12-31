@@ -38,9 +38,9 @@
       ],
       "report_line": 487,
       "report_column": 1,
-      "line": 487,
+      "line": 492,
       "column": 1,
-      "end": 558,
+      "end": 563,
       "signature": "func tryParseJsonIntFast(parser: JsonParser): (Bool, Int64)",
       "sha256": "84d2c7a666dfef94e0c3b49a1d1e5740a2d8a00a2760c0642a06b5ca94452515",
       "patterns": [
@@ -132,9 +132,9 @@
       ],
       "report_line": 1486,
       "report_column": 5,
-      "line": 1486,
+      "line": 1483,
       "column": 5,
-      "end": 1586,
+      "end": 1583,
       "signature": "func convertToMemoryData(): (CPointer<UInt8>, Int64)",
       "sha256": "f14490895c4404e76136d3edbf5c7230ed8c4b0fbcafc579a0abf0d0cb06ea97",
       "patterns": [
@@ -316,9 +316,9 @@
       "report_column": 13,
       "line": 815,
       "column": 13,
-      "end": 892,
+      "end": 891,
       "signature": "func checkAndSetPseudoHeaders(pseudoHeaders: ArrayList<(String, String)>): Unit",
-      "sha256": "f237e29b50f133d812093ab18dd0bafc6928cd9340da479c83db9a75b0e1ffa8",
+      "sha256": "8b204c76f62ab47dd1fc699fcb5a045259a02c7348bc9c3295006e8d8dc77f61",
       "patterns": [
         "private func checkAndSetPseudoHeaders(pseudoHeaders: ArrayList<(String, String)>): Unit {"
       ]
@@ -490,11 +490,11 @@
       ],
       "report_line": 94,
       "report_column": 1,
-      "line": 94,
+      "line": 100,
       "column": 1,
-      "end": 141,
+      "end": 150,
       "signature": "func canonicalPath(path: String): String",
-      "sha256": "10ab2fe6cbb6b2a1aa9238eb8340a5ef05ee15b311667464ad3b106c01b650c7",
+      "sha256": "dfad9d1baa56ccba6e74985650f1dc21e288a495d209cce3e75e7133e989ecfa",
       "patterns": [
         "func canonicalPath(path: String): String {"
       ],
@@ -848,9 +848,9 @@
       ],
       "report_line": 421,
       "report_column": 1,
-      "line": 421,
+      "line": 442,
       "column": 1,
-      "end": 526,
+      "end": 547,
       "signature": "func parseFile(arkpath: String, outDir: String, jsASTPath: String, gconfig: GlobalConfig, moduleNameTemp!: String = \"\", thirdpartyName!: ?String = None, relativePathName!: String = \"\", tsPath!: String = \"\")",
       "sha256": "8c2a99d9e7f792e62751958bb793c42c6cfcb5c69f5c56003b4dd96ef222ddef",
       "patterns": [
@@ -942,11 +942,11 @@
       ],
       "report_line": 382,
       "report_column": 13,
-      "line": 382,
+      "line": 338,
       "column": 13,
-      "end": 488,
+      "end": 444,
       "signature": "func scanTypeForAnonymousInterface(ty: TsType, genericParameters!: HashSet<String> = HashSet<String>()): Option<TsType>",
-      "sha256": "109abf12b4e7d0d3f940b24ca36132f7350df61b1d1649e215024c637d4c4633",
+      "sha256": "54165b7dee9d4abfbac10e0edad1d69b394142bbd000245e36aca3a92223e45e",
       "patterns": [
         "private func scanTypeForAnonymousInterface(ty: TsType, genericParameters!: HashSet<String> = HashSet<String>()): Option<TsType> {"
       ],
@@ -1106,7 +1106,7 @@
       "column": 12,
       "end": 411,
       "signature": "func lexValue(lex: Lexer): LEXSTATE",
-      "sha256": "efea2e34e1002aa2a638b4172b1e31081083f6337396e9a9b87aaa973f9cad26",
+      "sha256": "2234a778c57d996463ad751407cc2b68ec617c4b1b257bf0f470a7f98b7a6006",
       "patterns": [
         "static func lexValue(lex: Lexer): LEXSTATE {"
       ]

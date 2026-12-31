@@ -1,70 +1,191 @@
 {
   "suite": "llvm_smt/compiler_runtime_vtable_apply",
   "anchors": [
-    {"case": "apply_register_packing", "repo": "rt", "file": "packages/rt_api/src/rt_apply.cj", "symbols": [
-      "func rtPutGpr(buf: UInt64, state: UInt64, word: UInt64): Bool {",
-      "func rtPutFpr(buf: UInt64, state: UInt64, bits: UInt64): Bool {",
-      "if (gIdx < APPLY_GPRS) {",
-      "if (fIdx < APPLY_REG_SLOTS) {",
-      "rawWriteU64(buf + gIdx * 8u64, word)",
-      "rawWriteU64(buf + fIdx * 8u64, bits)",
-      "rawWriteU64(state + 8u64, rawReadU64(state + 8u64) + 1u64)",
-      "rawWriteU64(state, rawReadU64(state) + 1u64)",
-      "if (sIdx >= APPLY_BUF_WORDS - 2u64) { return false }",
-      "const APPLY_REG_SLOTS: UInt64 = APPLY_GPRS + APPLY_FPRS"]},
-    {"case": "apply_spill_alignment", "repo": "rt", "file": "packages/rt_api/src/rt_apply.cj", "symbols": [
-      "if ((sIdx & 1u64) != 0u64) {",
-      "rawWriteU64(args + sIdx * 8u64, 0u64)",
-      "let spill = (sIdx - APPLY_REG_SLOTS) * 8u64"]},
-    {"case": "apply_sret_isolation", "repo": "rt", "file": "packages/rt_api/src/rt_apply.cj", "symbols": [
-      "const APPLY_SRET_IN_X8: Bool = true",
-      "if (!APPLY_SRET_IN_X8) {",
-      "sretArg = frame + 16u64",
-      "sretArg = sretBuf",
-      "const MODIFIER_SRET_MASK: UInt32 = 0x001E_0000u32"]},
-    {"case": "apply_stub_linux_x86_64", "repo": "rt", "file": "packages/rt_asm/src/asm/rt_stubs_x86_64.cj", "symbols": [
-      "Func    ApplyCangjieMethodStub", ".L_apply_copy_args:", ".L_apply_copy_args_end:"]},
-    {"case": "apply_stub_darwin_x86_64", "repo": "rt", "file": "packages/rt_asm/src/asm/00_x86_64.cj", "symbols": [
-      ".globl _\\name", ".set _\\name, _\\target", ".macro Func name"]},
-    {"case": "apply_stub_win64", "repo": "rt", "file": "packages/rt_asm/src/asm/x86_64_win.cj", "symbols": [
-      ".globl ApplyCangjieMethodStub", ".L_apply_copy_args:", ".L_apply_copy_end:"]},
-    {"case": "apply_stub_linux_aarch64", "repo": "rt", "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj", "symbols": [
-      ".global ApplyCangjieMethodStub", ".L_apply_copy_args:"]},
-    {"case": "apply_stub_darwin_aarch64", "repo": "rt", "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj", "symbols": [
-      ".globl _ApplyCangjieMethodStub", ".L_apply_copy_args:"]},
-    {"case": "typeinfo_offsets_reader", "repo": "rt", "file": "packages/rt_loader/src/type_info.cj", "symbols": [
-      "public const TI_OFF_NAME: UInt64 = 0u64", "public const TI_OFF_SUPER: UInt64 = 64u64",
-      "public const TI_OFF_VEXT: UInt64 = 72u64", "public const TI_OFF_MTABLE_DESC: UInt64 = 80u64",
-      "public const TI_OFF_REFLECT: UInt64 = 88u64"]},
-    {"case": "typeinfo_offsets_object_model", "repo": "rt", "file": "packages/rt_obj/object_header.cj", "symbols": [
-      "public const TI64_VEXTENSION_START_OFFSET: UIntNative = 72",
-      "public const TI64_MTABLE_DESC_OFFSET: UIntNative = 80",
-      "public const TI64_TOTAL_SIZE: UIntNative = 96"]},
-    {"case": "typeinfo_offsets_emitter", "repo": "cjcj", "file": "packages/codegen/src/RuntimeLayout.cj", "symbols": [
-      "public static let TypeInfoSize: UInt64 = 96u64", "public static let FieldCount: Int64 = 18",
-      "public static let vExtensionDataStartOffset: UInt64 = 72u64",
-      "public static let mTableDescOffset: UInt64 = 80u64"]},
-    {"case": "extensiondef_offsets_reader", "repo": "rt", "file": "packages/rt_loader/src/type_info.cj", "symbols": [
-      "const ED_OFF_ARG_NUM: UInt64 = 0u64", "const ED_OFF_FLAG: UInt64 = 5u64",
-      "const ED_OFF_FUNC_TABLE_SIZE: UInt64 = 6u64", "const ED_OFF_TARGET: UInt64 = 8u64",
-      "const ED_OFF_FUNC_TABLE: UInt64 = 32u64", "const ED_FLAG_OUTER_TI_FAST_PATH: UInt8 = 1u8"]},
-    {"case": "extensiondef_layout_emitter", "repo": "cjcj", "file": "packages/codegen/src/CGCommonDef.cj", "symbols": [
-      "public static func GetOrCreateExtensionDefType(context: LLVMContextHandle): LLVMTypeRef {",
-      "SetStructTypeBody(result, body)"]},
-    {"case": "extensiondef_fields_and_flags_emitter", "repo": "cjcj", "file": "packages/codegen/src/InterfaceExtensionDef.cj", "symbols": [
-      "content[5] = iFn[0]", "content[6] = GenerateWhereConditionFn()",
-      "content[7] = GenerateFuncTableForType(methods, inheritedType)",
-      "private func ExtensionDefFlag(targetType: ArenaTypeRef, inheritedType: ArenaTypeRef, direct: Bool): UInt64 {",
-      "flag |= 0b10000000u64", "flag |= 0b00000110u64"]},
-    {"case": "extensiondef_flags_reader", "repo": "rt", "file": "packages/rt_loader/src/type_info_manager.cj", "symbols": [
-      "const ED_FLAG_DIRECT: UInt8 = 0x80u8", "const ED_FLAG_LOCK_BIT: UInt32 = 0x0000_0400u32",
-      "const ED_FLAG_UPDATED_BITS: UInt32 = 0x0000_0600u32",
-      "let locked = (cur & !ED_FLAG_UPDATED_BITS) | ED_FLAG_LOCK_BIT",
-      "atomicStoreReleaseU32(wordPtr, publish | ED_FLAG_UPDATED_BITS)"]},
-    {"case": "outer_type_info_dispatch", "repo": "rt", "file": "packages/rt_loader/src/type_info_manager.cj", "symbols": [
-      "func timOuterTI(", "rawReadU64(ft + ftSize * 8u64 + index * 8u64)",
-      "return asmCallFn3(entry, child, 0u64, 0u64)"]},
-    {"case": "outer_type_info_emitter", "repo": "cjcj", "file": "packages/codegen/src/InterfaceExtensionDef.cj", "symbols": [
-      "values.add(all: outerTypes)", "if (cgType.IsDynamicGI()) { cgType.GetTypeTemplate() } else { cgType.GetTypeInfo() }"]}
+    {
+      "case": "apply_register_packing",
+      "repo": "rt",
+      "file": "packages/rt_api/src/rt_apply.cj",
+      "symbols": [
+        "func rtPutGpr(buf: UInt64, state: UInt64, word: UInt64): Bool {",
+        "func rtPutFpr(buf: UInt64, state: UInt64, bits: UInt64): Bool {",
+        "if (gIdx < APPLY_GPRS) {",
+        "if (fIdx < APPLY_REG_SLOTS) {",
+        "rawWriteU64(buf + gIdx * 8u64, word)",
+        "rawWriteU64(buf + fIdx * 8u64, bits)",
+        "rawWriteU64(state + 8u64, rawReadU64(state + 8u64) + 1u64)",
+        "rawWriteU64(state, rawReadU64(state) + 1u64)",
+        "if (sIdx >= APPLY_BUF_WORDS - 2u64) { return false }",
+        "const APPLY_REG_SLOTS: UInt64 = APPLY_GPRS + APPLY_FPRS"
+      ]
+    },
+    {
+      "case": "apply_spill_alignment",
+      "repo": "rt",
+      "file": "packages/rt_api/src/rt_apply.cj",
+      "symbols": [
+        "if ((sIdx & 1u64) != 0u64) {",
+        "rawWriteU64(args + sIdx * 8u64, 0u64)",
+        "let spill = (sIdx - APPLY_REG_SLOTS) * 8u64"
+      ]
+    },
+    {
+      "case": "apply_sret_isolation",
+      "repo": "rt",
+      "file": "packages/rt_api/src/rt_apply.cj",
+      "symbols": [
+        "const APPLY_SRET_IN_X8: Bool = true",
+        "if (!APPLY_SRET_IN_X8) {",
+        "sretArg = frame + 16u64",
+        "sretArg = sretBuf",
+        "const MODIFIER_SRET_MASK: UInt32 = 0x001E_0000u32"
+      ]
+    },
+    {
+      "case": "apply_stub_linux_x86_64",
+      "repo": "rt",
+      "file": "packages/rt_asm/src/asm/rt_stubs_x86_64.cj",
+      "symbols": [
+        "AlignedFunc ApplyCangjieMethodStub",
+        ".L_apply_copy_args:",
+        ".L_apply_copy_args_end:"
+      ]
+    },
+    {
+      "case": "apply_stub_darwin_x86_64",
+      "repo": "rt",
+      "file": "packages/rt_asm/src/asm/00_x86_64.cj",
+      "symbols": [
+        ".globl _\\name",
+        ".set _\\name, _\\target",
+        ".macro Func name"
+      ]
+    },
+    {
+      "case": "apply_stub_win64",
+      "repo": "rt",
+      "file": "packages/rt_asm/src/asm/x86_64_win.cj",
+      "symbols": [
+        ".globl ApplyCangjieMethodStub",
+        ".L_apply_copy_args:",
+        ".L_apply_copy_end:"
+      ]
+    },
+    {
+      "case": "apply_stub_linux_aarch64",
+      "repo": "rt",
+      "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj",
+      "symbols": [
+        ".type ApplyCangjieMethodStub, %function",
+        ".L_apply_copy_args:"
+      ]
+    },
+    {
+      "case": "apply_stub_darwin_aarch64",
+      "repo": "rt",
+      "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj",
+      "symbols": [
+        "A64Raw ApplyCangjieMethodStub",
+        ".L_apply_copy_args:"
+      ]
+    },
+    {
+      "case": "typeinfo_offsets_reader",
+      "repo": "rt",
+      "file": "packages/rt_loader/src/type_info.cj",
+      "symbols": [
+        "public const TI_OFF_NAME: UInt64 = 0u64",
+        "public const TI_OFF_SUPER: UInt64 = 64u64",
+        "public const TI_OFF_VEXT: UInt64 = 72u64",
+        "public const TI_OFF_MTABLE_DESC: UInt64 = 80u64",
+        "public const TI_OFF_REFLECT: UInt64 = 88u64"
+      ]
+    },
+    {
+      "case": "typeinfo_offsets_object_model",
+      "repo": "rt",
+      "file": "packages/rt_obj/object_header.cj",
+      "symbols": [
+        "public const TI64_VEXTENSION_START_OFFSET: UIntNative = 72",
+        "public const TI64_MTABLE_DESC_OFFSET: UIntNative = 80",
+        "public const TI64_TOTAL_SIZE: UIntNative = 96"
+      ]
+    },
+    {
+      "case": "typeinfo_offsets_emitter",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/RuntimeLayout.cj",
+      "symbols": [
+        "public static let TypeInfoSize: UInt64 = 96u64",
+        "public static let FieldCount: Int64 = 18",
+        "public static let vExtensionDataStartOffset: UInt64 = 72u64",
+        "public static let mTableDescOffset: UInt64 = 80u64"
+      ]
+    },
+    {
+      "case": "extensiondef_offsets_reader",
+      "repo": "rt",
+      "file": "packages/rt_loader/src/type_info.cj",
+      "symbols": [
+        "const ED_OFF_ARG_NUM: UInt64 = 0u64",
+        "const ED_OFF_FLAG: UInt64 = 5u64",
+        "const ED_OFF_FUNC_TABLE_SIZE: UInt64 = 6u64",
+        "const ED_OFF_TARGET: UInt64 = 8u64",
+        "const ED_OFF_FUNC_TABLE: UInt64 = 32u64",
+        "const ED_FLAG_OUTER_TI_FAST_PATH: UInt8 = 1u8"
+      ]
+    },
+    {
+      "case": "extensiondef_layout_emitter",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGCommonDef.cj",
+      "symbols": [
+        "public static func GetOrCreateExtensionDefType(context: LLVMContextHandle): LLVMTypeRef {",
+        "SetStructTypeBody(result, body)"
+      ]
+    },
+    {
+      "case": "extensiondef_fields_and_flags_emitter",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InterfaceExtensionDef.cj",
+      "symbols": [
+        "content[5] = iFn[0]",
+        "content[6] = GenerateWhereConditionFn()",
+        "content[7] = GenerateFuncTableForType(methods, inheritedType)",
+        "private func ExtensionDefFlag(targetType: ArenaTypeRef, inheritedType: ArenaTypeRef, direct: Bool): UInt64 {",
+        "flag |= 0b10000000u64",
+        "flag |= 0b00000110u64"
+      ]
+    },
+    {
+      "case": "extensiondef_flags_reader",
+      "repo": "rt",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": [
+        "const ED_FLAG_DIRECT: UInt8 = 0x80u8",
+        "const ED_FLAG_LOCK_BIT: UInt32 = 0x0000_0400u32",
+        "const ED_FLAG_UPDATED_BITS: UInt32 = 0x0000_0600u32",
+        "let locked = (cur & !ED_FLAG_UPDATED_BITS) | ED_FLAG_LOCK_BIT",
+        "atomicStoreReleaseU32(wordPtr, publish | ED_FLAG_UPDATED_BITS)"
+      ]
+    },
+    {
+      "case": "outer_type_info_dispatch",
+      "repo": "rt",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": [
+        "func timOuterTI(",
+        "rawReadU64(ft + ftSize * 8u64 + index * 8u64)",
+        "return asmCallFn3(entry, child, 0u64, 0u64)"
+      ]
+    },
+    {
+      "case": "outer_type_info_emitter",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InterfaceExtensionDef.cj",
+      "symbols": [
+        "values.add(all: outerTypes)",
+        "if (cgType.IsDynamicGI()) { cgType.GetTypeTemplate() } else { cgType.GetTypeInfo() }"
+      ]
+    }
   ]
 }

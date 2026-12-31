@@ -1,5 +1,9 @@
 # ObjectPool, Random and Regex verification
 
+## Status at v0.0.10
+
+The name overload of `matchPosition` now calls the numeric overload, so an unreturned trailing group raises IllegalArgumentException instead of an array bounds error. The Python model covers this. The TLA+ file was edited to match but TLC was not run.
+
 Run `python3 run_stdlib_regex_pool_random.py` from this directory. The runner
 reads `wt_009_stdlib` next to the formal repository. Set `STDLIB_ROOT` to
 select another checkout. It validates the manifest and the threshold, loop

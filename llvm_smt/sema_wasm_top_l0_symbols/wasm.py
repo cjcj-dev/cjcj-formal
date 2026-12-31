@@ -390,19 +390,21 @@ def contracts():
             else 19
         )
         add(n, sb + "6appendH" + code, "i" + ty, "-", "fnSbAppend" + family)
-        if code in "lqisamdfbc":
+        if code in "lqisarmdfbc":
             n = (
                 28
                 if code == "l"
                 else 29
                 if code in "qisa"
                 else 30
-                if code == "m"
+                if code == "r"
                 else 31
-                if code in "df"
+                if code == "m"
                 else 32
-                if code == "b"
+                if code in "df"
                 else 33
+                if code == "b"
+                else 34
             )
             add(n, "X" + code + "8toStringHv", ty, "i", "fn" + family + "ToStr")
     add(20, sb + "8toStringHv", "i", "i", "fnSbToStr")
@@ -419,18 +421,18 @@ def contracts():
         add(n, "6String" + op + "Hv", "i", ret)
     add(27, "6StringixHl", "il", "i", "fnPanicOob")
     arr = "5ArrayIG_E"
-    add(34, arr + "6<init>HA0_G_ll", "iill", "-")
-    add(35, arr + "6<init>HlG_", "ilg", "-", "fnRawArrayNew")
+    add(35, arr + "6<init>HA0_G_ll", "iill", "-")
+    add(36, arr + "6<init>HlG_", "ilg", "-", "fnRawArrayNew")
     for prefix in ["XRNat", ""]:
-        add(36, prefix + arr + "4sizepgHv", "i", "l")
-    add(37, "XRNat" + arr + "7isEmptyHv", "i", "i")
-    for n, op in enumerate(["ixHl", "12getUncheckedHl", "ixHlG_", "12setUncheckedHlG_"], 38):
+        add(37, prefix + arr + "4sizepgHv", "i", "l")
+    add(38, "XRNat" + arr + "7isEmptyHv", "i", "i")
+    for n, op in enumerate(["ixHl", "12getUncheckedHl", "ixHlG_", "12setUncheckedHlG_"], 39):
         add(
             n,
             arr + op,
-            "il" if n < 40 else "ilg",
-            "g" if n < 40 else "-",
-            "fnPanicOob" if n % 2 == 0 else "",
+            "il" if n < 41 else "ilg",
+            "g" if n < 41 else "-",
+            "fnPanicOob" if n % 2 == 1 else "",
         )
     return rows
 
@@ -477,7 +479,7 @@ def runtime_abis():
             params = params.replace("v", types(args.split(",")[-1]))
         abis[prop] = params, res
     require(
-        'impPrint = mod.addImportFunc("cj", "print", [WASM_I32, WASM_I32, WASM_I32], [])' in src,
+        'Some(mod.addImportFunc("cj", "print", [WASM_I32, WASM_I32, WASM_I32], []))' in src,
         "print",
     )
     abis["impPrint"] = "iii", ""
@@ -505,6 +507,11 @@ def execute(idx, code, params, result, helper, element, used, abis):
         lambda m: m[1] if used else "",
         code,
     )
+    if idx == 1:
+        code = re.sub(r"if \(!isVoidType\(resTy\)\) \{([^{}]*)\}",
+                      lambda m: m[1] if used else "", code)
+        if not used:
+            params = ""
     require("if (" not in code, "unknown guard")
     alias = {k: int(i) for k, i in re.findall(r"let (\w+) = body.Operand\(eid, (\d)u32", code)}
     local = {
@@ -524,7 +531,7 @@ def execute(idx, code, params, result, helper, element, used, abis):
         "45": ("i", "i"),
         "50": ("l", "i"),
         "5A": ("ll", "i"),
-        "4E": ("ii", "i"),
+        "4F": ("ii", "i"),
         "6A": ("ii", "i"),
         "6C": ("ii", "i"),
         "7C": ("ll", "l"),
@@ -596,7 +603,7 @@ def execute(idx, code, params, result, helper, element, used, abis):
         (idx, calls, helper, reads, params),
     )
     # Operand order matters when types coincide, e.g. string concatenation.
-    order = {34: [1, 2, 1, 3, 1, 4], 35: [2, 2, 3, 1, 1, 1, 2], 39: [1, 1, 2], 41: [1, 1, 2, 3]}
+    order = {35: [1, 2, 1, 3, 1, 4], 36: [2, 2, 3, 1, 1, 1, 2], 40: [1, 1, 2], 42: [1, 1, 2, 3]}
     require(reads == order.get(idx, list(range(1, len(params) + 1))), (idx, reads))
     require(written == int(used) and not stack and depth == 0, (idx, stack, written))
     if idx in (3, 4, 5):
@@ -604,12 +611,12 @@ def execute(idx, code, params, result, helper, element, used, abis):
         require(
             all(events[i - 1] == fd for i, e in enumerate(events) if e.startswith("f.call")), events
         )
-    if idx in (6, 7, 13, 14, 15, 16, 29) and params[-1] == "i":
-        require(("f.op(0xADu8)" if idx in (15, 16) else "f.op(0xACu8)") in events, idx)
+    if idx in (6, 7, 13, 14, 15, 16, 29, 30) and params[-1] == "i":
+        require(("f.op(0xADu8)" if idx in (15, 16, 30) else "f.op(0xACu8)") in events, idx)
     if idx in (4, 5):
         newline = events.index("f.i32Const(Int32(rt.dataNewline))")
         require(events[newline + 1] == "f.i32Const(1)", "newline length")
-    if idx in (27, 38, 40):
+    if idx in (27, 39, 41):
         require(
             "f.op(0x5Au8)" in events
             and events.index("f.op(0x5Au8)") < events.index("f.call(rt.fnPanicOob)"),
@@ -624,20 +631,20 @@ def execute(idx, code, params, result, helper, element, used, abis):
 
 
 def memory_checks(parts):
-    for k in [27, 34, 35, 36, 37, 38, 39, 40, 41]:
+    for k in [27, 35, 36, 37, 38, 39, 40, 41, 42]:
         offsets = list(map(int, re.findall(r"offset: (\d+)u32", parts[k])))
         require(
             offsets
             == {
                 27: [8, 0, 4],
-                34: [0, 8, 16],
                 35: [0, 8, 16],
-                36: [16],
+                36: [0, 8, 16],
                 37: [16],
-                38: [16, 0, 8],
-                39: [0, 8],
-                40: [16, 0, 8],
-                41: [0, 8],
+                38: [16],
+                39: [16, 0, 8],
+                40: [0, 8],
+                41: [16, 0, 8],
+                42: [0, 8],
             }[k],
             (k, offsets),
         )
@@ -657,7 +664,7 @@ def memory_checks(parts):
             j < length,
             raw + 8 + (start + length) * stride <= 2**32,
         )
-    require("f.op(0x4Eu8)" in parts[35] and "f.op(0xACu8)" in parts[24], "signed comparisons")
+    require("f.op(0x4Fu8)" in parts[36] and "f.op(0xADu8)" in parts[24], "unsigned lengths")
     length32 = z.BitVec("len32", 32)
     count = z.ZeroExt(32, length32)
     base = z.BitVecVal(65536, 64)
@@ -670,19 +677,13 @@ def memory_checks(parts):
         z.And(length32 >= 0, count == z.SignExt(32, length32)),
         z.ULE(count + 8, pages * 65536),
     )
+    prove("unsigned fill stop", z.UGE(z.Extract(31, 0, i), length32) == z.UGE(i, count),
+          z.ULE(i, count))
+    prove("String.size is unsigned", count >= 0)
     bad = z.And(length32 == 2**31, fits, z.UGT(length32, 0), length32 <= 0)
-    witness("byte array fill exits at i=0", bad, {"length": count, "heapEnd": base + count + 8})
-    witness(
-        "String.size sign extension",
-        z.And(bad, z.SignExt(32, length32) != count),
-        {"length": count, "reported": z.BV2Int(z.SignExt(32, length32), is_signed=True)},
-    )
-    prove(
-        "signed fill stop in small domain",
-        (z.Extract(31, 0, i) >= length32) == z.UGE(i, count),
-        length32 >= 0,
-        z.ULE(i, count),
-    )
+    reject("signed byte array fill exits at i=0", bad, length=count, heapEnd=base + count + 8)
+    reject("String.size sign extension", z.And(bad, z.SignExt(32, length32) != count),
+           length=count, reported=z.BV2Int(z.SignExt(32, length32), is_signed=True))
     prove(
         "strided fill loop advances",
         z.And(j + 1 <= length, 8 + (j + 1) * size <= 8 + length * size),
@@ -707,7 +708,7 @@ def externals():
         g, code = part.split(") {", 1)
         guards.append(parse_guard(g, name))
         parts.append(code)
-    require(len(parts) == 42 and {r[0] for r in specs} == set(range(42)), "all external arms")
+    require(len(parts) == 43 and {r[0] for r in specs} == set(range(43)), "all external arms")
     require(
         set(re.findall(r'fname == "([^"]+)"', pre)) <= {s[1] for s in specs}, "unmodeled exact name"
     )
@@ -717,7 +718,7 @@ def externals():
         route = z.If(guards[i], i, route)
     require(
         set(re.findall(r'fname.startsWith\("([^"]+)"', pre))
-        == {"_CGP", "_CGV"} | {"_CNatX" + c for c in "lisaqmdfbc"},
+        == {"_CGP", "_CGV", "_CNat"} | {"_CNatX" + c for c in "lisaqmrdfbc"},
         "prefix coverage",
     )
     paths = 0
@@ -725,7 +726,7 @@ def externals():
         got = z.simplify(z.substitute(route, (name, z.StringVal(n))))
         prove(n, got == idx)
         for elem in "ilfd" if "g" in params + ret else "i":
-            for used in [True, False] if ret == "-" else [True]:
+            for used in [True, False] if ret == "-" or idx == 1 else [True]:
                 execute(
                     idx,
                     parts[idx],
@@ -760,16 +761,9 @@ def externals():
     consumed = z.If(stored, 1, 0) + z.If(dropped, 1, 0)
     prove("unsupported dummy consumed", z.If(need, 1, 0) == consumed)
     prove("valid result consumed once", consumed == 1, need)
-    witness(
-        "unconsumed constructor result",
-        z.And(name == "_CNat6Object6<init>Hv", route == 1, isid, void, 1 - consumed == 1),
-        {"name": name, "stack": 1 - consumed},
-    )
-    witness(
-        "broad Error constructor match",
-        z.And(name == "_CNat10ErrorMeter6<init>Hv", route == 1),
-        {"name": name, "route": route},
-    )
+    prove("void constructor leaves no result", consumed == 0, route == 1, void)
+    prove("unrelated error name falls through", route == -1, name == "_CNat10ErrorMeter6<init>Hv")
+    reject("unconditional constructor push", z.And(route == 1, void, consumed != 1), name=name)
     reject(
         "omit unsupported fallback",
         z.And(name == "unmatched", route == -1, need, consumed > 0),

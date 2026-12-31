@@ -34,7 +34,6 @@ def synthesis():
         and k
         not in [
             "WILDCARD_EXPR",
-            "OPTIONAL_EXPR",
             "INTERPOLATION_EXPR",
             "STR_INTERPOLATION_EXPR",
             "MACRO_EXPAND_EXPR",
@@ -42,7 +41,7 @@ def synthesis():
         ]
     }
     expected.update(["BLOCK", "MEMBER_ACCESS", "TUPLE_LIT", "ARRAY_LIT"])
-    require(list(a)[:3] == early and set(a) == expected and len(a) == 40, "synthesis domain")
+    require(list(a)[:3] == early and set(a) == expected and len(a) == 41, "synthesis domain")
     specials = {
         "INC_OR_DEC_EXPR": "SynIncOrDecExpr",
         "SYNCHRONIZED_EXPR": "SynSyncExpr",
@@ -55,6 +54,10 @@ def synthesis():
     }
     plan = {}
     for k, code in a.items():
+        if k == "OPTIONAL_EXPR":
+            require("return FinishSynthesize(ctx, expr, TypeManager.GetInvalidTy())" in code, k)
+            plan[ks.index(k)] = 1
+            continue
         ty = re.search(r"expr as (\w+)", code)[1]
         require(ty.upper() == ("NAMEREFERENCEEXPR" if k == "MEMBER_ACCESS" else normalized(k)), k)
         prefix = (
@@ -81,7 +84,8 @@ def synthesis():
     )
     cache = z.And(z.Not(unsolved), skip)
     work = z.Not(z.Or(broken, cache))
-    handler = z.And(y >= 0, cast)
+    optional = x == ks.index("OPTIONAL_EXPR")
+    handler = z.And(y >= 0, z.Or(cast, optional))
     visit = z.And(work, sugar, z.Not(z.And(y >= 2, cast)))
     lam = x == ks.index("LAMBDA_EXPR")
     finish = z.And(work, z.If(handler, z.And(y % 2 == 1, z.Or(z.Not(lam), valid)), name))
@@ -136,19 +140,9 @@ def synthesis():
     require("func CJC_ABORT(): Unit {}" in read("utils/src/CheckUtils.cj"), "release abort")
     post = z.If(abort, z.If(debug, 0, z.If(have, 1, 2)), 3)
     prove("release fallthrough finishes a stored type", post == 1, abort, z.Not(debug), have)
-    witness(
-        "isolated OptionalExpr fallback",
-        z.And(
-            work,
-            cast,
-            z.Not(name),
-            x == ks.index("OPTIONAL_EXPR"),
-            z.Not(debug),
-            z.Not(have),
-            post == 2,
-        ),
-        {"tag": x, "abortCall": abort, "storedType": have},
-    )
+    prove("isolated OptionalExpr finishes with invalid type", z.And(finish, z.Not(abort)),
+          work, optional)
+    reject("isolated OptionalExpr falls through", z.And(work, optional, z.Not(name), finish), tag=x)
 
 
 # Mode codes follow ASTMode.WireValue. -1 means None, -2 is the empty fold.
@@ -435,7 +429,7 @@ def assembly():
     family = If(
         arm,
         If(one(abi, [0, 1]), 1, -1),
-        If(Or(abi == 2, And(abi == 0, win)), 2, If(Or(abi == 3, And(abi == 0, Not(win))), 3, -1)),
+        If(arch != 0, -1, If(Or(abi == 2, And(abi == 0, win)), 2, If(Or(abi == 3, And(abi == 0, Not(win))), 3, -1))),
     )
     ptr = If(one(arch, [3, 4]), 32, 64)
     dialect = And(arch == 0, Not(att))
@@ -465,10 +459,14 @@ def assembly():
         Not(checkOut),
         And(ot, oval, oc, om, Or(Not(split), explicit, Not(incoming), Not(aliasOK), same)),
     )
+    supported = Or(arm, arch == 0)
+    prior_in, prior_out, lanes = z.BitVecs("prior_in prior_out lanes", 2)
+    conflict = And(explicit, Or(And(Or(inp, k == 1), prior_in & lanes != 0),
+                                And(out, prior_out & lanes != 0)))
     operand = If(
         k == 5,
         Or(Not(incoming), And(it, evaluated)),
-        If(k == 6, Or(Not(incoming), symOK), And(reg, inOK, outOK)),
+        If(k == 6, Or(Not(incoming), symOK), And(supported, reg, Not(conflict), inOK, outOK)),
     )
     options = And(known, Not(And(pure, memory)), Not(And(pure, nr)))
     errors = [
@@ -484,7 +482,7 @@ def assembly():
     for err in errors:
         valid = If(err, False, valid)
     result = If(valid, If(nr, 2, 1), 0)  # invalid Unit Nothing
-    dom = [k >= 0, k < 7, arch >= 0, arch <= 5, abi >= 0, abi <= 4]
+    dom = [k >= 0, k < 7, arch >= 0, arch <= 5, abi >= 0, abi <= 4, lanes != 0]
     prove("sticky rejection", valid == Not(Or(*errors)), *dom)
     prove("diagnostics cannot repair validity", result == 0, *dom, Not(diag), Or(*errors))
     prove("nothing has no outputs", Not(out), *dom, result == 2)
@@ -626,43 +624,21 @@ def assembly():
         outStored,
         Not(same),
     )
-    # Two valid explicit independent inputs with distinct values but the same register.
-    v, w, r = z.Ints("v w rax")
-    fixed = [
-        *dom,
-        valid,
-        arch == 0,
-        k == 0,
-        explicit,
-        incoming,
-        Not(outgoing),
-        mask == 0,
-        Not(abiPresent),
-    ]
-    prove("rax cannot hold both", Not(And(r == v, r == w)), v != w)
-    require(
-        "boundCanonicalRegs.add(regSpec.canonicalGroup)" in body["assembly"]
-        and "if (!boundCanonicalRegs.add" not in body["assembly"],
-        "duplicate check changed",
-    )
-    witness(
-        'two independent in("rax")',
-        And(*fixed, v == 1, w == 2),
-        {"first": v, "second": w, "result": result},
-    )
-    witness(
-        "WASM32 falls through to x86 register resolver",
-        And(
-            *dom,
-            valid,
-            arch == 4,
-            k == 0,
-            explicit,
-            incoming,
-            Not(outgoing),
-            mask == 0,
-            Not(abiPresent),
-            Not(arm),
-        ),
-        {"arch": arch, "ptr": ptr, "result": result},
-    )
+    asm = read("sema/src/TypeCheckExpr/InlineAsmExpr.cj")
+    require(all(fragment in asm for fragment in (
+        "if (arch == ArchType.X86_64) { return ResolveX86RegSpec(spec) }",
+        "if (arch != ArchType.X86_64) { return None }",
+        "used[group] = prior | mask", "return (prior & mask) == 0u8",
+        "(op.HasInput() || op.kind == AsmOperandKind.OUT)",
+        "!ReserveAsmRegister(inputRegs, group, op.regSpec)",
+        "op.HasOutput() && !ReserveAsmRegister(outputRegs, group, op.regSpec)",
+    )), "register resolution and alias checks")
+    prove("duplicate input rejected", result == 0, *dom, explicit, k == 0, prior_in == lanes)
+    prove("disjoint byte registers", Not(conflict), explicit, k == 0, lanes == 1, prior_in == 2)
+    prove("unsupported register architecture", result == 0, *dom, arch >= 3, k < 5)
+    otherwise_ok = And(*dom, k == 0, explicit, reg, incoming, inOK, unsafe,
+                       Not(broken), options, Not(abiPresent), templ)
+    reject("ignore duplicate input", And(otherwise_ok, arch == 0, prior_in == 3,
+                                        lanes == 3, Not(valid)), op=k, prior=prior_in)
+    reject("route WASM32 to x86", And(otherwise_ok, arch == 4, Not(conflict), Not(valid)),
+           arch=arch, ptr=ptr)

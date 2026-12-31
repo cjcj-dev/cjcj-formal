@@ -24,11 +24,11 @@ BUILD = Path("/root/cj_build")
 os.environ.setdefault("TMPDIR", tempfile.gettempdir())
 FORMAL = HERE.parents[1] if HERE.parent.name == "engines" else (HERE.parent if HERE.name == "scripts" else BUILD / "cjcj-formal")
 REPOS = {
-    "rt": ("cjcj-runtime", "wt_010_perf_rt_v10", "packages"),
-    "cjcj": ("cjcj", "wt_010_cjcj", "packages"),
-    "stdlib": ("cangjie-runtime", "wt_010_perf_stdlib", "stdlib/libs/std"),
-    "stdx": ("cangjie-stdx", "wt_010_perf_stdx", "src/stdx"),
-    "tools": ("cjcj-tools", "wt_010_fix_tools", "packages"),
+    "rt": ("cjcj-runtime", "wt_010_int_rt", "packages"),
+    "cjcj": ("cjcj", "wt_010_int_cjcj", "packages"),
+    "stdlib": ("cangjie-runtime", "wt_010_int_stdlib", "stdlib/libs/std"),
+    "stdx": ("cangjie-stdx", "wt_010_perf_stdx_v2", "src/stdx"),
+    "tools": ("cjcj-tools", "wt_010_int_tools", "packages"),
 }
 LEVELS = ("L0", "L1", "L2", "L3")
 CJ_DECISIONS = frozenset("if match case while for && || ??".split())

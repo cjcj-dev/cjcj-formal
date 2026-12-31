@@ -17,7 +17,7 @@ import time
 import bfs_formats as bfs
 
 HERE = Path(__file__).resolve().parent
-PIN = "653bf585dcad6b2ffefadc3166d8816c0b7ac142"
+PIN = "dcdb1b6ea822827579028bf3c037e45c2eef8064"
 DEFAULT = "/root/cj_build/wt_010_stdx"
 MODEL = "SpecStdxFormats"
 TOOLS = Path("/tmp/npt_tlc_dl")

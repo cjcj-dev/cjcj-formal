@@ -9,7 +9,7 @@
  * SC_CASE 4  CJ_JSON_FloatPrint with libc replaced by contract stubs (native: real libc, bit-exact round trips).
  *
  * NEGATIVE_CONTROL  case 0: a caller that forgets the names; case 3: `right` beyond the allocation.
- * FIND_CTX_LEAK     lets SSL_CTX_get_ciphers fail: ciphers.c returns without freeing the SSL_CTX.
+ * NEG_CTX_LEAK      drop the release on a failed cipher lookup.
  */
 #include "sc_common.h"
 #include <float.h>
@@ -184,16 +184,18 @@ SSL_CTX* DYN_SSL_CTX_new(const SSL_METHOD* method, DynMsg* dynMsg)
     g_ctxs++;
     return &g_ctx;
 }
+#ifdef NEG_CTX_LEAK
+static bool g_lookupFailed;
+#endif
 STACK_OF(SSL_CIPHER)* DYN_SSL_CTX_get_ciphers(const SSL_CTX* ctx, DynMsg* dynMsg)
 {
     VERIFY_ASSERT(ctx == &g_ctx && g_ctxs == 1);
-#ifdef FIND_CTX_LEAK
     if (unresolved(dynMsg, "SSL_CTX_get_ciphers")) {
+#ifdef NEG_CTX_LEAK
+        g_lookupFailed = true;
+#endif
         return NULL;
     }
-#else
-    (void)dynMsg;
-#endif
     return &g_stack;
 }
 int DYN_OPENSSL_sk_num(void* stack, DynMsg* dynMsg)
@@ -211,6 +213,11 @@ void DYN_SSL_CTX_free(SSL_CTX* ctx, DynMsg* dynMsg)
 {
     (void)dynMsg;
     VERIFY_ASSERT_MSG(ctx == &g_ctx && g_ctxs == 1, "SSL_CTX freed once");
+#ifdef NEG_CTX_LEAK
+    if (g_lookupFailed) {
+        return;
+    }
+#endif
     g_ctxs--;
 }
 const char* DYN_SSL_get_version(const SSL* ssl, DynMsg* dynMsg)
@@ -362,11 +369,15 @@ int main(void)
     unsigned max = nondet_uint();
     __CPROVER_assume(min <= INT_MAX && max <= INT_MAX);
     check_versions(min, max, nondet_bool());
-#elif SC_CASE == 3
+#elif SC_CASE == 3 || SC_CASE == 5
+    /* Keep the empty and shifted intervals independent of the full scan. */
     uint8_t* s = xalloc(SC_LEN);
+#if SC_CASE == 5
     check_read(s, SC_LEN, SC_LEN);
     check_read(s, SC_LEN > 1 ? 1 : 0, SC_LEN);
+#else
     check_read(s, 0, SC_LEN);
+#endif
     free(s);
 #else
     double num;

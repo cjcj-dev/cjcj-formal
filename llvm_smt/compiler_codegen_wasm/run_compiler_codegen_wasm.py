@@ -270,6 +270,13 @@ def proof2():
     kinds = sorted(set(re.findall(r"=> TypeKind\.TYPE_(\w+)", body(CW, "wireTypeKind"))))
 
     def scalar_ok(kind, load_name=None):
+        if kind == "FLOAT16":
+            # Half values have an f32 SSA carrier and a packed two-byte memory representation.
+            return (val(kind) == "WASM_F32" and size(kind) == "2u32"
+                    and (load_name or load(kind).split("(")[0]) == "f.i32Load16U"
+                    and re.search(r"f\.i32Load16U\(offset: offset\)\s+unpackHalf\(f\)", body(CW, "emitLoadScalar"))
+                    and re.search(r"f\.op\(0xBBu8\)\s+packHalf\(f\)\s+f\.i32Store16\(offset: offset\)",
+                                  body(CW, "emitStoreScalar")))
         ld = SPEC[ops[load_name or re.match(r"f\.(\w+)", load(kind)).group(1)][0]]
         st = SPEC[ops[re.match(r"f\.(\w+)", store(kind)).group(1)][0]]
         ty = re.match(r"WASM_(\w+)", val(kind)).group(1)
@@ -279,6 +286,7 @@ def proof2():
 
     bad = [k for k in kinds if not scalar_ok(k)]
     check(len(kinds) > 20 and not bad, "load, store, SSA type and storage size agree for all %d type kinds %s" % (len(kinds), bad or ""))
+    control(not scalar_ok("FLOAT16", "f.f32Load"), "four-byte load from a packed half")
     control(not scalar_ok("INT64", "i32Load"), "i32.load feeding an i64 SSA value")
     control(not scalar_ok("FLOAT64", "i64Load"), "i64.load feeding an f64 SSA value")
     control(not legal("i32Load", 0x28, 3), "i32.load with align=3 (8 > 4 bytes)")

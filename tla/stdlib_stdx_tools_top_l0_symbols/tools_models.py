@@ -147,8 +147,12 @@ def external_flow(c):
             And(Implies(emit,Not(Or(src,via,guard,init))),between(position,i,i+1),
                 Implies(Not(member),position>0)),('number receiver as free function',position==i+1))
     correct=If(between(position%100,11,13),4,lookup(position%10,[(1,1),(2,2),(3,3)],4))
-    require('{position}st' in c.s,'ordinal')
-    c.finding('ordinal suffix',And(emit,Not(member),i==1,correct!=1),index=i,position=position,expectedSuffix=correct)
+    ordinal = SRC[c.name].split('func argumentOrdinal(')[1].split('\n}')[0]
+    require('argumentOrdinal(position)' in c.s and '${position}st' in ordinal and
+            'lastTwo >= 11 && lastTwo <= 13' in ordinal, 'ordinal')
+    two=position%100
+    emitted=If(And(two>=11,two<=13),4,If(two%10==1,1,If(two%10==2,2,If(two%10==3,3,4))))
+    c.proof('ordinal suffix',And(emit,i>=0),emitted==correct,('always st',correct==1))
 
 @model
 def shadow(c):

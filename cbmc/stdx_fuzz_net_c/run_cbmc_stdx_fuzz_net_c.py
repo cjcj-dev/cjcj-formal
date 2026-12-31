@@ -62,12 +62,11 @@ SPECS = (
          negatives=(Control((0, 3, 5), r"AddressSanitizer: heap-buffer-overflow", r"CJ_fix_to_utf8.*pointer outside object bounds"),)),
     Spec("tls_ciphers_json", ("src/stdx/net/tls/native/ciphers.c", "src/stdx/net/tls/native/versions.c",
                               "src/stdx/encoding/json/stream/native/utils.c"),
-         jobs=(*((0, n, n + 3) for n in (-1, 0, 1, 2, 3)), (1, 0, 4), (2, 0, 4), *((3, n, n + 1) for n in range(1, 7)),
+         jobs=(*((0, n, n + 3) for n in (-1, 0, 1, 2, 3)), (1, 0, 4), (2, 0, 4), *((case, n, n + 1) for case in (3, 5) for n in range(1, 7)),
                *((4, n, 34) for n in (1, 8, 32))),
          negatives=(Control((0, 1, 5), r"VERIFY_ASSERT FAILED.*every suite and name released.*", r"every suite and name released"),
-                    Control((3, 2, 5), r"AddressSanitizer: heap-buffer-overflow", r"CJ_ReadString.*pointer outside object bounds")),
-         finds=(Control((0, 1, 5), r"VERIFY_ASSERT FAILED.*SSL_CTX released.*", r"SSL_CTX released", "FIND_CTX_LEAK",
-                        "ciphers.c:74-76: CJ_TLS_DYN_GetAllCipherSuites returns without SSL_CTX_free when SSL_CTX_get_ciphers gives NULL"),)),
+                    Control((3, 2, 5), r"AddressSanitizer: heap-buffer-overflow", r"CJ_ReadString.*pointer outside object bounds"),
+                    Control((0, 1, 5), r"VERIFY_ASSERT FAILED.*SSL_CTX released.*", r"SSL_CTX released", "NEG_CTX_LEAK"))),
 )
 
 

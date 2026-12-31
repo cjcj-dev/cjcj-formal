@@ -568,7 +568,7 @@ def check_asm(rt):
     for name in ("rt_stubs_x86_64.cj", "rt_stubs_aarch64.cj", "x86_64_win.cj"):
         text = (base / name).read_text(encoding="utf-8")
         body = re.search(
-            r"(?:^CJ_MCC_N2CStub:|^\s*(?:Func|A64Entry|Proc)\s+CJ_MCC_N2CStub\b)(.*?)(?:^\.L_n2c_range_end:|^\s*(?:EndFunc|A64End|EndProc)\b)",
+            r"(?:^CJ_MCC_N2CStub:|^\s*(?:AlignedFunc|Func|A64Entry|Proc)\s+CJ_MCC_N2CStub\b)(.*?)(?:^\.L_n2c_range_end:|^\s*(?:EndFunc|A64End|EndProc)\b)",
             text, re.M | re.S,
         )
         calls = re.findall(r"^\s*(?:callq|bl|A64Call)\s+MRT_(\w+)", body.group(1), re.M) if body else []

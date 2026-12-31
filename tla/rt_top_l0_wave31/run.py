@@ -19,6 +19,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from z3 import (
+    LShR,
+    Implies,
+    BoolVal,
     And,
     BitVec,
     BitVecVal,
@@ -48,7 +51,7 @@ from z3 import (
 HERE = Path(__file__).resolve().parent
 SOLVER_TIMEOUT_MS = 5000
 
-STAT = {"pos": 0, "neg": 0, "findings": 0}
+STAT = {"pos": 0, "neg": 0, "fixed": 0}
 FAILS: list[str] = []
 
 
@@ -104,10 +107,14 @@ def z3case(model_name: str, build, mutants: list[str], desc: str):
         )
 
 
-def repro(fid: str, cons, text: str):
-    r, m = solve(cons)
-    STAT["findings"] += 1
-    out(r == sat, f"{fid} witness: z3 {str(r).upper()} — {show_model(m)} — {text}")
+def regression(fid: str, build, text: str):
+    r, m = solve(build(True))
+    STAT["pos"] += 1
+    STAT["fixed"] += r == unsat
+    out(r == unsat, f"{fid}/fixed: z3 {str(r).upper()} — {text if r == unsat else show_model(m)}")
+    r, m = solve(build(False))
+    STAT["neg"] += 1
+    out(r == sat, f"{fid}/neg:before_fix: z3 {str(r).upper()} — {show_model(m)}")
 
 
 def bind_sources(src_root: Path):
@@ -144,6 +151,9 @@ def bind_sources(src_root: Path):
         for pat in a["patterns"]:
             if pat not in body:
                 out(False, f"source drift: {a['model']} lacks pattern {pat!r}")
+        for pat in a.get("absent", []):
+            if pat in body:
+                out(False, f"source drift: {a['model']} still has {pat!r}")
     for fl in spec.get("finding_lines", []):
         rel = fl["file"]
         if rel not in file_lines:
@@ -1046,13 +1056,15 @@ def m28_schedLiveSetCJCommandLineArgs():
         MAX_TOTAL = V(1 << 20)  # 1 MiB (page-aligned)
         n, strTotal = B("n"), B("strTotal")
         ptrTableBytes = (n * V(8)) if mut == "omit_nul_slot" else ((n + V(1)) * V(8))
-        rawTotal = ptrTableBytes + strTotal
+        HDR = V(16)  # SCHED_CMD_SLAB_HDR_BYTES
+        rawTotal = HDR + ptrTableBytes + strTotal
         allocBytes = (rawTotal & ~V(4095)) if mut == "round_down_page" else ((rawTotal + V(4095)) & ~V(4095))
         cap_ok = And(allocBytes != 0, ULE(allocBytes, MAX_TOTAL))
         proceeds = And(
             UGT(n, V(0)), ULE(n, MAX_ARGS),
             ULE(strTotal, MAX_TOTAL),
-            ULE(ptrTableBytes, MAX_TOTAL - strTotal),
+            ULE(HDR, MAX_TOTAL - strTotal),
+            ULE(ptrTableBytes, MAX_TOTAL - HDR - strTotal),
             cap_ok,
         )
         # Invariants:
@@ -1079,7 +1091,7 @@ def m29_cjw_finalizer_register():
     def build(mut):
         npend, nfin, capPend = B("npend", 32), B("nfin", 32), B("capPend", 32)
         isDup = Bool("isDup")
-        # Assume no 32-bit overflow (F8 separately proves overflow at >2^31)
+        # Bounded well below the 2^29 limit that F8 covers
         need = npend + nfin + BitVecVal(1, 32)
         newCapPend = capPend if mut == "no_pending_reserve" else If(UGT(need, capPend), need, capPend)
         newNfin = If(isDup, nfin, nfin + BitVecVal(1, 32))
@@ -1274,12 +1286,12 @@ def m36_netSockStrToNetType():
     def build(mut):
         TCP, UDP, DOMAIN, RAW, BUTT = V(0, 32), V(1, 32), V(2, 32), V(3, 32), V(4, 32)
         netStr = B("netStr")
-        b = [B(f"b{i}", 8) for i in range(6)]
-        is_tcp = And(b[0] == ord("t"), b[1] == ord("c"), b[2] == ord("p"))
-        is_udp = And(b[0] == ord("u"), b[1] == ord("d"), b[2] == ord("p"))
-        is_raw = And(b[0] == ord("r"), b[1] == ord("a"), b[2] == ord("w"))
+        b = [B(f"b{i}", 8) for i in range(7)]
+        is_tcp = And(b[0] == ord("t"), b[1] == ord("c"), b[2] == ord("p"), b[3] == 0)
+        is_udp = And(b[0] == ord("u"), b[1] == ord("d"), b[2] == ord("p"), b[3] == 0)
+        is_raw = And(b[0] == ord("r"), b[1] == ord("a"), b[2] == ord("w"), b[3] == 0)
         is_dom = And(b[0] == ord("d"), b[1] == ord("o"), b[2] == ord("m"),
-                     b[3] == ord("a"), b[4] == ord("i"), b[5] == ord("n"))
+                     b[3] == ord("a"), b[4] == ord("i"), b[5] == ord("n"), b[6] == 0)
         res = If(
             netStr == 0,
             TCP if mut == "null_returns_tcp" else BUTT,
@@ -1410,8 +1422,8 @@ def m40_darwinEpollCtlCompat():
 # =============================================================================
 
 
-def run_findings():
-    # F1: dmByPrefix shadows 13 of 20 operators behind dmIsPrimitive
+def run_regressions():
+    """F1-F10 are fixed at cjcj-runtime c9732ffd10: the new branch is UNSAT, the old one stays SAT."""
     PRIM_17 = list(b"nucbfdasilqhtjmrD")
     OPS = [
         b"ix", b"nt", b"ng", b"pw", b"ml", b"dv", b"rm", b"pl", b"ls", b"rs",
@@ -1420,138 +1432,123 @@ def run_findings():
     a, b = B("a", 8), B("b", 8)
     is_op = Or(*[And(a == op[0], b == op[1]) for op in OPS])
     is_prim = Or(*[a == p for p in PRIM_17])
-    repro(
-        "F1",
-        [is_op, is_prim],
-        "demangler.cj:966 dmByPrefix checks dmIsPrimitive before dmIsOperatorName (13/20 operators unreachable)",
-    )
 
-    # F2: dmNested drops 16 components when 17th component is L or X
-    i = B("i", 32)
-    flushed = B("flushed", 32)
-    remaining = B("remaining", 32)
-    repro(
-        "F2",
-        [
-            i == 17,
-            flushed == 0,  # 16 L/X components never trigger flush at line 739
-            remaining == URem(i - 1, 16) + 1,
-            flushed + remaining < i,
-        ],
-        "demangler.cj:687-706,754 17 L/X components overwrite slots[0] without flushing and emit only 1 component",
-    )
+    def f1(fixed):
+        as_op = is_op if fixed else And(Not(is_prim), is_op)
+        return [is_op, Not(as_op)]
 
-    # F3: rtApiLiveGetTaskRetWithTimeout deadline addition wraps under @OverflowWrapping
-    startNs, timeoutNs, deadline = B("startNs"), B("timeoutNs"), B("deadline")
-    repro(
-        "F3",
-        [
-            startNs == V(0x8000_0000_0000_0001),
-            timeoutNs == V(0x7FFF_FFFF_FFFF_FFFF),
-            deadline == startNs + timeoutNs,
-            UGE(startNs, deadline),  # nowNs == startNs >= deadline => immediate RT_E_TIMEOUT!
-        ],
-        "rt_live_api.cj:954 wrapping deadline = startNs + timeoutNs causes immediate spurious RT_E_TIMEOUT",
-    )
+    regression("F1", f1, "dmByPrefix tests the operator table before the primitive letters")
 
-    # F4: schedLiveSetCJCommandLineArgs unmaps active argv slab while lock-free reader holds pointer
+    def f2(fixed):
+        # State after n components: the flush runs at the head of each iteration.
+        n = B("n", 32)
+        flushed = UDiv(n - 1, V(16, 32)) * 16 if fixed else BitVecVal(0, 32)
+        remaining = URem(n - 1, V(16, 32)) + 1
+        return [UGE(n, 1), flushed + remaining != n]
+
+    regression("F2", f2, "dmNested emits every component, including L and X ones")
+
+    startNs, timeoutNs = B("startNs"), B("timeoutNs")
+
+    def f3(fixed):
+        total = startNs + timeoutNs
+        deadline = If(UGE(timeoutNs, ~startNs), V(0xFFFF_FFFF_FFFF_FFFF), total) if fixed else total
+        return [timeoutNs > 0, ULT(startNs, V(0xFFFF_FFFF_FFFF_FFFF)), UGE(startNs, deadline)]
+
+    regression("F3", f3, "a positive timeout never yields a deadline at or before the start")
+
+    # The retired list keeps an old slab mapped, so no unmap event exists after the swap.
     t_load, t_swap, t_unmap, t_deref = Ints("t_load t_swap t_unmap t_deref")
-    repro(
-        "F4",
-        [
-            t_load < t_swap,
-            t_swap < t_unmap,
-            t_unmap < t_deref,
-        ],
-        "sched_live.cj:6190,6204 lock-free reader loads oldAddr before vmemRelease unmaps slab prior to deref",
-    )
+    unmapped = Bool("unmapped")
 
-    # F5: netSockStrToNetType reads past NUL on 1-byte string AND accepts trailing garbage "tcp!"
-    b0, b1, b2, b3, strLen = B("b0", 8), B("b1", 8), B("b2", 8), B("b3", 8), B("strLen", 8)
-    oob_read = And(b0 == 0, strLen == 1, UGT(BitVecVal(2, 8), strLen - 1))
-    repro(
-        "F5a",
-        [oob_read],
-        "sock_core.cj:143-145 unconditionally reads bytes +1 and +2 past NUL of empty 1-byte C string",
-    )
-    repro(
-        "F5b",
-        [b0 == ord("t"), b1 == ord("c"), b2 == ord("p"), b3 == ord("!"), b3 != 0],
-        "sock_core.cj:147 accepts 'tcp!' as NET_TYPE_TCP due to missing NUL-terminator check",
-    )
+    def f4(fixed):
+        released_after_swap = False if fixed else True
+        return [
+            t_load < t_swap, t_swap < t_deref,
+            unmapped == And(released_after_swap, t_swap < t_unmap, t_unmap < t_deref),
+            unmapped,
+        ]
 
-    # F6: darwinEpollCtlCompat leaks EVFILT_READ on EVFILT_WRITE error AND accepts invalid op as ADD
+    regression("F4", f4, "a reader holding the previous argv slab never sees it unmapped")
+
+    s = [B(f"s{i}", 8) for i in range(7)]
+    words = (b"tcp", b"udp", b"raw", b"domain")
+
+    def f5a(fixed):
+        # Byte i is read only after every earlier byte matched the same non-NUL word prefix.
+        reads = [
+            (i, And(*[s[k] == w[k] for k in range(i)]) if fixed else BoolVal(i <= 2))
+            for w in words for i in range(1, len(w) + 1)
+        ]
+        return [Or(*[And(r, Or(*[s[k] == 0 for k in range(i)])) for i, r in reads])]
+
+    regression("F5a", f5a, "netSockStrToNetType never reads past the NUL")
+
+    def f5b(fixed):
+        hit = Or(*[And(*[s[k] == c for k, c in enumerate(w)], s[len(w)] == 0 if fixed else True) for w in words])
+        exact = Or(*[And(*[s[k] == c for k, c in enumerate(w)], s[len(w)] == 0) for w in words])
+        return [hit, Not(exact)]
+
+    regression("F5b", f5b, "only the exact NUL-terminated names are accepted")
+
     op = B("op", 32)
-    addReadOk, addWriteOk = Bools("addReadOk addWriteOk")
-    kqReadInstalled = addReadOk
-    retErr = Not(addWriteOk)
-    repro(
-        "F6a",
-        [addReadOk, Not(addWriteOk), kqReadInstalled, retErr],
-        "platform_darwin.cj:1635-1640 leaves EVFILT_READ registered when EVFILT_WRITE registration fails",
-    )
-    repro(
-        "F6b",
-        [op == 99, op != 1, op != 2, op != 3],
-        "platform_darwin.cj:1604-1644 unknown epoll op=99 falls through and executes as EPOLL_CTL_ADD",
-    )
+    readReq, readOk, writeOk = Bools("readReq readOk writeOk")
 
-    # F7: wasm typeSize CJW_KIND_VARRAY uses comp.align=8 instead of 4 for ref component (kind < 0)
-    compKind = B("compKind", 8)
-    compAlign, csize, n = B("compAlign", 32), B("csize", 32), B("n", 32)
-    # 3 iterations of total = alignUp(total, compAlign) + csize, then final alignUp(total, compAlign)
-    def aup(v, a):
-        return UDiv(v + a - 1, a) * a
+    def f6a(fixed):
+        # Assumes the rollback EV_DELETE succeeds: its result is ignored by the source.
+        installed = And(readReq, readOk)
+        failed = Not(writeOk)
+        left = And(installed, Not(And(failed, readReq))) if fixed else installed
+        return [op == 1, Implies(readReq, readOk), failed, left]
 
-    t1 = aup(BitVecVal(0, 32), compAlign) + csize
-    t2 = aup(t1, compAlign) + csize
-    t3 = aup(t2, compAlign) + csize
-    actual_sz = aup(t3, compAlign)
-    expected_sz = BitVecVal(3, 32) * csize
-    repro(
-        "F7",
-        [compKind == -128, compAlign == 8, csize == 4, n == 3, actual_sz != expected_sz],
-        "wasm_typeinfo.cj:196 VArray<Class(align=8),$3> computes size=24 instead of 12 (missing fk<0 => align=4)",
-    )
+    regression("F6a", f6a, "a failed EPOLL_CTL_ADD leaves no EVFILT_READ behind (if the delete succeeds)")
 
-    # F8: cjw_finalizer_register 32-bit doubling loop overflows cap to 0 -> infinite loop
-    cap0, cap1, cap2, need = B("cap0", 32), B("cap1", 32), B("cap2", 32), B("need", 32)
-    repro(
-        "F8",
-        [
-            cap0 == BitVecVal(0x4000_0000, 32),
-            need == BitVecVal(0x8000_0001, 32),
-            cap1 == cap0 * BitVecVal(2, 32),
-            ULT(cap1, need),
-            cap2 == cap1 * BitVecVal(2, 32),
-            cap2 == 0,
-            ULT(cap2, need),
-            cap2 * BitVecVal(2, 32) == cap2,
-        ],
-        "wasm_gc.cj:616 while (cap < need) { cap *= 2u32 } wraps cap to 0 and diverges for need > 2^31",
-    )
+    def f6b(fixed):
+        accepted = Or(op == 1, op == 2, op == 3) if fixed else BoolVal(True)
+        return [accepted, op != 1, op != 2, op != 3]
 
-    # F9: loaderIsTupleTypeOf passes interior pointer obj+off as baseObj to GC read barrier
-    obj, outerOff, innerOff = B("obj"), B("outerOff"), B("innerOff")
-    barrierBase = obj + outerOff
-    repro(
-        "F9",
-        [obj == V(0x10000), outerOff == V(16), innerOff == V(8), barrierBase != obj],
-        "type_info_manager.cj:2091,2103 nested tuple recursion passes interior pointer obj+off to LOADER_HOOK_OOP_LOAD",
-    )
+    regression("F6b", f6b, "unknown epoll operations are rejected")
 
-    # F10: zUpdateDynamicTenuring currSum << 2u64 wraps under @OverflowWrapping
+    kind = B("compKind", 8)
+    compAlign, n = B("compAlign", 32), B("n", 32)
+
+    def f7(fixed):
+        al = If(kind < 0, BitVecVal(4, 32), compAlign) if fixed else compAlign
+        up = lambda v: (v + al - 1) & ~(al - 1)
+        total = BitVecVal(0, 32)
+        for _ in range(3):
+            total = up(total) + 4
+        return [kind < 0, Or(compAlign == 4, compAlign == 8), up(total) != 12]
+
+    regression("F7", f7, "a VArray of three references is 12 bytes whatever the class alignment")
+
+    cap, need = B("cap", 32), B("need", 32)
+
+    def f8(fixed):
+        if fixed:
+            LIM = BitVecVal(0x2000_0000, 32)
+            nxt = If(UGT(cap, BitVecVal(0x1000_0000, 32)), LIM, cap * 2)
+            return [cap != 0, ULT(cap, need), ULE(need, LIM), Not(And(UGT(nxt, cap), ULE(nxt, LIM)))]
+        return [cap != 0, ULT(cap, need), Not(UGT(cap * 2, cap))]
+
+    regression("F8", f8, "the capacity loop strictly grows and stays within 2^29")
+
+    obj, outerOff = B("obj"), B("outerOff")
+
+    def f9(fixed):
+        base = obj if fixed else obj + outerOff
+        return [outerOff != 0, base != obj]
+
+    regression("F9", f9, "nested tuples pass the outer object to the read barrier")
+
     prevSum, currSum = B("prevSum"), B("currSum")
-    repro(
-        "F10",
-        [
-            prevSum == V(1),
-            currSum == V(0x4000_0000_0000_0000),
-            UGT(currSum, prevSum),
-            UGE(prevSum, currSum << V(2)),  # wraps to 0, spuriously triggering raw = logRes + 3!
-        ],
-        "z_relocate.cj:557 currSum << 2u64 wraps to 0 when currSum >= 2^62, falsely adding +3 to tenuring",
-    )
+
+    def f10(fixed):
+        taken = UGE(LShR(prevSum, 2), currSum) if fixed else UGE(prevSum, currSum << 2)
+        exact = UGE(ZeroExt(2, prevSum), ZeroExt(2, currSum) << 2)
+        return [taken, Not(exact)]
+
+    regression("F10", f10, "the 4x survivor test is exact for every UInt64 pair")
 
 
 ALL_MODELS = [
@@ -1617,11 +1614,11 @@ def main() -> int:
     if not FAILS:
         for fn in ALL_MODELS:
             fn()
-        run_findings()
+        run_regressions()
     elapsed = time.monotonic() - t0
     print(
         f"SUMMARY theorems={STAT['pos']} rejected_mutants={STAT['neg']} "
-        f"finding_witnesses={STAT['findings']} symbols={len(ALL_MODELS)} "
+        f"fixed_findings={STAT['fixed']} open=0 symbols={len(ALL_MODELS)} "
         f"failures={len(FAILS)} elapsed={elapsed:.3f}s"
     )
     return 1 if FAILS else 0

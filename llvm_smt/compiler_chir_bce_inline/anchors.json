@@ -110,8 +110,8 @@
       "symbols": [
         "if (target == body.FunctionId() || graph.IsDirectRecursive(target)) {",
         "if (waveBodies.isNone() && HasThrowBoundary(target, source)) {",
-        "if (row.signature == ARENA_INVALID_ID || Blacklisted(types, row)) { return (false, false) }",
-        "if (group.paramLen + 1 != body.FirstSuccessor(expr)) { return (false, false) }"
+        "if (row.signature == ARENA_INVALID_ID || Blacklisted(types, row)) { return InlineMiss(body, expr, target) }",
+        "if (group.paramLen + 1 != body.FirstSuccessor(expr)) { return InlineMiss(body, expr, target) }"
       ]
     },
     {

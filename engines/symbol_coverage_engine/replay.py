@@ -15,6 +15,7 @@ from symbol_coverage import BUILD, FORMAL, HERE, REPOS, digest, fingerprint, sou
 
 TMP = BUILD / ".tmp_work"
 ROOTS = {k: BUILD / wt for k, (_, wt, _) in REPOS.items()}
+ROOTS["llvm"] = Path(os.environ.get("LLVM_ROOT", BUILD / "wt_010_fix_w25_llvm"))
 
 
 def execute(task):
@@ -22,7 +23,7 @@ def execute(task):
     target = HERE / "runs" / label.replace("/", "__")
     if sys.argv[1:] and not re.search(sys.argv[1], label):
         return
-    with tempfile.TemporaryDirectory(dir=HERE) as td:
+    with tempfile.TemporaryDirectory() as td:
         env = dict(
             os.environ,
             TMPDIR=str(TMP),
@@ -69,10 +70,12 @@ def execute(task):
             STDX_ROOT=str(ROOTS["stdx"]),
             TOOLS_ROOT=str(ROOTS["tools"]),
             CJCJ_TOOLS_ROOT=str(ROOTS["tools"]),
+            LLVM_ROOT=str(ROOTS["llvm"]),
+            CJ_LLVM_SRC=str(ROOTS["llvm"]),
         )
         try:
             p = subprocess.run(
-                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=155, env=env
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900 if label.startswith("cbmc") else 155, env=env
             )
             rc = p.returncode
             log = p.stdout

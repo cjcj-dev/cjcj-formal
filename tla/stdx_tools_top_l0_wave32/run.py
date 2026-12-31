@@ -736,8 +736,12 @@ def tools_types():
     args = re.search(r"scanTypeForAnonymousInterface\(([^)]*)\)", array_arm)[1]
     forwarded = "genericParameters: genericParameters" in args
     nested_params = Int("nested_params")
-    finding("T17", "array loses owner type parameter", ga, Not(gb),
-            nested_params == generate(forwarded)[0], nested_params != generate(True)[0])
+    if not forwarded:
+        raise ValueError("T17 array arm must forward the owner type parameters")
+    solve("T17 array keeps owner type parameters", unsat,
+          nested_params == generate(forwarded)[0], nested_params != generate(True)[0])
+    solve("T17 array without forwarding", sat, ga, Not(gb),
+          nested_params == generate(False)[0], nested_params != generate(True)[0])
 
     # T24: three characters at end of value. accept backs up only the
     # mismatched rune. A successful 'n' followed by failed 'f' leaves one rune.

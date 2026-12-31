@@ -1,42 +1,150 @@
 {
   "suite": "tla/io_uring_net",
   "anchors": [
-    {"model": "IoUringSubmission", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/iouring_ring.cj",
-     "symbols": ["ringEnqueue", "ringLoad", "ringStore", "ioUringSubmit", "ioUringSubmitAndWait",
-                 "ioUringPrepCancel", "ioUringPrepRecvMultishot", "sqHead", "sqTail", "cqHead", "cqTail"]},
-    {"model": "IoUringSubmission", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/iouring_worker.cj",
-     "symbols": ["socketCompletion", "checkCancellations", "drainWorker", "pumpWorkerRing", "startStream",
-                 "armStreamWithUd", "rescanOwner", "popStream", "streamWait", "streamCompletion", "retireStreams",
-                 "wakeStream", "flushWithSend", "signalRingClose", "g_ioCloseEpoch", "OP_REFS", "OP_REASON",
-                 "IO_RESCAN", "IO_NEXT_DEADLINE", "ST_ARMED", "ST_CANCEL"]},
-    {"model": "IoUringSubmission", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/schdfd.cj",
-     "symbols": ["closeEntry", "schdfdPin", "schdfdDrained", "schdfdDropRef", "netSchdfdDeregister"]},
-    {"model": "IoUringSubmission", "repo": "cjcj-runtime",
-     "file": "packages/rt_sched/standalone.cj",
-     "symbols": ["workerIO", "schedInstallWorkerIO", "WORKER_IO_POLL", "WORKER_IO_IDLE"]},
-    {"model": "WindowsIocpClose", "repo": "cjcj-runtime",
-     "file": "packages/rt_sched/netpoll_windows.cj",
-     "symbols": ["schedWinAwait", "pollOwned", "schedWinOverlapped", "winCancelIo", "winSetCompletionModes",
-                 "WIN_SKIP_SUCCESS", "PD_COOKIE"]},
-    {"model": "WindowsIocpClose", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/schdfd_windows.cj",
-     "symbols": ["winSchdfdRegister", "winSchdfdDeregister", "winSchdfdLock", "winSchdfdUnlock"]},
-    {"model": "WindowsIocpClose", "repo": "cjcj-runtime",
-     "file": "packages/rt_sched/netpoll_live.cj",
-     "symbols": ["pollUnblock", "pinSocketEvent", "schedSocketPollAdd", "schedSocketPollCancel",
-                 "schedTrampPollWaitPark", "schedLiveSchdpollDel", "PD_NOWAIT", "PD_READY", "PD_WAIT"]},
-    {"model": "WindowsIocpClose", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/schdfd.cj",
-     "symbols": ["winBegin", "winComplete", "netSchdfdDeregister", "closeEntry", "schdfdWake",
-                 "registerEntry", "netTrampReadTimeout", "schdfdDrained"]},
-    {"model": "WindowsIocpClose", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/net_pal.cj",
-     "symbols": ["winTransfer", "winAccept", "winConnect", "netPalClose", "closesocket"]},
-    {"model": "WindowsIocpClose", "repo": "cjcj-runtime",
-     "file": "packages/rt_net/src/sock_core.cj",
-     "symbols": ["netSockClose"]}
+    {
+      "model": "IoUringSubmission",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "symbols": [
+        "ringEnqueue",
+        "ringLoad",
+        "ringStore",
+        "ioUringSubmit",
+        "ioUringSubmitAndWait",
+        "ioUringPrepCancel",
+        "ioUringPrepRecvMultishot",
+        "sqHead",
+        "sqTail",
+        "cqHead",
+        "cqTail"
+      ]
+    },
+    {
+      "model": "IoUringSubmission",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_worker.cj",
+      "symbols": [
+        "socketCompletion",
+        "checkCancellations",
+        "drainWorker",
+        "pumpWorkerRing",
+        "startStream",
+        "armStreamWithUd",
+        "rescanOwner",
+        "popStream",
+        "streamWait",
+        "streamCompletion",
+        "retireStreams",
+        "wakeStream",
+        "flushWithSend",
+        "signalRingCloseForFd",
+        "g_ioCloseEpoch",
+        "OP_REFS",
+        "OP_REASON",
+        "IO_RESCAN",
+        "IO_NEXT_DEADLINE",
+        "ST_ARMED",
+        "ST_CANCEL"
+      ]
+    },
+    {
+      "model": "IoUringSubmission",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/schdfd.cj",
+      "symbols": [
+        "closeEntry",
+        "schdfdPin",
+        "schdfdDrained",
+        "schdfdDropRef",
+        "netSchdfdDeregister"
+      ]
+    },
+    {
+      "model": "IoUringSubmission",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/standalone.cj",
+      "symbols": [
+        "workerIO",
+        "schedInstallWorkerIO",
+        "WORKER_IO_POLL",
+        "WORKER_IO_IDLE"
+      ]
+    },
+    {
+      "model": "WindowsIocpClose",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/netpoll_windows.cj",
+      "symbols": [
+        "schedWinAwait",
+        "pollOwned",
+        "schedWinOverlapped",
+        "winCancelIo",
+        "winSetCompletionModes",
+        "WIN_SKIP_SUCCESS",
+        "PD_COOKIE"
+      ]
+    },
+    {
+      "model": "WindowsIocpClose",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/schdfd_windows.cj",
+      "symbols": [
+        "winSchdfdRegister",
+        "winSchdfdDeregister",
+        "winSchdfdLock",
+        "winSchdfdUnlock"
+      ]
+    },
+    {
+      "model": "WindowsIocpClose",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/netpoll_live.cj",
+      "symbols": [
+        "pollUnblock",
+        "pinSocketEvent",
+        "schedSocketPollAdd",
+        "schedSocketPollCancel",
+        "schedTrampPollWaitPark",
+        "schedLiveSchdpollDel",
+        "PD_NOWAIT",
+        "PD_READY",
+        "PD_WAIT"
+      ]
+    },
+    {
+      "model": "WindowsIocpClose",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/schdfd.cj",
+      "symbols": [
+        "winBegin",
+        "winComplete",
+        "netSchdfdDeregister",
+        "closeEntry",
+        "schdfdWake",
+        "registerEntry",
+        "netTrampReadTimeout",
+        "schdfdDrained"
+      ]
+    },
+    {
+      "model": "WindowsIocpClose",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/net_pal.cj",
+      "symbols": [
+        "winTransfer",
+        "winAccept",
+        "winConnect",
+        "netPalClose",
+        "closesocket"
+      ]
+    },
+    {
+      "model": "WindowsIocpClose",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        "netSockClose"
+      ]
+    }
   ]
 }

@@ -15,10 +15,10 @@ def repro(fid, cons, text):
 
 def findings():
     byte, tag = B("byte", 8), B("returned", 32)
-    repro("F1", [byte == 0x80, tag == SignExt(24, byte), tag != ZeroExt(24, byte), tag < 0],
-          "reflect_runtime.cj:508 returns a negative tag for tag byte 128")
-    r, _ = solve([byte & 0x80 != 0, Not(SignExt(24, byte) < 0)])
-    out(r == unsat, "F1 generalization: z3 %s — every tag byte 128..255 decodes negative" % str(r).upper())
+    r, _ = solve([tag == ZeroExt(24, byte), Or(tag < 0, tag > 255, Extract(7, 0, tag) != byte)])
+    out(r == unsat, "F1 fixed: z3 %s  reflect_runtime.cj:508 zero-extends every tag byte" % str(r).upper())
+    r, _ = solve([byte == 0x80, tag == SignExt(24, byte), tag < 0])
+    out(r == sat, "F1 before-fix control: z3 %s  sign extension turned tag byte 128 negative" % str(r).upper())
     ds, ss, st, sib = B("dstSize"), B("srcSize"), B("structCopied"), B("siblingCopied")
     repro("F2", [ds == 16, ss == 24, st == If(UGT(ss, ds), V(0), ss), sib == If(ULT(ss, ds), ss, ds), st != sib],
           "z_mcc_barriers.cj:1129 copies nothing where the raw and reference paths clamp")

@@ -557,7 +557,8 @@ def check_facts(src):
         "RearmOnCatch (begin)": "ehReArmStackGuard(" in src.func(EH + "eh_api.cj", "ehMccPostThrowException"),
         "RearmOnCatch (end)": "ehReArmStackGuard(" in src.func(EH + "exception_state.cj", "ehEndCatch"),
         "SemFirst = FALSE": ordered(src.func(SCHED + "signal_live.cj", "notifyPendingSignal"),
-                                    "g_sigPending", "memAddU32", "g_sigSemWord", "memAddU32", "signalWake"),
+                                    "g_sigPending", "atomicSaturatingIncrementU32", "g_sigSemWord", "atomicSaturatingIncrementU32",
+                                    "signalWake"),
         "ClearOnCatch": ordered(src.func(EH + "eh_api.cj", "ehMccPostThrowException"),
                                 "let exRef", "ehClearWrapper(wrapper)", "return exRef"),
         "CheckMonotone": "next <= fa" in prep,
@@ -582,6 +583,16 @@ def find_f2(src):
     return ("ehReArmStackGuard(tls)" in src.func(API + "rt_carrier.cj", "rtSafepoint")
             and "INIT_RETURN" not in src.func(EH + "eh_api.cj", "ehReArmStackGuard")
             and "asmCallFn3WithTls(raiser" in src.func(EH + "eh_api.cj", "ehImplicitObject"))
+
+
+def f2_repaired(src):
+    """The re-arm returns before its write while an implicit exception is being
+    constructed, and the raiser runs inside the INIT_RETURN window."""
+    return (ordered(src.func(EH + "eh_api.cj", "ehReArmStackGuard"),
+                    "EH_SLOT_OFF_INIT_RETURN", "return", "rawWriteU64(tls + EH_TLD_PROTECT_ADDR, savedGuard)")
+            and ordered(src.func(EH + "eh_api.cj", "ehImplicitObject"),
+                        "EH_SLOT_OFF_INIT_RETURN, boundary", "asmCallFn3WithTls(raiser",
+                        "EH_SLOT_OFF_INIT_RETURN, prevInit"))
 
 
 def find_f3(src):
@@ -639,9 +650,14 @@ def main():
         find(src, "F1 preempt request goes to the worker TLD (standalone M:N)", find_f1,
              S(PublishToTask=False), "PreemptNotLost",
              "rt_sched/sched_live.cj schedTrampThreadEntry + rt_sched/standalone.cj dispatchSlot; ")
-        find(src, "F2 poll re-arms the guard inside the StackOverflowError raiser", find_f2,
-             S(RearmInConstruct=True), "ConstructUnguarded",
-             "rt_eh/src/eh_api.cj ehReArmStackGuard via rt_api/src/rt_carrier.cj rtSafepoint; ")
+        if src is not None and f2_repaired(src):
+            clean = "ConstructUnguarded" not in explore(S(), ["ConstructUnguarded"], True)[1]
+            report("PASS" if clean else "FAIL", "F2 repaired: no re-arm inside the StackOverflowError raiser",
+                   "ehReArmStackGuard returns while INIT_RETURN is set")
+        else:
+            find(src, "F2 poll re-arms the guard inside the StackOverflowError raiser", find_f2,
+                 S(RearmInConstruct=True), "ConstructUnguarded",
+                 "rt_eh/src/eh_api.cj ehReArmStackGuard via rt_api/src/rt_carrier.cj rtSafepoint; ")
         find(src, "F3 ehWalk follows a corrupt frame chain (hardening)", find_f3,
              E(CheckMonotone=False), "CursorMonotone",
              "rt_eh/src/exception_throw.cj ehWalk; ")

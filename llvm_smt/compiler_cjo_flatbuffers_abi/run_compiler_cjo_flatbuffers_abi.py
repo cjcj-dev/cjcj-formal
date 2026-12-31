@@ -41,9 +41,9 @@ CITES = {
     "B3": [(M + "CjoDeclWriter.cj", 1191, "targets & 0xff80u16"), (M + "CjoDeclLoader.cj", 1058, "(UInt16(anno2) << 7) | UInt16(anno1)")],
     "B4": [(M + "CjoTypeWriter.cj", 295, "words[wordIndex] | (1u64 << bitIndex)"),
            (M + "CjoPackageIndex.cj", 55, "UInt64(AttributeIndex(attr) % 64)")],
-    "B7": [(M + "CjoTypeWriter.cj", 472, "AppendU32(out, UInt32(Int32(value)))")],
+    "B7": [(M + "CjoTypeWriter.cj", 471, "AppendU32(out, UInt32(Int32(value)))")],
     "C1": [(M + "CjoTypeWriter.cj", 203, "values[index].String() <= valueText")],
-    "C2": [(M + "CjoWriter.cj", 427, "sort(pending, by:")],
+    "C2": [(M + "CjoWriter.cj", 431, "sort(pending, by:")],
 }
 
 # (id, kind, summary, citations)
@@ -82,8 +82,8 @@ FINDS = [
     (7, "latent, no differing output observed",
      "Declaration and implicit-import order follow HashSet iteration. Newer stdlib trees on this machine iterate in "
      "hash-slot order and Node hashes its process-wide objectId, so output order can depend on earlier allocations.",
-     [(M + "CjoWriter.cj", 346, "for (dependentFileNode in dependentFiles)"),
-      (M + "CjoWriter.cj", 383, "for (implicitAddedPkgName in importedDeclPkgNames)"),
+     [(M + "CjoWriter.cj", 350, "for (dependentFileNode in dependentFiles)"),
+      (M + "CjoWriter.cj", 387, "for (implicitAddedPkgName in importedDeclPkgNames)"),
       ("packages/ast/src/Node.cj", 251, "return objectId.hashCode()")]),
     (8, "latent",
      "Upper bounds with equal String() keep their input order, so the order is canonical only for distinct strings.",
@@ -91,7 +91,7 @@ FINDS = [
     (9, "latent",
      "Export writes withImplicitExport = false into the AST and never restores it, so exporting the same Package "
      "again with different needs can keep a stale false.",
-     [(M + "CjoWriter.cj", 377, "importSpec.withImplicitExport = false")]),
+     [(M + "CjoWriter.cj", 381, "importSpec.withImplicitExport = false")]),
 ]
 
 

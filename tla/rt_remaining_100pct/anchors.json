@@ -48,7 +48,7 @@
       "machines": [
         "Priority"
       ],
-      "sha256": "f4e103a645d6cc25a31caad5d808398a0a7ccd751fc52b578266c2a6a03bdfe1",
+      "sha256": "8141afcc24d15aacd1ad2e4fd1db56b87bf3e6e96b359b9ee8ec8dc596b35505",
       "tla": "Pending.tla"
     },
     {
@@ -123,7 +123,7 @@
       "machines": [
         "Name"
       ],
-      "sha256": "f65e71bf93d8fb380f364daecdf8d2cdc1e984c0fd5d0d55a696c181f381fed3"
+      "sha256": "eb76b7aa0133c57dedfcc4f01236b04d112799a7551e83b0319dc42e0b86ec19"
     },
     {
       "repo": "cjcj-runtime",
@@ -201,7 +201,7 @@
         "Package",
         "WaitGraph"
       ],
-      "sha256": "896b7ee6df0bdf05344235dd4b394d80f0b9ada3b5ce3011eb4bf084bad6e420",
+      "sha256": "7096084a9cc947de75db054116a660707e9f27bb6f4b7192ff5b934843299857",
       "tla": "Coordinator.tla"
     },
     {
@@ -233,7 +233,7 @@
         "Parameters",
         "Borrow"
       ],
-      "sha256": "b15920f3b2fd353106eb08988e1551b3e0035a3e253bf3c730d5624f73970455"
+      "sha256": "e62e82013e1dda500ae69a357215b3bf57df127662a8fbbd4728fcec176f10a1"
     },
     {
       "repo": "cjcj-runtime",
@@ -253,7 +253,7 @@
       "machines": [
         "NativeLayout"
       ],
-      "sha256": "39811894284f5ca1994d1289f72a29d5304fa73c0438714a68590acbedb2485f"
+      "sha256": "1a59ad794a21d9de5499899615d82e1677c6832d38b93d8b84e1ce3715b3eb0f"
     },
     {
       "repo": "cjcj-runtime",
@@ -295,7 +295,7 @@
         "sysIoUringEnter"
       ],
       "machines": [],
-      "sha256": "79be0eb7f4016070a2506234331df0ecce654bf2bed0a3fd328b0a02ed912a0a"
+      "sha256": "555176ebafbd746e76d3b99ea6dd1a21e7cf14a6e92d8e396c5bd1c83c074960"
     },
     {
       "repo": "cjcj-runtime",
@@ -341,7 +341,7 @@
       "machines": [
         "WasmIntern"
       ],
-      "sha256": "9c17a875308066475a6e127673b1482e08fc40e5596ad759a34ce5895c9568b6"
+      "sha256": "44de75a39ab5b7a4a1a9cc1b04c7fc1602238a338c6d62277be57dff4829a6cb"
     },
     {
       "repo": "cjcj-runtime",
@@ -371,6 +371,42 @@
         "SlotIter"
       ],
       "sha256": "f6c340af7678cae78c737f7561e8acdc48e5acf36eb25881730050835aea62d9"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "model": "sharding",
+      "symbols": [
+        "ioUringShardGroupCreate",
+        "ioUringShardPtr",
+        "ioUringShardForProcessor",
+        "ioUringShardArmAccept",
+        "ioUringShardInitOnThread",
+        "ioUringShardOnAcceptCqe",
+        "ioUringShardNoteConnClosed"
+      ],
+      "machines": [
+        "ShardAccept"
+      ],
+      "sha256": "b4938ff478cd9df72aadcc50cbcb0c6840a257fd832ffb9fa32bd28936a95033"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "model": "lockdep",
+      "symbols": [
+        "syncLockdepSetMode",
+        "lockdepGetOrAllocNode",
+        "lockdepFindThreadSlot",
+        "lockdepStackPush",
+        "lockdepAdjAdd",
+        "lockdepFindReachableHeld",
+        "lockdepCheckLocked"
+      ],
+      "machines": [
+        "LockOrder"
+      ],
+      "sha256": "a4002714edfd906d90f91381df947b4d523ef0f294b2377a723a4c25b07a0d33"
     }
   ]
 }

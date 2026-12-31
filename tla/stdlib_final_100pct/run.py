@@ -331,7 +331,7 @@ def failures():
                 )
     guard("core/exception", "arraySize(pcArray) / 3", "i * 3 + 2", "clone(0..eleSize)")
     guard(
-        "core/stack_overflow_error", "size % 3 == 1", "arrayGet(pcArray, size - 1)", "traceElementArray[0]"
+        "core/stack_overflow_error", "size % 3 == 1", "arrayGet(pcArray, size - 1)", "for (i in 0..traceElementArray.size)", "if (i == 0)"
     )
     for field in ("declaringClass", "methodName", "fileName", "lineNumber"):
         guard("core/stack_trace_element", f"this.{field} == other.{field}")
@@ -660,10 +660,7 @@ def wrappers():
         .split("public func digest")
     )
     orders = [re.findall(r"algorithm(?:Mutable)?\.(reset|finish|write)\(", b) for b in (stream, array)]
-    witness(
-        "stream retains prior writes while array resets",
-        orders == [["write", "finish", "reset"], ["reset", "write", "finish", "reset"]],
-    )
+    check(orders == [["reset", "write", "finish", "reset"]] * 2, "digest helpers reset before and after use")
 
 
 @model("""
@@ -870,12 +867,12 @@ def tokens():
     token = source["ast/token"]
     overloads = re.findall(r"func addPosition\([^\n]+\{\s*(.*?)\n    }", token, re.S)
     default = int(re.search(r"delimiterNum: UInt16 = (\d+)", token)[1])
-    witness(
-        "addPosition loses raw delimiter 4",
+    check(
         len(overloads) == 3
-        and all("return Token(" in t and "delimiterNum" not in t for t in overloads)
         and default == 1
-        and "tk.delimiterNum = token.delimiterNum" in token,
+        and "token.delimiterNum = delimiterNum" in overloads[0]
+        and all(t.startswith("return addPosition(position.") for t in overloads[1:]),
+        "addPosition keeps the raw delimiter count",
     )
     for bits in (8, 16, 32, 64):
         body = source["ast/totokens"].split(f"extend Int{bits} <:")[1].split("\n}")[0]
@@ -965,10 +962,7 @@ def parsers():
         missing = set(tags) - set(table)
         check(missing == ({"this_param", "macro_expand_param"} if kind == "Decl" else set()), missing)
         if kind == "Expr":
-            witness(
-                "generic dispatcher routes two unsupported interpolation tags",
-                extra == {"interpolation_expr", "str_interpolation_expr"},
-            )
+            check(not extra, extra)
         else:
             check(not extra, extra)
     guard(
@@ -1086,15 +1080,15 @@ def messages():
     for child, field in zip(("Include", "Exclude", "Order"), ("includedId", "excludedId", "members")):
         name = "Derive" + child
         k = "deriving/" + name
-        guard("deriving/Derive", "getChildMessages(" + name + "Name)")
+        guard("deriving/Derive", "getChildMessages(" + name + "Data.Key)")
         guard(k, "assertParentContext(DeriveName)", "insideParentContext(" + name + "Name)")
         s = source[k]
         key = re.search(r'const (\w+) = "' + field + r'"', s)[1]
         guard(k, "setItem(" + key, "msg.hasItem(" + key + ")", "msg.getTokens(" + key + ")")
         keys.append(re.search(r"prop Key: String \{\s*get\(\) \{ (\w+)", s)[1])
     witness(
-        "Exclude.Key aliases Include.Key",
-        keys == ["DeriveIncludeName", "DeriveIncludeName", "DeriveOrderName"],
+        "distinct derive message keys",
+        keys == ["DeriveIncludeName", "DeriveExcludeName", "DeriveOrderName"],
     )
 
     # Both one-token and many-token diagnostics route through log with the same label.
@@ -1243,7 +1237,7 @@ def selection():
         "includedSet.contains(it.identifier)",
         "!excludedSet.contains(it.identifier)",
     )
-    guard("deriving/impl/enumSettings", "namedAttributesMap[id]", "includedProperties |> map")
+    guard("deriving/impl/enumSettings", "applyFieldsOrder(byName, inputOptions.ordering", "attributes |> associateBy")
     guard("deriving/impl/diagnostics", "!visited.add(name)", "!inputOptions.ordering.contains(f)")
     cls, op, abstract, sealed = z.Bools("class open abstract sealed")
     final = z.Not(z.And(cls, z.Or(op, abstract, sealed)))
@@ -1274,18 +1268,11 @@ def selection():
                 and (dup or len(head + tail) == len(allowed)),
                 order,
             )
-            if set(order) <= set(allowed):
-                lookup = {x: x for x in allowed}
-                enum = tuple(lookup[x] for x in order) if order else allowed
-                check(enum == (order or allowed), order)
-    # Enum missing-name diagnostic sees a field set already projected onto the supplied order.
-    props = {"p", "q"}
-    order = ["p"]
-    projected = {x: x for x in props}
-    fields = {projected[x] for x in order}
-    witness(
-        "enum partial order hides omitted property", props - set(order) == {"q"} and not fields - set(order)
-    )
+            # The enum path now shares applyFieldsOrder with class-like declarations.
+            check(set(tail) == set(allowed) - set(order), order)
+    witness("enum partial order retains omitted property for diagnostics",
+            "ordered.add(all: missing)" in source["deriving/impl/classLikeSettings"]
+            and "!inputOptions.ordering.contains(f)" in source["deriving/impl/diagnostics"])
 
 
 @model("""
@@ -1356,7 +1343,7 @@ def derivations():
         "deriving/api/registry",
         "all.addIfAbsent(name, candidate)",
         "registrations[name]",
-        "all.values().iterator()",
+        "all.keys().iterator()", "it.simpleName.value == simpleName",
     )
     guard(
         "deriving/impl/derive",
@@ -1429,11 +1416,10 @@ def derivations():
             lambda s: s[1] <= s[0] <= wanted and init <= s[0] and (bool(s[1]) or s[0] == wanted),
             lambda s: not s[1],
         )
-    # Two names held by the same registration occur twice when enumerating map values.
     supported = ("demo.A", "demo.B")
-    values = dict.fromkeys(supported, supported).values()
-    candidates = [q for reg in values for q in reg if q.endswith(".A")]
-    witness("one registration can duplicate a simple-name candidate", candidates == ["demo.A", "demo.A"])
+    registry = dict.fromkeys(supported, supported)
+    candidates = [q for q in registry if q.endswith(".A")]
+    witness("simple-name candidates are unique per key", candidates == ["demo.A"])
     guard(prefix + "equatable", "quote($left == $right)", "ifEmpty: quote(true)")
     guard(
         prefix + "comparable",

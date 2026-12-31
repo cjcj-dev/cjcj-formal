@@ -1,7 +1,7 @@
 {
   "suite": "sema_remaining_100pct",
   "repo": "cjcj",
-  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "revision": "cc2b1bf7f3eb36b9f63b58c9e07cec346a24d99d",
   "baseline": {
     "formal_revision": "98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee",
     "prior_paths": [
@@ -177,7 +177,7 @@
         804,
         811
       ],
-      "sha256": "a8258bf7c01b993015536650e287a3190adf8e2b567f3316c18ce9f8eed27322",
+      "sha256": "f3a60fab4f0aa5d11140b7d62433347f2c4fe71383f7362ddba6fda470c551f6",
       "new": false
     },
     {
@@ -260,7 +260,7 @@
         194,
         250
       ],
-      "sha256": "1aece1d9d80945106f122ae22ece6072c7af1bcd7b53be73f30c40b064900b12",
+      "sha256": "34ddccb1a2f9c7c0373e75cbf94274aa5596a16f37fc90da6fc04e5bd62d5b04",
       "new": false
     },
     {
@@ -364,7 +364,7 @@
       "lines": [
         189
       ],
-      "sha256": "bf9e7cadb11f65ca2bf1276077fd118e0d940fc7de599a4e4183bd68432bf2d5",
+      "sha256": "ef2ceeca5b7ff8fa3e762a676636798ce4a1f15b580fbcd5aac4b8861ead3546",
       "new": true
     },
     {
@@ -372,8 +372,8 @@
       "model": "inference",
       "file": "packages/sema/src/TypeCheckExpr/LitConstExpr.cj",
       "symbols": [
-        "GetInnerNumericType",
-        "IsFloatLiteralBoxable",
+        "InvalidLitConstExpr",
+        "IsSameOrBoxable",
         "DefaultIntegerKind",
         "DefaultFloatKind",
         "ChkLitConstExprOfTypeInteger",
@@ -381,15 +381,15 @@
         "ChkLitConstExpr"
       ],
       "lines": [
+        9,
         15,
-        35,
-        47,
-        51,
-        87,
-        125,
-        323
+        25,
+        29,
+        65,
+        100,
+        297
       ],
-      "sha256": "662abad6cf6c68fb4b1ddf1d187beb693957a1faebce0829f6d5fda4f5790b77",
+      "sha256": "e28b8481b13158443351b3970b128a5d82e9503c77fe9771f6c5e3262b9510a6",
       "new": false
     },
     {
@@ -445,7 +445,7 @@
       "lines": [
         66
       ],
-      "sha256": "763e1a6d7b3ae8f8edf03f8343320ce5bea25c613891f0e92dc230b0c2bbc35c",
+      "sha256": "d143083cca0acf32230bf7b21da54b549f1f872c556c5d608744bc51857215d6",
       "new": false
     },
     {
@@ -457,10 +457,10 @@
         "SignExtendAsmBits"
       ],
       "lines": [
-        297,
-        304
+        317,
+        324
       ],
-      "sha256": "2f3db6c1730f29d0d5d70ba792c1fbe2af11a94d2fc4ecb39660d84bc6af5f53",
+      "sha256": "ef85763bca656c403398431345d7aa9b0e59632e633b3cbee3254992d65689f6",
       "new": true
     },
     {
@@ -471,9 +471,9 @@
         "Check"
       ],
       "lines": [
-        568
+        572
       ],
-      "sha256": "1922d5c43c8c959dca8e69a3891499c388e651bb288bf168c7bd641a0ed088c7",
+      "sha256": "61bba6ef12e7e581fda217b591b88380f27eff7b6ab4d091fedceaae7460134f",
       "new": false
     },
     {
@@ -488,7 +488,7 @@
         320,
         368
       ],
-      "sha256": "5c8376361c8e77790b6d63d84670668fb08511144e10d8ee07d6df5f05c5ce67",
+      "sha256": "eaad9d9b452362f6e671699e614bc3a4d20aa3931a84785f87985ef8f18780e9",
       "new": false
     },
     {

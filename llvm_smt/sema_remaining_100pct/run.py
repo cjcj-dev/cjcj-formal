@@ -488,23 +488,15 @@ def assignment():
 
 
 def inference():
-    # Bind the discrepancy model to both literal dispatch paths, including
-    # their position before the common range check.
-    for start, end, primitive, boxed in [
-        (87, 124, "Integer", "typeManager.IsLitBoxableType"),
-        (125, 158, "Floating", "IsFloatLiteralBoxable"),
-    ]:
+    # Both paths unbox the target and reject explicit suffix mismatches
+    # before considering the more permissive general boxing fallback.
+    for start, end, primitive in [(65, 98, "Integer"), (100, 129, "Floating")]:
         block = section("TypeCheckExpr/LitConstExpr", start, end)
-        order = [
-            block.index(x)
-            for x in (
-                "target.Is" + primitive + "SubType()",
-                "suffixKind == target.kind",
-                boxed,
-                "lce.SetTy(GetInnerNumericType",
-            )
-        ]
-        require(order == sorted(order), ("unexpected numeric dispatch", start))
+        order = 0
+        for fragment in ("let inner = UnboxOptionType(target)", "inner.Is" + primitive + "SubType()",
+                         "suffixKind == inner.kind", "lce.SetTy(inner)", "return false",
+                         "typeManager.IsLitBoxableType(basicTy, target)"):
+            order = block.index(fragment, order) + len(fragment)
     tm = section("TypeManager", 2210, 2225)
     for family_name in ("Integer", "Floating"):
         require("root.Is" + family_name + "() && leaf.Is" + family_name + "()" in tm, family_name)
@@ -531,8 +523,7 @@ def inference():
         lambda ok: z.Implies(ok, decoded == v),
         signed,
     )
-    # A suffix fixes the primitive kind. The implementation's boxed path only
-    # compares numeric families. Model that path separately from the suffix rule.
+    # A suffix fixes the primitive kind even through nested Option layers.
     suffix, target, depth, value = z.Ints("suffix target depth value")
     # 0 ideal, 1 Int8, 2 Int64, 3 Float32, 4 Float64.
     agreement = z.Or(suffix == 0, suffix == target)
@@ -542,18 +533,16 @@ def inference():
         z.And(value >= -128, value < 128),
         z.If(target == 2, z.And(value >= -(1 << 63), value < 1 << 63), True),
     )
-    impl = z.And(fit, z.If(depth == 0, agreement, family))
+    impl = z.And(fit, z.Or(suffix == target, suffix == 0))
+    old_boxing = z.And(fit, z.If(depth == 0, agreement, family))
     spec = z.And(fit, agreement)
     domain = [target >= 1, target <= 4, suffix >= 0, suffix <= 4, depth >= 0]
     prove("direct primitive suffix", impl == spec, *domain, depth == 0)
     prove("ideal in same literal family", impl == spec, *domain, suffix == 0)
-    prove(
-        "boxed deviation characterized",
-        z.Xor(impl, spec) == z.And(depth > 0, fit, family, suffix != 0, suffix != target),
-        *domain,
-    )
+    prove("boxed primitive suffix", impl == spec, *domain, depth > 0)
     for name, s, t, v in [("I1.int", 2, 1, 1), ("I1.range", 1, 2, 128), ("I1.float", 4, 3, 1)]:
-        discrepancy(name, impl, spec, *domain, depth == 1, suffix == s, target == t, value == v)
+        reject(name, impl, old_boxing, lambda result: result == spec,
+               *domain, depth == 1, suffix == s, target == t, value == v)
 
     # Two ordinary primitive operands. Either side may supply a fixed context.
     # The selected kind is passed to Check for the other operand and call argument.
@@ -575,7 +564,7 @@ def inference():
         equal("bidirectional integer", got, max(possible, default=None), a, b, context)
     defaults = re.findall(
         r"== TypeKind.TYPE_IDEAL_(\w+)\) \{ TypeKind.TYPE_(\w+)",
-        section("TypeCheckExpr/LitConstExpr", 47, 54),
+        section("TypeCheckExpr/LitConstExpr", 25, 31),
     )
     equal("default literal", dict(defaults), {"INT": "INT64", "FLOAT": "FLOAT64"})
     for a, b in product(("Int8", "UInt64", "Float32"), repeat=2):
@@ -612,13 +601,16 @@ def aggregates():
 
     # Compare the public standalone helper with the active TypeChecker method.
     require(
-        "ChkArrayLit(ctx, realTarget, arrayLit)" in section("TypeCheckExpr/TypeChecker", 719, 723),
+        "ChkArrayLit(ctx, realTarget, arrayLit)" in section("TypeCheckExpr/TypeChecker", 723, 727),
         "array dispatch changed",
     )
-    standalone = z.Or(n == 0, fixed)
+    helper = (ROOT / SRC / "TypeCheckBuiltinExpr.cj").read_text().split("public func ChkArrayLit(")[1]
+    require(helper.index("varrayTy.size != arrayLit.children.size") <
+            helper.index("if (arrayLit.children.isEmpty())", helper.index("if (let Some(varrayTy)")),
+            "size check precedes empty array acceptance")
     shape = [n >= 0, k >= 0, z.Implies(n == 0, bad == 0)]
-    prove("empty array helper difference", z.Xor(standalone, fixed) == z.And(n == 0, k > 0), *shape)
-    discrepancy("A1.helper", standalone, fixed, *shape, n == 0, k == 2)
+    standalone = z.And(n == k, z.Or(n == 0, bad == 0))
+    reject("A1.helper", standalone, z.Or(n == 0, fixed), lambda ok: ok == fixed, *shape)
     # The legality pass has an additional unsigned bound test after Int64 checking.
     uint_index = z.If(i < 0, i + (1 << 64), i)
     prove(
@@ -1798,7 +1790,7 @@ def main():
         require(len(proved) > before, ("no SMT checks", model.__name__))
         print("  proved", len(proved) - before, "SMT obligations")
     require(len(rejected) >= 33 and len(machines) >= 7, "missing negative controls or machines")
-    require(witnesses == {"I1.int", "I1.range", "I1.float", "A1.helper"}, "expected discrepancies")
+    require({"I1.int", "I1.range", "I1.float", "A1.helper"} <= rejected, "missing regression controls")
     if args.probes:
         probes()
     print(

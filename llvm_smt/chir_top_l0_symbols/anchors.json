@@ -1,17 +1,113 @@
 {
   "repo": "cjcj",
   "anchors": [
-    {"model":"range_analysis","file":"packages/chir/src/opt/ArenaRangeAnalysis.cj","symbols":["ArenaRangeAnalysis.Evaluate"],"line":1747,"decisions":201},
-    {"model":"array_aliases","file":"packages/chir/src/opt/ArenaTypeAnalysis.cj","symbols":["ArenaLocalArrayElementTypes.AnalyzeRawArray"],"line":658,"decisions":137},
-    {"model":"array_init","file":"packages/chir/src/opt/ArenaTypeAnalysis.cj","symbols":["ArenaLocalArrayElementTypes.IsFullyInitializedBeforeReads"],"line":896,"decisions":102},
-    {"model":"dispatch","file":"packages/chir/src/opt/ArenaDevirtualization.cj","symbols":["ArenaDevirtualization.RunOnPackageWithCandidates"],"line":826,"decisions":93},
-    {"model":"replay","file":"packages/chir/src/opt/ArenaRulesChecking.cj","symbols":["ArenaRulesChecking.Replay"],"line":843,"decisions":89},
-    {"model":"wire_names","file":"packages/chir/src/CHIRSerializationFormat.cj","symbols":["CHIRIntrinsicKindFromName"],"line":343,"decisions":389},
-    {"model":"wire_names","file":"packages/chir/src/IntrinsicKind.cj","symbols":["IntrinsicKindName"],"line":104,"decisions":388},
-    {"model":"display","file":"packages/chir/src/ToStringUtils.cj","symbols":["IntrinsicKindToString"],"line":52,"decisions":283},
-    {"model":"opcodes","file":"packages/chir/src/OpCodes.cj","symbols":["OpCodeIndex"],"line":25,"decisions":112},
-    {"model":"opcodes","file":"packages/chir/src/OpCodes.cj","symbols":["OpCodeFromIndex"],"line":141,"decisions":112},
-    {"model":"reflection","file":"packages/chir/src/IntrinsicKind.cj","symbols":["LookupReflectIntrinsicKind"],"line":654,"decisions":89},
-    {"model":"expressions","file":"packages/chir/src/Enums.cj","symbols":["ExprKindName"],"line":594,"decisions":88}
+    {
+      "model": "range_analysis",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "ArenaRangeAnalysis.Evaluate"
+      ],
+      "line": 1761,
+      "decisions": 201
+    },
+    {
+      "model": "array_aliases",
+      "file": "packages/chir/src/opt/ArenaTypeAnalysis.cj",
+      "symbols": [
+        "ArenaLocalArrayElementTypes.AnalyzeRawArray"
+      ],
+      "line": 658,
+      "decisions": 137
+    },
+    {
+      "model": "array_init",
+      "file": "packages/chir/src/opt/ArenaTypeAnalysis.cj",
+      "symbols": [
+        "ArenaLocalArrayElementTypes.IsFullyInitializedBeforeReads"
+      ],
+      "line": 896,
+      "decisions": 102
+    },
+    {
+      "model": "dispatch",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "ArenaDevirtualization.RunOnPackageWithCandidates"
+      ],
+      "line": 827,
+      "decisions": 94
+    },
+    {
+      "model": "replay",
+      "file": "packages/chir/src/opt/ArenaRulesChecking.cj",
+      "symbols": [
+        "ArenaRulesChecking.Replay"
+      ],
+      "line": 843,
+      "decisions": 89
+    },
+    {
+      "model": "wire_names",
+      "file": "packages/chir/src/CHIRSerializationFormat.cj",
+      "symbols": [
+        "CHIRIntrinsicKindFromName"
+      ],
+      "line": 346,
+      "decisions": 389
+    },
+    {
+      "model": "wire_names",
+      "file": "packages/chir/src/IntrinsicKind.cj",
+      "symbols": [
+        "IntrinsicKindName"
+      ],
+      "line": 104,
+      "decisions": 388
+    },
+    {
+      "model": "display",
+      "file": "packages/chir/src/ToStringUtils.cj",
+      "symbols": [
+        "IntrinsicKindToString"
+      ],
+      "line": 52,
+      "decisions": 283
+    },
+    {
+      "model": "opcodes",
+      "file": "packages/chir/src/OpCodes.cj",
+      "symbols": [
+        "OpCodeIndex"
+      ],
+      "line": 25,
+      "decisions": 112
+    },
+    {
+      "model": "opcodes",
+      "file": "packages/chir/src/OpCodes.cj",
+      "symbols": [
+        "OpCodeFromIndex"
+      ],
+      "line": 141,
+      "decisions": 112
+    },
+    {
+      "model": "reflection",
+      "file": "packages/chir/src/IntrinsicKind.cj",
+      "symbols": [
+        "LookupReflectIntrinsicKind"
+      ],
+      "line": 654,
+      "decisions": 89
+    },
+    {
+      "model": "expressions",
+      "file": "packages/chir/src/Enums.cj",
+      "symbols": [
+        "ExprKindName"
+      ],
+      "line": 594,
+      "decisions": 88
+    }
   ]
 }

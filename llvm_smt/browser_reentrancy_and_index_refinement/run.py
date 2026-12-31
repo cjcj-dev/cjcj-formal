@@ -27,6 +27,7 @@ from z3 import (
     BitVecSort,
     BitVecVal,
     Bool,
+    BoolRef,
     BoolSort,
     Bools,
     Extract,
@@ -130,9 +131,7 @@ def verify_anchors_and_scan() -> dict[str, int]:
     require(CJCJ_ROOT.is_dir(), f"CJCJ_ROOT does not exist: {CJCJ_ROOT}")
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     entries = data["anchors"]
-    for row in data["deferred_v0_0_10"]:
-        print(f"[SKIP] {row['model']} deferred to v0.0.10 pins ({row['reason']})")
-    require(len(entries) >= 35, f"expected >= 35 anchor entries, got {len(entries)}")
+    require(len(entries) == 37, f"expected 37 anchor entries, got {len(entries)}")
 
     file_cache: dict[str, str] = {}
     for entry in entries:
@@ -318,7 +317,7 @@ def verify_part1_browser_reentrancy(meta: dict[str, int]) -> None:
     )
 
     def transition_obs(
-        reset_vfs: bool,
+        reset_vfs: bool | BoolRef,
         reset_override: bool,
         reset_objc: bool,
         reset_java: bool,
@@ -331,7 +330,7 @@ def verify_part1_browser_reentrancy(meta: dict[str, int]) -> None:
         # State after req1 (if from_req1) then optional reset before req2
         s_vfs_cj = If(And(from_req1, req1_writes_work, Not(reset_vfs)), 1, 0)
         s_vfs_ll = If(And(from_req1, Not(reset_vfs)), req1_emits_ll, 0)
-        # BrowserCompiler only clears OverrideFunctionResolver when ClearASTResources runs (not on error!)
+        # An early error can bypass the ordinary ClearASTResources call.
         s_override_stale = And(from_req1, req1_sema_prim_ext, req1_fails_before_clear_ast, Not(reset_override))
         s_objc_stale = And(from_req1, req1_uses_objc, Not(reset_objc))
         s_java_id = If(And(from_req1, Not(reset_java)), req1_uses_java, 0)
@@ -381,8 +380,23 @@ def verify_part1_browser_reentrancy(meta: dict[str, int]) -> None:
         ],
     )
 
-    # Emit concrete SAT findings for the ACTUAL unpatched BrowserCompiler.compile() state!
-    actual_seq_obs = transition_obs(False, False, False, False, False, False, False, False, from_req1=True)
+    # Nonempty requests replace /work inputs. Empty requests reuse existing sources.
+    # Successfully saved LLVM modules are removed immediately after being read.
+    actual_seq_obs = transition_obs(req2_has_files, True, False, False, False, True, True, False, from_req1=True)
+    # Track an arbitrary module path through the write, read and removal.
+    idx = Int("module_idx")
+    saved = Store(K(IntSort(), False), idx, True)
+    cleaned = Store(saved, idx, False)
+    cleanup_domain = And(dom_reent, idx >= 0, idx < req1_emits_ll)
+    prove_with_mutants(
+        "T04a_BrowserCleanup",
+        dom_reent,
+        And(Implies(cleanup_domain, Not(Select(cleaned, idx))), *[actual_seq_obs[i] == fresh_obs[i] for i in (2, 6, 7)]),
+        [("mut_keep_emitted_modules", Implies(cleanup_domain, Not(Select(saved, idx)))),
+         ("mut_skip_error_cache_clear", transition_obs(True, False, True, True, True, True, True, True, True)[2] == fresh_obs[2]),
+         ("mut_keep_remarks", transition_obs(True, True, True, True, True, False, True, True, True)[6] == fresh_obs[6]),
+         ("mut_keep_trace", transition_obs(True, True, True, True, True, True, False, True, True)[7] == fresh_obs[7])],
+    )
 
     record_finding(
         "FIND-R1a",
@@ -390,20 +404,6 @@ def verify_part1_browser_reentrancy(meta: dict[str, int]) -> None:
         dom_reent,
         actual_seq_obs[0] != fresh_obs[0],
         Not(req2_has_files),
-    )
-    record_finding(
-        "FIND-R1b",
-        "Vfs stale /work/module_*.ll survives across requests (BrowserCompiler.cj:305-315, Vfs.cj:17)",
-        dom_reent,
-        actual_seq_obs[1] != fresh_obs[1],
-        req1_emits_ll == 2,
-        req2_emits_ll == 1,
-    )
-    record_finding(
-        "FIND-R2",
-        "OverrideFunctionResolver.memberCache stale hit on static singleton primitiveTy.objectId across compile() error path (OverrideFunctionResolver.cj:48, TypeManager.cj:862-866, BrowserCompiler.cj:228-262)",
-        dom_reent,
-        actual_seq_obs[2] != fresh_obs[2],
     )
     record_finding(
         "FIND-R3",
@@ -426,13 +426,10 @@ def verify_part1_browser_reentrancy(meta: dict[str, int]) -> None:
     )
     record_finding(
         "FIND-R8a",
-        "TimeTrace/astDumpFileNum persist across requests when enabled in req1 (TimeTrace.cj:50-57, CompilerInstance.cj:1505-1507)",
+        "astDumpFileNum persists across requests when enabled in req1 (CompilerInstance.cj:1505-1507)",
         dom_reent,
-        Or(actual_seq_obs[7] != fresh_obs[7], actual_seq_obs[8] != fresh_obs[8]),
-        Not(req1_enables_remarks),  # OptRemarks.cj does not exist at the v0.0.9 pin
-        req1_enables_trace,
+        actual_seq_obs[8] != fresh_obs[8],
         req1_dumps_ast,
-        req2_runs_opt,
         req2_dumps_ast,
     )
 
@@ -549,18 +546,8 @@ def verify_part1_browser_reentrancy(meta: dict[str, int]) -> None:
         ],
     )
 
-    # Actual code findings in packages/lltext/src/Handles.cj:23-86 & Context.cj:16-22:
-    record_finding(
-        "FIND-R5a",
-        "LLHandles.ContextDisposed monotonic firstLiveChunk=last+1 exhausts MAX_CHUNKS=262144 in long-lived browser sessions (lltext/Handles.cj:79-85)",
-        And(req_count == max_chunks + 1, handles_per_req == 1, req_count > max_chunks),
-    )
-    live_before, live_after_first, live_after_second = Ints("live_before live_after_first live_after_second")
-    record_finding(
-        "FIND-R5b",
-        "LLContext.Dispose lacks idempotence guard: double Dispose drives liveContexts to -1, permanently disabling chunk reclamation (lltext/Context.cj:20-22, Handles.cj:75-85)",
-        And(live_before == 1, live_after_first == live_before - 1, live_after_second == live_after_first - 1, live_after_second < 0),
-    )
+    # ContextDisposed resets the cursor and LLContext.disposed makes Dispose
+    # idempotent, so only the leaked-context case remains open.
     live_leaked = Int("live_after_exception_leak")
     next_req_live_end = Int("live_after_subsequent_req")
     record_finding(

@@ -298,9 +298,10 @@ def bfs(flags, only=None, stop=True):
 # --- parser mirrors ---------------------------------------------------------
 def from_hex_str(h):
     """utils.cj Int64.fromHexStr; None means it throws."""
-    if not h or len(h) > 16 or any(c not in "0123456789abcdefABCDEF" for c in h):
+    if not h or any(c not in "0123456789abcdefABCDEF" for c in h):
         return None
-    if len(h) == 16 and int(h[0], 16) > 7:
+    digits = h.lstrip("0")  # RFC 9112 7.1: any number of leading zeros
+    if len(digits) > 16 or (len(digits) == 16 and int(digits[0], 16) > 7):
         return None
     n = 0
     for c in h:
@@ -464,9 +465,10 @@ def check_parsers(rep):
         for t in itertools.product(digits, repeat=size):
             h = "".join(t)
             ok &= from_hex_str(h) == (int(h, 16) if re.fullmatch(r"[0-9a-fA-F]+", h) else None)
-    for h in ("7" + "f" * 15, "8" + "0" * 15, "f" * 16, "0" * 16, "1" + "0" * 15, "0" * 17, "1" + "0" * 16):
+    for h in ("7" + "f" * 15, "8" + "0" * 15, "f" * 16, "0" * 16, "1" + "0" * 15, "0" * 17, "1" + "0" * 16,
+              "0" * 40 + "7" + "f" * 15, "0" * 40 + "8" + "0" * 15):
         n = int(h, 16)
-        ok &= from_hex_str(h) == (n if len(h) <= 16 and n < 2**63 else None)
+        ok &= from_hex_str(h) == (n if n < 2**63 else None)
     rep.check(ok, "chunk-size: strict hex only, never wraps Int64")
 
     cls = ["0", "1", "2", "01", "+1", "-1", "", "1,1", "1, 2", "1,", str(2**63 - 1), str(2**63)]
@@ -502,12 +504,12 @@ def check_source(rep, stdx, traces):
         return
     src = {f: strip_comments(open(os.path.join(stdx, HTTP, f), encoding="utf-8").read()) for f in files}
     guards = {
-        "fromHexStr bounds": ("utils.cj", "fromHexStr", "hexRaw.size > 16"),
+        "fromHexStr bounds": ("utils.cj", "fromHexStr", "digits > 16 || (digits == 16 &&"),
         "checkClAndTe conflict": ("utils.cj", "checkClAndTe", "if (isChunked) { throw"),
         "returnConn shouldClose": ("http_client1_1.cj", "returnConn", "connNode.shouldClose.load()"),
         "returnConn lifeState CAS": ("http_client1_1.cj", "returnConn", "lifeState.compareAndSwap"),
         "pool pop under lock": ("http_client1_1.cj", "tryGetConnFromPool", "synchronized(connLock[index])"),
-        "consumeRequest drain": ("http_server1_1.cj", "consumeRequest", "while (body.read(trash) > 0)"),
+        "consumeRequest drain": ("http_server1_1.cj", "consumeRequest", "while (body.read(drainBuffer) > 0)"),
     }
     gone = [g for g, (f, fn, needle) in guards.items() if needle not in (func_body(src[f], fn) or "")]
     rep.check(not gone, f"modelled protections still in the source, missing: {gone or 'none'}")

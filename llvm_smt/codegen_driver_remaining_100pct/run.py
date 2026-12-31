@@ -1100,13 +1100,13 @@ def fingerprints():
         "conditions.Get(0u32",
         "conditions.Get(1u32",
     )
-    # Preserve the actual lack of outer sort as an expected finding.
+    # The outer relation names are sorted before the per-entry sort.
     block = dep.split("func CreateAddedRelations")[1].split("func CreateRelations")[0]
-    check(re.findall(r"sort\((\w+)\)", block) == ["related"], "revisit outer ordering finding")
+    check(re.findall(r"sort\((\w+)\)", block) == ["orderedNames", "related"], "outer ordering")
     entries = [("a", ("y", "x")), ("b", ("z",))]
     variants = {tuple((k, tuple(sorted(v))) for k, v in perm) for perm in permutations(entries)}
-    check(len(variants) == 2 and len({tuple(sorted(v)) for v in variants}) == 1, "order witness")
-    print("  FINDING compiler-added relations have two possible outer orders")
+    # Without the outer sort the same relations would serialize in two orders.
+    check(len(variants) == 2 and len({tuple(sorted(v)) for v in variants}) == 1, "outer sort determinism")
     flags = z.BitVec("usage_flags", 2)
     packed = z.Concat(z.Extract(1, 1, flags), z.Extract(0, 0, flags))
     prove("inverted usage flags", True, packed == flags, z.RotateLeft(packed, 1) == flags)
@@ -1433,14 +1433,13 @@ def types():
             check(all(emitted.get(k) == v for k, v in pairs), f"writer mismatch {name}")
         total += len(pairs)
     check(len(tables) == 10 and total == 116, "mapping coverage")
-    kinds = src("TypeKind", 'case _ => "UnknownType"', "case _ => TypeKind.TYPE_INVALID")
+    kinds = src("TypeKind", 'func TypeKindName(', "case _ => TypeKind.TYPE_INVALID")
     spelling = dict(re.findall(r'case TypeKind\.(\w+) => "(\w+)"', kinds))
     parse = dict(re.findall(r'case "(\w+)" => TypeKind\.(\w+)', kinds))
     index = {k: int(i) for k, i in re.findall(r"case TypeKind\.(\w+) => (\d+)", kinds)}
     check(sorted(index.values()) == list(range(37)), "type indices")
-    missing = {s for s, k in parse.items() if spelling.get(k, "UnknownType") != s}
-    check(missing == {"Any", "Intersection", "Union", "Quest", "Initial"}, "revisit type name finding")
-    print("  FINDING type names rendered as UnknownType:", sorted(missing))
+    check(set(spelling) == set(index) and {v: k for k, v in spelling.items()} == {**parse, "Invalid": "TYPE_INVALID"},
+          "all type kind names round-trip")
     arena = src(
         "TyArena",
         "func InitBuiltins",
@@ -1711,22 +1710,15 @@ def scopes():
             name,
         )
     block = src("Query").split("class ScopeLevelQuery")[1].split("class FileHashQuery")[0]
-    handled = dict(
-        re.findall(
-            r"comparator == PositionCompare\.(\w+)\) \{\s*return node.scopeLevel (\S+) level", block
-        )
-    )
+    handled = dict(re.findall(r"case PositionCompare\.(\w+) => candidate (\S+) level", block))
     shown = dict(re.findall(r'case PositionCompare\.(\w+) => "(.*?)"', block))
-    check(
-        set(shown) - set(handled) == {"GT", "GE"} and "return false" in block,
-        "revisit comparison finding",
-    )
+    check(set(shown) == set(handled) == {"EQ", "GT", "GE", "LT", "LE"}
+          and "return MatchLevel(node.scopeLevel)" in block, "all scope comparators")
     indexed = src("Searcher").split("func GetIDsByScopeLevel")[1].split("func GetIDsByASTKind")[0]
-    check(
-        set(re.findall(r"query.comparator == PositionCompare\.(\w+)", indexed)) == set(handled)
-        and "return SymbolIdSet()" in indexed,
-        "direct/indexed scope agreement",
-    )
+    context = (ROOT / "packages/ast/src/ASTContext.cj").read_text()
+    check("query.comparator == PositionCompare.EQ" in indexed and "index.ByScopeLevel(query.level)" in indexed
+          and "index.MatchingScopeLevels(query)" in indexed and "query.MatchLevel(UInt32(i))" in context
+          and "query.MatchLevel(level)" in context, "direct/indexed scope agreement")
     import operator
 
     ops = {
@@ -1739,15 +1731,8 @@ def scopes():
     }
     for mode in shown:
         a, b = z.Ints("scope threshold")
-        if mode in handled:
-            prove(
-                "scope " + mode,
-                z.And(a >= 0, b >= 0),
-                ops[shown[mode]](a, b) == ops[handled[mode]](a, b),
-            )
-        else:
-            check(ops[shown[mode]](2, 1), "scope counterexample")
-    print("  FINDING scope level 2 vs 1: GT and GE both fall through")
+        prove("scope " + mode, z.And(a >= 0, b >= 0),
+              ops[shown[mode]](a, b) == ops[handled[mode]](a, b))
 
 
 def parser():

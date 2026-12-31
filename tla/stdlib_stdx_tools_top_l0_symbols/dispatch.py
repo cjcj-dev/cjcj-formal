@@ -99,20 +99,11 @@ def visitor(c):
            for i,t in enumerate(names)]
     chosen=choose(*order,-1)
     hidden=['ImportMulti','ImportSingle','LitConstRuneExpr','LitConstStrExpr']
-    fallback=[(names.index(k),names.index(parents[k])) for k in hidden]
-    spec=lookup(x,fallback,x)
-    c.proof('first applicable type including four shadowed arms',between(x,0,99),chosen==spec)
+    require(all(names.index(k)<names.index(parents[k]) for k in hidden),'subclass arms precede their base types')
+    base_first=choose(*sorted(order,key=lambda p:names[p[1]] in hidden),-1)
+    c.proof('every concrete type reaches its own arm',between(x,0,99),chosen==x,('base types first',base_first==x))
     c.proof('comments walked before dispatch',And(comments>=0,between(done,0,comments)),
             If(done<comments,done+1,done)<=comments,('walk past last comment',done+1<=comments))
-    # Test a prospective order with all four specific arms before their base types.
-    specific=[pair for pair in order if names[pair[1]] in hidden]
-    reordered=choose(*specific,*order,-1)
-    c.proof('subclass-first order reaches the specific visitor',between(x,0,99),reordered==x)
-    for k in ('ImportMulti','LitConstStrExpr'):
-        index=names.index(k)
-        seen=If(chosen==index,children,0)
-        c.finding(k+' selected '+parents[k],And(x==index,children==1,seen!=children),
-                  tag=x,handler=chosen,required=children,visited=seen)
 
 @model
 def nonterminal(c):

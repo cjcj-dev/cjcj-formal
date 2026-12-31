@@ -81,11 +81,7 @@ def make():
     routed = one(x, [kinds().index(k) for k in re.findall(r"case ASTKind\.(\w+)", front)])
     tag = kinds().index("MACRO_EXPAND_PARAM")
     actual = z.If(routed, out, kinds().index("INVALID_DECL"))
-    witness(
-        "MacroExpandParam bypasses factory",
-        z.And(x == tag, out == x, actual != out),
-        {"tag": x, "factory": out, "clone": actual},
-    )
+    prove("MacroExpandParam reaches its factory", z.Implies(x == tag, actual == out))
     require(
         "source is ThisParam" in source["make"] and "return CloneFuncParam(param" in source["make"],
         "receiver",
@@ -122,7 +118,7 @@ def copying():
         require(set(copies) <= declared and len(copies) == len(set(copies)), (base, copies, declared))
         require(
             declared - set(copies)
-            == ({"isMainInvoke", "isTestEntry"} if base == "FuncDecl" else set()),
+            == set(),
             (base, declared - set(copies)),
         )
         for dst, rhs in re.findall(r"dst\.(\w+) = (.*)", code):
@@ -165,8 +161,9 @@ def copying():
     for flag in ("isMainInvoke", "isTestEntry"):
         before = z.Bool("src_" + flag)
         after = before if flag in fields["FuncDecl"] else z.BoolVal(False)
-        require(flag not in source["copying"], flag)
-        witness("FuncDecl." + flag, before != after, {"source": before, "clone": after})
+        require(flag in fields["FuncDecl"], flag)
+        prove("copy FuncDecl." + flag, before == after)
+        reject("drop FuncDecl." + flag, before != z.BoolVal(False), source=before)
     print("guarded field copies", sum(map(len, fields.values())))
 
 
@@ -176,15 +173,17 @@ def hashing():
     for k, code in actions.items():
         ty = re.search(r"node as (\w+)\).getOrThrow\(\)", code)[1]
         types[k] = ty
-        if k not in ("EXCLAVE_EXPR", "INLINE_ASM_EXPR", "GLOBAL_ASM_DECL"):
+        if k == "TOKEN_PART":
+            require("HashExpr(part," in code and "for (token in part.tokens)" in code, k)
+        elif k not in ("EXCLAVE_EXPR", "INLINE_ASM_EXPR", "GLOBAL_ASM_DECL"):
             require("Hash" + ty + "(" in code and "whatTypeToHash: whatTypeToHash" in code, k)
     x, y = ast_dispatch(
         "hashing",
         BASE
         + """ MODIFIER MAIN_DECL MACRO_DECL CLASS_DECL INTERFACE_DECL
         EXTEND_DECL ENUM_DECL STRUCT_DECL TYPE_ALIAS_DECL PRIMARY_CTOR_DECL BUILTIN_DECL PROP_DECL
-        MACRO_EXPAND_PARAM PACKAGE_DECL MACRO_EXPAND_DECL INVALID_DECL COMMAND_TYPE_PATTERN
-        INVALID_PATTERN INVALID_TYPE TOKEN_PART MACRO_EXPAND_EXPR STRUCT_BODY CLASS_BODY INTERFACE_BODY
+        MACRO_EXPAND_PARAM PACKAGE_DECL MACRO_EXPAND_DECL INVALID_DECL
+        INVALID_PATTERN INVALID_TYPE MACRO_EXPAND_EXPR STRUCT_BODY CLASS_BODY INTERFACE_BODY
         DUMMY_BODY IMPORT_CONTENT PACKAGE FEATURE_ID FEATURES_SET FEATURES_DIRECTIVE FILE""",
         types,
     )
@@ -198,11 +197,9 @@ def hashing():
     prior = z.BitVec("prior", 64)
     after = z.If(y < 0, prior, z.BitVec("newHash", 64))
     prove("release default unchanged", after == prior, z.Not(debug), y < 0)
-    witness(
-        "CommandTypePattern direct hash",
-        z.And(x == kinds().index("COMMAND_TYPE_PATTERN"), y < 0, z.Not(debug), prior == 7),
-        {"tag": x, "prior": prior, "after": after},
-    )
+    command = kinds().index("COMMAND_TYPE_PATTERN")
+    prove("CommandTypePattern reaches its own handler", y == command, x == command)
+    reject("drop CommandTypePattern handler", z.And(x == command, y != -1), tag=x)
     prove("cast failure never enters handler", outcome < 0, z.Not(match))
     reject(
         "dispatch tuple to array",
@@ -233,17 +230,16 @@ def hashing():
         ("FUNC_PARAM_LIST", "FuncParamList", "receiverModal"),
     ]:
         h = source["hashing"].split("private func Hash" + fn + "(")[1].split("\n    }")[0]
-        require("Hash" + fn + "(" in actions[kind] and "." + field not in h, field)
-        u, v, fixed = z.Ints("child1 child2 common")
-        digest = z.Function("hash_" + fn, z.IntSort(), z.IntSort(), z.BitVecSort(64))
-        fed = "." + field in h
-        same_hash = digest(fixed, u if fed else 0) == digest(fixed, v if fed else 0)
-        prove("unobserved " + field, same_hash, u != v)
-        witness(
-            "hash omits " + field,
-            z.And(x == kinds().index(kind), y == x, u == 0, v == 1, same_hash),
-            {"tag": x, "left": u, "right": v},
-        )
+        if field == "receiverModal":
+            require("HashReceiverModal(fpl, whatTypeToHash)" in h, field)
+            h = source["hashing"].split("private func HashReceiverModal(")[1].split("\n    }")[0]
+        require("Hash" + fn + "(" in actions[kind] and "." + field in h, field)
+        # Compare the inputs to the field visitor, without assuming hash injectivity.
+        u, v = z.Ints("child1 child2")
+        prove("distinct inputs for " + field, z.If(y == x, u, v) != v,
+              x == kinds().index(kind), u != v)
+        reject("omit " + field, z.And(x == kinds().index(kind), y == x, u != v),
+               tag=x, left=u, right=v)
 
 
 def walk():
@@ -258,7 +254,7 @@ def walk():
         "walk",
         BASE
         + """ BUILTIN_DECL GENERIC_PARAM_DECL PACKAGE_DECL INVALID_DECL
-        INVALID_PATTERN INVALID_TYPE IF_AVAILABLE_EXPR INVALID_EXPR DUMMY_BODY PACKAGE
+        INVALID_PATTERN INVALID_TYPE INVALID_EXPR DUMMY_BODY PACKAGE
         EXCLAVE_EXPR INLINE_ASM_EXPR GLOBAL_ASM_DECL""",
         types,
     )
@@ -295,7 +291,7 @@ def walk():
                 for field in re.findall(r"(\w+\.\w+)\[idx\]", line):
                     prove("in bounds " + line, idx < z.Int(field), active)
         require(not stack, k)
-    require(len(sites) == 426, "walker events")
+    require(len(sites) == 434, "walker events")
     # Each event can be reached on some well-shaped node. Token zero, absent
     # optional child or broken node suppresses the visit at its helper boundary.
     good = z.Bool("nonzero_or_present")
@@ -320,22 +316,25 @@ def walk():
     n, sep = z.Ints("children separators")
     prove("loop progresses", z.And(idx + 1 <= n, n - idx > n - (idx + 1)), idx >= 0, idx < n)
     reject("unguarded comma", z.And(idx >= 0, idx < n, sep >= 0, idx >= sep), i=idx, n=n, commas=sep)
-    for k in ["EXCLAVE_EXPR", "INLINE_ASM_EXPR", "GLOBAL_ASM_DECL", "IF_AVAILABLE_EXPR"]:
+    for k in ["EXCLAVE_EXPR", "INLINE_ASM_EXPR", "GLOBAL_ASM_DECL"]:
         witness(
             "no child route " + k,
             z.And(x == kinds().index(k), y == -1, n == 1, z.Not(broken)),
             {"tag": x, "children": n, "route": y},
         )
+    available = kinds().index("IF_AVAILABLE_EXPR")
+    require([line for k, line, _ in sites if k == "IF_AVAILABLE_EXPR"] ==
+            ["VisitChild(e.GetArg())", "VisitChild(e.GetLambda1())", "VisitChild(e.GetLambda2())"],
+            "availability children")
+    prove("availability dispatch", y == available, x == available)
     route = kinds().index("FUNC_PARAM_LIST")
-    require(
-        "pl.thisParam" not in actions["FUNC_PARAM_LIST"]
-        and "for (param in pl.params)" in actions["FUNC_PARAM_LIST"],
-        "receiver edge",
-    )
-    receiver = z.Bool("thisParam")
-    witness(
-        "receiver child omitted",
-        z.And(x == route, y == route, receiver, n == 0),
-        {"ordinaryParams": n, "thisParam": receiver},
-    )
+    param = {line: active for k, line, active in sites if k == "FUNC_PARAM_LIST"}
+    receiver = z.Bool("FUNC_PARAM_LIST_if (pl.thisParam.isSome()) {")
+    child = param["VisitChild(pl.thisParam)"]
+    token = param["VisitToken(pl.receiverPos)"]
+    well_formed = z.And(x == route, idx >= 0, z.Not(broken),
+                        z.Bool("FUNC_PARAM_LIST_if (let Some(pl) <- (node as FuncParamList)) {"))
+    prove("receiver selection", z.And(y == route, child == receiver, token == z.Not(receiver)),
+          well_formed)
+    reject("receiver child omitted", z.And(well_formed, child, n == 0), ordinaryParams=n, thisParam=receiver)
     print("guarded visitor events", len(sites))

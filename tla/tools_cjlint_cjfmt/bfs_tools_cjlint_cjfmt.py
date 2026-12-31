@@ -522,7 +522,7 @@ def lint_controls():
     print("[FIND] exclusion a.cj also matches src/data.cj")
     other = finding(NAM, 1)
     check(normalize(normalize([f, other])) != normalize([f, other]), "reverse ties", (f, other))
-    print("[FIND] renormalization reverses distinct ties again")
+    print("[INFO] reversing twice would flip ties; since v0.0.10 only raw emissions are reversed")
 
 
 if __name__ == "__main__":

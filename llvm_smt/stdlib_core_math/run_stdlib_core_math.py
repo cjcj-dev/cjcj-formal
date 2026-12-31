@@ -29,8 +29,8 @@ ROOT = "stdlib/libs/std/"
 TYPES = (("Int8", 8, True), ("Int64", 64, True), ("UInt64", 64, False))
 OPS = ("Add", "Sub", "Mul", "Div", "Mod", "Neg")
 HASHES = {
-    "core/string.cj": "d5a554a3dc5db19e7424ff72368ebb19c3e503ed87e79bac85f05a07b12f1870",
-    "core/string_common.cj": "baee62607126888328a85b01683e6e61e168dcc15d56e64361edcd9520ed0b44",
+    "core/string.cj": "faf021a07ff2484d25a5c2f57f8a501136327ca1b2a9a875d49000be4cfe433d",
+    "core/string_common.cj": "193706ab90897c95763f2d2ec9f7c04298ede72f058f09aa50afe7009af62fdd",
     "core/char_extension.cj": "0b2b9fbd4dc767c7927dc1e86730a90a38ce3f9ff32e519a889c483e4463b397",
     "core/duration.cj": "250166bda8d699925bb42c02370911d5bac94adcd76dd8214a29b91bd3b9b6c4",
     "math/math_funcs.cj": "b59a561c6453bc18ecfc07691629677187ec623315a773011d5a006d01958967",

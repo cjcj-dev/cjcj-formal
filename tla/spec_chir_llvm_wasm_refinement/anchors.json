@@ -100,7 +100,7 @@
       ],
       "patterns": [
         "let config = ResolveTieredBackendConfig\\(baseConfig, tier, options\\)",
-        "let hash = ComputeCGUContentHash\\(handle, options, Some\\(config\\), pkgName, cguIdx, splitNum\\)",
+        "let hash = ComputeCGUContentHash\\(handle, options, Some\\(config\\), pkgName, cguIdx, splitNum,\\s*compilerIdentity: cache\\.compilerIdentity\\)",
         "if \\(definedCount == 0 \\|\\| allInitOnly\\) \\{ return CGUOptTier\\.MetadataOnly \\}",
         "if \\(!isCjInit && !isColdAttr && !isOdrOrAvailExt\\) \\{",
         "if \\(allColdOrGlue\\) \\{ return CGUOptTier\\.ColdGlue \\}"

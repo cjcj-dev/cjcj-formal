@@ -31,8 +31,8 @@
       "symbols": [
         "IRBuilder2.CreateGEP"
       ],
-      "line": 715,
-      "end_line": 831,
+      "line": 720,
+      "end_line": 836,
       "decisions": 51,
       "sha256": "95fee020e4da9b848101395de15036ec689626bd9f50e99891a7172dda27e867"
     },
@@ -43,10 +43,10 @@
       "symbols": [
         "IsPureBitcodeOrArchive"
       ],
-      "line": 150,
-      "end_line": 213,
-      "decisions": 51,
-      "sha256": "eb1144ffc5a4f3f922de7b4e12cd7d2e181127016d19b331794b558eafb7602c"
+      "line": 162,
+      "end_line": 215,
+      "decisions": 27,
+      "sha256": "1ce0b66d69191b3446ed7aa2db53b23d9dcb6eb0cc04c5563c994c006c913b0c"
     },
     {
       "model": "readWasmImportedMemoryLimits",
@@ -67,10 +67,10 @@
       "symbols": [
         "SplitCallGraph.Assign"
       ],
-      "line": 1555,
-      "end_line": 1652,
-      "decisions": 49,
-      "sha256": "085f8756752bf57e70889e06f8a4c2e48c30f67c4f91da39fb38b0b14a29bef6"
+      "line": 1583,
+      "end_line": 1698,
+      "decisions": 57,
+      "sha256": "6a381b436eb509926b3bdb6d87675b778d510dbf15c87450d3ae0682644ddf6b"
     },
     {
       "model": "IRBuilder2_TransformFuncArgs",
@@ -80,9 +80,9 @@
         "IRBuilder2.TransformFuncArgs"
       ],
       "line": 248,
-      "end_line": 381,
-      "decisions": 49,
-      "sha256": "a422bfead0ae0f4e6c8f05f09055fa6b9f28d70507d138248fa6a95a11246786"
+      "end_line": 388,
+      "decisions": 55,
+      "sha256": "ce4b4b6689737a884f4a6dac3104a9eae6b1807a3df48dd283da4db605cc4acb"
     },
     {
       "model": "CjdSemanticType",
@@ -91,10 +91,10 @@
       "symbols": [
         "CjdSemanticType"
       ],
-      "line": 182,
-      "end_line": 284,
-      "decisions": 49,
-      "sha256": "114763633924a027692892152e78c7703afce14cbd6d8449da6a090f00877c3c"
+      "line": 193,
+      "end_line": 287,
+      "decisions": 44,
+      "sha256": "252f06c9351186e037d94af8f2b4728c355b9ba6c5fe5d8b51966b57e20df126"
     },
     {
       "model": "ArenaCGTypeInfos_DefineConcrete",
@@ -139,10 +139,10 @@
       "symbols": [
         "CHIRSplitter.ComputeAdaptiveSplitNumFromStats"
       ],
-      "line": 539,
-      "end_line": 612,
-      "decisions": 39,
-      "sha256": "8c1f6b3b687e8dc18914d6a2bd28fe17d26a6e9a46d161a0b4b7e8a8a3c2ca64"
+      "line": 540,
+      "end_line": 613,
+      "decisions": 38,
+      "sha256": "23caaa5cb0c5c85f36ce7b5833a7bf77e5c00aef42019cc307f826495cee0ef7"
     },
     {
       "model": "GenerateTypeCast",
@@ -151,8 +151,8 @@
       "symbols": [
         "GenerateTypeCast"
       ],
-      "line": 516,
-      "end_line": 592,
+      "line": 494,
+      "end_line": 570,
       "decisions": 39,
       "sha256": "0672ea99c696c92e61e69b9f70e3d04df6f07238513ae03a009f6f1a3837eded"
     },
@@ -175,10 +175,10 @@
       "symbols": [
         "IsSameType"
       ],
-      "line": 322,
-      "end_line": 426,
-      "decisions": 39,
-      "sha256": "92441601e9cfef46566018e6c49f8cbadfa7f5912b58c5b03f64b3da74113df9"
+      "line": 325,
+      "end_line": 425,
+      "decisions": 41,
+      "sha256": "faee7688b0778baaf054ded50b770659732688e94db80840de36ba8f8b282b09"
     },
     {
       "model": "TryOutlineColdRaiseBlock",
@@ -223,8 +223,8 @@
       "symbols": [
         "GetOverflowIntrinsicInfo"
       ],
-      "line": 851,
-      "end_line": 889,
+      "line": 878,
+      "end_line": 916,
       "decisions": 36,
       "sha256": "5f9e24c404ee20be3ecd5f7930e6ed4d67b50042e05a40f0b5dc3c2377addba0"
     },
@@ -235,8 +235,8 @@
       "symbols": [
         "InlineCandidate"
       ],
-      "line": 1116,
-      "end_line": 1144,
+      "line": 1124,
+      "end_line": 1152,
       "decisions": 35,
       "sha256": "9f883082d55dc16987fa6832e3706ab0aa16fc108528808d683da3b7a7ed15a4"
     },
@@ -247,8 +247,8 @@
       "symbols": [
         "Linux_CJNATIVE.HasClosedWPDInputs"
       ],
-      "line": 197,
-      "end_line": 250,
+      "line": 210,
+      "end_line": 263,
       "decisions": 34,
       "sha256": "710890d97afcb865d589ab21dca596e40bb45c00f4f976cc2f30fc6d0d88d44f"
     },
@@ -259,10 +259,10 @@
       "symbols": [
         "Wasm_CJNATIVE.GenerateLinking"
       ],
-      "line": 248,
-      "end_line": 380,
-      "decisions": 33,
-      "sha256": "03311ed12e1077b2586587e11ebfdb7d4837d90117fb51ac4845b3620ec7951e"
+      "line": 249,
+      "end_line": 395,
+      "decisions": 39,
+      "sha256": "78f2d72c2525a9441c920455c600bc5ef1fa3f452b3b2581a262071a82924b9d"
     },
     {
       "model": "GetLinkageTypeOfGlobalObject",
@@ -343,8 +343,8 @@
       "symbols": [
         "IRBuilder2.TryCopySmallScalarSubaggregate"
       ],
-      "line": 356,
-      "end_line": 402,
+      "line": 357,
+      "end_line": 403,
       "decisions": 30,
       "sha256": "366d6bef318a7ca23d786664186e4ce6293792da715dab56c986f9b11bb791f9"
     },
@@ -379,10 +379,10 @@
       "symbols": [
         "SplitCallGraph.Coalesce"
       ],
-      "line": 1474,
-      "end_line": 1535,
-      "decisions": 28,
-      "sha256": "3d9e8ad1957eeb9777fe7260c6183816ef2858b93f40e62797c6814028a4e024"
+      "line": 1482,
+      "end_line": 1563,
+      "decisions": 33,
+      "sha256": "41a93a96e2b8349e1568fd5541deee35b13ce573f7533ecacdafc880dab0831a"
     },
     {
       "model": "DIBuilder_CreateParameter",
@@ -403,8 +403,8 @@
       "symbols": [
         "TryResolveConstantInt"
       ],
-      "line": 443,
-      "end_line": 497,
+      "line": 470,
+      "end_line": 524,
       "decisions": 28,
       "sha256": "7c88423d3e91296e032135cbd1ef6afafa7b961b0e25c7bba7aea320337b763b"
     },
@@ -415,8 +415,8 @@
       "symbols": [
         "CastValueToType"
       ],
-      "line": 594,
-      "end_line": 648,
+      "line": 572,
+      "end_line": 626,
       "decisions": 28,
       "sha256": "adc0e533755c46b29152d67ce8015280a869f78620177164ea068e154c1d05d5"
     }

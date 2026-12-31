@@ -138,9 +138,9 @@
         "UNCAPTURED_GROUP_INDEX"
       ],
       "patterns": [
-        "group < 0 [|][|] group >= rc",
-        "return rc - 1",
-        "return groups\\[index\\]"
+        "group < 0 [|][|] group >= pairCount",
+        "return pairCount - 1",
+        "return matchPosition[(]owner[.]nameToIndex[(]group[)][)]"
       ]
     },
     {

@@ -1,5 +1,9 @@
 # Verification results for cjcj-tools
 
+## Status at v0.0.10
+
+F2 is fixed: only raw emissions are reversed, so repeated normalization keeps the tie order. The F2 witness describes the old code. The cjprof line-number change (32-bit to 64-bit) is not reviewed yet, so this suite still fails.
+
 The main discrepancy is **F8**. A valid call takes two formatting passes to reach a fixed point. The non-whitespace tokens survive both passes. The suite verifies idempotence for a stable layout fragment and records a counterexample to the unrestricted claim.
 
 ## Reproduction and interpretation

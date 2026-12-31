@@ -61,7 +61,7 @@
       ],
       "patterns": [
         "var parent = \\(kept \\+ 2u64\\) / TIMER_FORKS",
-        "let \\(aligned, base\\) = schedCallocAligned\\(cap \\* TW_SIZE \\+ 48u64, 64u64\\)",
+        "let \\(aligned, base\\) = schedCallocAligned\\(cap \\* TW_SIZE \\+ 112u64, 128u64\\)",
         "atomicFence\\(MEMORY_ORDER_SEQ_CST\\)"
       ]
     },
@@ -119,7 +119,7 @@
         "schedDetachCarrier"
       ],
       "patterns": [
-        "let bytes = SCH_MASKS \\+ \\(\\(UInt64\\(n\\) \\+ 31u64\\) / 32u64\\) \\* 8u64",
+        "let bytes = SCH_MASKS \\+ \\(\\(UInt64\\(n\\) \\+ 31u64\\) / 32u64\\) \\* SCH_MASK_STRIDE",
         "let index = \\(cjt - slab - SLAB_HEADER\\) / SLOT_BYTES"
       ]
     },

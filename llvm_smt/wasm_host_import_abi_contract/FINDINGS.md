@@ -1,5 +1,19 @@
 # Wave 32 · Wasm host import ABI
 
+## Status at v0.0.10
+
+Checked against cjcj `cc2b1bf7f3` and cjcj-runtime `c9732ffd10`: 24 anchors, 123 negative controls, 0 violations.
+
+- wasm32-js imports exactly 15 `cj` host functions and no `wasi_snapshot_preview1` function.
+- `cjc-browser-sdk.mjs` and `WasmJsAdapterGenerator.cj` provide the same 15 functions and contain no
+  hand-written WASI polyfill. Six controls put a polyfill back and are rejected.
+- `wasm_js_host.cj` is linked only for `wasm32-js`. The WASI targets keep standard WASI imports.
+- The old audited-SDK exemption and the `--strict` switch are gone: every run is strict.
+
+## Original audit (before the fixes)
+
+Line numbers and results below refer to the revision audited at the time.
+
 > **pins（v0.0.9）对账说明**：本套件最初基于 v0.0.10 集成树编写，正文的符号数量与源码行号沿用原稿；
 > `anchors.json` 与 `run.py` 已逐条重绑到 `pins.json` 的 v0.0.9 源码，以二者为准。
 
@@ -7,7 +21,7 @@ The only missing **required** import in the four supported profiles is **`standa
 
 This audit used `wt_010_int_cjcj` at `fbaf9bd5c785` and `wt_010_int_rt` at `cf6c1e21b698`. Paths under `packages/rt_wasm/` are relative to `RT_ROOT`. Other source paths are relative to `CJCJ_ROOT`.
 
-## Reproduced defect
+### Reproduced defect
 
 1. `packages/rt_wasm/wasm_eh_reactor_jspi.cj:182` defines `CJ_MRT_Sleep`. The Preview 3 branch leaves at line 186. The remaining positive-duration path calls `clock_nanosleep` at `packages/rt_wasm/wasm_eh_reactor_jspi.cj:192`.
 2. `packages/rt_wasm/wasm_atomics.cj:155` declares the libc function. The runtime links wasi-libc, as shown at `packages/rt_wasm/tests/run_wasm32_test.sh:175`. A local link probe retaining `clock_nanosleep` in wasm32-wasi libc emitted `wasi_snapshot_preview1.poll_oneoff`. The guest ABI is `(in: i32, out: i32, n: i32, nout: i32) → i32`. Searching the runtime for the literal name alone would miss this edge.
@@ -17,7 +31,7 @@ This audit used `wt_010_int_cjcj` at `fbaf9bd5c785` and `wt_010_int_rt` at `cf6c
 
 **Recommended repair** — supply the four-slot clock-poll implementation in the standalone object with the SDK memory accessor. Preserve the unsupported-wait behavior for browser main threads. A constant success stub would leave the event and count unwritten. No checkout was changed.
 
-## Profile results
+### Profile results
 
 | Host | Required keys | Result |
 | --- | ---: | --- |
@@ -42,7 +56,7 @@ The following table records the command profile's sources. A linked program can 
 
 The standalone JS shims for `fd_seek`, `args_get` and `environ_get` intentionally ignore trailing arguments at `sdk/browser-wasm/js/cjc-browser-sdk.mjs:424`, line 426 and line 428. The suite recognizes those specific bodies. All three are callable. The arguments and environment size calls advertise zero entries. The generated versions use full parameter lists at `packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj:587` through line 589.
 
-## Complete cross-host differences
+### Complete cross-host differences
 
 These absences matter when mixing targets. The unprojected Z3 checks print them on every run. The browser modes include the SDK's conditional `cjHost`. Caller-supplied imports are excluded.
 
@@ -56,7 +70,7 @@ These absences matter when mixing targets. The unprojected Z3 checks print them 
 
 The plugin additionally allows `clock_res_get`, `fd_prestat_get`, `fd_tell` and `fd_sync` at `packages/frontend/src/WasmPluginHost.cj:317` and line 318. Neither browser object defines these four. No scanned guest edge or audited libc dependency requires them. The plugin's denial stub at line 326 does not count as support. Its optional wrappers are at lines 333, 343 and 350. The native `sigaction` at `packages/frontend/src/WasmPluginHost.cj:54` belongs to the compiler process.
 
-## Linkage boundaries
+### Linkage boundaries
 
 - Both LLVM paths select `cangjie_js` or `env` and use `binding.symbol` at `packages/codegen/src/WasmJsInteropCodeGen.cj:35`–36 and 58–59. Provider symbols depend on the program. The manifest supplies their names and modules at `packages/sema/src/NativeFFI/WasmJS/InteropSurface.cj:322`, 379, 402 and 406. The adapter emits rows at `packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj:1069`–1071, then binds providers, callbacks and interfaces at lines 781, 783 and 785. Standalone and plugin modes have no such resolver. The suite checks the binding routes. It cannot establish availability of a particular user provider without that program.
 - Runtime functions such as `cjw_jspi_entry` at `packages/codegen/src/WasmJspiCodeGen.cj:113` and `cjw_static_root_table_register` at `packages/codegen/src/WasmRoots.cj:109` resolve inside the guest. Their definitions are at `packages/rt_wasm/asm/wasm_eh_jspi.cj:110` and `packages/rt_wasm/wasm_roots.cj:318`. Preview 3 uses the dispatch table described at `packages/rt_wasm/wasm_wasip3.cj:5`–8.

@@ -911,6 +911,15 @@ def aslots(body, eq, mode):
         expanded,
         flags=re.MULTILINE,
     )
+    def expand_pairs(match):
+        op, base, start, step, *registers = (x.strip() for x in match[1].split(","))
+        require(op in ("stp", "ldp") and len(registers) % 2 == 0, match[0])
+        return "\n".join(
+            f"{op} {a}, {b}, [{base}, #{value(start, eq) + i * value(step, eq)}]"
+            for i, (a, b) in enumerate(zip(registers[::2], registers[1::2]))
+        )
+
+    expanded = re.sub(r"^[ \t]*A64Regs\s+(.+)$", expand_pairs, expanded, flags=re.MULTILINE)
     for m in re.finditer(
         r"^\s*(stp|ldp|str|ldr)\s+([xdq]\d+),\s*(?:([xdq]\d+),\s*)?"
         r"\[(sp|\\c)(?:,\s*#([.\w-]+))?\](!?)",
@@ -1027,7 +1036,7 @@ def context(src, file, eq, arm, darwin, win):
         if win:
             required |= {"rdi", "rsi"} | regs("xmm", 6, 15)
         bounds = {"LOW", "HIGH", "DEALLOC"} if win else set()
-        a, b = xslots(save + resume, eq, r"\c", "ctx")
+        a, b = xslots(save + resume, eq, r"%\c", "ctx")
         frame(
             label + " scheduler", eq["LWIN64_CTX_SIZE" if win else "LX64_CTX_SIZE"], a, b, required | bounds
         )
@@ -1133,6 +1142,12 @@ def callee(src, file, arm, darwin, win, extra=False):
         body = block(text, "CalleeSavedStub", True).replace(r"\frame", m_del[1])
         if m_del[2] == "0":
             body = re.sub(r"\.if \\more.*?\.endif", "", body, flags=re.DOTALL)
+        def expand_frame(match):
+            frame_size, offset, registers = match.groups()
+            return (block(text, "CalleeFrame", True).replace(r"\frame", frame_size)
+                    .replace(r"\off", offset).replace(r"\regs", registers))
+
+        body = re.sub(r"CalleeFrame\s+([^,]+),\s*([^,]+),\s*(.+)", expand_frame, body)
     # Normal return, Linux arm/x64 select the direct TLS path.
     body = re.sub(r"\.ifdef \.Llinux(.*?)\.else.*?\.endif", r"\1", body, flags=re.DOTALL)
     if not darwin:
@@ -1147,6 +1162,16 @@ def callee(src, file, arm, darwin, win, extra=False):
     label = Path(file).stem + " " + macro
     eq = {k: int(a) * int(b) for k, a, b in re.findall(r"\.equ\s+(\.L\w+),\s*\((\d+) \* (\d+)\)", text)}
     if arm:
+        for op in ("A64Enter", "A64Leave"):
+            definition = block(text, op, True)
+            body = re.sub(r"^\s*" + op + r"\s+([^,\s]+).*?$",
+                          lambda m: definition.replace(r"\size", m[1]), body, flags=re.MULTILINE)
+        if "A64CalleeRegs A64Stp" in body:
+            pairs = block(text, "A64CalleeRegs", True)
+            require(r"A64Each \op, \off, 16," in pairs, label)
+            body = body.replace("A64CalleeRegs A64Stp", pairs.replace(
+                r"A64Each \op, \off,", "A64Regs stp, sp, .LSTUB_CALLEE_BASE,"))
+            eq[".LSTUB_CALLEE_BASE"] = immediate(text, r"\.equ .LSTUB_CALLEE_BASE, (\w+)")
         size = value(re.search(r"\[sp, #-(\S+)\]!", body)[1], eq)
         require(value(re.search(r"\[sp\], #(\S+)", body)[1], eq) == size, label)
         if not darwin:

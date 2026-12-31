@@ -1,5 +1,17 @@
 # Wave 32: cjcj-runtime Top-50 L0 symbols
 
+## Status at v0.0.10
+
+Checked against cjcj-runtime `c9732ffd10`: 55 theorems, 70 rejected mutants, 5 fixed findings, 0 open.
+
+F1-F5 are all fixed. Each is now a regression pair: `fixed` proves the repaired branch (UNSAT) and `neg:before_fix` shows the old branch still violates
+the property (SAT). Source anchors bind the repaired code. These are models of selected branches; the
+runtime was not executed.
+
+## Original audit (before the fixes)
+
+Line numbers and results below refer to the revision audited at the time.
+
 > **pins（v0.0.9）对账说明**：本套件最初基于 v0.0.10 集成树编写，正文的符号数量与源码行号沿用原稿；
 > `anchors.json` 与 `run.py` 已逐条重绑到 `pins.json` 的 v0.0.9 源码，以二者为准。
 
@@ -9,13 +21,13 @@ appears in an existing `cjcj-formal` `anchors.json`. Twelve had moved since the 
 generated; `anchors.json` uses their current lines. `streamRead` is anchored to the Linux
 implementation (line 718), not the fallback stub (line 714).
 
-## Result
+### Result
 
 | Theorems (UNSAT) | Rejected mutants (SAT) | Finding witnesses (SAT) | Wall time |
 |---:|---:|---:|---:|
 | 50 | 65 | 5 | about 3.5 s |
 
-## Findings
+### Findings
 
 All five come from reading the source plus a Z3 witness. None was reproduced by running the runtime.
 
@@ -80,19 +92,19 @@ file-number scan at `nameIdx + 1`, which is inside the suffix. The generic branc
   parsed, which can leave a name only partly decompressed.
 - Fix: scan from `flag + 1` and handle failure before computing the span.
 
-## Checked and rejected
+### Checked and rejected
 
 - `timSatisfiesConstraint` reads `bounds.failed` and `bounds.count` after `bounds.release()`. This is
   safe: `release()` unmaps the buffer and does not touch those fields.
 - `dmDemangle` with a `_CV` name lacking `$` computes `NPOS - 3`. `dmSub` rejects it (W32_02).
 
-## Open question
+### Open question
 
 `dmDemangle` (`packages/rt_eh/src/demangler.cj:1097-1098`) searches for `$real` anywhere in the name
 but always strips the last five bytes. That is correct only if `$real` is always a suffix, which the
 source does not say. It is not counted as a finding.
 
-## Limits
+### Limits
 
 - Models are hand-written abstractions. The patterns in `anchors.json` detect source drift; they do
   not prove that a model matches the code.
@@ -106,7 +118,7 @@ source does not say. It is not counted as a finding.
 - Timings were measured with Z3 5.5.0 only. Another version could be slower.
 - This is not an exhaustive audit of the 50 functions.
 
-## Run
+### Run
 
 ```
 RT_ROOT=/path/to/cjcj-runtime python3 run.py

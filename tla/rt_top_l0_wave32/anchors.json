@@ -14,7 +14,7 @@
       "symbols": [
         {
           "name": "dcParsePath",
-          "line": 774
+          "line": 776
         }
       ],
       "patterns": [
@@ -82,7 +82,7 @@
       "symbols": [
         {
           "name": "timEnumInterfacesImpl",
-          "line": 2343
+          "line": 2358
         }
       ],
       "patterns": [
@@ -133,12 +133,13 @@
       "symbols": [
         {
           "name": "rtApiFormatPrettyOrderInfo",
-          "line": 1361
+          "line": 1351
         }
       ],
       "patterns": [
-        "if (order > 0u32 && pos + 2u64 < outCap) {",
-        "while (pos + 1u64 < outCap) {"
+        "let prefixFits = order == 0u32 || pos + 2u64 < outCap",
+        "while (pos + 1u64 < outCap) {",
+        "if (unitPtr != 0u64 && prefixFits) {"
       ]
     },
     {
@@ -150,7 +151,7 @@
       "symbols": [
         {
           "name": "dmDecompress",
-          "line": 823
+          "line": 825
         }
       ],
       "patterns": [
@@ -218,7 +219,7 @@
       "symbols": [
         {
           "name": "netDarwinSockOptFromLinux",
-          "line": 135
+          "line": 136
         }
       ],
       "patterns": [
@@ -235,7 +236,7 @@
       "symbols": [
         {
           "name": "cjthreadFree",
-          "line": 1906
+          "line": 1917
         }
       ],
       "patterns": [
@@ -252,7 +253,7 @@
       "symbols": [
         {
           "name": "schedLiveMccGetAllThreadSnapshot",
-          "line": 6742
+          "line": 6809
         }
       ],
       "patterns": [
@@ -301,7 +302,7 @@
       "symbols": [
         {
           "name": "rtApiHasCommandInjection",
-          "line": 1076
+          "line": 1072
         }
       ],
       "patterns": [
@@ -369,7 +370,7 @@
       "symbols": [
         {
           "name": "loaderGetSubPackages",
-          "line": 1829
+          "line": 1905
         }
       ],
       "patterns": [
@@ -436,7 +437,7 @@
       "symbols": [
         {
           "name": "timSatisfiesConstraint",
-          "line": 2467
+          "line": 2482
         }
       ],
       "patterns": [
@@ -452,7 +453,7 @@
       "symbols": [
         {
           "name": "netSockCreate",
-          "line": 239
+          "line": 256
         }
       ],
       "patterns": [
@@ -503,7 +504,7 @@
       "symbols": [
         {
           "name": "zMccAssignGeneric",
-          "line": 1003
+          "line": 1002
         }
       ],
       "patterns": [
@@ -554,7 +555,7 @@
       "symbols": [
         {
           "name": "rtApiParseLogLevel",
-          "line": 1038
+          "line": 1034
         }
       ],
       "patterns": [
@@ -571,7 +572,7 @@
       "symbols": [
         {
           "name": "timNormalizeQualifiedName",
-          "line": 2124
+          "line": 2139
         }
       ],
       "patterns": [
@@ -588,7 +589,7 @@
       "symbols": [
         {
           "name": "timFindTypeInfoByExactName",
-          "line": 2160
+          "line": 2175
         }
       ],
       "patterns": [
@@ -604,7 +605,7 @@
       "symbols": [
         {
           "name": "timFindTypeTemplateByExactName",
-          "line": 2204
+          "line": 2219
         }
       ],
       "patterns": [
@@ -621,7 +622,7 @@
       "symbols": [
         {
           "name": "streamRead",
-          "line": 684
+          "line": 718
         }
       ],
       "patterns": [
@@ -672,7 +673,7 @@
       "symbols": [
         {
           "name": "schedApplyConfigV1",
-          "line": 6253
+          "line": 6317
         }
       ],
       "patterns": [
@@ -689,7 +690,7 @@
       "symbols": [
         {
           "name": "schedLiveInitCJRuntime",
-          "line": 6291
+          "line": 6358
         }
       ],
       "patterns": [
@@ -706,7 +707,7 @@
       "symbols": [
         {
           "name": "schedLiveCaptureThreadSnapshot",
-          "line": 6678
+          "line": 6745
         }
       ],
       "patterns": [
@@ -807,7 +808,7 @@
       "symbols": [
         {
           "name": "rtApiParseFlagFromEnv",
-          "line": 842
+          "line": 838
         }
       ],
       "patterns": [
@@ -824,7 +825,7 @@
       "symbols": [
         {
           "name": "rtApiFormatPrettyOrderMathNano",
-          "line": 1405
+          "line": 1397
         }
       ],
       "patterns": [
@@ -844,7 +845,7 @@
         }
       ],
       "patterns": [
-        "next = dcFileNumber(cx, rawReadU64(mp), nameIdx + 1u64)",
+        "next = dcFileNumber(cx, rawReadU64(mp), flag + 1u64)",
         "dcPushCount(cx, rawReadU64(mp), flag, next - flag, cp)"
       ]
     }
@@ -853,68 +854,68 @@
     {
       "id": "F1",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6235,
-      "text": "rawReadU8(cstr + 4u64) == b4"
+      "line": 6293,
+      "text": "if (rawReadU8(cstr + i) != rawReadU8(lit + i)) { return false }"
     },
     {
       "id": "F1",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6265,
-      "text": "schedCStrEqLit(key, 99u8, 106u8, 80u8, 114u8, 111u8)"
+      "line": 6332,
+      "text": "schedCStrEqLit(key, procNumPtr, 15u64)"
     },
     {
       "id": "F1",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6270,
-      "text": "schedCStrEqLit(key, 99u8, 106u8, 83u8, 116u8, 97u8)"
+      "line": 6337,
+      "text": "schedCStrEqLit(key, stackSizePtr, 12u64)"
     },
     {
       "id": "F2",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6246,
-      "text": "v = v * 10u64 + UInt64(ch - 48u8)"
+      "line": 6309,
+      "text": "if (v > (!0u64 - d) / 10u64) { return 0u64 }"
     },
     {
       "id": "F2",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6267,
+      "line": 6334,
       "text": "n <= 1024u64"
     },
     {
       "id": "F2",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6272,
+      "line": 6339,
       "text": "kb <= 1048576u64"
     },
     {
       "id": "F3",
       "file": "packages/rt_api/src/rt_base_os.cj",
-      "line": 1372,
-      "text": "pos + 2u64 < outCap"
+      "line": 1362,
+      "text": "let prefixFits = order == 0u32 || pos + 2u64 < outCap"
     },
     {
       "id": "F3",
       "file": "packages/rt_api/src/rt_base_os.cj",
-      "line": 1386,
-      "text": "while (pos + 1u64 < outCap)"
+      "line": 1376,
+      "text": "if (unitPtr != 0u64 && prefixFits) {"
     },
     {
       "id": "F4",
       "file": "packages/rt_net/src/net_pal_darwin.cj",
-      "line": 145,
-      "text": "else { optname }"
+      "line": 141,
+      "text": "else if (optname == 6i32) { DARWIN_SO_BROADCAST }"
     },
     {
       "id": "F5",
       "file": "packages/rt_eh/src/demangle_decompress.cj",
-      "line": 746,
-      "text": "nameIdx + 1u64"
+      "line": 748,
+      "text": "dcFileNumber(cx, rawReadU64(mp), flag + 1u64)"
     },
     {
       "id": "F5",
       "file": "packages/rt_eh/src/demangle_decompress.cj",
-      "line": 749,
-      "text": "next - flag"
+      "line": 750,
+      "text": "if (next > flag + 1u64 && change == 0u64)"
     }
   ]
 }

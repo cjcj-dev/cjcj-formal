@@ -58,9 +58,13 @@ def pipeline(files):
             "PerformPlugin(lowered) ?? return None", "outputMode == OutputMode.CHIR", "return Some(arena)",
             "passes.Canonicalize", "CandidateEmitCHIRPhase.RAW", "return Some(arena)", "passes.Run(",
             "?? return None", "PLUGIN_STAGE_CHIR_POST_OPT", "return Some(optimized)")
-    ordered(body(tool, "ExecuteCompile"), "instance.CompileCjoInterface()", "PerformDumpAction(",
+    ordered(body(tool, "CompileInputs"), "HandleEmptyInputFileSituation(instance)",
+            "outputMode == OutputMode.CJO", "return false", "return instance.CompileCjoInterface()",
+            "ProcessObjectOnlyFrontendInputs", "PerformDumpAction(",
             "CompileStage.CHIR", "!isEmitCHIR", "instance.PerformCodeGen()", "if (!isEmitCHIR && res)",
             "instance.PerformResultsSaving()", "return res")
+    ordered(body(tool, "ExecuteCompile"), "!opts.enableOptRemarks", "OptRemarks.Enable(", "CompileInputs(instance)",
+            "OptRemarks.Flush()", "OptRemarks.Reset()")
     ordered(body(tool, "PerformDumpAction"), "DumpAction.DUMP_SYMBOLS", "CompileStage.SEMA",
             "DumpAction.TYPE_CHECK", "CompileStage.CHIR", "DumpAction.DUMP_DEP_PKG", "CompileStage.IMPORT_PACKAGE")
     for name, cache in (("ExecuteFrontendWithResult", "UpdateAndWriteCachedInfoToDisk"),

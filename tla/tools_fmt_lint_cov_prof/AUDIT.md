@@ -1,5 +1,9 @@
 # Algorithm checks for cjfmt, cjlint, cjcov and cjprof
 
+## Status at v0.0.10
+
+The report tie order is now a reversal of raw emissions followed by a stable sort. Repeated normalization no longer flips ties, so that finding is fixed.
+
 Run the complete suite from this directory.
 
 ```sh

@@ -236,26 +236,26 @@ def loops():
           ((high % 2**64) - (low % 2**64)) % 2**64 == high - low)
     # Build actual exit wiring from the three Flatten call permutations.
     orders = re.findall(r'case ExprKind.FORIN_(\w+) => Flatten\(.*?, (\d), (\d), (\d)\)', source("ArenaFlatForIn"))
-    traces = {"RANGE": ([2], [0, 1, 2]), "ITER": ([1, 2, 0], [0]),
+    traces = {"RANGE": ([2], [0, 1, 2]), "ITER": ([1, 2], [0, 1, 2]),
               "CLOSED_RANGE": ([0, 2], [1, 0, 2])}
     require({t[0] for t in orders} == set(traces), orders)
     for name, *parts in orders:
         first, second, third = order = list(map(int, parts))
-        stop = first if first == 2 else third if first == 1 else second
+        stop = 2  # the test always follows the condition group
         again = third if first == 0 else 0
         edges = {k: ("test" if k == stop else order[(j + 1) % 3]) for j, k in enumerate(order)}
         if name == "ITER":
-            # Compare ordinary iteration to the source graph. Both inconsistencies
-            # must be detected, independently of the structural trace check.
+            # Compare ordinary iteration to the source graph. The old
+            # wiring, which tested after the body, must be rejected.
             for length in (0, 1):
                 expected = [(event, i) for i in range(length) for event in ("next", "body")]
                 reference = (expected + [("next", None)], "done")
-                control = iterator_execution(1, {1: 2, 2: "test", 0: 1}, 0, length)
                 observed = iterator_execution(first, edges, again, length)
-                reject(f"FORIN_ITER semantic mismatch for length {length}",
-                       control == reference, observed == reference)
-                require(observed == ([("next", None), ("body", None)], "done") if length == 0
-                        else observed == ([("next", 0), ("body", 0)], "cycle"), observed)
+                late = iterator_execution(1, {1: 2, 2: 0, 0: "test"}, 0, length)
+                reject(f"FORIN_ITER test after body, for length {length}",
+                       observed == reference, late == reference)
+                require(late == ([("next", None), ("body", None)], "done") if length == 0
+                        else late == ([("next", 0), ("body", 0)], "cycle"), late)
                 print("    source graph", observed)
         for taken in range(6):
             trace, node, remaining = [], first, taken

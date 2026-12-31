@@ -42,7 +42,7 @@
         "raw\\.removeSuffix\\(\"/\\.\"\\)"
       ],
       "new": true,
-      "sha256": "ec313cc2c6740e99961e4af299049bd61aa4f1719551238620b8183ce17b241e"
+      "sha256": "3446065f06494c8514014ff4d7be147bb8d5a8addf5cea77e30705e65085be04"
     },
     {
       "model": "paths",
@@ -53,10 +53,10 @@
         "copy"
       ],
       "patterns": [
-        "destFullPath\\.removePrefix\\(srcFullPath\\)\\.startsWith\\(SLASH_STRING\\)"
+        "destination\\.removePrefix\\(source\\)\\.startsWith\\(SLASH_STRING\\)"
       ],
       "new": true,
-      "sha256": "4b57c3599ae973a828eb6d1a57b81dc2dccf34e05649b5d7778789ff5a70585c"
+      "sha256": "b0ab4392c6adee64fdc3e68f4d3a4ca4e709050f5d027c4405e463fab9aa795a"
     },
     {
       "model": "paths",
@@ -424,10 +424,10 @@
         "hashCode"
       ],
       "patterns": [
-        "return\\ _path\\ ==\\ other\\._path"
+        "return\\ _rawBytes\\ ==\\ other\\._rawBytes"
       ],
       "new": true,
-      "sha256": "2b995faee5ef96e377e0b180ebbd18631983084a4932246a2cc7c0c8f37836cc"
+      "sha256": "e50d3623e4f14388aa0292a6b52d2f23e660ae365c14f0c945aaee269d985a9c"
     },
     {
       "model": "addresses",
@@ -638,7 +638,7 @@
         "impl\\.disconnect\\(\\)"
       ],
       "new": true,
-      "sha256": "cd23b6f2c5d970d24d34e128b304dfb52739dc91392a8e52df96434951b3cd92"
+      "sha256": "895647af32ab08f595187c22314e16c7c85462937a4be88ac95c10ca9320a1dd"
     },
     {
       "model": "sockets",
@@ -1128,10 +1128,10 @@
         "CJ_TIME_GetLocalTimeOffset"
       ],
       "patterns": [
-        "let\\ minute\\ =\\ duration\\.abs\\(\\)\\.toMinutes\\(\\)\\ %\\ 60"
+        "let\\ minute\\ =\\ magnitude\\.toMinutes\\(\\)\\ %\\ 60"
       ],
       "new": true,
-      "sha256": "a22b3a4e629670fa8e1150c776c5cd18aca9535dc9a65c96b2aefd5b7b67bab5"
+      "sha256": "aaa7e59e2d8f03eb9028a196e7de6acb598144a42e227d756c3b7069de3cb10a"
     },
     {
       "model": "clocks",
@@ -1144,7 +1144,7 @@
         "if\\ \\(nc\\.nanosec\\ <\\ 0\\)"
       ],
       "new": true,
-      "sha256": "4ba86f4ac1aba489c366f373d4d275fcbc600dced92caeea846fbb095eeff628"
+      "sha256": "08dba948251585cb90af6bdb5810fce058e0d6addeecf20e46042768f11c16c6"
     },
     {
       "model": "clocks",
@@ -1172,7 +1172,7 @@
         "if\\ \\(!isCompleteAfterWait\\)"
       ],
       "new": true,
-      "sha256": "6526934e95b4178fb2d8a1c30a020f677fa12d9f8427af09e1498953f74b7e5f"
+      "sha256": "b35d1b9609676ce63b24d3e3ec62564ddaeaf789dd23bc2113ebc00399ccd32e"
     },
     {
       "model": "clocks",

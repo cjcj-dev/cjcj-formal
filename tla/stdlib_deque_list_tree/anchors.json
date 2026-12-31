@@ -40,7 +40,7 @@
     {
       "model": "DequeListTreeOps.tla",
       "file": "stdlib/libs/std/collection/hash_set.cj",
-      "symbols": ["HashSet", "HashMap", "myMap", "add", "remove", "contains", "subsetOf", "clone", "operator func &", "operator func |", "operator func -"],
+      "symbols": ["HashSet", "insert", "probe", "rebuild", "add", "remove", "contains", "subsetOf", "clone", "operator func &", "operator func |", "operator func -"],
       "patterns": ["where other\\.contains\\(key\\)", "where !other\\.contains\\(key\\)", "result\\.add\\(all: other\\)"]
     }
   ]

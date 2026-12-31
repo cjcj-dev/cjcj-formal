@@ -14,7 +14,6 @@ ROOT = Path(os.environ.get("CJCJ_ROOT") or os.environ.get("CJCJ") or "/root/cj_b
 manifest = json.loads(Path(__file__).with_name("anchors.json").read_text())
 entries = manifest["anchors"]
 sources, body, proved = {}, {}, set()
-findings = []
 
 
 def require(test, reason):
@@ -66,12 +65,6 @@ def check(i, claim, domain, property_for, change):
         detail = " ".join(str(witness).split())
     print("[NEG] SAT mutant rejected", change, detail)
     proved.add(i)
-
-
-def finding(i, label, violation, *inputs):
-    model = solve(sat, violation, *inputs)
-    print("[FIND] SAT", i, label, " ".join(str(model).split()))
-    findings.append(i)
 
 
 def lookup(key, mapping, default=-1):
@@ -129,10 +122,9 @@ def dispatch():
     routes = {j: family.index(next(dest for src, dest in arms if src in set(ancestors(t))))
               for j, t in enumerate(family)}
     k = Int("class_id")
-    check(2, "ordinary VarDecl, PropDecl and FuncParam use distinct printers",
-          And(k >= 0, k < 3), lambda m: lookup(k, {**routes, 2: 0} if m else routes) == k,
-          "move VarDecl ahead of FuncParam")
-    finding(2, "MacroExpandParam reaches printFuncParam", lookup(k, routes) == 2, k == 3)
+    check(2, "VarDecl, PropDecl, FuncParam and MacroExpandParam use distinct printers",
+          And(k >= 0, k < len(family)), lambda m: lookup(k, {**routes, 3: 2} if m else routes) == k,
+          "move FuncParam ahead of MacroExpandParam")
 
     # Compare numeric dispatch against symbolic handler names, ignoring comments.
     walk = re.findall(r"case (\d+)u8 => walk(\w+)Children\(curNode(, hasWalkedDesugar)?\)", body[3])
@@ -229,7 +221,7 @@ def replacement():
     owners = dict(re.findall(r"Some\((\w+)\) <- \(node as (\w+)\)", collector))
     targets = re.findall(r"updateExprField\((\w+)\.(\w+), \1, ExprFieldKind\.(\w+)", collector)
     expected = {tags.index(tag): slots.index((owners[var], slot)) for var, slot, tag in targets}
-    require(len(expected) == 32, "collector field extraction")
+    require(len(expected) == len(targets) == 33, "collector field extraction")
     field, other = Ints("field other")
     present, cast, box = Bools("parent cast box")
     def prop(m):
@@ -250,10 +242,10 @@ def replacement():
     # that the replacement code can write. Compare optional and paren bases.
     optional = tags.index("OPTIONAL_BASE_EXPR")
     paren = tags.index("PAREN_EXPR_VALUE")
-    finding(4, "optional base has a replacement slot but no collector entry",
-            And(lookup(field, route) >= 0, lookup(field, expected) == -1,
-                lookup(other, expected) == lookup(other, route), lookup(other, route) >= 0),
-            field == optional, other == paren)
+    require(all(expected[t] == route[t] for t in (optional, paren)), "optional/paren base collected")
+    solve(unsat, field == optional, lookup(field, expected) != lookup(field, route))
+    missing_optional = {k: v for k, v in expected.items() if k != optional}
+    solve(sat, field == optional, lookup(field, missing_optional) != lookup(field, route))
 
 
 def copy_fields(i, cls, plain, cloned, fault, wrong_source=None):
@@ -316,12 +308,13 @@ def cloning():
     check(8, "fresh valid expression redirects only a self mapExpr before visit",
           And(src > 0, dst > 0, src != dst, link >= 0, link != dst),
           map_link, "retain a mapExpr self-link to the original")
-    # New literal, default visitor. CopyNodeField and the rearranger do not set semiPos.
+    # New literal, default visitor. Check both the presence bit and source position.
     semi, pos = Bool("source_hasSemi"), Int("semicolon_column")
     copied_semi = semi if "clonedExpr.hasSemi = source.hasSemi" in body[8] else False
     copied_pos = pos if "clonedExpr.semiPos = source.semiPos" in body[8] else 0
-    finding(8, "clone has a semicolon but no position", And(copied_semi, copied_pos == 0),
-            semi, pos == 2)
+    solve(unsat, semi, pos > 0, Not(And(copied_semi, copied_pos == pos)))
+    dropped_pos = 0
+    solve(sat, semi, pos > 0, Not(And(copied_semi, dropped_pos == pos)))
 
 
 def semantic_fields():
@@ -411,9 +404,11 @@ def parsing():
           And(scope >= 0, scope <= 2, mode >= 0, mode <= 2), local_mode, "permit member mode suffixes")
     branch = body[6].split("let decl = ParseFuncDecl(")[1].split("return decl")[0]
     ann, keyword, count = Ints("annotation_line keyword_line annotation_count")
-    remaining = 0 if branch.index("annos.clear()") < branch.index("SetBeginToAnnotationsBegin") else count
-    finding(6, "unmodified function span excludes leading annotation",
-            If(remaining > 0, ann, keyword) > ann, count == 1, ann == 1, keyword == 2)
+    require(branch.index("decl.begin = annos[0].begin") < branch.index("annos.clear()"),
+            "annotation start captured before clearing")
+    start = If(And(count > 0, Or(keyword == 0, ann < keyword)), ann, keyword)
+    solve(unsat, count > 0, ann < keyword, start != ann)
+    solve(sat, count > 0, ann < keyword, keyword != start)
 
     # Ordinary bodyless non-CJMP declarations with a FuncBody container,
     # no explicit abstract modifier and no foreign owner. Model the final diagnostics.
@@ -473,12 +468,13 @@ def parsing():
           "stamp a macro initializer as ALL")
 
     # Before the next non-END token. Skip(COMMA) consumes one token on success.
-    def separator(has, connected, param, commas, newline, m=False):
+    def separator(has, connected, param, commas, newline, m=False, double_skip=False):
         need = And(has, connected)
         missing = And(need, commas == 0)
         left = commas - If(And(need, commas > 0), 1, 0)
-        skip_again = And(param, left > 0)
-        connected_next = If(param, skip_again, connected)
+        test_param = And(param, Or(Not(need), double_skip))
+        skip_again = And(test_param, left > 0)
+        connected_next = If(test_param, skip_again, connected)
         left = left - If(skip_again, 1, 0)
         missing_line = And(has, Not(connected_next), Not(newline))
         return And(Not(missing) if not m else True, Not(missing_line)), connected_next, left
@@ -493,8 +489,10 @@ def parsing():
     first, state, _ = separator(False, False, True, 0, False)
     second, state, _ = separator(True, state, True, commas, False)
     third, _, left = separator(True, state, True, commas, False)
-    finding(31, "third same-line parameter rejected after consuming its comma",
-            And(first, second, Not(third), left == 0), commas == 1)
+    require("} else if (isParamMacro)" in body[31], "consume the parameter comma once")
+    solve(unsat, commas == 1, Not(And(first, second, third, left == 0)))
+    bad_third, _, _ = separator(True, state, True, commas, False, double_skip=True)
+    solve(sat, commas == 1, first, second, third, left == 0, Not(bad_third))
 
     # Inductive step for a fold over RestParam occurrences in the first list.
     seen, named, qualified, owner_foreign, struct, foreign = Bools(
@@ -570,7 +568,7 @@ def schemas():
         string, "StructField_3_1", string, string, strings, strings, tables("Imports"),
         tables("SemaTy"), tables("Decl"), tables("Expr"), tables("CompositeValue"),
         "Field_UInt8_1", "Field_UInt8_1", string, tables("FileInfo"), strings,
-        "Offset/Table_CompilationOptions"], "20_VectorOfTables_Decl")
+        "Offset/Table_CompilationOptions", "StructField_16_8"], "20_VectorOfTables_Decl")
     position = "StructField_20_4"
     verify_table(20, "DECL", [
         "Field_UInt16_2", "Field_Bool_1", string, "Offset/Table_FullId", "Offset/Table_Generic",
@@ -676,9 +674,8 @@ def main():
     parsing()
     schemas()
     modules()
-    require(proved == set(range(1, 36)) and sorted(findings) == [2, 4, 6, 8, 31], "missing evidence")
-    print(f"[PASS] {len(proved)} nonvacuous Z3 proofs, {len(proved)} mutants rejected, "
-          f"{len(findings)} separate defect witnesses")
+    require(proved == set(range(1, 36)), "missing evidence")
+    print(f"[PASS] {len(proved)} nonvacuous Z3 proofs, {len(proved)} mutants rejected")
 
 
 if __name__ == "__main__":

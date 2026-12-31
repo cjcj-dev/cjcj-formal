@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+import json
+import os
+import sys
+import tempfile
+
+if any("harness_" in a and a.endswith(".c") for a in sys.argv):
+    with tempfile.NamedTemporaryFile(mode="w", prefix="gcc-", suffix=".json", delete=False) as f:
+        json.dump([os.getcwd(), sys.argv[1:]], f)
+os.execv("/usr/bin/gcc", ["/usr/bin/gcc", *sys.argv[1:]])

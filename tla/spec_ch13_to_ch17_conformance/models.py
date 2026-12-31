@@ -139,22 +139,22 @@ def conditions(s, src, rules):
     print('  EXT-1 additional built-ins:', ', '.join(sorted(extra)))
     matrix = {constants[key]: re.findall(r'TokenKind\.(\w+)', ops)
               for key, ops in re.findall(r'\((\w+_STR), \[([^\]]*)\]\)', src['CONDITION_OP'])}
-    default = re.search(r'return (true|false)\s*\}$', src['ConditionSupportsOp'])[1] == 'true'
+    if not re.search(r'return IsJudgeBinaryExpr\(op\)\s*\}$', src['ConditionSupportsOp']):
+        raise RuntimeError('changed custom comparison fallback')
     ops = ['EQUAL', 'NOTEQ', 'GT', 'LT', 'GE', 'LE']
     op = z.Int('comparison')
     string = z.Bool('string_literal')
     dom = between(op, 0, 5)
     def supports(key):
         if key not in matrix:
-            return z.BoolVal(default)
+            return op < 2  # IsJudgeBinaryExpr: == and !=
         return z.Or(*[op == ops.index(tok) for tok in matrix[key]])
     s.prove('14 debug/test have no comparison operators', dom,
             z.Not(z.Or(supports('debug'), supports('test'))))
     impl = z.And(string, supports('feature'))
     ref = z.And(string, op < 2)
-    s.prove('14 custom comparisons / characterize exact difference', dom,
-            z.Xor(impl, ref) == z.And(string, op >= 2))
-    s.violation('custom ordering', z.And(dom, impl), ref, op, string, gap='GAP-1')
+    s.prove('14 custom comparisons / equality only', dom, impl == ref)
+    s.violation('custom ordering accepted', z.And(dom, string), ref, op, string)
     return extra
 
 

@@ -66,7 +66,7 @@ def main():
     suite = Suite()
     extra_names = check_rules(suite, source, rules)
     check_machines(suite, source)
-    require(suite.mutations >= 6 and suite.gaps == {'GAP-1', 'GAP-2'}, 'missing witnesses')
+    require(suite.mutations >= 6 and suite.gaps == {'GAP-2'}, 'missing witnesses')
     if CJC.is_file() and SDK.is_dir():
         print('Live compiler checks', flush=True)
         groups, diagnostics, ran = check_live(extra_names, suite.ffi_cases)
@@ -75,7 +75,7 @@ def main():
     else:
         print(f'[SKIP] live compiler/SDK unavailable ({CJC}); source anchors, Z3 proofs and state machines verified')
         print(f'PASS  {suite.proofs} proofs, {suite.mutations} violated-invariant controls')
-    print('Reproduced GAP-1, GAP-2, EXT-1 and AMB-1. See FINDINGS.md for scope.')
+    print('Reproduced GAP-2, EXT-1 and AMB-1. See FINDINGS.md for scope.')
 
 
 if __name__ == '__main__':

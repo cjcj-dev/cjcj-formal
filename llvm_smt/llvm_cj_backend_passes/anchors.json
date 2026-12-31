@@ -92,7 +92,9 @@
         "unsigned LargeNum = AddSize / (4096 * 4096);",
         "MCInstBuilder(MOVZXi).addReg(X9).addImm(LargeNum << 8).addImm(16));",
         "unsigned LeftSize = FrameSize - AddSize;",
-        "MCInstBuilder(Bcc).addImm(AArch64CC::GT).addExpr(SlowExpr);"
+        "MCInstBuilder(Bcc).addImm(AArch64CC::HS).addExpr(SlowExpr);",
+        "MCInstBuilder(Bcc).addImm(AArch64CC::HI).addExpr(SlowExpr);",
+        "MCInstBuilder(Bcc).addImm(AArch64CC::HI).addExpr(BrExpr);"
       ]
     },
     {

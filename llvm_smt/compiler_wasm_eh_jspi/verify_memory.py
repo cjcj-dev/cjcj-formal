@@ -106,6 +106,14 @@ def memops(suite, chir):
     for kind in kinds:
         size = int(sizes.get(kind, size_default)[:-3])
         local = values.get(kind, value_default)
+        if kind == "TYPE_FLOAT16":
+            # binary16 bits in memory, widened to an f32 local by unpackHalf / packHalf.
+            half = r"case TypeKind.TYPE_FLOAT16 =>\s+"
+            if (size, local) != (2, "WASM_F32") or not (
+                    re.search(half + r"f\.i32Load16U\(offset: offset\)\s+unpackHalf\(f\)", chir) and
+                    re.search(half + r"f\.op\(0xBBu8\)\s+packHalf\(f\)\s+f\.i32Store16\(offset: offset\)", chir)):
+                bad.append(kind)
+            continue
         for table, default in ((loads, load_default), (stores, store_default)):
             if memop(table.get(kind, default)) != (local, size):
                 bad.append(kind)

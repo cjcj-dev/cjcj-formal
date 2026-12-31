@@ -1,7 +1,7 @@
 {
   "suite": "llvm_cangjie_upstream_passes",
   "repo": "cjcj-llvm",
-  "revision": "f9cdabdf87147eb786b62c9c3b05a5f84d4fef0e",
+  "revision": "ec186bcc40e2f5428cfcdce14e279ccca4b73b9c",
   "upstream": "llvmorg-23.1.8",
   "anchors": [
     {
@@ -1035,7 +1035,7 @@
       "file": "llvm/lib/Target/X86/X86MCInstLower.cpp",
       "symbols": [
         "emitCJSafepointInlineCheck",
-        "emitCJStackCheck"
+        "emitCangjieStackCheck"
       ],
       "clauses": [
         "if (!EnableSafepointOutline && ID == Cangjie::CJStatepointID::Safepoint)"
@@ -1294,7 +1294,7 @@
         "emitCJSafepointInlineCheck"
       ],
       "clauses": [
-        "MCInstBuilder(Bcc).addImm(AArch64CC::GT)",
+        "MCInstBuilder(Bcc).addImm(AArch64CC::HI).addExpr(BrExpr)",
         "unsigned LeftSize = FrameSize - AddSize;",
         "MCInstBuilder(MOVZXi).addReg(X9).addImm(LeftSize).addImm(0)"
       ],

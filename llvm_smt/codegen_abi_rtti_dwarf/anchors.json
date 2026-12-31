@@ -1,7 +1,7 @@
 {
   "suite": "codegen_abi_rtti_dwarf",
   "repo": "cjcj",
-  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "revision": "cc2b1bf7f3eb36b9f63b58c9e07cec346a24d99d",
   "anchors": [
     {
       "repo": "cjcj",
@@ -38,9 +38,9 @@
         531,
         540,
         545,
-        998,
         1002,
-        1199
+        1006,
+        1203
       ],
       "patterns": [
         "if \\(let Some\\(n\\) <\\- layout\\.knownSize\\) \\{ size \\+= n \\} else \\{ unionSize = None \\}",
@@ -107,9 +107,9 @@
         "AppendZeroSizeGVGuard"
       ],
       "lines": [
-        36,
-        44,
-        82
+        40,
+        47,
+        85
       ],
       "patterns": [
         "if \\(UInt32\\(typeAlignment\\) > preferredAlignment\\) \\{ preferredAlignment = UInt32\\(typeAlignment\\) \\}",
@@ -181,8 +181,8 @@
         "GenerateTupleTypeCast"
       ],
       "lines": [
-        508,
-        510
+        486,
+        488
       ],
       "patterns": [
         "if \\(addressSpace == 0u32 \\&\\& irBuilder\\.IsTypeContainsRef\\(targetLLVMType\\)\\) \\{",
@@ -214,10 +214,10 @@
         "CreateEnumGEP"
       ],
       "lines": [
-        565,
-        573,
-        611,
-        613
+        566,
+        574,
+        612,
+        614
       ],
       "patterns": [
         "CJC_ASSERT\\(typeCastExpr\\.Result\\(\\)\\.getOrThrow\\(\\)\\.GetEnumCaseIndex\\(\\)\\.isSome\\(\\)\\)",
@@ -233,7 +233,9 @@
       "model": "layout",
       "symbols": [
         "GenLayoutForStructure",
-        "EmitForStaticGI"
+        "EmitForStaticGI",
+        "ConstructorLayoutType",
+        "ComputeLLVMLayout"
       ],
       "lines": [
         10,
@@ -241,11 +243,13 @@
         74,
         76,
         152,
-        356,
-        357,
-        358,
-        364,
-        367
+        276,
+        277,
+        285,
+        286,
+        287,
+        288,
+        354
       ],
       "patterns": [
         "public var size: UInt32 = 0u32",
@@ -253,11 +257,13 @@
         "LLVMLinkage\\.LinkOnceODR",
         "LLVMLinkage\\.Private",
         "typeInfoVec\\[TypeInfoLayout\\.instanceSizeIndex\\] = unsafe \\{ LLVMConstInt\\(i32Ty, UInt64\\(layout\\.size\\), 0\\) \\}",
-        "let nonRefLayout = ArenaCGType\\.ComputeAssociatedNonRefLayout\\(cgMod, layout\\.fieldTypes\\)",
-        "if \\(ArenaCGType\\.NeedAndroidArm32AlignedEnumLayout\\(cgCtx\\.GetCompileOptions\\(\\)\\.target\\)\\) \\{",
-        "layout\\.size = nonRefLayout\\.size",
-        "offsets\\.add\\(unsafe \\{ LLVMConstInt\\(i32Ty, UInt64\\(nonRefLayout\\.offsets\\[idx\\]\\), 0\\) \\}\\)",
-        "let layoutType = GetLLVMStructType\\(cgMod, layout\\.fieldTypes, GetClassObjLayoutName\\(className\\)\\)"
+        "let packed = cgMod\\.GetArenaCGType\\(chirEnumType\\)\\.HasPackedEnumConstructors\\(\\)",
+        "return GetLLVMStructType\\(cgMod, fields, GetClassObjLayoutName\\(className\\), packed: packed\\)",
+        "let layoutType = ConstructorLayoutType\\(layout\\.fieldTypes, className\\)",
+        "layout\\.size = UInt32\\(cgMod\\.GetTypeSize\\(layoutType\\)\\)",
+        "layout\\.align = UInt32\\(cgMod\\.GetABITypeAlignment\\(layoutType\\)\\)",
+        "layout\\.offsets = cgMod\\.GetArenaLLVMDeclarations\\(\\)\\.TypeInfos\\.EnumCtorOffsets\\(tiName, layoutType\\)",
+        "return ComputeLLVMLayout\\(fields, tiName, className\\)"
       ],
       "previously_anchored": false
     },
@@ -407,7 +413,7 @@
         419,
         430,
         432,
-        438
+        440
       ],
       "patterns": [
         "let idx = paramIdx \\+ 1u32",
@@ -470,9 +476,9 @@
         "TryGetSpecialRetValueStorage"
       ],
       "lines": [
-        62,
         68,
-        69
+        74,
+        75
       ],
       "patterns": [
         "if \\(returnValue != resultValue\\) \\{",
@@ -908,8 +914,8 @@
         "Location"
       ],
       "lines": [
-        38,
-        46
+        39,
+        47
       ],
       "patterns": [
         "if \\(block\\.group != ARENA_INVALID_ID \\&\\& \\(block\\.flags \\& ARENA_LANDING_PAD\\) != 0\\) \\{ return true \\}",
@@ -927,9 +933,9 @@
       ],
       "lines": [
         34,
-        82,
-        85,
-        91
+        84,
+        87,
+        93
       ],
       "patterns": [
         "EmitLandingPad\\(cgMod, body, id, block\\)",
@@ -1009,9 +1015,9 @@
         "CreatePackageInitResetFunction"
       ],
       "lines": [
-        1508,
-        1829,
-        1859
+        1560,
+        1881,
+        1911
       ],
       "patterns": [
         "irBuilder\\.AddLandingPadCatchAllClause\\(landingPad\\)",
@@ -1071,8 +1077,8 @@
       ],
       "lines": [
         2273,
-        3048,
-        3129
+        3054,
+        3135
       ],
       "patterns": [
         "return TxH<LLVMOpaqueValue>\\(TxBd\\(builder\\)\\.Emit\\(OP_LANDINGPAD, TxT\\(valueType\\), Array<LLValue>\\(\\), TxS\\(name\\)\\)\\)",
@@ -1094,27 +1100,27 @@
       "lines": [
         613,
         618,
-        994,
-        999,
-        1345,
-        1346,
-        1349,
-        1377,
-        1386,
-        1389,
-        1390,
-        1916,
-        2122
+        1008,
+        1009,
+        1355,
+        1356,
+        1359,
+        1397,
+        1395,
+        1399,
+        1400,
+        1882,
+        2088
       ],
       "patterns": [
         "let key = LexicalBlockKey\\(scopeInfo\\[0\\], parent\\.toUIntNative\\(\\), scopeInfo\\[i\\]\\)",
         "LLVMDIBuilderCreateLexicalBlock\\(raw, parent, LLVMDIScopeGetFile\\(subprogram\\), begin\\.line, begin\\.column\\)",
-        "let align = cgMod\\.GetABITypeAlignment\\(llvmType\\)",
+        "let align = MemberAlignmentInBits\\(llvmType, field\\)",
         "let offset = cgMod\\.GetOffsetOfElement\\(llvmType, UInt32\\(idx\\)\\) \\* 8u64 \\+ boxOffset",
         "let structSize = UInt64\\(cgStructType\\.GetSize\\(\\)\\.getOrThrow\\(\\)\\) \\* 8u64",
-        "let structAlign = UInt32\\(cgStructType\\.GetAlign\\(\\)\\.getOrThrow\\(\\)\\)",
+        "let structAlign = UInt32\\(cgStructType\\.GetAlign\\(\\)\\.getOrThrow\\(\\)\\) \\* 8u32",
         "structSize \\+ boxOffset, structAlign, FlagZero, \"\\$\" \\+ boxOffset\\.toString\\(\\) \\+ \"_\" \\+ identifier\\)",
-        "let align = UInt32\\(cgStructType\\.GetAlign\\(\\)\\.getOrThrow\\(\\)\\)",
+        "let align = MemberAlignmentInBits\\(cgType, cgElemType\\)",
         "let physical = cgStructType\\.layout\\.PhysicalFieldIndex\\(UInt32\\(idx\\)\\)",
         "let offset = cgMod\\.GetOffsetOfElement\\(cgType, physical\\) \\* 8u64 \\+ boxOffset",
         "elements\\.add\\(createMemberType\\(fwdDecl, member\\.name, diFile, 1u32, bitInSize, align, offset,",

@@ -32,7 +32,7 @@
       "symbols": [
         {
           "name": "loaderGetOrCreateTypeInfoForReflect",
-          "line": 1556
+          "line": 1557
         }
       ],
       "patterns": [
@@ -158,13 +158,18 @@
       "symbols": [
         {
           "name": "loaderIsTupleTypeOf",
-          "line": 2054
+          "line": 2125
+        },
+        {
+          "name": "loaderIsTupleTypeOfImpl",
+          "line": 2055
         }
       ],
       "patterns": [
-        "if (u1 != 0u32 && u1 == u2)",
+        "if (ti == targetTypeInfo || (u1 != 0u32 && u1 == u2))",
         "let off = UInt64(rawReadU32(offsets + idx * 4u64)) + base",
-        "if (!loaderIsTupleTypeOf(obj + off, fieldTi, targetFieldTi))"
+        "!loaderIsTupleTypeOfImpl(baseObj, dataPtr + off, fieldTi, targetFieldTi)",
+        "asmCallFn3(oopHook, baseObj, slotAddr, 0u64)"
       ]
     },
     {
@@ -176,7 +181,7 @@
       "symbols": [
         {
           "name": "loaderRegisterImagePrepared",
-          "line": 698
+          "line": 700
         }
       ],
       "patterns": [
@@ -288,7 +293,7 @@
         }
       ],
       "patterns": [
-        "let deadline = startNs + UInt64(timeoutNs)",
+        "let deadline = rtApiSaturatingDeadline(startNs, timeoutNs)",
         "if (nowNs >= deadline)",
         "let w = osAddrWaitTimed32(statePtr, TASK_STATE_WAITING, liveTsPtr(tsBuf))"
       ]
@@ -320,7 +325,7 @@
       "symbols": [
         {
           "name": "timFindExtensionDataAny",
-          "line": 1695
+          "line": 1696
         }
       ],
       "patterns": [
@@ -338,7 +343,7 @@
       "symbols": [
         {
           "name": "netSockBind",
-          "line": 280
+          "line": 297
         }
       ],
       "patterns": [
@@ -356,7 +361,7 @@
       "symbols": [
         {
           "name": "__muloti4",
-          "line": 1577
+          "line": 1593
         }
       ],
       "patterns": [
@@ -380,7 +385,7 @@
       "patterns": [
         "let fa = if (fk < 0i8) { 4u32 } else { UInt32(wasmReadU8(f + CJW_TI_ALIGN_OFFSET)) }",
         "return alignUpU32(total, UInt32(wasmReadU8(ti + CJW_TI_ALIGN_OFFSET)))",
-        "let a = UInt32(wasmReadU8(comp + CJW_TI_ALIGN_OFFSET))"
+        "let a = if (cjwTiKind(comp) < 0i8) { 4u32 } else { UInt32(wasmReadU8(comp + CJW_TI_ALIGN_OFFSET)) }"
       ]
     },
     {
@@ -392,7 +397,7 @@
       "symbols": [
         {
           "name": "rtSigCodeNameId",
-          "line": 238
+          "line": 236
         }
       ],
       "patterns": [
@@ -463,7 +468,7 @@
       "symbols": [
         {
           "name": "winWaitReady",
-          "line": 728
+          "line": 731
         }
       ],
       "patterns": [
@@ -481,7 +486,7 @@
       "symbols": [
         {
           "name": "netSockRecvfromTimeout",
-          "line": 1228
+          "line": 1245
         }
       ],
       "patterns": [
@@ -499,13 +504,18 @@
       "symbols": [
         {
           "name": "schedLiveSetCJCommandLineArgs",
-          "line": 6125
+          "line": 6152
         }
       ],
       "patterns": [
         "let ptrTableBytes = (n + 1u64) * 8u64",
         "let allocBytes = (rawTotal + 4095u64) & (!4095u64)",
-        "let _ = vmemRelease(oldAddr, oldBytes)"
+        "g_rtCmdRetiredHead = oldAddr",
+        "let rawTotal = SCHED_CMD_SLAB_HDR_BYTES + ptrTableBytes + strTotal",
+        "sLen + 1u64 > slabEnd - cursor"
+      ],
+      "absent": [
+        "vmemRelease(oldAddr"
       ]
     },
     {
@@ -522,8 +532,10 @@
       ],
       "patterns": [
         "let need = g_npending + g_nfinalizers + 1u32",
-        "while (cap < need) { cap *= 2u32 }",
-        "g_nfinalizers += 1u32"
+        "while (cap < need) {",
+        "g_nfinalizers += 1u32",
+        "g_npending >= 0x2000_0000u32 - g_nfinalizers",
+        "if (cap > 0x1000_0000u32) {"
       ]
     },
     {
@@ -558,7 +570,7 @@
       ],
       "patterns": [
         "while (logRes < 8u64 && probe <= halfCap)",
-        "if (prevSum >= (currSum << 2u64))",
+        "if ((prevSum >> 2u64) >= currSum)",
         "let chosen = zCycleMax(lower, zCycleMin(raw, upper))"
       ]
     },
@@ -589,7 +601,7 @@
       "symbols": [
         {
           "name": "loaderSlotContainsAddr",
-          "line": 403
+          "line": 405
         }
       ],
       "patterns": [
@@ -646,9 +658,11 @@
         }
       ],
       "patterns": [
-        "if (b0 == 116u8 && b1 == 99u8 && b2 == 112u8) { return NET_TYPE_TCP }",
-        "if (b0 == 100u8 && b1 == 111u8 && b2 == 109u8 &&",
-        "return NET_TYPE_BUTT"
+        "return NET_TYPE_BUTT",
+        "rawReadU8(netStr + 3u64) == 0u8) {\n            return NET_TYPE_TCP",
+        "rawReadU8(netStr + 3u64) == 0u8) {\n            return NET_TYPE_UDP",
+        "rawReadU8(netStr + 3u64) == 0u8) {\n            return NET_TYPE_RAW",
+        "rawReadU8(netStr + 6u64) == 0u8) {\n            return NET_TYPE_DOMAIN"
       ]
     },
     {
@@ -660,7 +674,7 @@
       "symbols": [
         {
           "name": "netSockSendTimeout",
-          "line": 731
+          "line": 748
         }
       ],
       "patterns": [
@@ -678,7 +692,7 @@
       "symbols": [
         {
           "name": "netSockSendtoTimeout",
-          "line": 1104
+          "line": 1121
         }
       ],
       "patterns": [
@@ -729,61 +743,97 @@
       "id": "F1",
       "file": "packages/rt_eh/src/demangler.cj",
       "line": 966,
+      "text": "if (dmIsOperatorName(cx))"
+    },
+    {
+      "id": "F1",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "line": 971,
       "text": "if (dmIsPrimitive(ch))"
     },
     {
       "id": "F2",
       "file": "packages/rt_eh/src/demangler.cj",
-      "line": 687,
+      "line": 684,
+      "text": "if (i != 0u64 && i % DM_MAX_ARGS == 0u64)"
+    },
+    {
+      "id": "F2",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "line": 691,
       "text": "if (ch == b'L')"
     },
     {
       "id": "F3",
       "file": "packages/rt_api/src/rt_live_api.cj",
       "line": 954,
-      "text": "let deadline = startNs + UInt64(timeoutNs)"
+      "text": "let deadline = rtApiSaturatingDeadline(startNs, timeoutNs)"
+    },
+    {
+      "id": "F3",
+      "file": "packages/rt_api/src/rt_live_api.cj",
+      "line": 1010,
+      "text": "if (delta >= !0u64 - startNs) { !0u64 }"
     },
     {
       "id": "F4",
       "file": "packages/rt_sched/sched_live.cj",
-      "line": 6190,
-      "text": "let _ = vmemRelease(oldAddr, oldBytes)"
+      "line": 6162,
+      "text": "rawWriteU64(oldAddr, g_rtCmdRetiredHead)"
+    },
+    {
+      "id": "F4",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 6223,
+      "text": "rawWriteU64(oldAddr, g_rtCmdRetiredHead)"
     },
     {
       "id": "F5",
       "file": "packages/rt_net/src/sock_core.cj",
-      "line": 143,
-      "text": "let b0 = rawReadU8(netStr)"
+      "line": 144,
+      "text": "if (b0 == 116u8) {"
+    },
+    {
+      "id": "F5",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "line": 148,
+      "text": "rawReadU8(netStr + 3u64) == 0u8"
     },
     {
       "id": "F6",
       "file": "packages/rt_sys/src/platform_darwin.cj",
-      "line": 1635,
-      "text": "res = sysDarwinKqueueAdd(kq, fd, DARWIN_EVFILT_READ, kflags, udata)"
+      "line": 1609,
+      "text": "if (op != EPOLL_CTL_ADD && op != EPOLL_CTL_MOD)"
+    },
+    {
+      "id": "F6",
+      "file": "packages/rt_sys/src/platform_darwin.cj",
+      "line": 1643,
+      "text": "if (res.isErr() && read && op == EPOLL_CTL_ADD)"
     },
     {
       "id": "F7",
       "file": "packages/rt_wasm/wasm_typeinfo.cj",
       "line": 196,
-      "text": "let a = UInt32(wasmReadU8(comp + CJW_TI_ALIGN_OFFSET))"
+      "text": "let a = if (cjwTiKind(comp) < 0i8) { 4u32 }"
     },
     {
       "id": "F8",
       "file": "packages/rt_wasm/wasm_gc.cj",
-      "line": 616,
-      "text": "while (cap < need) { cap *= 2u32 }"
+      "line": 627,
+      "text": "if (cap > 0x1000_0000u32) {"
     },
     {
       "id": "F9",
       "file": "packages/rt_loader/src/type_info_manager.cj",
-      "line": 2076,
-      "text": "let offsets = rawReadU64(ti + TI_OFF_FIELD_OFFSETS)"
+      "line": 2098,
+      "text": "asmCallFn3(oopHook, baseObj, slotAddr, 0u64)"
     },
     {
       "id": "F10",
       "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
       "line": 557,
-      "text": "if (prevSum >= (currSum << 2u64))"
+      "text": "if ((prevSum >> 2u64) >= currSum)"
     }
   ]
 }

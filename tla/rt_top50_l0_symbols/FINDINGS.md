@@ -1,5 +1,10 @@
 # rt_top50_l0_symbols: findings
 
+## Status at v0.0.10
+
+F1 and F7 are fixed. F1 is now proved for every KIND2 tag byte, and the old sign extension is kept as a
+rejected control. F7 is checked by its source line only. The text below describes the code before these fixes.
+
 Scope: 33 functions (36 definitions with overloads) in cjcj-runtime at 414c053.
 
 **No runtime bug is confirmed.** One latent decoding defect (F1) is certain from the source, but no
@@ -26,13 +31,13 @@ Basis: **Z3** = witness printed by run.py. **Inspection** = my reading of the so
 
 | ID | Location | What happens | Trigger | Basis |
 |---|---|---|---|---|
-| F1 | `packages/rt_loader/src/reflect_runtime.cj:508` | Tag bytes 128..255 come back negative | KIND2 enum with a tag >= 128; none known | Z3: byte=128 -> -128 |
+| F1 | **FIXED in v0.0.10.** Before: `packages/rt_loader/src/reflect_runtime.cj:508` | Tag bytes 128..255 come back negative | KIND2 enum with a tag >= 128; none known | Z3: byte=128 -> -128 |
 | F2 | `packages/rt_zgc_cycle/src/z_mcc_barriers.cj:1129` | Copies nothing when srcSize > dstSize; the raw and reference paths clamp to the smaller size. Generic forwards sizes unclamped at 1214 | Unequal sizes; no in-repo caller seen passing them | Z3: src=24, dst=16 -> 0 bytes vs 16 |
 | F3 | `packages/rt_zgc_cycle/src/z_mcc_barriers.cj:1160` | Backward copy rounds the last element up and writes past srcSize; the forward loop drops the partial tail | srcSize not a multiple of the element size | Z3: size=20, stride=8 -> ends at 24 |
 | F4 | `packages/rt_zgc_cycle/src/z_mcc_barriers.cj:1149` | Raw move without barriers although the component has references | gctib is 0; timCalculateGcTib leaves it 0 if allocation fails | Inspection |
 | F5 | `packages/rt_loader/src/type_info_manager.cj:1325` and cjcj `ArenaCGTypeInfos.cj:175` | A VArray passes its length as the argument count. The compiler stores that count in one byte and the runtime rejects more than 255 | Generic `VArray<T, $N>` with N > 255 | Z3: 300 -> 44 for the byte only; path by inspection |
 | F6 | `packages/rt_loader/src/type_info_manager.cj:1093` (also 1060) | If the constructor table cannot be allocated, the copied self-relative offset is published and resolves to a wrong address | Allocation failure | Z3: 0x1000+0x200 vs 0x9000+0x200 |
-| F7 | `packages/rt_loader/src/type_info_manager.cj:1253` | If `state` cannot be allocated, layout, bitmap, super and reflection setup are skipped, yet the TypeInfo is returned as valid | Allocation failure | Inspection |
+| F7 | **FIXED in v0.0.10** (returns 0 when `state` is null). Before: `packages/rt_loader/src/type_info_manager.cj:1253` | If `state` cannot be allocated, layout, bitmap, super and reflection setup are skipped, yet the TypeInfo is returned as valid | Allocation failure | Inspection |
 | F8 | `packages/rt_loader/src/type_info_manager.cj:1862` | A failed recursive update is ignored, so the interface default can be published instead of the superclass override | Allocation failure | Inspection |
 | F9 | `packages/rt_zgc_cycle/src/z_mcc_barriers.cj:1292` | Swap keeps the color read before the store barrier; compare-and-swap re-reads it at 1377 | A color flip between 1292 and 1306; not shown possible | Exhaustive model: stale color |
 | F10 | `packages/rt_loader/src/dynamic_loader.cj:1710` | A child package is silently left out of the result | anonMap failure | Inspection |

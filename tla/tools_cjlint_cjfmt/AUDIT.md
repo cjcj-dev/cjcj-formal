@@ -1,5 +1,9 @@
 # cjfmt and cjlint bounded logic audit
 
+## Status at v0.0.10
+
+The report tie order is now a reversal of raw emissions followed by a stable sort. Repeated normalization no longer flips ties, so that finding is fixed.
+
 The block formatter reached a fixed point after one pass in both models. A separate multiline comment search found **eight input and line-ending combinations that need a second pass**. The lint model also found a case where the diagnostic language changes suppression.
 
 These pure logic checks use synthetic inputs. They do not run the Cangjie compiler or either tool. Source paths are relative to `packages/` in `/tmp/wt_tools_009_lsp` at `3ae7f9fddb918f5ca9e46c512bd18443931cb1c8`. Both source directories have identical Git tree IDs at this checkout and the tools pin `e48eb1be331c42bc75a2b0bd6d42eb46c82cce69`.

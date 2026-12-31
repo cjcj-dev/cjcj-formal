@@ -1,12 +1,27 @@
 # Wave 31 Formal Verification Findings (`rt_top_l0_wave31`)
 
+## Status at v0.0.10
+
+Checked against cjcj-runtime `c9732ffd10`: 52 theorems, 92 rejected mutants, 0 open.
+
+F1-F10 are all fixed (12 regression pairs, because F5 and F6 have two parts each): `fixed` proves the repaired branch (UNSAT) and `neg:before_fix` shows the old branch still violates
+the property (SAT). Source anchors bind the repaired code. These are models of selected branches; the
+runtime was not executed.
+
+- F4: the old argv slab goes to a retired list and stays mapped, so it is never unmapped under a reader.
+- F6a: the rollback `EV_DELETE` result is ignored by the source. The proof assumes that delete succeeds.
+
+## Original audit (before the fixes)
+
+Line numbers and results below refer to the revision audited at the time.
+
 Read-only analysis of the next Top-40 uncovered `L0` symbols (ranks 1–40 in `cjcj-runtime` from `SYMBOL_COVERAGE_REPORT.md`) against `/root/cj_build/wt_010_perf_rt_v10`.
 
 All 10 findings below are backed by exact `file:line` source anchors (verified on every run by `run.py`) and reproducible Z3 SMT `SAT` witnesses.
 
 ---
 
-## F1 · `dmByPrefix` shadows 13 of 20 mangled operators behind `dmIsPrimitive`
+### F1 · `dmByPrefix` shadows 13 of 20 mangled operators behind `dmIsPrimitive`
 
 - **Anchor**: `packages/rt_eh/src/demangler.cj:966-973` (`dmByPrefix`), `packages/rt_eh/src/demangle_text.cj:353-376` (`dmOperator`), `packages/rt_eh/src/demangler.cj:231-248` (`dmIsOperatorName`, `dmIsPrimitive`)
 - **Category**: EH / Demangler logic defect
@@ -25,7 +40,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F2 · `dmNested` drops 16 prior components when 17th component is a lambda (`L`) or extend (`X`)
+### F2 · `dmNested` drops 16 prior components when 17th component is a lambda (`L`) or extend (`X`)
 
 - **Anchor**: `packages/rt_eh/src/demangler.cj:687-706, 742-754` (`dmNested`)
 - **Category**: EH / Demangler data loss
@@ -35,7 +50,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F3 · `rtApiLiveGetTaskRetWithTimeout` deadline wraps under `@OverflowWrapping`, causing immediate spurious `RT_E_TIMEOUT`
+### F3 · `rtApiLiveGetTaskRetWithTimeout` deadline wraps under `@OverflowWrapping`, causing immediate spurious `RT_E_TIMEOUT`
 
 - **Anchor**: `packages/rt_api/src/rt_live_api.cj:953-986` (`rtApiLiveGetTaskRetWithTimeout`)
 - **Category**: Scheduler / Timing arithmetic overflow
@@ -45,7 +60,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F4 · `schedLiveSetCJCommandLineArgs` / `schedLiveGetCommandLineArgs` concurrent premature slab unmapping
+### F4 · `schedLiveSetCJCommandLineArgs` / `schedLiveGetCommandLineArgs` concurrent premature slab unmapping
 
 - **Anchor**: `packages/rt_sched/sched_live.cj:6136-6139, 6180-6191, 6204-6206` (`schedLiveSetCJCommandLineArgs`, `schedLiveGetCommandLineArgs`)
 - **Category**: Concurrency / Memory lifecycle race
@@ -55,7 +70,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F5 · `netSockStrToNetType` reads past NUL terminator on short strings and accepts invalid trailing suffixes
+### F5 · `netSockStrToNetType` reads past NUL terminator on short strings and accepts invalid trailing suffixes
 
 - **Anchor**: `packages/rt_net/src/sock_core.cj:138-163` (`netSockStrToNetType`)
 - **Category**: Net / Memory boundary & input validation defect
@@ -69,7 +84,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F6 · `darwinEpollCtlCompat` leaks `EVFILT_READ` on `EVFILT_WRITE` failure and accepts unknown `op` codes as `EPOLL_CTL_ADD`
+### F6 · `darwinEpollCtlCompat` leaks `EVFILT_READ` on `EVFILT_WRITE` failure and accepts unknown `op` codes as `EPOLL_CTL_ADD`
 
 - **Anchor**: `packages/rt_sys/src/platform_darwin.cj:1603-1645` (`darwinEpollCtlCompat`)
 - **Category**: Platform / kqueue state consistency & ABI validation
@@ -83,7 +98,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F7 · Wasm `typeSize` (`CJW_KIND_VARRAY`) ignores pointer alignment (`4`) for reference component types
+### F7 · Wasm `typeSize` (`CJW_KIND_VARRAY`) ignores pointer alignment (`4`) for reference component types
 
 - **Anchor**: `packages/rt_wasm/wasm_typeinfo.cj:182, 190-204, 515` (`typeSize`)
 - **Category**: Wasm ABI / Layout size mismatch
@@ -93,7 +108,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F8 · `cjw_finalizer_register` 32-bit doubling loop wraps to `0` and loops forever when `need > 0x8000_0000`
+### F8 · `cjw_finalizer_register` 32-bit doubling loop wraps to `0` and loops forever when `need > 0x8000_0000`
 
 - **Anchor**: `packages/rt_wasm/wasm_gc.cj:602-625` (`cjw_finalizer_register`)
 - **Category**: Wasm GC / Non-termination & allocation wrap
@@ -103,7 +118,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F9 · `loaderIsTupleTypeOf` lacks null table guards and passes an interior pointer to `LOADER_HOOK_OOP_LOAD` on nested tuples
+### F9 · `loaderIsTupleTypeOf` lacks null table guards and passes an interior pointer to `LOADER_HOOK_OOP_LOAD` on nested tuples
 
 - **Anchor**: `packages/rt_loader/src/type_info_manager.cj:2076-2106` (`loaderIsTupleTypeOf`) vs `packages/rt_wasm/wasm_typeinfo.cj:1149-1169` (`isTupleTypeOfImpl`)
 - **Category**: Loader / GC barrier ABI & null safety
@@ -116,7 +131,7 @@ All 10 findings below are backed by exact `file:line` source anchors (verified o
 
 ---
 
-## F10 · `zUpdateDynamicTenuring` shift overflow on `currSum << 2u64` and omitted age-15 bucket
+### F10 · `zUpdateDynamicTenuring` shift overflow on `currSum << 2u64` and omitted age-15 bucket
 
 - **Anchor**: `packages/rt_zgc_cycle/src/z_relocate.cj:545-568` (`zUpdateDynamicTenuring`)
 - **Category**: ZGC / Heuristic arithmetic overflow & off-by-one scan

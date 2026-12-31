@@ -57,7 +57,7 @@
         "public func remove(element: T): Bool",
         "public func retain(all!: Set<T>): Unit",
         "public func reserve(additional: Int64): Unit",
-        "this.myMap.putWithoutResize(i, ())"
+        "add(initElement(i))"
       ]
     },
     {

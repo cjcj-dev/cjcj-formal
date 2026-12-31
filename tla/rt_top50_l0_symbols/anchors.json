@@ -23,7 +23,7 @@
    "symbols": [
     {
      "name": "zMccArrayCopyStruct",
-     "line": 1127
+     "line": 1126
     }
    ],
    "patterns": [
@@ -39,7 +39,7 @@
    "symbols": [
     {
      "name": "zMccArrayCopyGeneric",
-     "line": 1194
+     "line": 1193
     }
    ],
    "patterns": [
@@ -82,7 +82,7 @@
    "symbols": [
     {
      "name": "zMccAtomicCompareSwapReference",
-     "line": 1335
+     "line": 1334
     }
    ],
    "patterns": [
@@ -97,7 +97,7 @@
    "symbols": [
     {
      "name": "zMccAtomicSwapReference",
-     "line": 1284
+     "line": 1283
     }
    ],
    "patterns": [
@@ -175,7 +175,7 @@
     }
    ],
    "patterns": [
-    "Int32(Int8(rawReadU8(obj + 8u64)))"
+    "return Int32(rawReadU8(obj + 8u64))"
    ]
   },
   {
@@ -214,7 +214,7 @@
    "symbols": [
     {
      "name": "timBuildNewTypeInfo",
-     "line": 1185
+     "line": 1186
     }
    ],
    "patterns": [
@@ -228,7 +228,7 @@
    "symbols": [
     {
      "name": "loaderUpdateVMT",
-     "line": 1808
+     "line": 1809
     }
    ],
    "patterns": [
@@ -242,7 +242,7 @@
    "symbols": [
     {
      "name": "loaderCollectSubPackagesPinned",
-     "line": 1650
+     "line": 1726
     }
    ],
    "patterns": [
@@ -256,7 +256,7 @@
    "symbols": [
     {
      "name": "buildFunctionRanges",
-     "line": 589
+     "line": 591
     }
    ],
    "patterns": [
@@ -312,11 +312,11 @@
    "symbols": [
     {
      "name": "streamWait",
-     "line": 740
+     "line": 774
     },
     {
      "name": "streamWait",
-     "line": 746
+     "line": 780
     }
    ],
    "patterns": [
@@ -330,11 +330,11 @@
    "symbols": [
     {
      "name": "socketCompletion",
-     "line": 206
+     "line": 220
     },
     {
      "name": "socketCompletion",
-     "line": 212
+     "line": 226
     }
    ],
    "patterns": [
@@ -349,7 +349,7 @@
    "symbols": [
     {
      "name": "netSockAcceptTimeout",
-     "line": 405
+     "line": 422
     }
    ],
    "patterns": [
@@ -363,7 +363,7 @@
    "symbols": [
     {
      "name": "netSockRecvTimeout",
-     "line": 888
+     "line": 905
     }
    ],
    "patterns": [
@@ -377,7 +377,7 @@
    "symbols": [
     {
      "name": "netSockConnectTimeout",
-     "line": 542
+     "line": 559
     }
    ],
    "patterns": [
@@ -391,7 +391,7 @@
    "symbols": [
     {
      "name": "schedLiveCJThreadNewCore",
-     "line": 2324
+     "line": 2335
     }
    ],
    "patterns": [
@@ -405,7 +405,7 @@
    "symbols": [
     {
      "name": "schedTryStackGrowForCJThread",
-     "line": 1157
+     "line": 1168
     }
    ],
    "patterns": [
@@ -487,26 +487,26 @@
   {
    "file": "packages/rt_loader/src/reflect_runtime.cj",
    "line": 508,
-   "text": "Int32(Int8("
+   "text": "return Int32(rawReadU8(obj + 8u64))"
   },
   {
    "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
-   "line": 1129,
+   "line": 1128,
    "text": "srcSize > dstSize"
   },
   {
    "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
-   "line": 1160,
+   "line": 1159,
    "text": "lastOff + stride < srcSize"
   },
   {
    "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
-   "line": 1149,
+   "line": 1148,
    "text": "gctib == 0"
   },
   {
    "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
-   "line": 1292,
+   "line": 1291,
    "text": "let cfg = zColor(h)"
   },
   {
@@ -516,22 +516,22 @@
   },
   {
    "file": "packages/rt_loader/src/type_info_manager.cj",
-   "line": 1253,
-   "text": "state != 0"
+   "line": 1254,
+   "text": "if (state == 0u64) { return 0u64 }"
   },
   {
    "file": "packages/rt_loader/src/type_info_manager.cj",
-   "line": 1862,
+   "line": 1863,
    "text": "loaderUpdateVMT(sup, itf, supEd)"
   },
   {
    "file": "packages/rt_net/src/iouring_worker.cj",
-   "line": 821,
+   "line": 855,
    "text": "getSchdfdEntry(fd, false)"
   },
   {
    "file": "packages/rt_loader/src/dynamic_loader.cj",
-   "line": 1710,
+   "line": 1786,
    "text": "newBuf == 0"
   },
   {
@@ -541,7 +541,7 @@
   },
   {
    "file": "packages/rt_net/src/sock_core.cj",
-   "line": 597,
+   "line": 614,
    "text": "NET_EINPROGRESS"
   },
   {

@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_perf_stdx"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
 REPO = "cangjie-stdx"
-REV = "653bf585dcad6b2ffefadc3166d8816c0b7ac142"
+REV = "dcdb1b6ea822827579028bf3c037e45c2eef8064"
 MANIFEST = HERE / "anchors.json"
 stats = Counter()
 rows = {}
@@ -253,10 +253,10 @@ def pem():
                        'const LINE_FEED = "\\n"', "if (let Some(body) <- entry.body)",
                        "min(startIndex + lineWidth, blob.size)", "startIndex = endIndex")
     parser = source("pem", C + "pem_parser", "parsePem validateLabel searchEnd trimInnerSpaces",
-                    "concat3(CLOSE_ARRAY, label.toArray(), END_ARRAY)", "if (body.isEmpty())",
-                    "throw CryptoException(\"Failed to parse PEM: PEM body is empty.",
+                    "concat3(CLOSE_ARRAY, label.toArray(), END_ARRAY)", "if (text.isEmpty())",
+                    "Some(DerBlob(bytes))",
                     "i == 0 || i == label.size - 1 || prevIsSpaceOrHyphen",
-                    "fromBase64String(body)", "current = afterEnd")
+                    "fromBase64String(text)", "current = afterEnd")
     width = number(formatter, "lineWidth")
     require(width == 64 and formatter.count("result.append(LINE_FEED)") == 5, "PEM lines")
     begin, end, suffix = [match(r'const PEM_' + key + r' = "([^"]+)"', parser)
@@ -392,7 +392,7 @@ def wrappers():
 
 def der():
     enc = source("der", X+"der", "DerField formDerType formDerLength",
-                 "first = (first << 2) | pc", "first = (first << 5) | UInt8(identifier)",
+                 "first = (first << 1) | pc", "first = (first << 5) | UInt8(identifier)",
                  "if (identifier <= 30)", "if (length <= 127)", "length = length >> 8",
                  "arr.add(UInt8(count | 0x80))", "arr.reverse()")
     dec = source("der", X+"der_parser", "parseDerType parseDerLength parseDerObjId",
@@ -406,18 +406,14 @@ def der():
     tags = re.findall(r"static let (\w+) = DerType\((\w+), (\d+)(, primitive: false)?\)", types)
     require(len(tags) == 13 and all(int(t[2]) <= 30 for t in tags), tags)
     cls, pc, tag = z.BitVecs("class constructed tag", 8)
-    octet = (((cls << 2) | pc) << 5) | tag
+    octet = (((cls << 1) | pc) << 5) | tag
     def unpack(b):
         return z.And(z.LShR(b, 6) == cls, ((b & 32) == 0) == (pc == 0), (b & 31) == tag)
     domain = [z.ULE(cls, 3), z.ULE(pc, 1), z.ULE(tag, 30)]
-    prove("observed short tag class", domain,
-          z.And(z.LShR(octet, 6) == ((cls & 1) << 1), unpack(octet) == (cls == 0)))
-    candidate = (((cls << 1) | pc) << 5) | tag
-    prove("candidate short tag inversion", domain, unpack(candidate), unpack(candidate & 223))
+    prove("short tag inversion", domain, unpack(octet), unpack((((cls << 2) | pc) << 5) | tag))
     require(("VERSION_TYPE", "ContextSpecific", "0", ", primitive: false") in tags, tags)
-    version = (((2 << 2) | 1) << 5) & 255
-    require(version == 0x20 and (version >> 6) == 0, version)
-    print("  OBSERVE VERSION_TYPE emits 0x20 and decodes with class 0 instead of 2")
+    version = (((2 << 1) | 1) << 5) & 255
+    require(version == 0xA0 and (version >> 6) == 2, version)
     # Positive Int64 shifts have the same bits as logical shifts in this domain.
     limit = number(dec, "maxDerLength")
     require(limit == 7, limit)
@@ -756,15 +752,14 @@ def scenarios():
         if invalid and not failed_after:
             continue  # runValidationTail marks inconsistent iterations failed.
         require(all_succeeded == (int(failed_after)+actor_errors == 0), "verdict vs count")
-    # Bind the witness to the synthetic record and both count increments.
+    # The synthetic actor already carries the setup failure.
     setup = runner.split("func failedIterationResult")[1].split("func executeReset")[0]
     counter = result.split("prop failureCount:")[1].split("public class ScenarioResult")[0]
     require("exception: Some(e)" in setup and "actorResults: [setup]" in setup and
-            'actorName: "iteration_setup"' in setup and "failedAfter: true" in setup, setup)
+            'actorName: "iteration_setup"' in setup and "failedAfter: false" in setup, setup)
     require(re.search(r"if \(failedAfter\) \{\s*count \+= 1", counter)
             and re.search(r"if \(!r.isSuccess\) \{\s*count\+\+", counter), counter)
-    prove("synthetic failure count", [n == 1, errors == 1, after], failures == 2)
-    print("  OBSERVE one setup exception contributes two summary failures")
+    prove("synthetic failure count", [n == 1, errors == 1, z.Not(after)], failures == 1, failures + 1 == 1)
     def append(records, stopped):
         if stopped or len(records) == 5:
             return
@@ -785,7 +780,18 @@ def scenarios():
                     int(bool(records) and early >= len(records)-1), delivered)
 
 
-MODELS = (packages, path_setup, kits, pem, wrappers, der, x509, tls, dpor, pct, scenarios)
+def json_tape():
+    source("json_tape", "encoding/json/json_tape", "tapeKind tapeOffset",
+           "(head >> 32) & 0xF", "TAPE_LOW_HALF: UInt64 = 0xFFFF_FFFF", "Int64(head & TAPE_LOW_HALF)")
+    head = z.BitVec("head", 64)
+    kind = z.ZeroExt(60, z.Extract(35, 32, head))
+    offset = z.ZeroExt(32, z.Extract(31, 0, head))
+    prove("tape field isolation", [],
+          z.And((head >> 32) & 15 == kind, head & 0xffffffff == offset),
+          (head >> 32) & 31 == kind)
+
+
+MODELS = (json_tape, packages, path_setup, kits, pem, wrappers, der, x509, tls, dpor, pct, scenarios)
 
 
 def build():
@@ -798,7 +804,7 @@ def build():
         require(added and all(rows[p]["model"] == model.__name__ for p in added), model.__name__)
     gap = paths - previous
     require(gap == set(rows), {"missing": sorted(gap-set(rows)), "extra": sorted(set(rows)-gap)})
-    require(len(gap) == 56 and len(paths) == 297, "production inventory changed")
+    require(len(gap) == 57 and len(paths) == 298, "production inventory changed")
     require(stats["rejected"] >= 10 and stats["machines"] >= 2, "insufficient controls or FSMs")
     return dict(suite=HERE.name, wave=28, repo=REPO, revision=REV, baseline=summary,
                 production_files=len(paths), previously_anchored=len(previous),

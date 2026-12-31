@@ -35,9 +35,9 @@ CITES = {
     "closure.return_slot_copy": [
         (CLOSURE, 2228, "Insert(body, parent, point, ExprKind.STORE, [current, slot], loc: loc)")],
     "eh.result_not_live_on_exception_edge": [
-        (SRC + "translate/TranslatorCall.cj", 331,
+        (SRC + "translate/TranslatorCall.cj", 332,
          "let term = emit.CreateTryApply(resultTy, callee, callContext, successBlock, errorBlock,"),
-        (SRC + "translate/TranslatorCall.cj", 334, "currentBlock = successBlock")],
+        (SRC + "translate/TranslatorCall.cj", 335, "currentBlock = successBlock")],
     "eh.edge_dominance_implies_defined": [
         (DOMS, 47, "if (IsEntry(to) || body.ReadBlock(to).flags != 0) { return false }"),
         (DOMS, 53, "} else if (!Dominates(to, pred)) { return false }"),
@@ -70,7 +70,7 @@ CITES = {
     "note.checked_division": [
         (CONST, 606, "return rhs.tag == dst && (rhs.value == 0 || (op != ExprKind.DIV && op != ExprKind.MOD) ||"),
         ("packages/utils/src/Utils.cj", 17, '("checked", OverflowStrategy.CHECKED),'),
-        ("packages/codegen/src/OverflowDispatcher.cj", 566, "private func EmitCheckedDivOrMod(ir: IRBuilder2, kind: ExprKind,")],
+        ("packages/codegen/src/OverflowDispatcher.cj", 593, "private func EmitCheckedDivOrMod(ir: IRBuilder2, kind: ExprKind,")],
     "dce.dead_expression_is_unobservable": [
         (SMALL, 852, "if (body.IsDeleted(expr) || body.IsTerminator(expr)) { return false }"),
         (SMALL, 858, "case ExprKind.DIV | ExprKind.MOD | ExprKind.LSHIFT | ExprKind.RSHIFT => false"),

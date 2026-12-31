@@ -44,14 +44,14 @@
         "checkMaxLifeTime",
         "checkIdleTimeout",
         "appendLegalIdleEntry",
-        "backgroundCheckIdleLife"
+        "keepaliveTime"
       ],
       "patterns": [
         "idleEntry[.]size == 0 && entryCount < options[.]maxSize",
         "entryCount\\+\\+",
         "entryCount--",
         "idleEntry[.]tryAdd[(]entry[)]",
-        "options.maxIdleSize = Int32.Max",
+        "options.maxIdleSize = if [(]value <= 0[)] [{] Int32.Max [}] else [{] value [}]",
         "idle > options.idleTimeout",
         "isclosed.compareAndSwap[(]false, true[)]",
         "idleEntry.tryRemove[(][)]",
@@ -68,7 +68,7 @@
         "destructor"
       ],
       "patterns": [
-        "this.maxIdleSize = maxIdleSize"
+        "this.maxIdleSize = if [(]maxIdleSize <= 0[)] [{] Int32.Max [}] else [{] maxIdleSize [}]"
       ]
     },
     {

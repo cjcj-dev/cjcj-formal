@@ -224,7 +224,7 @@
           "destructor"
         ],
         "patterns": [
-          "this[.]maxIdleSize = maxIdleSize"
+          "this\\.maxIdleSize = if \\(maxIdleSize <= 0\\) \\{ Int32\\.Max \\} else \\{ maxIdleSize \\}"
         ]
       },
       {

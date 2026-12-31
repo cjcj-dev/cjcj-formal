@@ -28,14 +28,14 @@
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/core/string_builder.cj",
       "qualified": "StringBuilder.append",
-      "line": 559,
+      "line": 589,
       "column": 12,
-      "end_line": 660,
+      "end_line": 690,
       "decisions": 28,
       "symbols": [
         "StringBuilder.append"
       ],
-      "sha256": "e72ceb4be3a545388b831079cf1df858d6ea3a5423ffdb6e52eb8c4aefc7b39c",
+      "sha256": "461c0190a06d7a3fad063ae2206692d67e1743de08ffd38152e53d94601112d0",
       "model": "builder_round_even",
       "report_line": 559,
       "source_decisions": 28,
@@ -187,7 +187,7 @@
       "symbols": [
         "floatComparatorIsDescending"
       ],
-      "sha256": "226650b195afe5a55552d43989434996e80b475d1dc8f66e16aaa0bcf4604ebc",
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8",
       "model": "comparator_probe",
       "report_line": 2413,
       "source_decisions": 24,
@@ -237,14 +237,14 @@
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/ast/parse_node.cj",
       "qualified": "createConstructor",
-      "line": 700,
+      "line": 698,
       "column": 1,
-      "end_line": 752,
+      "end_line": 750,
       "decisions": 23,
       "symbols": [
         "createConstructor"
       ],
-      "sha256": "b3d5fffb8650f5c5c36fa6116a51710f837b138d24632f0260f42ab424ba39bf",
+      "sha256": "fba48a9075b342fd2762b07271d643cf0206d5692a58cbfb24305bd38f1fa96d",
       "model": "ctor_dispatch",
       "report_line": 700,
       "source_decisions": 23,
@@ -358,7 +358,7 @@
       "symbols": [
         "FastStrstr"
       ],
-      "sha256": "919e6b560acb5360fa7f0894874d42fe99acaeec4a47d547ff88d509af1ef052",
+      "sha256": "d952f57f8f8c30c4cf28087b58570bdcab6c5a5164e5f17f114fe722f6e86a1c",
       "model": "search_extent",
       "report_line": 287,
       "source_decisions": 22,
@@ -636,14 +636,14 @@
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/ast/parse_node.cj",
       "qualified": "createMacroExpand",
-      "line": 386,
+      "line": 384,
       "column": 1,
-      "end_line": 451,
+      "end_line": 449,
       "decisions": 19,
       "symbols": [
         "createMacroExpand"
       ],
-      "sha256": "b3d5fffb8650f5c5c36fa6116a51710f837b138d24632f0260f42ab424ba39bf",
+      "sha256": "fba48a9075b342fd2762b07271d643cf0206d5692a58cbfb24305bd38f1fa96d",
       "model": "macro_dispatch",
       "report_line": 386,
       "source_decisions": 19,
@@ -655,14 +655,14 @@
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/collection/array_list.cj",
       "qualified": "Array.queryGT",
-      "line": 3588,
+      "line": 3593,
       "column": 5,
-      "end_line": 3638,
+      "end_line": 3643,
       "decisions": 19,
       "symbols": [
         "Array.queryGT"
       ],
-      "sha256": "226650b195afe5a55552d43989434996e80b475d1dc8f66e16aaa0bcf4604ebc",
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8",
       "model": "upper_gallop",
       "report_line": 3588,
       "source_decisions": 19,
@@ -674,14 +674,14 @@
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/collection/array_list.cj",
       "qualified": "Array.queryLT",
-      "line": 3642,
+      "line": 3647,
       "column": 5,
-      "end_line": 3692,
+      "end_line": 3697,
       "decisions": 19,
       "symbols": [
         "Array.queryLT"
       ],
-      "sha256": "226650b195afe5a55552d43989434996e80b475d1dc8f66e16aaa0bcf4604ebc",
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8",
       "model": "lower_gallop",
       "report_line": 3642,
       "source_decisions": 19,
@@ -719,7 +719,7 @@
       "symbols": [
         "DeleteTree"
       ],
-      "sha256": "8edda1d329059f8730a2a3f562b6f8505289f2875a033b9e345e998b3ac111d4",
+      "sha256": "85fff4642b0dcc34d7f98f247aca1cddaf25d9fb18fd4a936f8ee42aa64804d8",
       "model": "tree_dispatch",
       "report_line": 825,
       "source_decisions": 19,
@@ -733,12 +733,12 @@
       "qualified": "TypeInfo.parseGeneric",
       "line": 379,
       "column": 20,
-      "end_line": 421,
+      "end_line": 427,
       "decisions": 19,
       "symbols": [
         "TypeInfo.parseGeneric"
       ],
-      "sha256": "f9cd5ce485d576f88b7132b8845237683896def0a7c68b85c72d926abe3d15ec",
+      "sha256": "b9f8996dc81d42fa9d95bd7ed2a3d654e7b6f4f511cb4c845d15eb4b5f1a4a18",
       "model": "generic_prefix",
       "report_line": 379,
       "source_decisions": 21,
@@ -757,7 +757,7 @@
       "symbols": [
         "BytePattern.next"
       ],
-      "sha256": "a9142cf84b587068cfbe9651a2012adaa673faaf996a9adc5ad5fd56183b9aa7",
+      "sha256": "81c505d59cf761872ec35c0e3feee8a83f1afb7e2d6433f734b17ab49989638e",
       "model": "byte_suffix",
       "report_line": 123,
       "source_decisions": 19,
@@ -833,7 +833,7 @@
       "symbols": [
         "PerfCounter.asRaw"
       ],
-      "sha256": "c45c902374603db53e93c61cd2d1f0aee54f7b001b13b7b1df6de40fa77c3651",
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
       "model": "counter_id",
       "report_line": 366,
       "source_decisions": 19,
@@ -852,7 +852,7 @@
       "symbols": [
         "PerfCounter.unit"
       ],
-      "sha256": "c45c902374603db53e93c61cd2d1f0aee54f7b001b13b7b1df6de40fa77c3651",
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
       "model": "counter_unit",
       "report_line": 389,
       "source_decisions": 19,
@@ -871,7 +871,7 @@
       "symbols": [
         "PerfCounter.toString"
       ],
-      "sha256": "c45c902374603db53e93c61cd2d1f0aee54f7b001b13b7b1df6de40fa77c3651",
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
       "model": "counter_name",
       "report_line": 412,
       "source_decisions": 19,
@@ -890,7 +890,7 @@
       "symbols": [
         "PerfCounter.description"
       ],
-      "sha256": "c45c902374603db53e93c61cd2d1f0aee54f7b001b13b7b1df6de40fa77c3651",
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
       "model": "counter_description",
       "report_line": 435,
       "source_decisions": 19,
@@ -947,7 +947,7 @@
       "symbols": [
         "String.toTokens"
       ],
-      "sha256": "f03f6017cdbd29b5c6e5bc3062f180ce8e6025e402c5c2729445774ec60c0b96",
+      "sha256": "3ded66e94e275aa9860a486d8f7010b9f18e81f4c664f3734886db9de8f0996d",
       "model": "literal_bounds",
       "report_line": 171,
       "source_decisions": 18,

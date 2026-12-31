@@ -7,7 +7,7 @@
       "repo": "cjcj",
       "path": "packages/browser/src/BrowserCompiler.cj",
       "line": 27,
-      "end_line": 337,
+      "end_line": 371,
       "symbols": [
         "lastWasmArtifact",
         "lastMjsArtifact",
@@ -18,7 +18,12 @@
       "patterns": [
         "lastWasmArtifact = Array<UInt8>()",
         "VfsSetCwd(\"/work\")",
-        "VfsList(\"/work\")"
+        "VfsList(\"/work\")",
+        "if (!files.isEmpty()) {",
+        "VfsRemovePath(llPath)",
+        "OverrideFunctionResolver.ClearCache()",
+        "OptRemarks.Reset()",
+        "TimeTrace.Reset()"
       ]
     },
     {
@@ -79,7 +84,7 @@
       ],
       "patterns": [
         "return names[Int64(id) - 1]",
-        "firstLiveChunk = last + 1"
+        "firstLiveChunk = 0\n                next = 1"
       ]
     },
     {
@@ -488,9 +493,7 @@
       "symbols": [
         "CJO_EXPORT_EPOCH"
       ]
-    }
-  ],
-  "deferred_v0_0_10": [
+    },
     {
       "model": "OptRemarks_GlobalState",
       "repo": "cjcj",
@@ -502,7 +505,10 @@
         "entries",
         "Reset"
       ],
-      "reason": "file absent at the v0.0.9 pin"
+      "patterns": [
+        "enabled.store(false)",
+        "entries.clear()"
+      ]
     }
   ]
 }

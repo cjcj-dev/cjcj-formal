@@ -57,14 +57,14 @@
       "model": "numeric",
       "file": "packages/codegen/src/ArithmeticOpImpl.cj",
       "symbols": [
-        "func EmitShiftCountGuard(irBuilder: IRBuilder2, shiftedType: LLVMTypeRef, count: LLVMValueRef): Unit {",
+        "func EmitShiftCountGuard(irBuilder: IRBuilder2, shiftedType: LLVMTypeRef, count: LLVMValueRef,",
         "private func GenerateOverShiftCheck(irBuilder: IRBuilder2, binOp: ArenaExpr, lValue: CGValue,",
         "private func EmitDirectBitShift(irBuilder: IRBuilder2, binOp: ArenaExpr, lValue: CGValue,"
       ],
       "lines": [
-        259,
-        307,
-        291
+        270,
+        328,
+        312
       ]
     },
     {
@@ -76,7 +76,7 @@
         "private func GenerateWrappingBinaryIntOp(irBuilder: IRBuilder2, kind: ExprKind, lhs: ArenaVal, rhs: ArenaVal,"
       ],
       "lines": [
-        590,
+        617,
         198
       ]
     },
@@ -173,7 +173,7 @@
         "func ParsePropDecl(scopeKind: ScopeKind, modifiers: ArrayList<Modifier>, annos: ArrayList<Annotation>): PropDecl {"
       ],
       "lines": [
-        2833
+        2835
       ]
     },
     {
@@ -286,7 +286,7 @@
       ],
       "lines": [
         127,
-        248,
+        249,
         54,
         165
       ]
@@ -396,8 +396,8 @@
         "internal func AppendTranslatedCallArgs(expr: AstCallExpr, calleeDecl: AstFuncDecl, out: ArrayList<IrVal>,"
       ],
       "lines": [
-        386,
-        817
+        387,
+        825
       ]
     },
     {

@@ -68,8 +68,17 @@ def check_types(files):
     def lookup(table, key):
         return table.get(key, table["_"])
 
+    # Half precision is stored as binary16 bits and lives in an f32 local.
+    arm = lambda text: re.search(r"case TypeKind.TYPE_FLOAT16 =>\s+(.*?)\s+case ", text, re.S)[1].split()
+    assert_equal(arm(part(chir, "func emitLoadScalar(", "func emitStoreScalar(")),
+                 ["f.i32Load16U(offset:", "offset)", "unpackHalf(f)"])
+    assert_equal(arm(part(chir, "func emitStoreScalar(", "func emitExpr(")),
+                 ["f.op(0xBBu8)", "packHalf(f)", "f.i32Store16(offset:", "offset)"])
     for num, name in rows:
         key = name[5:]
+        if key == "FLOAT16":
+            assert_equal(lookup(wasm, key), "WASM_F32")
+            continue
         t = {4: "i64", 9: "i64", 11: "f32", 12: "f32", 13: "f64"}.get(int(num), "i32")
         assert_equal(lookup(wasm, key), "WASM_" + t.upper())
         byte = key in ("INT8", "UINT8", "BOOLEAN")

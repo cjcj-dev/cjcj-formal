@@ -73,9 +73,9 @@
       "symbols": [
         "ASTCloner.copyReferenceExpr"
       ],
-      "line": 2595,
+      "line": 2601,
       "column": 13,
-      "end_line": 2663,
+      "end_line": 2669,
       "patterns": [
         "private func copyReferenceExpr(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
       ],
@@ -91,12 +91,12 @@
       ],
       "line": 370,
       "column": 5,
-      "end_line": 569,
+      "end_line": 571,
       "patterns": [
         "func ParseDecl(scopeKind: ScopeKind, modifiers: ArrayList<Modifier>, annos: ArrayList<Annotation>): Decl {"
       ],
       "rank": 6,
-      "decisions": 60
+      "decisions": 63
     },
     {
       "model": "ASTCloner_copyImportAndPackage",
@@ -105,9 +105,9 @@
       "symbols": [
         "ASTCloner.copyImportAndPackage"
       ],
-      "line": 1858,
+      "line": 1862,
       "column": 13,
-      "end_line": 1965,
+      "end_line": 1969,
       "patterns": [
         "private func copyImportAndPackage(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
       ],
@@ -121,9 +121,9 @@
       "symbols": [
         "ASTCloner.CloneExpr"
       ],
-      "line": 1569,
+      "line": 1572,
       "column": 13,
-      "end_line": 1651,
+      "end_line": 1655,
       "patterns": [
         "private func CloneExpr(source: Expr, visitFunc: (Node, Node) -> Unit): Expr {"
       ],
@@ -185,9 +185,9 @@
       "symbols": [
         "ASTCloner.copyType"
       ],
-      "line": 2235,
+      "line": 2241,
       "column": 13,
-      "end_line": 2337,
+      "end_line": 2343,
       "patterns": [
         "private func copyType(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
       ],
@@ -233,9 +233,9 @@
       "symbols": [
         "NodeWriter.SerializeExpr"
       ],
-      "line": 1718,
+      "line": 1713,
       "column": 12,
-      "end_line": 1804,
+      "end_line": 1799,
       "patterns": [
         "public func SerializeExpr(expr: Expr): FlatBufferOffset {"
       ],
@@ -249,14 +249,14 @@
       "symbols": [
         "PackageFormat_Package.Verify"
       ],
-      "line": 1291,
+      "line": 1296,
       "column": 5,
-      "end_line": 1341,
+      "end_line": 1347,
       "patterns": [
         "func Verify(verifier: VerifierTemplate): Bool {"
       ],
       "rank": 16,
-      "decisions": 41
+      "decisions": 42
     },
     {
       "model": "AnnotationKindToString",
@@ -313,9 +313,9 @@
       "symbols": [
         "PackageFormat_Decl.Verify"
       ],
-      "line": 533,
+      "line": 534,
       "column": 5,
-      "end_line": 580,
+      "end_line": 581,
       "patterns": [
         "func Verify(verifier: VerifierTemplate): Bool {"
       ],
@@ -329,9 +329,9 @@
       "symbols": [
         "ASTCloner.copyControlExpr"
       ],
-      "line": 2427,
+      "line": 2433,
       "column": 13,
-      "end_line": 2484,
+      "end_line": 2490,
       "patterns": [
         "private func copyControlExpr(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
       ],
@@ -377,9 +377,9 @@
       "symbols": [
         "Parser.CheckClassLikeFuncBodyAbstractness"
       ],
-      "line": 2890,
+      "line": 2892,
       "column": 13,
-      "end_line": 2988,
+      "end_line": 2990,
       "patterns": [
         "private func CheckClassLikeFuncBodyAbstractness(decl: FuncDecl): Unit {"
       ],
@@ -441,9 +441,9 @@
       "symbols": [
         "ASTCloner.copyPattern"
       ],
-      "line": 2168,
+      "line": 2174,
       "column": 13,
-      "end_line": 2233,
+      "end_line": 2239,
       "patterns": [
         "private func copyPattern(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
       ],
@@ -457,9 +457,9 @@
       "symbols": [
         "ASTCloner.copyExpr"
       ],
-      "line": 2349,
+      "line": 2355,
       "column": 13,
-      "end_line": 2425,
+      "end_line": 2431,
       "patterns": [
         "private func copyExpr(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
       ],
@@ -491,7 +491,7 @@
       ],
       "line": 580,
       "column": 13,
-      "end_line": 673,
+      "end_line": 674,
       "patterns": [
         "private func ParseNodesImpl("
       ],
@@ -564,34 +564,34 @@
     }
   ],
   "sha256": {
-    "packages/ast/src/ASTContext.cj": "7fe14d4632e02fed8001d1f6c9b5f54aaa4525276f63109ea77b5eb7dafb1b0a",
+    "packages/ast/src/ASTContext.cj": "e31af17f5d14119c4530c75912218514dc4489b812c9d529f66fc369ff43e337",
     "packages/ast/src/ASTKind.cj": "dbffc7cd3f9e4d0e18d1df034e706ca8994d236d5d2301186683ac221459e415",
-    "packages/ast/src/Clone.cj": "489521b5eeb353d066d54d384ebf134132a8e9ba058c1a6635485c1ced26c8b2",
+    "packages/ast/src/Clone.cj": "6120a0659d7ae7ee1eb03293d70f1cc547d0bbbbf9e8914fb39542c359920cc1",
     "packages/ast/src/DeclNodes.cj": "948cdcace52df35cf9813c6b589252a0ace0395a8d1a2fd1f36a2cb56196f383",
     "packages/ast/src/ExprNodes.cj": "b74b4167c22b13887f99f43bbdc1feee99453627b7a49383edc58417e202911f",
-    "packages/ast/src/MacroNodes.cj": "75c05a21efca4c40e02a522b6c1dec15d7cb3c9e459c9eb09e9ca7010659566d",
+    "packages/ast/src/MacroNodes.cj": "d26d40ee2f40c9bd31e5b9d15ce9ff72697f5e081d9708abac68b9b54087b64d",
     "packages/ast/src/Node.cj": "9124ec6494e62841bc4b9c15ff207974be9abf5c999e007673244c34a568aee4",
     "packages/ast/src/PackageSemaTable.cj": "40490af10d7f6e9b8c0b10a9c38ea4d354db2ff3a34b83e3a6251493413bf7db",
-    "packages/ast/src/PrintNode.cj": "ec1118ff0906e9d94aad6d31cc553d1e999ae9ffa2a7d26a837ed6a1ff3401fa",
-    "packages/ast/src/Query.cj": "a714a793ec0a75dfd7925f461d316b473b994b5fe857c69494360fda002c219d",
-    "packages/ast/src/TypeKind.cj": "7df387a572acd7fd4df26ea69216c768ded153e2d5101c2688de3cc249e05019",
+    "packages/ast/src/PrintNode.cj": "b19641466231fb095e1e7093ca01ea270d01f853efd39eaa7f0eb50b7cb69c13",
+    "packages/ast/src/Query.cj": "8139699293c949ba4dd7fb7c19e9aaf1f2c28e1269d84af0cb22084988781537",
+    "packages/ast/src/TypeKind.cj": "63d6ed7365933243568525042ea7ea909e530a2871121f9e9ce3257fea7ba415",
     "packages/ast/src/Walker.cj": "2717b326a6950c3dacdd727fddfafbaa309d3aefc3d05277bceecde6de57bbc1",
     "packages/macro/src/MacroCall.cj": "29d8a91c6162669c6344ba106423256a68bb32c6c67970aee3e930b6c9c67ea3",
-    "packages/macro/src/MacroUpdateInfo.cj": "d5801b1cc2efd7a4f8282c0621d27a39f43c5337b510fe511ca21ff950795c76",
-    "packages/macro/src/NodeSerialization.cj": "9db4bc4a4bc42791463a411ff70f85039de6fc2efea4dd5b673009f675e8d52f",
-    "packages/modules/src/CjoDeclWriter.cj": "a7003e4921fc0d1d615f2787765cdfa956ca4a49315602f1cc9af6fcc2f260d6",
+    "packages/macro/src/MacroUpdateInfo.cj": "4d3af39595c224b5c4e41d3ddb1d09c4b3c9eed345f04b77e3ba50b6acc27908",
+    "packages/macro/src/NodeSerialization.cj": "3247292de75c5fa84dcd00035da92e9e48f76ca1e314d085dbd369e00ca62c2b",
+    "packages/modules/src/CjoDeclWriter.cj": "28c906ed33134704ee220361d7fe30fe704eb830d9f80c07accd850fb13f266f",
     "packages/modules/src/CjoExprLoader.cj": "98657919fc537b287a8a3ac71e0ef6416d4a56138be1d8afaff7cd070b514db3",
     "packages/modules/src/CjoExprWriter.cj": "830d46e5295c564ca3f0232a832f55bc3955d25507e089d939139576bb2adab5",
     "packages/modules/src/CjoTypeLoader.cj": "03e20837bc38f4edcdcd5a05b3042c98a6d91a1c5e0bc729c38328488767e49f",
     "packages/modules/src/CjoWireMapping.cj": "b955099d220d2cebba2ad473fb4222aaeafd2cd9123dc00eee5b9af2dc228854",
     "packages/modules/src/FreestandingCore.cj": "2e579e875fdd6a62547893d34e0cf9b9c1e4f7e9b4186975385e750c28a430f9",
     "packages/modules/src/ImportResolution.cj": "e2e50a133cec3479aed2ab0a8b725627ba80b648f970e6a3ad4bd8904cca3ef0",
-    "packages/modules/src/ModuleFormatReadBindings.cj": "b529f221f3e43725daed08046a7340154adc1626521e356ed4beda39b1dfbe7a",
-    "packages/modules/src/ModuleFormatSchema.cj": "1ce3da68f0f272dc0770ec7c922d1c8fe6bc3f9853d146785fd35f447ec0bced",
+    "packages/modules/src/ModuleFormatReadBindings.cj": "ae8cf94336b09f1ce21545f1e0110afa0594896ad6bb58743ad231b648ff424c",
+    "packages/modules/src/ModuleFormatSchema.cj": "0fcddd5beb45d4e777d47b20d64a4f80a2199b2eae95c9905d34bbb8e8faa992",
     "packages/parse/src/ArkTSParserImpl.cj": "01227330e904cc7fbfe634fc0b8fcabf4365ac35f7d6ae08896ea2af2272dc57",
-    "packages/parse/src/ParseDecl.cj": "5edfe615f285526b14bc6dd776d351e66caed2d48a86bb98599f902dca961fd0",
+    "packages/parse/src/ParseDecl.cj": "33e8b326458fce6b078aed42c1f0d5608100efb2db3b231e96098a6932e2be90",
     "packages/parse/src/ParseExpr.cj": "e1be2d2b819906853b44548f676e1b94a9aade3f38dc7d8c446d7204a57bde8f",
-    "packages/parse/src/ParseMacro.cj": "8ad6f760903aa9d9514eda464456e56e4b55bf76f81b9f8aa6b461b03fb01c91",
+    "packages/parse/src/ParseMacro.cj": "1376a1d627bed9d8171944762a3e391429acaf7a46396a31b54b7db1ed41222a",
     "packages/parse/src/ParseWasmJsAnnotations.cj": "5df9d1667542f6b81b58ae30b0e0cb15256dc6edb0be6380619c685a70f0dc4c",
     "packages/parse/src/Parser.cj": "9d5fb68225c2eeb5bd2f941cb2d74c017e51537c94b81d93d5ab54793274037b"
   }

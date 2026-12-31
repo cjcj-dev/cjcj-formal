@@ -53,9 +53,9 @@
       "symbols": [
         "func FlattenGroup(",
         "func Flatten(",
-        "let testAfter = if (first == 2) { first } else if (first == 1) { third } else { second }",
+        "let condition = 2",
         "let onTrue = if (first == 0) { third } else { 0 }",
-        "let target = if (i == testAfter) { test } else { entries[order[(part + 1) % order.size]] }",
+        "let target = if (i == condition) { test } else { entries[order[(part + 1) % order.size]] }",
         "body.RedirectExit(term, target)"
       ]
     },

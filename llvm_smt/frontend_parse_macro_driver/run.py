@@ -283,7 +283,7 @@ def interpolation():
         "interpolations.add(",
         "interpolations.remove(",
         "func ScanInterpolationStringLiteralHoleBalancedTextString",
-        "ScanMultiLineString(pCurrent, needStringParts: false)",
+        "ScanMultiLineString(pCurrent, needStringParts: false, allowNewline: allowNewline)",
         "ScanMultiLineRawString(pCurrent, allowNewline: allowNewline)",
         "Int64(b'{')",
         "Int64(endingChar)",
@@ -444,14 +444,9 @@ def interpolation():
     ):
         ordered("ast/Walker", f"case {kinds[k]}u8 => walk{fn}Children")
     missing = {k for k, n in kinds.items() if n >= len(checks)}
-    require(missing == {"EXCLAVE_EXPR", "INLINE_ASM_EXPR", "GLOBAL_ASM_DECL"}, missing)
-    ast_index = z.Int("ast_index")
-    finding(
-        "F2 AST checker dispatch coverage",
-        z.And(ast_index >= 0, ast_index < len(kinds)),
-        ast_index < len(checks),
-        ast_index,
-    )
+    require(not missing, missing)
+    require(len(checks) == len(kinds) and set(kinds.values()) == set(range(len(checks))),
+            "AST checker dispatch coverage")
     ordered(
         "ast/Walker",
         "interpolation.block",
@@ -697,16 +692,13 @@ def spans():
     )
     ordered(
         "macro/MacroWorkerProtocol",
-        "UInt32(pos.fileID), Int32(pos.line), Int32(pos.column)",
+        "appendPosition(bytes, pos.fileID, pos.line, pos.column)",
         "positionBytes(token.Begin()), positionBytes(token.End())",
         "workerPosition(entry.begin()",
         "workerPosition(entry.end()",
     )
     ordered(
         "macro/NodeSerialization",
-        "UInt32(pos.fileID)",
-        "UInt32(Int32(pos.line))",
-        "UInt32(Int32(pos.column))",
         "SerializeExpr(binaryExpr.leftExpr)",
         "SerializeExpr(binaryExpr.rightExpr)",
         "FlatPosCreateHelper(binaryExpr.operatorPos)",
@@ -823,12 +815,12 @@ def expansion():
     ordered(
         "ast/MacroNodes",
         "func GetLambda",
-        "invocation.nodes.size > i",
+        "i >= 0 && i < invocation.nodes.size - 1",
         "invocation.nodes[i + 1]",
         "func Decompose",
     )
     i, n = z.Ints("lambda_index node_count")
-    finding("F4 GetLambda last index", z.And(n > 0, i >= 0, n > i), i + 1 < n, n, i)
+    mutant("GetLambda accepts last index", z.And(n > 0, i >= 0, n > i), i + 1 < n, n, i)
     check("offset-aware lambda bound", z.And(i >= 0, n >= 0, i < n - 1), z.And(i + 1 > 0, i + 1 < n))
 
 
@@ -1399,25 +1391,20 @@ def options():
         "full.add(name)",
         "ExpandArgs()",
         "func AppendArgIfAtExecution",
-        "deferredCondition = Some((args.size, condition))",
+        "deferredConditions[args.size] = condition",
         "func ExpandArgs",
-        "index == pos && !condition()",
+        "deferredConditions.get(pos) && !condition()",
     )
     a, b = z.Bools("guard_A guard_B")
 
     def expand_guards(guards):
-        args = []
-        for guard in guards:
-            deferred = (len(args), guard)
-            args.append(len(args))
-        index, condition = deferred
-        return [z.Or(index != pos, condition) for pos in args]
+        deferred = {idx: guard for idx, guard in enumerate(guards)}
+        return [deferred.get(pos, True) for pos in range(len(guards))]
 
     check("single deferred argument matches its guard", True, expand_guards([a])[0] == a)
     included = expand_guards([a, b])
-    finding(
-        "F5 two deferred CLI guards, last slot wins", True, z.And(included[0] == a, included[1] == b), a, b
-    )
+    check("independent deferred guards", True, z.And(included[0] == a, included[1] == b))
+    mutant("last guard wins", True, z.And(a, included[1] == b), a, b)
     ordered(
         "driver/DriverOptions",
         "linkStaticStd ?? (outputMode != OutputMode.SHARED_LIB)",
@@ -1742,7 +1729,7 @@ def main():
     for proof in proofs:
         print(f"\n== {proof.__name__} ==")
         proof()
-    require(COUNTS == Counter(proof=26, mutant=14, machines=7, finding=7), COUNTS)
+    require(COUNTS == Counter(proof=27, mutant=16, machines=7, finding=4), COUNTS)
     print("\nPASS", dict(COUNTS), "Z3", z.get_version_string())
 
 

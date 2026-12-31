@@ -174,6 +174,7 @@ BFS_SCRIPTS = [
     ("tla:rt_top_l0_wave32", ROOT / "tla/rt_top_l0_wave32/run.py"),
     ("tla:stdlib_top_l0_wave32", ROOT / "tla/stdlib_top_l0_wave32/run.py"),
     ("tla:stdx_tools_top_l0_wave32", ROOT / "tla/stdx_tools_top_l0_wave32/run.py"),
+    ("tla:rt_top_l0_wave33", ROOT / "tla/rt_top_l0_wave33/run.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -234,6 +235,8 @@ SMT_SCRIPTS = [
     ("llvm_smt:cjcj_parse_macro_meta_top_l0", ROOT / "llvm_smt/cjcj_parse_macro_meta_top_l0/run.py"),
     ("llvm_smt:chir_sema_top_l0_wave32", ROOT / "llvm_smt/chir_sema_top_l0_wave32/run.py"),
     ("llvm_smt:codegen_wasm_top_l0_wave32", ROOT / "llvm_smt/codegen_wasm_top_l0_wave32/run.py"),
+    ("llvm_smt:cjcj_top_l0_wave33", ROOT / "llvm_smt/cjcj_top_l0_wave33/run.py"),
+    ("llvm_smt:llvm_passes_32bit_align_invariant", ROOT / "llvm_smt/llvm_passes_32bit_align_invariant/run.py"),
     ("llvm_smt:wasm_host_import_abi_contract", ROOT / "llvm_smt/wasm_host_import_abi_contract/run.py"),
     ("llvm_smt:browser_reentrancy_and_index_refinement", ROOT / "llvm_smt/browser_reentrancy_and_index_refinement/run.py"),
 ]

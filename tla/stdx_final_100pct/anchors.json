@@ -2,7 +2,7 @@
   "suite": "stdx_final_100pct",
   "wave": 28,
   "repo": "cangjie-stdx",
-  "revision": "653bf585dcad6b2ffefadc3166d8816c0b7ac142",
+  "revision": "dcdb1b6ea822827579028bf3c037e45c2eef8064",
   "baseline": {
     "cjcj-formal": {
       "distinct": 145,
@@ -17,9 +17,9 @@
       "added": 60
     }
   },
-  "production_files": 297,
+  "production_files": 298,
   "previously_anchored": 241,
-  "new_files": 56,
+  "new_files": 57,
   "anchors": [
     {
       "repo": "cangjie-stdx",
@@ -119,7 +119,7 @@
         "encode": 20,
         "decode": 28
       },
-      "sha256": "6837577b0cac435f768bc2d03f21de64282b7b0561a02a13549704a0ce808485",
+      "sha256": "5957544b0f8ad5541b87a198eb55df75cefa2746671f9f55e0c894f66489c5bd",
       "new_to_baseline": true,
       "kind": "declaration"
     },
@@ -173,11 +173,11 @@
       ],
       "lines": {
         "parsePem": 24,
-        "validateLabel": 69,
-        "searchEnd": 97,
-        "trimInnerSpaces": 227
+        "validateLabel": 71,
+        "searchEnd": 99,
+        "trimInnerSpaces": 229
       },
-      "sha256": "7995d9416c170355c95aab26fc318e539cef7827cd320bcbc2e6a9d06296587a",
+      "sha256": "300d3efca04b7712d1285e4f34128ccd2f7ca33b437bba29e5fb873ecc230aff",
       "new_to_baseline": true,
       "kind": "declaration"
     },
@@ -316,7 +316,7 @@
         "throwException": 597,
         "clear": 608
       },
-      "sha256": "05ff44f122f4a8968c47e819cc5665950f41d3368504e0e7555a6772df821312",
+      "sha256": "9abd45998e085213b2cc8b8aa2fbd443e6107c0609f7c6fd3db0d1a42cb69d3a",
       "new_to_baseline": true,
       "kind": "declaration"
     },
@@ -359,7 +359,7 @@
         "SM2PublicKey": 120,
         "encodeToPem": 54
       },
-      "sha256": "343e89afac90e4634699c125e9e1c92f034f5ea6da21366bb4c4140d32f13c66",
+      "sha256": "0b594fa023b3521c8f03bcd1cbdda58c4e1dcb5537323e6713007ef9768a1af1",
       "new_to_baseline": true,
       "kind": "declaration",
       "declaration_lines": {
@@ -444,9 +444,9 @@
       "lines": {
         "DerField": 17,
         "formDerType": 98,
-        "formDerLength": 135
+        "formDerLength": 136
       },
-      "sha256": "11cba3b0079eab4b59977a78bd01a177fe8fea875da9ff7298500f4164734338",
+      "sha256": "76a6150874ebcefdd9b00aa2500a7007b7db5ef09d27ea95a6ae5587454fb70b",
       "new_to_baseline": true,
       "kind": "declaration"
     },
@@ -630,7 +630,7 @@
         "formIpv6": 198,
         "ipAddressToString": 208
       },
-      "sha256": "53544bd91af76b32291ff4649d21a238569c4983edbec0eea02e265e9365d770",
+      "sha256": "3e8830a4f458e66d32fdc9657dd3fcfd2e7fa5e830c08fb65c6c1c79da7a67ab",
       "new_to_baseline": true,
       "kind": "declaration"
     },
@@ -661,6 +661,22 @@
       "sha256": "fa8a348d27c1046c9a8a9036362987be1de817ff6e0d2330a421bbeecc6702c1",
       "new_to_baseline": true,
       "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "model": "json_tape",
+      "symbols": [
+        "tapeKind",
+        "tapeOffset"
+      ],
+      "lines": {
+        "tapeKind": 48,
+        "tapeOffset": 53
+      },
+      "sha256": "f6307297806a8ae3094f02402f3b7764bdc44da48cb548dbb1b049aaa1746701",
+      "new_to_baseline": true,
+      "kind": "declaration"
     },
     {
       "repo": "cangjie-stdx",
@@ -710,7 +726,7 @@
         "convertNativeCertificate": 91,
         "CertChainItem": 98
       },
-      "sha256": "c9a897e063dcecaf11fbecaae38ba4b6927cdc0e48e07b397402b69230c9cebf",
+      "sha256": "0320707a5de19c5329e8c8065fb6127d3393973f229107944377ef72d4697c48",
       "new_to_baseline": true,
       "kind": "declaration"
     },
@@ -960,7 +976,7 @@
         "runIteration": 56,
         "deliver": 450
       },
-      "sha256": "d477e66c721d5ee51910da82d3fe2bd94b4ab804cfc35349db251985a1489f69",
+      "sha256": "85bef4c14119b75c468ab18dc4f5536e7e80ca5d57593970e21d69c142b4a885",
       "new_to_baseline": true,
       "kind": "declaration",
       "declaration_lines": {
@@ -1006,9 +1022,9 @@
       ],
       "lines": {
         "failedIterationResult": 64,
-        "runValidationTail": 255
+        "runValidationTail": 242
       },
-      "sha256": "49a0048f14b5eb56ba766cd1108cdc6d6f36f546812848786e6e94f690fbbee3",
+      "sha256": "55cd24d9759beb560b140ebea7d160995a21bc34c22b2bfd838d5e955cf69d8e",
       "new_to_baseline": true,
       "kind": "declaration"
     },

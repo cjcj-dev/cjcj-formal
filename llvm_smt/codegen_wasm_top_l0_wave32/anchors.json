@@ -8,10 +8,10 @@
       "symbols": [
         "ChirWasmEmitter.emitExternalCall"
       ],
-      "line": 2355,
-      "end_line": 2684,
-      "decisions": 124,
-      "sha256": "c15f2f1236028012cf194089015eb4d043433760173e590b707c074c61066079"
+      "line": 2529,
+      "end_line": 2863,
+      "decisions": 126,
+      "sha256": "fb3479a1c22b8edd5cc28b055485fee1f0ecd4e456e330a42d50a556b31740df"
     },
     {
       "model": "ChirWasmEmitter_emitNumericCast",
@@ -21,10 +21,10 @@
       "symbols": [
         "ChirWasmEmitter.emitNumericCast"
       ],
-      "line": 2041,
-      "end_line": 2205,
+      "line": 2207,
+      "end_line": 2379,
       "decisions": 91,
-      "sha256": "9980e8f7412c4bc1a0e8ef8f67baf7b373b5e8db7fdc0b622e8ce1b8b1d567ad"
+      "sha256": "99fab9a7e9a93b3b2677c95ffcdc34fd68dd46fc8f09285fc22a53529cdf0c66"
     },
     {
       "model": "SplitCallGraph_Assign",
@@ -34,10 +34,10 @@
       "symbols": [
         "SplitCallGraph.Assign"
       ],
-      "line": 1555,
-      "end_line": 1652,
+      "line": 1583,
+      "end_line": 1698,
       "decisions": 57,
-      "sha256": "085f8756752bf57e70889e06f8a4c2e48c30f67c4f91da39fb38b0b14a29bef6"
+      "sha256": "6a381b436eb509926b3bdb6d87675b778d510dbf15c87450d3ae0682644ddf6b"
     },
     {
       "model": "CHIRSplitter_ComputeAdaptiveSplitNumFromStats",
@@ -47,10 +47,10 @@
       "symbols": [
         "CHIRSplitter.ComputeAdaptiveSplitNumFromStats"
       ],
-      "line": 539,
-      "end_line": 612,
+      "line": 540,
+      "end_line": 613,
       "decisions": 38,
-      "sha256": "8c1f6b3b687e8dc18914d6a2bd28fe17d26a6e9a46d161a0b4b7e8a8a3c2ca64"
+      "sha256": "23caaa5cb0c5c85f36ce7b5833a7bf77e5c00aef42019cc307f826495cee0ef7"
     },
     {
       "model": "InlineCandidate",
@@ -60,8 +60,8 @@
       "symbols": [
         "InlineCandidate"
       ],
-      "line": 1116,
-      "end_line": 1144,
+      "line": 1124,
+      "end_line": 1152,
       "decisions": 35,
       "sha256": "9f883082d55dc16987fa6832e3706ab0aa16fc108528808d683da3b7a7ed15a4"
     },
@@ -73,10 +73,10 @@
       "symbols": [
         "parseCompileRequest"
       ],
-      "line": 766,
-      "end_line": 834,
-      "decisions": 34,
-      "sha256": "68b54621dc0c8ed919d086d65a938bb4db118237adead14eadfafb6e1bbf77af"
+      "line": 876,
+      "end_line": 911,
+      "decisions": 20,
+      "sha256": "e7db35f4b09d271cc43589bfa4e329b15622dd547872e36a29d2371c40baedd6"
     },
     {
       "model": "SplitCallGraph_Coalesce",
@@ -86,10 +86,10 @@
       "symbols": [
         "SplitCallGraph.Coalesce"
       ],
-      "line": 1474,
-      "end_line": 1535,
+      "line": 1482,
+      "end_line": 1563,
       "decisions": 33,
-      "sha256": "3d9e8ad1957eeb9777fe7260c6183816ef2858b93f40e62797c6814028a4e024"
+      "sha256": "41a93a96e2b8349e1568fd5541deee35b13ce573f7533ecacdafc880dab0831a"
     },
     {
       "model": "ArenaCGTypeLayouts_CanReorderStructFields",
@@ -112,8 +112,8 @@
       "symbols": [
         "IRBuilder2.CheckProvenNoRefAS0Root"
       ],
-      "line": 269,
-      "end_line": 323,
+      "line": 270,
+      "end_line": 324,
       "decisions": 27,
       "sha256": "59e86fe4106a2278504ce468d44c6a240abe42a45f94edec2d052b4778dc1193"
     },
@@ -138,8 +138,8 @@
       "symbols": [
         "ChirWasmEmitter.emitInvoke"
       ],
-      "line": 2255,
-      "end_line": 2353,
+      "line": 2429,
+      "end_line": 2527,
       "decisions": 27,
       "sha256": "e169333cb89bfd0fd9eb19a3eeff3bb428fbb9d7497fcae8bb59fc30f9ce1c3d"
     },
@@ -177,10 +177,10 @@
       "symbols": [
         "JsonCursor.readString"
       ],
-      "line": 678,
-      "end_line": 727,
-      "decisions": 25,
-      "sha256": "46f22f9e121cca14b3fb8c3d8818a375a7e7273df732b46689408e1bb18cc053"
+      "line": 765,
+      "end_line": 802,
+      "decisions": 15,
+      "sha256": "1125c7edcaa94f597da97c3a91846fb3949d204fced3acb293ac1b8d8f75ed14"
     },
     {
       "model": "ArenaCGFunctionSignature_SetManagedObjectAttributes",
@@ -203,8 +203,8 @@
       "symbols": [
         "SplitCallGraph.ScanArenaDetached"
       ],
-      "line": 1365,
-      "end_line": 1412,
+      "line": 1373,
+      "end_line": 1420,
       "decisions": 25,
       "sha256": "e4f0b9f08a606308c45ea937959e3a201f118ebacc79f902857d9769b45d3ca0"
     },
@@ -242,8 +242,8 @@
       "symbols": [
         "ApplySymbolLinkage"
       ],
-      "line": 895,
-      "end_line": 955,
+      "line": 947,
+      "end_line": 1007,
       "decisions": 24,
       "sha256": "a5026bd7ea557835c4f27ed1bc95c9e9c7243852b1876217c63c5efa82166f07"
     },
@@ -255,8 +255,8 @@
       "symbols": [
         "ReplaceFunction"
       ],
-      "line": 993,
-      "end_line": 1156,
+      "line": 1045,
+      "end_line": 1208,
       "decisions": 24,
       "sha256": "6d6618630f9c6770a7b796a5ec4b4bc19038e9e972389b2beebfe3ca4b9fc505"
     },
@@ -281,8 +281,8 @@
       "symbols": [
         "FindForwardableSRetDestination"
       ],
-      "line": 376,
-      "end_line": 423,
+      "line": 387,
+      "end_line": 434,
       "decisions": 23,
       "sha256": "7de8cdc37266c2606844310b1786bcbdff270762323f65dbc8668639075131cb"
     },
@@ -294,8 +294,8 @@
       "symbols": [
         "IsNonThrowingWithoutRetAccess"
       ],
-      "line": 425,
-      "end_line": 461,
+      "line": 436,
+      "end_line": 472,
       "decisions": 23,
       "sha256": "50e1b5a917ff434db2ea5db492de7616f73993b37389b3bd1d5d0c4ac1550116"
     },
@@ -307,10 +307,10 @@
       "symbols": [
         "LLPrinter.EscapeMDName"
       ],
-      "line": 663,
-      "end_line": 686,
-      "decisions": 23,
-      "sha256": "ac63f04409ecc75db69cd3719920f78251374a5f8d25ba0c65eea679a1333272"
+      "line": 664,
+      "end_line": 688,
+      "decisions": 26,
+      "sha256": "37c6342b5dddb07899f1f7e5fe45f27e7b13e9274a9951a05ce9e143342ec668"
     },
     {
       "model": "ArenaCGTypeUse_Name",
@@ -372,8 +372,8 @@
       "symbols": [
         "AddCpuGateFeature"
       ],
-      "line": 64,
-      "end_line": 88,
+      "line": 96,
+      "end_line": 120,
       "decisions": 22,
       "sha256": "8d3840ca122817de44c1885e590d4575586ebd6472137f2e661511c3485f6d45"
     },
@@ -385,8 +385,8 @@
       "symbols": [
         "IRBuilder2.StoreValueToObjectPayload"
       ],
-      "line": 997,
-      "end_line": 1053,
+      "line": 1002,
+      "end_line": 1058,
       "decisions": 22,
       "sha256": "4c953e120e410e0fca45b701bcb24b66e3d55f8fbcd058d375cbb2e15a74dea2"
     },
@@ -437,8 +437,8 @@
       "symbols": [
         "LLContext.FoldBinary"
       ],
-      "line": 290,
-      "end_line": 312,
+      "line": 295,
+      "end_line": 317,
       "decisions": 21,
       "sha256": "4a3946f6c32b654acba5ad09418edad4780309367c0e721c7dd8f08b9664b374"
     },
@@ -450,10 +450,10 @@
       "symbols": [
         "GetCpuGateRequirements"
       ],
-      "line": 90,
-      "end_line": 116,
-      "decisions": 20,
-      "sha256": "162b36180365d7f3fc56a52e066c5297e142b878a8ded313e9273547b71bdc77"
+      "line": 144,
+      "end_line": 168,
+      "decisions": 10,
+      "sha256": "48ae96a2766095fbdbd04980d806e35f370908c7c20eb4c57db38ac4887d072c"
     },
     {
       "model": "IRBuilder2_IsFreshHeapAllocPayloadPointer",
@@ -464,9 +464,9 @@
         "IRBuilder2.IsFreshHeapAllocPayloadPointer"
       ],
       "line": 469,
-      "end_line": 536,
-      "decisions": 20,
-      "sha256": "1d8d1deca5e58e147da2961a33df2e193e41b599bcd8a21887e4fab305f3538f"
+      "end_line": 541,
+      "decisions": 23,
+      "sha256": "880513da08e1b7bbbb8f353d947c61f3e7826b311aeb906e224d87611acf16b5"
     },
     {
       "model": "ArenaCGModuleDeclarations_GlobalStorage",
@@ -489,8 +489,8 @@
       "symbols": [
         "CHIRSplitter.CalcSplitsNum"
       ],
-      "line": 647,
-      "end_line": 693,
+      "line": 648,
+      "end_line": 694,
       "decisions": 19,
       "sha256": "f8e5e331e4764190c2e0b0c74a55dcb2d081f565cbf4a45d810737ae7e57059a"
     },
@@ -503,9 +503,22 @@
         "IRBuilder2.CountPureScalarStructLeaves"
       ],
       "line": 173,
-      "end_line": 213,
+      "end_line": 214,
       "decisions": 19,
-      "sha256": "49ec397b67bc5489df5314ea66c07bcddfe264147584af6568966be0070858e0"
+      "sha256": "8f23a5af573ce3c24f42effc8115f0c4b3ddc76fec9733d7db724a55a3111354"
+    },
+    {
+      "model": "scanRuntimeImportNeeds",
+      "repo": "cjcj",
+      "path": "packages/wasmemit/src/ChirToWasm.cj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "symbols": [
+        "scanRuntimeImportNeeds"
+      ],
+      "line": 69,
+      "end_line": 158,
+      "decisions": 49,
+      "sha256": "d8afb1751d87fcba629a5f6f2ae8cac449c51c59c8bea8c741ca334348c01e24"
     },
     {
       "model": "IRBuilder2_StripAS0PointerOffsets",
@@ -515,8 +528,8 @@
       "symbols": [
         "IRBuilder2.StripAS0PointerOffsets"
       ],
-      "line": 215,
-      "end_line": 263,
+      "line": 216,
+      "end_line": 264,
       "decisions": 19,
       "sha256": "109b9b5ec17d91e142605e67c5ad6321028dbf1dade18830641bbad1ad5fdbb8"
     },
@@ -554,10 +567,10 @@
       "symbols": [
         "CGUObjectCacheSession.Commit"
       ],
-      "line": 258,
-      "end_line": 303,
+      "line": 290,
+      "end_line": 343,
       "decisions": 19,
-      "sha256": "4a1468f4df9308daf9495b67a805d43813e413ab4e23701da10d9d37c9a06b68"
+      "sha256": "00753916eb1dbc3dbe3bd44534e53b60ac2fd61a805c22acdbb1ed9e8ca43024"
     },
     {
       "model": "JspiOwnerThreader_rewriteIndirect",
@@ -593,8 +606,8 @@
       "symbols": [
         "GenerateGetElementRef"
       ],
-      "line": 538,
-      "end_line": 615,
+      "line": 541,
+      "end_line": 618,
       "decisions": 18,
       "sha256": "dd66b7366fccc37632efba37b4355713627e2349fb22281f1ad7a8221e3ada34"
     },
@@ -606,39 +619,10 @@
       "symbols": [
         "SplitCallGraph.ScanArena"
       ],
-      "line": 1414,
-      "end_line": 1447,
+      "line": 1422,
+      "end_line": 1455,
       "decisions": 18,
       "sha256": "19ab2a2e661a3a8634f9369c5b00867cb109b51616c51c4d9d785ded80587867"
-    },
-    {
-      "model": "GenerateOverflowDivOrMod",
-      "repo": "cjcj",
-      "path": "packages/codegen/src/OverflowDispatcher.cj",
-      "file": "packages/codegen/src/OverflowDispatcher.cj",
-      "symbols": [
-        "GenerateOverflowDivOrMod"
-      ],
-      "line": 610,
-      "end_line": 680,
-      "decisions": 18,
-      "sha256": "cd4a44dda1a891d8e169c8c4aeb3cb0a1551014a708aae08b9f725aa49c2534b"
-    }
-  ],
-  "deferred_v0_0_10": [
-    {
-      "model": "scanRuntimeImportNeeds",
-      "repo": "cjcj",
-      "path": "packages/wasmemit/src/ChirToWasm.cj",
-      "file": "packages/wasmemit/src/ChirToWasm.cj",
-      "symbols": [
-        "scanRuntimeImportNeeds"
-      ],
-      "line": 69,
-      "end_line": 158,
-      "decisions": 49,
-      "sha256": "d8afb1751d87fcba629a5f6f2ae8cac449c51c59c8bea8c741ca334348c01e24",
-      "reason": "symbol absent at the v0.0.9 pin"
     },
     {
       "model": "HomePlan_PlanBlock",
@@ -651,8 +635,20 @@
       "line": 115,
       "end_line": 159,
       "decisions": 19,
-      "sha256": "dc82c10b44785fabfe7930ecb279d5cb4ee3bc6bfc872757470e6062e9dbc108",
-      "reason": "file absent at the v0.0.9 pin"
+      "sha256": "dc82c10b44785fabfe7930ecb279d5cb4ee3bc6bfc872757470e6062e9dbc108"
+    },
+    {
+      "model": "GenerateOverflowDivOrMod",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/OverflowDispatcher.cj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "symbols": [
+        "GenerateOverflowDivOrMod"
+      ],
+      "line": 637,
+      "end_line": 707,
+      "decisions": 18,
+      "sha256": "cd4a44dda1a891d8e169c8c4aeb3cb0a1551014a708aae08b9f725aa49c2534b"
     }
   ]
 }

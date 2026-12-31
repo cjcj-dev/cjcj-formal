@@ -227,7 +227,7 @@ def metadata(prove, broken):
     broken("dictionary count without rounding up", Implies(ix.ult(cnt), ix.udiv(100).ult(cnt.udiv(100))), [cnt.ne(0)])
 
 
-@group("CangjieAArch64AsmPrinter.cpp: SP adjustment and signed checks")
+@group("CangjieAArch64AsmPrinter.cpp: SP adjustment and unsigned checks")
 def aarch64(prove, broken):
     sz = BV("sz", 32)
     big, mid, small = sz.lshr(24), sz.lshr(12) & 0xfff, sz & 0xfff     # emitAddSP, :53-90
@@ -238,17 +238,17 @@ def aarch64(prove, broken):
     left = BV("left", 32)
     prove("MOVZ LeftSize is exact below 64 KiB", (left & 0xffff).eq(left), [left.ult(M16)])
     broken("MOVZ LeftSize without that bound", (left & 0xffff).eq(left))
-    x, y = BV("x"), BV("y")
-    user = [x.ult(1 << 63), y.ult(1 << 63)]
-    prove("signed stack check == unsigned for user addresses", x.sgt(y).eq(x.ugt(y)), user)
+    x, y = BV("x"), BV("y")                                            # emitCJStackCheck uses B.HI
     broken("signed stack check for kernel-half addresses", x.sgt(y).eq(x.ugt(y)))
-    # TLAB bump, :355-360 and :455-460: slow path iff top + size > limit, exactly.
+    # TLAB bump, ADDS/B.HS then CMP/B.HI: slow path iff top + size > limit, exactly.
     top, lim, size = BV("top"), BV("lim"), BV("size")
-    slow = (top + size).sgt(lim)
+    bump = top + size
+    slow = Or(bump.ult(top), bump.ugt(lim))
     exact = (top.zext(65) + size.zext(65)).ugt(lim.zext(65))
     tl = [top.ule(lim), lim.ult(1 << 56)]
-    prove("TLAB limit test is exact for sizes below 2^62", slow.eq(exact), tl + [size.ult(1 << 62)])
-    broken("TLAB limit test for an unbounded size", slow.eq(exact), tl)
+    prove("TLAB carry and limit tests are exact for every size", slow.eq(exact), tl)
+    broken("TLAB limit test without the carry test", bump.ugt(lim).eq(exact), tl)
+    broken("signed TLAB limit test before v0.0.10", bump.sgt(lim).eq(exact), tl)
 
 
 @group("CangjieX86MCInstLower.cpp: stack grow alignment")

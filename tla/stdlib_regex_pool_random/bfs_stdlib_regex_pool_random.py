@@ -135,17 +135,8 @@ def scan(fault):
 def group_steps(current, fault):
     rc, positions, named, g, result = current
     if result == "ask":
-        if named:
-            if not positions:
-                action = "missing"
-            else:
-                try:
-                    range(rc)[g]  # checked groups[index] for a resolved name
-                except IndexError:
-                    action = "arrayBounds"
-                else:
-                    action = "read"
-        elif g == 0:
+        # The name overload resolves the name, then calls the numeric overload.
+        if g == 0:
             action = "whole"
         elif not positions and rc > 1 and g > 0:
             action = "disabled"
@@ -157,7 +148,7 @@ def group_steps(current, fault):
     else:
         require((result == "read") == (positions and 1 <= g <= rc-1)
                 and (result == "whole") == (g == 0)
-                and (result == "arrayBounds") == (named and positions and g >= rc), "GroupBounds")
+                and (result != "invalid" or g < 0 or g >= rc), "GroupBounds")
 
 
 def groups(fault):

@@ -40,7 +40,7 @@ CITES = [
     ("primitive", SEMA + "TypeManager.cj", 4256, "func isPrimitiveSubtype("),
     ("generic identity", SEMA + "TypeManager.cj", 4281, "private func checkGenericType("),
     ("substitution", SEMA + "TypeManager.cj", 4639, "private func getInstantiatedGenericTy("),
-    ("option level", SEMA + "TypeCheckUtil.cj", 905, "func CountOptionNestedLevel("),
+    ("option level", SEMA + "TypeCheckUtil.cj", 915, "func CountOptionNestedLevel("),
     ("cyclic mapping", SEMA + "MultiTypeSubstUtils.cj", 574, "public func HaveCyclicSubstitution("),
     ("bound cycle", SEMA + "Assumption.cj", 102, "ValidRecursiveConstraintCheck("),
     ("bound loosening", SEMA + "InheritanceChecker/GenericInheritanceChecker.cj", 101, "CheckGenericTypeBoundsMapped("),

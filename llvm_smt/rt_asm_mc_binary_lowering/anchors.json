@@ -104,7 +104,7 @@
       "file": "packages/rt_asm/src/asm/cpu_gate_x86_64.cj",
       "symbols": [
         "_CGP_cjcj_cpu_gate",
-        "CJCJ_GATE_CHECK"
+        "GateProbe"
       ]
     },
     {
@@ -175,7 +175,7 @@
       "file": "packages/rt_asm/src/asm/rt_stubs_aarch64.cj",
       "symbols": [
         ".LSTUB_FRAME_BYTES",
-        "A64AllRegsSave",
+        "A64EnterAllRegs",
         "A64AllRegsRestore",
         "CJ_MCC_HandleSafepoint",
         "CJ_MCC_HandleReturnSafepoint",

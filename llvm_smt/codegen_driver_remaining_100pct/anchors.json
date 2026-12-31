@@ -1,7 +1,7 @@
 {
   "suite": "codegen_driver_remaining_100pct",
   "repo": "cjcj",
-  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "revision": "cc2b1bf7f3eb36b9f63b58c9e07cec346a24d99d",
   "baseline": "cjcj-formal and wave24_codex_formal plus other available wave25 manifests, extract_entries and literal source paths",
   "anchors": [
     {
@@ -186,13 +186,13 @@
         "EmitUnBoxExpression"
       ],
       "lines": {
-        "GenerateGenericTypeCast": 367,
-        "EmitBoxExpression": 124,
-        "EmitUnBoxExpression": 197
+        "GenerateGenericTypeCast": 345,
+        "EmitBoxExpression": 102,
+        "EmitUnBoxExpression": 175
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "08628c9e13a746deafec75a37efb77397a78b2a3be29aa2ba462ee4d9186aba0"
+      "sha256": "5f8dcd86641da706ec0345173ef70ac3732d5a5da80f52ece582a3b5a3629a66"
     },
     {
       "repo": "cjcj",
@@ -362,11 +362,11 @@
         "CheckTargetCPUOption"
       ],
       "lines": {
-        "CheckTargetCPUOption": 227
+        "CheckTargetCPUOption": 235
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "54e9eb1d41ae639cca3f8517747435a130f7b02b23bd2b9d39fd64bc12b393b7"
+      "sha256": "8f064efeed8883f70893f7610a3679b2d027b06709b96374be06d97c537c55b6"
     },
     {
       "repo": "cjcj",
@@ -412,7 +412,7 @@
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "2ae8b42b1f2fc1aac241251eafacc903cd84ff66a7c101d4ad871f80e6652099"
+      "sha256": "bcd8763b8c4b3eda4f396e0dc6cc927422595a86e67649ecfc6ef62478a134f1"
     },
     {
       "repo": "cjcj",
@@ -560,7 +560,7 @@
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "d822315d0661f1909b31cd55de2bbc0632c9d63266ce968778bf404b774451fb"
+      "sha256": "4a2d6179382d8dfd0d32dcd4d7d69ce93c6bfb0f49d877e09415c832769c9b1e"
     },
     {
       "repo": "cjcj",
@@ -616,11 +616,11 @@
         "ts"
       ],
       "lines": {
-        "ts": 44
+        "ts": 47
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "c49e5b1618d7e3fa4e982fc97fd068226b88d80b7cdb9c469af4825e11f34299"
+      "sha256": "8af917f2b1658fdefc2fbcfc8b7ad3cd62d6d33951151cd7a9a7437971f2fbc3"
     },
     {
       "repo": "cjcj",
@@ -688,15 +688,15 @@
         "GlobalAsmFingerprint"
       ],
       "lines": {
-        "Walk": 381,
-        "WalkFileWithMemo": 456,
-        "FileRevisionFingerprint": 487,
-        "HashDeclForRevision": 471,
+        "Walk": 382,
+        "WalkFileWithMemo": 457,
+        "FileRevisionFingerprint": 488,
+        "HashDeclForRevision": 472,
         "GlobalAsmFingerprint": 13
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "b6e3b9ef84a87d821f29d2b4458ea438c4bd7cc7919fb05a9c26af9629b16309"
+      "sha256": "0f4520eb9f526e20948b124ad8be55096c0da48f768c2d69d9183b303e6e1fe4"
     },
     {
       "repo": "cjcj",
@@ -714,7 +714,7 @@
       },
       "previously_anchored": false,
       "role": "fixture",
-      "sha256": "751b0fe877e83d83be2efe67757f6d19d7565f897922ec9028b21ed3f77a4e35"
+      "sha256": "def3fb3de0fff51a5cc158ccf844025aae370c08c182301b01d15c756162b05e"
     },
     {
       "repo": "cjcj",
@@ -806,13 +806,13 @@
         "BodyHash"
       ],
       "lines": {
-        "HashTupleLit": 725,
-        "CombineHash": 1388,
-        "BodyHash": 1505
+        "HashTupleLit": 744,
+        "CombineHash": 1426,
+        "BodyHash": 1543
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "812b51447009731e1981f0d8605092fc23aef3b990b6696b671677ca7a1d15e5"
+      "sha256": "1ebc7aa7bb5b040a51017f94826c5afb0ca1b37ac0a982c492a029f429a57fcc"
     },
     {
       "repo": "cjcj",
@@ -822,11 +822,11 @@
         "nestedTuplesWithSameLeavesHaveDistinctBodyHashes"
       ],
       "lines": {
-        "nestedTuplesWithSameLeavesHaveDistinctBodyHashes": 9
+        "nestedTuplesWithSameLeavesHaveDistinctBodyHashes": 76
       },
       "previously_anchored": false,
       "role": "fixture",
-      "sha256": "6a0027d575b7de1684acb505dba1870a66759b9efe880c6321acd520623457d1"
+      "sha256": "15148e12cb8320d02ab7a0fb4748f077ab8c825e43b99fd4a6c69dcb2bcecd21"
     },
     {
       "repo": "cjcj",
@@ -875,14 +875,14 @@
       ],
       "lines": {
         "CreateUsages": 43,
-        "CreateRelations": 80,
+        "CreateRelations": 81,
         "CreateAddedRelations": 67,
         "CreateNameUsages": 11,
-        "GetNameUsage": 116
+        "GetNameUsage": 117
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "50fc6e45c6cc576375fafdbf7d7cd6e24e60b3e8ace140a6ea3b3e4567876f24"
+      "sha256": "f0b4b56c3ecff6f92b8332cdd110a289093e96e32a289851c8fc864211e6e087"
     },
     {
       "repo": "cjcj",
@@ -914,7 +914,7 @@
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "ec1118ff0906e9d94aad6d31cc553d1e999ae9ffa2a7d26a837ed6a1ff3401fa"
+      "sha256": "b19641466231fb095e1e7093ca01ea270d01f853efd39eaa7f0eb50b7cb69c13"
     },
     {
       "repo": "cjcj",
@@ -942,11 +942,11 @@
       ],
       "lines": {
         "SetSemanticInfo": 99,
-        "TryDeserializeData": 145
+        "TryDeserializeData": 146
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "aaa42fe091705f6b3c3b88cc38bbf08d73d4b86bda7129db6de79256533b34df"
+      "sha256": "25b9a652f0142a2441dcf2b059cd81bdc5dadca43acf62df2f0028e91697422a"
     },
     {
       "repo": "cjcj",
@@ -978,11 +978,11 @@
         "CreateHashedPackage": 133,
         "CreateTopDecl": 113,
         "CreateMemberDecl": 97,
-        "FinishHashedPackageBuffer": 160
+        "FinishHashedPackageBuffer": 163
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "8ce46dfac1a2cf9aa63419ba629efc1e39c4eaa40ad94d5d643db70ebe210b9a"
+      "sha256": "85e9775e2da0874391940ba9bfe905e1abcb49427803d7f62af953c95e016b13"
     },
     {
       "repo": "cjcj",
@@ -994,13 +994,13 @@
         "CachedASTFormat_TopDecl"
       ],
       "lines": {
-        "VerifyHashedPackageBuffer": 457,
+        "VerifyHashedPackageBuffer": 461,
         "CachedASTFormat_HashedPackage": 363,
         "CachedASTFormat_TopDecl": 310
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "35f6ff1159d5b4a8e7db082798762cc4ec48c2556854bbc745e88589a70c262d"
+      "sha256": "e2efac0b4179f48e5a313d25f4c5dca6cc38a828625ef5aafc87c8d7131c62e3"
     },
     {
       "repo": "cjcj",
@@ -1010,11 +1010,11 @@
         "roundTripAllFields"
       ],
       "lines": {
-        "roundTripAllFields": 13
+        "roundTripAllFields": 40
       },
       "previously_anchored": false,
       "role": "fixture",
-      "sha256": "e6853768e17a4a24a167b31229feefe41a50bdb667d951e1af06bafbfa4f2361"
+      "sha256": "7000a04ed68df1ef4544d0f13bc08b6b3bb81dda792cbede67e335a6795548a3"
     },
     {
       "repo": "cjcj",
@@ -1025,12 +1025,12 @@
         "PreSaveDecl"
       ],
       "lines": {
-        "GetDeclIndex": 725,
-        "PreSaveDecl": 750
+        "GetDeclIndex": 735,
+        "PreSaveDecl": 760
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "e1b6eb575740c83a0af035c7b5dc52d81952af80aa2143dcf4afc225d4930d65"
+      "sha256": "5bc0264a6f85e387ca13b4406c079a0a186f7e6d50ebe1e574f59d3a804e7a67"
     },
     {
       "repo": "cjcj",
@@ -1078,7 +1078,7 @@
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "19bc15bb0a497a9ce8cf409b4df1fd471ba9da0829589eb9c73fa4290aad2273"
+      "sha256": "7606b9dbc16769dfadecc3b60c1920351f5abe7dd9cf13494073dcda3a222c8e"
     },
     {
       "repo": "cjcj",
@@ -1202,7 +1202,7 @@
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "a7003e4921fc0d1d615f2787765cdfa956ca4a49315602f1cc9af6fcc2f260d6"
+      "sha256": "28c906ed33134704ee220361d7fe30fe704eb830d9f80c07accd850fb13f266f"
     },
     {
       "repo": "cjcj",
@@ -1332,11 +1332,11 @@
       "lines": {
         "TypeKindIndex": 43,
         "TypeKindName": 95,
-        "TypeKindFromName": 133
+        "TypeKindFromName": 137
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "7df387a572acd7fd4df26ea69216c768ded153e2d5101c2688de3cc249e05019"
+      "sha256": "63d6ed7365933243568525042ea7ea909e530a2871121f9e9ce3257fea7ba415"
     },
     {
       "repo": "cjcj",
@@ -1416,7 +1416,7 @@
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "1137c20d37c319ddfe0ba32af362fde22884c48f5b68f33cd2967953b74d8b35"
+      "sha256": "1a496e81eaa6d0adf36e772fc1db2d003e97d02e407292a6b340c719c8544835"
     },
     {
       "repo": "cjcj",
@@ -1596,7 +1596,7 @@
       },
       "previously_anchored": true,
       "role": "implementation",
-      "sha256": "04adb55b144008f051effaf1cda90c89ada2f98ece8c2fbb4a5a3041fbd926fd"
+      "sha256": "beb984eb6421d892844940b75a2a545f995950e5a677e9e945e7c9e970a0c566"
     },
     {
       "repo": "cjcj",
@@ -1658,7 +1658,7 @@
       },
       "previously_anchored": false,
       "role": "implementation",
-      "sha256": "a714a793ec0a75dfd7925f461d316b473b994b5fe857c69494360fda002c219d"
+      "sha256": "8139699293c949ba4dd7fb7c19e9aaf1f2c28e1269d84af0cb22084988781537"
     },
     {
       "repo": "cjcj",

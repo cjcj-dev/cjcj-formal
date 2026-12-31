@@ -29,7 +29,7 @@ def coverage():
     manifest = json.loads((HERE / "anchors.json").read_text())
     target = set((HERE / "scope.txt").read_text().splitlines())
     entries = manifest["anchors"]
-    require(manifest["repo"] == "cjcj-runtime" and len(target) == len(entries) == 22
+    require(manifest["repo"] == "cjcj-runtime" and len(target) == len(entries) == 24
             and {e["file"] for e in entries} == target, "wrong repo or scope")
     require(not prod - (target | base), f"uncovered files: {sorted(prod - (target | base))}")
     for e in entries:

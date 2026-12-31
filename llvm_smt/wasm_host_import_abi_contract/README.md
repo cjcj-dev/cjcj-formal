@@ -1,5 +1,19 @@
 # Wave 32 · Wasm host import ABI contract
 
+## Status at v0.0.10
+
+Checked against cjcj `cc2b1bf7f3` and cjcj-runtime `c9732ffd10`: 24 anchors, 123 negative controls, 0 violations.
+
+- wasm32-js imports exactly 15 `cj` host functions and no `wasi_snapshot_preview1` function.
+- `cjc-browser-sdk.mjs` and `WasmJsAdapterGenerator.cj` provide the same 15 functions and contain no
+  hand-written WASI polyfill. Six controls put a polyfill back and are rejected.
+- `wasm_js_host.cj` is linked only for `wasm32-js`. The WASI targets keep standard WASI imports.
+- The old audited-SDK exemption and the `--strict` switch are gone: every run is strict.
+
+## Original audit (before the fixes)
+
+Line numbers and results below refer to the revision audited at the time.
+
 > **pins（v0.0.9）对账说明**：本套件最初基于 v0.0.10 集成树编写，正文的符号数量与源码行号沿用原稿；
 > `anchors.json` 与 `run.py` 已逐条重绑到 `pins.json` 的 v0.0.9 源码，以二者为准。
 
@@ -15,7 +29,7 @@ The defaults select `wt_010_int_cjcj` and `wt_010_int_rt`. Set `CJCJ_ROOT` and `
 - Use `--strict` to fail on the existing defect too. Use this for continuing enforcement after the SDK is fixed. Strict mode still respects target selection.
 - Use `--verbose` for every foreign declaration, provider classification, guest signature, origin, host member and mutant. A parse error, unknown import, unrecognized violation, solver timeout or surviving control exits nonzero.
 
-## What the proof covers
+### What the proof covers
 
 `guests.py` walks runtime Cangjie including test declarations and embedded assembly, and compiler production Cangjie under wasmemit and codegen. It examines both requested template sources, checks the compiler's import encoder, resolves guest-internal runtime calls and traces concrete sema imports. The 40 foreign declarations resolve to 25 libc symbols and 15 assembly definitions. The explicit libc dependency summary was checked using local wasm32-wasi and wasm32-wasi-threads link probes. It is an input to the proof and should be reviewed when the libc changes. Compiler test fixtures are excluded from production emission.
 
@@ -25,7 +39,7 @@ For each host, a finite bit vector assigns one bit to each distinct module and f
 
 The checks cover declared core types and observable JS signature structure. They do not prove JS body semantics, errno handling, wait timing, caller overrides or the contents of arbitrary linked binaries. New declaration forms may require extending the source recognizers.
 
-## Negative controls
+### Negative controls
 
 A positive baseline is proved for each mode before mutations. Only the standalone control baseline borrows the generated poll signature in memory when absent. The real checks always use the original sources. Every mutant must yield exactly the intended key and reason.
 

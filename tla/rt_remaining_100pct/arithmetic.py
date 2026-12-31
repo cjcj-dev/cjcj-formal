@@ -373,6 +373,38 @@ def dynamic_library():
     prove("Windows close normalization", [rc == windows], And((bridge == 0) == ok, Implies(Not(ok), bridge == U64)))
 
 
+def constants(src):
+    return {k: int(v) for k, v in re.findall(r"const (\w+): UInt(?:32|64) = (\d+)u(?:32|64)", src)}
+
+
+def sharding():
+    src = sources["iouring_shard"]
+    c = constants(src)
+    header, stride, limit = (c[k] for k in ("GRP_HEADER_BYTES", "URING_SHARD_STRIDE", "URING_SHARD_MAX"))
+    require("if (shardIdx >= count) { return 0u64 }" in src and "UInt64(shardIdx) * URING_SHARD_STRIDE" in src,
+            "shard pointer")
+    require(max(v for k, v in c.items() if k.startswith("SHD_OFF_")) + 8 <= stride, "shard record size")
+    proc, count, i, j = Ints("processor count i j")
+    at = lambda k: header + k * stride
+    prove("processor maps to a live shard", [count > 0, count <= limit, proc >= 0, proc <= U32],
+          And(proc % count >= 0, at(proc % count) + stride <= at(count)))
+    prove("shard records are disjoint", [i >= 0, i < j, j < count, count <= limit], at(i) + stride <= at(j))
+
+
+def lockdep():
+    c = constants(sources["sync_lockdep"])
+    locks = c["LD_MAX_LOCKS"]
+    # name, element bytes, element count, in memory order
+    fields = [("NODES", 8, locks), ("ADJ", c["LD_ROW_BYTES"], locks), ("THREADS", c["LD_THR_STRIDE"], c["LD_MAX_THREADS"]),
+              ("VISITED", c["LD_ROW_BYTES"], 1), ("HELD_MASK", c["LD_ROW_BYTES"], 1), ("QUEUE", 4, locks)]
+    ends = [c["LD_OFF_" + k] + size * n for k, size, n in fields]
+    starts = [c["LD_OFF_" + k] for k, _, _ in fields[1:]] + [c["LD_STATE_BYTES"]]
+    require(all(e <= s for e, s in zip(ends, starts)), "lockdep state overlap")
+    bit = z.BitVec("lock_id", 64)
+    prove("adjacency bit round trip", [ULT(bit, locks)],
+          And(ULT(z.LShR(bit, 6), c["LD_ROW_WORDS"]), z.LShR(bit, 6) * 64 + (bit & 63) == bit))
+
+
 def iouring():
     src = sources["iouring_linux"]
     layouts = {}
@@ -386,7 +418,7 @@ def iouring():
             off += width
         layouts[name] = ((off+7)//8*8, offsets)
     expected = {"IoSqringOffsets":40, "IoCqringOffsets":40, "IoUringParams":120, "IoUringSqe":64,
-                "IoUringCqe":16, "IoUringBufReg":40, "IoUringGeteventsArg":24}
+                "IoUringCqe":16, "IoUringBufReg":40, "IoUringGeteventsArg":24, "IoUringIovec":16}
     require({k:v[0] for k,v in layouts.items()} == expected, "io_uring C layout")
     require(layouts["IoUringParams"][1]["sqOff"] == 40 and layouts["IoUringParams"][1]["cqOff"] == 80
             and layouts["IoUringSqe"][1]["bufGroup"] == 40 and layouts["IoUringCqe"][1]["flags"] == 12, "ring offsets")

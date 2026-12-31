@@ -76,38 +76,30 @@ function members(src,obj,namespace,tree,spread={}) {
     if (f.type==='Identifier') f = fn(tree,f.name);
     if (f.type==='MemberExpression' && f.object.name==='workers') f = fn(fn(tree,'workerPool'),f.property.name);
     const rec = signature(src,f,p.loc.start.line);
-    // The three short JS stubs deliberately discard unused trailing operands.
-    if (['args_get','environ_get'].includes(key.slice(W.length)) && code(src,f)==='()=>0') rec.stub = true;
-    if (key===W+'fd_seek' && code(src,f)==='fd=>(fd>=0&&fd<=2?70:8)') rec.stub = true;
     out[key] = rec;
   }
   return out;
 }
+// wasm32-js has one host namespace, cj. Any WASI name, object or polyfill is a defect.
+function noWasi(src,tree,what) {
+  const hit = src.match(/wasi_snapshot_preview1|standaloneWasi|wasiImport|poll_oneoff|\bfd_(?:write|read|fdstat_get)\b/);
+  assert(!hit,what+' contains a WASI polyfill: '+hit?.[0]);
+}
 function browser(src) {
-  const tree = parse(src), stdio = fn(tree,'makeStdio'), run = fn(tree,'runWasmProgramNow');
-  const wasi = members(src,variable(stdio,'wasi'),W,tree);
-  const standaloneWasi = members(src,variable(stdio,'standaloneWasi'),W,tree,{wasi});
-  const cjHost = members(src,returned(fn(tree,'makeCjHost')),'cj.',tree);
-  requireCode(src,stdio,'return{io,wasi,standaloneWasi}');
-  requireCode(src,run,'{io,wasi,standaloneWasi}=makeStdio(', 'cjHost=makeCjHost(');
-  requireCode(src,run,"needsCj=needed.some(d=>d.module==='cj')",'useStandalone=!jsGlue&&!jsGlueModule',
-    'wasi_snapshot_preview1:{...(imports.wasi_snapshot_preview1??{}),...(useStandalone?standaloneWasi:wasi)}',
-    'needsCj?{cj:{...cjHost,','WebAssembly.instantiate(module,merged)','imports:merged');
-  return {wasi,standaloneWasi,cjHost};
+  const tree = parse(src), run = fn(tree,'runWasmProgramNow');
+  noWasi(src,tree,'browser SDK');
+  requireCode(src,run,'cj=makeCjHost(','merged={...imports,cj:{...cj,...imports.cj}}',
+    'WebAssembly.instantiate(module,merged)','imports:merged');
+  return members(src,returned(fn(tree,'makeCjHost')),'cj.',tree);
 }
 function generated(src) {
   const tree = parse(src), imp = fn(tree,'importsFor');
-  const wasi = members(src,returned(fn(tree,'invocationImports')),W,tree);
-  requireCode(src,imp,"Object.assign(ns('wasi_snapshot_preview1'),invocationImports(options))",
-    "constenv=ns('env')",'Object.assign(ns(k),values)',"if(threads){","ns(d.module)[d.name]=shared",
-    "if(f.op==='import')","ns(f.row[3])[f.symbol]=hostBinding(f,fn)","env[f.symbol]=hostBinding(f,(fn,...args)",
-    "env[f.symbol]=hostBinding(f,(receiver,...args)","returnimports;");
+  noWasi(src,tree,'generated adapter');
+  requireCode(src,imp,"constcj=ns('cj')",'Object.assign(cj,makeCjHost(options,',"constenv=ns('env')",
+    'Object.assign(ns(k),values)',"if(threads){","if(f.op==='import')","ns(f.row[3])[f.symbol]=hostBinding(f,fn)",'returnimports;');
   requireCode(src,fn(tree,'hostBinding'),'constfn=(...raw)=>','returnconvert(...raw)');
   requireCode(src,tree,'WebAssembly.instantiate(moduleObject,awaitimportsFor(options))',
     'WebAssembly.instantiate(moduleObject,awaitimportsFor(packet))');
-  requireCode(src,imp,"hostTag=newWebAssembly.Tag({parameters:['i32']})",
-    'workers=awaitworkerPool(options)', "for(constfofops)");
-  requireCode(src,fn(tree,'workerPool'),'return{spawn,join:');
   const extra = {};
   for (const call of find(imp,'CallExpression',n=>code(src,n.callee)==='Object.assign')) {
     const [dest,obj] = call.arguments;
@@ -119,7 +111,7 @@ function generated(src) {
     assert.equal(a.right.name,'hostTag');
     extra['env.'+a.left.property.name] = {tag:true,site:a.loc.start.line};
   }
-  return {wasi,extra};
+  return {cj:members(src,returned(fn(tree,'makeCjHost')),'cj.',tree),extra};
 }
 function plugins(src) {
   const tree = parse(src), run = fn(tree,'run'), result = {};
@@ -148,50 +140,36 @@ function plugins(src) {
   }
   return result;
 }
-const b = browser(sdk), g = generated(glue);
-const modes = {standaloneWasi:b.standaloneWasi, glueWasi:{...g.wasi,...b.wasi,...g.extra},
-               pluginHost:plugins(runner), cjHost:b.cjHost};
-// Reparse source edits, so comments, neighboring objects and allowed-but-denied
-// fallbacks cannot accidentally satisfy a removed member.
-const mutants = [];
-function edit(src,start,end,text) {
-  return src.slice(0,start)+text+src.slice(end);
-}
-function mutate(src, obj, mode, prefix, names, getHost) {
-  for (const p of obj.properties) {
-    if (p.type==='SpreadElement') continue;
+const g = generated(glue), cjText = src => code(src,fn(parse(src),'makeCjHost'));
+assert.equal(cjText(sdk),cjText(glue),'SDK and generated adapter makeCjHost differ');
+const modes = {sdkCj:browser(sdk), adapterCj:g.cj, adapterEnv:g.extra, pluginHost:plugins(runner)};
+const mutants = [], rejected = [];
+function edit(src,start,end,text) { return src.slice(0,start)+text+src.slice(end); }
+function mutate(src,mode,get) {
+  for (const p of returned(fn(parse(src),'makeCjHost')).properties) {
     const name = p.key.name ?? p.key.value;
-    if (!names.includes(name)) continue;
-    const renamed = edit(src,p.key.start,p.key.end,'removed_'+name);
-    mutants.push([mode,prefix+name,'missing',getHost(renamed)]);
-    // Remove the last formal, or add one to a nullary function.
+    if (p.shorthand) continue;
+    mutants.push([mode,'cj.'+name,'missing',get(edit(src,p.key.start,p.key.end,'removed_'+name))]);
     const params = p.value.params;
-    let altered;
-    if (params.length>0) {
-      const start = params.length===1 ? params[0].start : params.at(-2).end;
-      altered = edit(src,start,params.at(-1).end,'');
-    } else {
-      const start = src.indexOf('(',p.key.end)+1;
-      altered = edit(src,start,start,'unexpected');
-    }
-    mutants.push([mode,prefix+name,'arity',getHost(altered)]);
+    const text = params.length
+      ? edit(src,params.length===1 ? params[0].start : params.at(-2).end,params.at(-1).end,'')
+      : edit(src,src.indexOf('(',p.key.end)+1,src.indexOf('(',p.key.end)+1,'unexpected');
+    mutants.push([mode,'cj.'+name,'arity',get(text)]);
   }
 }
-const sdkTree = parse(sdk), stdio = fn(sdkTree,'makeStdio');
-const stdNames = ['fd_write','fd_read','clock_time_get','random_get','sched_yield','fd_fdstat_get','proc_exit'];
-for (const obj of ['wasi','standaloneWasi']) {
-  mutate(sdk,variable(stdio,obj),'standaloneWasi',W,stdNames,s=>browser(s).standaloneWasi);
-}
-mutate(sdk,returned(fn(sdkTree,'makeCjHost')),'cjHost','cj.',['print','panic'],s=>browser(s).cjHost);
-mutate(glue,returned(fn(parse(glue),'invocationImports')),'glueWasi',W,
-       ['poll_oneoff','clock_time_get','random_get','sched_yield','proc_exit'],s=>{
-         const other = generated(s);
-         return {...other.wasi,...b.wasi,...other.extra};
-       });
+mutate(sdk,'sdkCj',browser);
+mutate(glue,'adapterCj',s=>generated(s).cj);
 for (const e of variable(parse(runner),'allowed').arguments[0].elements) {
   if (['poll_oneoff','clock_time_get','random_get','sched_yield','fd_fdstat_get'].includes(e.value)) {
-    // Duplicate another allowed name to avoid comma/last-element special cases.
     mutants.push(['pluginHost',W+e.value,'missing',plugins(edit(runner,e.start,e.end,"'fd_read'"))]);
   }
 }
-console.log(JSON.stringify({modes,mutants,adapterOnly:g.wasi,stdio:b.wasi}));
+// A polyfill that comes back in either host must be rejected while parsing.
+for (const [name,src,get] of [['sdk',sdk,browser],['adapter',glue,generated]]) {
+  for (const text of ['\nconst standaloneWasi = {};\n','\nconst x = {wasi_snapshot_preview1:{}};\n',
+                      '\nfunction poll_oneoff() { return 0; }\n']) {
+    try { get(src+text); } catch (e) { rejected.push(name+': '+e.message); continue; }
+    assert.fail('polyfill accepted in '+name);
+  }
+}
+console.log(JSON.stringify({modes,mutants,rejected}));

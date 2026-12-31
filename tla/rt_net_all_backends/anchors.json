@@ -96,7 +96,7 @@
         "ringSetup"
       ],
       "patterns": [
-        "tail - ringLoad\\(r\\.sqHead\\) > r\\.sqMask",
+        "tail - kHead > r\\.sqMask",
         "UInt64\\(tail & r\\.sqMask\\) \\* 64u64"
       ]
     },

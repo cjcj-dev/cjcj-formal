@@ -284,14 +284,10 @@ def abi(src):
           x86 == arm, test_full_byte=(z.Extract(7,0,word)!=0) == arm)
     prove("return poll ja and inverted b.ls", True, z.UGT(sp,word) == z.Not(z.ULE(sp,word)),
           equality_slow=(z.UGE(sp,word) == z.Not(z.ULE(sp,word))))
-    same_half = z.Extract(63,63,sp) == z.Extract(63,63,limit)
-    prove("stack guard jbe and inverted b.gt on same-half addresses",
-          same_half, z.ULE(sp,limit) == z.Not(sp>limit),
-          strict_overflow=(z.ULT(sp,limit) == z.Not(sp>limit)))
-    # An actual difference outside that precondition, not an expected mutation.
-    q = z.Solver()
-    q.add(sp == 2**63, limit == 4096, z.ULE(sp,limit) != z.Not(sp>limit))
-    require(q.check()==z.sat, "signed stack guard boundary witness")
+    prove("stack guard jbe and inverted b.hi", True,
+          z.ULE(sp,limit) == z.Not(z.UGT(sp,limit)),
+          strict_overflow=(z.ULT(sp,limit) == z.Not(z.UGT(sp,limit))),
+          signed_branch=(z.ULE(sp,limit) == z.Not(sp > limit)))
     frame, saved, amount, top = z.Ints("frame saved encoded top")
     xpre = z.And(frame>=16,frame<=2**31,frame%16==0,amount%8==0,
                  saved>=0,saved%8==0,amount>=saved,amount<=frame-8)

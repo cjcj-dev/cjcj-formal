@@ -561,7 +561,7 @@
         "ResourcePool",
         "maxSize",
         "maxIdleSize",
-        "backgroundCheckIdleLife",
+        "keepaliveTime",
         "checkLife",
         "checkMaxLifeTime",
         "checkIdleTimeout",
@@ -737,9 +737,9 @@
       ],
       "patterns": [
         "class BufferedOutputStream<T>",
-        "if \\(_closed\\)",
+        "if \\(isOutputClosed\\(\\)\\)",
         "len < outBufSize && len <= outBufSize - curPos",
-        "_closed \\|\\| outputStream\\.isClosed\\(\\)"
+        "func isOutputClosed\\(\\): Bool"
       ]
     },
     {
@@ -1075,7 +1075,7 @@
       ],
       "patterns": [
         "public struct BigInt",
-        "!UInt64\\(UIntNative\\.Max >> 1\\)",
+        "UInt64\\(UIntNative\\.Max >> 1\\) \\+ 1u64",
         "public init\\(n: Int64\\)"
       ]
     },

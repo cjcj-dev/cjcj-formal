@@ -196,6 +196,7 @@ def prove(name, pre, claim):
     solve(z.sat, name + " premises", pre)
     solve(z.unsat, name, pre, z.Not(claim))
     stats["proofs"] += 1
+    print("  UNSAT", name)
 
 
 def contract(name, pre, original, mutant, valid):
@@ -421,7 +422,9 @@ def positions():
 def encoding():
     guard("basic/Display", "first >= 0xc2u8 && first <= 0xdfu8", "(byte & 0xc0u8) == 0x80u8")
     guard("utils/Unicode", "codepoint <= 0x7ffu32", "c >= 0xe000u32 && c <= 0x10ffffu32")
-    t = guard("basic/StringConvertor", "if (num < 3)", "if (isGBK(bytes))", "return GBKToUTF8(data)")
+    t = guard("basic/StringConvertor", "if (isValidUtf8(bytes))", "if (isGBK(bytes))", "return GBKToUTF8(data)")
+    require(t.index("if (isValidUtf8(bytes))") < t.index("if (isGBK(bytes))"), "UTF8 priority")
+    guard("basic/StringConvertor", 'case _ where value < 0x20u8 => Some("\\\\u" + ToHexString(value, len: 4))')
     cp = z.BitVec("scalar", 32)
     for length, low, high, prefix in [
         (2, 128, 2047, 192),
@@ -456,60 +459,90 @@ def encoding():
         ord(ast.literal_eval(s)): ast.literal_eval(v)
         for s, v in re.findall(r"""case b('.*?') => Some\((".*?")\)""", escaped)
     }
-    rejected = []
     for c in range(128):
-        try:
-            value = json.loads('"' + escapes.get(c, chr(c)) + '"')
-        except ValueError:
-            rejected.append(c)
-        else:
-            finite(value == chr(c), c)
-    require(set(rejected) == set(range(32)) - {8, 9, 10, 12, 13}, rejected)
-    print("  OBSERVED 1920 two-byte scalars misclassified, 27 JSON controls unescaped")
+        encoded = escapes.get(c, f"\\u{c:04x}" if c < 32 else chr(c))
+        finite(json.loads('"' + encoded + '"') == chr(c), c)
+    utf8, gbk = bools("valid_utf8 valid_gbk")
+    contract("UTF8 priority", utf8, If(utf8, 1, If(gbk, 2, 0)),
+             If(gbk, 2, If(utf8, 1, 0)), lambda out: out == 1)
+
+
+@model
+def remarks():
+    guard("chir/ArenaOptRemarks", "if (!OptRemarks.IsEnabled()) { return }",
+          "OptRemarks.Record(pass, applied, ArenaRemarkName(types, body.FunctionId()), reason,")
+    guard("basic/OptRemarks", "if (!enabled.load()) { return }",
+          "synchronized(mutex) { entries.add(OptRemark(pass, applied, function, reason, detail)) }")
+    outer, inner = bools("arena_enabled record_enabled")
+    n = z.Int("entry_count")
+    contract("remark append under lock", n >= 0, If(outer, If(inner, n + 1, n), n),
+             If(outer, n + 1, n), lambda out: out - n == If(And(outer, inner), 1, 0))
+
+
+@model
+def sole_user():
+    guard("codegen/HomePlan", "if (UserCount(value) != 1) { return None }",
+          "if (user.Operand(i).id == value.id) { seen++ }",
+          "return if (seen == 1) { Some(user) } else { None }")
+    users, seen = ints("users occurrences")
+    contract("single use", And(users >= 1, seen >= 1), If(users == 1, seen == 1, False),
+             users == 1, lambda out: out == And(users == 1, seen == 1))
+
+
+@model
+def export_bodies():
+    guard("modules/CjoExportHashes",
+          "if (!savesBody && !(visible && (generic || CanBeSrcExported(fd)))) { return }",
+          "if (fd.funcBody.flatMap({ body => body.body }).isNone()) { return }",
+          "exportBodies.add(ASTHasher.CombineHash(ExportIdentity(decl), body))")
+    save, visible, generic, src_ok, body = bools("save visible generic src_ok body")
+    skip = And(Not(save), Not(And(visible, Or(generic, src_ok))))
+    contract("function body inclusion", True, If(skip, False, body),
+             And(body, Or(save, And(visible, src_ok))),
+             lambda out: out == And(body, Or(save, And(visible, generic), And(visible, src_ok))))
 
 
 @model
 def half():
-    guard(
-        "utils/FloatFormat",
-        "exp > 0b11110",
-        "let shift = 13 + (1 - exp)",
-        ">> 13u32",
-        "result |= 0x8000u16",
-    )
-    b = z.BitVec("f32", 32)
-    e = z.LShR(b, 23) & 255
-    m = b & 0x7FFFFF
-    shift = 126 - e
-    sub = If(shift >= 32, z.BitVecVal(0, 32), z.LShR(m | 0x800000, shift))
-    magnitude = If(
-        e > 142, z.BitVecVal(0x7C00, 32), If(e <= 112, sub, ((e - 112) << 10) | z.LShR(m, 13))
-    )
-    sign = z.LShR(b, 16) & 0x8000
-    result = sign | magnitude
-    contract("half sign", e < 255, result, magnitude, lambda out: (out & 0x8000) == sign)
-    prove(
-        "actual truncation envelope",
-        e < 255,
-        And(
-            (magnitude == 0) == (e <= 102),
-            (magnitude == 0x7C00) == (e >= 143),
-            magnitude >= 0,
-            magnitude <= 0x7C00,
-        ),
-    )
+    import math
     import struct
 
-    for f, expected, observed in [(65520.0, 0x7C00, 0x7BFF), (4e-8, 1, 0), (1.0009, 0x3C01, 0x3C00)]:
-        bits = int.from_bytes(struct.pack(">f", f), "big")
-        exact = struct.unpack(">f", bits.to_bytes(4, "big"))[0]
-        try:
-            ref = int.from_bytes(struct.pack(">e", exact), "big")
-        except OverflowError:
-            ref = 0x7C00
-        require(ref == expected, f)
-        solve(z.sat, "observed divergence", b == bits, result == observed, result != ref)
-        print(f"  OBSERVED {f} helper {observed:#06x}, nearest-even {ref:#06x}")
+    guard("utils/FloatFormat", "return Float16(value).toBits()")
+    guard("wasmemit/WasmFloat16", "f.i32Const(0x7e00)", "f.f64Const(65520.0)",
+          "f.i64Const(1023 - 14)", "f.i64Const(1023 - 24)", "f.op(0x9Eu8)",
+          "f.i32Const(13); f.op(0x74u8)", "f.f32Const(Float32.fromBits(0x77800000u32))")
+    b = z.BitVec("f32", 32)
+    f32 = z.fpBVToFP(b, z.Float32())
+    result = z.fpToIEEEBV(z.fpToFP(z.RNE(), f32, z.Float16()))
+    contract("half sign", Not(z.fpIsNaN(f32)), result, result & 0x7FFF,
+             lambda out: z.Extract(15, 15, out) == z.Extract(31, 31, b))
+
+    def pack(x):
+        if math.isnan(x):
+            return 0x7E00
+        sign = 0x8000 if math.copysign(1, x) < 0 else 0
+        mag = abs(x)
+        if mag >= 65520:
+            return sign | 0x7C00
+        e = math.frexp(max(mag, 2**-14))[1] - 1 + 14
+        return sign | ((e << 10) + round(mag / 2**(e - 24)))
+
+    for bits in range(65536):
+        mag = bits & 0x7FFF
+        aligned = mag << 13
+        if mag >= 0x7C00:
+            aligned |= 0x7F800000
+        value = struct.unpack(">f", (aligned | ((bits & 0x8000) << 16)).to_bytes(4, "big"))[0]
+        if mag < 0x7C00:
+            value *= 2**112
+        ref = struct.unpack(">e", bits.to_bytes(2, "big"))[0]
+        finite(math.isnan(value) if math.isnan(ref) else value == ref, bits)
+        finite(pack(value) == (0x7E00 if math.isnan(ref) else bits), bits)
+    for f, expected, truncated in [(65520.0, 0x7C00, 0x7BFF), (4e-8, 1, 0), (1.0009, 0x3C01, 0x3C00)]:
+        raw = struct.pack(">f", f)
+        finite(pack(struct.unpack(">f", raw)[0]) == expected, f)
+        contract("half rounding " + str(f), b == int.from_bytes(raw, "big"),
+                 result, z.BitVecVal(truncated, 16), lambda out: out == expected)
 
 
 def numbers(t, name):
@@ -1144,30 +1177,26 @@ def paths():
         lambda d: And(d >= 0, d <= depth),
     )
 
-    # Separate the observed transition from the desired file/directory exclusion.
+    guard("basic/Vfs", "if (vfsFiles.contains(cur)) { throw VfsException")
     def write(files, dirs, path):
         if path in dirs:
             return files, dirs
         parent = posixpath.dirname(path)
+        missing = set()
         while parent not in dirs:
-            dirs = dirs | {parent}
+            if parent in files:
+                return files, dirs
+            missing.add(parent)
             parent = posixpath.dirname(parent)
-        return files | {path}, dirs
+        return files | {path}, dirs | missing
 
     f, d = write(set(), {"/"}, "/a")
-    f, d = write(f, d, "/a/b")
-    require(f & d == {"/a"}, "VFS witness")
-    # For a missing directory, parent creation preserves disjointness
-    # precisely when the existing parent path is not a file.
-    is_file, is_dir = bools("parent_file parent_dir")
-    create = z.Bool("create_child")
-    after_dir = If(And(create, Not(is_dir)), True, is_dir)
-    prove(
-        "VFS ancestor precondition",
-        Not(And(is_file, is_dir)),
-        And(is_file, after_dir) == And(is_file, create),
-    )
-    print("  OBSERVED VFS /a is both file and directory after /a/b")
+    require(write(f, d, "/a/b/c") == (f, d), "atomic ancestor rejection")
+    require(write(f, d, "/b/c") == ({"/a", "/b/c"}, {"/", "/b"}), "parent creation")
+    is_file, is_dir, create = bools("parent_file parent_dir create_child")
+    contract("VFS file/directory exclusion", Not(And(is_file, is_dir)),
+             Or(is_dir, And(create, Not(is_file))), Or(is_dir, create),
+             lambda after_dir: Not(And(is_file, after_dir)))
 
 
 @model
@@ -1384,7 +1413,7 @@ def profiles():
     suffixes = []
     for key, marker in [
         ("UserTimer", "if (!info.isDone)"),
-        ("UserMemoryUsage", "Float64(rssPages) * 4.0 / 1024.0"),
+        ("UserMemoryUsage", "residentMiB(rssPages, unsafe { getpagesize() })"),
         ("UserCodeInfo", "codeInfo.add((item, value))"),
     ]:
         t = guard("utils/" + key, marker, "output[0..output.size - 1]")
@@ -1450,22 +1479,18 @@ def profiles():
         text = "{" + "".join(f'"k{i}":{i},' for i in range(n))
         final = (text[:-1] if n else text) + "}"
         finite(json.loads(final) == {f"k{i}": i for i in range(n)}, n)
-    pages, kib = ints("resident_pages page_kib")
-    # Multiply both MiB values by 1024 for an exact comparison.
-    prove("RSS scale equality", And(pages > 0, kib > 0), (pages * 4 == pages * kib) == (kib == 4))
-    solve(z.sat, "RSS page-size witness", pages == 1024, kib == 16, pages * 4 != pages * kib)
-    print("  OBSERVED RSS on 16 KiB pages would be reported at one quarter of actual usage")
-    # Reproduce the raw key interpolation problem for the public recorder.
-    try:
-        json.loads('{\n   "' + 'a"b' + '": 1\n}\n')
-    except json.JSONDecodeError:
-        print("  OBSERVED unescaped quote in user profile key")
-    else:
-        raise AssertionError("expected bad profile JSON")
+    guard("utils/UserMemoryUsage", "Float64(pages) * Float64(pageBytes) / (1024.0 * 1024.0)")
+    pages, size = ints("resident_pages page_bytes")
+    # Compare in bytes before the common conversion to MiB.
+    contract("RSS scale", And(pages >= 0, size > 0), pages * size, pages * 4096,
+             lambda out: out == pages * size)
+    guard("utils/UserCodeInfo", "builder.append(StringConvertor.EscapeToJsonString(item))")
+    for key in ['a"b', 'a\\b', 'a\nb', 'a\x1bb']:
+        finite(json.loads("{" + json.dumps(key) + ": 1}") == {key: 1}, key)
 
 
 def probes():
-    """Compile copies of three isolated helpers and exercise two compiler paths."""
+    """Compile copies of isolated helpers and exercise two compiler paths."""
     import subprocess
     from tempfile import TemporaryDirectory
 
@@ -1486,17 +1511,23 @@ def probes():
             require(p.returncode == code, (cmd, p.returncode, p.stderr[-1500:]))
             return p
 
-        for name in ["basic/src/StringConvertor", "basic/src/Vfs", "utils/src/FloatFormat"]:
+        for name in ["basic/src/Display", "basic/src/StringConvertor", "basic/src/Vfs", "utils/src/FloatFormat"]:
             t = re.sub(r"^package cjcj::\w+", "package probes", extra(name + ".cj"), flags=re.MULTILINE)
+            if name == "basic/src/Display":
+                # Keep the UTF-8 validator and ToHexString, excluding diagnostic rendering.
+                t = t.split("public func ConvertUnicode(")[0]
             (base / (Path(name).name + ".cj")).write_text(t)
         (base / "main.cj").write_text(r"""package probes
 main() {
-    println(StringConvertor.GetStringEncoding("é") == StrEncoding.GBK)
-    println(StringConvertor.NormalizeStringToUTF8("é").isNone())
+    println(StringConvertor.GetStringEncoding("é") == StrEncoding.UTF8)
+    println(StringConvertor.NormalizeStringToUTF8("é").isSome())
     println(StringConvertor.EscapeToJsonString("\u{1b}").size)
     VfsWriteFile("/a", [1u8])
-    VfsWriteFile("/a/b", [2u8])
-    println(VfsIsFile("/a") && VfsIsDir("/a"))
+    try {
+        VfsWriteFile("/a/b", [2u8])
+    } catch (_: VfsException) {
+        println(VfsIsFile("/a") && !VfsIsDir("/a") && !VfsIsFile("/a/b"))
+    }
     println(FloatFormat.Float32ToFloat16(1.0009f32))
     println(FloatFormat.Float32ToFloat16(0.00000004f32))
     println(FloatFormat.Float32ToFloat16(65520.0f32))
@@ -1505,7 +1536,7 @@ foreign { func strtod(a: CString, b: CPointer<CString>): Float64 }
 """)
         run(sdk / "bin/cjc", "-p", ".", "-o", "helper")
         result = run("./helper").stdout.splitlines()
-        require(result == b"true true 1 true 15360 0 31743".split(), result)
+        require(result == b"true true 6 true 15361 1 31744".split(), result)
         print("  PROBE helper results", result)
         (base / "case.cj").write_text(
             "main() { println(65520.0f16.toBits()); println(0.00000004f16.toBits()) }\n"
@@ -1517,14 +1548,9 @@ foreign { func strtod(a: CString, b: CPointer<CString>): Float64 }
         for file in ("ab.cj", "a\x1bb.cj"):
             (base / file).write_text("func foo(): Int64 { true }\n")
             out = run(compiler, "--diagnostic-format", "json", "--output-type=staticlib", file, code=1)
-            require(file.encode() in out.stderr, out.stderr[:200])
-            try:
-                parsed = json.loads(out.stderr)
-            except json.JSONDecodeError as exc:
-                require(file == "a\x1bb.cj" and exc.doc[exc.pos] == "\x1b", exc)
-            else:
-                require(file == "ab.cj" and parsed["Diags"], file)
-        print("  PROBE diagnostic JSON parses for ab.cj and fails at raw ESC for a\\x1bb.cj")
+            parsed = json.loads(out.stderr)
+            require(parsed["Diags"] and json.dumps(file)[1:-1] in json.dumps(parsed), file)
+        print("  PROBE diagnostic JSON round-trips both file names")
 
 
 def main():
@@ -1548,8 +1574,8 @@ def main():
     require(stats["rejected"] >= 12 and stats["machines"] >= 2, "insufficient controls or machines")
     if args.probes:
         probes()
-    print("PASS", len(models), "model groups,", len(checked), "new files,", dict(stats))
-    print("Production coverage", baseline["prior"] + len(checked), "/", baseline["production"])
+    print("PASS", len(models), "model groups,", len(checked), "modeled files,", dict(stats))
+    print("Production coverage", baseline["prior"] + baseline["new"], "/", baseline["production"])
 
 
 if __name__ == "__main__":
