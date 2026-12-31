@@ -294,7 +294,12 @@ class Checker:
             s.add(*constraints)
             result = s.check()
             if result == z.unknown:
-                raise RuntimeError(s.reason_unknown())
+                retry = z.Then("simplify", "solve-eqs", "simplify", "smt").solver()
+                retry.set(timeout=15000)
+                retry.add(*constraints)
+                result = retry.check()
+                if result == z.unknown:
+                    raise RuntimeError(retry.reason_unknown())
             return result
         finally:
             s.pop()
