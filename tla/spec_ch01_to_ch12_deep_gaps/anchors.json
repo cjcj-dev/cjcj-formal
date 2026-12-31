@@ -1,0 +1,548 @@
+{
+  "repo": "cjcj",
+  "suite": "spec_ch01_to_ch12_deep_gaps",
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "model": "numeric",
+      "file": "packages/sema/src/TypeCheckOverflow.cj",
+      "symbols": [
+        "private func SetAssignOverflowExpr(expr: AssignExpr): Unit {",
+        "private func SetUnaryOverflowExpr(expr: UnaryExpr): Unit {",
+        "private func EffectiveOverflowStrategy("
+      ],
+      "lines": [
+        57,
+        68,
+        122
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "numeric",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "private func IsSignedDivOverflow(x: Int64, y: Int64, width: Int64, strategy: OverflowStrategy): IntOverflowResult {",
+        "private func IsSignedModOverflow(x: Int64, y: Int64, width: Int64): IntOverflowResult {"
+      ],
+      "lines": [
+        230,
+        248
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "numeric",
+      "file": "packages/chir/src/translate/TranslatorExpr.cj",
+      "symbols": [
+        "internal func EffectiveOverflow(expr: AstExpr): OverflowStrategy {"
+      ],
+      "lines": [
+        236
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "numeric",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "func ArenaStrategy(body: ChirBodyReader, expr: ExprId): OverflowStrategy {"
+      ],
+      "lines": [
+        97
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "numeric",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "symbols": [
+        "func EmitShiftCountGuard(irBuilder: IRBuilder2, shiftedType: LLVMTypeRef, count: LLVMValueRef): Unit {",
+        "private func GenerateOverShiftCheck(irBuilder: IRBuilder2, binOp: ArenaExpr, lValue: CGValue,",
+        "private func EmitDirectBitShift(irBuilder: IRBuilder2, binOp: ArenaExpr, lValue: CGValue,"
+      ],
+      "lines": [
+        259,
+        307,
+        291
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "numeric",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "symbols": [
+        "private func GenerateCheckedShift(irBuilder: IRBuilder2, kind: ExprKind, lhs: ArenaVal, rhs: ArenaVal,",
+        "private func GenerateWrappingBinaryIntOp(irBuilder: IRBuilder2, kind: ExprKind, lhs: ArenaVal, rhs: ArenaVal,"
+      ],
+      "lines": [
+        590,
+        198
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "options",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "private func IsNeedToCreateOptionalChain(token: TokenKind, expr: Expr): Bool {"
+      ],
+      "lines": [
+        254
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "options",
+      "file": "packages/sema/src/TypeCheckExpr/OptionalChainExpr.cj",
+      "symbols": [
+        "func SynOptionalChainExpr(ctx: CheckerContext, oce: OptionalChainExpr): Ty {",
+        "func ChkOptionalChainExpr(ctx: ASTContext, target: Ty, oce: OptionalChainExpr): Bool {"
+      ],
+      "lines": [
+        16,
+        25
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "options",
+      "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+      "symbols": [
+        "private func DesugarOptionalChainExpr(expr: OptionalChainExpr): Unit {",
+        "private func DesugarOptionalChainWithMatchCase(expr: Expr, caseExpr: Expr, isAssign: Bool): Expr {",
+        "private func DesugarSynchronizedExpr(expr: SynchronizedExpr): Unit {"
+      ],
+      "lines": [
+        397,
+        360,
+        242
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "options",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+      "symbols": [
+        "public func ConstructOptionMatch(selector: Expr, someExpr: Block, otherExpr: Block, someVar: RefExpr,",
+        "public func DesugarForCoalescing(typeManager: TypeManager, expr: BinaryExpr): Unit {"
+      ],
+      "lines": [
+        54,
+        93
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/TypeCheckExpr/ClosureCapture.cj",
+      "symbols": [
+        "public func CanTargetOfRefBeCapturedCaseMutFunc(ctx: ASTContext, nre: NameReferenceExpr, decl: Decl,"
+      ],
+      "lines": [
+        151
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/TypeCheckUtil.cj",
+      "symbols": [
+        "public func IsNestedInMutFunc(body: FuncBody, outer: FuncDecl): Bool {"
+      ],
+      "lines": [
+        331
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/chir/src/translate/TranslatorAST.cj",
+      "symbols": [
+        "static func IsStructMutFunction(funcDecl: AstFuncDecl): Bool {"
+      ],
+      "lines": [
+        475
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "func ParsePropDecl(scopeKind: ScopeKind, modifiers: ArrayList<Modifier>, annos: ArrayList<Annotation>): PropDecl {"
+      ],
+      "lines": [
+        2833
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/TypeCheckDecl.cj",
+      "symbols": [
+        "public func CheckPropDecl(pd: PropDecl, typeSynthesizer: (Type) -> Ty, declSynthesizer: (Decl) -> Ty,",
+        "public func TypeCheckDeclCheckIndexOperatorOverload("
+      ],
+      "lines": [
+        274,
+        382
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/DeclAttributeChecker.cj",
+      "symbols": [
+        "private func CheckPropDeclAttributes(propDecl: PropDecl): Unit {"
+      ],
+      "lines": [
+        344
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/TypeCheckReference.cj",
+      "symbols": [
+        "private func CheckPropertyReceivers(diag: BasicDiagnosticEngine, tm: TypeManager, expr: Expr, first: Decl,"
+      ],
+      "lines": [
+        846
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbols": [
+        "private func AccessIsVisible(decl: Decl, relation: ModulesPackageRelation): Bool {"
+      ],
+      "lines": [
+        96
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "private func HasInheritedConcreteAccessor(parentProp: PropDecl, childProp: PropDecl, needGetter: Bool): Bool {",
+        "private func CheckPropertyInheritance(parent: MemberSignature, childSig: MemberSignature): Unit {"
+      ],
+      "lines": [
+        1978,
+        2026
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/TypeCheckExpr/AssignExpr.cj",
+      "symbols": [
+        "private func IsAssignableSubScriptExpr(se: SubscriptExpr, isCompound: Bool,"
+      ],
+      "lines": [
+        35
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/sema/src/Desugar/DesugarInTypeCheck.cj",
+      "symbols": [
+        "public func DesugarOperatorOverloadExpr(ctx: ASTContext, expr: SubscriptExpr): Unit {",
+        "public func DesugarOperatorOverloadExpr(ctx: ASTContext, expr: AssignExpr): Unit {",
+        "public func DesugarSubscriptOverloadExpr(ctx: ASTContext, expr: AssignExpr): Unit {"
+      ],
+      "lines": [
+        519,
+        580,
+        537
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/chir/src/translate/TranslatorMember.cj",
+      "symbols": [
+        "private func TranslatePropertyGetter(expr: AstMemberAccess, propDecl: AstPropDecl): IrVal {",
+        "internal func TranslateMemberFuncCall(expr: AstCallExpr, calleeDecl: AstFuncDecl): IrVal {"
+      ],
+      "lines": [
+        485,
+        607
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/chir/src/translate/TranslatorAssignment.cj",
+      "symbols": [
+        "private func TranslatePropertySetterAssign(assign: AstAssignExpr, leftExpr: AstExpr, rightExpr: AstExpr): Bool {",
+        "private func TranslateVArrayAssign(assign: AstAssignExpr, subscriptExpr: AstSubscriptExpr, rightExpr: AstExpr): Unit {",
+        "private func TranslateTrivialAssign(expr: AstAssignExpr, leftExpr: AstExpr, rightExpr: AstExpr): Option<IrVal> {",
+        "private func TranslateSubscriptSetterAssign(assign: AstAssignExpr, subscriptExpr: AstSubscriptExpr,"
+      ],
+      "lines": [
+        127,
+        248,
+        54,
+        165
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "members",
+      "file": "packages/chir/src/translate/NominalDeclTranslator.cj",
+      "symbols": [
+        "private func AddPropertyAccessors(def: DefId, propDecl: AstPropDecl): Unit {"
+      ],
+      "lines": [
+        650
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "resources",
+      "file": "packages/sema/src/TypeCheckExpr/TryExpr.cj",
+      "symbols": [
+        "private func SynTryWithResourcesExpr(typeManager: TypeManager, te: TryExpr,"
+      ],
+      "lines": [
+        350
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "resources",
+      "file": "packages/sema/src/TypeCheckExpr/ThrowExpr.cj",
+      "symbols": [
+        "private func isFreshResourceException(expr: Expr, exprTy: Ty): Bool {"
+      ],
+      "lines": [
+        13
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "resources",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/TryExpr.cj",
+      "symbols": [
+        "private func CreateTryInFinally(typeManager: TypeManager, context: Option<ASTContext>, exceptionDecl: ClassDecl, someTy: FuncTy,",
+        "private func CreateTryCatchFinally(typeManager: TypeManager, context: Option<ASTContext>, exceptionDecl: ClassDecl, someTy: FuncTy,",
+        "private func CreateOuterTryBlock(typeManager: TypeManager, context: Option<ASTContext>, exceptionDecl: ClassDecl, someTy: FuncTy,"
+      ],
+      "lines": [
+        214,
+        253,
+        310
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "resources",
+      "file": "packages/chir/src/translate/TranslatorException.cj",
+      "symbols": [
+        "private func TranslateCatchBlocks(expr: AstTryExpr, resultLoc: Option<IrVal>, endBlock: BlockId): Option<BlockId> {"
+      ],
+      "lines": [
+        254
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "locks",
+      "file": "packages/sema/src/TypeCheckExpr/SynchronizedExpr.cj",
+      "symbols": [
+        "public func ChkSyncExpr(typeManager: TypeManager, se: SynchronizedExpr,",
+        "public func SynSyncExpr(typeManager: TypeManager, se: SynchronizedExpr, lockTy!: Option<Ty> = None,"
+      ],
+      "lines": [
+        17,
+        102
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "locks",
+      "file": "packages/sema/src/TypeCheckExpr/SpawnExpr.cj",
+      "symbols": [
+        "public func SynSpawnExpr(typeManager: TypeManager, se: SpawnExpr,",
+        "public func ChkSpawnExpr(typeManager: TypeManager, target: Ty, se: SpawnExpr,"
+      ],
+      "lines": [
+        74,
+        124
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "locks",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/SpawnExpr.cj",
+      "symbols": [
+        "public func DesugarSpawnExpr(typeManager: TypeManager, expr: SpawnExpr): Unit {"
+      ],
+      "lines": [
+        74
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "locks",
+      "file": "packages/chir/src/translate/TranslatorCall.cj",
+      "symbols": [
+        "internal func CreateSpawnMaybeWithException(resultTy: ChirTypeId, futureObj: IrVal, spawnArg: Option<IrVal>): Unit {",
+        "internal func AppendTranslatedCallArgs(expr: AstCallExpr, calleeDecl: AstFuncDecl, out: ArrayList<IrVal>,"
+      ],
+      "lines": [
+        386,
+        817
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "locks",
+      "file": "packages/codegen/src/SpawnExprImpl.cj",
+      "symbols": [
+        "private func GenerateSpawnWithExecuteFuture(irBuilder: IRBuilder2, spawnInfo: ArenaExpr): LLVMValueRef {"
+      ],
+      "lines": [
+        12
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/parse/src/ParsePattern.cj",
+      "symbols": [
+        "func ParseTuplePattern(isEnumPatternParams: Bool, attributes: ArrayList<Attribute>, isVar: Bool, inDecl: Bool): TuplePattern {"
+      ],
+      "lines": [
+        191
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/TypeCheckPattern.cj",
+      "symbols": [
+        "public func ChkTuplePattern(typeManager: TypeManager, ctx: ASTContext, target: Ty,",
+        "public func ChkConstPattern(typeManager: TypeManager, ctx: ASTContext, target: Ty, pattern: ConstPattern,"
+      ],
+      "lines": [
+        1016,
+        680
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "symbols": [
+        "private static func FromTuplePattern(typeManager: TypeManager, pattern: TuplePattern): DestructedPattern {"
+      ],
+      "lines": [
+        389
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/TypeCheckExpr/BinaryExpr.cj",
+      "symbols": [
+        "private func HasTupleEqualityOperands(be: BinaryExpr): Bool {",
+        "private func SynShiftExpr(typeManager: TypeManager, be: BinaryExpr,",
+        "private func CheckTupleCanEqual(_: TypeManager, be: BinaryExpr, leftTy: Ty, rightTy: Ty,"
+      ],
+      "lines": [
+        256,
+        921,
+        829
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/TypeCheckBuiltinExpr.cj",
+      "symbols": [
+        "public func ChkVArrayExpr(typeManager: TypeManager, target: Ty, arrayExpr: ArrayExpr,"
+      ],
+      "lines": [
+        745
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/TypeCheckType.cj",
+      "symbols": [
+        "public func TypeCheckTypeCheckVArrayType("
+      ],
+      "lines": [
+        234
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func GetVArrayTy(elemTy: Ty, size: Int64): VArrayTy {",
+        "private func isVArraySubtype(leaf: Ty, root: Ty): Bool {"
+      ],
+      "lines": [
+        1323,
+        4236
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/TypeCheckExpr/SubscriptExpr.cj",
+      "symbols": [
+        "private func ChkVArrayAccess(typeManager: TypeManager, _: ASTContext, target: Option<Ty>,",
+        "private func ChkTupleAccess(typeManager: TypeManager, _: ASTContext, target: Option<Ty>,"
+      ],
+      "lines": [
+        161,
+        103
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/sema/src/LegalityOfUsage/LegalityOfUsage.cj",
+      "symbols": [
+        "private func CheckVArraySubscript(se: SubscriptExpr, out: ArrayList<SubscriptLegalityIssue>): Unit {"
+      ],
+      "lines": [
+        374
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/chir/src/translate/TranslatorArray.cj",
+      "symbols": [
+        "private func TranslateVArrayAccess(expr: AstSubscriptExpr): IrVal {",
+        "private func TranslateTupleAccess(expr: AstSubscriptExpr): IrVal {"
+      ],
+      "lines": [
+        304,
+        278
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "values",
+      "file": "packages/codegen/src/VArrayExprImpl.cj",
+      "symbols": [
+        "public func GenerateVArray(irBuilder: IRBuilder2, varray: ArenaExpr): LLVMValueRef {"
+      ],
+      "lines": [
+        37
+      ]
+    }
+  ]
+}

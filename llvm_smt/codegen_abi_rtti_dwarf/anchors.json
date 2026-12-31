@@ -1,0 +1,1167 @@
+{
+  "suite": "codegen_abi_rtti_dwarf",
+  "repo": "cjcj",
+  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGUtils.cj",
+      "model": "layout",
+      "symbols": [
+        "AlignedUpTo"
+      ],
+      "lines": [
+        194
+      ],
+      "patterns": [
+        "return \\(\\(offset \\+ align \\- 1u64\\) / align\\) \\* align"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "model": "layout",
+      "symbols": [
+        "EnumLayout",
+        "TryReorderStructFields",
+        "AppendStructAlignmentPadding",
+        "ComputeDefaultAssociatedNonRefLayout"
+      ],
+      "lines": [
+        277,
+        310,
+        315,
+        317,
+        421,
+        427,
+        531,
+        540,
+        545,
+        998,
+        1002,
+        1199
+      ],
+      "patterns": [
+        "if \\(let Some\\(n\\) <\\- layout\\.knownSize\\) \\{ size \\+= n \\} else \\{ unionSize = None \\}",
+        "let layout = NamedBody\\(ENUM_TYPE_PREFIX \\+ ty\\.Name\\(\\), \\[unsafe \\{ LLVMInt1TypeInContext\\(ctx\\.raw\\) \\}, elem\\.valueType\\]\\)",
+        "let size = 4 \\+ \\(unionSize \\?\\? return None\\)",
+        "return ArenaCGTypeLayout\\(raw, NamedBody\\(ENUM_TYPE_PREFIX \\+ ty\\.Name\\(\\), \\[raw\\]\\), size, if \\(android\\) \\{ 4 \\} else \\{ 1 \\},",
+        "if \\(leftAlign != rightAlign\\) \\{ rightAlign\\.compare\\(leftAlign\\) \\} else \\{ left\\.compare\\(right\\) \\}",
+        "if \\(reorderedSize >= originalSize\\) \\{ return None \\}",
+        "fields\\.add\\(if \\(ty\\.kind == TypeKind\\.TYPE_STRUCT\\) \\{",
+        "if \\(def\\.hasAlignment\\) \\{ AppendStructAlignmentPadding\\(ctx, data, fields, def\\.isPacked, def\\.alignment\\) \\}",
+        "let align = max\\(Int64\\(data\\.GetABITypeAlignment\\(layout\\)\\), if \\(def\\.hasAlignment\\) \\{ def\\.alignment \\} else \\{ 1i64 \\}\\)",
+        "resultLayout\\.offsets\\.add\\(currentOffset\\)",
+        "currentOffset \\+= UInt32\\(fieldSize\\.getOrThrow\\(\\)\\)",
+        "let padding = AlignedUpTo\\(size, UInt64\\(alignment\\)\\) \\- size"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LLVMTargetMachine.cj",
+      "model": "layout",
+      "symbols": [
+        "GetTypeAllocSize",
+        "GetABITypeAlignment",
+        "GetOffsetOfElement"
+      ],
+      "lines": [
+        102,
+        109,
+        144
+      ],
+      "patterns": [
+        "return unsafe \\{ LLVMABISizeOfType\\(raw, valueType\\) \\}",
+        "return unsafe \\{ LLVMABIAlignmentOfType\\(raw, valueType\\) \\}",
+        "return unsafe \\{ LLVMOffsetOfElement\\(raw, structTy, element\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InProcessBackend.cj",
+      "model": "layout",
+      "symbols": [
+        "NativeBackendConfig"
+      ],
+      "lines": [
+        7,
+        15,
+        21
+      ],
+      "patterns": [
+        "let passes: CString",
+        "let functionSections: UInt8",
+        "let pgoProfileFile: CString"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitGlobalVariableIR.cj",
+      "model": "layout",
+      "symbols": [
+        "EmitIR",
+        "AppendZeroSizeGVGuard"
+      ],
+      "lines": [
+        36,
+        44,
+        82
+      ],
+      "patterns": [
+        "if \\(UInt32\\(typeAlignment\\) > preferredAlignment\\) \\{ preferredAlignment = UInt32\\(typeAlignment\\) \\}",
+        "unsafe \\{ LLVMSetAlignment\\(rawGlobal, preferredAlignment\\) \\}",
+        "if \\(splitNum > 1 \\&\\& needZeroSizeGuard\\) \\{"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/VArrayExprImpl.cj",
+      "model": "layout",
+      "symbols": [
+        "GenerateVArrayBuilder"
+      ],
+      "lines": [
+        66,
+        67
+      ],
+      "patterns": [
+        "if \\(size == 0\\) \\{",
+        "return irBuilder\\.CreateEntryAlloca\\(cgMod\\.GetArenaCGType\\(varrayTy\\), name: \"varray\\.empty\"\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/FieldExprImpl.cj",
+      "model": "layout",
+      "symbols": [
+        "GenerateFieldByPath"
+      ],
+      "lines": [
+        57,
+        58,
+        59
+      ],
+      "patterns": [
+        "let logical = path\\[step\\]",
+        "extracted = irBuilder\\.CreateExtractValue\\(extracted, current\\.layout\\.PhysicalFieldIndex\\(UInt32\\(logical\\)\\),",
+        "name: name\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/GCWriteStrength.cj",
+      "model": "layout",
+      "symbols": [
+        "GetMemberAccessStrength"
+      ],
+      "lines": [
+        68,
+        71,
+        76
+      ],
+      "patterns": [
+        "if \\(index >= UInt64\\(fields\\.size\\)\\) \\{",
+        "let field = fields\\[Int64\\(index\\)\\]",
+        "field\\.name == \"_value\""
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "model": "layout",
+      "symbols": [
+        "GenerateTupleTypeCast"
+      ],
+      "lines": [
+        508,
+        510
+      ],
+      "patterns": [
+        "if \\(addressSpace == 0u32 \\&\\& irBuilder\\.IsTypeContainsRef\\(targetLLVMType\\)\\) \\{",
+        "irBuilder\\.CopyNativeAggregate\\(targetLLVMType, castedSource, targetValue\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaVal.cj",
+      "model": "layout",
+      "symbols": [
+        "GetEnumCaseIndex"
+      ],
+      "lines": [
+        46
+      ],
+      "patterns": [
+        "if \\(row\\.kind == 10 \\&\\& row\\.present\\) \\{ return ArenaSignedBits\\(row\\.bits\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "model": "layout",
+      "symbols": [
+        "GetAssociatedNonRefEnumAssociatedValue",
+        "CreateEnumGEP"
+      ],
+      "lines": [
+        565,
+        573,
+        611,
+        613
+      ],
+      "patterns": [
+        "CJC_ASSERT\\(typeCastExpr\\.Result\\(\\)\\.getOrThrow\\(\\)\\.GetEnumCaseIndex\\(\\)\\.isSome\\(\\)\\)",
+        "typeCastExpr\\.Result\\(\\)\\.getOrThrow\\(\\)\\.GetEnumCaseIndex\\(\\)\\.getOrThrow\\(\\)\\)",
+        "let layout = ArenaCGType\\.ComputeAssociatedNonRefLayout\\(cgMod, fieldTypes\\)",
+        "CreateConstGEP1_32\\(i8Type, casted, layout\\.offsets\\[Int64\\(associatedValIdx\\)\\], name: \"enum\\.field\\.ptr\"\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EnumCtorTIOrTTGenerator.cj",
+      "model": "layout",
+      "symbols": [
+        "GenLayoutForStructure",
+        "EmitForStaticGI"
+      ],
+      "lines": [
+        10,
+        73,
+        74,
+        76,
+        152,
+        356,
+        357,
+        358,
+        364,
+        367
+      ],
+      "patterns": [
+        "public var size: UInt32 = 0u32",
+        "let linkageType = if \\(cgCtx\\.GetCompileOptions\\(\\)\\.target\\.os != OSType\\.WINDOWS\\) \\{",
+        "LLVMLinkage\\.LinkOnceODR",
+        "LLVMLinkage\\.Private",
+        "typeInfoVec\\[TypeInfoLayout\\.instanceSizeIndex\\] = unsafe \\{ LLVMConstInt\\(i32Ty, UInt64\\(layout\\.size\\), 0\\) \\}",
+        "let nonRefLayout = ArenaCGType\\.ComputeAssociatedNonRefLayout\\(cgMod, layout\\.fieldTypes\\)",
+        "if \\(ArenaCGType\\.NeedAndroidArm32AlignedEnumLayout\\(cgCtx\\.GetCompileOptions\\(\\)\\.target\\)\\) \\{",
+        "layout\\.size = nonRefLayout\\.size",
+        "offsets\\.add\\(unsafe \\{ LLVMConstInt\\(i32Ty, UInt64\\(nonRefLayout\\.offsets\\[idx\\]\\), 0\\) \\}\\)",
+        "let layoutType = GetLLVMStructType\\(cgMod, layout\\.fieldTypes, GetClassObjLayoutName\\(className\\)\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGCFunctionType.cj",
+      "model": "abi",
+      "symbols": [
+        "Classify",
+        "Homogeneous",
+        "CollectLeaves",
+        "RegisterType",
+        "AddParam",
+        "ProcessInvocation"
+      ],
+      "lines": [
+        27,
+        46,
+        174,
+        175,
+        193,
+        229,
+        232,
+        235,
+        239,
+        311,
+        319,
+        386,
+        390,
+        396,
+        407,
+        420,
+        421,
+        424,
+        428,
+        433,
+        436,
+        444,
+        474,
+        506,
+        530,
+        538
+      ],
+      "patterns": [
+        "if \\(size <= 0 \\|\\| size > 16 \\|\\| !isStructTy\\(raw\\) \\|\\| unsafe \\{ LLVMIsPackedStruct\\(raw\\) \\} != 0\\) \\{ return false \\}",
+        "return !fields\\.isEmpty\\(\\) \\&\\& fields\\.size <= 2 \\&\\& fields\\.all\\(\\{ field =>",
+        "private var integerRegs = 6",
+        "private var floatRegs = 8",
+        "integerRegs\\-\\-",
+        "if \\(info\\.IsIndirect\\(\\) \\|\\| \\(target\\.sysV \\&\\& \\(gpr > integerRegs \\|\\| sse > floatRegs\\)\\)\\) \\{",
+        "if \\(target\\.sysV \\|\\| target\\.wasm\\) \\{ byVal\\.add\\(\\(index, layout\\.valueType, UInt64\\(layout\\.alignment\\)\\)\\) \\}",
+        "if \\(target\\.sysV\\) \\{",
+        "if \\(target\\.aarch64 \\&\\& !target\\.apple \\&\\& info\\.IsDirect\\(\\) \\&\\& layout\\.alignment > 8 \\&\\&",
+        "if \\(!target\\.sysV \\&\\& !target\\.wasm\\) \\{",
+        "let copy = builder\\.CreateEntryAlloca\\(pointee, name: \"arg\\.copy\"\\)",
+        "if \\(size > 16\\) \\{ return ABIArgInfo\\.GetIndirect\\(\\) \\}",
+        "if \\(size <= 8 \\|\\| leaves\\[leaves\\.size \\- 1\\]\\[0\\] < 8\\) \\{ return ABIArgInfo\\.GetDirect\\(low\\) \\}",
+        "if \\(AlignedUpTo\\(lowSize, highAlign\\) != 8\\) \\{",
+        "if \\(size != 1 \\&\\& size != 2 \\&\\& size != 4 \\&\\& size != 8\\) \\{ return ABIArgInfo\\.GetIndirect\\(\\) \\}",
+        "if \\(let Some\\(\\(base, count\\)\\) <\\- Homogeneous\\(layout\\.valueType\\)\\) \\{",
+        "return ABIArgInfo\\.GetDirect\\(if \\(target\\.apple \\&\\& !param\\) \\{ layout\\.valueType \\} else \\{ unsafe \\{ LLVMArrayType\\(base, count\\) \\} \\}\\)",
+        "if \\(size > 16\\) \\{ return ABIArgInfo\\.GetIndirect\\(\\) \\}",
+        "let alignment = if \\(target\\.apple \\|\\| !param\\) \\{",
+        "if \\(size > 8 \\&\\& alignment < 16\\) \\{",
+        "return ABIArgInfo\\.GetDirect\\(IntType\\(AlignedUpTo\\(size, 8\\)\\)\\)",
+        "if \\(offset % UInt64\\(layout\\.alignment\\) != 0\\) \\{ return false \\}",
+        "integer = integer \\|\\| kind == 8 \\|\\| kind == 12",
+        "if \\(n == 0 \\|\\| n > 4\\) \\{ return None \\}",
+        "if \\(layouts\\.data\\.GetOffsetOfElement\\(raw, i\\) != total\\) \\{ return None \\}",
+        "if \\(count == 0 \\|\\| total != layouts\\.data\\.GetTypeAllocSize\\(raw\\)\\) \\{ return None \\}"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaTypeRef.cj",
+      "model": "abi",
+      "symbols": [
+        "SatisfyCType"
+      ],
+      "lines": [
+        114,
+        115,
+        116
+      ],
+      "patterns": [
+        "return \\(idx >= TypeKindIndex\\(TypeKind\\.TYPE_INT8\\) \\&\\& idx <= TypeKindIndex\\(TypeKind\\.TYPE_UNIT\\)\\) \\|\\|",
+        "IsCPointer\\(\\) \\|\\| IsCString\\(\\) \\|\\| IsCFunc\\(\\) \\|\\| \\(IsStruct\\(\\) \\&\\& GetStructDef\\(\\)\\.row\\.isCStruct\\) \\|\\|",
+        "\\(IsVArray\\(\\) \\&\\& GetElementType\\(\\)\\.SatisfyCType\\(\\)\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGPkgContext.cj",
+      "model": "abi",
+      "symbols": [
+        "CanUseRegisterABI",
+        "NeedsOwnerDefinition",
+        "SetArenaOwners"
+      ],
+      "lines": [
+        99,
+        105,
+        148,
+        149,
+        328,
+        329
+      ],
+      "patterns": [
+        "if \\(owners\\[Int64\\(id\\)\\] >= 0\\) \\{",
+        "if \\(registerABI \\&\\& !functions\\.duplicateNames\\.contains\\(fn\\.name\\) \\&\\& IsRegisterABICandidate\\(fn\\)\\) \\{",
+        "return SupportsSmallAggregateRegisterABI\\(options\\.target\\) \\&\\& !enableIncrement \\&\\& !options\\.enIncrementalCompilation \\&\\&",
+        "!options\\.exportForTest \\&\\& !options\\.enableCompileTest \\&\\& !options\\.enableCompileDebug \\&\\& options\\.mock != MockMode\\.ON",
+        "return unsafe \\{ LLVMIsDeclaration\\(value\\) != 0 \\|\\|",
+        "LLVMGetLinkage\\(value\\) == LLVMLinkageValue\\(LLVMLinkage\\.AvailableExternally\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGFunction.cj",
+      "model": "abi",
+      "symbols": [
+        "IsSRet",
+        "GetArgByIndexFromCHIR"
+      ],
+      "lines": [
+        202,
+        208
+      ],
+      "patterns": [
+        "public func IsSRet\\(\\): Bool \\{ return signature\\.HasSRet\\(\\) \\}",
+        "return unsafe \\{ LLVMGetParam\\(GetRawFunction\\(\\), UInt32\\(signature\\.GetRealArgIndices\\(\\)\\[index\\]\\)\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRAttribute.cj",
+      "model": "abi",
+      "symbols": [
+        "AddByValAttribute",
+        "AddSRetAttribute"
+      ],
+      "lines": [
+        419,
+        430,
+        432,
+        438
+      ],
+      "patterns": [
+        "let idx = paramIdx \\+ 1u32",
+        "unsafe \\{ LLVMAddAttributeAtIndex\\(value, idx, attr\\) \\}",
+        "unsafe \\{ LLVMAddCallSiteAttribute\\(value, idx, attr\\) \\}",
+        "let alignAttr = unsafe \\{ LLVMCreateEnumAttribute\\(attrContext, alignKind, align\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ApplyImpl.cj",
+      "model": "abi",
+      "symbols": [
+        "AddAttributeForWrapper"
+      ],
+      "lines": [
+        383,
+        395,
+        396,
+        398,
+        414
+      ],
+      "patterns": [
+        "var paramIdx: Int64 = if \\(sret\\) \\{ 1 \\} else \\{ 0 \\}",
+        "AddByValAttribute\\(function, UInt32\\(paramIdx \\+ 1\\), byValType, align: align\\)",
+        "AddByValAttribute\\(callInst, UInt32\\(paramIdx\\), byValType, align: align\\)",
+        "paramIdx \\+= count",
+        "var idx = if \\(sret\\) \\{ 2u32 \\} else \\{ 1u32 \\}"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGModuleDeclarations.cj",
+      "model": "abi",
+      "symbols": [
+        "GetRealArgIndices",
+        "HasSRet"
+      ],
+      "lines": [
+        72,
+        73,
+        78,
+        163
+      ],
+      "patterns": [
+        "sret = if \\(unsized\\) \\{ GetOrCreateNamedStructType\\(ctx, \"CJ\\.DynamicResult\"\\) \\} else \\{ result \\}",
+        "args\\.add\\(unsafe \\{ LLVMPointerType\\(result, if \\(unsized\\) \\{ 1 \\} else \\{ 0 \\}\\) \\}\\)",
+        "realArgs\\.add\\(args\\.size\\)",
+        "public func HasSRet\\(\\): Bool \\{ !sret\\.isNull\\(\\) \\}"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/MemoryExprDispatcher.cj",
+      "model": "abi",
+      "symbols": [
+        "TryGetSpecialRetValueStorage"
+      ],
+      "lines": [
+        62,
+        68,
+        69
+      ],
+      "patterns": [
+        "if \\(returnValue != resultValue\\) \\{",
+        "if \\(function\\.IsSRet\\(\\) \\|\\| unsafe \\{ LLVMSelfhostFunctionHasStructRetAttr\\(llvmFunc\\) \\} != 0\\) \\{",
+        "return Some\\(unsafe \\{ LLVMGetParam\\(llvmFunc, 0u32\\) \\}\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderMemory.cj",
+      "model": "abi",
+      "symbols": [
+        "CreateEntryAlloca"
+      ],
+      "lines": [
+        51,
+        56,
+        85,
+        88
+      ],
+      "patterns": [
+        "if \\(IsTypeContainsRef\\(valueType\\)\\) \\{",
+        "unsafe \\{ LLVMSetCurrentDebugLocation2\\(builder\\.raw, currentLocation\\) \\}",
+        "let allocaInst = CreateEntryAlloca\\(allocatedType, name: name\\)",
+        "if \\(requestedAlign > abiAlign\\) \\{"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CJNativeGenMetadata.cj",
+      "model": "abi",
+      "symbols": [
+        "GenerateStructFieldMetadata",
+        "GetSRetMode",
+        "SRetModeIndex"
+      ],
+      "lines": [
+        52,
+        156,
+        348,
+        913,
+        924
+      ],
+      "patterns": [
+        "case SRetMode\\.NO_SRET => 4u8",
+        "if \\(hasSRetMode != SRetMode\\.NO_SRET\\) \\{",
+        "let logical = layout\\.map\\(\\{ record => record\\.LogicalFieldIndex\\(UInt32\\(physical\\)\\) \\}\\) \\?\\? UInt32\\(physical\\)",
+        "if \\(!cgFunc\\.IsSRet\\(\\)\\) \\{",
+        "if \\(unsafe \\{ LLVMGetPointerAddressSpace\\(sretTy\\) \\} == 0u32\\) \\{"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/RuntimeLayout.cj",
+      "model": "rtti",
+      "symbols": [
+        "TypeInfoLayout",
+        "RuntimeLayout"
+      ],
+      "lines": [
+        12,
+        17,
+        49,
+        51
+      ],
+      "patterns": [
+        "public static let TypeInfoSize: UInt64 = 96u64",
+        "public static let FieldCount: Int64 = 18",
+        "public static let vExtensionDataStartOffset: UInt64 = 72u64",
+        "public static let mTableDescOffset: UInt64 = 80u64"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGCommonDef.cj",
+      "model": "rtti",
+      "symbols": [
+        "GetOrCreateTypeInfoType",
+        "GetOrCreateTypeTemplateType",
+        "GetOrCreateExtensionDefType",
+        "GetClassTTExtTypeVer1"
+      ],
+      "lines": [
+        215,
+        230,
+        231,
+        287,
+        310
+      ],
+      "patterns": [
+        "body\\[TypeInfoLayout\\.typeInfoNameIndex\\] = i8PtrTy",
+        "body\\[TypeInfoLayout\\.vExtensionDataStartIndex\\] = extensionDefPtrPtrTy",
+        "body\\[TypeInfoLayout\\.mTableDescIndex\\] = i8PtrTy",
+        "body\\.add\\(extensionDefPtrPtrTy\\)",
+        "body\\.add\\(i32Ty\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeInfos.cj",
+      "model": "rtti",
+      "symbols": [
+        "InlineMTable",
+        "DefineTypeTemplate",
+        "ExtensionDefPointer",
+        "GenClassTypeInfoExtPart"
+      ],
+      "lines": [
+        22,
+        25,
+        26,
+        204,
+        251,
+        253,
+        286,
+        288,
+        403,
+        465,
+        502,
+        503,
+        773,
+        782,
+        789,
+        792,
+        843
+      ],
+      "patterns": [
+        "let UG_TUPLE_KIND: UInt64 = 21u64",
+        "private let TYPEINFO_MTABLE_INLINE_FLAG: UInt64 = 9223372036854775808u64",
+        "private let MTABLE_INLINE_BITS_LIMIT: Int64 = 63",
+        "unsafe \\{ LLVMSetLinkage\\(info, LLVMLinkageValue\\(LLVMLinkage\\.ExternalWeak\\)\\) \\}",
+        "integer\\(TypeInfoLayout\\.validInheritNumIndex, INHERITED_CLASS_NUM_FE_FLAG \\| inheritedCount\\)",
+        "integer\\(TypeInfoLayout\\.fieldNumIndex, if \\(ty\\.kind == TypeKind\\.TYPE_VARRAY\\) \\{ ty\\.row\\.auxBits \\} else \\{ UInt64\\(fields\\.size\\) \\}\\)",
+        "if \\(layouts\\.target\\.os == OSType\\.WINDOWS\\) \\{ unsafe \\{ LLVMSetLinkage\\(info, LLVMLinkageValue\\(LLVMLinkage\\.Internal\\)\\) \\} \\}",
+        "unsafe \\{ LLVMSetLinkage\\(info, LLVMLinkageValue\\(LLVMLinkage\\.LinkOnceODR\\)\\); LLVMSetVisibility\\(info, 1\\) \\}",
+        "case TypeKind\\.TYPE_TUPLE => return UG_TUPLE_KIND",
+        "if \\(isForeignDef\\) \\{ LLVMLinkage\\.LinkOnceODR \\} else \\{ LLVMLinkage\\.Private \\}",
+        "values\\.add\\(ExtensionDefPointer\\(moduleHandle, ctx, extPtr, symbols\\.extensionStarts\\.get\\(ty\\.RuntimeName\\(\\)\\), false\\)\\)",
+        "values\\.add\\(unsafe \\{ LLVMConstInt\\(i16, INHERITED_CLASS_NUM_FE_FLAG \\| InheritedCount\\(ty\\), 0\\) \\}\\)",
+        "LLVMConstInt\\(i32, 0, 0\\), LLVMConstInt\\(i32, UInt64\\(start\\), 0\\)\\) \\}",
+        "if \\(inherited >> 14u64 != 0 \\|\\| start\\.isNone\\(\\) \\|\\| is32Bit \\|\\| count >= MTABLE_INLINE_BITS_LIMIT\\) \\{",
+        "if \\(matches\\(i\\)\\) \\{ bits \\|= 1u64 << UInt64\\(i \\- first\\) \\}",
+        "return \\(unsafe \\{ LLVMConstIntToPtr\\(LLVMConstInt\\(i64, bits, 0\\), ptr\\) \\}, inherited \\+ UInt64\\(first\\)\\)",
+        "LLVMSetLinkage\\(extPart, LLVMLinkageValue\\(LLVMLinkage\\.Private\\)\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/Constants.cj",
+      "model": "rtti",
+      "symbols": [
+        "INHERITED_CLASS_NUM_FE_FLAG",
+        "GC_MTABLE_ATTR"
+      ],
+      "lines": [
+        5,
+        24
+      ],
+      "patterns": [
+        "public let INHERITED_CLASS_NUM_FE_FLAG: UInt64 = 1u64 << 15",
+        "public let GC_MTABLE_ATTR: String = \"CFileMTable\""
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InterfaceExtensionDef.cj",
+      "model": "rtti",
+      "symbols": [
+        "GenerateFuncTableForType",
+        "CreateExtensionDefForType",
+        "EmitNonExternalExtensionDefsTable"
+      ],
+      "lines": [
+        149,
+        151,
+        297,
+        298,
+        511,
+        533,
+        536,
+        890
+      ],
+      "patterns": [
+        "content\\[7\\] = GenerateFuncTableForType\\(methods, inheritedType\\)",
+        "LLVMConstInt\\(LLVMInt16TypeInContext\\(cgMod\\.GetLLVMContext\\(\\)\\.raw\\), UInt64\\(funcTableSize\\), 0\\)",
+        "let runtimeLen = irBuilder\\.CreateLoad\\(i16Ty, fieldNumPtr, name: prefix \\+ \"_varray_len\"\\)",
+        "let expectedLen = unsafe \\{ LLVMConstInt\\(i16Ty, derefType\\.GetSize\\(\\), 0\\) \\}",
+        "let tableType = unsafe \\{ LLVMArrayType\\(i8PtrType, UInt32\\(funcTableSize \\* 2\\)\\) \\}",
+        "values\\.add\\(all: outerTypes\\)",
+        "LLVMSetLinkage\\(table, LLVMLinkageValue\\(LLVMLinkage\\.Private\\)\\)",
+        "values\\.add\\(unsafe \\{ LLVMConstNull\\(extensionDefPtrType\\) \\}\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LLVMMetadata.cj",
+      "model": "rtti",
+      "symbols": [
+        "LLVMCreateLayoutMetadata",
+        "LLVMGetLayoutMetadataType"
+      ],
+      "lines": [
+        308,
+        313,
+        317
+      ],
+      "patterns": [
+        "return LLVMCreateMDTuple\\(context, LLVMValueToMetadata\\(unsafe \\{ LLVMGetUndef\\(structType\\) \\}\\)\\)",
+        "if \\(operands\\.size != 1\\) \\{",
+        "if \\(ty\\.isNull\\(\\) \\|\\| unsafe \\{ LLVMGetTypeKind\\(ty\\) \\} != 10\\) \\{"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LLVMBitcode.cj",
+      "model": "rtti",
+      "symbols": [
+        "IsExportableDefinedGlobalValue",
+        "CollectModuleExportableSymbols"
+      ],
+      "lines": [
+        375,
+        378,
+        382,
+        389,
+        390
+      ],
+      "patterns": [
+        "if \\(linkage == LLVMLinkageValue\\(LLVMLinkage\\.AvailableExternally\\) \\|\\|",
+        "linkage == LLVMLinkageValue\\(LLVMLinkage\\.Private\\)\\) \\{",
+        "if \\(unsafe \\{ LLVMGetVisibility\\(gv\\) \\} == 1\\) \\{",
+        "let name = if \\(rawName\\.toArray\\(\\)\\[0\\] == 1u8\\) \\{ rawName\\[1\\.\\.\\] \\} else \\{ rawName \\}",
+        "if \\(name\\.isEmpty\\(\\) \\|\\| name\\.startsWith\\(\"llvm\\.\"\\)\\) \\{"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EraseUselessIRs.cj",
+      "model": "rtti",
+      "symbols": [
+        "IsEligibleGlobal",
+        "EraseUnusedGVsAndFunctions",
+        "IsLocalLinkage"
+      ],
+      "lines": [
+        38,
+        102,
+        168,
+        189
+      ],
+      "patterns": [
+        "return unsafe \\{ LLVMIsDeclaration\\(globalValue\\) \\} != 0 \\|\\| IsLocalLinkage\\(globalValue\\)",
+        "if \\(retainedNames\\.Contains\\(globalValue, checkCompileUnit: true\\)\\) \\{",
+        "if \\(CGContext\\.ContainsCString\\(usedVars, usedVarsHaveNul, name, converted\\)\\) \\{",
+        "return linkage == LLVMLinkageValue\\(LLVMLinkage\\.Internal\\) \\|\\|"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaDeclarationRefs.cj",
+      "model": "rtti",
+      "symbols": [
+        "VirtualMethodOffset"
+      ],
+      "lines": [
+        52,
+        55
+      ],
+      "patterns": [
+        "let methods = VirtualMethods\\(owner\\.id, owner\\.row\\.typeId\\)",
+        "if \\(method\\.implementation == callee\\.id \\&\\& Name\\(method\\.name\\) == name\\) \\{ return UInt64\\(i\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCallParent.cj",
+      "model": "rtti",
+      "symbols": [
+        "ArenaParamEquivalent"
+      ],
+      "lines": [
+        150,
+        152,
+        156
+      ],
+      "patterns": [
+        "if \\(param\\.IsEqual\\(arg\\) \\|\\| arg\\.IsNothing\\(\\)\\) \\{ return true \\}",
+        "if \\(ty\\.IsRef\\(\\) \\&\\& ty\\.GetBaseType\\(\\)\\.IsBox\\(\\) \\&\\& ty\\.GetBaseType\\(\\)\\.GetBaseType\\(\\)\\.IsEqual\\(base\\)\\) \\{ return true \\}",
+        "return sub\\.IsAutoEnvInstBase\\(\\) \\&\\& parent\\.IsAutoEnvGenericBase\\(\\) \\&\\&"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LICMOptimizer.cj",
+      "model": "rtti",
+      "symbols": [
+        "GenCreateCacheLogic",
+        "GenCheckAndUseCacheLogic"
+      ],
+      "lines": [
+        111,
+        117,
+        121,
+        165,
+        170
+      ],
+      "patterns": [
+        "irBuilder\\.CreateStore\\(unsafe \\{ LLVMConstNull\\(i8PtrTy\\) \\}, vmCachePtr\\)",
+        "let vmCache = irBuilder\\.CallIntrinsicMTable\\(ArrayList<LLVMValueRef>\\(\\[thisTI, introType, idxValue\\]\\)\\)",
+        "ArrayList<LLVMValueRef>\\(\\[thisTI, introType, idxValue\\]\\)\\)",
+        "irBuilder\\.AddIncoming\\(vmPHI, ArrayList<LLVMValueRef>\\(\\[lookupVirtualInst, vmCacheLoaded\\]\\),",
+        "irBuilder\\.AddIncoming\\(outerTIPHI, ArrayList<LLVMValueRef>\\(\\[getOuterTypeInst, outerTICacheLoaded\\]\\),"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IntrinsicsDispatcher.cj",
+      "model": "rtti",
+      "symbols": [
+        "GenerateIsSubtypeTypes",
+        "CreateStaticTypeInfo"
+      ],
+      "lines": [
+        921,
+        922,
+        927
+      ],
+      "patterns": [
+        "args\\.add\\(CreateTypeInfoAsI8Ptr\\(irBuilder, leftTy\\)\\)",
+        "args\\.add\\(CreateTypeInfoAsI8Ptr\\(irBuilder, rightTy\\)\\)",
+        "return irBuilder\\.GetCGModule\\(\\)\\.GetArenaCGType\\(ty\\.StripAllRefs\\(\\)\\)\\.GetTypeInfo\\(\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InstanceOfExprImpl.cj",
+      "model": "rtti",
+      "symbols": [
+        "GenerateInstanceOf"
+      ],
+      "lines": [
+        15,
+        20,
+        43
+      ],
+      "patterns": [
+        "if \\(objectTy\\.IsAny\\(\\) \\|\\| objectTy\\.IsGeneric\\(\\)\\) \\{",
+        "21u64, 0\\)",
+        "irBuilder\\.AddIncoming\\(resultPhi, ArrayList<LLVMValueRef>\\(\\[tupleResult, subtypeResult\\]\\),"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OtherExprDispatcher.cj",
+      "model": "rtti",
+      "symbols": [
+        "GenerateRTTIExpression",
+        "HandleDebugExpr"
+      ],
+      "lines": [
+        150,
+        152,
+        155
+      ],
+      "patterns": [
+        "let objectValue = irBuilder\\.GetCGModule\\(\\)\\.GetMappedCGValue\\(getRTTI\\.Operand\\(0\\)\\)\\.GetRawValue\\(\\)",
+        "return irBuilder\\.CreateBitCast\\(typeInfo, typeInfoPtrType\\)",
+        "return irBuilder\\.CreateBitCast\\(irBuilder\\.CreateTypeInfo\\(getRTTIStatic\\.TypeArg\\(0\\)\\),"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderTypeInfo.cj",
+      "model": "rtti",
+      "symbols": [
+        "GetTypeKindFromTypeInfo",
+        "CallIntrinsicMTable"
+      ],
+      "lines": [
+        26,
+        27
+      ],
+      "patterns": [
+        "UInt32\\(TypeInfoLayout\\.typeIndex\\), name: \"ti\\.kind\"\\)",
+        "let kind = CreateLoad\\(unsafe \\{ LLVMInt8TypeInContext\\(GetLLVMContext\\(\\)\\.raw\\) \\}, ptr, name: \"ti\\.kind\"\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaExpr.cj",
+      "model": "eh",
+      "symbols": [
+        "Successor",
+        "GetArgs",
+        "InvokeMethodOffset"
+      ],
+      "lines": [
+        42,
+        123,
+        143
+      ],
+      "patterns": [
+        "func Successor\\(index: Int64\\): BlockId \\{ state\\.reader\\.ReadValue\\(Operand\\(FirstSuccessor\\(\\) \\+ index\\)\\.id\\)\\.meta \\}",
+        "return Operands\\(if \\(IsApply\\(\\) \\|\\| IsInvoke\\(\\)\\) \\{ 1 \\} else if \\(IsInvokeStatic\\(\\)\\) \\{ 2 \\} else \\{ 0 \\}\\)",
+        "if \\(PayloadWord\\(3\\) != 0\\) \\{ return PayloadWord\\(4\\) \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaEmitState.cj",
+      "model": "eh",
+      "symbols": [
+        "hasLandingPad",
+        "Location"
+      ],
+      "lines": [
+        38,
+        46
+      ],
+      "patterns": [
+        "if \\(block\\.group != ARENA_INVALID_ID \\&\\& \\(block\\.flags \\& ARENA_LANDING_PAD\\) != 0\\) \\{ return true \\}",
+        "if \\(packed == lastPackedLocation\\) \\{ return lastLocation \\}"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaEmitFunctionIR.cj",
+      "model": "eh",
+      "symbols": [
+        "EmitArenaBasicBlocks",
+        "EmitLandingPad"
+      ],
+      "lines": [
+        34,
+        82,
+        85,
+        91
+      ],
+      "patterns": [
+        "EmitLandingPad\\(cgMod, body, id, block\\)",
+        "let landingPad = irBuilder\\.CreateLandingPad\\(irBuilder\\.GetLandingPadType\\(\\), 0u32\\)",
+        "irBuilder\\.AddLandingPadCatchAllClause\\(landingPad\\)",
+        "irBuilder\\.AddLandingPadClause\\(landingPad, unsafe \\{ LLVMConstBitCast\\(typeInfo, i8PtrType\\) \\}\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderCall.cj",
+      "model": "eh",
+      "symbols": [
+        "CreateCallOrInvoke",
+        "CreateInvoke"
+      ],
+      "lines": [
+        94,
+        101,
+        102
+      ],
+      "patterns": [
+        "if \\(let Some\\(unwindBlock\\) <\\- GetCGContext\\(\\)\\.TopUnwindBlockStack\\(\\)\\) \\{",
+        "let invokeValue = CreateInvoke\\(callee, calleeType, normalDest, unwindBlock, args, name: name\\)",
+        "SetInsertPoint\\(normalDest\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderControlFlow.cj",
+      "model": "eh",
+      "symbols": [
+        "CreateLandingPad",
+        "AddLandingPadCatchAllClause"
+      ],
+      "lines": [
+        197,
+        205,
+        210,
+        230
+      ],
+      "patterns": [
+        "return unsafe \\{ LLVMTokenTypeInContext\\(GetLLVMContext\\(\\)\\.raw\\) \\}",
+        "cgMod\\.SetExceptionIntrinsicPersonality\\(function\\)",
+        "LLVMBuildLandingPad\\(builder\\.raw, landingPadType, LLVMNullValue\\(\\), numClauses, nameCString\\.value\\)",
+        "AddLandingPadClause\\(landingPad, catchAll\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitCjStringLiteralIR.cj",
+      "model": "eh",
+      "symbols": [
+        "InitializeCjStringLiteral"
+      ],
+      "lines": [
+        232,
+        233,
+        237
+      ],
+      "patterns": [
+        "let landingPad = irBuilder\\.CreateLandingPad\\(0u32\\)",
+        "irBuilder\\.SetLandingPadCleanup\\(landingPad, true\\)",
+        "irBuilder\\.CreateResume\\(landingPad\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitPackageIR.cj",
+      "model": "eh",
+      "symbols": [
+        "CreateUnwindBlockForTryCatchWrapper",
+        "CreatePackageInitResetFunction"
+      ],
+      "lines": [
+        1508,
+        1829,
+        1859
+      ],
+      "patterns": [
+        "irBuilder\\.AddLandingPadCatchAllClause\\(landingPad\\)",
+        "let landingPad = irBuilder\\.CreateLandingPad\\(ArenaCGType\\.GetLandingPadType\\(cgMod\\.GetLLVMContext\\(\\)\\), 0u32\\)",
+        "irBuilder\\.AddLandingPadCatchAllClause\\(secondaryPad\\)"
+      ],
+      "previously_anchored": true
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitExpressionIR.cj",
+      "model": "eh",
+      "symbols": [
+        "GetExpressionResult",
+        "EmitOneExpression"
+      ],
+      "lines": [
+        8,
+        10,
+        40
+      ],
+      "patterns": [
+        "if \\(cgMod\\.GetCGContext\\(\\)\\.IsLineInfoEnabled\\(\\) \\&\\& let Some\\(di\\) <\\- cgMod\\.GetDIBuilder\\(\\)\\) \\{",
+        "unsafe \\{ LLVMSetCurrentDebugLocation2\\(irBuilder\\.GetBuilder\\(\\)\\.raw, loc\\) \\}",
+        "irBuilder\\.SetInsertPointBefore\\(terminator\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LLVMAnalysis.cj",
+      "model": "eh",
+      "symbols": [
+        "VerifyModule",
+        "VerifyFunction"
+      ],
+      "lines": [
+        29,
+        31,
+        43
+      ],
+      "patterns": [
+        "let status = unsafe \\{ LLVMVerifyModule\\(module\\.raw, LLVMVerifierFailureActionValue\\(action\\), outMessage\\.value\\) \\}",
+        "result = LLVMModuleVerifyResult\\(status == 0, message: message\\)",
+        "return status == 0"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LLVMTextShim.cj",
+      "model": "eh",
+      "symbols": [
+        "LLVMBuildLandingPad",
+        "LLVMVerifyModule",
+        "LLVMOffsetOfElement"
+      ],
+      "lines": [
+        2273,
+        3048,
+        3129
+      ],
+      "patterns": [
+        "return TxH<LLVMOpaqueValue>\\(TxBd\\(builder\\)\\.Emit\\(OP_LANDINGPAD, TxT\\(valueType\\), Array<LLValue>\\(\\), TxS\\(name\\)\\)\\)",
+        "return TxTd\\(targetData\\)\\.StructLayout\\(TxT\\(structTy\\)\\)\\[0\\]\\[Int64\\(element\\)\\]",
+        "return 0i32"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/DIBuilder.cj",
+      "model": "debug",
+      "symbols": [
+        "CreateStructType",
+        "CreateStructMemberType",
+        "GetOrCreateLexicalScope",
+        "createMemberType"
+      ],
+      "lines": [
+        613,
+        618,
+        994,
+        999,
+        1345,
+        1346,
+        1349,
+        1377,
+        1386,
+        1389,
+        1390,
+        1916,
+        2122
+      ],
+      "patterns": [
+        "let key = LexicalBlockKey\\(scopeInfo\\[0\\], parent\\.toUIntNative\\(\\), scopeInfo\\[i\\]\\)",
+        "LLVMDIBuilderCreateLexicalBlock\\(raw, parent, LLVMDIScopeGetFile\\(subprogram\\), begin\\.line, begin\\.column\\)",
+        "let align = cgMod\\.GetABITypeAlignment\\(llvmType\\)",
+        "let offset = cgMod\\.GetOffsetOfElement\\(llvmType, UInt32\\(idx\\)\\) \\* 8u64 \\+ boxOffset",
+        "let structSize = UInt64\\(cgStructType\\.GetSize\\(\\)\\.getOrThrow\\(\\)\\) \\* 8u64",
+        "let structAlign = UInt32\\(cgStructType\\.GetAlign\\(\\)\\.getOrThrow\\(\\)\\)",
+        "structSize \\+ boxOffset, structAlign, FlagZero, \"\\$\" \\+ boxOffset\\.toString\\(\\) \\+ \"_\" \\+ identifier\\)",
+        "let align = UInt32\\(cgStructType\\.GetAlign\\(\\)\\.getOrThrow\\(\\)\\)",
+        "let physical = cgStructType\\.layout\\.PhysicalFieldIndex\\(UInt32\\(idx\\)\\)",
+        "let offset = cgMod\\.GetOffsetOfElement\\(cgType, physical\\) \\* 8u64 \\+ boxOffset",
+        "elements\\.add\\(createMemberType\\(fwdDecl, member\\.name, diFile, 1u32, bitInSize, align, offset,",
+        "file, lineNo, 0u32, sizeInBits, alignInBits, flags, identifier\\)\\)",
+        "sizeInBits, alignInBits, offsetInBits, flags, diType\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderDebug.cj",
+      "model": "debug",
+      "symbols": [
+        "EmitLocation",
+        "EmitDeclare"
+      ],
+      "lines": [
+        33,
+        38,
+        43
+      ],
+      "patterns": [
+        "if \\(!cgMod\\.GetCGContext\\(\\)\\.IsLineInfoEnabled\\(\\)\\) \\{",
+        "unsafe \\{ LLVMSetCurrentDebugLocation2\\(builder\\.raw, diLoc\\) \\}",
+        "CJC_ASSERT\\(cgMod\\.GetCGContext\\(\\)\\.GetCompileOptions\\(\\)\\.enableCompileDebug\\)"
+      ],
+      "previously_anchored": false
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitFunctionIR.cj",
+      "model": "debug",
+      "symbols": [
+        "EmitIR",
+        "EmitFunctionIR"
+      ],
+      "lines": [
+        94,
+        97,
+        133
+      ],
+      "patterns": [
+        "let shouldGenDebugInfo = isMockMode \\|\\| arena\\.isSome\\(\\)",
+        "diBuilder\\.SetSubprogram\\(chirFunc, rawFunction, isDefinition: arena\\.isSome\\(\\) \\|\\|",
+        "diBuilder\\.FinalizeSubProgram\\(rawFunction\\)"
+      ],
+      "previously_anchored": false
+    }
+  ]
+}

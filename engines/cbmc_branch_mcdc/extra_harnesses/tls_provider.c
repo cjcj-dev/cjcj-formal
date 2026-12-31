@@ -1,0 +1,66 @@
+static void extra(void)
+{
+    reset_pallocs();
+    const char *groups[] = {NULL,"P-256","p256","prime256v1","secp256r1","P-384","p384","secp384r1","P-521","p521","secp521r1","secp256k1","unknown"};
+    unsigned bits[] = {0,256,256,256,256,384,384,384,521,521,521,256,0};
+    for (int i = 0; i < 13; i++) VERIFY_ASSERT(GetEcOrderBitsFromGroup(groups[i]) == bits[i]);
+    unsigned char byte = 0;
+    KeylessKey k = {.n = &byte, .nLen = 1};
+    for (int i = -1; i <= 2; i++) {
+        k.type = i;
+        KeylessKey *p = i < 0 ? NULL : &k;
+        VERIFY_ASSERT(KeylessKeyGetSize(p) == (i == 2 ? 80 : i == 1));
+        VERIFY_ASSERT(KeylessKeyGetNLen(p) == (i == 1));
+        VERIFY_ASSERT(KeylessKeyGetN(p) == (i == 1 ? &byte : NULL));
+    }
+    char hex[65];
+    VERIFY_ASSERT(!CertIssuerSerialSha256Hex(NULL, hex, 65));
+    VERIFY_ASSERT(!CertIssuerSerialSha256Hex(&g_mock_x509, NULL, 65));
+    VERIFY_ASSERT(!CertIssuerSerialSha256Hex(&g_mock_x509, hex, 64));
+    DynMsg d = {false, NULL}, copy;
+    KeylessCopyDynMsg(NULL, &d);
+    KeylessCopyDynMsg(&copy, NULL);
+    VERIFY_ASSERT(copy.found);
+    KeylessCopyDynMsg(&copy, &d);
+    KeylessProviderSetThreadDynMsg(&copy);
+    VERIFY_ASSERT(!KeylessProviderGetThreadDynMsg()->found);
+    KeylessProviderSetThreadDynMsg(NULL);
+    VERIFY_ASSERT(!KeylessProviderGetThreadDynMsg());
+    LOG_LEVEL = 1;
+    VERIFY_ASSERT(!KeylessCheckDynMsg(&d, NULL));
+    d.funcName = "test";
+    VERIFY_ASSERT(!KeylessCheckDynMsg(&d, "init"));
+    d.found = true;
+    VERIFY_ASSERT(KeylessCheckDynMsg(NULL, NULL) && KeylessCheckDynMsg(&d, NULL));
+    LOG_LEVEL = KEYLESS_LOG_OFF;
+    VERIFY_ASSERT(KeylessQuery(NULL, OSSL_OP_SIGNATURE, NULL));
+    VERIFY_ASSERT(KeylessQuery(NULL, OSSL_OP_KEYMGMT, NULL));
+    VERIFY_ASSERT(KeylessQuery(NULL, OSSL_OP_ASYM_CIPHER, NULL));
+    VERIFY_ASSERT(!KeylessQuery(NULL, -1, NULL));
+    VERIFY_ASSERT(DYN_CJ_TLS_InitEmbeddedKeylessProvider(&d) == KEYLESS_PROVIDER_LOAD_FAILED);
+    KeylessProviderFreectx(NULL);
+    KeylessClearCallbacks(NULL);
+    VERIFY_ASSERT(!KeylessFindEntryLocked(NULL, "id"));
+    VERIFY_ASSERT(!KeylessLookupDecryptCb(NULL));
+    KeylessRegisterSignCallback(NULL, dummy_sign_cb, NULL, &d);
+    KeylessRegisterDecryptCallback(NULL, dummy_decrypt_cb, NULL, &d);
+    KeylessRegisterSignCallback("a", NULL, NULL, &d);
+    KeylessRegisterDecryptCallback("a", NULL, NULL, &d);
+    KeylessRegisterSignCallback("a", dummy_sign_cb, NULL, &d);
+    KeylessRegisterDecryptCallback("a", dummy_decrypt_cb, NULL, &d);
+    const OSSL_DISPATCH *out;
+    void *ctx;
+    g_fail_zalloc = true;
+    g_fail_rwlock_init = false;
+    VERIFY_ASSERT(!KeylessProviderInit(NULL, NULL, &out, &ctx));
+    g_fail_zalloc = false;
+    VERIFY_ASSERT(KeylessProviderInit(NULL, NULL, &out, &ctx));
+    VERIFY_ASSERT(!KeylessFindEntryLocked(ctx, NULL));
+    KeylessRegisterSignCallback("a", dummy_sign_cb, NULL, &d);
+    g_fail_zalloc = true;
+    KeylessRegisterSignCallback("b", dummy_sign_cb, NULL, &d);
+    KeylessRegisterDecryptCallback("b", dummy_decrypt_cb, NULL, &d);
+    VERIFY_ASSERT(!KeylessLookupSignCb("b") && !KeylessLookupDecryptCb("b"));
+    KeylessProviderTeardown(ctx);
+    VERIFY_ASSERT(!g_palloc_live);
+}

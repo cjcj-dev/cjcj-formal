@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ addByte.mutant.ll
+@@ -1146,7 +1146,7 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %Add = add i8 %x, %y, !dbg !389
++  %Add = add nsw i8 %x, %y, !dbg !389
+   store i8 %Add, ptr %alloca, align 1
+   %0 = load i8, ptr %alloca, align 1, !dbg !389
+   ret i8 %0, !dbg !389

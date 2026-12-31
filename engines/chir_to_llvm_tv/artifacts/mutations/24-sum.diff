@@ -1,0 +1,11 @@
+--- checked/final.ll
++++ sum.mutant.ll
+@@ -265,7 +265,7 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %add.overflow = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %x, i32 %y), !dbg !71
++  %add.overflow = call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %x, i32 %y), !dbg !71
+   %0 = extractvalue { i32, i1 } %add.overflow, 1, !dbg !71
+   %1 = call i1 @llvm.expect.i1(i1 %0, i1 false), !dbg !71
+   br i1 %1, label %overflow, label %normal, !dbg !71, !prof !66

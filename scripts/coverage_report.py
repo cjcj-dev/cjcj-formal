@@ -104,7 +104,7 @@ def is_prod_source(path: Path) -> bool:
     parts = set(path.parts)
     if name.endswith("_test.cj") or name.endswith("_test.c") or name.startswith("test_"):
         return False
-    if "tests" in parts or "test" in parts or "unittest" in parts:
+    if "tests" in parts or "test" in parts or "unittest" in parts or "testdata" in parts or "target" in parts:
         return False
     return True
 

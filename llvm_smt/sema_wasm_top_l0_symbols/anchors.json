@@ -1,0 +1,187 @@
+{
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "walk",
+      "file": "packages/parse/src/AttachComment.cj",
+      "line": 120,
+      "symbols": [
+        "CNodeWalker.VisitChildren"
+      ],
+      "sha256": "87e1d131f9a0df2015b73fd37b514dad7565e412ed6d0eea90a29a1f83c69a8f",
+      "end": 1039,
+      "decisions": 275
+    },
+    {
+      "model": "ids",
+      "file": "packages/option/src/OptionEnums.cj",
+      "line": 180,
+      "symbols": [
+        "IDIndex"
+      ],
+      "sha256": "55b275b6bf322897432258f7c701298e9526d7d0c328428632eb565e9d6d807e",
+      "end": 381,
+      "decisions": 199
+    },
+    {
+      "model": "externals",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2355,
+      "symbols": [
+        "ChirWasmEmitter.emitExternalCall"
+      ],
+      "sha256": "3dd0c33c80cadac6753b52341282a586ced71559835082223e432f0f606058e3",
+      "end": 2684,
+      "decisions": 124
+    },
+    {
+      "model": "modes",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1349,
+      "symbols": [
+        "CallSiteModeQuery.Evaluate"
+      ],
+      "sha256": "a8258bf7c01b993015536650e287a3190adf8e2b567f3316c18ce9f8eed27322",
+      "end": 1537,
+      "decisions": 121
+    },
+    {
+      "model": "assembly",
+      "file": "packages/sema/src/TypeCheckExpr/InlineAsmExpr.cj",
+      "line": 935,
+      "symbols": [
+        "TypeChecker.SynthesizeInlineAsmExpr"
+      ],
+      "sha256": "2f3db6c1730f29d0d5d70ba792c1fbe2af11a94d2fc4ecb39660d84bc6af5f53",
+      "end": 1267,
+      "decisions": 116
+    },
+    {
+      "model": "make",
+      "file": "packages/ast/src/Clone.cj",
+      "line": 1653,
+      "symbols": [
+        "ASTCloner.makeNode"
+      ],
+      "sha256": "489521b5eeb353d066d54d384ebf134132a8e9ba058c1a6635485c1ced26c8b2",
+      "end": 1768,
+      "decisions": 113
+    },
+    {
+      "model": "encode",
+      "file": "packages/ast/src/AttributePack.cj",
+      "line": 117,
+      "symbols": [
+        "AttributeIndex"
+      ],
+      "sha256": "97deff146823fd260ca1abae7895e36884decfbf49c3c2fe0dc00969ce8a3b16",
+      "end": 229,
+      "decisions": 110
+    },
+    {
+      "model": "runtime",
+      "file": "packages/codegen/src/IRBuilderIntrinsic.cj",
+      "line": 16,
+      "symbols": [
+        "IntrinsicRuntimeFunctionName"
+      ],
+      "sha256": "636ff9c257576f5d6fd1b25e17e88f085f96fc691a23c24bb2fd8b70190aaece",
+      "end": 129,
+      "decisions": 110
+    },
+    {
+      "model": "decode",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "line": 308,
+      "symbols": [
+        "CjoSignatureMaterializer.FlatAttributeByIndex"
+      ],
+      "sha256": "83fc3aaa739d71c234ca3431b8ed9bd675a2415ba46b260889bbf7b61bc0029d",
+      "end": 419,
+      "decisions": 109
+    },
+    {
+      "model": "synthesis",
+      "file": "packages/sema/src/TypeCheckExpr/TypeChecker.cj",
+      "line": 280,
+      "symbols": [
+        "TypeChecker.Synthesize"
+      ],
+      "sha256": "1922d5c43c8c959dca8e69a3891499c388e651bb288bf168c7bd641a0ed088c7",
+      "end": 566,
+      "decisions": 108
+    },
+    {
+      "model": "reflect",
+      "file": "packages/codegen/src/IntrinsicsDispatcher.cj",
+      "line": 404,
+      "symbols": [
+        "IsReflectIntrinsic"
+      ],
+      "sha256": "e93f58cdb5f23e585db9c6b2b0ffb9747908c30fe342df013aa8415e048cdfe5",
+      "end": 492,
+      "decisions": 86
+    },
+    {
+      "model": "hashing",
+      "file": "packages/parse/src/ASTHasher.cj",
+      "line": 980,
+      "symbols": [
+        "ASTHasherImpl.Hash"
+      ],
+      "sha256": "812b51447009731e1981f0d8605092fc23aef3b990b6696b671677ca7a1d15e5",
+      "end": 1079,
+      "decisions": 85
+    },
+    {
+      "model": "casts",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2041,
+      "symbols": [
+        "ChirWasmEmitter.emitNumericCast"
+      ],
+      "sha256": "3dd0c33c80cadac6753b52341282a586ced71559835082223e432f0f606058e3",
+      "end": 2205,
+      "decisions": 85
+    },
+    {
+      "model": "copying",
+      "file": "packages/ast/src/Clone.cj",
+      "line": 1967,
+      "symbols": [
+        "ASTCloner.copyDecl"
+      ],
+      "sha256": "489521b5eeb353d066d54d384ebf134132a8e9ba058c1a6635485c1ced26c8b2",
+      "end": 2166,
+      "decisions": 84
+    }
+  ],
+  "dependencies": {
+    "packages/ast/src/ASTKind.cj": "dbffc7cd3f9e4d0e18d1df034e706ca8994d236d5d2301186683ac221459e415",
+    "packages/ast/src/InlineAsmNodes.cj": "70b494e3f7468db13bec6ab4143ae77eb871e6b56245451f946375e65c4a1546",
+    "packages/ast/src/ASTModalInfo.cj": "b1772346a8d261faa67985ede5079896ddd74d644d40c53d2cd6e2bd747df377",
+    "packages/ast/src/DeclNodes.cj": "948cdcace52df35cf9813c6b589252a0ace0395a8d1a2fd1f36a2cb56196f383",
+    "packages/ast/src/ExprNodes.cj": "b74b4167c22b13887f99f43bbdc1feee99453627b7a49383edc58417e202911f",
+    "packages/ast/src/NodeX.cj": "41312e9debf2ad77c70d2b5699d9bf4ac95d661c45934795f6c134d718b68ed9",
+    "packages/ast/src/MacroNodes.cj": "75c05a21efca4c40e02a522b6c1dec15d7cb3c9e459c9eb09e9ca7010659566d",
+    "packages/chir/src/IntrinsicKind.cj": "3df608598a6220d7eed6260a9308d7de79ca00c1b01ee9dea557c775350c3b19",
+    "packages/chir/src/bchir/BCHIRInterpreter.cj": "d3c4c671797ddf5447171f2e90485a54c669e7b97cc206479269c9cd7ed411d3",
+    "packages/wasmemit/src/WasmRuntimeHelpers.cj": "c5d649f35d1cfd844573124a16a2a76b10c7b0cba3d2697ce3a3c7931b2747fe",
+    "packages/sema/src/ModalValue.cj": "2e75b54ec00dbeffe454c7ac5ed0efd3c4457bbce2b61b3a94ef59cee86d9693",
+    "packages/sema/src/TypeCheckExpr/LocalModeAnalysis.cj": "8535ccada73a3e4feb59676e5575a9b03002d6b578d362c917e3975dfa216aa3",
+    "packages/modules/src/CjoDeclWriter.cj": "a7003e4921fc0d1d615f2787765cdfa956ca4a49315602f1cc9af6fcc2f260d6",
+    "packages/modules/src/CjoWireAttrBits_test.cj": "67d944cc2414da76c2f9019d64af077b8c0af9d0a678c45aed585074939aee47",
+    "packages/codegen/src/TypeCastImpl.cj": "08628c9e13a746deafec75a37efb77397a78b2a3be29aa2ba462ee4d9186aba0",
+    "packages/parse/src/ParseInlineAsm.cj": "93510923b41264ea1f54b7168c64d4906dbce6fb21dc70aed5a5e91cd1d09c71",
+    "packages/wasmemit/src/WasmBinary.cj": "d9dcf5905c7e1f51bb88109c0871f27866440bd9128d98a2f7e35eb3e11f3846",
+    "packages/mangle/src/MangleUtils.cj": "3a5161782a5ffeef66bce76747e0a6ed4beee892a9d2f7315fbf267cd2e51797",
+    "packages/utils/src/CheckUtils.cj": "f07cb70d51fff72ccdb497303a3cbba48d82588f567b90c7dc17f0524b925496",
+    "packages/sema/src/TypeManager.cj": "bb409a29e81330f8e8f7e3b8e148e25a2982728750d2ef5b0df03d213757df9c",
+    "packages/chir/src/translate/DeclTranslator.cj": "32e2b22fd53e9114d8cfaab5c1ee4b5ef69980c4afb49ef4b818796f4ddf65b6",
+    "packages/macro/src/TestEntryConstructor.cj": "43b8756dbe265069bfc6485e08ef56f817107f5622a7051cdce69b8d9906a9b2",
+    "packages/sema/src/TypeCheckExpr/ProgramEntry.cj": "c8ca6058f334d56e92f970160795e6fe9cdc9114a80f69ba0b97a21f22d3165d",
+    "packages/modules/src/CjoSignatureMaterializer.cj": "19bc15bb0a497a9ce8cf409b4df1fd471ba9da0829589eb9c73fa4290aad2273",
+    "packages/ast/src/Node.cj": "9124ec6494e62841bc4b9c15ff207974be9abf5c999e007673244c34a568aee4",
+    "packages/ast/src/Types.cj": "e1c965aa80be371d38dd317c5aaff63a5d2b7a3ff4a25e5f0a39995f1089d6a3"
+  }
+}

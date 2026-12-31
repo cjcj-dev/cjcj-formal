@@ -1,0 +1,23 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0_start () (_ BitVec 64))
+(declare-fun arg0_length () (_ BitVec 64))
+(declare-fun arg1 () (_ BitVec 64))
+(declare-fun arg0_data () (Array (_ BitVec 64) (_ BitVec 64)))
+(assert
+ (let (($x264 (bvsle (_ bv0 64) (bvadd arg0_length arg0_start))))
+ (let (($x20 (bvsle (_ bv0 64) arg0_length)))
+ (let (($x71 (bvsle (_ bv0 64) arg0_start)))
+ (and $x71 $x20 $x264)))))
+(assert
+ (let (($x59 (bvule arg0_length arg1)))
+(let (($x47 (not $x59)))
+(let (($x863 (and (distinct $x47 $x47) true)))
+(let (($x11 (and (distinct $x59 $x59) true)))
+(let ((?x14 (select arg0_data (bvadd arg0_start arg1))))
+(let ((?x64 (ite $x47 ?x14 (_ bv0 64))))
+(let (($x8 (or false $x11 (and $x47 $x47 (and (distinct ?x64 ?x64) true)))))
+(let (($x41 (not true)))
+(let (($x114 (or $x41 $x41)))
+(or $x114 false $x8 $x11 $x863 $x11 $x863)))))))))))
+(check-sat)

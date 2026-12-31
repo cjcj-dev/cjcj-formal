@@ -1,0 +1,63 @@
+{
+  "sources": {
+    "cjcj/packages/chir/src/CHIRSerializationFormat.cj": "8fb9935d4e733759cfce14ba227664e4220bafb6205960b7518d3b091468350b",
+    "cjcj/packages/chir/src/Enums.cj": "3e9f53c5cd7657d4c108e5e2bd37191d193f527220b9a364083e8a7cc20aa7db",
+    "cjcj/packages/chir/src/IntrinsicKind.cj": "3df608598a6220d7eed6260a9308d7de79ca00c1b01ee9dea557c775350c3b19",
+    "cjcj/packages/chir/src/OpCodes.cj": "d92ae21bfda2f5f88404dae848e76f36cc3d3ace84e9d4e9942c9d8aa32da92d",
+    "cjcj/packages/chir/src/OverflowChecking.cj": "5b572abda4d6d9358a47e2b90f94665a5892e25a7170b7d87475b246a8af4b6b",
+    "cjcj/packages/chir/src/ToStringUtils.cj": "8802e6c29462871d5b6d0ab2e1344b04455fcd3cc87b4281c443d57af07c4e28",
+    "cjcj/packages/chir/src/opt/ArenaDevirtualization.cj": "d24241c38ee229240918f4f7cf46a644245b6ccd113e1f69c9b24036cde6f221",
+    "cjcj/packages/chir/src/opt/ArenaRangeAnalysis.cj": "3bd52f544992cd19513993e44f2946a08b848dcc4ab1909d1a93c59ba945aace",
+    "cjcj/packages/chir/src/opt/ArenaRangePropagation.cj": "97f0b1b4d85f1e548c1a7f80e5a1f5368c8ff9a5d95cc9f76073ea295aee4675",
+    "cjcj/packages/chir/src/opt/ArenaRulesChecking.cj": "9f442c73faa446d16063696f5c1d8c38a9bb4a414c949734c28f7b82fce8f9ff",
+    "cjcj/packages/chir/src/opt/ArenaTypeAnalysis.cj": "dc701606cfe2b5271c059ac7441696028cb8a3414f680f2788e3bc7b42396c40"
+  },
+  "runs": {
+    "wave25/chir_top_l0_symbols": {
+      "exit_code": 0,
+      "suite_hash": "35f18520284a8b1b0349115d758c1511ad208019f23be8fd1bf0d39670332216",
+      "models": {
+        "range_analysis": {
+          "positive": "MODEL range_analysis / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT sub unreversed rhs SAT xl=0, x=0, xh=0, yl=-1, y=0, yh=1"
+        },
+        "array_aliases": {
+          "positive": "MODEL array_aliases / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT array stored into itself SAT kind=3, alsoStored=True"
+        },
+        "array_init": {
+          "positive": "BFS form D current instance 135 states 150 transitions",
+          "negative": "REJECT literal operand off by one SAT n=1, operands=1, j=0"
+        },
+        "dispatch": {
+          "positive": "BFS arm budget over sites 26 states 120 transitions",
+          "negative": "REJECT partial exact set is exhaustive SAT elementTypes=3, exactArms=2"
+        },
+        "replay": {
+          "positive": "MODEL replay / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT replay rule totality corrupt arm SAT row=8, output=8"
+        },
+        "wire_names": {
+          "positive": "MODEL wire_names / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT encoder corrupt arm SAT row=8, output=8"
+        },
+        "display": {
+          "positive": "MODEL display / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT partial display inverse corrupt arm SAT row=1, output=0"
+        },
+        "reflection": {
+          "positive": "MODEL reflection / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT reflect(display(k)) corrupt arm SAT row=86, output=0"
+        },
+        "opcodes": {
+          "positive": "MODEL opcodes / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT opcode ordinal corrupt arm SAT row=110, output=0"
+        },
+        "expressions": {
+          "positive": "MODEL expressions / PASS 351 nonvacuous Z3 proofs, 65 negative controls rejected, 4 expected counterexamples, 191 BFS states",
+          "negative": "REJECT expression inverse corrupt arm SAT row=6, output=6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1304 @@
+{
+  "suite": "llvm_cangjie_upstream_passes",
+  "repo": "cjcj-llvm",
+  "revision": "f9cdabdf87147eb786b62c9c3b05a5f84d4fef0e",
+  "upstream": "llvmorg-23.1.8",
+  "anchors": [
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/BuiltinGCs.cpp",
+      "symbols": [
+        "CangjieGC",
+        "isGCManagedPointer"
+      ],
+      "clauses": [
+        "class CangjieGC : public GCStrategy",
+        "UseStatepoints = true; NeededSafePoints = false; UsesMetadata = false;",
+        "return cast<PointerType>(Ty)->getAddressSpace() == 1;"
+      ],
+      "additional": false
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/SafepointIRVerifier.cpp",
+      "symbols": [
+        "isGCPointerType",
+        "containsGCPtrType"
+      ],
+      "clauses": [
+        "return (1 == PT->getAddressSpace());",
+        "return llvm::any_of(ST->elements(), containsGCPtrType);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/SafepointIRVerifier.h",
+      "symbols": [
+        "isGCPointerType",
+        "containsGCPtrType"
+      ],
+      "clauses": [
+        "bool containsGCPtrType(Type *T);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/Function.h",
+      "symbols": [
+        "hasCangjieGC",
+        "isCangjieSafePoint",
+        "isCangjieStackCheck"
+      ],
+      "clauses": [
+        "return hasGC() && getGC() == \"cangjie\";"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/Intrinsics.td",
+      "symbols": [
+        "LLVMGCPointerType",
+        "int_cj_gc_statepoint",
+        "int_cj_gc_relocate",
+        "int_cj_gcwrite_ref"
+      ],
+      "clauses": [
+        "class LLVMGCPointerType : LLVMQualPointerType<1>;",
+        "def llvm_gcptr_ty : LLVMGCPointerType;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/IntrinsicInst.h",
+      "symbols": [
+        "isCJRefGCRead",
+        "getCJRefGCReadPtr",
+        "GCRelocateInst"
+      ],
+      "clauses": [
+        "return getArgOperand(getIntrinsicID() == Intrinsic::cj_gcread_static_ref ? 0 : 1);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/Statepoint.h",
+      "symbols": [
+        "CJStatepointID",
+        "GCStatepointInst"
+      ],
+      "clauses": [
+        "Default = 0, Safepoint = 3, SafepointStub = 4, StackCheck = 5, NewArrayFast = 6,"
+      ],
+      "additional": false
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/Statepoint.cpp",
+      "symbols": [
+        "getCJStatepointID"
+      ],
+      "clauses": [
+        "if (Callee->isCangjieSafePoint()) return CJStatepointID::Safepoint;",
+        "if (Callee->isCangjieStackCheck()) return CJStatepointID::StackCheck;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/IRBuilder.h",
+      "symbols": [
+        "CreateCJGCStatepointCall",
+        "CreateCJGCRelocate"
+      ],
+      "clauses": [
+        "CallInst *CreateCJGCRelocate("
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/IRBuilder.cpp",
+      "symbols": [
+        "CreateCJGCStatepointCall",
+        "CreateCJGCRelocate"
+      ],
+      "clauses": [
+        "if (!GCArgs.empty()) Bundles.emplace_back(\"gc-live\", GCArgs);",
+        "if (!StructArgs.empty()) Bundles.emplace_back(\"struct-live\", StructArgs);",
+        "{Statepoint, getInt32(BaseOffset), getInt32(DerivedOffset)}"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/Verifier.cpp",
+      "symbols": [
+        "cj_gc_statepoint",
+        "cj_gc_relocate"
+      ],
+      "clauses": [
+        "Check(5 + NumCallArgs == (int)Call.arg_size(),",
+        "BaseIndex < Opt->Inputs.size()",
+        "DerivedIndex < Opt->Inputs.size()",
+        "ResultType->getPointerAddressSpace() == DerivedType->getPointerAddressSpace()"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/Value.cpp",
+      "symbols": [
+        "cj_gc_statepoint"
+      ],
+      "clauses": [
+        "Fn.getIntrinsicID() == Intrinsic::cj_gc_statepoint"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+      "symbols": [
+        "keepsSafepointPollGCPointersInRegisters",
+        "lowerStatepointMetaArgs"
+      ],
+      "clauses": [
+        "return TT.getArch() == Triple::x86_64 && TT.isOSLinux();",
+        "unsigned MaxVRegPtrs = SpillRoots ? 0 : MaxRegistersForGCPointers.getValue();"
+      ],
+      "additional": false
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/FixupStatepointCallerSaved.cpp",
+      "symbols": [
+        "CJSafepointPollMaxRegistersForGCPointers",
+        "SpillRoots"
+      ],
+      "clauses": [
+        "StatepointOpers(&MI).getID() != Cangjie::CJStatepointID::Safepoint"
+      ],
+      "additional": false
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/SelectionDAG/InstrEmitter.cpp",
+      "symbols": [
+        "isStatepointOpcode",
+        "UsedRegs"
+      ],
+      "clauses": [
+        "MF->getTarget().getTargetTriple().isAArch64()) UsedRegs.push_back(TLI->getRegisterByName(\"LR\", LLT(), *MF));"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/SelectionDAG/SelectionDAGBuilder.cpp",
+      "symbols": [
+        "getCJGCStateBundleID"
+      ],
+      "clauses": [
+        "ReturnType = F->hasCangjieGC() ? ReturnTypes[j]"
+      ],
+      "additional": true
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJGCState.h",
+      "symbols": [
+        "getCJGCStateBundleID",
+        "CJGCStateBundle"
+      ],
+      "clauses": [
+        "constexpr char CJGCStateBundle[] = \"cj.gc-state\";"
+      ],
+      "additional": false
+    },
+    {
+      "case": "managed",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Utils/Local.cpp",
+      "symbols": [
+        "callsGCLeafFunction",
+        "cj_gc_statepoint"
+      ],
+      "clauses": [
+        "if (Call->hasFnAttr(\"cj2c\") || (F && F->hasFnAttribute(\"cj2c\"))) return false;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/CJIntrinsics.h",
+      "symbols": [
+        "GCWriteRef",
+        "GCReadRef",
+        "GCReadStaticRef",
+        "GCWriteStaticRef",
+        "BarrierElidedMD"
+      ],
+      "clauses": [
+        "enum { Val, BaseObj, FieldPtr, Strength };",
+        "enum { BaseObj, FieldPtr };"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/CJIntrinsics.cpp",
+      "symbols": [
+        "getPointerArg",
+        "getValueArg"
+      ],
+      "clauses": [
+        "case Intrinsic::cj_gcwrite_ref: return CI->getArgOperand(GCWriteRef::FieldPtr);",
+        "case Intrinsic::cj_gcread_ref: return CI->getArgOperand(GCReadRef::FieldPtr);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/Instructions.h",
+      "symbols": [
+        "getCJStoreStrength",
+        "CJStoreStrength"
+      ],
+      "clauses": [
+        "unsigned getCJStoreStrength() const { return CJStoreStrength; }"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/Instruction.cpp",
+      "symbols": [
+        "getCJStoreStrength"
+      ],
+      "clauses": [
+        "SI->getCJStoreStrength() == cast<StoreInst>(I2)->getCJStoreStrength()"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/AliasSetTracker.cpp",
+      "symbols": [
+        "cj_gcwrite_ref",
+        "addMemoryLocation"
+      ],
+      "clauses": [
+        "addMemoryLocation(MemoryLocation::get(Call), AliasSet::ModAccess);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/MemoryDependenceAnalysis.cpp",
+      "symbols": [
+        "cj_gcwrite_ref",
+        "getSimplePointerDependencyFrom"
+      ],
+      "clauses": [
+        "if (R == AliasResult::MustAlias) return MemDepResult::getDef(II);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/MemoryLocation.cpp",
+      "symbols": [
+        "cj_gcwrite_ref",
+        "cj_gcread_static_ref",
+        "getPointerArg"
+      ],
+      "clauses": [
+        "Ptr = cangjie::getPointerArg(CI);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/MemorySSA.cpp",
+      "symbols": [
+        "UpwardsMemoryQuery",
+        "cj_gcread_ref"
+      ],
+      "clauses": [
+        "case Intrinsic::cj_gcread_static_ref: StartingLoc = MemoryLocation::get(CB);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/ValueTracking.cpp",
+      "symbols": [
+        "isSafeToSpeculativelyExecuteWithOpcode",
+        "getCJRefGCReadPtr"
+      ],
+      "clauses": [
+        "Ptr && isDereferenceableAndAlignedPointer( Ptr, II->getType(), Align(8),"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/EarlyCSE.cpp",
+      "symbols": [
+        "PointerArg",
+        "cj_gcwrite_static_ref"
+      ],
+      "clauses": [
+        "unsigned PointerArg = ID == Intrinsic::cj_gcwrite_ref ? 2 : ID == Intrinsic::cj_gcread_ref ? 1 : ID == Intrinsic::cj_gcwrite_static_ref ? 1 : 0;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/GVN.cpp",
+      "symbols": [
+        "AnalyzeLoadAvailability",
+        "cj_gcwrite_ref"
+      ],
+      "clauses": [
+        "if (II->getIntrinsicID() == Intrinsic::cj_gcwrite_ref) return std::nullopt;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/LICM.cpp",
+      "symbols": [
+        "cj_gcread_weakref",
+        "cj_gcwrite_static_ref"
+      ],
+      "clauses": [
+        "II->getIntrinsicID() == Intrinsic::cj_gcread_weakref"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/DeadStoreElimination.cpp",
+      "symbols": [
+        "mayBeCangjieRootSlot",
+        "isRemovableCangjieWrite"
+      ],
+      "clauses": [
+        "return F.hasCangjieGC() && !mayBeCangjieRootSlot(F, Ptr);",
+        "return !AI || containsGCPtrType(AI->getAllocatedType()) ||"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+      "symbols": [
+        "hasSafepointBetween",
+        "elideDominatedBarriers",
+        "cmpTaggedPointer",
+        "storeBarrierFast",
+        "decodeC11LoadAtomicOrdering"
+      ],
+      "clauses": [
+        "ZPointerFixedAddressShift = 16;",
+        "if (Dominates && !hasSafepointBetween(MemInst, Access))",
+        "Builder.CreateAnd(TagPtr, Mask)",
+        "Builder.CreateLShr(PtrToInt, Shift, \"cj.load.address\")",
+        "B.CreateAnd(Prev, Mask, \"cj.store.bad\")",
+        "B.CreateOr(B.CreateShl(NewBits, Shift), Good, \"cj.store.colored\")"
+      ],
+      "additional": false
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/TargetPassConfig.cpp",
+      "symbols": [
+        "createCJBarrierLoweringPass",
+        "CJStackPointerInserterID",
+        "CJFrameSymmetryVerifierID"
+      ],
+      "clauses": [
+        "addPass(createCJBarrierLoweringPass(getOptLevel()));",
+        "addPass(&CJStackPointerInserterID);",
+        "addPass(&CJFrameSymmetryVerifierID);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "barrier",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/Passes.h",
+      "symbols": [
+        "CJStackPointerInserterID",
+        "createCJBarrierLoweringPass"
+      ],
+      "clauses": [
+        "extern char &CJFrameSymmetryVerifierID;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Utils/VNCoercion.cpp",
+      "symbols": [
+        "isGCPointerType"
+      ],
+      "clauses": [
+        "F.hasCangjieGC() && isGCPointerType(ScalarTy)"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Utils/CodeExtractor.cpp",
+      "symbols": [
+        "isEligible",
+        "hasCangjieGC"
+      ],
+      "clauses": [
+        "if (F->hasCangjieGC()) return false;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/MemCpyOptimizer.cpp",
+      "symbols": [
+        "containsGCPtrType"
+      ],
+      "clauses": [
+        "return SI->getFunction()->hasCangjieGC() && containsGCPtrType(Ty);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp",
+      "symbols": [
+        "containsGCPtrType",
+        "cj_gcwrite_ref"
+      ],
+      "clauses": [
+        "if (SI->getFunction()->hasCangjieGC() && containsGCPtrType(StoredVal->getType())) return LegalStoreKind::None;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/SCCP.cpp",
+      "symbols": [
+        "runSCCP"
+      ],
+      "clauses": [
+        "if (F.hasCangjieGC()) return false;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/TailRecursionElimination.cpp",
+      "symbols": [
+        "markTails"
+      ],
+      "clauses": [
+        "if (F.hasCangjieGC()) return false;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/IPO/SCCP.cpp",
+      "symbols": [
+        "IPSCCPPass",
+        "hasCangjieGC"
+      ],
+      "clauses": [
+        "if (any_of(M, [](Function &F) { return F.hasCangjieGC(); })) return PreservedAnalyses::all();"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/IPO/ArgumentPromotion.cpp",
+      "symbols": [
+        "findArgParts",
+        "remapCJParamLayouts"
+      ],
+      "clauses": [
+        "isGCPointerType(Arg->getType()) || containsGCPtrType(Arg->getType())"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/IPO/DeadArgumentElimination.cpp",
+      "symbols": [
+        "remapCJParamLayouts",
+        "isGCPointerType"
+      ],
+      "clauses": [
+        "F.hasCangjieGC() && isGCPointerType(Arg.getType())"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp",
+      "symbols": [
+        "mayCopyCangjieReference",
+        "coversOnlyNonReferences"
+      ],
+      "clauses": [
+        "Size == DL.getPointerSize(1) && mayCopyCangjieReference(*MI, Size, DL)"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/InstCombine/InstructionCombining.cpp",
+      "symbols": [
+        "cj_memset",
+        "cj_gcwrite_ref"
+      ],
+      "clauses": [
+        "case Intrinsic::cj_gcwrite_ref:"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/BasicAliasAnalysis.cpp",
+      "symbols": [
+        "isGCPointerType"
+      ],
+      "clauses": [
+        "!(Call->getFunction()->hasCangjieGC() && isGCPointerType(Call->getArgOperand(ArgIdx)->getType()))"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/LoopAccessAnalysis.cpp",
+      "symbols": [
+        "isGCPointerType"
+      ],
+      "clauses": [
+        "isGCPointerType(Src->PointerValue->getType()) || isGCPointerType(Sink->PointerValue->getType())"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Analysis/VectorUtils.cpp",
+      "symbols": [
+        "IsCangjieGC",
+        "containsGCPtrType"
+      ],
+      "clauses": [
+        "if (IsCangjieGC && containsGCPtrType(ElementTy))"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Vectorize/LoopVectorizationLegality.cpp",
+      "symbols": [
+        "containsGCPtrType"
+      ],
+      "clauses": [
+        "Phi->getFunction()->hasCangjieGC() &&"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Vectorize/LoopVectorizationPlanner.cpp",
+      "symbols": [
+        "needsCangjieReferenceVector"
+      ],
+      "clauses": [
+        "return needsCangjieReferenceVector(I, *TheLoop);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp",
+      "symbols": [
+        "isUnsupportedCangjieMaskedAccess"
+      ],
+      "clauses": [
+        "F->hasCangjieGC() && containsGCPtrType(ScalarTy)"
+      ],
+      "additional": true
+    },
+    {
+      "case": "preservation",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Vectorize/VectorCombine.cpp",
+      "symbols": [
+        "vectorizeLoadInsert"
+      ],
+      "clauses": [
+        "if (isGCPointerType(Load->getPointerOperand()->getType())) return false;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/StackMaps.cpp",
+      "symbols": [
+        "StackMapVersion",
+        "parseCangjieStatepointOpers",
+        "calculateStackSlots",
+        "emitCangjieCompressedData"
+      ],
+      "clauses": [
+        "if (StackMapVersion != 3)",
+        "uint32_t BitIdx = (MaxOffset - Offset) / SlotSize;",
+        "Data.MaxBits.SPSlotIdx += PaddingBits;",
+        "OS.emitValue(StackMap.first, 4);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/StackMaps.h",
+      "symbols": [
+        "recordCJStackMap",
+        "recordCJEmptyStackMap",
+        "recordCJReturnMap"
+      ],
+      "clauses": [
+        "void emitCangjieCompressedStackMaps(MCStreamer &OS);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+      "symbols": [
+        "DataEncoder",
+        "writeBitsToPadding",
+        "writeVarUint",
+        "writeCompressedBitVec"
+      ],
+      "clauses": [
+        "SingleVarIntBits = 4;",
+        "SingleVarIntMaxValue = 11;",
+        "writeBits(SingleVarIntBits, ByteNums + SingleVarIntMaxValue);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/TargetLoweringBase.cpp",
+      "symbols": [
+        "emitPatchPoint"
+      ],
+      "clauses": [
+        "if (MF.getFunction().hasCangjieGC()) MIB.addImm(FI);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/StackColoring.cpp",
+      "symbols": [
+        "removeCangjieGCProtectedSlotRanges"
+      ],
+      "clauses": [
+        "if (IsCangjieGC) removeCangjieGCProtectedSlotRanges(NumSlots);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+      "symbols": [
+        "rewriteStatepoint",
+        "filterGCPointer"
+      ],
+      "clauses": [
+        "return ID == Cangjie::CJStatepointID::Safepoint || ID == Cangjie::CJStatepointID::SafepointStub;"
+      ],
+      "additional": false
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/CJStackPointerInserter.h",
+      "symbols": [
+        "CJStackLives",
+        "rewriteStatepoint"
+      ],
+      "clauses": [
+        "using StatepointLives = MapVector<MachineInstr *, CJStackLives>;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/PrologEpilogInserter.cpp",
+      "symbols": [
+        "getFrameIndexRefForCJ"
+      ],
+      "clauses": [
+        "MF.getFunction().hasCangjieGC() ? TFI->getFrameIndexRefForCJ"
+      ],
+      "additional": false
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/MachineFunction.cpp",
+      "symbols": [
+        "CanRealignSP"
+      ],
+      "clauses": [
+        "CanRealignSP || !F.hasCangjieGC()"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/MC/MCObjectFileInfo.cpp",
+      "symbols": [
+        "CJStackMapSection"
+      ],
+      "clauses": [
+        "CJStackMapSection = Ctx->getELFSection(\"cjmeta_stackmap\", ELF::SHT_PROGBITS, ELF::SHF_ALLOC);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/MC/MCObjectFileInfo.h",
+      "symbols": [
+        "getCJStackMapSection",
+        "CJStackMapSection"
+      ],
+      "clauses": [
+        "return CJStackMapSection;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "maps",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/GlobalMerge.cpp",
+      "symbols": [
+        "isCJMeta"
+      ],
+      "clauses": [
+        "GV.hasAttribute(\"cj-native\") || GV.isCJMeta()"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/IR/CallingConv.h",
+      "symbols": [
+        "CangjieGC"
+      ],
+      "clauses": [
+        "CangjieGC = 103,"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/AsmParser/LLToken.h",
+      "symbols": [
+        "kw_cangjiegccc",
+        "kw_cangjiecc"
+      ],
+      "clauses": [
+        "kw_cangjiegccc,"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/AsmParser/LLLexer.cpp",
+      "symbols": [
+        "cangjiegccc",
+        "cangjiecc"
+      ],
+      "clauses": [
+        "KEYWORD(cangjiegccc);",
+        "KEYWORD(cangjiecc);"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/AsmParser/LLParser.cpp",
+      "symbols": [
+        "kw_cangjiegccc",
+        "kw_cangjiecc"
+      ],
+      "clauses": [
+        "case lltok::kw_cangjiegccc: CC = CallingConv::CangjieGC; break;",
+        "case lltok::kw_cangjiecc: CC = CallingConv::CangjieGC; break;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/AsmWriter.cpp",
+      "symbols": [
+        "CangjieGC"
+      ],
+      "clauses": [
+        "case CallingConv::CangjieGC: Out << \"cangjiegccc\"; break;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/AsmPrinter.h",
+      "symbols": [
+        "getProtectAddrOffsetInCJTLS",
+        "getSafepointCheckAddrOffsetInCJTLS"
+      ],
+      "clauses": [
+        "int64_t getProtectAddrOffsetInCJTLS() const;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp",
+      "symbols": [
+        "getProtectAddrOffsetInCJTLS",
+        "getSafepointCheckAddrOffsetInCJTLS"
+      ],
+      "clauses": [
+        "getProtectAddrOffsetInCJTLS() const { return 40; }",
+        "getSafepointCheckAddrOffsetInCJTLS() const { return 48; }"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/MachineInstr.h",
+      "symbols": [
+        "peekCJStackSize",
+        "setCJStackSize"
+      ],
+      "clauses": [
+        "unsigned peekCJStackSize() const { return CJStackSize; }"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/MachineInstr.cpp",
+      "symbols": [
+        "CJStackSize"
+      ],
+      "clauses": [
+        "CJStackSize(MI.CJStackSize)"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/TargetFrameLowering.h",
+      "symbols": [
+        "preCJStackCheck",
+        "getFrameIndexRefForCJ"
+      ],
+      "clauses": [
+        "virtual StackOffset getFrameIndexRefForCJ("
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/TargetFrameLoweringImpl.cpp",
+      "symbols": [
+        "preCJStackCheck"
+      ],
+      "clauses": [
+        "FrameSize = FrameSize",
+        "(1u << 31);",
+        "MI->setCJStackSize(FrameSize);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h",
+      "symbols": [
+        "checkCangjieStackSize",
+        "CangjieMaxStackSize"
+      ],
+      "clauses": [
+        "CangjieMaxStackSize = 2ULL * 1024 * 1024 * 1024;",
+        "if (!NewTotal || *NewTotal >= CangjieMaxStackSize)"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp",
+      "symbols": [
+        "verifyCJFrameSymmetry"
+      ],
+      "clauses": [
+        "verifyCJFrameSymmetry(MF);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86MCInstLower.cpp",
+      "symbols": [
+        "emitCJSafepointInlineCheck",
+        "emitCJStackCheck"
+      ],
+      "clauses": [
+        "if (!EnableSafepointOutline && ID == Cangjie::CJStatepointID::Safepoint)"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86RegisterInfo.cpp",
+      "symbols": [
+        "getReservedRegs"
+      ],
+      "clauses": [
+        "Reserved.set(X86::R15);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86ISelLoweringCall.cpp",
+      "symbols": [
+        "addCJReturnRootReg"
+      ],
+      "clauses": [
+        "MF.addCJReturnRootReg(VA.getLocReg());"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86FrameLowering.cpp",
+      "symbols": [
+        "getFrameIndexRefForCJ",
+        "preCJStackCheck"
+      ],
+      "clauses": [
+        "if (Fn.hasCangjieGC()) checkCangjieStackSize(MF, StackSize);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86CallFrameOptimization.cpp",
+      "symbols": [
+        "EnableX86CFOpt"
+      ],
+      "clauses": [
+        "MF.getFunction().hasCangjieGC() && !EnableX86CFOpt"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86AvoidTrailingCall.cpp",
+      "symbols": [
+        "IsCangjieGC"
+      ],
+      "clauses": [
+        "const bool IsCangjieGC = MF.getFunction().hasCangjieGC();"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/X86AsmPrinter.h",
+      "symbols": [
+        "emitCJStackCheck"
+      ],
+      "clauses": [
+        "void emitCJStackCheck(const MachineInstr &MI) override;"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+      "symbols": [
+        "emitCJStackCheck",
+        "emitStackGrow",
+        "emitCJSafepointInlineCheck"
+      ],
+      "clauses": [
+        "NumBytes = NumBytes & 0x7fffffff;",
+        "NumBytes = FrameSize - AllocaSize;",
+        "SM.recordCJStackMap(MI, true);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64AsmPrinter.cpp",
+      "symbols": [
+        "emitCJReturnPoll",
+        "emitCangjieStackCheck"
+      ],
+      "clauses": [
+        "if (!EnableSafepointOutline && ID == Cangjie::CJStatepointID::Safepoint)"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64AvoidTrailingCall.cpp",
+      "symbols": [
+        "hasCangjieGC"
+      ],
+      "clauses": [
+        "if (!MF.getFunction().hasCangjieGC())"
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64CallingConvention.h",
+      "symbols": [
+        "RetCC_AArch64_Cangjie_GCCheck"
+      ],
+      "clauses": [
+        "bool RetCC_AArch64_Cangjie_GCCheck("
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64CallingConvention.td",
+      "symbols": [
+        "CSR_AArch64_CangjieGC",
+        "RetCC_AArch64_Cangjie_GCCheck"
+      ],
+      "clauses": [
+        "CCIfType<[i64], CCAssignToReg<[X9]>>",
+        "(sequence \"X%u\", 10, 28), FP, LR, SP,"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64ISelLowering.cpp",
+      "symbols": [
+        "shouldKeepCangjieCallDirect",
+        "addCJReturnRootReg"
+      ],
+      "clauses": [
+        "case CallingConv::CangjieGC: return RetCC_AArch64_Cangjie_GCCheck;"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64ISelLowering.h",
+      "symbols": [
+        "shouldKeepCangjieCallDirect"
+      ],
+      "clauses": [
+        "bool shouldKeepCangjieCallDirect("
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64RegisterInfo.cpp",
+      "symbols": [
+        "CSR_AArch64_CangjieGC_RegMask"
+      ],
+      "clauses": [
+        "markSuperRegs(Reserved, AArch64::W28);"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64InstrInfo.h",
+      "symbols": [
+        "isCJReturnPollPoint",
+        "getCJReturnPollDescriptorPackage"
+      ],
+      "clauses": [
+        "static bool isCJReturnPollPoint("
+      ],
+      "additional": true
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64InstrInfo.cpp",
+      "symbols": [
+        "getCangjieSpecificCallInstSizeInBytes",
+        "isCJReturnPollPoint"
+      ],
+      "clauses": [
+        "SO.getID() == Cangjie::CJStatepointID::Safepoint"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/GISel/AArch64CallLowering.cpp",
+      "symbols": [
+        "recordCJFFICallFrameSize",
+        "addCJReturnRootReg"
+      ],
+      "clauses": [
+        "MF.addCJReturnRootReg(VA.getLocReg());"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64FrameLowering.cpp",
+      "symbols": [
+        "getFrameIndexRefForCJ"
+      ],
+      "clauses": [
+        "return !MF.getFunction().hasCangjieGC();"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64PrologueEpilogue.cpp",
+      "symbols": [
+        "checkCangjieStackSize",
+        "preCJStackCheck"
+      ],
+      "clauses": [
+        "if (MF.getFunction().hasCangjieGC())"
+      ],
+      "additional": false
+    },
+    {
+      "case": "abi",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+      "symbols": [
+        "emitAddSP",
+        "emitSubSP",
+        "emitStackOverflowCall",
+        "emitCJSafepointInlineCheck"
+      ],
+      "clauses": [
+        "MCInstBuilder(Bcc).addImm(AArch64CC::GT)",
+        "unsigned LeftSize = FrameSize - AddSize;",
+        "MCInstBuilder(MOVZXi).addReg(X9).addImm(LeftSize).addImm(0)"
+      ],
+      "additional": false
+    }
+  ]
+}

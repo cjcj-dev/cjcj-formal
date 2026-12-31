@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ product.mutant.ll
+@@ -1218,7 +1218,7 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %Mul = mul i64 %x, %y, !dbg !408
++  %Mul = add i64 %x, %y, !dbg !408
+   store i64 %Mul, ptr %alloca, align 8
+   %0 = load i64, ptr %alloca, align 8, !dbg !408
+   ret i64 %0, !dbg !408

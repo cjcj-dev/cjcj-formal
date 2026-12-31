@@ -1,0 +1,1244 @@
+{
+  "suite": "frontend_parse_macro_driver",
+  "repo": "cjcj",
+  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "baseline": "cjcj-formal, 158 anchors.json manifests via check_source_anchors.extract_entries",
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "operators",
+      "file": "packages/lex/src/Tokens.cj",
+      "symbols": [
+        "TokenKindIndex",
+        "TokenPrecedence",
+        "TOKEN_TO_OPERATOR_PRECEDENCE"
+      ],
+      "lines": {
+        "TokenKindIndex": 176,
+        "TokenPrecedence": 430,
+        "TOKEN_TO_OPERATOR_PRECEDENCE": 401
+      },
+      "previously_uncovered": false,
+      "sha256": "c1c7ed694f3e9e994b3329b8883d0987c4e20239745c89a220fa9985c573962f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "operators",
+      "file": "packages/lex/src/AnnotationToken.cj",
+      "symbols": [
+        "AnnotationTokenKindIndex",
+        "AnnotationTokenLiteral"
+      ],
+      "lines": {
+        "AnnotationTokenKindIndex": 15,
+        "AnnotationTokenLiteral": 43
+      },
+      "previously_uncovered": true,
+      "sha256": "ca0ef5c3ed958ab61be4a5dc925c3c4958212f0d1bebfc166100ca775a41cb3d"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "operators",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "ParseExpr",
+        "CheckLeftExpression",
+        "SeeingExprOperator",
+        "IsAssignment",
+        "RegisterRightExpr"
+      ],
+      "lines": {
+        "ParseExpr": 150,
+        "CheckLeftExpression": 628,
+        "SeeingExprOperator": 771,
+        "IsAssignment": 814,
+        "RegisterRightExpr": 686
+      },
+      "previously_uncovered": false,
+      "sha256": "e1be2d2b819906853b44548f676e1b94a9aade3f38dc7d8c446d7204a57bde8f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "operators",
+      "file": "packages/parse/src/ParserDiag.cj",
+      "symbols": [
+        "IsNoneAssociative",
+        "DiagNoneAssociativeOp"
+      ],
+      "lines": {
+        "IsNoneAssociative": 808,
+        "DiagNoneAssociativeOp": 814
+      },
+      "previously_uncovered": false,
+      "sha256": "af5e907943559e4b20a1b55e9d7a76c4a8c319a40c2c90cdecbc90cffe9346c9"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "operators",
+      "file": "packages/parse/src/ParserTypes.cj",
+      "symbols": [
+        "ExprKindIndex",
+        "ExprKindEquals"
+      ],
+      "lines": {
+        "ExprKindIndex": 83,
+        "ExprKindEquals": 102
+      },
+      "previously_uncovered": true,
+      "sha256": "5a2c14b794c3d64e40119c58b3edc9e395e1a47260267735bf7c17ac5247606c"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "operators",
+      "file": "packages/parse/src/Token.cj",
+      "symbols": [
+        "ConvertToken",
+        "IsKeyWord"
+      ],
+      "lines": {
+        "ConvertToken": 11,
+        "IsKeyWord": 38
+      },
+      "previously_uncovered": true,
+      "sha256": "876ed8f6452560830d445a2be93fb1469b635146f8e82f7e0e9708c0c6cc6ffc"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "ProcessStringInterpolation",
+        "ScanInterpolationStringLiteralHoleBalancedText",
+        "ScanMultiLineComment",
+        "ScanMultiLineString",
+        "ScanStringOrJString"
+      ],
+      "lines": {
+        "ProcessStringInterpolation": 2322,
+        "ScanInterpolationStringLiteralHoleBalancedText": 2287,
+        "ScanMultiLineComment": 2470,
+        "ScanMultiLineString": 2344,
+        "ScanStringOrJString": 2185
+      },
+      "previously_uncovered": false,
+      "sha256": "06dccd45048a3c40805ce57964c69242a73e111ab15b592383a16709cde21634"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/lex/src/LexerDiag.cj",
+      "symbols": [
+        "lexDiagnose"
+      ],
+      "lines": {
+        "lexDiagnose": 14
+      },
+      "previously_uncovered": true,
+      "sha256": "7890570475a37b1d94186727a8b31809323fb06ea182f4316d2f358c4a508f97"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/parse/src/ParseAtom.cj",
+      "symbols": [
+        "ParseInterpolationExpr",
+        "ProcessStringInterpolation"
+      ],
+      "lines": {
+        "ParseInterpolationExpr": 248,
+        "ProcessStringInterpolation": 211
+      },
+      "previously_uncovered": false,
+      "sha256": "682b1eede7ce08dae28741d85f3603407b07f938aa6ee18354d4c4ba7c575b46"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/parse/src/ASTChecker.cj",
+      "symbols": [
+        "CheckAST",
+        "CheckInterpolationExpr",
+        "CheckStrInterpolationExpr"
+      ],
+      "lines": {
+        "CheckAST": 176,
+        "CheckInterpolationExpr": 1088,
+        "CheckStrInterpolationExpr": 1089
+      },
+      "previously_uncovered": true,
+      "sha256": "a19313325eedac1871a0e1346d95df6a404b6b3a87a7c63d39eac7d923ee738f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/parse/src/ASTHasher.cj",
+      "symbols": [
+        "HashInterpolationExpr",
+        "HashStrInterpolationExpr"
+      ],
+      "lines": {
+        "HashInterpolationExpr": 924,
+        "HashStrInterpolationExpr": 931
+      },
+      "previously_uncovered": true,
+      "sha256": "812b51447009731e1981f0d8605092fc23aef3b990b6696b671677ca7a1d15e5"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/parse/src/AttachComment.cj",
+      "symbols": [
+        "VisitChild",
+        "VisitToken"
+      ],
+      "lines": {
+        "VisitChild": 83,
+        "VisitToken": 66
+      },
+      "previously_uncovered": true,
+      "sha256": "87e1d131f9a0df2015b73fd37b514dad7565e412ed6d0eea90a29a1f83c69a8f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/ast/src/ASTKind.cj",
+      "symbols": [
+        "ASTKindIndex"
+      ],
+      "lines": {
+        "ASTKindIndex": 123
+      },
+      "previously_uncovered": true,
+      "sha256": "dbffc7cd3f9e4d0e18d1df034e706ca8994d236d5d2301186683ac221459e415"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "interpolation",
+      "file": "packages/ast/src/Walker.cj",
+      "symbols": [
+        "walkInterpolationExprChildren",
+        "walkStrInterpolationExprChildren"
+      ],
+      "lines": {
+        "walkInterpolationExprChildren": 1221,
+        "walkStrInterpolationExprChildren": 1230
+      },
+      "previously_uncovered": true,
+      "sha256": "2717b326a6950c3dacdd727fddfafbaa309d3aefc3d05277bceecde6de57bbc1"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "recovery",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "Next",
+        "PeekView"
+      ],
+      "lines": {
+        "Next": 268,
+        "PeekView": 219
+      },
+      "previously_uncovered": false,
+      "sha256": "9d5fb68225c2eeb5bd2f941cb2d74c017e51537c94b81d93d5ab54793274037b"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "recovery",
+      "file": "packages/parse/src/ParserUtils.cj",
+      "symbols": [
+        "ConsumeCommon",
+        "ConsumeUntil",
+        "ConsumeUntilAny",
+        "SkipPairedBrackets",
+        "CombinedKind",
+        "SeeingCombinator"
+      ],
+      "lines": {
+        "ConsumeCommon": 163,
+        "ConsumeUntil": 192,
+        "ConsumeUntilAny": 214,
+        "SkipPairedBrackets": 136,
+        "CombinedKind": 499,
+        "SeeingCombinator": 328
+      },
+      "previously_uncovered": false,
+      "sha256": "8f008357d64984c41059454b441117ca856fe4505db62857e67974fe1297be82"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "recovery",
+      "file": "packages/parse/src/ParseInlineAsm.cj",
+      "symbols": [
+        "SkipToNextAsmItem",
+        "ParseAsmStringLiteral",
+        "ParseAsmOptionBit"
+      ],
+      "lines": {
+        "SkipToNextAsmItem": 275,
+        "ParseAsmStringLiteral": 72,
+        "ParseAsmOptionBit": 84
+      },
+      "previously_uncovered": true,
+      "sha256": "93510923b41264ea1f54b7168c64d4906dbce6fb21dc70aed5a5e91cd1d09c71"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "recovery",
+      "file": "packages/parse/src/ParseModifiers.cj",
+      "symbols": [
+        "ParseModifiers",
+        "SeeingModifier"
+      ],
+      "lines": {
+        "ParseModifiers": 25,
+        "SeeingModifier": 20
+      },
+      "previously_uncovered": true,
+      "sha256": "8f3719dc2e10d7d20e9141c0129e7e96ef4560341ab86e011c16a4e4ca05f375"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "recovery",
+      "file": "packages/ast/src/InlineAsmNodes.cj",
+      "symbols": [
+        "HasOption",
+        "InlineAsmExpr"
+      ],
+      "lines": {
+        "HasOption": 175,
+        "InlineAsmExpr": 160
+      },
+      "previously_uncovered": true,
+      "sha256": "70b494e3f7468db13bec6ab4143ae77eb871e6b56245451f946375e65c4a1546"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/lex/src/Token.cj",
+      "symbols": [
+        "SetValuePos",
+        "Length"
+      ],
+      "lines": {
+        "SetValuePos": 64,
+        "Length": 70
+      },
+      "previously_uncovered": true,
+      "sha256": "53dbd7d889947c6cf40b8d675e850ea7f8cb13481201c2632f69d51ad9648e9e"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/lex/src/TokenStream.cj",
+      "symbols": [
+        "SpanPoint",
+        "fits",
+        "compact",
+        "append",
+        "position"
+      ],
+      "lines": {
+        "SpanPoint": 33,
+        "fits": 57,
+        "compact": 62,
+        "append": 210,
+        "position": 51
+      },
+      "previously_uncovered": true,
+      "sha256": "54288282cedb199058292f0e4ad4cb2522876bf21a7cc7e196c7b85f3e06481e"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/ast/src/NodeDiagnostics.cj",
+      "symbols": [
+        "MakeRealRange"
+      ],
+      "lines": {
+        "MakeRealRange": 8
+      },
+      "previously_uncovered": true,
+      "sha256": "67d056467394f8961871cd60afb130f6464715185109687559cc37b7b1e42161"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/ast/src/Node.cj",
+      "symbols": [
+        "GetMacroCallPos",
+        "GetEnd"
+      ],
+      "lines": {
+        "GetMacroCallPos": 576,
+        "GetEnd": 601
+      },
+      "previously_uncovered": false,
+      "sha256": "9124ec6494e62841bc4b9c15ff207974be9abf5c999e007673244c34a568aee4"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/ast/src/NodeId.cj",
+      "symbols": [
+        "Allocate",
+        "LocalIndex"
+      ],
+      "lines": {
+        "Allocate": 39,
+        "LocalIndex": 50
+      },
+      "previously_uncovered": true,
+      "sha256": "224255d243c213f4f9ffa3141c63e441a6297ec961f3723be80760eb3d8f60f7"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroProcess.cj",
+      "symbols": [
+        "RefreshNewTokensPos",
+        "shiftedPosition",
+        "collectMacroDebugPosition",
+        "putPosition64"
+      ],
+      "lines": {
+        "RefreshNewTokensPos": 188,
+        "shiftedPosition": 116,
+        "collectMacroDebugPosition": 85,
+        "putPosition64": 19
+      },
+      "previously_uncovered": true,
+      "sha256": "205537d585cceffe7ce94b54114a2b3593541c404e2c0b95dda175a6b8a9e08d"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroCommon.cj",
+      "symbols": [
+        "GetTokenLenth"
+      ],
+      "lines": {
+        "GetTokenLenth": 87
+      },
+      "previously_uncovered": false,
+      "sha256": "26a96cc0a0b8e0cc2c289faafd762dc4ddbca1c95f88908a0ecb5aa104328bb6"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroCompatibility.cj",
+      "symbols": [
+        "MakeRange",
+        "TokenKindText"
+      ],
+      "lines": {
+        "MakeRange": 54,
+        "TokenKindText": 94
+      },
+      "previously_uncovered": true,
+      "sha256": "bbaaed2334d44395e86a9f5e3040adc0c37f6a0fcf7253114a0aa670083c4b4d"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/NodeSerialization.cj",
+      "symbols": [
+        "FlatPosCreateHelper",
+        "SerializeBinaryExpr"
+      ],
+      "lines": {
+        "FlatPosCreateHelper": 31,
+        "SerializeBinaryExpr": 1176
+      },
+      "previously_uncovered": true,
+      "sha256": "9db4bc4a4bc42791463a411ff70f85039de6fc2efea4dd5b673009f675e8d52f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/NodeFormat.cj",
+      "symbols": [
+        "CreateBinaryExpr"
+      ],
+      "lines": {
+        "CreateBinaryExpr": 231
+      },
+      "previously_uncovered": true,
+      "sha256": "6125f838ff010c86f66f851ff5f3500ba4082eb63142925dc6d1b61175eba119"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroMsgFormatStructs.cj",
+      "symbols": [
+        "MacroMsgFormat_Position",
+        "file_id",
+        "line",
+        "column"
+      ],
+      "lines": {
+        "MacroMsgFormat_Position": 10,
+        "file_id": 19,
+        "line": 20,
+        "column": 21
+      },
+      "previously_uncovered": true,
+      "sha256": "a77bb8fdf6a330c16e5cbae2c03038dc801571d1d936461ea9e560b4f6070068"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroMsgFormatSchema.cj",
+      "symbols": [
+        "MsgContent_defLib",
+        "MsgContent_multiCalls",
+        "MsgContent_macroResult",
+        "MsgContent_exitTask"
+      ],
+      "lines": {
+        "MsgContent_defLib": 12,
+        "MsgContent_multiCalls": 13,
+        "MsgContent_macroResult": 14,
+        "MsgContent_exitTask": 15
+      },
+      "previously_uncovered": true,
+      "sha256": "71d155460b4ebda52332f8c1517fb25400309fe5c9744ec59b96bd1e73bfc6a7"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroMsgFormatWriteBindings.cj",
+      "symbols": [
+        "CreateToken",
+        "CreateMacroMsg"
+      ],
+      "lines": {
+        "CreateToken": 10,
+        "CreateMacroMsg": 114
+      },
+      "previously_uncovered": true,
+      "sha256": "be3f0e59d1fb874012dbd5e50c45230e2d52f354da16b959b151795673ecbdf5"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroMsgFormatReadBindings.cj",
+      "symbols": [
+        "MacroMsgFormat_Token",
+        "content_type"
+      ],
+      "lines": {
+        "MacroMsgFormat_Token": 10,
+        "content_type": 326
+      },
+      "previously_uncovered": true,
+      "sha256": "0fd407ad5fac6c496616d5624aab3b6d5312d54fe6ecdda899f229063bd79d9a"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "spans",
+      "file": "packages/macro/src/MacroWorkerProtocol.cj",
+      "symbols": [
+        "positionBytes",
+        "workerPosition",
+        "workerTokens",
+        "readWorkerTokens",
+        "installSdkResult"
+      ],
+      "lines": {
+        "positionBytes": 11,
+        "workerPosition": 15,
+        "workerTokens": 19,
+        "readWorkerTokens": 98,
+        "installSdkResult": 169
+      },
+      "previously_uncovered": true,
+      "sha256": "b3499419fad6a5ceed22dfd3293cbe3102012d97169e59cc1ddc1fc1b304552c"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "expansion",
+      "file": "packages/ast/src/MacroNodes.cj",
+      "symbols": [
+        "GetLambda",
+        "Decompose",
+        "IsIfAvailable"
+      ],
+      "lines": {
+        "GetLambda": 68,
+        "Decompose": 76,
+        "IsIfAvailable": 46
+      },
+      "previously_uncovered": true,
+      "sha256": "75c05a21efca4c40e02a522b6c1dec15d7cb3c9e459c9eb09e9ca7010659566d"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "expansion",
+      "file": "packages/macro/src/MacroUpdateInfo.cj",
+      "symbols": [
+        "updateDeclContainer",
+        "markInvocationParent",
+        "UpdateMacroInfo"
+      ],
+      "lines": {
+        "updateDeclContainer": 46,
+        "markInvocationParent": 5,
+        "UpdateMacroInfo": 283
+      },
+      "previously_uncovered": true,
+      "sha256": "d5801b1cc2efd7a4f8282c0621d27a39f43c5337b510fe511ca21ff950795c76"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "expansion",
+      "file": "packages/macro/src/MacroCall.cj",
+      "symbols": [
+        "GetBeginPos",
+        "GetIdentifier"
+      ],
+      "lines": {
+        "GetBeginPos": 407,
+        "GetIdentifier": 422
+      },
+      "previously_uncovered": false,
+      "sha256": "29d8a91c6162669c6344ba106423256a68bb32c6c67970aee3e930b6c9c67ea3"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "expansion",
+      "file": "packages/macro/src/MacroExpansion.cj",
+      "symbols": [
+        "sortMacroCalls",
+        "CollectMacros",
+        "Execute",
+        "ReplaceAST",
+        "replaceDeclVectorWith"
+      ],
+      "lines": {
+        "sortMacroCalls": 52,
+        "CollectMacros": 441,
+        "Execute": 389,
+        "ReplaceAST": 498,
+        "replaceDeclVectorWith": 285
+      },
+      "previously_uncovered": true,
+      "sha256": "7beef537b8ca2e3a3596655303b82c93da5e1edf2a5f94559b2dc2e0f3d50392"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "expansion",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbols": [
+        "Evaluate",
+        "EvalMacros",
+        "IsMacroCallReadyForEval",
+        "ProcessCombinedToken",
+        "CollectMacroLibs"
+      ],
+      "lines": {
+        "Evaluate": 713,
+        "EvalMacros": 741,
+        "IsMacroCallReadyForEval": 518,
+        "ProcessCombinedToken": 1563,
+        "CollectMacroLibs": 1540
+      },
+      "previously_uncovered": false,
+      "sha256": "908dda4672999b32f0f0a55c2f18b8f427987eeaf0fce6b64aad5fd2c1d71379"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "expansion",
+      "file": "packages/frontend/src/CompileStrategy.cj",
+      "symbols": [
+        "MacroExpand"
+      ],
+      "lines": {
+        "MacroExpand": 149
+      },
+      "previously_uncovered": false,
+      "sha256": "ac24f9b8397349e21e5093d4a9bf59ff7bb9b7a8ffc83ce4506dd1788e5c4ffb"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/modules/src/MacroHost.cj",
+      "symbols": [
+        "MacroHost",
+        "MacroHostImportManager",
+        "GetImportedPkgsForMacro"
+      ],
+      "lines": {
+        "MacroHost": 26,
+        "MacroHostImportManager": 18,
+        "GetImportedPkgsForMacro": 19
+      },
+      "previously_uncovered": true,
+      "sha256": "68475bc444cf1942ee360c3ef0eed21886da40a9c8ec534eadb2497e5d70477c"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/modules/src/ImportManager.cj",
+      "symbols": [
+        "UpdateMacroPackageUsage",
+        "GetImportedPkgsForMacro"
+      ],
+      "lines": {
+        "UpdateMacroPackageUsage": 455,
+        "GetImportedPkgsForMacro": 465
+      },
+      "previously_uncovered": false,
+      "sha256": "5ff15f851051ff2bd418d40f6e070fcf28f626ceeaef982c721de1ce20dc9bf8"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/modules/src/PackageDependencies.cj",
+      "symbols": [
+        "GetDirectDependencyPackageDecls",
+        "AddDependenciesForImport",
+        "GetAllDependencyPackageNames"
+      ],
+      "lines": {
+        "GetDirectDependencyPackageDecls": 74,
+        "AddDependenciesForImport": 236,
+        "GetAllDependencyPackageNames": 143
+      },
+      "previously_uncovered": false,
+      "sha256": "f2110bc04996a6ea3a6db6b3bc665fc2fea50ae3bdbbd04d6fe3cb1467dd430f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/frontend/src/MacroHostAdapter.cj",
+      "symbols": [
+        "GetGlobalOptions",
+        "GetRuntimeLibPath"
+      ],
+      "lines": {
+        "GetGlobalOptions": 24,
+        "GetRuntimeLibPath": 28
+      },
+      "previously_uncovered": true,
+      "sha256": "ec87644dd5b2e5275bef251014c4e424148e2b982dab466ae973883725546a94"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/macro/src/MacroWorkerPosix.cj",
+      "symbols": [
+        "LibrariesCurrent",
+        "Stop",
+        "CreateMacroSrvProcess"
+      ],
+      "lines": {
+        "LibrariesCurrent": 195,
+        "Stop": 214,
+        "CreateMacroSrvProcess": 228
+      },
+      "previously_uncovered": true,
+      "sha256": "5a1691a8737222c1bc4a4fe42557df0daa712d3c0823bd3b98fc780b2e6c7e0b"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/macro/src/MacroEvaluationClient.cj",
+      "symbols": [
+        "LoadWorkerLibraries",
+        "SendExitStgTaskToServer",
+        "IsResultForMacCall"
+      ],
+      "lines": {
+        "LoadWorkerLibraries": 338,
+        "SendExitStgTaskToServer": 323,
+        "IsResultForMacCall": 300
+      },
+      "previously_uncovered": true,
+      "sha256": "0798640230b4e3de485a73a0e766c6e3984b233e4dd3deb4aa808243c971073f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/macro/src/MacroEvaluationCJNative.cj",
+      "symbols": [
+        "RecordResetNotification",
+        "ResetVariableFinishNotify"
+      ],
+      "lines": {
+        "RecordResetNotification": 93,
+        "ResetVariableFinishNotify": 82
+      },
+      "previously_uncovered": true,
+      "sha256": "41c3ab7bfda419188762867d2245429e721ab6db62002b89998a2a3a60bcaa8c"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/macro/src/InvokeUtil.cj",
+      "symbols": [
+        "RecordWorkerLibrary",
+        "AbortWorker",
+        "Launch",
+        "SubmitTask",
+        "CompleteTask",
+        "CloseRuntime",
+        "CloseSymbolTable"
+      ],
+      "lines": {
+        "RecordWorkerLibrary": 1270,
+        "AbortWorker": 1263,
+        "Launch": 1301,
+        "SubmitTask": 1074,
+        "CompleteTask": 1101,
+        "CloseRuntime": 1133,
+        "CloseSymbolTable": 744
+      },
+      "previously_uncovered": false,
+      "sha256": "34f2a032b076b9197584ba148921ca40d07e898faad2196b458150dda66eeac9"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "libraries",
+      "file": "packages/macro/src/InvokeUtilCJNative.cj",
+      "symbols": [
+        "FindMacroDefMethod"
+      ],
+      "lines": {
+        "FindMacroDefMethod": 4
+      },
+      "previously_uncovered": false,
+      "sha256": "d17f7294c488b733618050172e2bfe3ba086a010dc67042e047d6c81fd153ea4"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "symbols": [
+        "RunPipeline",
+        "RunCompileStages",
+        "PerformStage",
+        "CompileStageIndex"
+      ],
+      "lines": {
+        "RunPipeline": 81,
+        "RunCompileStages": 73,
+        "PerformStage": 119,
+        "CompileStageIndex": 22
+      },
+      "previously_uncovered": false,
+      "sha256": "e1ec907981a62de68151eb2ab0d6c18b4d42a68d1406dec6997abc8940941084"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "Compile",
+        "PerformMacroExpand",
+        "PerformImportPackage"
+      ],
+      "lines": {
+        "Compile": 338,
+        "PerformMacroExpand": 385,
+        "PerformImportPackage": 373
+      },
+      "previously_uncovered": false,
+      "sha256": "6ab74a098b85b97960b76787c4625f932b6cf7eb4a181959ac449b5d69666808"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/frontend/src/CHIRData.cj",
+      "symbols": [
+        "ClearArenaPackages",
+        "GetCurrentArenaPackage",
+        "SetCurrentArenaPackage"
+      ],
+      "lines": {
+        "ClearArenaPackages": 12,
+        "GetCurrentArenaPackage": 21,
+        "SetCurrentArenaPackage": 26
+      },
+      "previously_uncovered": true,
+      "sha256": "036dcf013414a51b56393a63f331da0e9d96ccb88669446d428cea2468811b44"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/frontend/src/CodeGenBackend.cj",
+      "symbols": [
+        "WithCodeGenBackend",
+        "TryGetCodeGenBackend"
+      ],
+      "lines": {
+        "WithCodeGenBackend": 35,
+        "TryGetCodeGenBackend": 50
+      },
+      "previously_uncovered": true,
+      "sha256": "d65d3124234c3847ed81eb7b2f8517153156308fd0d37219ae385dfcdc18d2d3"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/frontend/src/FrontendOptions.cj",
+      "symbols": [
+        "ParseOption",
+        "PlanFinalizedBitcode",
+        "PublishFinalizedBitcode"
+      ],
+      "lines": {
+        "ParseOption": 149,
+        "PlanFinalizedBitcode": 35,
+        "PublishFinalizedBitcode": 54
+      },
+      "previously_uncovered": true,
+      "sha256": "d8bee4e1a2d24fc7937f2e2196a782566a2ad69ecbd240569a22c136fbe70b29"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/driver/src/Driver.cj",
+      "symbols": [
+        "ExecuteCompilation",
+        "InvokeCompileToolchain"
+      ],
+      "lines": {
+        "ExecuteCompilation": 124,
+        "InvokeCompileToolchain": 174
+      },
+      "previously_uncovered": false,
+      "sha256": "ff04fac85d37a8c7654d3ab0193cf2d50e68e7e686c09fa9b094542c51edae79"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "symbols": [
+        "ShouldUseInProcessBackend",
+        "ExecuteFrontendPhase",
+        "PrepareFinalizedBitcode"
+      ],
+      "lines": {
+        "ShouldUseInProcessBackend": 20,
+        "ExecuteFrontendPhase": 156,
+        "PrepareFinalizedBitcode": 141
+      },
+      "previously_uncovered": false,
+      "sha256": "69c5a85ebe4e0d518cb651b55bd785c8dade9d0f8997e779ab46ce0391c269a8"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "pipeline",
+      "file": "packages/driver/src/Backend.cj",
+      "symbols": [
+        "Generate"
+      ],
+      "lines": {
+        "Generate": 18
+      },
+      "previously_uncovered": true,
+      "sha256": "b58b5bc2d25d53b6b021c870d2a7fbc185565d717c5de37afa2f8915cfe16a5a"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/Main.cj",
+      "symbols": [
+        "RunDriverMain"
+      ],
+      "lines": {
+        "RunDriverMain": 27
+      },
+      "previously_uncovered": true,
+      "sha256": "8f24daa72006064ab07cccd9c54733156b44a2a2d917d2f57d2f32c9850bf161"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/MainFrontend.cj",
+      "symbols": [
+        "ExecuteFrontendShim"
+      ],
+      "lines": {
+        "ExecuteFrontendShim": 5
+      },
+      "previously_uncovered": true,
+      "sha256": "51a2774fc70e84e1305f7c2bfba033a325dfde2cdbf021865594fdab5eaf5752"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/DriverModel.cj",
+      "symbols": [
+        "ToolID"
+      ],
+      "lines": {
+        "ToolID": 30
+      },
+      "previously_uncovered": true,
+      "sha256": "6bf867483f8babd37a20278412f5d4a637c571bcfbdfcad4ab8c1c9e8b351be7"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/Tools.cj",
+      "symbols": [
+        "ToolName"
+      ],
+      "lines": {
+        "ToolName": 14
+      },
+      "previously_uncovered": true,
+      "sha256": "140cb8014c127e7be0c339124629fa1faf20aa2a96136f13ecf592872a7f2056"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/Tool.cj",
+      "symbols": [
+        "ExpandArgs",
+        "AppendArgIfAtExecution",
+        "GetFullArgs"
+      ],
+      "lines": {
+        "ExpandArgs": 343,
+        "AppendArgIfAtExecution": 338,
+        "GetFullArgs": 289
+      },
+      "previously_uncovered": true,
+      "sha256": "749f7b3a7899ea95cb8f16fcef6762ea8cff5de0c556b459108302959c01cd9f"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "symbols": [
+        "IsStaticStdLink",
+        "CheckStaticOption",
+        "PerformPostActions"
+      ],
+      "lines": {
+        "IsStaticStdLink": 14,
+        "CheckStaticOption": 307,
+        "PerformPostActions": 168
+      },
+      "previously_uncovered": false,
+      "sha256": "54e9eb1d41ae639cca3f8517747435a130f7b02b23bd2b9d39fd64bc12b393b7"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/DiffOpt.cj",
+      "symbols": [
+        "HasDiffOptFlag",
+        "DiffOptLevel",
+        "DiffCompileArgs"
+      ],
+      "lines": {
+        "HasDiffOptFlag": 36,
+        "DiffOptLevel": 44,
+        "DiffCompileArgs": 55
+      },
+      "previously_uncovered": true,
+      "sha256": "922267468087ccca42de6e62d38b7af201ca60579298596c42d4a8802dd2b337"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/driver/src/DriverLLVM.cj",
+      "symbols": [
+        "ShouldApplyElfLtoPackageVisibility"
+      ],
+      "lines": {
+        "ShouldApplyElfLtoPackageVisibility": 58
+      },
+      "previously_uncovered": true,
+      "sha256": "a4589f8f135955def89195c2cd526172d7107650e57daf8f10faa939be1864a6"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "options",
+      "file": "packages/frontend/src/CompilerInvocation.cj",
+      "symbols": [
+        "ParseArgs",
+        "GetRuntimeLibPath"
+      ],
+      "lines": {
+        "ParseArgs": 14,
+        "GetRuntimeLibPath": 31
+      },
+      "previously_uncovered": true,
+      "sha256": "82d53710932d703569f8b7353dc768e3b2c931c6842d6fc8f3612477b181c40e"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "modules",
+      "file": "packages/ast/src/ImportPackageNodes.cj",
+      "symbols": [
+        "GetPossiblePackageNames",
+        "GetImportedPackageName"
+      ],
+      "lines": {
+        "GetPossiblePackageNames": 157,
+        "GetImportedPackageName": 112
+      },
+      "previously_uncovered": true,
+      "sha256": "06038abdefde436d07ee52421a750420e6fad3b3c2cc10cd1651935ee07037cf"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "modules",
+      "file": "packages/frontend/src/ModuleBindings.cj",
+      "symbols": [
+        "CjoSignatureMaterializer",
+        "ImportManager"
+      ],
+      "lines": {
+        "CjoSignatureMaterializer": 22,
+        "ImportManager": 16
+      },
+      "previously_uncovered": true,
+      "sha256": "a1a3359b6e63f9eb8f7bf9ba5073ba1dfc8d49bfbdc79d64e723e88b05f631a1"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "modules",
+      "file": "packages/modules/src/CjoPrefetch.cj",
+      "symbols": [
+        "DiscoverImportedCjoPaths",
+        "PrefetchImportedCjoBytes",
+        "RemovePrefetchedCjoBytes"
+      ],
+      "lines": {
+        "DiscoverImportedCjoPaths": 110,
+        "PrefetchImportedCjoBytes": 148,
+        "RemovePrefetchedCjoBytes": 134
+      },
+      "previously_uncovered": true,
+      "sha256": "b6eeb9e4c3aa3b76b54ba18cdd7e3607b281576444fd5e20dc2723402eab15bd"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "modules",
+      "file": "packages/modules/src/ImportResolution.cj",
+      "symbols": [
+        "GetPackageCjo",
+        "NeedCollectDependency",
+        "AddLoadedPackages",
+        "LoadPackageDeclsOnDemand",
+        "HandleParsedPackage"
+      ],
+      "lines": {
+        "GetPackageCjo": 25,
+        "NeedCollectDependency": 107,
+        "AddLoadedPackages": 79,
+        "LoadPackageDeclsOnDemand": 133,
+        "HandleParsedPackage": 392
+      },
+      "previously_uncovered": true,
+      "sha256": "e2e50a133cec3479aed2ab0a8b725627ba80b648f970e6a3ad4bd8904cca3ef0"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "modules",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "GetDependentPackageNames"
+      ],
+      "lines": {
+        "GetDependentPackageNames": 450
+      },
+      "previously_uncovered": false,
+      "sha256": "19bc15bb0a497a9ce8cf409b4df1fd471ba9da0829589eb9c73fa4290aad2273"
+    },
+    {
+      "repo": "cjcj",
+      "model": "run.py",
+      "proof": "modules",
+      "file": "packages/modules/src/PackageManager.cj",
+      "symbols": [
+        "TarjanForSCC",
+        "ResolveDependence",
+        "CollectDepsInFile"
+      ],
+      "lines": {
+        "TarjanForSCC": 117,
+        "ResolveDependence": 34,
+        "CollectDepsInFile": 92
+      },
+      "previously_uncovered": false,
+      "sha256": "e34fbdf58d42b116b2973a673bf1290d8ba47ab2d85d0197b048fbceee4f7350"
+    }
+  ]
+}

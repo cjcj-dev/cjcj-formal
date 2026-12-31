@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ rightU.mutant.ll
+@@ -1070,7 +1070,7 @@
+ 
+ shift.ok:                                         ; preds = %bb0
+   %trunc = trunc i64 %y to i16, !dbg !364
+-  %lshr = lshr i16 %x, %trunc, !dbg !364
++  %lshr = ashr i16 %x, %trunc, !dbg !364
+   store i16 %lshr, ptr %alloca, align 2
+   %0 = load i16, ptr %alloca, align 2, !dbg !364
+   ret i16 %0, !dbg !364

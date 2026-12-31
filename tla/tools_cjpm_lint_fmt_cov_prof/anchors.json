@@ -1,0 +1,1469 @@
+{
+  "suite": "tla/tools_cjpm_lint_fmt_cov_prof",
+  "repo": "cjcj-tools",
+  "revision": "985f9bad987f898278bec15630207dc1d09b08fa",
+  "baseline": "cjcj-formal/scripts/check_source_anchors.py (SCAN_DIRS)",
+  "anchors": [
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/config/central_repository.cj",
+      "symbols": [
+        "verifyDependencyField"
+      ],
+      "patterns": [
+        "isPathDep \\&\\& isGitDep",
+        "return centralVersionCheck"
+      ],
+      "new": true
+    },
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/config/verify.cj",
+      "symbols": [
+        "centralVersionCheck",
+        "FORMAT_OF_VERSION",
+        "REGEXP_DEP_REQUIRE"
+      ],
+      "patterns": [
+        "\\(\\[1\\-9\\]\\[0\\-9\\]\\+\\)\\|\\[0\\-9\\]"
+      ],
+      "new": true
+    },
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "symbols": [
+        "SingleVersion",
+        "RequireVersion",
+        "compare",
+        "isMatchWith",
+        "upgrade",
+        "downgrade"
+      ],
+      "patterns": [
+        "this\\.majorVersion = Int64\\.parse",
+        "floor\\.upgrade\\(\\)",
+        "ceil\\.downgrade\\(\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "symbols": [
+        "getAvailableSet",
+        "getNextAvailable",
+        "combineRecords",
+        "addNewRequirement",
+        "doStateProcessing",
+        "backjump",
+        "checkRegistryLock"
+      ],
+      "patterns": [
+        "if \\(index\\.yanked\\)",
+        "SingleVersion\\(l\\) > SingleVersion\\(r\\)",
+        "if \\(locked\\.source\\.isSome\\(\\)\\) \\{ return \"\" \\}",
+        "!this\\.banned\\.contains\\(lockedVersion\\)",
+        "banned\\.add\\(lastChosenVersion\\)",
+        "source != expectedSource",
+        "this.banned.add"
+      ],
+      "new": false
+    },
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/implement/central_repository.cj",
+      "symbols": [
+        "processRepoDependencyModule"
+      ],
+      "patterns": [
+        "if \\(version\\.isEmpty\\(\\)\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/implement/depot.cj",
+      "symbols": [
+        "download"
+      ],
+      "patterns": [
+        "checksum != \"sha256:\\$\\{sha256sum\\}\""
+      ],
+      "new": true
+    },
+    {
+      "model": "resolution",
+      "file": "packages/cjpm/src/implement/git.cj",
+      "symbols": [
+        "downloadGitDep"
+      ],
+      "patterns": [
+        "v\\.commitId \\?\\? git\\.getCommitHashFromName",
+        "targetCommit\\.toAsciiLower\\(\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "locks",
+      "file": "packages/cjpm/src/config/lock.cj",
+      "symbols": [
+        "outputVersion",
+        "serializeLockDep",
+        "writeLockSection",
+        "creatLockFile"
+      ],
+      "patterns": [
+        "HashSet<String>\\(dep\\.dependencies\\)\\.toArray\\(\\)",
+        "sort\\(names\\)",
+        "File\\.readFrom\\(lockFilePath\\) != bytes"
+      ],
+      "new": false
+    },
+    {
+      "model": "locks",
+      "file": "packages/cjpm/src/toml/encoder.cj",
+      "symbols": [
+        "encodeArrayOrSliceElement",
+        "encodeMap"
+      ],
+      "patterns": [
+        "let elem = tv\\[i\\]",
+        "writeMapKeys\\(mapKeysDirect"
+      ],
+      "new": true
+    },
+    {
+      "model": "dag",
+      "file": "packages/cjpm/src/config/workspace.cj",
+      "symbols": [
+        "checkForWorkspace",
+        "verifyMembers",
+        "verifyBuildMembers",
+        "verifyTestMembers"
+      ],
+      "patterns": [
+        "if \\(members\\.isEmpty\\(\\)\\)",
+        "!COMMON_INFO\\.buildMembers\\.contains\\(mem\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "dag",
+      "file": "packages/cjpm/src/implement/topological_sorting.cj",
+      "symbols": [
+        "topoSort",
+        "dependencyAnalysis"
+      ],
+      "patterns": [
+        "indegrees\\[name\\] \\+= 1",
+        "topoData\\.indegrees\\[v\\] \\-= 1",
+        "topoData\\.readyPkgs\\.size != numModules"
+      ],
+      "new": false
+    },
+    {
+      "model": "dag",
+      "file": "packages/cjpm/src/implement/check.cj",
+      "symbols": [
+        "resolve"
+      ],
+      "patterns": [
+        "if \\(!topoSort\\(dm\\)\\)",
+        "applyProjectCombineBuildOrder",
+        "depMap\\.removeIf"
+      ],
+      "new": false
+    },
+    {
+      "model": "dag",
+      "file": "packages/cjpm/src/implement/lto_combine_policy.cj",
+      "symbols": [
+        "validateProjectCombineRootDependency",
+        "configureLtoAndCombineBuild"
+      ],
+      "patterns": [
+        "depRequires\\.contains\\(rootName\\)",
+        "if \\(isWasmCrossCompile\\(\\)\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "dag",
+      "file": "packages/cjpm/src/implement/lto_combine_state.cj",
+      "symbols": [
+        "applyProjectCombineBuildOrder"
+      ],
+      "patterns": [
+        "dm\\.readyPkgs\\.removeIf",
+        "dm\\.readyPkgs\\.add\\(rootName\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "symbols": [
+        "RequiresPackages",
+        "sourceFingerprint"
+      ],
+      "patterns": [
+        "dms\\.get\\(\"sourceFingerprint\"\\)",
+        "DataModelString\\(\"\"\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "symbols": [
+        "BuildProfile"
+      ],
+      "patterns": [
+        "result\\.incremental = Bool\\.deserialize"
+      ],
+      "new": true
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/command/build.cj",
+      "symbols": [
+        "handleCommand"
+      ],
+      "patterns": [
+        "buildConfig\\.isIncremental = getBoolOption"
+      ],
+      "new": true
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/config/config.cj",
+      "symbols": [
+        "getOptionCacheData",
+        "getCompileTarget"
+      ],
+      "patterns": [
+        "cacheData\\.add\\(\"\\-\\-coverage\"\\)",
+        "if \\(crossCompileTarget\\.isEmpty\\(\\)\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "symbols": [
+        "prepareResolvedPackages",
+        "prepareBuild",
+        "setFinalTargetDirectory"
+      ],
+      "patterns": [
+        "if \\(tomlInfo\\.profile\\.build\\.incremental\\)",
+        "jsonData\\.add\\(all: buildConfig\\.getOptionCacheData\\(\\)\\)",
+        "root\\.join\\(crossCompileTarget\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/implement/dep_model.cj",
+      "symbols": [
+        "scanCjoInfo",
+        "scanPkgInfo"
+      ],
+      "patterns": [
+        "fingerprint == cached\\.sourceFingerprint",
+        "isTest \\|\\| !it\\.name\\.endsWith\\(\"_test\\.cj\"\\)",
+        "this\\.pkgTestDepCacheMap\\.get\\(pkgPathString\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "incremental",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "symbols": [
+        "processAskedTasks",
+        "fromArgs",
+        "PackageSource"
+      ],
+      "patterns": [
+        "cache\\.computeDependenciesHash\\(hashDeps\\) == cache\\.readInputHash\\(id\\)",
+        "isClean \\&\\&= areDepsClean",
+        "\"\\$\\{arg\\.size\\}:\\$\\{arg\\}\"",
+        "readValidCachedValue"
+      ],
+      "new": false
+    },
+    {
+      "model": "publication",
+      "file": "packages/cjpm/src/watcher/publication.cj",
+      "symbols": [
+        "CjoPublicationWatcher",
+        "run",
+        "stop"
+      ],
+      "patterns": [
+        "if \\(pending\\.contains\\(path\\)\\)",
+        "pending\\.remove\\(path\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "publication",
+      "file": "packages/cjpm/src/watcher/events_linux.cj",
+      "symbols": [
+        "CjoPublicationEvents",
+        "take"
+      ],
+      "patterns": [
+        "mask \\& 0x8u32",
+        "mask \\& 0x40000000u32"
+      ],
+      "new": true
+    },
+    {
+      "model": "publication",
+      "file": "packages/cjpm/src/watcher/events_windows.cj",
+      "symbols": [
+        "CjoPublicationEvents",
+        "isPublished",
+        "publish"
+      ],
+      "patterns": [
+        "return exists\\(cjoPath\\)",
+        "published\\.add\\(path\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "publication",
+      "file": "packages/cjpm/src/watcher/events_darwin.cj",
+      "symbols": [
+        "CjoPublicationEvents",
+        "checkDirectory",
+        "publish"
+      ],
+      "patterns": [
+        "!published\\.contains\\(path\\) \\&\\& !exists\\(path\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "publication",
+      "file": "packages/cjpm/src/watcher/events_other.cj",
+      "symbols": [
+        "CjoPublicationEvents",
+        "take"
+      ],
+      "patterns": [
+        "if \\(!exists\\(path\\)\\) \\{ continue \\}"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/config/wasm_target.cj",
+      "symbols": [
+        "canonicalWasmTarget",
+        "isWasmComponentTarget",
+        "isWasmFamilyTarget",
+        "checkWasmTargetSections"
+      ],
+      "patterns": [
+        "keys\\.size <= 1",
+        "WASM_WASIP2_TARGET\\) \\|\\| isWasmWasip3Target\\(target\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/config/target.cj",
+      "symbols": [
+        "normalizeTarget",
+        "verifyTargetConfig"
+      ],
+      "patterns": [
+        "isWasmCrossCompile\\(\\) \\&\\& !checkWasmTargetSections",
+        "Some\\(canonical\\) <\\- canonicalWasmTarget\\(target\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/config/cross_compile.cj",
+      "symbols": [
+        "makeTargetExeName",
+        "makeTargetDylibName"
+      ],
+      "patterns": [
+        "!processedFileName\\.endsWith\\(\"\\.wasm\"\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/command/common.cj",
+      "symbols": [
+        "handleWasmThreads",
+        "crossCompileCheck"
+      ],
+      "patterns": [
+        "crossCompileTarget = canonical",
+        "enabled \\&\\& isWasmComponentTarget"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/command/run.cj",
+      "symbols": [
+        "handleCommand"
+      ],
+      "patterns": [
+        "if \\(!isWasmCrossCompile\\(\\)\\)",
+        "runConfig\\.target = crossCompileTarget"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/implement/run.cj",
+      "symbols": [
+        "doRun",
+        "startRun"
+      ],
+      "patterns": [
+        "!fileExists\\(wasmJsAdapterPath\\(runConfig\\.filePath\\)\\)",
+        "resolveWasmRunner\\(runConfig\\.targetPath"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "symbols": [
+        "doTest"
+      ],
+      "patterns": [
+        "join\\(targetName\\)",
+        "wasmStdModulePath\\(targetName, \"std\\.unittest\"\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "routing",
+      "file": "packages/cjpm/src/implement/wasm_runner.cj",
+      "symbols": [
+        "resolveWasmRunner",
+        "wasmJsAdapterPath"
+      ],
+      "patterns": [
+        "if \\(isWasmComponentTarget\\(target\\)\\)",
+        "if \\(isJs\\) \\{ JS_RUNNER_SOURCE \\}"
+      ],
+      "new": true
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Main.cj",
+      "symbols": [
+        "loadRules",
+        "run"
+      ],
+      "patterns": [
+        "item\\.text\\(\\)\\.toAsciiUpper\\(\\)",
+        "invalidEncoding \\|\\| !frontendSucceeded",
+        "if \\(!selected\\.contains\\(\"G\\.FMT\\.01\"\\)\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Json.cj",
+      "symbols": [
+        "JsonValue",
+        "field",
+        "text"
+      ],
+      "patterns": [
+        "if \\(kind != \"string\"\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Encoding.cj",
+      "symbols": [
+        "validSourceUtf8"
+      ],
+      "patterns": [
+        "first == 0xed \\&\\& second >= 0xa0",
+        "first == 0xf4 \\&\\& second >= 0x90"
+      ],
+      "new": true
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Controls.cj",
+      "symbols": [
+        "retain"
+      ],
+      "patterns": [
+        "finding\\.begin\\.line < directive\\.end",
+        "directive\\.rules\\.contains\\(id\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Report.cj",
+      "symbols": [
+        "normalizeFindings"
+      ],
+      "patterns": [
+        "if \\(!point\\.IsZero\\(\\)\\)",
+        "\\$\\{point\\.fileID\\}/\\$\\{finding\\.file\\.size\\}:\\$\\{finding\\.file\\}/\\$\\{point\\.line\\}/\\$\\{point\\.column\\}/\\$\\{finding\\.description\\}",
+        "return left\\[1\\] > right\\[1\\]",
+        "return left\\[1\\] > right\\[1\\]"
+      ],
+      "new": false
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Reference.cj",
+      "symbols": [
+        "allRuleIds",
+        "diagnosticMessage"
+      ],
+      "patterns": [
+        "G\\.FMT\\.01"
+      ],
+      "new": false
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/FrontendPipeline.cj",
+      "symbols": [
+        "analyzeWithFrontend"
+      ],
+      "patterns": [
+        "needsCHIR \\&\\& frontendSucceeded",
+        "runDataflowRules\\(selected",
+        "if \\(selected\\.contains\\(\"P\\.01\"\\)\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/Rules.cj",
+      "symbols": [
+        "portedRuleIds",
+        "runParse",
+        "run"
+      ],
+      "patterns": [
+        "if \\(selected\\.contains\\(\"G\\.SYN\\.01\"\\)\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/TypeRules.cj",
+      "symbols": [
+        "resolvedTypeRuleIds",
+        "runResolvedTypeRules"
+      ],
+      "patterns": [
+        "runInterfaceRules\\(engine",
+        "runSecurityRules\\(engine"
+      ],
+      "new": true
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "symbols": [
+        "dataflowRuleIds",
+        "runDataflowRules"
+      ],
+      "patterns": [
+        "if \\(selected\\.contains\\(\"P\\.02\"\\)\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/RestrictedSyntaxRules.cj",
+      "symbols": [
+        "checkRestrictedSyntax"
+      ],
+      "patterns": [
+        "G_SYN_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.SYN.01",
+          "guard": "Rules",
+          "call": "checkRestrictedSyntax"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/FunctionRules.cj",
+      "symbols": [
+        "checkSingleResponsibility",
+        "checkUnusedParameters"
+      ],
+      "patterns": [
+        "G_FUN_01",
+        "G_FUN_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.FUN.01",
+          "guard": "Rules",
+          "call": "checkSingleResponsibility"
+        },
+        {
+          "id": "G.FUN.02",
+          "guard": "Rules",
+          "call": "checkUnusedParameters"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ExpressionRules.cj",
+      "symbols": [
+        "checkExpressionParentheses"
+      ],
+      "patterns": [
+        "G_EXP_05"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.EXP.05",
+          "guard": "Rules",
+          "call": "checkExpressionParentheses"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ExceptionRules.cj",
+      "symbols": [
+        "checkExceptionHandling"
+      ],
+      "patterns": [
+        "G_ERR_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.ERR.01",
+          "guard": "Rules",
+          "call": "checkExceptionHandling"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/SyntaxRules.cj",
+      "symbols": [
+        "checkFinally"
+      ],
+      "patterns": [
+        "G_ERR_04"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.ERR.04",
+          "guard": "SyntaxRules",
+          "call": "checkFinally"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ScopeRules.cj",
+      "symbols": [
+        "checkMinimumScope"
+      ],
+      "patterns": [
+        "G_VAR_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.VAR.02",
+          "guard": "TypeRules",
+          "call": "checkMinimumScope"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/EvaluationOrderRules.cj",
+      "symbols": [
+        "checkEvaluationOrder"
+      ],
+      "patterns": [
+        "G_EXP_04"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.EXP.04",
+          "guard": "TypeRules",
+          "call": "checkEvaluationOrder"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/FloatAccuracyRules.cj",
+      "symbols": [
+        "checkFloatAccuracy"
+      ],
+      "patterns": [
+        "G_EXP_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.EXP.02",
+          "guard": "TypeRules",
+          "call": "checkFloatAccuracy"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ShadowRules.cj",
+      "symbols": [
+        "checkShadows"
+      ],
+      "patterns": [
+        "G_DCL_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.DCL.01",
+          "guard": "TypeRules",
+          "call": "checkShadows"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/LockRules.cj",
+      "symbols": [
+        "checkTryLocks",
+        "checkThreadSafeOverrides"
+      ],
+      "patterns": [
+        "G_CON_02",
+        "G_CON_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.CON.02",
+          "guard": "TypeRules",
+          "call": "checkTryLocks"
+        },
+        {
+          "id": "G.CON.03",
+          "guard": "TypeRules",
+          "call": "checkThreadSafeOverrides"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/DefensiveCopyRules.cj",
+      "symbols": [
+        "checkDefensiveCopies"
+      ],
+      "patterns": [
+        "P_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "P.03",
+          "guard": "TypeRules",
+          "call": "checkDefensiveCopies"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/RegexRules.cj",
+      "symbols": [
+        "checkRegexInputs"
+      ],
+      "patterns": [
+        "G_CHK_04"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.CHK.04",
+          "guard": "TypeRules",
+          "call": "checkRegexInputs"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ShortCircuitRules.cj",
+      "symbols": [
+        "ShortCircuitCheck"
+      ],
+      "patterns": [
+        "G_EXP_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.EXP.03",
+          "guard": "TypeRules",
+          "call": "ShortCircuitCheck"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/LogInputRules.cj",
+      "symbols": [
+        "LogInputCheck"
+      ],
+      "patterns": [
+        "G_CHK_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.CHK.02",
+          "guard": "TypeRules",
+          "call": "LogInputCheck"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ComparisonRules.cj",
+      "symbols": [
+        "checkConstantComparisons"
+      ],
+      "patterns": [
+        "G_EXP_07"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.EXP.07",
+          "guard": "TypeRules",
+          "call": "checkConstantComparisons"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/AddressRules.cj",
+      "symbols": [
+        "checkHardcodedAddresses"
+      ],
+      "patterns": [
+        "G_OTH_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.OTH.03",
+          "guard": "TypeRules",
+          "call": "checkHardcodedAddresses"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/EnumRules.cj",
+      "symbols": [
+        "checkEnumDeclarationNames",
+        "checkEnumOverloads"
+      ],
+      "patterns": [
+        "G_ENU_01",
+        "G_ENU_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.ENU.01",
+          "guard": "TypeRules",
+          "call": "checkEnumDeclarationNames"
+        },
+        {
+          "id": "G.ENU.02",
+          "guard": "TypeRules",
+          "call": "checkEnumOverloads"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/OverloadRules.cj",
+      "symbols": [
+        "checkFunctionOverloads"
+      ],
+      "patterns": [
+        "G_FUN_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.FUN.03",
+          "guard": "TypeRules",
+          "call": "checkFunctionOverloads"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/PatternRules.cj",
+      "symbols": [
+        "checkMatchPatterns"
+      ],
+      "patterns": [
+        "G_EXP_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.EXP.01",
+          "guard": "TypeRules",
+          "call": "checkMatchPatterns"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ResolvedExceptionRules.cj",
+      "symbols": [
+        "checkOptionThrows",
+        "checkMutexVisibility"
+      ],
+      "patterns": [
+        "G_ERR_03",
+        "G_CON_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.ERR.03",
+          "guard": "TypeRules",
+          "call": "checkOptionThrows"
+        },
+        {
+          "id": "G.CON.01",
+          "guard": "TypeRules",
+          "call": "checkMutexVisibility"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/TypeNameRules.cj",
+      "symbols": [
+        "checkResolvedTypeNames"
+      ],
+      "patterns": [
+        "G_NAM_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.NAM.03",
+          "guard": "TypeRules",
+          "call": "checkResolvedTypeNames"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/InterfaceRules.cj",
+      "symbols": [
+        "checkRedundantInterfaces"
+      ],
+      "patterns": [
+        "G_ITF_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.ITF.03",
+          "guard": "InterfaceRules",
+          "call": "checkRedundantInterfaces"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ClassOperatorRules.cj",
+      "symbols": [
+        "checkClassAccess"
+      ],
+      "patterns": [
+        "G_CLS_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.CLS.01",
+          "guard": "ClassOperatorRules",
+          "call": "checkClassAccess"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/SerializationRules.cj",
+      "symbols": [
+        "checkSensitiveSerialization"
+      ],
+      "patterns": [
+        "G_SER_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.SER.01",
+          "guard": "SerializationRules",
+          "call": "checkSensitiveSerialization"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/SecurityRules.cj",
+      "symbols": [
+        "checkSensitiveExceptions"
+      ],
+      "patterns": [
+        "G_ERR_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.ERR.02",
+          "guard": "SecurityRules",
+          "call": "checkSensitiveExceptions"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/LockOrderRules.cj",
+      "symbols": [
+        "LockOrderCheck"
+      ],
+      "patterns": [
+        "P_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "P.01",
+          "guard": "FrontendPipeline",
+          "call": "lockOrder.finish"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/SpawnMutexRules.cj",
+      "symbols": [
+        "SpawnMutexCheck"
+      ],
+      "patterns": [
+        "P_02"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "P.02",
+          "guard": "DataflowRules",
+          "call": "SpawnMutexCheck"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/SerializationFlowRules.cj",
+      "symbols": [
+        "checkSerializationFlow"
+      ],
+      "patterns": [
+        "G_SER_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.SER.03",
+          "guard": "DataflowRules",
+          "call": "checkSerializationFlow"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/ImmutableRules.cj",
+      "symbols": [
+        "ImmutableCheck"
+      ],
+      "patterns": [
+        "G_VAR_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.VAR.01",
+          "guard": "DataflowRules",
+          "call": "ImmutableCheck"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/SensitiveLogRules.cj",
+      "symbols": [
+        "checkSensitiveLogs"
+      ],
+      "patterns": [
+        "G_OTH_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.OTH.01",
+          "guard": "DataflowRules",
+          "call": "checkSensitiveLogs"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/TaintRules.cj",
+      "symbols": [
+        "ExternalFlowCheck"
+      ],
+      "patterns": [
+        "G_CHK_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.CHK.01",
+          "guard": "DataflowRules",
+          "call": "ExternalFlowCheck"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/TemporaryFileRules.cj",
+      "symbols": [
+        "checkTemporaryFiles"
+      ],
+      "patterns": [
+        "G_FIO_01"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.FIO.01",
+          "guard": "DataflowRules",
+          "call": "checkTemporaryFiles"
+        }
+      ]
+    },
+    {
+      "model": "lint",
+      "file": "packages/cjlint/src/PathValidationRules.cj",
+      "symbols": [
+        "checkPathValidation"
+      ],
+      "patterns": [
+        "G_CHK_03"
+      ],
+      "new": true,
+      "dispatch": [
+        {
+          "id": "G.CHK.03",
+          "guard": "DataflowRules",
+          "call": "checkPathValidation"
+        }
+      ]
+    },
+    {
+      "model": "formatter",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "symbols": [
+        "formatDirectory"
+      ],
+      "patterns": [
+        "if \\(inPlace\\) \\{ input\\.replace\\(bytes\\) \\}",
+        "entry\\.name\\.endsWith\\(\"\\.cj\"\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "formatter",
+      "file": "packages/cjfmt/src/Frontend.cj",
+      "symbols": [
+        "sameProgram",
+        "tokenKey",
+        "commentKey",
+        "collect",
+        "separateLines"
+      ],
+      "patterns": [
+        "before\\.size != after\\.size",
+        "tokenKey\\(before\\[i\\]\\) != other\\.tokenKey\\(after\\[i\\]\\)",
+        "separateLines\\(call\\.args\\)",
+        "addPosition\\(multiline, call\\.leftParenPos\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "formatter",
+      "file": "packages/cjfmt/src/Main.cj",
+      "symbols": [
+        "formatBytes"
+      ],
+      "patterns": [
+        "if \\(!syntax\\.sameProgram\\(checked\\)\\)",
+        "return \\(bom \\+ formatted\\)\\.toArray\\(\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "formatter",
+      "file": "packages/cjfmt/src/Layout.cj",
+      "symbols": [
+        "separator",
+        "formatSource",
+        "sequence"
+      ],
+      "patterns": [
+        "if \\(a == \",\"\\) \\{ return soft\\(\" \"\\) \\}",
+        "trimAsciiEnd\\(\\) \\+ options\\.lineBreak",
+        "let forcedList = syntax\\.multiline\\.contains\\(t\\.first\\)",
+        "soft\\(space, penalty: 60\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "formatter",
+      "file": "packages/cjfmt/src/Document.cj",
+      "symbols": [
+        "render",
+        "finish",
+        "renderFill",
+        "FillCollector"
+      ],
+      "patterns": [
+        "flatSize\\(doc\\.children\\[0\\], remaining\\) \\+ inlineWidth\\(suffix\\) <= remaining",
+        "costOverflow < bestOverflow",
+        "costLines <= bestLines"
+      ],
+      "new": false
+    },
+    {
+      "model": "coverage",
+      "file": "packages/cjcov/src/main.cj",
+      "symbols": [
+        "checkIncludeAndExclude",
+        "initCmdOptions"
+      ],
+      "patterns": [
+        "if \\(duplicateElements\\.size != 0\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "coverage",
+      "file": "packages/cjcov/src/util/command.cj",
+      "symbols": [
+        "getBoolOption",
+        "Command"
+      ],
+      "patterns": [
+        "branches = getBoolOption\\(argMap, \"\\-b\", \"\\-\\-branches\"\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "coverage",
+      "file": "packages/cjcov/src/core/parsecov.cj",
+      "symbols": [
+        "coverage",
+        "calculateCoverage",
+        "saturatingAdd",
+        "processGcovBranch",
+        "mergeGcovData"
+      ],
+      "patterns": [
+        "newUncovered\\.remove\\(uncovered\\)",
+        "this\\.branches\\[line\\]\\[branch\\] > 0",
+        "a > Int64\\.Max \\- b"
+      ],
+      "new": false
+    },
+    {
+      "model": "coverage",
+      "file": "packages/cjcov/src/core/genreports.cj",
+      "symbols": [
+        "setRootPageBranchData",
+        "setRootPageLineData"
+      ],
+      "patterns": [
+        "branchTotal \\+= total",
+        "lineCovered \\+= covered"
+      ],
+      "new": false
+    },
+    {
+      "model": "fold",
+      "file": "packages/cjprof/src/report.cj",
+      "symbols": [
+        "SampleReport",
+        "flat",
+        "flame"
+      ],
+      "patterns": [
+        "child\\.count \\+= stack\\.count",
+        "if \\(stack\\.names\\.size\\+1 > maxDepth\\)",
+        "count\\.children \\+= stack\\.count"
+      ],
+      "new": false
+    },
+    {
+      "model": "fold",
+      "file": "packages/cjprof/src/sample_writer.cj",
+      "symbols": [
+        "ProfileWriter",
+        "sample",
+        "write"
+      ],
+      "patterns": [
+        "counts\\[Int64\\(index\\)\\]\\+\\+",
+        "counts\\[i\\] > UInt64\\(UInt32\\.Max\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "lines",
+      "file": "packages/cjprof/src/hprof.cj",
+      "symbols": [
+        "Profile",
+        "StackFrame",
+        "parse",
+        "number"
+      ],
+      "patterns": [
+        "let line = c\\.number\\(4\\)",
+        "prev > UInt64\\.Max \\- n"
+      ],
+      "new": false
+    },
+    {
+      "model": "lines",
+      "file": "packages/cjprof/src/analysis.cj",
+      "symbols": [
+        "showThreads"
+      ],
+      "patterns": [
+        "local\\[1\\] == UInt64\\(i\\)",
+        "\\$\\{file\\}:\\$\\{frame\\.line\\}"
+      ],
+      "new": true
+    },
+    {
+      "model": "lines",
+      "file": "packages/cjprof/src/jni.cj",
+      "symbols": [
+        "javaInt",
+        "threads"
+      ],
+      "patterns": [
+        "javaInt\\(frame\\.line\\)",
+        "location\\[1\\] == UInt64\\(depth\\)",
+        "add\\(frames,fr\\)",
+        "@OverflowWrapping\\\nfunc javaInt\\(value: UInt64\\)"
+      ],
+      "new": true
+    },
+    {
+      "model": "lines",
+      "file": "packages/cjprof/java/com/cjprof/jni/model/Frame.java",
+      "symbols": [
+        "Frame"
+      ],
+      "patterns": [
+        "private int line;"
+      ],
+      "new": true
+    },
+    {
+      "model": "lines",
+      "file": "packages/cjprof/java/com/cjprof/jni/model/ThreadInfo.java",
+      "symbols": [
+        "ThreadInfo"
+      ],
+      "patterns": [
+        "private List<Frame> frames;"
+      ],
+      "new": true
+    },
+    {
+      "model": "lines",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "symbols": [
+        "splitByChar",
+        "getMapping",
+        "recoverTrace",
+        "needFilt"
+      ],
+      "patterns": [
+        "name = name\\[1\\.\\.name\\.size\\]",
+        "existName != oriName",
+        "replaceNumberPatten\\.replace\\(strLine, \"\\)\"\\)",
+        "let isCR = separator == b'\\\\n' && bytesBuf\\[pos\\] == b'\\\\r'",
+        "if \\(!symbolMap\\.contains\\(name\\)\\)"
+      ],
+      "new": false
+    },
+    {
+      "model": "formatter",
+      "file": "packages/cjfmt/src/Options.cj",
+      "symbols": [
+        "Options",
+        "readOptions"
+      ],
+      "patterns": [
+        "linelimitLength",
+        "n > 120"
+      ],
+      "new": false
+    }
+  ],
+  "baseline_revision": "98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee"
+}

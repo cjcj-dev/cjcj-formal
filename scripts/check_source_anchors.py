@@ -160,6 +160,11 @@ def extract_entries(data, default_scope: str) -> list[dict]:
 def symbol_present(text: str, symbol: str) -> bool:
     if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol):
         return re.search(r"\b" + re.escape(symbol) + r"\b", text) is not None
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+", symbol):
+        return all(
+            re.search(r"\b" + re.escape(part) + r"\b", text) is not None
+            for part in symbol.split(".")
+        )
     return symbol in text
 
 
@@ -268,7 +273,16 @@ def main() -> int:
                 file_cache[target] = text
 
             missing_syms = [s for s in entry["symbols"] if not symbol_present(text, s)]
-            missing_pats = [p for p in entry["patterns"] if re.search(p, text) is None]
+
+            def pattern_present(pat: str, src: str) -> bool:
+                if pat in src:
+                    return True
+                try:
+                    return re.search(pat, src) is not None
+                except re.error:
+                    return False
+
+            missing_pats = [p for p in entry["patterns"] if not pattern_present(p, text)]
             if missing_syms or missing_pats:
                 parts = []
                 if missing_syms:

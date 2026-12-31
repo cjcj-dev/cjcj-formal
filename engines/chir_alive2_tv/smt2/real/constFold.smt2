@@ -1,0 +1,21 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0 () (_ BitVec 64))
+(assert
+ true)
+(assert
+ (let (($x456 (and (distinct true true) true)))
+(let ((?x11 (bvmul (_ bv7 64) arg0)))
+(let ((?x118 ((_ extract 63 63) ?x11)))
+(let ((?x33 (concat ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x118 ?x11)))
+(let ((?x49 ((_ extract 63 63) arg0)))
+(let ((?x29 (concat ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 ?x49 arg0)))
+(let (($x39 (= (bvmul (_ bv7 128) ?x29) ?x33)))
+(let ((?x95 (ite $x39 ?x11 (_ bv0 64))))
+(let (($x114 (not $x39)))
+(let (($x148 (not $x114)))
+(let (($x61 (or false (and (distinct $x114 $x114) true) (and $x148 $x148 (and (distinct ?x95 ?x95) true)))))
+(let (($x41 (not true)))
+(let (($x51 (or $x41 $x41)))
+(or $x51 false $x61 $x456 false)))))))))))))))
+(check-sat)

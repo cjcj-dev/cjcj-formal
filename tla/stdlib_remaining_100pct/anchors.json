@@ -1,0 +1,1374 @@
+{
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "symbols": [
+        "Path",
+        "normalize",
+        "normalizePart",
+        "processDotDot"
+      ],
+      "patterns": [
+        "prev\\ \\+\\ 3\\ ==\\ newIdx"
+      ],
+      "new": false,
+      "sha256": "2caa70607ab00396eda9b0122a9c683ae8d5704f5abb64e199a27295b30bfd70"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "symbols": [
+        "getRootLen",
+        "isSlash"
+      ],
+      "patterns": [
+        "path\\.size\\ >\\ 0\\ \\&\\&\\ isSlash\\(path\\[0\\]\\)"
+      ],
+      "new": false,
+      "sha256": "eff50323690baf3b89c697f8fbd9afc7bf9c4a7274deda1242b580de3b259d05"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/common.cj",
+      "symbols": [
+        "stripResolutionSuffixes",
+        "copy",
+        "exists",
+        "removeIfExists"
+      ],
+      "patterns": [
+        "raw\\.removeSuffix\\(\"/\\.\"\\)"
+      ],
+      "new": true,
+      "sha256": "ec313cc2c6740e99961e4af299049bd61aa4f1719551238620b8183ce17b241e"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/directory.cj",
+      "symbols": [
+        "Directory",
+        "create",
+        "copy"
+      ],
+      "patterns": [
+        "destFullPath\\.removePrefix\\(srcFullPath\\)\\.startsWith\\(SLASH_STRING\\)"
+      ],
+      "new": true,
+      "sha256": "4b57c3599ae973a828eb6d1a57b81dc2dccf34e05649b5d7778789ff5a70585c"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/file.cj",
+      "symbols": [
+        "File",
+        "close",
+        "isClosed",
+        "canRead",
+        "canWrite"
+      ],
+      "patterns": [
+        "fileHandle\\ =\\ InvalidHandle"
+      ],
+      "new": false,
+      "sha256": "1de0c60d2952c560af227715c7654b5a1426780e0f11d2e4f4e39b184230d7c1"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/hardlink.cj",
+      "symbols": [
+        "HardLink",
+        "create"
+      ],
+      "patterns": [
+        "CJ_FS_Link\\(cPath1\\.value,\\ cPath2\\.value\\)"
+      ],
+      "new": true,
+      "sha256": "a9f6eaf6d01929505566e015f1925fc8973a2db0b7f081b1dd7f18233bc86d56"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/symboliclink.cj",
+      "symbols": [
+        "SymbolicLink",
+        "create",
+        "readFrom"
+      ],
+      "patterns": [
+        "CJ_FS_SymLink\\(cPath1\\.value,\\ cPath2\\.value\\)"
+      ],
+      "new": false,
+      "sha256": "5d8281808d94b9fac69cc48fde6d1c80d437e6b938cb79fb94cb2650dd7acedf"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/native.cj",
+      "symbols": [
+        "CJ_FS_Link",
+        "CJ_FS_SymLink",
+        "CJ_FS_Exists",
+        "CJ_FS_CloseFile"
+      ],
+      "patterns": [
+        "linkPath:\\ CString,\\ originPath:\\ CString"
+      ],
+      "new": true,
+      "sha256": "c3b6e05a35b11f901796929fbb4451acae4b8d401d92a249cbdae424d747606a"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/fs/fs_exception.cj",
+      "symbols": [
+        "FSException",
+        "getClassName"
+      ],
+      "patterns": [
+        "return\\ \"FSException\""
+      ],
+      "new": true,
+      "sha256": "1b64b29bdd0b77586675846e0fc0673cdc671acf07bd876429e66da3e23cec73"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/posix/file_dir.cj",
+      "symbols": [
+        "checkPath",
+        "withCheckedCStringPath",
+        "withCStringPathOrFalse"
+      ],
+      "patterns": [
+        "if\\ \\(path\\.contains\\(NULL_BYTE\\)\\)"
+      ],
+      "new": true,
+      "sha256": "94c987b9a6f1879a6768865a55461f2fffb5ffb48fb06895465e44055cd24e78"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/posix/os_sys.cj",
+      "symbols": [
+        "access",
+        "faccessat"
+      ],
+      "patterns": [
+        "checkPath\\(path\\)"
+      ],
+      "new": true,
+      "sha256": "9503931aa7de15aaad3b6bc0f53305993eab8ba7098d56b2c298f1c2af6a3519"
+    },
+    {
+      "model": "paths",
+      "file": "stdlib/libs/std/posix/native.cj",
+      "symbols": [
+        "access",
+        "faccessat",
+        "CJ_OS_Getpid"
+      ],
+      "patterns": [
+        "func\\ CJ_OS_Getpid\\(\\)"
+      ],
+      "new": true,
+      "sha256": "3bdcb8862e871800f62935d665a81cc6d48c0026dee257f105b0d8fa819714e1"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/resource.cj",
+      "symbols": [
+        "Resource",
+        "isClosed",
+        "close"
+      ],
+      "patterns": [
+        "func\\ close\\(\\):\\ Unit"
+      ],
+      "new": true,
+      "sha256": "dc26dcca839b9bf0751675da43be61c5158c70fd32748c600e7dd991f3eaf3cd"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/box.cj",
+      "symbols": [
+        "Box",
+        "value"
+      ],
+      "patterns": [
+        "public\\ var\\ value:\\ T"
+      ],
+      "new": true,
+      "sha256": "ecce480f0c7b79207e6ec1a8381e7b9cf62cf7a7a03b08c7ac6c44075ff2d437"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/c_pointer_resource.cj",
+      "symbols": [
+        "CPointerResource",
+        "asResource",
+        "close",
+        "isClosed"
+      ],
+      "patterns": [
+        "isFree\\.value\\ =\\ true"
+      ],
+      "new": true,
+      "sha256": "e9371b6cc46a26dfaf0e6daffeebb4c100c345b261cc4943c8c275c47e06c80c"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/c_string_resource.cj",
+      "symbols": [
+        "CStringResource",
+        "asResource",
+        "close",
+        "subCString"
+      ],
+      "patterns": [
+        "var\\ actualLen\\ =\\ len\\ \\-\\ beginIndex"
+      ],
+      "new": true,
+      "sha256": "95637b1ad2d87f7ca6d63a37c605d4bc704b99e516ee6db3760838c4a9f7cba0"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/array.cj",
+      "symbols": [
+        "slice",
+        "get"
+      ],
+      "patterns": [
+        "len\\ >\\ this\\.len\\ \\-\\ start"
+      ],
+      "new": true,
+      "sha256": "8ad90693d79f963a13bf262b7813c28da19d26dcb3e8373f448f0361769c9c15"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/array_common.cj",
+      "symbols": [
+        "acquireArrayRawData",
+        "releaseArrayRawData"
+      ],
+      "patterns": [
+        "handle\\.pointer\\ \\-\\ handle\\.array\\.start"
+      ],
+      "new": true,
+      "sha256": "a0e664af3dc3091fb3c6da3ba343dd44391a3fc1a0f95e5248f839cc3329df2d"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/core/array_intrinsic.cj",
+      "symbols": [
+        "acquireRawData",
+        "releaseRawData"
+      ],
+      "patterns": [
+        "func\\ releaseRawData<T>"
+      ],
+      "new": true,
+      "sha256": "cf625e18fd5cadbad71e9367e61c96d86df2a39f653bab6e0920ebf7643da1eb"
+    },
+    {
+      "model": "resources",
+      "file": "stdlib/libs/std/env/native.cj",
+      "symbols": [
+        "memcpy_s",
+        "CJ_OS_GetCurrentPid"
+      ],
+      "patterns": [
+        "count\\ >\\ destMax"
+      ],
+      "new": true,
+      "sha256": "c14a804c1ad6d30c107137073d256b65ef1aeed13f1eccdfa1c9e1618825a526"
+    },
+    {
+      "model": "binary_random",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "symbols": [
+        "readEndian",
+        "writeEndian",
+        "swapBytes"
+      ],
+      "patterns": [
+        "width\\ \\-\\ 1\\ \\-\\ i"
+      ],
+      "new": false,
+      "sha256": "aabdc0bd731a83ec5989a927b9d6e804301d4db66f98199644b1e36d69f9f07a"
+    },
+    {
+      "model": "binary_random",
+      "file": "stdlib/libs/std/random/random.cj",
+      "symbols": [
+        "Random",
+        "nextBits",
+        "nextUInt8",
+        "nextInt64"
+      ],
+      "patterns": [
+        "UInt8\\.Max\\ \\-\\ \\(UInt8\\.Max\\ %\\ upper\\ \\+\\ 1\\)\\ %\\ upper"
+      ],
+      "new": false,
+      "sha256": "e0c5b9020d8c56af82e34b68ce56d7e1252a3f53ea0c788cf05b878b234b2d7a"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/address_family.cj",
+      "symbols": [
+        "AddressFamily",
+        "INET",
+        "INET6",
+        "UNIX"
+      ],
+      "patterns": [
+        "AddressFamily\\(\"INET6\",\\ 10\\)"
+      ],
+      "new": true,
+      "sha256": "e1374357c0f8af9b1ca432ab9e4d480d3432dcd2ada36cd087c1313d3e597a3c"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/ip_address_ffi.cj",
+      "symbols": [
+        "SockAddrIn",
+        "SockAddrIn6",
+        "sa_family_t",
+        "in_port_t"
+      ],
+      "patterns": [
+        "var\\ scope_id:\\ UInt32"
+      ],
+      "new": true,
+      "sha256": "bf097fc8dca688f2bbb602591a3c6c806b2e975b21f178013d5ee675c1abd0c9"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/ip_socket_address.cj",
+      "symbols": [
+        "IPSocketAddress",
+        "innerParse",
+        "tryParse",
+        "getAddressBytes"
+      ],
+      "patterns": [
+        "this\\.port\\.writeBigEndian\\(buf\\[2\\.\\.\\]\\)"
+      ],
+      "new": true,
+      "sha256": "6c0effd3336d2d7f2199abc3cf5242d990ab9135a5e7b2bd5974c9e63e9e4a6f"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/ipv4_address.cj",
+      "symbols": [
+        "IPv4Address",
+        "toIPv6Mapped",
+        "writeBigEndian",
+        "isPrivate"
+      ],
+      "patterns": [
+        "_octets\\[0\\]\\ ==\\ 172"
+      ],
+      "new": false,
+      "sha256": "9e40ba1edf19434f5297b9298d5bac8bff93236030551b646219a9726a88bba8"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/ipv6_address.cj",
+      "symbols": [
+        "IPv6Address",
+        "segments",
+        "toIPv4Mapped",
+        "isLinkLocal",
+        "scopeId"
+      ],
+      "patterns": [
+        "this\\._scopeId\\ ==\\ other\\._scopeId"
+      ],
+      "new": false,
+      "sha256": "4930ae24da655590cbd9fea0f3940a4b5bcd9b67117833720f78950c744cba93"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/socket_address.cj",
+      "symbols": [
+        "SocketAddress",
+        "getAddressBytes"
+      ],
+      "patterns": [
+        "case\\ \\(lip:\\ IPSocketAddress,\\ rip:\\ IPSocketAddress\\)"
+      ],
+      "new": true,
+      "sha256": "e01af5e363888fab7ca34cc431e0c19f5ec9f79995ec8a57cca9f2b6a38b4d04"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+      "symbols": [
+        "SockAddr",
+        "setPort",
+        "getPort",
+        "setIpv4",
+        "setIpv6",
+        "setUnix",
+        "toSocketAddress"
+      ],
+      "patterns": [
+        "if\\ \\(scopeId\\ ==\\ 0\\)\\ \\{\\ None\\ \\}\\ else\\ \\{\\ Some\\(scopeId\\)\\ \\}"
+      ],
+      "new": true,
+      "sha256": "022c7b8be9cd6070bc147e5ce48331040f52dd6246c423bf5026b5d21a072774"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/unix_socket_address.cj",
+      "symbols": [
+        "UnixSocketAddress",
+        "findLastNoneZeroIdx",
+        "hashCode"
+      ],
+      "patterns": [
+        "return\\ _path\\ ==\\ other\\._path"
+      ],
+      "new": true,
+      "sha256": "2b995faee5ef96e377e0b180ebbd18631983084a4932246a2cc7c0c8f37836cc"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/core/hashable.cj",
+      "symbols": [
+        "DefaultHasher",
+        "write",
+        "hashCombine",
+        "finish"
+      ],
+      "patterns": [
+        "return\\ seed\\ \\^\\ \\(hashV\\ \\+\\ a\\ \\+\\ \\(seed\\ <<\\ 6\\)\\ \\+\\ \\(seed\\ >>\\ 2\\)\\)"
+      ],
+      "new": true,
+      "sha256": "d14b6c5f16aacca2f940acc2943bc72f224a990b00dd2bd36ba34cf75d32ecdd"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/dns.cj",
+      "symbols": [
+        "isDomainValid",
+        "isHexNumber",
+        "sortIPAddr"
+      ],
+      "patterns": [
+        "numberPartCnt\\ ==\\ domainList\\.size"
+      ],
+      "new": true,
+      "sha256": "affa3d88dfea5550350b97601c91c71a2b11a21c500e12fce0d1aa43ec139ee4"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/result.cj",
+      "symbols": [
+        "Result",
+        "isErr",
+        "unwrap",
+        "toOption"
+      ],
+      "patterns": [
+        "case\\ Err\\(_\\)\\ =>\\ None"
+      ],
+      "new": true,
+      "sha256": "23557523cc5a4e0b083d782132f8b8307c5d93d13e4bd7c53b1e5ed31099a368"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/net/rune_ext.cj",
+      "symbols": [
+        "toDigit"
+      ],
+      "patterns": [
+        "saturatingAdd\\(10\\)"
+      ],
+      "new": true,
+      "sha256": "9758afe5f921ec53261eb412d52017724d85a286fdb7c64e8484024056616a8b"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/core/option.cj",
+      "symbols": [
+        "Option",
+        "isSome",
+        "isNone",
+        "getOrThrow"
+      ],
+      "patterns": [
+        "case\\ None\\ =>\\ throw\\ NoneValueException\\(\\)"
+      ],
+      "new": true,
+      "sha256": "5fbe52ad719c685d44bd4593a7a358c4f26468a8b120b3afc00303cd26e8f1f2"
+    },
+    {
+      "model": "addresses",
+      "file": "stdlib/libs/std/core/none_value_exception.cj",
+      "symbols": [
+        "NoneValueException",
+        "getClassName"
+      ],
+      "patterns": [
+        "return\\ \"NoneValueException\""
+      ],
+      "new": true,
+      "sha256": "e93aeea837f95a6a130435b04bec06bdb86c3f22fed85edcc1eb60502eb06c7a"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_api.cj",
+      "symbols": [
+        "StreamingSocket",
+        "DatagramSocket",
+        "ServerSocket",
+        "accept",
+        "sendTo"
+      ],
+      "patterns": [
+        "func\\ receiveFrom\\(buffer:\\ Array<Byte>\\)"
+      ],
+      "new": true,
+      "sha256": "c845ca21d5c4b2494d8177f7890d0fce3a4da3dc74dc106a58eed5f0f315eeaf"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_state.cj",
+      "symbols": [
+        "SocketState",
+        "ensureBindInvoked",
+        "ensureConnected",
+        "ensureNotClosed"
+      ],
+      "patterns": [
+        "0x1FF_FFFFu32"
+      ],
+      "new": false,
+      "sha256": "0274e9720c88b5ee115369b430f91492d724c497b3b5b5ba68610ab4ff4808c4"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_holder.cj",
+      "symbols": [
+        "SocketHolder",
+        "startReading",
+        "startWriting",
+        "leaveWithDelta",
+        "tryClose"
+      ],
+      "patterns": [
+        "new\\.useCounter\\+\\+"
+      ],
+      "new": false,
+      "sha256": "7f8d73a666f74379edb6e7bfd8c3654d0f6d84cf777385e4b1b5b063020a4e59"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "symbols": [
+        "SocketCommon",
+        "connectImpl",
+        "disconnect",
+        "bind",
+        "accept"
+      ],
+      "patterns": [
+        "state\\.ensureBindInvoked\\(\\)"
+      ],
+      "new": false,
+      "sha256": "4fc703988a9704327e970d7908c6c35a47af78dd0a5c7f17ba95151b8a37969e"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_exception.cj",
+      "symbols": [
+        "SocketException",
+        "notYetBoundNeedBind",
+        "alreadyConnected",
+        "throwClosedException"
+      ],
+      "patterns": [
+        "Socket\\ is\\ not\\ bound\\."
+      ],
+      "new": true,
+      "sha256": "54b74adafd7f820258cdd6fe6182e83eede2c5da61ede673235920e387bf5835"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/tcp.cj",
+      "symbols": [
+        "TcpSocket",
+        "connect",
+        "read",
+        "write",
+        "close"
+      ],
+      "patterns": [
+        "impl\\.connect\\("
+      ],
+      "new": false,
+      "sha256": "0cc0c4df0b12e434f865ec8432cb8f2adb83293d65342cf21700d2134c4ea7b3"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/tcp_server.cj",
+      "symbols": [
+        "TcpServerSocket",
+        "bind",
+        "accept",
+        "close"
+      ],
+      "patterns": [
+        "impl\\.accept\\("
+      ],
+      "new": false,
+      "sha256": "f21c95e1b6a4545a49402e0fece8a0d873677ce53edbe9e74dd25e4e310db17f"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/udp.cj",
+      "symbols": [
+        "UdpSocket",
+        "connect",
+        "disconnect",
+        "send",
+        "receive",
+        "MAX_PAYLOAD_INET",
+        "MAX_PAYLOAD_INET6"
+      ],
+      "patterns": [
+        "impl\\.disconnect\\(\\)"
+      ],
+      "new": true,
+      "sha256": "cd23b6f2c5d970d24d34e128b304dfb52739dc91392a8e52df96434951b3cd92"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/unix.cj",
+      "symbols": [
+        "UnixSocket",
+        "UnixServerSocket",
+        "connect",
+        "accept",
+        "checkUnixSocketAddress"
+      ],
+      "patterns": [
+        "impl\\.connect\\("
+      ],
+      "new": true,
+      "sha256": "d35aa47f24577ee5bf954dd758176a6e8958cc533fc2cbcabc6d71cf882bb2cf"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/unix_datagram.cj",
+      "symbols": [
+        "UnixDatagramSocket",
+        "bind",
+        "connect",
+        "disconnect",
+        "send"
+      ],
+      "patterns": [
+        "checkDatagramSingleSendSize\\(payload\\.size,\\ Int64\\(SOCK_WRITE_BUFFER_SIZE\\)\\)"
+      ],
+      "new": true,
+      "sha256": "2e5a336422039432e945c79bd572dd30d64eaa8b98ab519f25e5a214b7b49af4"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_ffi.cj",
+      "symbols": [
+        "checkDatagramSingleSendSize",
+        "SOCK_WRITE_BUFFER_SIZE",
+        "IPPROTO_TCP",
+        "IPPROTO_UDP"
+      ],
+      "patterns": [
+        "payloadSize\\ >\\ maxDatagramSize"
+      ],
+      "new": true,
+      "sha256": "328d4aaecfc37f09b54bcd1cea14730dec27d3c05a537c848e9f3001d2c1a40a"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative.cj",
+      "symbols": [
+        "socketChunkSize",
+        "boundedSocketSize"
+      ],
+      "patterns": [
+        "boundedSocketSize\\(size,\\ Int64\\(SOCK_WRITE_BUFFER_SIZE\\)\\)"
+      ],
+      "new": false,
+      "sha256": "e9e62e45ad2df724c473d6322d96832433f37a66974daafc09aff8b2ea1026fa"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_raw_cjnative.cj",
+      "symbols": [
+        "RawSocket",
+        "RawSocketImpl",
+        "sendLoop"
+      ],
+      "patterns": [
+        "bytesWritten\\ \\+=\\ Int64\\(writeResult\\)"
+      ],
+      "new": true,
+      "sha256": "02145946c1f49689d64834d5413bf032e6e8d2d7bf538be3986996285b3a03ad"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_buffer.cj",
+      "symbols": [
+        "SocketBuffers",
+        "copyIn",
+        "write"
+      ],
+      "patterns": [
+        "bufLen,\\ copyLen\\)"
+      ],
+      "new": true,
+      "sha256": "60c614ac8daff1d3dbe64885c67430610beb4d73562b556ea9ebde4f54f9ca98"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_raw_enum.cj",
+      "symbols": [
+        "SocketDomain",
+        "ProtocolType",
+        "OptionName",
+        "getTimeout"
+      ],
+      "patterns": [
+        "SocketDomain\\(AF_INET6\\)"
+      ],
+      "new": true,
+      "sha256": "d94b012ed1890cbfb5bf726d51a66097cfc804d87a4b1ba946f5bcdc96a7604e"
+    },
+    {
+      "model": "sockets",
+      "file": "stdlib/libs/std/net/socket_options.cj",
+      "symbols": [
+        "SocketOptions",
+        "SO_KEEPALIVE",
+        "SO_SNDBUF",
+        "SO_RCVBUF"
+      ],
+      "patterns": [
+        "SO_SNDBUF:\\ Int32\\ =\\ SOCK_SNDBUF"
+      ],
+      "new": true,
+      "sha256": "edf40a96640376f1809f808efe3b82eb161a8b1b6c5755135291ccb6c1e92830"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/net/mutex.cj",
+      "symbols": [
+        "NonReentrantReadLock",
+        "NonReentrantWriteLock",
+        "decrementAndGet"
+      ],
+      "patterns": [
+        "useCounter\\.compareAndSwap\\(current,\\ WRITER_MARK\\)"
+      ],
+      "new": true,
+      "sha256": "5581425ca2833d594d0b8b8fb2316ff541f47789f6a4d7399c1fa57fd11d733e"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/core/atomic.cj",
+      "symbols": [
+        "AtomicInt64",
+        "compareAndSwap",
+        "fetchAdd"
+      ],
+      "patterns": [
+        "MemoryOrder\\.SeqCst"
+      ],
+      "new": true,
+      "sha256": "0eb592633f35680b601d2837ae27ec15d8e0ac3c42d68da8f41be53e886d7228"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/core/reference_sync.cj",
+      "symbols": [
+        "ReferenceMutex",
+        "ReferenceMonitor",
+        "mutexCheckStatus",
+        "monitorWait"
+      ],
+      "patterns": [
+        "mutexCheckStatus\\(this\\)"
+      ],
+      "new": true,
+      "sha256": "d86a8186d7cd37868a3ee5e78ef631fa383e2bf15b725867917e1bad1fc328a0"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "symbols": [
+        "AtomicInt64",
+        "AtomicUInt64",
+        "compareAndSwap",
+        "fetchAdd",
+        "fetchSub"
+      ],
+      "patterns": [
+        "old,\\ new,\\ atomicSeqCst,\\ atomicSeqCst"
+      ],
+      "new": false,
+      "sha256": "61bba47e0d8ac419ff124b07f190cbf936ac033da40a2ff4e8727c3f22cba10f"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/sync/mutex_cjnative.cj",
+      "symbols": [
+        "Mutex",
+        "checkMutexOwned",
+        "lock",
+        "tryLock",
+        "unlock",
+        "syncTimeoutNanos"
+      ],
+      "patterns": [
+        "!mutexCheckStatus\\(carrier\\)"
+      ],
+      "new": false,
+      "sha256": "acec1750695f08c80e32dec9e6a37e419835453d85efdfc1062c7af83105a7eb"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/sync/reentrant_mutex.cj",
+      "symbols": [
+        "ReentrantMutex",
+        "lock",
+        "tryLock",
+        "unlock"
+      ],
+      "patterns": [
+        "checkMutexOwned\\(carrier\\)"
+      ],
+      "new": false,
+      "sha256": "c667c7d740f775a429c230133725219feedf0ad3438bc7da99a781e758cec33b"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/sync/monitor.cj",
+      "symbols": [
+        "Monitor",
+        "wait",
+        "notify",
+        "notifyAll"
+      ],
+      "patterns": [
+        "checkMutexStatus\\(\\)"
+      ],
+      "new": false,
+      "sha256": "84f06774cd24e92369cf791360601d81b9ac2f0b7aec17a04edbe4571cee701b"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/sync/read_write_lock.cj",
+      "symbols": [
+        "ReadWriteLock",
+        "ReadWriteLockCondition",
+        "wait"
+      ],
+      "patterns": [
+        "lock\\.writeLock\\(writeCount:\\ writeCount\\)"
+      ],
+      "new": false,
+      "sha256": "e3577b48fab4c034a4eee4f1e26fec8257b0be987a5192f57f210a4a232bc8f5"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+      "symbols": [
+        "ReadWriteLockImpl",
+        "tryReadLock",
+        "tryWriteLock",
+        "incWriteCount",
+        "incShareCount"
+      ],
+      "patterns": [
+        "MAX_WRITE_COUNT\\ \\-\\ currWriteCount"
+      ],
+      "new": false,
+      "sha256": "ddf3ed4de974fab3958d13245cac8165f3e84ad34273abac72941b754d3bebba"
+    },
+    {
+      "model": "locks",
+      "file": "stdlib/libs/std/core/thread_local.cj",
+      "symbols": [
+        "ThreadLocal",
+        "get",
+        "set",
+        "getThreadLocalMap"
+      ],
+      "patterns": [
+        "let\\ thread\\ =\\ Thread\\.currentThread"
+      ],
+      "new": true,
+      "sha256": "38aaec33656094286876d95e77bc84bf03ed0861dc9d65634d4fb4359b5dfbaa"
+    },
+    {
+      "model": "counters",
+      "file": "stdlib/libs/std/sync/barrier.cj",
+      "symbols": [
+        "Barrier",
+        "wait"
+      ],
+      "patterns": [
+        "syncCounter\\.dec\\(\\)"
+      ],
+      "new": false,
+      "sha256": "e4cca0a8b59eae8316dab5551286754893429e1644c76388971d8bba104e1008"
+    },
+    {
+      "model": "counters",
+      "file": "stdlib/libs/std/sync/sync_counter.cj",
+      "symbols": [
+        "SyncCounter",
+        "dec",
+        "waitUntilZero"
+      ],
+      "patterns": [
+        "countValue\\.compareAndSwap\\(cur,\\ cur\\ \\-\\ 1\\)"
+      ],
+      "new": false,
+      "sha256": "376fecf0ffb730d632c556f1a2f777e4f2c556ece8b73ceccdf7b8fe15399893"
+    },
+    {
+      "model": "counters",
+      "file": "stdlib/libs/std/sync/sync_list.cj",
+      "symbols": [
+        "NotifyOnce",
+        "SyncList",
+        "waitIf",
+        "notifyAll"
+      ],
+      "patterns": [
+        "!notified\\ \\&\\&\\ !abandoned"
+      ],
+      "new": false,
+      "sha256": "3c9c8200540bc6c3d3375cbf3d32aac27a9cddf3e0e9a7745b3361ac6192fa15"
+    },
+    {
+      "model": "counters",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "symbols": [
+        "Semaphore",
+        "acquire",
+        "tryAcquire",
+        "release"
+      ],
+      "patterns": [
+        "amount\\ >\\ initValue\\ \\-\\ oldValue"
+      ],
+      "new": false,
+      "sha256": "039bb5622127987464955c1de4604220392dab02bab0a303c1e6a10e0ce0073f"
+    },
+    {
+      "model": "counters",
+      "file": "stdlib/libs/std/sync/timer.cj",
+      "symbols": [
+        "Timer",
+        "repeatTimes",
+        "tickTimes",
+        "cancel",
+        "execute",
+        "saturatingDeadline"
+      ],
+      "patterns": [
+        "if\\ \\(cnt\\.value\\ >=\\ count\\)"
+      ],
+      "new": false,
+      "sha256": "53e6f4158527db628893a6c4508b30b44a22e39086875121bd3857ddb8585063"
+    },
+    {
+      "model": "queues",
+      "file": "stdlib/libs/std/collection/concurrent/array_blocking_queue.cj",
+      "symbols": [
+        "ArrayBlockingQueue",
+        "tryAdd",
+        "peek",
+        "tryClaimRemove",
+        "releaseRemovedSlot",
+        "stateCas",
+        "matchState"
+      ],
+      "patterns": [
+        "let\\ next\\ =\\ \\(cur\\ \\&\\ clearMask\\)\\ \\|\\ setBits"
+      ],
+      "new": true,
+      "sha256": "16ce2c1d7a0e62a242f19e168538116f52ea6d75847f8f0a69ab1055415f9a50"
+    },
+    {
+      "model": "queues",
+      "file": "stdlib/libs/std/collection/concurrent/blocking_queue.cj",
+      "symbols": [
+        "BlockingQueue",
+        "LinkedBlockingQueue",
+        "tryAdd",
+        "tryRemove",
+        "enqueueUnsafe",
+        "dequeueUnsafe"
+      ],
+      "patterns": [
+        "type\\ BlockingQueue<E>\\ =\\ LinkedBlockingQueue<E>"
+      ],
+      "new": false,
+      "sha256": "c66ec2bbaa85164df8edc710f76ffe2b60fdd06af32285dd3f6a81b7129e0321"
+    },
+    {
+      "model": "queues",
+      "file": "stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj",
+      "symbols": [
+        "ConcurrentMap",
+        "addIfAbsent",
+        "remove"
+      ],
+      "patterns": [
+        "func\\ addIfAbsent\\(key:\\ K,\\ value:\\ V\\)"
+      ],
+      "new": true,
+      "sha256": "90a1518692b7352b004744813fb268ff78a9b73c215ceb8d576f26a19c0d523b"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/core/duration.cj",
+      "symbols": [
+        "Duration",
+        "checkSub",
+        "isSumOverflow",
+        "toHours"
+      ],
+      "patterns": [
+        "nsDiff\\ \\+=\\ NS_PER_SEC"
+      ],
+      "new": false,
+      "sha256": "250166bda8d699925bb42c02370911d5bac94adcd76dd8214a29b91bd3b9b6c4"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/constants.cj",
+      "symbols": [
+        "MAX_YEAR",
+        "SECS_OF_UNIX_TO_AD1",
+        "DAYS_PER_WEEK",
+        "MONTHS_PER_YEAR"
+      ],
+      "patterns": [
+        "1969\\ \\*\\ 365\\ \\+\\ 1969\\ /\\ 4"
+      ],
+      "new": false,
+      "sha256": "3c8dc9429597ead3ca4fce2a0dbb61ccd5df30553b4e9d46eded043d7a054aeb"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/date_time.cj",
+      "symbols": [
+        "DateTime",
+        "ofEpoch",
+        "toUnixTimeStamp",
+        "checkResultYear"
+      ],
+      "patterns": [
+        "second\\ \\+\\ SECS_OF_UNIX_TO_AD1"
+      ],
+      "new": false,
+      "sha256": "c1bbe440503ff6d46bd7bb9f42bf6bd379b1caa4a78ec5c0321e0dc9e5a78d03"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/i_enums.cj",
+      "symbols": [
+        "Month",
+        "DayOfWeek",
+        "toInteger",
+        "of"
+      ],
+      "patterns": [
+        "n\\ %\\ MONTHS_PER_YEAR"
+      ],
+      "new": true,
+      "sha256": "17ad37b0f356aa7417cf6b36b6724e23c090b2164a26b421ca51de2d887c5b7a"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/mono_time.cj",
+      "symbols": [
+        "MonoTime",
+        "now"
+      ],
+      "patterns": [
+        "r\\ >\\ Duration\\.Max\\ \\-\\ d"
+      ],
+      "new": false,
+      "sha256": "055619207ad2cd2f42053438cb40ae3cd9bc0594ff592048e3a79984f7933789"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/timezone.cj",
+      "symbols": [
+        "TimeZone",
+        "binarySearch",
+        "lookup",
+        "offsetAt"
+      ],
+      "patterns": [
+        "while\\ \\(high\\ \\-\\ low\\ >\\ 1\\)"
+      ],
+      "new": false,
+      "sha256": "3bc88d10f7e8cd07e8244a899cd12f0c937b26d8749afdff4bfd4c83c335a7db"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/timezone_platform.cj",
+      "symbols": [
+        "initLocalDefault",
+        "CJ_TIME_GetLocalTimeOffset"
+      ],
+      "patterns": [
+        "let\\ minute\\ =\\ duration\\.abs\\(\\)\\.toMinutes\\(\\)\\ %\\ 60"
+      ],
+      "new": true,
+      "sha256": "a22b3a4e629670fa8e1150c776c5cd18aca9535dc9a65c96b2aefd5b7b67bab5"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/time/utils_cjnative.cj",
+      "symbols": [
+        "systemNow",
+        "monoNow"
+      ],
+      "patterns": [
+        "if\\ \\(nc\\.nanosec\\ <\\ 0\\)"
+      ],
+      "new": true,
+      "sha256": "4ba86f4ac1aba489c366f373d4d275fcbc600dced92caeea846fbb095eeff628"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/core/sleep.cj",
+      "symbols": [
+        "sleep",
+        "intrinsicSleep"
+      ],
+      "patterns": [
+        "dur\\ >\\ MAX_TIMEOUT_DURATION"
+      ],
+      "new": true,
+      "sha256": "6ac7cbffb6cc2552ffe5d3569b9f67b25319053edc63d5bf499c23dc4282eb0b"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/core/future.cj",
+      "symbols": [
+        "Future",
+        "get",
+        "tryGet",
+        "futureIsComplete"
+      ],
+      "patterns": [
+        "if\\ \\(!isCompleteAfterWait\\)"
+      ],
+      "new": true,
+      "sha256": "6526934e95b4178fb2d8a1c30a020f677fa12d9f8427af09e1498953f74b7e5f"
+    },
+    {
+      "model": "clocks",
+      "file": "stdlib/libs/std/core/timeout_exception.cj",
+      "symbols": [
+        "TimeoutException",
+        "getClassName"
+      ],
+      "patterns": [
+        "return\\ \"TimeoutException\""
+      ],
+      "new": true,
+      "sha256": "88cb4eec88cf9520e945989025f659450a2a7fe28b0833ba632f3d24f4b4aeb5"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/env/env.cj",
+      "symbols": [
+        "getProcessId",
+        "isValidEnvKey",
+        "setVariable",
+        "removeVariable",
+        "tempDirectory",
+        "exit"
+      ],
+      "patterns": [
+        "!key\\.isEmpty\\(\\)\\ \\&\\&\\ !key\\.contains\\(\"=\"\\)"
+      ],
+      "new": true,
+      "sha256": "dad3b1c05cfe8485877cfe6065e8c65f96a9856da98e81fc5338c364b6883fa7"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/env/env_wasm.cj",
+      "symbols": [
+        "getTempDirectory",
+        "nativeGetEnv",
+        "nativeSetEnv"
+      ],
+      "patterns": [
+        "CJ_ENV_GetEnv\\(name,\\ inout\\ value\\)"
+      ],
+      "new": true,
+      "sha256": "3c872cd9c44c7594e51526b3aaa754f4888a67e407fb716ac565408d4074a0b5"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/env/env_exception.cj",
+      "symbols": [
+        "EnvException",
+        "getClassName"
+      ],
+      "patterns": [
+        "return\\ \"EnvException\""
+      ],
+      "new": true,
+      "sha256": "0af7a1c94b3ced4bd944a925aa61f07b7f8f86e79747139bea32b218ee62fa60"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/env/console_reader.cj",
+      "symbols": [
+        "ConsoleReader",
+        "withoutLineEnding"
+      ],
+      "patterns": [
+        "line\\.size\\ ==\\ endingSize"
+      ],
+      "new": true,
+      "sha256": "28fdfe8deb8f775993bccf07baf6ddb7eacb9292e9cff539bbb6aedba64bb263"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/env/console_writer.cj",
+      "symbols": [
+        "ConsoleWriter",
+        "envCalcNumLen",
+        "envWriteStackDigits64"
+      ],
+      "patterns": [
+        "\\(value\\ \\-\\ q\\ \\*\\ 100u64\\)\\ \\*\\ 2u64"
+      ],
+      "new": true,
+      "sha256": "914184ce87595701016590a5946d94f1b95d1df94a106887c0a6f42239f86e37"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/process/current_process.cj",
+      "symbols": [
+        "CurrentProcess",
+        "getTempDir",
+        "getArgs",
+        "isValidEnvKey",
+        "setEnv",
+        "terminateAliveProcess",
+        "exit"
+      ],
+      "patterns": [
+        "nativeSetEnv\\(ck\\.value,\\ cv\\.value,\\ Int32\\(1\\)\\)"
+      ],
+      "new": true,
+      "sha256": "3de7c137105ba44dc080bb34632e5ee43177f7b39bbff5a655fd61c5d35564f2"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/process/native.cj",
+      "symbols": [
+        "CJ_OS_GetProcessAliveStatus",
+        "CJ_OS_WaitSubProcessExitNonBlocking",
+        "nativeSetEnv"
+      ],
+      "patterns": [
+        "func\\ CJ_OS_GetProcessAliveStatus\\(pid:\\ Int32,\\ lastStartTime:\\ Int64\\)"
+      ],
+      "new": true,
+      "sha256": "8e998605bdf95e6e88043f7e75cee4dae2c880d9cd149a49dfe1e161d9b19925"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/process/process_exception.cj",
+      "symbols": [
+        "ProcessException",
+        "getClassName"
+      ],
+      "patterns": [
+        "return\\ \"ProcessException\""
+      ],
+      "new": true,
+      "sha256": "7ec6e6a884715ffb77981397929e0436760d3de223e2d1da05c624825c17b1b1"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/process/process.cj",
+      "symbols": [
+        "PROCESS_STATUS_ALIVE",
+        "PROCESS_STATUS_PID_REUSED"
+      ],
+      "patterns": [
+        "PROCESS_STATUS_PID_REUSED:\\ Int8\\ =\\ \\-2"
+      ],
+      "new": false,
+      "sha256": "e2a1d0eb6825d55335d025c6aa39f5aa2e94926d0b386cf66c658a43c2f0775a"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/process/sub_process.cj",
+      "symbols": [
+        "SubProcess",
+        "pollSubProcessExit",
+        "rememberWaitExitCode",
+        "timeoutToMilliseconds"
+      ],
+      "patterns": [
+        "process\\._waitReaped\\ =\\ true"
+      ],
+      "new": false,
+      "sha256": "d03d30c631370d296e3bb96dfa6614dbf74f71c005b6577620f0586e97b1597b"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/core/main_args.cj",
+      "symbols": [
+        "getCommandLineArgs",
+        "getCommandLineArgsFromRuntime"
+      ],
+      "patterns": [
+        "return\\ argv\\ \\+\\ 1"
+      ],
+      "new": true,
+      "sha256": "e19356a53be01169d62dd2f49dc5d399165b233e1e2eaaa0629cf48a8d976c64"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/core/atexit.cj",
+      "symbols": [
+        "CJ_CORE_AddAtexitCallback",
+        "CJ_CORE_ExecAtexitCallbacks",
+        "AtexitCallbackNode"
+      ],
+      "patterns": [
+        "newNode\\.next\\ =\\ atexitCallbackHead"
+      ],
+      "new": true,
+      "sha256": "f357dda176c2bd52e85702a9d83e080fef40b984307d318dc9d95b9784cca338"
+    },
+    {
+      "model": "environment",
+      "file": "stdlib/libs/std/posix/operation_id.cj",
+      "symbols": [
+        "getpid"
+      ],
+      "patterns": [
+        "return\\ unsafe\\ \\{\\ CJ_OS_Getpid\\(\\)\\ \\}"
+      ],
+      "new": true,
+      "sha256": "ee6ab7a0197823eecc6cd8093c7de8811f85992a7e4ca054bebe5a077e48c852"
+    }
+  ]
+}

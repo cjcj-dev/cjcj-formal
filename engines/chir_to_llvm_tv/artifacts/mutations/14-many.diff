@@ -1,0 +1,11 @@
+--- tv/mem2reg.ll
++++ many.mutant.ll
+@@ -500,7 +500,7 @@
+   br label %bb2, !dbg !240
+ 
+ bb2:                                              ; preds = %bb5, %bb4, %bb3, %bb6
+-  %alloca1.0 = phi i32 [ 42, %bb6 ], [ 90, %bb3 ], [ 87, %bb4 ], [ 13, %bb5 ], !dbg !242
++  %alloca1.0 = phi i32 [ 42, %bb6 ], [ 87, %bb3 ], [ 87, %bb4 ], [ 13, %bb5 ], !dbg !242
+   ret i32 %alloca1.0, !dbg !239
+ 
+ bb3:                                              ; preds = %bb0

@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ choose.mutant.ll
+@@ -909,7 +909,7 @@
+ 
+ bb0:                                              ; preds = %allocas
+   %LT = icmp slt i32 %x, %y, !dbg !324
+-  br i1 %LT, label %bb3, label %bb4, !dbg !325
++  br i1 %LT, label %bb4, label %bb3, !dbg !325
+ 
+ bb3:                                              ; preds = %bb0
+   %Add = add i32 %x, %y, !dbg !326

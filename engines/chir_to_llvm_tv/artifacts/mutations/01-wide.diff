@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ wide.mutant.ll
+@@ -620,7 +620,7 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %sextortrunc = sext i8 %x to i64, !dbg !265
++  %sextortrunc = zext i8 %x to i64, !dbg !265
+   store i64 %sextortrunc, ptr %alloca, align 8
+   %0 = load i64, ptr %alloca, align 8, !dbg !265
+   ret i64 %0, !dbg !265

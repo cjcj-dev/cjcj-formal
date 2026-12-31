@@ -1,0 +1,428 @@
+[
+  {
+    "file": "Chapter_01_Lexical_Structure.md",
+    "section": "## 操作符:en{Operators}:",
+    "line": 601,
+    "text": "| `??`     | :zh{合并}: :en{coalescing}:            |"
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "### Tuple 类型:en{Tuple Type}:",
+    "line": 879,
+    "text": "3. A `(Type1, Type2, ..., TypeN)` tuple type supports value equality with `==` (and inequality with `!=`) only when every type from `Type1` through `TypeN` supports it. Otherwise, the tuple type does not support `==` or `!=`, and their use produces a compile-time error. Two instances of the same `Tuple` type are equal if and only if all elements at the same positions (`index`) are equal, which implies that their lengths are equal."
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "### Function 类型:en{Function Type}:",
+    "line": 1183,
+    "text": "Function types do not support equality testing with `==` (or inequality testing with `!=`). For more information about functions, see [Functions](*05*#~)."
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "### VArray 类型:en{VArray Type}:",
+    "line": 2068,
+    "text": "1. Elements in `VArray<T, $N>` are ordered and can be accessed by zero-based index. If a supplied index is greater than or equal to its length, a compile-time error occurs when the index can be inferred at compile time; otherwise, a run-time exception is thrown."
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "### VArray 类型:en{VArray Type}:",
+    "line": 2073,
+    "text": "2. The length of a `VArray<T, $N>` is part of its type. `N` denotes the VArray length and must be an integer literal written with `$` followed by a number. A negative integer literal produces a compile-time error."
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "### VArray 类型:en{VArray Type}:",
+    "line": 2078,
+    "text": "3. `VArray` is a value type. A value-type variable stores the data value itself, so assignments and function argument passing copy the value."
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "### VArray 类型:en{VArray Type}:",
+    "line": 2083,
+    "text": "4. Instantiating type parameter `T` with different types, or using unequal `$N` length annotations, produces different `VArray` types. For example, `VArray<Int32, $5>` and `VArray<Float64, $5>` are different types, as are `VArray<Int32, $2>` and `VArray<Int32, $3>`."
+  },
+  {
+    "file": "Chapter_02_Types.md",
+    "section": "#### 访问 VArray 中的元素:en{Accessing VArray Elements}:",
+    "line": 2152,
+    "text": "Indexing a `VArray` returns a copy of the specified element. Thus, when the element is a value type, indexing produces a new instance that cannot be modified. For a multidimensional `VArray`, the inner `VArray` also cannot be modified with `arr[n][m] = e`, because `arr[n]` produces a new copied `VArray` instance."
+  },
+  {
+    "file": "Chapter_03_Names_Scope_and_Variables.md",
+    "section": "### 作用域级别:en{Scope Levels}:",
+    "line": 261,
+    "text": "If the same name exists in multiple nested scopes, a name introduced by an inner scope shadows the name in an outer scope. The inner scope is said to have a higher scope level than the outer scope."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 模式匹配表达式:en{Pattern-Matching Expressions}:",
+    "line": 466,
+    "text": "When a `match` expression is executed, cases are considered in the order in which they are defined. The selector is matched in turn against the patterns defined by each `case`. Once the selector matches the current pattern and satisfies its pattern guard, the code after `=>` is executed and later patterns are not considered. Otherwise, matching continues with the next pattern. The following example uses constant patterns in a `match` expression for branching control flow:"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "#### Tuple 模式:en{Tuple Patterns}:",
+    "line": 766,
+    "text": "A `tuple pattern` matches a `Tuple` value. It consists of multiple patterns enclosed in parentheses and separated by commas: `(pattern_1, pattern_2, ... pattern_k)`. For example, `(x, y, z)` is a tuple pattern containing three binding patterns, and `(1, 0, 0)` is a tuple pattern containing three constant patterns. The number of subpatterns in a tuple pattern must equal the arity of the selector. If a subpattern is a constant pattern or enum pattern, its type must equal the type of the corresponding component of the selector."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## spawn 表达式:en{`spawn` Expressions}:",
+    "line": 1699,
+    "text": "A `spawn` expression creates and starts a thread. See [Concurrency](*15*#~)."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## synchronized 表达式:en{`synchronized` Expressions}:",
+    "line": 1707,
+    "text": "A `synchronized` expression is used in synchronization mechanisms. See [Concurrency](*15*#~)."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "### 问号操作符:en{Question-Mark Operator}:",
+    "line": 1987,
+    "text": "2. The type of an optional chaining expression is `Option<T>`, with only one `Option` layer regardless of how many `?` operators it contains. `T` is the type of the final expression in the optional chain: a variable or function name, function-call expression, or index-access expression."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "### 问号操作符:en{Question-Mark Operator}:",
+    "line": 2013,
+    "text": "3. When the values of `a`, `c`, and `e` are `Some(v1)`, `Some(v2)`, and `Some(v3)`, the values of `a?.b`, `c?(d)`, and `e?[f]` are `Option<U1>.Some(v1.b)`, `Option<U2>.Some(v2(d))`, and `Option<U3>.Some(v3[f])`, respectively. When the values of `a`, `c`, and `e` are `None`, the values of `a?.b`, `c?(d)`, and `e?[f]` are `Option<U1>.None`, `Option<U2>.None`, and `Option<U3>.None`, respectively. In the latter case, `b`, `d`, and `f` are not evaluated."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "### 问号操作符:en{Question-Mark Operator}:",
+    "line": 2114,
+    "text": "When `a?.b` (or `a?[b]`) is **mutable** and `a` is `Option<T>.Some(v)`, the value of `c` is assigned to `v.b` (or `v[b]`). When `a` is `Option<T>.None`, no action is taken and neither `b` nor `c` is evaluated."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "### 问号操作符:en{Question-Mark Operator}:",
+    "line": 2120,
+    "text": "Similarly, `a?.b = e1`, `a?[b] = e2`, and `a?.b.c?.d = e3` are equivalent to the following `match` expressions, respectively."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "### 问号操作符:en{Question-Mark Operator}:",
+    "line": 2134,
+    "text": "case Some(v) => v[b] = e2"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2316,
+    "text": "The operand of unary negation (`-`) must be an expression of numeric type. The value of a unary negative expression is the negated operand value and its type is the type of the operand:"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2349,
+    "text": "In particular, when the operands of division (`/`) are integers, a non-integer result is rounded toward zero. The value of integer remainder `a % b` is defined as `a - b * (a / b)`."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2523,
+    "text": "| `@OverflowWrapping` | `--int-overflow wrapping` | :zh{环绕}: :en{wrapping}: | :zh{在类型数值边界处环绕}: :en{wraps at the numeric bounds of the type}: |"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2529,
+    "text": "> Note: 1. The default behavior is throwing. 2. If an attribute macro and a compiler option apply to the same scope but represent different behavior, the behavior represented by the attribute macro takes precedence in that scope."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2593,
+    "text": "| :zh{`INT_MIN * -1` 或 `-1 * INT_MIN`}: :en{`INT_MIN * -1` or `-1 * INT_MIN`}: | :zh{抛出 OverflowException}: :en{throws OverflowException}: | `INT_MIN` | `INT_MAX` |"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2594,
+    "text": "| `INT_MIN / -1` | :zh{抛出 OverflowException}: :en{throws OverflowException}: | `INT_MIN` | `INT_MAX` |"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2595,
+    "text": "| `INT_MIN % -1` | `0` | `0` | `0` |"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 算术表达式:en{Arithmetic Expressions}:",
+    "line": 2600,
+    "text": "For throwing integer-overflow behavior, if the overflow can be detected at compile time, the compiler reports an error directly."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 位运算表达式:en{Bitwise Expressions}:",
+    "line": 2939,
+    "text": "The operands of a shift operator must be integer types, although their types may differ. For either a left or right shift, the right operand must not be negative. A violation detectable at compile time is a compile-time error; otherwise, it throws an exception at run time."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 位运算表达式:en{Bitwise Expressions}:",
+    "line": 2945,
+    "text": "For shifts of unsigned numbers, a left shift fills low bits with `0` and discards high bits, while a right shift fills high bits with `0` and discards low bits. For shifts of signed numbers, the rules are:"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 位运算表达式:en{Bitwise Expressions}:",
+    "line": 2954,
+    "text": "2. A left shift of a negative number fills low bits with `0` and discards high bits."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 位运算表达式:en{Bitwise Expressions}:",
+    "line": 2958,
+    "text": "3. A right shift of a negative number fills high bits with `1` and discards low bits."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 位运算表达式:en{Bitwise Expressions}:",
+    "line": 2985,
+    "text": "Moreover, if the number of bits shifted right or left, namely the right operand, is equal to or greater than the width of the operand, an `overshift` occurs. It is an error when detectable at compile time and otherwise throws an exception at run time."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## coalescing 表达式:en{Coalescing Expressions}:",
+    "line": 3123,
+    "text": "3. When `e1` is `Option<T>.Some(v)`, `e1 ?? e2` has the value of `v`, and `e2` is not evaluated, satisfying short-circuit evaluation. When `e1` is `Option<T>.None`, `e1 ?? e2` has the value of `e2`."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 赋值表达式:en{Assignment Expressions}:",
+    "line": 3301,
+    "text": "An assignment expression contains an assignment operator. It changes the value of the left operand to the value of the right operand, which must have a type that is a subtype of the left operand's type. An assignment expression always evaluates the expression to the right of `=` first, then the expression to the left of `=`, and finally performs the assignment."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 赋值表达式:en{Assignment Expressions}:",
+    "line": 3307,
+    "text": "When evaluating a compound assignment expression, first evaluate the lvalue expression to the left of `=`, then obtain its rvalue from that lvalue, then combine that rvalue with the expression to the right of `=` while honoring any short-circuit rule, and finally perform the assignment."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 赋值表达式:en{Assignment Expressions}:",
+    "line": 3443,
+    "text": "A compound assignment expression `a op= b` must not be treated simply as a combination of assignment and another binary operator, `a = a op b`, where `op` may be an arithmetic, logical, or bitwise binary operator and `a` and `b` have the operand types required by `op`. In Cangjie, `a` in `a op= b` is evaluated once, so its side effects occur once; `a` in `a = a op b` is evaluated twice, so its side effects occur twice. Because a compound assignment expression is an assignment expression, a compound assignment operator is also non-associative. A compound assignment expression also requires both operands to have the same type."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 操作符的优先级和结合性:en{Operator Precedence and Associativity}:",
+    "line": 3636,
+    "text": "| `??`     | :zh{右结合}: :en{Right associative}: | :zh{合并}: :en{coalescing}:            | `expr1 ?? expr2`      | :zh{`expr2` 的类型}: :en{The type of `expr2`}:                                                                           |"
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 表达式的求值顺序:en{Evaluation Order of Expressions}:",
+    "line": 3673,
+    "text": "1. For an expression containing logical AND (`&&`), logical OR (`||`), or coalescing (`??`), the right operand is evaluated only when its value affects the value of the whole expression; otherwise only the left operand is evaluated. Thus, `&&`, `||`, and `??` evaluate the left operand before the right operand."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 表达式的求值顺序:en{Evaluation Order of Expressions}:",
+    "line": 3678,
+    "text": "2. For an optional chaining expression, each `?` separates the expression into items. The items are evaluated from left to right, with each item using the evaluation order of the operators it contains."
+  },
+  {
+    "file": "Chapter_04_Expressions.md",
+    "section": "## 表达式的求值顺序:en{Evaluation Order of Expressions}:",
+    "line": 3683,
+    "text": "3. Other expressions, such as arithmetic, relational, and bitwise expressions, are likewise evaluated from left to right."
+  },
+  {
+    "file": "Chapter_05_Functions.md",
+    "section": "### mut 函数的定义:en{Definition of `mut` Functions}:",
+    "line": 1885,
+    "text": "A `mut` function is modified by the `mut` keyword. It may be defined only in an `interface`, `struct`, or struct extension, and it applies only to instance member functions; static member functions are not supported."
+  },
+  {
+    "file": "Chapter_05_Functions.md",
+    "section": "### mut 函数的定义:en{Definition of `mut` Functions}:",
+    "line": 1919,
+    "text": "A `mut` function can assign to fields of a `struct` instance; these assignments modify the instance and take effect immediately. As with an instance member function, `this` need not be written because the compiler can infer it."
+  },
+  {
+    "file": "Chapter_05_Functions.md",
+    "section": "### mut 函数的定义:en{Definition of `mut` Functions}:",
+    "line": 1953,
+    "text": "- It must not be captured, which also means that fields of the current instance must not be captured."
+  },
+  {
+    "file": "Chapter_05_Functions.md",
+    "section": "### mut 函数的定义:en{Definition of `mut` Functions}:",
+    "line": 1958,
+    "text": "- It must not be used as an expression."
+  },
+  {
+    "file": "Chapter_06_Classes.md",
+    "section": "#### 覆盖函数的调用:en{Calls to Overriding Functions}:",
+    "line": 2676,
+    "text": "If a subtype overrides a function in a supertype and the function is called, the compiler selects the version to execute according to the type of object referenced at run time."
+  },
+  {
+    "file": "Chapter_06_Classes.md",
+    "section": "### 访问控制等级限制:en{Access-Level Restriction}:",
+    "line": 2939,
+    "text": "- When a subclass inherits from a superclass, the access level of a subclass instance member function that overrides a superclass instance member function, or of a subclass static member function that redefines a superclass static member function, must not be lower than the access level of the corresponding superclass member function."
+  },
+  {
+    "file": "Chapter_06_Classes.md",
+    "section": "## 非顶层成员的访问修饰符:en{Access Modifiers for Non-Top-Level Members}:",
+    "line": 2981,
+    "text": "- `private` means visible only within the current type or extension definition."
+  },
+  {
+    "file": "Chapter_07_Properties.md",
+    "section": "## 属性的实现:en{Property Implementation}:",
+    "line": 384,
+    "text": "Note that a `struct` setter is a `mut` function. It can therefore modify the values of other fields inside the setter, and `this` is subject to the restrictions on `mut` functions."
+  },
+  {
+    "file": "Chapter_07_Properties.md",
+    "section": "## 属性的修饰符:en{Property Modifiers}:",
+    "line": 392,
+    "text": "Like functions, properties can be modified by modifiers. A modifier applies only to the entire property; getters and setters cannot be modified independently."
+  },
+  {
+    "file": "Chapter_07_Properties.md",
+    "section": "## 属性的修饰符:en{Property Modifiers}:",
+    "line": 453,
+    "text": "For a property modified with `open`, a subtype can use `override` to override the supertype's implementation. The `override` modifier is optional."
+  },
+  {
+    "file": "Chapter_07_Properties.md",
+    "section": "## 属性的修饰符:en{Property Modifiers}:",
+    "line": 501,
+    "text": "When a subtype uses `override/redef` for a property declared with `mut` in the supertype, it may reimplement only the getter or only the setter, but it must reimplement at least one of them."
+  },
+  {
+    "file": "Chapter_07_Properties.md",
+    "section": "## 属性的修饰符:en{Property Modifiers}:",
+    "line": 561,
+    "text": "A subtype's `override/redef` property must have the same `mut` modifier as the supertype's property and must also have the same type."
+  },
+  {
+    "file": "Chapter_08_Extend.md",
+    "section": "#### 修饰符:en{Modifiers}:",
+    "line": 526,
+    "text": "An extension of a `struct` type can define `mut` functions."
+  },
+  {
+    "file": "Chapter_08_Extend.md",
+    "section": "#### 修饰符:en{Modifiers}:",
+    "line": 604,
+    "text": "A property modified with `private` can be used only within the extension and is not visible outside it."
+  },
+  {
+    "file": "Chapter_08_Extend.md",
+    "section": "## 扩展的访问和遮盖:en{Extension Access and Shadowing}:",
+    "line": 991,
+    "text": "Instance members of an extension can use `this` just as members in a type declaration can, with the same meaning. `this` may also be omitted when accessing a member."
+  },
+  {
+    "file": "Chapter_09_Generics.md",
+    "section": "### 元组类型的协变:en{Tuple Type Covariance}:",
+    "line": 203,
+    "text": "Tuples have a subtype relation: a tuple is a subtype of another tuple if each of its elements is a subtype of the corresponding element of the other tuple. Suppose `Tuple1` and `Tuple2` have types `(A1, A2.., An)` and `(B1, B2.., Bn)`, respectively. If `Ai <: Bi` holds for every `i`, then `Tuple1 <: Tuple2`."
+  },
+  {
+    "file": "Chapter_10_Overloading.md",
+    "section": "### 定义操作符函数:en{Defining Operator Functions}:",
+    "line": 809,
+    "text": "Likewise, on an instance of a type `TypeName` that defines operator functions, these operators can be used just like ordinary unary or binary operators, preserving each operator's inherent use. Because an operator function is an instance function, using overloaded operator `opSymbol` on instance `A` of `TypeName` is syntactic sugar for function call `A.opSymbol(arguments)`; the operator type and the number and types of arguments select the operator function."
+  },
+  {
+    "file": "Chapter_10_Overloading.md",
+    "section": "### 索引操作符重载:en{Index-Operator Overloading}:",
+    "line": 1052,
+    "text": "The index operator `[]` has a value-access form, `let a = arr[i]`, and an assignment form, `arr[i] = a`. Its overloads are distinguished by the presence of the special named parameter `value`. Index-operator overloading need not overload both forms: the assignment form can be overloaded without the value-access form, and conversely."
+  },
+  {
+    "file": "Chapter_10_Overloading.md",
+    "section": "### 索引操作符重载:en{Index-Operator Overloading}:",
+    "line": 1058,
+    "text": "The parameter sequence inside the value-access form of index operator `[]` corresponds to the positional parameters of the operator overload. It may have one or more parameters of arbitrary types. No other named parameters are allowed, and the return type can be any type."
+  },
+  {
+    "file": "Chapter_10_Overloading.md",
+    "section": "### 索引操作符重载:en{Index-Operator Overloading}:",
+    "line": 1079,
+    "text": "The parameter sequence inside the assignment form of index operator `[]` corresponds to the positional parameters of the operator overload. It may have one or more parameters of arbitrary types. The expression to the right of `=` corresponds to a named parameter of the operator overload. There must be exactly one named parameter, named `value`; it cannot have a default value and can have any type. The return type must be `Unit`."
+  },
+  {
+    "file": "Chapter_11_Packages_and_Modules.md",
+    "section": "#### 访问修饰符的合法性检查:en{Access-Modifier Validity Check}:",
+    "line": 303,
+    "text": "The ordering of Cangjie access levels is `public > protected > internal > private`."
+  },
+  {
+    "file": "Chapter_12_Exceptions.md",
+    "section": "### try-With-resources 表达式:en{try-with-resources Expression}:",
+    "line": 423,
+    "text": "A try-with-resources expression first performs resource acquisition in declaration order (in the example, it instantiates *input* and then *output*). If acquisition of a resource fails, such as failure to instantiate *output*, every resource acquired earlier, such as *input*, is released. Exceptions during that release are ignored, and the exception from the failed acquisition is thrown."
+  },
+  {
+    "file": "Chapter_12_Exceptions.md",
+    "section": "### try-With-resources 表达式:en{try-with-resources Expression}:",
+    "line": 429,
+    "text": "If all resources are acquired successfully, execution continues with the block following `try`. After the block, resources are released automatically in reverse acquisition order, whether or not the block throws (in the example, *output* is released before *input*). An exception while releasing one resource does not prevent other resources from being released. The try expression follows these rules: (1) if the block following `try` throws an exception, release exceptions are ignored; (2) if that block throws no exception, the first release exception is thrown and later release exceptions are ignored."
+  },
+  {
+    "file": "Chapter_12_Exceptions.md",
+    "section": "### try-With-resources 表达式:en{try-with-resources Expression}:",
+    "line": 477,
+    "text": "if (!output.isClosed()) {"
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "### 创建线程:en{Creating Threads}:",
+    "line": 98,
+    "text": "While a `spawn` expression executes, the closure is packaged as a runtime task and submitted to the scheduler, whose policy determines when the task runs. Once the `spawn` expression completes, the thread for the task becomes runnable. A closure (see [Closures](*05*#~)) in a `spawn` expression must not capture a local variable declared with `var`."
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "### 泛型类 `Future<T>`:en{Generic Class `Future<T>`}:",
+    "line": 164,
+    "text": "A `Future<T>` object represents an unfinished computation or task and can be used to obtain a thread's result. `T` is the thread's return type, namely the return type of the `lambda` in the `spawn` expression that created the thread. A `Future<T>` object `r` provides a reference to the thread's return value, which can be obtained through `r.get`. The `get` method has two overloads. When the parameterless `r.get()` is called after the thread has finished, it returns the generated value directly; otherwise, it blocks the current thread until the thread finishes. The other overload, `get(timeout: Duration)`, waits for at most `timeout` when the thread has not finished. It returns the value if the thread finishes within that time or has already finished; otherwise it throws a `TimeoutException`."
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "### 泛型类 `Future<T>`:en{Generic Class `Future<T>`}:",
+    "line": 198,
+    "text": "If a thread terminates because of an exception, the exception is propagated to its `Future<T>` object and is printed by default before termination. When `get()` is called on that `Future<T>`, the exception is thrown again. For example:"
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "##### Lock:en{`Lock`}:",
+    "line": 375,
+    "text": "The standard-library `Lock` type provides a reentrant mutex interface. Its `lock` method locks the mutex, `unlock` unlocks it, and `tryLock()` attempts to lock it."
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "##### synchronized:en{`synchronized`}:",
+    "line": 430,
+    "text": "- Before entering a block protected by `synchronized`, a thread automatically acquires the lock of the `Lock` object. If it cannot acquire the lock, the current thread blocks."
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "##### synchronized:en{`synchronized`}:",
+    "line": 434,
+    "text": "- After leaving a block protected by `synchronized`, a thread automatically releases the lock. Only one release operation is performed, so `synchronized` blocks using the same lock may be nested."
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "##### synchronized:en{`synchronized`}:",
+    "line": 438,
+    "text": "- When a `return e` expression is reached in a `synchronized` block, `e` is first evaluated to `v`, the lock is released, and then `v` is returned."
+  },
+  {
+    "file": "Chapter_15_Concurrency.md",
+    "section": "##### synchronized:en{`synchronized`}:",
+    "line": 446,
+    "text": "- If an exception leaves a `synchronized` block, the lock is released automatically."
+  }
+]

@@ -1,0 +1,20 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg1 () (_ BitVec 32))
+(declare-fun arg0 () (_ BitVec 32))
+(assert
+ true)
+(assert
+ (let (($x51 (ite true false false)))
+(let (($x8554 (not (bvsle (bvsdiv_i arg0 arg1) (_ bv1 32)))))
+(let (($x1344 (= arg1 (_ bv0 32))))
+(let (($x10014 (or $x1344 (and (= arg0 (_ bv2147483648 32)) (= arg1 (_ bv4294967295 32))))))
+(let (($x5441 (not $x10014)))
+(let (($x47 (not $x1344)))
+(let (($x513 (and $x47 $x5441)))
+(let (($x7805 (ite $x513 $x8554 (ite $x1344 false false))))
+(let (($x39 (and $x47 $x10014)))
+(let (($x5495 (not $x39)))
+(or false (and (distinct $x39 false) true) (and $x5495 (not false) (and (distinct $x7805 $x51) true))))))))))))))
+(check-sat)
+(get-model)

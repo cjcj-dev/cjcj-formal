@@ -1,0 +1,12 @@
+--- tv/final.ll
++++ tokenKind.mutant.ll
+@@ -1394,7 +1394,8 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %0 = load i32, ptr %x, align 1, !dbg !435, !range !305
++  %tagptr = getelementptr i8, ptr %x, i32 1
++  %0 = load i32, ptr %tagptr, align 1, !dbg !435, !range !305
+   switch i32 %0, label %bb6 [
+     i32 0, label %bb3
+     i32 1, label %bb4

@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ pair.mutant.ll
+@@ -553,7 +553,7 @@
+ bb0:                                              ; preds = %allocas
+   %field = getelementptr inbounds nuw %"Tuple<Int64,Int64>", ptr %x, i32 0, i32 0, !dbg !254
+   %0 = load i64, ptr %field, align 1, !dbg !254
+-  %field1 = getelementptr inbounds nuw %"Tuple<Int64,Int64>", ptr %x, i32 0, i32 1, !dbg !255
++  %field1 = getelementptr inbounds nuw %"Tuple<Int64,Int64>", ptr %x, i32 0, i32 0, !dbg !255
+   %1 = load i64, ptr %field1, align 1, !dbg !255
+   %Sub = sub i64 %0, %1, !dbg !254
+   store i64 %Sub, ptr %alloca, align 8

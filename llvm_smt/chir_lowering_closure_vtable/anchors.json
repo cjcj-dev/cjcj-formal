@@ -1,0 +1,705 @@
+{
+  "suite": "chir_lowering_closure_vtable",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "case": "vtable_construction_and_wrappers",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaVTable.cj",
+      "symbols": [
+        "ArenaVTable",
+        "CreateDeclarationTables",
+        "UpdateOperatorVirFunc",
+        "SplitOperator",
+        "EmitOperator",
+        "CreateWrapperBodiesForDefs",
+        "NeedsWrapper",
+        "ClassDispatch",
+        "CreateVirtualWrapper",
+        "CreateMutWrapper",
+        "ResolveMutWrapper",
+        "UpdateInvoke",
+        "VTableGenerator",
+        "ArenaFuncSigIsMatched",
+        "VTableAbiMatch",
+        "VTableShapeMatch",
+        "VTableParamEquivalent",
+        "FillAbstract",
+        "MergeSibling"
+      ]
+    },
+    {
+      "case": "type_hierarchy_and_generic_subtyping",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaTypeQueries.cj",
+      "symbols": [
+        "ArenaTypeHierarchy",
+        "ExtensionBindings",
+        "InstanceParents",
+        "Subtype",
+        "SubtypeArguments",
+        "AutoEnvBase",
+        "SatisfiesCType",
+        "ArenaIsSubtype",
+        "ArenaOptSubtype",
+        "ArenaOptBind",
+        "ArenaOptSubstitute",
+        "ArenaCastKind",
+        "ArenaLowerCastOrBox",
+        "ArenaGetExpectedFunc",
+        "ArenaExtensionBoundsImpliedByNominal",
+        "ArenaOptParentsWithUnconditionalExtends",
+        "ArenaGetInstMemberTypeByPath",
+        "ArenaGetInstMemberTypeByName"
+      ]
+    },
+    {
+      "case": "method_index_dispatch_key",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaMethodIndex.cj",
+      "symbols": [
+        "ArenaMethodKey",
+        "ArenaMethodIndex",
+        "Candidates"
+      ]
+    },
+    {
+      "case": "closure_conversion_env_and_abi",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "ArenaClosureConversion",
+        "ArenaClosureConversionPass",
+        "LiftLambda",
+        "BoxMutableCapture",
+        "ReturnCopyPoints",
+        "TrackReturnBox",
+        "CanLiftDirectCaptures",
+        "RewriteLambdaUses",
+        "AllocateEnv",
+        "CanShareEnv",
+        "MakeOverrides",
+        "Adapter",
+        "CanDirectCastSpecializedClosure",
+        "SamePhysicalClosureSlotABI",
+        "ReconcileCall",
+        "ReconcileOverride",
+        "RegisterVTables"
+      ]
+    },
+    {
+      "case": "group_clone_and_capture_validation",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaClone.cj",
+      "symbols": [
+        "ChirArenaClone",
+        "CloneGroupInto",
+        "ChirGroupClone",
+        "ValidateCaptures",
+        "ReserveGroup",
+        "ReserveParameters",
+        "CloneExpr"
+      ]
+    },
+    {
+      "case": "arena_compaction_id_remapping",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaCompaction.cj",
+      "symbols": [
+        "ArenaCompaction",
+        "RemapValueKeys",
+        "RemapBlockKeys",
+        "CompactBodies"
+      ]
+    },
+    {
+      "case": "local_intern_pool_commit",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaLocalInternPool.cj",
+      "symbols": [
+        "ProvisionalIdMaps",
+        "ArenaLocalInternPool",
+        "InternGenericType",
+        "InternLocalType",
+        "CommitTo",
+        "SetGenericBounds"
+      ]
+    },
+    {
+      "case": "chir_type_lowering_from_ast",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaCHIRType.cj",
+      "symbols": [
+        "ArenaCHIRType",
+        "Fork",
+        "MergeFrom",
+        "FillGenericArgType",
+        "TranslateType",
+        "TranslateNominal",
+        "TranslateFunc"
+      ]
+    },
+    {
+      "case": "declaration_metadata_and_linkage",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaDeclarationMetadata.cj",
+      "symbols": [
+        "ArenaParameterMetadata",
+        "ArenaScalarConstant",
+        "ArenaSetFunctionLinkage",
+        "ArenaProjectLiveWirePackage",
+        "ArenaCreateFunctionBody",
+        "ArenaEmitCall",
+        "ArenaRemapDetachedParameters"
+      ]
+    },
+    {
+      "case": "payload_views_call_and_lambda",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaPayloadViews.cj",
+      "symbols": [
+        "ArenaTypeArgs",
+        "ArenaPayloadType",
+        "ArenaPayloadIntrinsic",
+        "ArenaCallPayload",
+        "ArenaLambdaPayload"
+      ]
+    },
+    {
+      "case": "mangling_closure_and_annotations",
+      "repo": "cjcj",
+      "file": "packages/chir/src/CHIRMangling.cj",
+      "symbols": [
+        "ReplaceManglePrefixWith",
+        "StripCangjiePrefix",
+        "ManglePrimitive",
+        "GenerateAnnotationFuncMangleName",
+        "GenerateGenericBaseClassMangleName"
+      ]
+    },
+    {
+      "case": "attribute_bitmask_words",
+      "repo": "cjcj",
+      "file": "packages/chir/src/AttributeInfo.cj",
+      "symbols": [
+        "AttributeInfoBits",
+        "AttributeInfo",
+        "Enable",
+        "Disable",
+        "Test",
+        "Append"
+      ]
+    },
+    {
+      "case": "annotation_skip_and_factory_info",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaAnnotations.cj",
+      "symbols": [
+        "SkipKind",
+        "SkipKindIndex",
+        "CustomAnnoInstance",
+        "AnnoInfo"
+      ]
+    },
+    {
+      "case": "gc_leaf_prover_acyclicity",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaGCLeaf.cj",
+      "symbols": [
+        "ArenaGCLeafProver",
+        "IsLeaf",
+        "IsLeafExpr",
+        "IsLeafCallee",
+        "IsRawType",
+        "IsAcyclic"
+      ]
+    },
+    {
+      "case": "runtime_call_and_local_mode_constraints",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaRuntimeChecks.cj",
+      "symbols": [
+        "ArenaStaticCallConstraints",
+        "ArenaNoHeapAllocChecker",
+        "ArenaNoWriteBarrierRecChecker",
+        "LOCAL_LOWERING_SYMBOLS",
+        "IsLocalLoweringSymbol",
+        "LocalLoweringTargetChecker"
+      ]
+    },
+    {
+      "case": "forin_flattening_order_protocol",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "symbols": [
+        "ArenaFlatForIn",
+        "RunOnPackage",
+        "FlattenBody",
+        "FlattenGroup",
+        "Flatten",
+        "ArenaMoveGroupBlocks"
+      ]
+    },
+    {
+      "case": "exception_try_catch_finally_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorException.cj",
+      "symbols": [
+        "Visit",
+        "GetExceptionsForTry",
+        "TranslateCatchBlocks",
+        "TranslateExceptionPattern",
+        "TranslateFinally",
+        "EmitFinallyBody"
+      ]
+    },
+    {
+      "case": "loop_forin_delay_exit_and_range_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorLoop.cj",
+      "symbols": [
+        "TranslateForInRange",
+        "TranslateForInIter",
+        "TranslateForInString",
+        "TranslateForInClosedRangeOne",
+        "TranslateForInPrimitiveRange",
+        "PreparePrimitiveRange",
+        "TranslateForInCondControlFlow",
+        "UpdateDelayExitSignalInForInEnd",
+        "RouteControlExit",
+        "CalculateDelayExitLevelForReturn"
+      ]
+    },
+    {
+      "case": "condition_short_circuit_and_if_let_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorCondition.cj",
+      "symbols": [
+        "TranslateCondition",
+        "TranslateBinary",
+        "TranslateLetPattern",
+        "TranslateEnumPatternMatchAsTable",
+        "TranslateTrivialPatternAsTable",
+        "TransShortCircuitAnd",
+        "TransShortCircuitOr"
+      ]
+    },
+    {
+      "case": "expr_return_binary_unary_func_ref_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorExpr.cj",
+      "symbols": [
+        "TranslateMemberFuncRef",
+        "TranslateGlobalOrLocalFuncRef",
+        "DeclaredTypes",
+        "EffectiveOverflow",
+        "EmitBinary",
+        "EmitUnary",
+        "TranslateLitConstant"
+      ]
+    },
+    {
+      "case": "member_wrapper_lambda_and_receiver_resolution",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorMember.cj",
+      "symbols": [
+        "WrapMemberMethodByLambda",
+        "CreateMemberWrapperInvoke",
+        "CreateMemberWrapperApply",
+        "GenerateInvokeCallContext",
+        "IsOverflowOpCall",
+        "GetExactParentType",
+        "FindMethodReceiver"
+      ]
+    },
+    {
+      "case": "decl_lambda_and_constructor_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorDecl.cj",
+      "symbols": [
+        "CreateRoot",
+        "GuardPackageInitializer",
+        "LowerAnnotationFactory",
+        "EmitObjectInitReturn",
+        "TranslateConstructorDefaultFieldInitializers",
+        "SetupContextForLambda"
+      ]
+    },
+    {
+      "case": "array_varray_tuple_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorArray.cj",
+      "symbols": [
+        "TranslateVArray",
+        "TranslateStructArray",
+        "TranslateRawArrayByCollection",
+        "TranslateRawArrayByLambda",
+        "TranslateTupleAccess",
+        "TranslateVArrayAccess"
+      ]
+    },
+    {
+      "case": "type_conv_and_generic_arg_substitution",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorType.cj",
+      "symbols": [
+        "ResolveType",
+        "TranslateType",
+        "TranslateFuncInstArgs",
+        "SubstituteGenericType",
+        "CoerceValueForExpectedType",
+        "TypeCastOrBoxIfNeeded"
+      ]
+    },
+    {
+      "case": "nominal_decl_and_extend_translation",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/NominalDeclTranslator.cj",
+      "symbols": [
+        "NominalDeclTranslator",
+        "CreateAnnoFactoryFuncSig",
+        "CreateClassStructDeclVarInit",
+        "SetClassSuperClass",
+        "SetClassImplementedInterface",
+        "TranslateMemberDecl"
+      ]
+    },
+    {
+      "case": "top_level_decl_and_mono_function_creation",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/DeclTranslator.cj",
+      "symbols": [
+        "DeclTranslator",
+        "CacheTopLevelDeclToGlobalSymbolTable",
+        "CreateCustomTypeDef",
+        "FunctionAttrs",
+        "CreateMonoFunction",
+        "CreateFuncSignatureAndSetGlobalCache",
+        "FlattenGlobalVarWithPatternDecl"
+      ]
+    },
+    {
+      "case": "ast_translator_utilities_and_operators",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorAST.cj",
+      "symbols": [
+        "TranslatorAST",
+        "GetSuperInstanceVarSize",
+        "HasDelegatedThisCall",
+        "CollectInstantiatedFuncNodes",
+        "NeedCreateDebugForFirstParam"
+      ]
+    },
+    {
+      "case": "inline_asm_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorInlineAsm.cj",
+      "symbols": [
+        "WildcardAsmOutputType"
+      ]
+    },
+    {
+      "case": "ast2chir_helpers_and_attr_builder",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIRHelpers.cj",
+      "symbols": [
+        "ElementList",
+        "AddElement",
+        "HasElement",
+        "BuildAttr"
+      ]
+    },
+    {
+      "case": "body_translation_context",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaBodyTranslationContext.cj",
+      "symbols": [
+        "ArenaBodyTranslationContext"
+      ]
+    },
+    {
+      "case": "arena_declaration_helpers",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaDeclarations.cj",
+      "symbols": [
+        "DeclarationIds",
+        "DeclReceiverType",
+        "FindDefinition",
+        "ReturnsReceiver",
+        "IsConstructorRow",
+        "IsOptionLayout"
+      ]
+    },
+    {
+      "case": "ast2chir_node_symbol_map",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/FaithfulAST2CHIRNodeMap.cj",
+      "symbols": [
+        "AST2CHIRNodeMap",
+        "ArenaDeclRef"
+      ]
+    },
+    {
+      "case": "bchir_bytecode_and_clone_model",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIR.cj",
+      "symbols": [
+        "BCHIRDefinition",
+        "Push8Bytes",
+        "Get8Bytes",
+        "Resize",
+        "BCHIR",
+        "Clone",
+        "BCHIRDefaultFunctionKind",
+        "LinkDefaultFunctions"
+      ]
+    },
+    {
+      "case": "bchir_atomic_opcode_and_switch_mask",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/CHIR2BCHIRAtomic.cj",
+      "symbols": [
+        "BCHIRPrimitiveTypeKindToOpCode",
+        "BCHIRUnaryExprKindToOpCode",
+        "BCHIRBinaryExprKindToOpCode",
+        "BCHIRBinaryExprKindWithExceptionToOpCode",
+        "BCHIRSwitchCaseValue",
+        "BCHIRIsWideIntegerOp"
+      ]
+    },
+    {
+      "case": "bchir_intrinsic_refeq_dispatch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRIntrinsic.cj",
+      "symbols": [
+        "BCHIRIntrinsic",
+        "ToByteCodeKind",
+        "IsReferenceEquality",
+        "ReferenceEquals"
+      ]
+    },
+    {
+      "case": "bchir_interpreter_value_utils",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/InterpreterValueUtils.cj",
+      "symbols": [
+        "IValUtils",
+        "SizeOf",
+        "Equals",
+        "IsTruthy",
+        "StringToArray"
+      ]
+    },
+    {
+      "case": "bchir_chir2bchir_frontend",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/CHIR2BCHIR.cj",
+      "symbols": [
+        "CHIR2BCHIR"
+      ]
+    },
+    {
+      "case": "bchir_interpreter_result_enum",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/Interpreter.cj",
+      "symbols": [
+        "IResult"
+      ]
+    },
+    {
+      "case": "bchir_interpreter_float_and_cast_audit",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "symbols": [
+        "BCHIRInterpreter",
+        "CastOrRaiseExceptionForInt",
+        "CastOrRaiseExceptionForFloat",
+        "CastIntegerToTypeKind",
+        "IsTypecastOverflowForFloat",
+        "Float64Mod2Pow64",
+        "FloatCastWrappingInt",
+        "InterpretSwitchWithType",
+        "EvaluateFloatBinary"
+      ]
+    },
+    {
+      "case": "dataflow_rpo_worklist",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDataflowFramework.cj",
+      "symbols": [
+        "ArenaBlockWorkItem",
+        "ArenaBlockOrder",
+        "ArenaDataflowFramework",
+        "Schedule",
+        "Solve"
+      ]
+    },
+    {
+      "case": "call_graph_tarjan_scc",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaCallGraph.cj",
+      "symbols": [
+        "ArenaCallGraph",
+        "BuildDirectEdges",
+        "BuildFullEdges",
+        "BuildComponents",
+        "IsRecursive",
+        "ArenaOptEffectMap"
+      ]
+    },
+    {
+      "case": "tail_recursion_accumulator_opt",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTailRecursion.cj",
+      "symbols": [
+        "ArenaTailRecursion",
+        "FindSite",
+        "IdentityBits",
+        "PureAccumulatorOperand",
+        "Rewrite"
+      ]
+    },
+    {
+      "case": "recursive_base_case_guard_opt",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRecursiveBaseCase.cj",
+      "symbols": [
+        "ArenaInlineRecursiveBaseCase",
+        "BaseCaseComparison",
+        "SimpleIntegerExit",
+        "GuardRecursiveCall",
+        "CopyIntegerBase"
+      ]
+    },
+    {
+      "case": "private_fields_and_fill_forwarding",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaPrivateFields.cj",
+      "symbols": [
+        "ArenaForwardPrivateFields",
+        "CollectInitializer",
+        "PromoteFields",
+        "ForwardFill"
+      ]
+    },
+    {
+      "case": "type_info_loop_hoist_opt",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTypeInfoHoist.cj",
+      "symbols": [
+        "ArenaTypeInfoHoist",
+        "Loops",
+        "Move",
+        "Available",
+        "NonNull",
+        "Harmless"
+      ]
+    },
+    {
+      "case": "prune_unused_std_inits_opt",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaPruneUnusedStdInits.cj",
+      "symbols": [
+        "PURE_STD_PACKAGES",
+        "ArenaPruneUnusedStdInits",
+        "PruneReferences"
+      ]
+    },
+    {
+      "case": "local_opt_runner",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLocalOptRunner.cj",
+      "symbols": [
+        "ArenaLocalOptRunner",
+        "RunOnPackage"
+      ]
+    },
+    {
+      "case": "arena_package_and_wire_model",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaPackage.cj",
+      "symbols": [
+        "ChirArenaPackage"
+      ]
+    },
+    {
+      "case": "wire_model_annotation_constants",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaWireModel.cj",
+      "symbols": [
+        "CHIRFB_ANNOTATION_NEED_CHECK_CAST",
+        "CHIRFB_ANNOTATION_GENERATED_FROM_FOR_IN",
+        "CHIRFB_ANNOTATION_IS_AUTO_ENV_CLASS"
+      ]
+    },
+    {
+      "case": "plugin_hidden_param_lowering",
+      "repo": "cjcj",
+      "file": "packages/chir/src/PluginLowering.cj",
+      "symbols": [
+        "AppendHiddenParameter"
+      ]
+    },
+    {
+      "case": "chir_utils_and_constants",
+      "repo": "cjcj",
+      "file": "packages/chir/src/Utils.cj",
+      "symbols": [
+        "GV_PKG_INIT_ONCE_FLAG",
+        "GetNameOfDefinedPackage",
+        "ToPosInfo",
+        "ToRange"
+      ]
+    },
+    {
+      "case": "chir_constant_utils",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ConstantUtils.cj",
+      "symbols": [
+        "GLOBAL_VALUE_PREFIX",
+        "CLASS_REF_DIM"
+      ]
+    },
+    {
+      "case": "chir_serialization_format",
+      "repo": "cjcj",
+      "file": "packages/chir/src/CHIRSerializationFormat.cj",
+      "symbols": [
+        "CHIRWireEncodeField",
+        "CHIRWireDecodeField",
+        "CHIRWireJoinFields",
+        "CHIRWireSplitFields"
+      ]
+    },
+    {
+      "case": "flatbuffer_value_read_write_bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferBindingsValue.cj",
+      "symbols": [
+        "PackageFormat_Value",
+        "PackageFormat_LiteralValue",
+        "PackageFormat_BoolLiteral"
+      ]
+    },
+    {
+      "case": "flatbuffer_core_write_bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferWriteBindingsCore.cj",
+      "symbols": [
+        "TypeBuilder",
+        "CreateType",
+        "CreateTypeDirect"
+      ]
+    },
+    {
+      "case": "flatbuffer_value_write_bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferWriteBindingsValue.cj",
+      "symbols": [
+        "ValueBuilder",
+        "CreateValue",
+        "CreateValueDirect"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "repo": "cjcj-runtime",
+  "suite": "rt_remaining_100pct",
+  "anchors": [
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_callbacks.cj",
+      "model": "callbacks",
+      "symbols": [
+        "zRuntimeCallbacksReset",
+        "zRuntimeCallbacksRegister",
+        "zRuntimeCallbacksIsWired"
+      ],
+      "machines": [
+        "Callbacks"
+      ],
+      "sha256": "431e33cc3c5e6e6bbf0ab7eb9871512aefc0f1866d0063211bd1d154e6eff83d"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_loader_hooks.cj",
+      "model": "loader_hooks",
+      "symbols": [
+        "rtLoaderHook",
+        "rtInstallLoaderHooks",
+        "rtUninstallLoaderHooks",
+        "rtLoaderThread",
+        "rtLoaderPin",
+        "rtLoaderClose"
+      ],
+      "machines": [
+        "LoaderHooks",
+        "Borrow"
+      ],
+      "sha256": "56402f2e05d320ebc799ef0050bef7e77998b42a50bb4d618dc46701df096f69"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_signal_mutator.cj",
+      "model": "signal",
+      "symbols": [
+        "rtSigPendingAdd",
+        "rtSigPendingTake",
+        "rtMutSuspendAction",
+        "rtMutSuspendSet",
+        "rtMutSuspendClear"
+      ],
+      "machines": [
+        "Priority"
+      ],
+      "sha256": "f4e103a645d6cc25a31caad5d808398a0a7ccd751fc52b578266c2a6a03bdfe1",
+      "tla": "Pending.tla"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_snapshot.cj",
+      "model": "snapshots",
+      "symbols": [
+        "makeSnapshot",
+        "snapshotFrame",
+        "rtGetAllThreadSnapshot",
+        "TRACE_ROOT",
+        "SNAPSHOTS_ROOT"
+      ],
+      "machines": [
+        "Snapshots"
+      ],
+      "sha256": "d6decf1655f705c2ca94d9f8b7105a456a682463ee06af1a04b9b9607509e18f"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_asm/src/ir/atomics_and_hooks.ll",
+      "model": "atomic_ir",
+      "symbols": [
+        "cj_atomic_load_u32",
+        "cj_atomic_load_u64",
+        "cj_atomic_store_u32",
+        "cj_atomic_store_u64",
+        "cj_atomic_cas_u32",
+        "cj_atomic_cas_u64",
+        "cj_atomic_xchg_u32",
+        "cj_atomic_xchg_u64",
+        "cj_atomic_fetch_add_u32",
+        "cj_atomic_fetch_add_u64",
+        "cj_atomic_fetch_or_u32",
+        "cj_atomic_fetch_or_u64",
+        "cj_atomic_fetch_and_u32",
+        "cj_atomic_fetch_and_u64",
+        "cj_atomic_fence_acq",
+        "cj_atomic_fence_rel",
+        "cj_atomic_fence_seqcst",
+        "__atomic_load_2",
+        "__atomic_store_2",
+        "__atomic_fetch_or_2",
+        "__atomic_fetch_and_2",
+        "cj_rt_root_slot",
+        "cj_rt_root_slots_bss",
+        "cj_sync_set_hooks",
+        "cj_sched_set_hooks",
+        "cj_api_set_hooks",
+        "lookup_hook",
+        "cj_sync_hook_call",
+        "cj_sched_hook_call",
+        "cj_api_hook_call",
+        "call3",
+        "call4",
+        "cj_darwin_set_syscall_handler",
+        "cj_sys_syscall6"
+      ],
+      "machines": [],
+      "sha256": "1f1aa15ae1f806256e5479257a9dd9b5e308b234558826155811c89244bcd6e8"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "model": "demangler",
+      "symbols": [
+        "dmLength",
+        "dmReject",
+        "dmStringName",
+        "dmStep"
+      ],
+      "machines": [
+        "Name"
+      ],
+      "sha256": "f65e71bf93d8fb380f364daecdf8d2cdc1e984c0fd5d0d55a696c181f381fed3"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/stack_stream.cj",
+      "model": "stack",
+      "symbols": [
+        "ehStreamLoadRecorded",
+        "ehStreamStart",
+        "ehStreamNext",
+        "ehStreamRebase",
+        "ehLiteEnd",
+        "ehTraceVectorEnd"
+      ],
+      "machines": [
+        "StackStream"
+      ],
+      "sha256": "3d06e47d43616186b6ffb538b8268edfb07a6ad94ebdd0c762dfc95400a34fbf"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/cj_file_access.cj",
+      "model": "file_access",
+      "symbols": [
+        "cjFileGlobalInitCopy",
+        "cjFileGlobalInitCount",
+        "cjFileMergeConfig",
+        "loaderDetectImageFormat"
+      ],
+      "machines": [
+        "InitPrefix"
+      ],
+      "sha256": "ba63831210fe2b15f007ba6fee70aac13c364ad9d1cef0297cfe8635995a9069"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/extension_meta.cj",
+      "model": "extensions",
+      "symbols": [
+        "typeExtNext",
+        "semverIsUnstable",
+        "XM_TYPE_EXT_BYTES"
+      ],
+      "machines": [],
+      "sha256": "77c369c81bb7e9c6df27427bb3153914b57826755ff6a4bc2b2f093425f0a649"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/field_info.cj",
+      "model": "fields",
+      "symbols": [
+        "miArrayViewInBounds",
+        "miValueRecordFootprint",
+        "fiFieldOffset",
+        "fiFieldType"
+      ],
+      "machines": [],
+      "sha256": "800dda07ad7f7fa52e2a196d3833cb80eacafc16449bbdaa0c50cae8ba69664b"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/package_init.cj",
+      "model": "coordinator",
+      "symbols": [
+        "piCoordinator",
+        "piPublish",
+        "piHasCycle",
+        "piBindToken",
+        "piResetUnitPreserveFutex",
+        "loaderPackageInitBegin",
+        "piFinishToken",
+        "loaderPackageInitOwnerExit",
+        "loaderPackageInitPurgeImage"
+      ],
+      "machines": [
+        "Package",
+        "WaitGraph"
+      ],
+      "sha256": "896b7ee6df0bdf05344235dd4b394d80f0b9ada3b5ce3011eb4bf084bad6e420",
+      "tla": "Coordinator.tla"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/reflect_meta.cj",
+      "model": "reflection",
+      "symbols": [
+        "tiHasReflection",
+        "loaderGetInstanceFieldInfo",
+        "loaderGetStaticFieldInfo",
+        "loaderGetInstanceMethodInfo",
+        "loaderGetStaticMethodInfo"
+      ],
+      "machines": [],
+      "sha256": "67a74f7e52a16d21fdb631389128836532204a3b84366f396966452932268765"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/reflect_runtime.cj",
+      "model": "reflect_runtime",
+      "symbols": [
+        "loaderGetActualParameterInfo",
+        "loaderCheckMethodActualArgs",
+        "loaderBuildAnnotations",
+        "loaderAcquireRawData",
+        "loaderReleaseRawData"
+      ],
+      "machines": [
+        "Parameters",
+        "Borrow"
+      ],
+      "sha256": "b15920f3b2fd353106eb08988e1551b3e0035a3e253bf3c730d5624f73970455"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_layout.cj",
+      "model": "layout",
+      "symbols": [
+        "tlAlign",
+        "tiTypeSize",
+        "tiLayoutAdd",
+        "tiLayoutArgs",
+        "tiLayoutFinish",
+        "tiGcTibSlots",
+        "tlMarkValue",
+        "tiGcTibBuild",
+        "tiCopyLayoutExceptUuid"
+      ],
+      "machines": [
+        "NativeLayout"
+      ],
+      "sha256": "39811894284f5ca1994d1289f72a29d5304fa73c0438714a68590acbedb2485f"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/atomic_prim.cj",
+      "model": "scheduler",
+      "symbols": [
+        "spinYieldMake",
+        "spinYieldWait",
+        "rawMutexTryLock",
+        "rawMutexLock",
+        "rawMutexUnlock",
+        "atomicFence"
+      ],
+      "machines": [
+        "Mutex"
+      ],
+      "sha256": "475653f873fd3e3949e66d728f952f62254ceb2e7bd085190a97dc926e3f53d0"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/dynamic_library.cj",
+      "model": "dynamic_library",
+      "symbols": [
+        "osDlclose",
+        "sysDlClose"
+      ],
+      "machines": [],
+      "sha256": "527e6702c20d2a093a4b56c87a2276fba01d756c8f59bb6c9b5ff9a204af555a"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/iouring_linux.cj",
+      "model": "iouring",
+      "symbols": [
+        "IoUringParams",
+        "IoUringSqe",
+        "IoUringCqe",
+        "IORING_CQE_BUFFER_SHIFT",
+        "sysIoUringEnter"
+      ],
+      "machines": [],
+      "sha256": "79be0eb7f4016070a2506234331df0ecce654bf2bed0a3fd328b0a02ed912a0a"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/asm/wasm_start.cj",
+      "model": "wasm_start",
+      "symbols": [
+        "cjw_call_main",
+        "cjw_linked_metadata",
+        "__CJMetadataStart"
+      ],
+      "machines": [
+        "Main"
+      ],
+      "sha256": "7c23b16ec7b0ed48bcdd3c5878b4c533fd4593e4439e1f5d86fef00e29099f05"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_runtime.cj",
+      "model": "wasm_runtime",
+      "symbols": [
+        "checkPayloadSize",
+        "CJ_MCC_WriteGenericPayload",
+        "CJ_MCC_ReadGenericPayload",
+        "CJ_MCC_ArrayCopyRef",
+        "CJ_MCC_SetGCThreshold",
+        "CJ_MCC_AcquireRawData",
+        "CJ_MCC_AtomicCompareAndSwapReference"
+      ],
+      "machines": [],
+      "sha256": "66eb88d4482e7a6e7235f1190e5c4c9a1d58119224a5f9ebb329a7dde921cde5"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_typeinfo.cj",
+      "model": "wasm_types",
+      "symbols": [
+        "CJW_INST_BUCKETS",
+        "findInst",
+        "hashInstExact",
+        "sameType",
+        "CJ_MCC_GetOrCreateTypeInfo"
+      ],
+      "machines": [
+        "WasmIntern"
+      ],
+      "sha256": "9c17a875308066475a6e127673b1482e08fc40e5596ad759a34ce5895c9568b6"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_cycle_live.cj",
+      "model": "selection",
+      "symbols": [
+        "zCycleLiveMarkStripeIndex",
+        "zSelSemiSort",
+        "zCycleLiveSelect"
+      ],
+      "machines": [
+        "Selector"
+      ],
+      "sha256": "ae71b010ad0a86e502fec03e8b48f2bceb2298de479a1de44758893c1aea1a15"
+    },
+    {
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_object.cj",
+      "model": "objects",
+      "symbols": [
+        "zObjectSizeForType",
+        "ZSlotIter",
+        "forType",
+        "next"
+      ],
+      "machines": [
+        "SlotIter"
+      ],
+      "sha256": "f6c340af7678cae78c737f7561e8acdc48e5acf36eb25881730050835aea62d9"
+    }
+  ]
+}

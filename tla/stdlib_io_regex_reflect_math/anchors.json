@@ -1,0 +1,1897 @@
+{
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "std.argopt CLI option DFA and argument-spec invariants",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "symbols": [
+        "ArgOpt",
+        "getArg",
+        "getUnparseArgs",
+        "getArgumentsMap",
+        "Arguments",
+        "setMyArgs",
+        "setUnparseArgs",
+        "getMyArgs",
+        "ErrorType",
+        "ParserHelper",
+        "getArgsMap",
+        "getArgsList"
+      ],
+      "patterns": [
+        "public enum ArgumentSpec",
+        "class ArgParser",
+        "func parseNoValueForShortOption\\("
+      ]
+    },
+    {
+      "model": "std.console UTF-8 reader and writer stream invariants",
+      "file": "stdlib/libs/std/console/console.cj",
+      "symbols": [
+        "Console",
+        "stdIn",
+        "stdOut",
+        "stdErr"
+      ],
+      "patterns": [
+        "\\bclass\\s+Console\\b",
+        "\\bprop\\s+stdIn\\b",
+        "\\bprop\\s+stdOut\\b"
+      ]
+    },
+    {
+      "model": "std.console UTF-8 reader and writer stream invariants",
+      "file": "stdlib/libs/std/console/console_reader.cj",
+      "symbols": [
+        "StructureString",
+        "CJ_CONSOLE_Readline",
+        "CJ_CONSOLE_ClearstdInerr",
+        "memcpy",
+        "memcpy_s",
+        "defaultCapacity",
+        "ConsoleReader",
+        "read",
+        "readln",
+        "withoutLineEnding",
+        "readToEnd",
+        "readUntil"
+      ],
+      "patterns": [
+        "\\bstruct\\s+StructureString\\b",
+        "\\bfunc\\s+CJ_CONSOLE_Readline\\b",
+        "\\bfunc\\s+CJ_CONSOLE_ClearstdInerr\\b"
+      ]
+    },
+    {
+      "model": "std.console UTF-8 reader and writer stream invariants",
+      "file": "stdlib/libs/std/console/console_writer.cj",
+      "symbols": [
+        "CJ_CONSOLE_Write",
+        "CJ_CONSOLE_Flush",
+        "CONSOLE_DIGITS100",
+        "consoleCalcNumLen",
+        "consoleWriteStackDigits64",
+        "ConsoleWriter",
+        "flush",
+        "write",
+        "writeln",
+        "writeRune",
+        "writeSigned",
+        "writeUnsigned"
+      ],
+      "patterns": [
+        "\\bfunc\\s+CJ_CONSOLE_Write\\b",
+        "\\bfunc\\s+CJ_CONSOLE_Flush\\b",
+        "\\bconst\\s+CONSOLE_DIGITS100\\b"
+      ]
+    },
+    {
+      "model": "std.convert numeric parsing/formatting round-trip and edge-case invariants",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "symbols": [
+        "FOTMAT_BASE_NUM_UI64_2",
+        "FOTMAT_BASE_NUM_UI64_8",
+        "FOTMAT_BASE_NUM_UI64_10",
+        "FOTMAT_BASE_NUM_UI64_16",
+        "MAXVAL_I8",
+        "MAXVAL_UI8",
+        "MAXVAL_I16",
+        "MAXVAL_UI16",
+        "MAXVAL_I32",
+        "MAXVAL_UI32",
+        "MAXVAL_I64",
+        "MAXVAL_UI64"
+      ],
+      "patterns": [
+        "func decodeDigit\\(b: Byte\\): UInt64",
+        "func radixDigitByte\\(d: UInt64\\): Byte",
+        "func strToChar\\(data: Array<Rune>\\): Option<Rune>"
+      ]
+    },
+    {
+      "model": "std.convert numeric parsing/formatting round-trip and edge-case invariants",
+      "file": "stdlib/libs/std/convert/float_pow5_table.cj",
+      "symbols": [
+        "FLOAT_POW5_MIN_EXP",
+        "FLOAT_POW5_MAX_EXP"
+      ],
+      "patterns": [
+        "\\bconst\\s+FLOAT_POW5_MIN_EXP\\b",
+        "\\bconst\\s+FLOAT_POW5_MAX_EXP\\b"
+      ]
+    },
+    {
+      "model": "std.convert numeric parsing/formatting round-trip and edge-case invariants",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "symbols": [
+        "CJ_FORMAT_Float64Formatter",
+        "CJ_FORMAT_Float64ToBuf",
+        "Formattable",
+        "format",
+        "MAX_FORMAT_WIDTH",
+        "MAX_FLOAT_PRECISION",
+        "Flags",
+        "Verify",
+        "verifyNumFormatArg",
+        "verifyIntFormatArg",
+        "verifyFloatFormatArg",
+        "verifyCharFormatArg"
+      ],
+      "patterns": [
+        "private func tryFormatFixedFast\\(",
+        "private func tryFormatSciOrGenFast\\(",
+        "private func formatFixedSmall\\("
+      ]
+    },
+    {
+      "model": "std.convert numeric parsing/formatting round-trip and edge-case invariants",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "symbols": [
+        "CJ_STRTOD",
+        "CJ_STRTOF_LEN",
+        "CJ_STRTOD_LEN",
+        "Parsable",
+        "parse",
+        "tryParse",
+        "RadixConvertible",
+        "toString",
+        "parseCompInt",
+        "tryParseCompInt",
+        "eightDigits",
+        "parseHexPrefix"
+      ],
+      "patterns": [
+        "private func eightDigits\\(bytes: Array<Byte>, i: Int64\\): UInt64",
+        "func fastParseSignedCore\\(",
+        "func fastParseUnsignedCore\\(",
+        "private func roundedFloat16\\("
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/arithmetic_exception.cj",
+      "symbols": [
+        "ArithmeticException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+ArithmeticException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/byte_extension.cj",
+      "symbols": [
+        "ASCII_UPPER_TO_LOWER_DIFF",
+        "isAsciiLetter",
+        "isAsciiNumber",
+        "isAsciiHex",
+        "isAsciiOct",
+        "isAsciiPunctuation",
+        "isAsciiGraphic",
+        "isAsciiControl",
+        "isAsciiNumberOrLetter",
+        "isAsciiLowerCase",
+        "isAsciiUpperCase",
+        "isAscii"
+      ],
+      "patterns": [
+        "\\bconst\\s+ASCII_UPPER_TO_LOWER_DIFF\\b",
+        "\\bfunc\\s+isAsciiLetter\\b",
+        "\\bfunc\\s+isAsciiNumber\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/comparable.cj",
+      "symbols": [
+        "Int64Less",
+        "Int64Greater",
+        "Int64LessOrEqual",
+        "Int64GreaterOrEqual",
+        "Int64Equal",
+        "Int64NotEqual",
+        "Int32Less",
+        "Int32Greater",
+        "Int32LessOrEqual",
+        "Int32GreaterOrEqual",
+        "Int32Equal",
+        "Int32NotEqual"
+      ],
+      "patterns": [
+        "\\bfunc\\s+Int64Less\\b",
+        "\\bfunc\\s+Int64Greater\\b",
+        "\\bfunc\\s+Int64LessOrEqual\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/countable.cj",
+      "symbols": [
+        "Countable",
+        "next",
+        "position"
+      ],
+      "patterns": [
+        "public interface Countable<T>",
+        "extend Rune <: Countable<Rune>"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/endian.cj",
+      "symbols": [
+        "Endian",
+        "Platform"
+      ],
+      "patterns": [
+        "\\benum\\s+Endian\\b",
+        "\\bprop\\s+Platform\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/equatable.cj",
+      "symbols": [
+        "Equal",
+        "NotEqual",
+        "Equatable"
+      ],
+      "patterns": [
+        "\\binterface\\s+Equal\\b",
+        "\\binterface\\s+NotEqual\\b",
+        "\\binterface\\s+Equatable\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/float.cj",
+      "symbols": [
+        "bitCast",
+        "fromBits",
+        "toBits",
+        "BitCastRange"
+      ],
+      "patterns": [
+        "\\bfunc\\s+bitCast\\b",
+        "\\bfunc\\s+fromBits\\b",
+        "\\bfunc\\s+toBits\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/illegal_argument_exception.cj",
+      "symbols": [
+        "IllegalArgumentException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+IllegalArgumentException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/illegal_format_exception.cj",
+      "symbols": [
+        "IllegalFormatException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+IllegalFormatException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/illegal_state_exception.cj",
+      "symbols": [
+        "IllegalStateException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+IllegalStateException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/index_out_of_bounds_exception.cj",
+      "symbols": [
+        "IndexOutOfBoundsException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+IndexOutOfBoundsException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/overflow_exception.cj",
+      "symbols": [
+        "OverflowException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+OverflowException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/range.cj",
+      "symbols": [
+        "Range",
+        "init",
+        "iterator",
+        "isEmpty",
+        "last",
+        "RangeIterator",
+        "next"
+      ],
+      "patterns": [
+        "public struct Range<T>",
+        "private const func last\\(\\)",
+        "public class RangeIterator<T>"
+      ]
+    },
+    {
+      "model": "std.core numeric bitcast, Range/Countable, Comparable, and ASCII/UTF-8 helpers",
+      "file": "stdlib/libs/std/core/string_dedup.cj",
+      "symbols": [
+        "canonicalizeStringBacking",
+        "canonicalizeString"
+      ],
+      "patterns": [
+        "\\bfunc\\s+canonicalizeStringBacking\\b",
+        "\\bfunc\\s+canonicalizeString\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/database.cj",
+      "symbols": [
+        "database"
+      ],
+      "patterns": [
+        "package\\s+std\\.database"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/column_info.cj",
+      "symbols": [
+        "ColumnInfo",
+        "name",
+        "typeName",
+        "length",
+        "scale",
+        "nullable",
+        "displaySize"
+      ],
+      "patterns": [
+        "\\binterface\\s+ColumnInfo\\b",
+        "\\bprop\\s+name\\b",
+        "\\bprop\\s+typeName\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/connection.cj",
+      "symbols": [
+        "Connection",
+        "state",
+        "getMetaData",
+        "prepareStatement",
+        "createTransaction"
+      ],
+      "patterns": [
+        "\\binterface\\s+Connection\\b",
+        "\\bprop\\s+state\\b",
+        "\\bfunc\\s+getMetaData\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/connection_state.cj",
+      "symbols": [
+        "ConnectionState"
+      ],
+      "patterns": [
+        "\\benum\\s+ConnectionState\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/datasource.cj",
+      "symbols": [
+        "Datasource",
+        "setOption",
+        "connect"
+      ],
+      "patterns": [
+        "\\binterface\\s+Datasource\\b",
+        "\\bfunc\\s+setOption\\b",
+        "\\bfunc\\s+connect\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/driver.cj",
+      "symbols": [
+        "Driver",
+        "name",
+        "version",
+        "preferredPooling",
+        "open"
+      ],
+      "patterns": [
+        "\\binterface\\s+Driver\\b",
+        "\\bprop\\s+name\\b",
+        "\\bprop\\s+version\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/driver_manager.cj",
+      "symbols": [
+        "DriverManager",
+        "register",
+        "deregister",
+        "getDriver",
+        "drivers"
+      ],
+      "patterns": [
+        "\\bclass\\s+DriverManager\\b",
+        "\\bfunc\\s+register\\b",
+        "\\bfunc\\s+deregister\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/pool.cj",
+      "symbols": [
+        "Pool",
+        "acquire",
+        "release",
+        "discard",
+        "Entry",
+        "value",
+        "idleDuration"
+      ],
+      "patterns": [
+        "\\binterface\\s+Pool\\b",
+        "\\bfunc\\s+acquire\\b",
+        "\\bfunc\\s+release\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/pool_option.cj",
+      "symbols": [
+        "Options"
+      ],
+      "patterns": [
+        "\\bstruct\\s+Options\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/pooled_datasource.cj",
+      "symbols": [
+        "PooledDatasource",
+        "DEFAULT_MAX_CONNS",
+        "DEFAULT_MAX_IDLE_CONNS",
+        "newConn",
+        "closeConn",
+        "idleTimeout",
+        "maxLifeTime",
+        "keepaliveTime",
+        "maxSize",
+        "maxIdleSize",
+        "connectionTimeout",
+        "setOption"
+      ],
+      "patterns": [
+        "public class PooledDatasource <: Datasource",
+        "private static const DEFAULT_MAX_IDLE_CONNS = 0i32",
+        "public func connect\\(\\): Connection"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/proxy_conn.cj",
+      "symbols": [
+        "ProxyConnection",
+        "state",
+        "getMetaData",
+        "isClosed",
+        "close",
+        "prepareStatement",
+        "createTransaction"
+      ],
+      "patterns": [
+        "class ProxyConnection <: Connection",
+        "public func prepareStatement\\(sql: String\\): Statement",
+        "public func close\\(\\): Unit"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/query_result.cj",
+      "symbols": [
+        "QueryResult",
+        "columnInfos",
+        "next",
+        "get",
+        "getOrNull"
+      ],
+      "patterns": [
+        "\\binterface\\s+QueryResult\\b",
+        "\\bprop\\s+columnInfos\\b",
+        "\\bfunc\\s+next\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/resource_pool.cj",
+      "symbols": [
+        "ResourcePool",
+        "maxSize",
+        "maxIdleSize",
+        "backgroundCheckIdleLife",
+        "checkLife",
+        "checkMaxLifeTime",
+        "checkIdleTimeout",
+        "getIdleEntry",
+        "acquire",
+        "createEntry",
+        "removeLiveEntryLocked",
+        "release"
+      ],
+      "patterns": [
+        "class ResourcePool<T>",
+        "func getIdleEntry\\(timeout: Duration\\): Option<Entry<T>>",
+        "func appendLegalIdleEntry\\("
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/sql_data_type.cj",
+      "symbols": [
+        "SqlDbType",
+        "name",
+        "SqlNullableDbType",
+        "SqlChar",
+        "value",
+        "SqlNullableChar",
+        "SqlVarchar",
+        "SqlNullableVarchar",
+        "SqlBinary",
+        "SqlNullableBinary",
+        "SqlVarBinary",
+        "SqlNullableVarBinary"
+      ],
+      "patterns": [
+        "\\binterface\\s+SqlDbType\\b",
+        "\\bprop\\s+name\\b",
+        "\\binterface\\s+SqlNullableDbType\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/sql_exception.cj",
+      "symbols": [
+        "SqlException",
+        "sqlState",
+        "errorCode",
+        "message",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+SqlException\\b",
+        "\\bprop\\s+sqlState\\b",
+        "\\bprop\\s+errorCode\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/sql_option.cj",
+      "symbols": [
+        "SqlOption",
+        "URL",
+        "Host",
+        "Username",
+        "Password",
+        "Driver",
+        "Database",
+        "Encoding",
+        "ConnectionTimeout",
+        "UpdateTimeout",
+        "QueryTimeout",
+        "FetchRows"
+      ],
+      "patterns": [
+        "\\bclass\\s+SqlOption\\b",
+        "\\bconst\\s+URL\\b",
+        "\\bconst\\s+Host\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/statement.cj",
+      "symbols": [
+        "Statement",
+        "parameterColumnInfos",
+        "setOption",
+        "update",
+        "query",
+        "set",
+        "setNull"
+      ],
+      "patterns": [
+        "\\binterface\\s+Statement\\b",
+        "\\bprop\\s+parameterColumnInfos\\b",
+        "\\bfunc\\s+setOption\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/transaction.cj",
+      "symbols": [
+        "TransactionIsoLevel",
+        "toString",
+        "hashCode",
+        "TransactionAccessMode",
+        "TransactionDeferrableMode",
+        "Transaction",
+        "isoLevel",
+        "accessMode",
+        "deferrableMode",
+        "begin",
+        "commit",
+        "rollback"
+      ],
+      "patterns": [
+        "\\benum\\s+TransactionIsoLevel\\b",
+        "\\bfunc\\s+toString\\b",
+        "\\bfunc\\s+hashCode\\b"
+      ]
+    },
+    {
+      "model": "std.database.sql ResourcePool lifecycle, proxy isolation, and SQL type invariants",
+      "file": "stdlib/libs/std/database/sql/update_result.cj",
+      "symbols": [
+        "UpdateResult",
+        "rowCount",
+        "lastInsertId"
+      ],
+      "patterns": [
+        "\\binterface\\s+UpdateResult\\b",
+        "\\bprop\\s+rowCount\\b",
+        "\\bprop\\s+lastInsertId\\b"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "symbols": [
+        "BufferedInputStream",
+        "read",
+        "readByte",
+        "reset",
+        "fillInBuf",
+        "close",
+        "isClosed",
+        "seek",
+        "unreadLength",
+        "position",
+        "remainLength",
+        "length"
+      ],
+      "patterns": [
+        "class BufferedInputStream<T>",
+        "inputStream\\.seek\\(Current\\(offset - unreadLength\\(\\)\\)\\)",
+        "availLen = -1",
+        "let size = len - len % inBuf\\.size"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "symbols": [
+        "BufferedOutputStream",
+        "write",
+        "writeByte",
+        "flushOutBuf",
+        "flush",
+        "reset",
+        "close",
+        "isClosed",
+        "seek",
+        "position",
+        "remainLength",
+        "length"
+      ],
+      "patterns": [
+        "class BufferedOutputStream<T>",
+        "if \\(_closed\\)",
+        "len < outBufSize && len <= outBufSize - curPos",
+        "_closed \\|\\| outputStream\\.isClosed\\(\\)"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/byte_buffer.cj",
+      "symbols": [
+        "ByteBuffer",
+        "DEFAULT_CAPACITY",
+        "capacity",
+        "clone",
+        "clear",
+        "bytes",
+        "read",
+        "readByte",
+        "write",
+        "writeRange",
+        "writeByte",
+        "setLength"
+      ],
+      "patterns": [
+        "class ByteBuffer <: IOStream & Seekable",
+        "this\\._length \\+= this\\.start - pos",
+        "if \\(oldSize > Int64\\.Max - additional\\)",
+        "myData\\.copyTo\\(itemData, 0, 0, start \\+ _length\\)"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/chained_input_stream.cj",
+      "symbols": [
+        "ChainedInputStream",
+        "read"
+      ],
+      "patterns": [
+        "class ChainedInputStream<T>",
+        "if \\(curIndex >= inputArrSize\\)",
+        "else if \\(readNum < 0\\)"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/content_format_exception.cj",
+      "symbols": [
+        "ContentFormatException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+ContentFormatException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/io_exception.cj",
+      "symbols": [
+        "IOException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+IOException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/io_utils.cj",
+      "symbols": [
+        "SeekPosition",
+        "readString",
+        "readStringUnchecked",
+        "readToEnd",
+        "readToEndWithSize",
+        "MAX_DIRECT_ALLOC_SIZE",
+        "copy"
+      ],
+      "patterns": [
+        "enum SeekPosition",
+        "public func readString<T>",
+        "public func readToEnd<T>",
+        "public func copy\\(from: InputStream"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/multi_output_stream.cj",
+      "symbols": [
+        "MultiOutputStream",
+        "write",
+        "flush"
+      ],
+      "patterns": [
+        "\\bclass\\s+MultiOutputStream\\b",
+        "\\bfunc\\s+write\\b",
+        "\\bfunc\\s+flush\\b"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/stream.cj",
+      "symbols": [
+        "DEFAULT_BUFFER_CAPACITY",
+        "InputStream",
+        "read",
+        "OutputStream",
+        "write",
+        "flush",
+        "IOStream",
+        "Seekable",
+        "seek",
+        "position",
+        "remainLength",
+        "length"
+      ],
+      "patterns": [
+        "\\bconst\\s+DEFAULT_BUFFER_CAPACITY\\b",
+        "\\binterface\\s+InputStream\\b",
+        "\\bfunc\\s+read\\b"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/string_reader.cj",
+      "symbols": [
+        "HIGH_1_UInt8",
+        "StringReader",
+        "read",
+        "runes",
+        "readln",
+        "lines",
+        "readToEnd",
+        "readUntil",
+        "isFinished",
+        "updateInBufInfo",
+        "readCharFromInbuf",
+        "ensureAvailable"
+      ],
+      "patterns": [
+        "class StringReader<T>",
+        "if \\(inputBIS\\.availLen < 4\\)",
+        "0x0a0a0a0a0a0a0a0au64",
+        "decodeStringReaderSlice"
+      ]
+    },
+    {
+      "model": "std.io stream buffer, seek, and reader/writer invariants",
+      "file": "stdlib/libs/std/io/string_writer.cj",
+      "symbols": [
+        "IO_DIGITS100",
+        "ioCalcNumLen",
+        "ioWriteDigits64ToArray",
+        "ioWriteDigits64ToStack",
+        "StringWriter",
+        "flush",
+        "write",
+        "ensureEnoughOutBuf",
+        "writeFixed6Parts",
+        "writeln",
+        "close",
+        "isClosed"
+      ],
+      "patterns": [
+        "class StringWriter<T>",
+        "0u64 - UInt64\\(v\\)",
+        "if \\(exp >= 1006 && exp <= 1066\\)",
+        "writeFixed6Parts"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/math_enum.cj",
+      "symbols": [
+        "RoundingMode",
+        "toString"
+      ],
+      "patterns": [
+        "\\benum\\s+RoundingMode\\b",
+        "\\bfunc\\s+toString\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/math_extension.cj",
+      "symbols": [
+        "GetPI",
+        "GetE",
+        "getMax",
+        "getMin",
+        "isSigned",
+        "getPI",
+        "getE",
+        "getNaN",
+        "getInf",
+        "getMinDenormal",
+        "getMinNormal"
+      ],
+      "patterns": [
+        "\\bfunc\\s+GetPI\\b",
+        "\\bfunc\\s+GetE\\b",
+        "\\bfunc\\s+getMax\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "symbols": [
+        "cbrt",
+        "logBase",
+        "gamma",
+        "erf",
+        "tan",
+        "asin",
+        "acos",
+        "atan",
+        "sinh",
+        "cosh",
+        "tanh",
+        "asinh"
+      ],
+      "patterns": [
+        "\\bfunc\\s+cbrt\\b",
+        "\\bfunc\\s+logBase\\b",
+        "\\bfunc\\s+gamma\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "symbols": [
+        "abs",
+        "sqrt",
+        "exp",
+        "exp2",
+        "log10",
+        "log2",
+        "log",
+        "floor",
+        "ceil",
+        "trunc",
+        "sin",
+        "cos"
+      ],
+      "patterns": [
+        "public func abs\\(x: Int64\\): Int64",
+        "public func pow\\(base: Float64, exponent: Int64\\): Float64",
+        "0u64 - UInt64\\(exponent\\)"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/math_interface.cj",
+      "symbols": [
+        "MathExtension",
+        "GetPI",
+        "GetE",
+        "MaxMinValue",
+        "getMax",
+        "getMin",
+        "Number",
+        "Integer",
+        "isSigned",
+        "FloatingPoint",
+        "getPI",
+        "getE"
+      ],
+      "patterns": [
+        "\\binterface\\s+MathExtension\\b",
+        "\\bfunc\\s+GetPI\\b",
+        "\\bfunc\\s+GetE\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/native.cj",
+      "symbols": [
+        "CJ_MATH_Tan",
+        "CJ_MATH_Tanf",
+        "CJ_MATH_Asin",
+        "CJ_MATH_Asinf",
+        "CJ_MATH_Acos",
+        "CJ_MATH_Acosf",
+        "CJ_MATH_Atan",
+        "CJ_MATH_Atanf",
+        "CJ_MATH_Atan2",
+        "CJ_MATH_Atan2f",
+        "CJ_MATH_Sinh",
+        "CJ_MATH_Sinhf"
+      ],
+      "patterns": [
+        "\\bfunc\\s+CJ_MATH_Tan\\b",
+        "\\bfunc\\s+CJ_MATH_Tanf\\b",
+        "\\bfunc\\s+CJ_MATH_Asin\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/native_cjnative.cj",
+      "symbols": [
+        "intrinsicSin",
+        "intrinsicCos",
+        "intrinsicExp",
+        "intrinsicExp2",
+        "intrinsicLog",
+        "intrinsicLog2",
+        "intrinsicLog10",
+        "intrinsicSqrt",
+        "intrinsicFloor",
+        "intrinsicCeil",
+        "intrinsicTrunc",
+        "intrinsicRound"
+      ],
+      "patterns": [
+        "\\bfunc\\s+intrinsicSin\\b",
+        "\\bfunc\\s+intrinsicCos\\b",
+        "\\bfunc\\s+intrinsicExp\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "symbols": [
+        "DIGIT_DIFF",
+        "LETTER_UPPER_DIFF",
+        "LETTER_LOWER_DIFF",
+        "UINT32_BIT_WIDTH",
+        "BigInt",
+        "sign",
+        "bitLen",
+        "randomProbablePrime",
+        "testBit",
+        "lowestOneBit",
+        "setBit",
+        "clearBit"
+      ],
+      "patterns": [
+        "public struct BigInt",
+        "!UInt64\\(UIntNative\\.Max >> 1\\)",
+        "public init\\(n: Int64\\)"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/numeric/big_int_extension.cj",
+      "symbols": [
+        "parse",
+        "tryParse",
+        "toString",
+        "format",
+        "paddingString",
+        "toNumberString",
+        "fillZeroByPrecision",
+        "toBinary",
+        "toOctal",
+        "toHex",
+        "toStringByBits",
+        "toDecimal"
+      ],
+      "patterns": [
+        "\\bfunc\\s+parse\\b",
+        "\\bfunc\\s+tryParse\\b",
+        "\\bfunc\\s+toString\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "symbols": [
+        "reinterpretAsInt",
+        "Decimal",
+        "scale",
+        "precision",
+        "value",
+        "sign",
+        "parseComponents",
+        "add",
+        "sub",
+        "mul",
+        "div",
+        "divWithPrecision"
+      ],
+      "patterns": [
+        "\\bfunc\\s+reinterpretAsInt\\b",
+        "\\bstruct\\s+Decimal\\b",
+        "\\bprop\\s+scale\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/numeric/decimal_context.cj",
+      "symbols": [
+        "OverflowStrategy",
+        "toString"
+      ],
+      "patterns": [
+        "\\benum\\s+OverflowStrategy\\b",
+        "\\bfunc\\s+toString\\b"
+      ]
+    },
+    {
+      "model": "std.math and std.math.numeric arithmetic, bit-ops, BigInt, and Decimal invariants",
+      "file": "stdlib/libs/std/math/numeric/decimal_extension.cj",
+      "symbols": [
+        "parse",
+        "tryParse",
+        "format"
+      ],
+      "patterns": [
+        "\\bfunc\\s+parse\\b",
+        "\\bfunc\\s+tryParse\\b",
+        "\\bfunc\\s+format\\b"
+      ]
+    },
+    {
+      "model": "std.overflow checked, carrying, saturating, throwing, and wrapping arithmetic",
+      "file": "stdlib/libs/std/overflow/carrying_op.cj",
+      "symbols": [
+        "CarryingOp",
+        "carryingAdd",
+        "carryingSub",
+        "carryingMul",
+        "carryingDiv",
+        "carryingMod",
+        "carryingInc",
+        "carryingDec",
+        "carryingNeg",
+        "carryingShl",
+        "carryingShr",
+        "CarryingPow"
+      ],
+      "patterns": [
+        "\\binterface\\s+CarryingOp\\b",
+        "\\bfunc\\s+carryingAdd\\b",
+        "\\bfunc\\s+carryingSub\\b"
+      ]
+    },
+    {
+      "model": "std.overflow checked, carrying, saturating, throwing, and wrapping arithmetic",
+      "file": "stdlib/libs/std/overflow/checked_op.cj",
+      "symbols": [
+        "NATIVE_64_BIT_WIDTH",
+        "NATIVE_32_BIT_WIDTH",
+        "NATIVE_64_MAX_SHIFT",
+        "NATIVE_32_MAX_SHIFT",
+        "NATIVE_64_SHIFT_MASK",
+        "NATIVE_32_SHIFT_MASK",
+        "nativeBitWidth",
+        "nativeMaxShift",
+        "nativeShiftConfig",
+        "CheckedOp",
+        "checkedAdd",
+        "checkedSub"
+      ],
+      "patterns": [
+        "\\bconst\\s+NATIVE_64_BIT_WIDTH\\b",
+        "\\bconst\\s+NATIVE_32_BIT_WIDTH\\b",
+        "\\bconst\\s+NATIVE_64_MAX_SHIFT\\b"
+      ]
+    },
+    {
+      "model": "std.overflow checked, carrying, saturating, throwing, and wrapping arithmetic",
+      "file": "stdlib/libs/std/overflow/checked_op_cjnative.cj",
+      "symbols": [
+        "checkedAdd",
+        "checkedSub",
+        "checkedMul",
+        "checkedDiv",
+        "checkedMod",
+        "checkedPow",
+        "checkedInc",
+        "checkedDec",
+        "checkedNeg",
+        "checkedShl",
+        "checkedShr"
+      ],
+      "patterns": [
+        "\\bfunc\\s+checkedAdd\\b",
+        "\\bfunc\\s+checkedSub\\b",
+        "\\bfunc\\s+checkedMul\\b"
+      ]
+    },
+    {
+      "model": "std.overflow checked, carrying, saturating, throwing, and wrapping arithmetic",
+      "file": "stdlib/libs/std/overflow/saturating_op.cj",
+      "symbols": [
+        "saturatingAdd",
+        "saturatingSub",
+        "saturatingMul",
+        "saturatingDiv",
+        "saturatingMod",
+        "saturatingPow",
+        "saturatingInc",
+        "saturatingNeg",
+        "saturatingDec",
+        "SaturatingOp",
+        "saturatingShl",
+        "saturatingShr"
+      ],
+      "patterns": [
+        "\\bfunc\\s+saturatingAdd\\b",
+        "\\bfunc\\s+saturatingSub\\b",
+        "\\bfunc\\s+saturatingMul\\b"
+      ]
+    },
+    {
+      "model": "std.overflow checked, carrying, saturating, throwing, and wrapping arithmetic",
+      "file": "stdlib/libs/std/overflow/throwing_op.cj",
+      "symbols": [
+        "throwingAdd",
+        "throwingSub",
+        "throwingMul",
+        "throwingDiv",
+        "throwingMod",
+        "throwingPow",
+        "throwingInc",
+        "throwingDec",
+        "throwingNeg",
+        "ThrowingOp",
+        "throwingShl",
+        "throwingShr"
+      ],
+      "patterns": [
+        "\\bfunc\\s+throwingAdd\\b",
+        "\\bfunc\\s+throwingSub\\b",
+        "\\bfunc\\s+throwingMul\\b"
+      ]
+    },
+    {
+      "model": "std.overflow checked, carrying, saturating, throwing, and wrapping arithmetic",
+      "file": "stdlib/libs/std/overflow/wrapping_op.cj",
+      "symbols": [
+        "wrappingAdd",
+        "wrappingSub",
+        "wrappingMul",
+        "wrappingDiv",
+        "wrappingMod",
+        "wrappingPow",
+        "wrappingInc",
+        "wrappingDec",
+        "wrappingNeg",
+        "WrappingOp",
+        "wrappingShl",
+        "wrappingShr"
+      ],
+      "patterns": [
+        "\\bfunc\\s+wrappingAdd\\b",
+        "\\bfunc\\s+wrappingSub\\b",
+        "\\bfunc\\s+wrappingMul\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/class_type_info_cjnative.cj",
+      "symbols": [
+        "constructorName",
+        "ClassTypeInfo",
+        "get",
+        "of",
+        "constructors",
+        "instanceVariables",
+        "variableArray",
+        "staticVariables",
+        "superClass",
+        "sealedSubclasses",
+        "construct",
+        "isOpen"
+      ],
+      "patterns": [
+        "\\bconst\\s+constructorName\\b",
+        "\\bclass\\s+ClassTypeInfo\\b",
+        "\\bfunc\\s+get\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/constants.cj",
+      "symbols": [
+        "FF_BYTE",
+        "NOTHING_QN",
+        "UNIT_QN",
+        "CHAR_QN",
+        "BOOL_QN",
+        "INT8_QN",
+        "INT16_QN",
+        "INT32_QN",
+        "INT64_QN",
+        "INT_NATIVE_QN",
+        "U_INT8_QN",
+        "U_INT16_QN"
+      ],
+      "patterns": [
+        "\\bconst\\s+FF_BYTE\\b",
+        "\\bconst\\s+NOTHING_QN\\b",
+        "\\bconst\\s+UNIT_QN\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/enum_type_info_cjnative.cj",
+      "symbols": [
+        "EnumConstructors",
+        "EnumTypeInfo",
+        "constructors",
+        "get",
+        "of",
+        "construct",
+        "destruct",
+        "getConstructor",
+        "getConstructorBySignature",
+        "getCachedConstructor",
+        "EnumConstructorInfo",
+        "annotations"
+      ],
+      "patterns": [
+        "public class EnumTypeInfo <: TypeInfo",
+        "public class EnumConstructorInfo",
+        "func findLastTopLevelDot\\(name: String\\): Int64"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/exception.cj",
+      "symbols": [
+        "ReflectException",
+        "getClassName",
+        "InfoNotFoundException",
+        "MisMatchException",
+        "IllegalSetException",
+        "IllegalTypeException",
+        "InvocationTargetException"
+      ],
+      "patterns": [
+        "\\bclass\\s+ReflectException\\b",
+        "\\bfunc\\s+getClassName\\b",
+        "\\bclass\\s+InfoNotFoundException\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/function_info_cjnative.cj",
+      "symbols": [
+        "GenericTypeInfo",
+        "getGenericParameters",
+        "getAnnotationArray",
+        "appendModifiers",
+        "appendParameters",
+        "functionToString",
+        "propertyToString",
+        "constructorToString",
+        "checkApplyWithGenericTypeArgs",
+        "getGenericTypeArgInfos",
+        "checkMethodGenericArgs",
+        "checkStaticDeclaringType"
+      ],
+      "patterns": [
+        "public class InstanceFunctionInfo",
+        "public class StaticFunctionInfo",
+        "public class ConstructorInfo",
+        "func checkMethodDeclaringClassType\\(instance: Any, declaringTypeInfo: CPointer<Unit>\\): Unit"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/function_type_info_cjnative.cj",
+      "symbols": [
+        "FunctionTypeInfo",
+        "parameters",
+        "returnType",
+        "getSignatureTypes",
+        "of",
+        "apply"
+      ],
+      "patterns": [
+        "\\bclass\\s+FunctionTypeInfo\\b",
+        "\\bprop\\s+parameters\\b",
+        "\\bprop\\s+returnType\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/interface_type_info_cjnative.cj",
+      "symbols": [
+        "InterfaceTypeInfo",
+        "get",
+        "of",
+        "sealedSubtypes",
+        "isSealed",
+        "findSubtypeFromPackage",
+        "getSubtypes"
+      ],
+      "patterns": [
+        "\\bclass\\s+InterfaceTypeInfo\\b",
+        "\\bfunc\\s+get\\b",
+        "\\bfunc\\s+of\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/intrinsic_cjnative.cj",
+      "symbols": [
+        "TYPE_INFO_KIND_OFFSET",
+        "TYPE_INFO_TYPE_ARGS_OFFSET",
+        "TYPE_INFO_SUPER_OFFSET",
+        "TYPE_KIND_CLASS",
+        "TYPE_KIND_INTERFACE",
+        "TYPE_KIND_FUNC",
+        "TYPE_KIND_TEMP_ENUM",
+        "TYPE_KIND_WEAKREF_CLASS",
+        "TYPE_KIND_FOREIGN_PROXY",
+        "TYPE_KIND_EXPORTED_REF",
+        "TYPE_KIND_FINALREF_CLASS",
+        "TYPE_KIND_GENERIC_CUSTOM"
+      ],
+      "patterns": [
+        "\\bconst\\s+TYPE_INFO_KIND_OFFSET\\b",
+        "\\bconst\\s+TYPE_INFO_TYPE_ARGS_OFFSET\\b",
+        "\\bconst\\s+TYPE_INFO_SUPER_OFFSET\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/modifier_info.cj",
+      "symbols": [
+        "ModifierInfo",
+        "byMask",
+        "isAbstract",
+        "isPublic",
+        "appendModifier",
+        "isMutable",
+        "hashCode",
+        "toString",
+        "containsModifier",
+        "getMask"
+      ],
+      "patterns": [
+        "public enum ModifierInfo",
+        "static func byMask\\(mask: UInt32\\)",
+        "static func isMutable\\(mask: UInt32\\): Bool"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/package_info_cjnative.cj",
+      "symbols": [
+        "PACKAGE_LOAD_FAIL",
+        "MULTI_PACKAGE_INFO",
+        "REPEATED_PACKAGE_LOAD",
+        "REPEATED_FILENAME_LOAD",
+        "MODULE_SUFFIX",
+        "PackageTypeInfos",
+        "PackageInfo",
+        "get",
+        "load",
+        "qualifiedName",
+        "name",
+        "organizationName"
+      ],
+      "patterns": [
+        "\\bconst\\s+PACKAGE_LOAD_FAIL\\b",
+        "\\bconst\\s+MULTI_PACKAGE_INFO\\b",
+        "\\bconst\\s+REPEATED_PACKAGE_LOAD\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/parameter_info_cjnative.cj",
+      "symbols": [
+        "ParameterInfo",
+        "index",
+        "name",
+        "typeInfo",
+        "annotations",
+        "findAnnotation",
+        "findAllAnnotations",
+        "getAllAnnotations",
+        "hashCode",
+        "toString"
+      ],
+      "patterns": [
+        "\\bclass\\s+ParameterInfo\\b",
+        "\\bprop\\s+index\\b",
+        "\\bprop\\s+name\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/primitive_type_info_cjnative.cj",
+      "symbols": [
+        "PrimitiveTypeInfo",
+        "get",
+        "of",
+        "checkPrimitive"
+      ],
+      "patterns": [
+        "\\bclass\\s+PrimitiveTypeInfo\\b",
+        "\\bfunc\\s+get\\b",
+        "\\bfunc\\s+of\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/struct_type_info_cjnative.cj",
+      "symbols": [
+        "StructTypeInfo",
+        "get",
+        "of",
+        "constructors",
+        "instanceVariables",
+        "variableArray",
+        "staticVariables",
+        "construct",
+        "getConstructor",
+        "getInstanceVariable",
+        "getStaticVariable"
+      ],
+      "patterns": [
+        "\\bclass\\s+StructTypeInfo\\b",
+        "\\bfunc\\s+get\\b",
+        "\\bfunc\\s+of\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/tuple_type_info_cjnative.cj",
+      "symbols": [
+        "TupleTypeInfo",
+        "elements",
+        "of",
+        "construct",
+        "destruct"
+      ],
+      "patterns": [
+        "\\bclass\\s+TupleTypeInfo\\b",
+        "\\bprop\\s+elements\\b",
+        "\\bfunc\\s+of\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "symbols": [
+        "UUID_OFFSET",
+        "TypeTemplate",
+        "get",
+        "info",
+        "TypeTemplateParser",
+        "parse",
+        "parseGenericString",
+        "InheritedAndExtendedMembers",
+        "ReflectName",
+        "ReflectBox",
+        "TypeMemo",
+        "InstanceMembers"
+      ],
+      "patterns": [
+        "sealed abstract class TypeInfo",
+        "static func getOrCreate\\(typeInfoPointer: CPointer<Unit>\\): TypeInfo",
+        "private static func parseGeneric\\(qualifiedName: String\\): String",
+        "private static func hasTrailingGenericInput\\(name: String\\): Bool"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/utils.cj",
+      "symbols": [
+        "Annotation",
+        "getTypeAnnotations",
+        "parseParameterTypes",
+        "matchesParameters",
+        "getByNameAndParamTypes",
+        "getByName",
+        "getTypeNameByQualifiedName",
+        "checkArgsSizeAndType",
+        "checkValueType",
+        "findAnnotation",
+        "findAllAnnotations"
+      ],
+      "patterns": [
+        "\\btype\\s+Annotation\\b",
+        "\\bfunc\\s+getTypeAnnotations\\b",
+        "\\bfunc\\s+parseParameterTypes\\b"
+      ]
+    },
+    {
+      "model": "std.reflect TypeInfo lookup, cache invalidation, and invocation safety",
+      "file": "stdlib/libs/std/reflect/variable_info_cjnative.cj",
+      "symbols": [
+        "getInstanceFieldNameString",
+        "getStaticFieldNameString",
+        "getInstanceFieldTypeInfo",
+        "getStaticFieldTypeInfo",
+        "getInstanceFieldAnnotationInfos",
+        "getStaticFieldAnnotationInfos",
+        "InstanceVariableInfo",
+        "name",
+        "typeInfo",
+        "modifiers",
+        "annotations",
+        "isMutable"
+      ],
+      "patterns": [
+        "public class InstanceVariableInfo",
+        "public class StaticVariableInfo",
+        "func checkDeclaringClassType\\(instance: Any\\): Unit"
+      ]
+    },
+    {
+      "model": "std.regex PCRE2 match termination, spans, and BytePattern invariants",
+      "file": "stdlib/libs/std/regex/match_data.cj",
+      "symbols": [
+        "UNCAPTURED_GROUP_INDEX",
+        "Position",
+        "MatchData",
+        "matchString",
+        "matchPosition",
+        "groupNumber",
+        "groupCount"
+      ],
+      "patterns": [
+        "const UNCAPTURED_GROUP_INDEX: Int64 = -1",
+        "public struct MatchData",
+        "public func matchPosition\\(group: String\\): Position",
+        "public func groupCount\\(\\): Int64"
+      ]
+    },
+    {
+      "model": "std.regex PCRE2 match termination, spans, and BytePattern invariants",
+      "file": "stdlib/libs/std/regex/matcher.cj",
+      "symbols": [
+        "Matcher",
+        "fullMatch",
+        "matchStart",
+        "checkBounds",
+        "find",
+        "findAll",
+        "allCount",
+        "replace",
+        "replaceAll",
+        "split",
+        "setRegion",
+        "region"
+      ],
+      "patterns": [
+        "public class Matcher",
+        "public func setRegion\\(beginIndex: Int64, endIndex: Int64\\): Matcher",
+        "replaceOffset \\+= delta"
+      ]
+    },
+    {
+      "model": "std.regex PCRE2 match termination, spans, and BytePattern invariants",
+      "file": "stdlib/libs/std/regex/native.cj",
+      "symbols": [
+        "RegexHandlePtr",
+        "Pcre2MatchDataPtr",
+        "Pcre2OvectorPtr",
+        "CompileResult",
+        "NameTableInfo",
+        "MatchSpan",
+        "MatchBatch",
+        "CJ_REGEX_Compile",
+        "CJ_REGEX_CreateMatchData",
+        "CJ_REGEX_Match",
+        "CJ_REGEX_GetOvector",
+        "CJ_REGEX_GetOvectorCount"
+      ],
+      "patterns": [
+        "\\btype\\s+RegexHandlePtr\\b",
+        "\\btype\\s+Pcre2MatchDataPtr\\b",
+        "\\btype\\s+Pcre2OvectorPtr\\b"
+      ]
+    },
+    {
+      "model": "std.regex PCRE2 match termination, spans, and BytePattern invariants",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "symbols": [
+        "blackBox",
+        "CJ_REGEX_TryCompileCached",
+        "CJ_REGEX_GetCaptureCount",
+        "CJ_REGEX_MatchSpan",
+        "CJ_REGEX_MatchGroups",
+        "FindIterator",
+        "next",
+        "wordByte",
+        "SHORT_SUBJECT_LIMIT",
+        "BytePattern",
+        "parse",
+        "first"
+      ],
+      "patterns": [
+        "private func wordByte\\(b: Byte\\): Bool",
+        "struct BytePattern",
+        "class Regex",
+        "func nextMatchOffset\\(input: String, position: Position\\): Int64"
+      ]
+    },
+    {
+      "model": "std.regex PCRE2 match termination, spans, and BytePattern invariants",
+      "file": "stdlib/libs/std/regex/regex_exception.cj",
+      "symbols": [
+        "RegexException",
+        "getClassName"
+      ],
+      "patterns": [
+        "\\bclass\\s+RegexException\\b",
+        "\\bfunc\\s+getClassName\\b"
+      ]
+    },
+    {
+      "model": "std.regex PCRE2 match termination, spans, and BytePattern invariants",
+      "file": "stdlib/libs/std/regex/regex_option.cj",
+      "symbols": [
+        "REGEX_NORMAL",
+        "REGEX_IGNORECASE",
+        "REGEX_MULTILINE",
+        "REGEX_UNICODE",
+        "RegexFlag",
+        "value",
+        "getValue",
+        "RegexOption",
+        "ignoreCase",
+        "multiLine",
+        "toString",
+        "toFlags"
+      ],
+      "patterns": [
+        "\\bconst\\s+REGEX_NORMAL\\b",
+        "\\bconst\\s+REGEX_IGNORECASE\\b",
+        "\\bconst\\s+REGEX_MULTILINE\\b"
+      ]
+    },
+    {
+      "model": "std.sort TimSort/PDQSort stability, sorting networks, and NaN partitioning",
+      "file": "stdlib/libs/std/sort/primitive_sort_fast_paths.cj",
+      "symbols": [
+        "PDQ_INSERTION_THRESHOLD",
+        "PDQ_UNGUARDED_INSERTION_THRESHOLD",
+        "PDQ_NINTHER_THRESHOLD",
+        "PDQ_PARTIAL_INSERTION_LIMIT",
+        "PDQ_BLOCK_THRESHOLD",
+        "RADIX_THRESHOLD_32",
+        "RADIX_THRESHOLD_64",
+        "BYTE_RANGE_THRESHOLD",
+        "tryPrimitiveUnstableSort",
+        "tryPrimitiveStableSort",
+        "stringPrefix",
+        "sortStringRun"
+      ],
+      "patterns": [
+        "private func sort5Asc<T>",
+        "private func sort8Asc<T>",
+        "private func tryStringPrefixSort"
+      ]
+    },
+    {
+      "model": "std.sort TimSort/PDQSort stability, sorting networks, and NaN partitioning",
+      "file": "stdlib/libs/std/sort/sort.cj",
+      "symbols": [
+        "sort",
+        "SortByExtension",
+        "sortBy",
+        "SortExtension",
+        "sortDescending"
+      ],
+      "patterns": [
+        "\\bfunc\\s+sort\\b",
+        "\\binterface\\s+SortByExtension\\b",
+        "\\bfunc\\s+sortBy\\b"
+      ]
+    },
+    {
+      "model": "std.sort TimSort/PDQSort stability, sorting networks, and NaN partitioning",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": [
+        "reverseRange",
+        "moveEqualPrefixAfterDescendingRun",
+        "insertPoint",
+        "recordMergedLeftRunAndKeepRightRun",
+        "compareSwap3",
+        "isAscending",
+        "isDescending",
+        "insertionSort",
+        "heapify",
+        "heapSort",
+        "getEqualPrefixInfo",
+        "handleShortSequence"
+      ],
+      "patterns": [
+        "\\bfunc\\s+reverseRange\\b",
+        "\\bfunc\\s+moveEqualPrefixAfterDescendingRun\\b",
+        "\\bfunc\\s+insertPoint\\b"
+      ]
+    },
+    {
+      "model": "std.sort TimSort/PDQSort stability, sorting networks, and NaN partitioning",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "symbols": [
+        "collectFloatNaNInfo",
+        "collectFloat16NaNInfo",
+        "collectFloat32NaNInfo",
+        "collectFloat64NaNInfo",
+        "floatComparatorIsDescending",
+        "comparatorCanOrderNaN",
+        "partitionFloatNaNStable",
+        "partitionFloatNaNUnstable",
+        "sortFloatNonNaNPart",
+        "trySortFloatDegenerateComparator",
+        "stableSort",
+        "stableSortArray"
+      ],
+      "patterns": [
+        "func trySortFloatDegenerateComparator<T>",
+        "private func maybeMerge\\(",
+        "func timSort\\(\\): Unit"
+      ]
+    },
+    {
+      "model": "std.sort TimSort/PDQSort stability, sorting networks, and NaN partitioning",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "symbols": [
+        "unstableSort",
+        "unstableSortArray",
+        "introSort",
+        "selectPartitionPivot",
+        "getPartition",
+        "selectPartitionPivotByComparator"
+      ],
+      "patterns": [
+        "\\bfunc\\s+unstableSort\\b",
+        "\\bfunc\\s+unstableSortArray\\b",
+        "\\bfunc\\s+introSort\\b"
+      ]
+    },
+    {
+      "model": "std.unicode UTF-8/Rune casing and whitespace boundary invariants",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "symbols": [
+        "CaseRange",
+        "UnicodeRange",
+        "SpecialCaseRange",
+        "UPPERLOWER",
+        "SPECIAL_UNICODE",
+        "CaseType",
+        "CasingOption",
+        "findCaseRange",
+        "findSpecialCaseRange",
+        "MAX_UNICODE_CODEPOINT",
+        "safeAddCodepoint",
+        "findRune"
+      ],
+      "patterns": [
+        "public interface UnicodeStringExtension",
+        "private func toCaseInternal\\(ct: CaseType\\): String",
+        "private func trimInternal\\(left: Bool, right: Bool\\): String"
+      ]
+    }
+  ]
+}

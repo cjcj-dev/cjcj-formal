@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ token.mutant.ll
+@@ -857,7 +857,7 @@
+   br i1 %Equal2, label %bb9, label %bb7, !dbg !308
+ 
+ bb9:                                              ; preds = %bb3
+-  %enum.field.ptr = getelementptr inbounds i8, ptr %x, i32 4, !dbg !304
++  %enum.field.ptr = getelementptr inbounds i8, ptr %x, i32 3, !dbg !304
+   %4 = load i64, ptr %enum.field.ptr, align 1, !dbg !304
+   store i64 %4, ptr %alloca1, align 8, !dbg !313
+   br label %bb2, !dbg !315

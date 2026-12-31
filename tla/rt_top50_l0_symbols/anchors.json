@@ -1,0 +1,553 @@
+{
+ "suite": "rt_top50_l0_symbols",
+ "repo": "cjcj-runtime",
+ "anchors": [
+  {
+   "model": "A30_NewArrayGeneric",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_alloc.cj",
+   "symbols": [
+    {
+     "name": "zMccNewArrayGeneric",
+     "line": 409
+    }
+   ],
+   "patterns": [
+    "return zMccNewArray64(arrayInfo, nElems)"
+   ]
+  },
+  {
+   "model": "A30_ArrayCopyStruct",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "symbols": [
+    {
+     "name": "zMccArrayCopyStruct",
+     "line": 1127
+    }
+   ],
+   "patterns": [
+    "srcSize > dstSize",
+    "while (lastOff + stride < srcSize)",
+    "while (off + stride <= srcSize)"
+   ]
+  },
+  {
+   "model": "A30_ArrayCopyGeneric",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "symbols": [
+    {
+     "name": "zMccArrayCopyGeneric",
+     "line": 1194
+    }
+   ],
+   "patterns": [
+    "if (srcSize < dstSize)"
+   ]
+  },
+  {
+   "model": "A30_CopySmallFast",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "symbols": [
+    {
+     "name": "zCopySmallFast",
+     "line": 481
+    }
+   ],
+   "patterns": [
+    "dst - src >= len && src - dst >= len"
+   ]
+  },
+  {
+   "model": "A30_CopyMaybeLocalStruct",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_local.cj",
+   "symbols": [
+    {
+     "name": "zCopyMaybeLocalStructImpl",
+     "line": 1033
+    }
+   ],
+   "patterns": [
+    "if (dst > src && dst - src < srcLen)",
+    "cursor = chosenOff"
+   ]
+  },
+  {
+   "model": "A30_AtomicCompareSwap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "symbols": [
+    {
+     "name": "zMccAtomicCompareSwapReference",
+     "line": 1335
+    }
+   ],
+   "patterns": [
+    "let freshCfg = zColor(h)",
+    "if (observed == curRaw)"
+   ]
+  },
+  {
+   "model": "A30_AtomicSwap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "symbols": [
+    {
+     "name": "zMccAtomicSwapReference",
+     "line": 1284
+    }
+   ],
+   "patterns": [
+    "atomicExchangeU64(zU64ToU64Ptr(field), colored)"
+   ]
+  },
+  {
+   "model": "A30_MarkObject",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_driver.cj",
+   "symbols": [
+    {
+     "name": "zMarkObject",
+     "line": 419
+    },
+    {
+     "name": "zMarkObject",
+     "line": 424
+    }
+   ],
+   "patterns": [
+    "zBitTest(liveMap, off) || !zBitSet(liveMap, off)"
+   ]
+  },
+  {
+   "model": "A30_VisitRuntimeRoots",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+   "symbols": [
+    {
+     "name": "zVisitRuntimeRoots",
+     "line": 1328
+    }
+   ],
+   "patterns": [
+    "while (idx != tail)"
+   ]
+  },
+  {
+   "model": "A30_NewAndInitEnumTuple",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_alloc.cj",
+   "symbols": [
+    {
+     "name": "zMccNewAndInitEnumTupleObject",
+     "line": 455
+    }
+   ],
+   "patterns": [
+    "start > count || len > count - start"
+   ]
+  },
+  {
+   "model": "A30_TryCopyFixed",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "symbols": [
+    {
+     "name": "zTryCopyFixed",
+     "line": 578
+    }
+   ],
+   "patterns": [
+    "dst - src < len"
+   ]
+  },
+  {
+   "model": "A30_GetEnumTag",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/reflect_runtime.cj",
+   "symbols": [
+    {
+     "name": "loaderGetEnumTag",
+     "line": 476
+    }
+   ],
+   "patterns": [
+    "Int32(Int8(rawReadU8(obj + 8u64)))"
+   ]
+  },
+  {
+   "model": "A30_MethodResolveGeneric",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/reflect_runtime.cj",
+   "symbols": [
+    {
+     "name": "methodResolveGenericType",
+     "line": 604
+    }
+   ],
+   "patterns": [
+    "if (UInt64(idx) >= length)",
+    "miArrayViewInBounds(start, length"
+   ]
+  },
+  {
+   "model": "A30_ParseEnumInfo",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "symbols": [
+    {
+     "name": "timParseEnumInfo",
+     "line": 1041
+    }
+   ],
+   "patterns": [
+    "omSetRef(dstC, dataRefOffset64(srcC))"
+   ]
+  },
+  {
+   "model": "A30_BuildNewTypeInfo",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "symbols": [
+    {
+     "name": "timBuildNewTypeInfo",
+     "line": 1185
+    }
+   ],
+   "patterns": [
+    "UInt8(typeArgNum)"
+   ]
+  },
+  {
+   "model": "A30_UpdateVMT",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "symbols": [
+    {
+     "name": "loaderUpdateVMT",
+     "line": 1808
+    }
+   ],
+   "patterns": [
+    "atomicCasValU32(wordPtr, cur, locked) != cur"
+   ]
+  },
+  {
+   "model": "A30_CollectSubPackages",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "symbols": [
+    {
+     "name": "loaderCollectSubPackagesPinned",
+     "line": 1650
+    }
+   ],
+   "patterns": [
+    "DYN_LIB_FLAG_CLOSING"
+   ]
+  },
+  {
+   "model": "A30_BuildFunctionRanges",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/image_registry.cj",
+   "symbols": [
+    {
+     "name": "buildFunctionRanges",
+     "line": 589
+    }
+   ],
+   "patterns": [
+    "Int64(Int32(rawReadU32(entryAddr)))"
+   ]
+  },
+  {
+   "model": "A30_IsSubType",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_typeinfo.cj",
+   "symbols": [
+    {
+     "name": "isSubTypeLocked",
+     "line": 792
+    }
+   ],
+   "patterns": [
+    "wasmReadU32(thatFnArgs + idx"
+   ]
+  },
+  {
+   "model": "A30_TryUpdateExtData",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_typeinfo.cj",
+   "symbols": [
+    {
+     "name": "tryUpdateExtData",
+     "line": 892
+    }
+   ],
+   "patterns": [
+    "CJW_ED_FTSIZE_OFFSET"
+   ]
+  },
+  {
+   "model": "A30_EnsureGCTib",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_gc.cj",
+   "symbols": [
+    {
+     "name": "ensureGCTibDepth",
+     "line": 265
+    }
+   ],
+   "patterns": [
+    "wasmAllocStatic("
+   ]
+  },
+  {
+   "model": "A30_StreamWait",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "symbols": [
+    {
+     "name": "streamWait",
+     "line": 740
+    },
+    {
+     "name": "streamWait",
+     "line": 746
+    }
+   ],
+   "patterns": [
+    "0x7fff_ffff_ffff_ffff"
+   ]
+  },
+  {
+   "model": "A30_SocketCompletion",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "symbols": [
+    {
+     "name": "socketCompletion",
+     "line": 206
+    },
+    {
+     "name": "socketCompletion",
+     "line": 212
+    }
+   ],
+   "patterns": [
+    "releaseOpSlot(state, opSlot)",
+    "result == -SYS_EINTR"
+   ]
+  },
+  {
+   "model": "A30_SockAccept",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/sock_core.cj",
+   "symbols": [
+    {
+     "name": "netSockAcceptTimeout",
+     "line": 405
+    }
+   ],
+   "patterns": [
+    "netPalClose(outFd)"
+   ]
+  },
+  {
+   "model": "A30_SockRecv",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/sock_core.cj",
+   "symbols": [
+    {
+     "name": "netSockRecvTimeout",
+     "line": 888
+    }
+   ],
+   "patterns": [
+    "if (e == SYS_EINTR)"
+   ]
+  },
+  {
+   "model": "A30_SockConnect",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/sock_core.cj",
+   "symbols": [
+    {
+     "name": "netSockConnectTimeout",
+     "line": 542
+    }
+   ],
+   "patterns": [
+    "if (soErr != 0"
+   ]
+  },
+  {
+   "model": "A30_CJThreadNewCore",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "symbols": [
+    {
+     "name": "schedLiveCJThreadNewCore",
+     "line": 2324
+    }
+   ],
+   "patterns": [
+    "allCJThreadRemove(cjt)"
+   ]
+  },
+  {
+   "model": "A30_TryStackGrow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "symbols": [
+    {
+     "name": "schedTryStackGrowForCJThread",
+     "line": 1157
+    }
+   ],
+   "patterns": [
+    "let newlyAcc = newTop - extra"
+   ]
+  },
+  {
+   "model": "A30_ResolveCgroupDir",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/width_ctl.cj",
+   "symbols": [
+    {
+     "name": "widthResolveCgroupDir",
+     "line": 802
+    }
+   ],
+   "patterns": [
+    "return baseLen"
+   ]
+  },
+  {
+   "model": "A30_ParseCpuMax",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/width_ctl.cj",
+   "symbols": [
+    {
+     "name": "widthParseCgroupCpuMax",
+     "line": 646
+    }
+   ],
+   "patterns": [
+    "if (!ok || period == 0"
+   ]
+  },
+  {
+   "model": "A30_ParsePsi",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/width_ctl.cj",
+   "symbols": [
+    {
+     "name": "widthParsePsiSomeAvg10Bp",
+     "line": 715
+    }
+   ],
+   "patterns": [
+    "whole * 100"
+   ]
+  },
+  {
+   "model": "A30_LsdaActionChain",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/eh_lsda.cj",
+   "symbols": [
+    {
+     "name": "lsdaMatchActionChain",
+     "line": 411
+    }
+   ],
+   "patterns": [
+    "offsetBasePtr + nextOffDec.value"
+   ]
+  },
+  {
+   "model": "A30_StdPkg",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_eh/src/demangle_text.cj",
+   "symbols": [
+    {
+     "name": "dmStdPkg",
+     "line": 384
+    }
+   ],
+   "patterns": [
+    "dmPairKey(cx, s, idx)"
+   ]
+  }
+ ],
+ "finding_lines": [
+  {
+   "file": "packages/rt_loader/src/reflect_runtime.cj",
+   "line": 508,
+   "text": "Int32(Int8("
+  },
+  {
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "line": 1129,
+   "text": "srcSize > dstSize"
+  },
+  {
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "line": 1160,
+   "text": "lastOff + stride < srcSize"
+  },
+  {
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "line": 1149,
+   "text": "gctib == 0"
+  },
+  {
+   "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+   "line": 1292,
+   "text": "let cfg = zColor(h)"
+  },
+  {
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 1093,
+   "text": "ctorsCopy != 0"
+  },
+  {
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 1253,
+   "text": "state != 0"
+  },
+  {
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 1862,
+   "text": "loaderUpdateVMT(sup, itf, supEd)"
+  },
+  {
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 821,
+   "text": "getSchdfdEntry(fd, false)"
+  },
+  {
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 1710,
+   "text": "newBuf == 0"
+  },
+  {
+   "file": "packages/rt_wasm/wasm_gc.cj",
+   "line": 283,
+   "text": "wasmAllocStatic"
+  },
+  {
+   "file": "packages/rt_net/src/sock_core.cj",
+   "line": 597,
+   "text": "NET_EINPROGRESS"
+  },
+  {
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 1325,
+   "text": "argSize > 255u32"
+  }
+ ]
+}

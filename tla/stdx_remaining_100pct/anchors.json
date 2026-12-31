@@ -1,0 +1,1608 @@
+{
+  "suite": "stdx_remaining_100pct",
+  "wave": 26,
+  "repo": "cangjie-stdx",
+  "revision": "653bf585dcad6b2ffefadc3166d8816c0b7ac142",
+  "baseline": "cjcj-formal@98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee + wave24/stdx_protocols_codecs_actors",
+  "new_files": 60,
+  "anchors": [
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/ast_rewriter.cj",
+      "symbols": [
+        "ChildCollector",
+        "collectChildNodes",
+        "walkAndRewrite",
+        "walkAndRewriteSpecialNode",
+        "isRewritedChild"
+      ],
+      "lines": {
+        "ChildCollector": 241,
+        "collectChildNodes": 250,
+        "walkAndRewrite": 53,
+        "walkAndRewriteSpecialNode": 100,
+        "isRewritedChild": 24
+      },
+      "sha256": "04042e4dd21b5b760d9fec8fc914dd05ff69ec90ceded5ec7c7203fa7843c24c",
+      "new_to_baseline": true
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "symbols": [
+        "visitTuplePattern",
+        "visitMacroExpandExpr"
+      ],
+      "lines": {
+        "visitTuplePattern": 795,
+        "visitMacroExpandExpr": 556
+      },
+      "sha256": "49af3afd18f7e8ad07fbe0b778ef729dba5f6f4f7d2af3463e08dde3c2d7a673",
+      "new_to_baseline": true
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/basic.cj",
+      "symbols": [
+        "ParsingResult",
+        "Diagnostic"
+      ],
+      "lines": {
+        "ParsingResult": 29,
+        "Diagnostic": 18
+      },
+      "sha256": "812ea7c711a8b20a7d59458dfbd526c3d1b88f5cb75854ac134ee11f5faaa372",
+      "new_to_baseline": true
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/ffi.cj",
+      "symbols": [
+        "BUFFER_HEADER_SIZE",
+        "genSyntaxFormatNode"
+      ],
+      "lines": {
+        "BUFFER_HEADER_SIZE": 29,
+        "genSyntaxFormatNode": 73
+      },
+      "sha256": "7df03a0e67c640ed986b2d2ef201ea2ce0c4f1e07f8364604488eaaf05d2728a",
+      "new_to_baseline": true
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/macro.cj",
+      "symbols": [
+        "translateMacroInputs",
+        "createMacroOptionalTokenRange",
+        "MacroExpandExpr"
+      ],
+      "lines": {
+        "translateMacroInputs": 31,
+        "createMacroOptionalTokenRange": 13,
+        "MacroExpandExpr": 202
+      },
+      "sha256": "4e513227c10ecce7645f5e591eb77ec1bec3a13932ee0e8120020272ac6bbbe3",
+      "new_to_baseline": true
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/pattern.cj",
+      "symbols": [
+        "TuplePattern",
+        "getCommasPos"
+      ],
+      "lines": {
+        "TuplePattern": 253,
+        "getCommasPos": 283
+      },
+      "sha256": "3b9f896fc655e40d6fd879a0458ef92346afec0e43e01bdf15f6d42dc35e7129",
+      "new_to_baseline": true
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/offset.cj",
+      "symbols": [
+        "move",
+        "moveString",
+        "moveNode"
+      ],
+      "lines": {
+        "move": 19,
+        "moveString": 31,
+        "moveNode": 40
+      },
+      "sha256": "4da261c05373b43f52d67a5a083d48de01772736b6fc48a43dc37d49af539cf5",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/code_position.cj",
+      "symbols": [
+        "CodePosition",
+        "CodePositionRange"
+      ],
+      "lines": {
+        "CodePosition": 23,
+        "CodePositionRange": 74
+      },
+      "sha256": "4414da8a81a8ce38b09a9aa7d00a1d72fe6b3e04bc5db6ba6c56c44a559432ea",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/parser.cj",
+      "symbols": [
+        "parseText"
+      ],
+      "lines": {
+        "parseText": 47
+      },
+      "sha256": "81d341c2d06fdf2a29e27976e514f3bd602fe6f7ff970a4a4b01cf83ab8a8742",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/public_parse_apis.cj",
+      "symbols": [
+        "skipRedundancy",
+        "parseText"
+      ],
+      "lines": {
+        "skipRedundancy": 39,
+        "parseText": 52
+      },
+      "sha256": "4d1c5e3eb5c3e903ad97c83d4d7fc96498dde0a7c03af086054bb17e2fffd893",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/parser_impl.cj",
+      "symbols": [
+        "transTuplePattern"
+      ],
+      "lines": {
+        "transTuplePattern": 3538
+      },
+      "sha256": "5a15a4bb6234e017d9115ae8c9e0e9dc58f82382a64bea84c55fe2c057c9ec48",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_impl.cj",
+      "symbols": [
+        "NonTerminal",
+        "getOffset"
+      ],
+      "lines": {
+        "NonTerminal": 51,
+        "getOffset": 77
+      },
+      "sha256": "5f5a18e96f7f73aef412f0b84657fc1b901f829be05270c8f9d070f757a0fe2a",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_impl_creator.cj",
+      "symbols": [
+        "createTuplePatternImpl",
+        "createMacroExpandExprImpl"
+      ],
+      "lines": {
+        "createTuplePatternImpl": 2522,
+        "createMacroExpandExprImpl": 2022
+      },
+      "sha256": "bba03aab09b472a77c1fb3d5b300a0221955c4d2087a6c2f245cde828a873bb0",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "symbols": [
+        "transTuplePattern"
+      ],
+      "lines": {
+        "transTuplePattern": 3428
+      },
+      "sha256": "eaafabfbd3193de7ddd9cb36e171d50897cdae2bc137c9e712d3b51264088cba",
+      "new_to_baseline": false
+    },
+    {
+      "model": "syntax",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_tree_node.cj",
+      "symbols": [
+        "SyntaxTreeNode",
+        "toString"
+      ],
+      "lines": {
+        "SyntaxTreeNode": 25,
+        "toString": 49
+      },
+      "sha256": "b35b0e7bf4c19a23b746bc2b859faefb7da816b174ea25ce3b18e2a907cfa30f",
+      "new_to_baseline": false
+    },
+    {
+      "model": "pool",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "symbols": [
+        "tryReserveSlot",
+        "tryGetConnFromPool",
+        "returnConn",
+        "createReservedConn"
+      ],
+      "lines": {
+        "tryReserveSlot": 506,
+        "tryGetConnFromPool": 529,
+        "returnConn": 609,
+        "createReservedConn": 572
+      },
+      "sha256": "ac924aa581e15ee9c39e8a29cff04c6377645cf6fd3e87e7d358ccb9d15ced88",
+      "new_to_baseline": false
+    },
+    {
+      "model": "cookies",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie.cj",
+      "symbols": [
+        "isCookieNameValid",
+        "isCookieValueValid",
+        "isCookieValueCharValid"
+      ],
+      "lines": {
+        "isCookieNameValid": 208,
+        "isCookieValueValid": 232,
+        "isCookieValueCharValid": 254
+      },
+      "sha256": "59f62414c516668db9434ccb1223d4838cdbddcbf651a4ad889a9befeb707ba7",
+      "new_to_baseline": false
+    },
+    {
+      "model": "cookies",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "symbols": [
+        "parseSetCookieHeader",
+        "parseAttributes",
+        "parseMaxAge",
+        "computeDefaultPath",
+        "pathMatch",
+        "domainMatch",
+        "parseCookieMonthToken",
+        "toDateTime"
+      ],
+      "lines": {
+        "parseSetCookieHeader": 97,
+        "parseAttributes": 733,
+        "parseMaxAge": 789,
+        "computeDefaultPath": 699,
+        "pathMatch": 1131,
+        "domainMatch": 1105,
+        "parseCookieMonthToken": 912,
+        "toDateTime": 990
+      },
+      "sha256": "7a850186e7b24715702ab9186b8d8175b21a3372bfc60272deccddbc84f29150",
+      "new_to_baseline": false
+    },
+    {
+      "model": "cookies",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/str.cj",
+      "symbols": [
+        "HTTP_CHAR_LUT",
+        "isValidToken"
+      ],
+      "lines": {
+        "HTTP_CHAR_LUT": 46,
+        "isValidToken": 222
+      },
+      "sha256": "12e38d10ba13f6dbf2eda9ec4d188fafa181fd9c871e5d0190713d8714433d47",
+      "new_to_baseline": false
+    },
+    {
+      "model": "cookies",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/message_utils.cj",
+      "symbols": [
+        "isTokenString"
+      ],
+      "lines": {
+        "isTokenString": 178
+      },
+      "sha256": "8d086123c69de42c7fe7f28d4083d237b0ab44b9c0f971722bdc8d079d567832",
+      "new_to_baseline": false
+    },
+    {
+      "model": "streams",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/constants.cj",
+      "symbols": [
+        "MAX_STREAM_ID"
+      ],
+      "lines": {
+        "MAX_STREAM_ID": 83
+      },
+      "sha256": "3f65d0bef13d4acc64c857ab67565c46548baecb45d50cc0bca15806655b542a",
+      "new_to_baseline": false
+    },
+    {
+      "model": "streams",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client2_0.cj",
+      "symbols": [
+        "send",
+        "purgeStream",
+        "onGoawayRead",
+        "executeRequest",
+        "isIdempotentMethod",
+        "createPushStream",
+        "selectEngine",
+        "receive",
+        "requestImpl"
+      ],
+      "lines": {
+        "send": 961,
+        "purgeStream": 1137,
+        "onGoawayRead": 1218,
+        "executeRequest": 113,
+        "isIdempotentMethod": 207,
+        "createPushStream": 888,
+        "selectEngine": 147,
+        "receive": 1040,
+        "requestImpl": 89
+      },
+      "sha256": "9bdea35a9b25266c9bf9fd1fbbb5bf9b4326de1d473f0b461f29e3da7ef8aead",
+      "new_to_baseline": false
+    },
+    {
+      "model": "streams",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server2_0.cj",
+      "symbols": [
+        "getStream",
+        "verifyClientStreamId",
+        "createClientStream",
+        "createPushStream",
+        "purgeStream",
+        "BoundedIdRecord",
+        "record"
+      ],
+      "lines": {
+        "getStream": 957,
+        "verifyClientStreamId": 1063,
+        "createClientStream": 989,
+        "createPushStream": 1043,
+        "purgeStream": 1375,
+        "BoundedIdRecord": 1603,
+        "record": 1617
+      },
+      "sha256": "b271763e508843c959635f0c9d459bffd71196bb2946df8b92122477aaf4294c",
+      "new_to_baseline": false
+    },
+    {
+      "model": "redirect",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/client.cj",
+      "symbols": [
+        "doRequest",
+        "requestWithNegotiateRetry",
+        "redirectOnce",
+        "applyTrailersOnRedirect"
+      ],
+      "lines": {
+        "doRequest": 522,
+        "requestWithNegotiateRetry": 611,
+        "redirectOnce": 657,
+        "applyTrailersOnRedirect": 646
+      },
+      "sha256": "03d01eb9c80eaf8765a57caf3857f6663235aa00715b9d25536aafa311fe727b",
+      "new_to_baseline": false
+    },
+    {
+      "model": "redirect",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "symbols": [
+        "needRedirect"
+      ],
+      "lines": {
+        "needRedirect": 91
+      },
+      "sha256": "f56ec697e0471968c05d017a85a92dc56bca4c16d7de111e8299481826410bd6",
+      "new_to_baseline": false
+    },
+    {
+      "model": "codecs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "symbols": [
+        "escapeLengths",
+        "countJsonEscapeBytes",
+        "quotedJsonString"
+      ],
+      "lines": {
+        "escapeLengths": 20,
+        "countJsonEscapeBytes": 38,
+        "quotedJsonString": 48
+      },
+      "sha256": "985b36d58cda6772d888b454c36ab45d57ccef09cac2714077263a435814dc83",
+      "new_to_baseline": false
+    },
+    {
+      "model": "codecs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "symbols": [
+        "readNextHexNum",
+        "handleEscape",
+        "byteToUint"
+      ],
+      "lines": {
+        "readNextHexNum": 417,
+        "handleEscape": 440,
+        "byteToUint": 426
+      },
+      "sha256": "347f623dc53dbb88c12859f89d707e0d6635f5a75c9de693518d2d1b14bc9aaa",
+      "new_to_baseline": false
+    },
+    {
+      "model": "codecs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/form.cj",
+      "symbols": [
+        "writeFormPart",
+        "toEncodeString"
+      ],
+      "lines": {
+        "writeFormPart": 274,
+        "toEncodeString": 245
+      },
+      "sha256": "d0f3543bcbdc646d754f8b21a6c717612ec455859622d54c2983ab4cd0b8067c",
+      "new_to_baseline": false
+    },
+    {
+      "model": "codecs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "symbols": [
+        "buildUrlHexDecodeTable",
+        "decode",
+        "FORM_SAFE"
+      ],
+      "lines": {
+        "buildUrlHexDecodeTable": 18,
+        "decode": 311,
+        "FORM_SAFE": 153
+      },
+      "sha256": "585e2be1ae888c5d6efafa396114648e2c298aab97a8d8436ed4ceee4b8ec79d",
+      "new_to_baseline": false
+    },
+    {
+      "model": "codecs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url.cj",
+      "symbols": [
+        "encodeByTuple",
+        "decodeByTuple"
+      ],
+      "lines": {
+        "encodeByTuple": 1112,
+        "decodeByTuple": 1158
+      },
+      "sha256": "9766d036491364e484f3f1ff6e563fcf02a0176a5211e1aa9d249d07a064cede",
+      "new_to_baseline": false
+    },
+    {
+      "model": "serialization",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "symbols": [
+        "getFields",
+        "buildIndex",
+        "addIndexed",
+        "getIndexed",
+        "INDEX_THRESHOLD"
+      ],
+      "lines": {
+        "getFields": 273,
+        "buildIndex": 279,
+        "addIndexed": 304,
+        "getIndexed": 329,
+        "INDEX_THRESHOLD": 228
+      },
+      "sha256": "1f2960501fb907bcf9c5cd4c7735f358aeb1d8eb5293e4e95b861479f88e4bc9",
+      "new_to_baseline": false
+    },
+    {
+      "model": "serialization",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "symbols": [
+        "checkSafeIntRange",
+        "FLOAT16_MAX_SAFE_INT",
+        "FLOAT32_MAX_SAFE_INT",
+        "FLOAT64_MAX_SAFE_INT"
+      ],
+      "lines": {
+        "checkSafeIntRange": 32,
+        "FLOAT16_MAX_SAFE_INT": 19,
+        "FLOAT32_MAX_SAFE_INT": 20,
+        "FLOAT64_MAX_SAFE_INT": 21
+      },
+      "sha256": "f21fd4e5355a0959e1b2d709be0c03d04bd53d62e55563adecb3b457dd0355f0",
+      "new_to_baseline": false
+    },
+    {
+      "model": "serialization",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/to_json.cj",
+      "symbols": [
+        "fromJson",
+        "buildDMSeq",
+        "toJson"
+      ],
+      "lines": {
+        "fromJson": 61,
+        "buildDMSeq": 78,
+        "toJson": 125
+      },
+      "sha256": "7ff3fb44dbc8f210be7876e75e1d55b1308d2bb1bd062e556669f9fd7d6e6560",
+      "new_to_baseline": false
+    },
+    {
+      "model": "serialization",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/data/csv_strategy.cj",
+      "symbols": [
+        "readDataRow",
+        "readColumn"
+      ],
+      "lines": {
+        "readDataRow": 262,
+        "readColumn": 165
+      },
+      "sha256": "47ed5bc9d86b67e905205e35779755c37801e23c88199fcdb0f49b879810c094",
+      "new_to_baseline": true
+    },
+    {
+      "model": "serialization",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/data/json_strategy.cj",
+      "symbols": [
+        "JsonStrategy",
+        "SerializableProvider",
+        "provide"
+      ],
+      "lines": {
+        "JsonStrategy": 25,
+        "SerializableProvider": 17,
+        "provide": 20
+      },
+      "sha256": "29233eb07c0214c99361fcdeb3aa908dcc0c566dd57de345407c66bc4bda3afb",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/cache.cj",
+      "symbols": [
+        "Cache",
+        "putObjectIfAbsent"
+      ],
+      "lines": {
+        "Cache": 14,
+        "putObjectIfAbsent": 17
+      },
+      "sha256": "e9eb193c2c956d2950a59427d1c681b8c155a8c15b75a23ab471b1cce70038cb",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/cache_eviction_type.cj",
+      "symbols": [
+        "CacheEvictionType"
+      ],
+      "lines": {
+        "CacheEvictionType": 20
+      },
+      "sha256": "81ca9151e97b74aeb2af70e484e8ef60a04ad473763714a4b73ecc6f6f0597e7",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/fifo_memory_cache.cj",
+      "symbols": [
+        "FIFOMemoryCache",
+        "adjustCacheAfterHit",
+        "adjustCacheAfterPut"
+      ],
+      "lines": {
+        "FIFOMemoryCache": 15,
+        "adjustCacheAfterHit": 25,
+        "adjustCacheAfterPut": 33
+      },
+      "sha256": "430b14b0e32ea20c03e3b958cc25f7c1780c713855e8aea2d24b6c6f43052fe7",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/i_cache.cj",
+      "symbols": [
+        "ICache",
+        "putIfAbsent",
+        "release"
+      ],
+      "lines": {
+        "ICache": 17,
+        "putIfAbsent": 63,
+        "release": 25
+      },
+      "sha256": "aae8acbe3f856810fdb5dbf1d18ea4a5441f58e1f4c88834d9c166a0f86bc902",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/i_cache_config.cj",
+      "symbols": [
+        "ICacheConfig",
+        "DefaultCacheConfig",
+        "maxObjects",
+        "spoolChunkSize"
+      ],
+      "lines": {
+        "ICacheConfig": 17,
+        "DefaultCacheConfig": 24,
+        "maxObjects": 33,
+        "spoolChunkSize": 45
+      },
+      "sha256": "63e97288b493124cf341de0db4f472b8a047880cb4d1cd774ecf3e45a29dde0c",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/i_cache_obj.cj",
+      "symbols": [
+        "ICacheObj",
+        "DefaultCacheObj",
+        "key",
+        "value"
+      ],
+      "lines": {
+        "ICacheObj": 16,
+        "DefaultCacheObj": 23,
+        "key": 47,
+        "value": 53
+      },
+      "sha256": "ceaf71299291042cdb9ebd27b4f4b4941b7f8fa9486f43b5d2cd6a34a2e980f0",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/i_cache_obj_attr.cj",
+      "symbols": [
+        "QueueType",
+        "DefaultCacheObjAttr",
+        "policyWeight",
+        "queueType"
+      ],
+      "lines": {
+        "QueueType": 31,
+        "DefaultCacheObjAttr": 48,
+        "policyWeight": 86,
+        "queueType": 95
+      },
+      "sha256": "519c15984d5171f337864e0f2a5f8e286744fd144de92f3088bebd5ce06e3e2b",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/i_link_list.cj",
+      "symbols": [
+        "ILinkList",
+        "popLast",
+        "prepend",
+        "makeFirst"
+      ],
+      "lines": {
+        "ILinkList": 19,
+        "popLast": 22,
+        "prepend": 26,
+        "makeFirst": 30
+      },
+      "sha256": "c682a9b2b1d4059e73f491a1a1cbb9163cc739b497b99a154e54a43af3d8eb23",
+      "new_to_baseline": true
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/base_double_linked_list_memory_cache.cj",
+      "symbols": [
+        "spoolIfNeeded",
+        "release",
+        "put"
+      ],
+      "lines": {
+        "spoolIfNeeded": 99,
+        "release": 66,
+        "put": 85
+      },
+      "sha256": "876dd2c6bc1aabc6af381e916799e941a6f22822846fbf6acab1ac3f04205441",
+      "new_to_baseline": false
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/base_memory_cache.cj",
+      "symbols": [
+        "get",
+        "putIfAbsent"
+      ],
+      "lines": {
+        "get": 65,
+        "putIfAbsent": 75
+      },
+      "sha256": "9e50cc5438ada7abe0d78528790dbb055d5f55aba267bba724a1d6a053ec7f17",
+      "new_to_baseline": false
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/cache_proxy.cj",
+      "symbols": [
+        "CacheProxy",
+        "putObjectIfAbsent"
+      ],
+      "lines": {
+        "CacheProxy": 14,
+        "putObjectIfAbsent": 39
+      },
+      "sha256": "ac3e7c9415d36b3ad44c433a8e50cce696f04052b4c70caf75524be4c39ba89c",
+      "new_to_baseline": false
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/concurrent_skiping_link_list.cj",
+      "symbols": [
+        "popLast",
+        "prepend"
+      ],
+      "lines": {
+        "popLast": 52,
+        "prepend": 80
+      },
+      "sha256": "9b841e944aa65a58d17f59d91108380a2978abbe6afcd771aef68667bed3a164",
+      "new_to_baseline": false
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/intern_string_pool.cj",
+      "symbols": [
+        "InternStringPool",
+        "intern"
+      ],
+      "lines": {
+        "InternStringPool": 11,
+        "intern": 27
+      },
+      "sha256": "1ae35bcafbde406df9837cf5e3dccc69c457c71ceb550675d34ba467c8244129",
+      "new_to_baseline": false
+    },
+    {
+      "model": "intern",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/lru_memory_cache.cj",
+      "symbols": [
+        "adjustCacheAfterHit"
+      ],
+      "lines": {
+        "adjustCacheAfterHit": 28
+      },
+      "sha256": "e43c4f780a3aeb83716b55f11e09b7b559608d0330491cc616c62da81828b4aa",
+      "new_to_baseline": false
+    },
+    {
+      "model": "fuzz",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/fz_exception.cj",
+      "symbols": [
+        "ExhaustedException"
+      ],
+      "lines": {
+        "ExhaustedException": 11
+      },
+      "sha256": "a4d4ea1813414e36cef617fe73d4e3da7cbc6eee22e54724367c559380f28e37",
+      "new_to_baseline": true
+    },
+    {
+      "model": "fuzz",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/native.cj",
+      "symbols": [
+        "memcpy",
+        "_exit",
+        "exit",
+        "CJ_CORE_ErrorPrintUTF8"
+      ],
+      "lines": {
+        "memcpy": 32,
+        "_exit": 29,
+        "exit": 27,
+        "CJ_CORE_ErrorPrintUTF8": 38
+      },
+      "sha256": "ac22282653f613799e3ca88ef8b8df661f64ac25f370fa69447776bdbd8e989e",
+      "new_to_baseline": true
+    },
+    {
+      "model": "fuzz",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/oom_handler.cj",
+      "symbols": [
+        "oomInformation",
+        "oomString"
+      ],
+      "lines": {
+        "oomInformation": 11,
+        "oomString": 16
+      },
+      "sha256": "0ce6cfa8dace3c6de18a0cf8e47369c35700cb44c6865d5076b17116a68665be",
+      "new_to_baseline": true
+    },
+    {
+      "model": "fuzz",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/report.cj",
+      "symbols": [
+        "IReportable",
+        "report"
+      ],
+      "lines": {
+        "IReportable": 17,
+        "report": 33
+      },
+      "sha256": "b70cd28889a9879274c9d8615209ad1f9aeb4c9675437c7c459dea5e2a958b51",
+      "new_to_baseline": true
+    },
+    {
+      "model": "fuzz",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/callback.cj",
+      "symbols": [
+        "libfuzzerCallback"
+      ],
+      "lines": {
+        "libfuzzerCallback": 25
+      },
+      "sha256": "c837dc455087187ca95416108b5aae82ecd6eed99e83a6598bcc74c119c28667",
+      "new_to_baseline": false
+    },
+    {
+      "model": "fuzz",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/fuzz/data_provider.cj",
+      "symbols": [
+        "consumeBytesInner",
+        "validateIntegerArrayCount"
+      ],
+      "lines": {
+        "consumeBytesInner": 102,
+        "validateIntegerArrayCount": 140
+      },
+      "sha256": "aecede67ae20b64cbfd3fb417c89e9c386780d3e0700230e8187cbc271c2ee02",
+      "new_to_baseline": false
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/aspect_cj/aspect_cj.cj",
+      "symbols": [
+        "isInsertAnno",
+        "isReplaceBodyAnno"
+      ],
+      "lines": {
+        "isInsertAnno": 135,
+        "isReplaceBodyAnno": 139
+      },
+      "sha256": "72249ce6ec4a7a0324ccbfbe6ef9a9ddddf5eff5d76a5da22f16c1dc3b1a7902",
+      "new_to_baseline": false
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/aspect_cj/plugins/collect_aspects/collect_aspects.cj",
+      "symbols": [
+        "checkAndCollect",
+        "checkReplaceBodyAnnoFuncType",
+        "extractTopLevelParamList"
+      ],
+      "lines": {
+        "checkAndCollect": 57,
+        "checkReplaceBodyAnnoFuncType": 251,
+        "extractTopLevelParamList": 360
+      },
+      "sha256": "382e3d17edcf88b9417a4f8dd4ab533cd264fc30cc4798ca5a4bd588cb77e496",
+      "new_to_baseline": false
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/aspect_cj/plugins/weave_aspects/weave_aspects.cj",
+      "symbols": [
+        "prepareArguments",
+        "weaveFuncBody",
+        "InsertAtExitVisitor"
+      ],
+      "lines": {
+        "prepareArguments": 199,
+        "weaveFuncBody": 41,
+        "InsertAtExitVisitor": 347
+      },
+      "sha256": "06422b59638bd9b290dab8bf5abb1258bcf05d67aa1fdd03da63b0b22dc9bed0",
+      "new_to_baseline": false
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/plugin/manager/base.cj",
+      "symbols": [
+        "CHIRPluginBase",
+        "run"
+      ],
+      "lines": {
+        "CHIRPluginBase": 27,
+        "run": 32
+      },
+      "sha256": "298e540856dbb9c0cbee8b60bbbfb76e91a3c19cfc611da13c010025328407e4",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/plugin/manager/manager.cj",
+      "symbols": [
+        "PluginManager",
+        "registerCHIRPlugin"
+      ],
+      "lines": {
+        "PluginManager": 13,
+        "registerCHIRPlugin": 16
+      },
+      "sha256": "b7040ff26cfe900b881dabdf9b644c52473603930f4d43369b54b1e040b2afba",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/plugin/manager/execute.cj",
+      "symbols": [
+        "executeCHIRPlugins",
+        "PluginResult"
+      ],
+      "lines": {
+        "executeCHIRPlugins": 19,
+        "PluginResult": 14
+      },
+      "sha256": "d8f8beafcfa98bffab0bef20c6efcb46135576467e1197083f68d64ee3f7439a",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/plugin/register.cj",
+      "symbols": [
+        "CHIRPlugin"
+      ],
+      "lines": {
+        "CHIRPlugin": 14
+      },
+      "sha256": "8f8a0da872dd7982599431edfc7e87afe6d2be993de286cc48e46bde384dcc7b",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/ir_visitor.cj",
+      "symbols": [
+        "CHIRVisitor",
+        "IRActionMode",
+        "walk"
+      ],
+      "lines": {
+        "CHIRVisitor": 35,
+        "IRActionMode": 14,
+        "walk": 65
+      },
+      "sha256": "267e03ceb829a412c11cacf55bf945eea10608603fe23cfdd12823295c8d1514",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/type_visitor.cj",
+      "symbols": [
+        "TypeVisitor",
+        "TypeActionMode",
+        "walk"
+      ],
+      "lines": {
+        "TypeVisitor": 23,
+        "TypeActionMode": 14,
+        "walk": 30
+      },
+      "sha256": "9308284eaa587315e4d5caa967853b45a341046ce741af5f0a8da68f9d677d70",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/chir_builder.cj",
+      "symbols": [
+        "insertAndAdvance",
+        "createBinaryAdd"
+      ],
+      "lines": {
+        "insertAndAdvance": 1087,
+        "createBinaryAdd": 101
+      },
+      "sha256": "b657ad22cb91281f3e506b93cbea2fb51e9f276497fb5cf9fe98e3d04b1aa915",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/attribute.cj",
+      "symbols": [
+        "AttributeInfo",
+        "setAttr",
+        "testAttr",
+        "setPrivate",
+        "appendAttrs"
+      ],
+      "lines": {
+        "AttributeInfo": 240,
+        "setAttr": 277,
+        "testAttr": 298,
+        "setPrivate": 328,
+        "appendAttrs": 306
+      },
+      "sha256": "66c064ea895abfdbb42cb2ad14dfa91fa945a639b8cf2cc0ea04569d18f7ec8b",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/value.cj",
+      "symbols": [
+        "insertExpr",
+        "addUser",
+        "removeUser",
+        "FuncKind",
+        "appendAttributesFrom",
+        "identifierWithoutPrefix"
+      ],
+      "lines": {
+        "insertExpr": 417,
+        "addUser": 276,
+        "removeUser": 286,
+        "FuncKind": 53,
+        "appendAttributesFrom": 178,
+        "identifierWithoutPrefix": 124
+      },
+      "sha256": "ee04c2d9c772605e5987d583be479839b89ed705c0e670cd75b30ee53e9b8cae",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/expression.cj",
+      "symbols": [
+        "replaceOperand",
+        "addOperandUsers",
+        "ExprKind",
+        "IntrinsicKind"
+      ],
+      "lines": {
+        "replaceOperand": 834,
+        "addOperandUsers": 886,
+        "ExprKind": 29,
+        "IntrinsicKind": 213
+      },
+      "sha256": "5d561f69077f91c9c263ed67c085aa0a829775f39b5d65e323c0bf7f4fd1d0cc",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/package.cj",
+      "symbols": [
+        "AccessLevel",
+        "addFunction",
+        "getSpecifiedFunction"
+      ],
+      "lines": {
+        "AccessLevel": 18,
+        "addFunction": 268,
+        "getSpecifiedFunction": 409
+      },
+      "sha256": "371364c57a30023ad9c2d63138fa31b70f0d062cae36c1dd9853eab20d989bc8",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/utils.cj",
+      "symbols": [
+        "updateLocalVarIdAndHashCode"
+      ],
+      "lines": {
+        "updateLocalVarIdAndHashCode": 370
+      },
+      "sha256": "0ccfe62a203682888163c4fe5a1c30988105ddd8077b5fea28e96ac88ee51cdc",
+      "new_to_baseline": true
+    },
+    {
+      "model": "aspects",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/string_const.cj",
+      "symbols": [
+        "GLOBAL_SYMBOL_PREFIX",
+        "LOCAL_VAR_PREFIX",
+        "BLOCK_PREFIX"
+      ],
+      "lines": {
+        "GLOBAL_SYMBOL_PREFIX": 16,
+        "LOCAL_VAR_PREFIX": 18,
+        "BLOCK_PREFIX": 17
+      },
+      "sha256": "37388ae22ed371c9aa0787c9798dfa24a827ad1cf50cec7a88cbe15be1ceda0c",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/serialize.cj",
+      "symbols": [
+        "serializeTypeKind",
+        "serializeExprKind",
+        "serializeIntrinsicKind",
+        "serializeFuncKind",
+        "serializeMode",
+        "serializePackageAccessLevel",
+        "serializeDebugLocation",
+        "serializeCustomAnnoInstance",
+        "serializePackage"
+      ],
+      "lines": {
+        "serializeTypeKind": 324,
+        "serializeExprKind": 708,
+        "serializeIntrinsicKind": 827,
+        "serializeFuncKind": 569,
+        "serializeMode": 297,
+        "serializePackageAccessLevel": 40,
+        "serializeDebugLocation": 180,
+        "serializeCustomAnnoInstance": 407,
+        "serializePackage": 32
+      },
+      "sha256": "62b91ed0c60339bcf367ab7d7031a1c65ef8d1147cfc57738b7eb1a49d8c6fb3",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/deserialize.cj",
+      "symbols": [
+        "convertTypeKind",
+        "convertExprKind",
+        "convertIntrinsicKind",
+        "convertFuncKind",
+        "convertMode",
+        "deserializePackageAccessLevel",
+        "deserializeDebugLocation",
+        "deserializeAnnoInstance",
+        "deserializePackage"
+      ],
+      "lines": {
+        "convertTypeKind": 207,
+        "convertExprKind": 944,
+        "convertIntrinsicKind": 1057,
+        "convertFuncKind": 1844,
+        "convertMode": 167,
+        "deserializePackageAccessLevel": 36,
+        "deserializeDebugLocation": 811,
+        "deserializeAnnoInstance": 559,
+        "deserializePackage": 21
+      },
+      "sha256": "3bcaeb4be799ca62964b1182fa9ec7d4b945f3605ec414ff635cddd3fb22f015",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/type.cj",
+      "symbols": [
+        "TypeKind",
+        "Mode"
+      ],
+      "lines": {
+        "TypeKind": 78,
+        "Mode": 166
+      },
+      "sha256": "506850d60c2664d4184624b6d0350eaa379f05289436ae5763befa9e4e34f791",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/debug_location.cj",
+      "symbols": [
+        "Position",
+        "DebugLocation",
+        "isValid"
+      ],
+      "lines": {
+        "Position": 18,
+        "DebugLocation": 78,
+        "isValid": 135
+      },
+      "sha256": "356110a555f0f02470dd9eee71826f505c627288bdd2c7b4f02c6aa3ae1d3254",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/annotation.cj",
+      "symbols": [
+        "CustomAnnoInstance",
+        "argValues"
+      ],
+      "lines": {
+        "CustomAnnoInstance": 18,
+        "argValues": 27
+      },
+      "sha256": "4c3af38251e79d92a478f7195b8bc0df052052059d37bdf783cc0e25a516c61b",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/base.cj",
+      "symbols": [
+        "getAnno",
+        "setAnno"
+      ],
+      "lines": {
+        "getAnno": 40,
+        "setAnno": 49
+      },
+      "sha256": "97f80401105c5ca0410a4f362ebbbbcd4fffcda342debf2789ded58cf2611ca1",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/chir_anno.cj",
+      "symbols": [
+        "MatchCaseId"
+      ],
+      "lines": {
+        "MatchCaseId": 54
+      },
+      "sha256": "da8978ae69f9209726c9b8adb2b8c99abe4292021c70a42b563e33bf49af7b69",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/class_def.cj",
+      "symbols": [
+        "ClassLikeDef"
+      ],
+      "lines": {
+        "ClassLikeDef": 17
+      },
+      "sha256": "5dc8121b862c0d3bfa240827e071725a95d2d0982b50fb027fadda867fe90547",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/custom_type_def.cj",
+      "symbols": [
+        "isClass",
+        "isInterface",
+        "isEnum",
+        "isStruct",
+        "isExtend"
+      ],
+      "lines": {
+        "isClass": 550,
+        "isInterface": 601,
+        "isEnum": 569,
+        "isStruct": 660,
+        "isExtend": 577
+      },
+      "sha256": "dda3aa30f49fd003597bcac528aab66b8b23bddbd6555359d13dca0629515fdc",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/enum_def.cj",
+      "symbols": [
+        "EnumDef",
+        "isExhaustive"
+      ],
+      "lines": {
+        "EnumDef": 91,
+        "isExhaustive": 121
+      },
+      "sha256": "bb441fe00d709b3500618e4695865ba8bd75d44d01850722245f8a2529b88437",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/extend_def.cj",
+      "symbols": [
+        "ExtendDef"
+      ],
+      "lines": {
+        "ExtendDef": 17
+      },
+      "sha256": "358b0566bdbdd801a28adb626f18a44aed5883d83ab4ec4c5ed54f148a71e4dc",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/struct_def.cj",
+      "symbols": [
+        "StructDef"
+      ],
+      "lines": {
+        "StructDef": 17
+      },
+      "sha256": "94517123931a8f672788777e0ae78c06f2c493cb2022a80de9b14a46f92e2554",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/to_string_macro/macro.cj",
+      "symbols": [
+        "CHIREnumToString"
+      ],
+      "lines": {
+        "CHIREnumToString": 18
+      },
+      "sha256": "48fceb47674d09f8ba702af57c911c00c58c34b5bfb3f812aeab474d66049409",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/chir_exception.cj",
+      "symbols": [
+        "CHIRException",
+        "getClassName"
+      ],
+      "lines": {
+        "CHIRException": 14,
+        "getClassName": 30
+      },
+      "sha256": "f67800f3e7cdd6111d0c329b4ec44a21e5f99176401df2c4c2eaeae736c19061",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/aux_data_structure.cj",
+      "symbols": [
+        "FuncSigInfo",
+        "toString"
+      ],
+      "lines": {
+        "FuncSigInfo": 14,
+        "toString": 78
+      },
+      "sha256": "b61feb327e76b5812c351964487d50f8a6589a2d9848d297e8f4de7aa267b4dc",
+      "new_to_baseline": true
+    },
+    {
+      "model": "chir",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/chir/to_string_utils.cj",
+      "symbols": [
+        "typeVecToString"
+      ],
+      "lines": {
+        "typeVecToString": 287
+      },
+      "sha256": "0562e827d579fb0be28e8a7ce7e0bb0536d3258e9027092c5efc5f7da4be456b",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/contract_macro.cj",
+      "symbols": [
+        "hasNonInheritClause",
+        "memberParameterNames"
+      ],
+      "lines": {
+        "hasNonInheritClause": 348,
+        "memberParameterNames": 363
+      },
+      "sha256": "0545a592bf332c87b02ac5d17e1e4ffc7a9ae3ad0890f27020ed1c3ab146b845",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/generate/auxiliary.cj",
+      "symbols": [
+        "AuxShadowScope",
+        "shadowedAt"
+      ],
+      "lines": {
+        "AuxShadowScope": 83,
+        "shadowedAt": 95
+      },
+      "sha256": "9a8864e70b883ffee2748b1b40b80cb5215184841954f590a995f656097e4a0d",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/generate/interface.cj",
+      "symbols": [
+        "mergeInterfaceMethodContract"
+      ],
+      "lines": {
+        "mergeInterfaceMethodContract": 183
+      },
+      "sha256": "f7bb996d4cd95002143417d79b8cf0b794cf663944e92072e0786563442126f0",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/generate/type.cj",
+      "symbols": [
+        "reportConformingRequires"
+      ],
+      "lines": {
+        "reportConformingRequires": 240
+      },
+      "sha256": "9351ff6932962450e5098c36a9c10a86e3c60c756da3c826a54b2c0e47c2b613",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/inheritance/expand.cj",
+      "symbols": [
+        "substituteTypeArguments",
+        "substitutedIdentifier",
+        "followedByColon"
+      ],
+      "lines": {
+        "substituteTypeArguments": 20,
+        "substitutedIdentifier": 43,
+        "followedByColon": 54
+      },
+      "sha256": "ca4645d4a47762bd8b00e23b9ad6122a96a0e473f20ed15797c6e4bfb3738cb7",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/inheritance/resolve.cj",
+      "symbols": [
+        "renameClauseTokens",
+        "invariantLabelIndex"
+      ],
+      "lines": {
+        "renameClauseTokens": 407,
+        "invariantLabelIndex": 432
+      },
+      "sha256": "15356abd3f254a7568c232c64457baaf5b1e9dde272fd748b3717abdc17a7a5c",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/tokens/tokens.cj",
+      "symbols": [
+        "tokensStableKey",
+        "precededByDot",
+        "isNamedArgumentLabel"
+      ],
+      "lines": {
+        "tokensStableKey": 73,
+        "precededByDot": 147,
+        "isNamedArgumentLabel": 194
+      },
+      "sha256": "dd9f51234a25fc885957c25fed686033b5bb684d2a5077ab17a649a8494f1838",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/validation/function.cj",
+      "symbols": [
+        "ContractNames",
+        "recordContractName"
+      ],
+      "lines": {
+        "ContractNames": 148,
+        "recordContractName": 184
+      },
+      "sha256": "285c0a20b38c783df66ec2adf4a08e11a80bc4704fb202ac1a1383f56461c909",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/validation/property.cj",
+      "symbols": [
+        "validatePropertyContract"
+      ],
+      "lines": {
+        "validatePropertyContract": 26
+      },
+      "sha256": "e3bc1b20a62821f86b554c376338416d6f30e204a6f3307a7d9909c8d986429d",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/validation/static_read_context.cj",
+      "symbols": [
+        "StaticReadContext"
+      ],
+      "lines": {
+        "StaticReadContext": 18
+      },
+      "sha256": "691f37f9a1943399762bb40216b7635cd24b439874d882b37fb30466c14ab25a",
+      "new_to_baseline": true
+    },
+    {
+      "model": "contracts",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/contract/macros/validation/type.cj",
+      "symbols": [
+        "reportStaticAuxReads",
+        "storageNameClash"
+      ],
+      "lines": {
+        "reportStaticAuxReads": 568,
+        "storageNameClash": 211
+      },
+      "sha256": "d132747c3add02507403e8cb49be4ff9bee41acb6c3d9ad5c25e4fa485990f62",
+      "new_to_baseline": true
+    }
+  ]
+}

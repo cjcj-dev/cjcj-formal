@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ optInt.mutant.ll
+@@ -993,7 +993,7 @@
+   br i1 %Equal, label %bb5, label %bb3, !dbg !343
+ 
+ bb5:                                              ; preds = %bb0
+-  %2 = getelementptr inbounds nuw %"enum.std.core:Option<Int64>", ptr %x, i32 0, i32 1, !dbg !340
++  %2 = getelementptr inbounds nuw %"enum.std.core:Option<Int64>", ptr %x, i32 0, i32 0, !dbg !340
+   %3 = load i64, ptr %2, align 1, !dbg !340
+   store i64 %3, ptr %alloca1, align 8, !dbg !344
+   br label %bb2, !dbg !346

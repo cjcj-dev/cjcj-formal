@@ -1,0 +1,12 @@
+--- tv/final.ll
++++ narrow.mutant.ll
+@@ -960,7 +960,8 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %sextortrunc = trunc i64 %x to i8, !dbg !334
++  %tiny = trunc i64 %x to i4
++  %sextortrunc = zext i4 %tiny to i8, !dbg !334
+   store i8 %sextortrunc, ptr %alloca, align 1
+   %0 = load i8, ptr %alloca, align 1, !dbg !334
+   ret i8 %0, !dbg !334

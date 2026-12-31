@@ -1,0 +1,1435 @@
+{
+  "suite": "wave24/llvm_passes_cj_pipeline",
+  "repo": "cjcj",
+  "description": "100% file-coverage formal verification anchors for all Cangjie custom LLVM IR passes in llvm_passes/",
+  "anchors": [
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/CMakeLists.txt",
+      "symbols": [
+        "cjcj-llvm-passes",
+        "cjcj-llvm-passes-plugin"
+      ],
+      "patterns": [
+        "add_library\\(cjcj-llvm-passes",
+        "add_library\\(cjcj-llvm-passes-plugin"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Analysis/CJAliasAnalysis.h",
+      "symbols": [
+        "CJAAResult",
+        "CangjieAA",
+        "AAResultBase",
+        "alias",
+        "getModRefInfo"
+      ],
+      "patterns": [
+        "CJAAResult",
+        "CangjieAA"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Analysis/CJFunctionVarLifeTime.h",
+      "symbols": [
+        "FunctionVarLifeTimeResult",
+        "CJFunctionVarLifeTime",
+        "combineLifeInterval",
+        "overlapLifeInterval",
+        "std::max"
+      ],
+      "patterns": [
+        "FunctionVarLifeTimeResult",
+        "CJFunctionVarLifeTime"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Analysis/ObfConfigAnalysis.h",
+      "symbols": [
+        "CJSymbol",
+        "CJSymbolType",
+        "CJField",
+        "Rule",
+        "ObfConfig"
+      ],
+      "patterns": [
+        "CJSymbol",
+        "CJSymbolType"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CJDirectRuntime.h",
+      "symbols": [
+        "Entry",
+        "isNativeEntry",
+        "any_of",
+        "enabled",
+        "matches"
+      ],
+      "patterns": [
+        "Entry",
+        "isNativeEntry"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CJFreshAlloc.h",
+      "symbols": [
+        "CJFreshAlloc",
+        "contains",
+        "touches",
+        "llvm::any_of",
+        "track"
+      ],
+      "patterns": [
+        "CJFreshAlloc",
+        "contains"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CJIRVerifier.h",
+      "symbols": [
+        "CJIRVerifyStage",
+        "CJIRVerifierPass",
+        "Stage",
+        "run",
+        "isRequired"
+      ],
+      "patterns": [
+        "CJIRVerifyStage",
+        "CJIRVerifierPass"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CJLayouts.h",
+      "symbols": [
+        "getCJArrayTail",
+        "getCJArrayElementType",
+        "isCJViewLayout"
+      ],
+      "patterns": [
+        "getCJArrayTail",
+        "getCJArrayElementType"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CJPasses.h",
+      "symbols": [
+        "PassBuilder",
+        "registerCangjiePasses",
+        "registerCangjiePipeline"
+      ],
+      "patterns": [
+        "PassBuilder",
+        "registerCangjiePasses"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CJSupport.h",
+      "symbols": [
+        "isHandledGCPointerType",
+        "containsGCVector",
+        "isMemoryContainsGCPtrType",
+        "findMemoryBasePointer",
+        "isCJWriteBarrierIntrinsic"
+      ],
+      "patterns": [
+        "isHandledGCPointerType",
+        "containsGCVector"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/CangjieDemangle.h",
+      "symbols": [
+        "DemangleData",
+        "pkgName",
+        "GetPkgName",
+        "GetFullName",
+        "IsFunctionLike"
+      ],
+      "patterns": [
+        "DemangleData",
+        "pkgName"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/CJCFI/PtrAuthBackwardCFI.h",
+      "symbols": [
+        "PtrAuthBackwardCFIPass",
+        "run",
+        "isRequired"
+      ],
+      "patterns": [
+        "PtrAuthBackwardCFIPass",
+        "run"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/IPO/CJPartialEscapeAnalysis.h",
+      "symbols": [
+        "GCPtr",
+        "MemPtr",
+        "EscapeState",
+        "CJPartialEscapeAnalysisPass",
+        "CJEscapeAnalysis"
+      ],
+      "patterns": [
+        "GCPtr",
+        "MemPtr"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Instrumentation/CJThreadSanitizer.h",
+      "symbols": [
+        "CJThreadSanitizerPass",
+        "run"
+      ],
+      "patterns": [
+        "CJThreadSanitizerPass",
+        "run"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Obfuscator/ControlFlowObfuscator.h",
+      "symbols": [
+        "ControlFlowObfuscatorPass",
+        "run",
+        "doBcfObfuse",
+        "doIndBrObfuse",
+        "doFltObfuse"
+      ],
+      "patterns": [
+        "ControlFlowObfuscatorPass",
+        "run"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Obfuscator/DataObfuscator.h",
+      "symbols": [
+        "ObfVar",
+        "DataObfuscatorPass",
+        "run",
+        "needObfuseString",
+        "stripGlobalString"
+      ],
+      "patterns": [
+        "ObfVar",
+        "DataObfuscatorPass"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Obfuscator/LayoutObfuscator.h",
+      "symbols": [
+        "SymbolMapInfo",
+        "SymbolMapping",
+        "LayoutObfuscatorPass",
+        "addToOutputMapping",
+        "isObfuscatedSymbol"
+      ],
+      "patterns": [
+        "SymbolMapInfo",
+        "SymbolMapping"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJAllocationSizeCheck.h",
+      "symbols": [
+        "CJAllocationSizeCheck"
+      ],
+      "patterns": [
+        "CJAllocationSizeCheck"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJAnnotationOutline.h",
+      "symbols": [
+        "Module",
+        "CJAnnotationOutline",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "CJAnnotationOutline"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJBarrierOpt.h",
+      "symbols": [
+        "CJBarrierOpt",
+        "lowerCJCheckedFieldAccesses",
+        "run"
+      ],
+      "patterns": [
+        "CJBarrierOpt",
+        "lowerCJCheckedFieldAccesses"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJBarrierSplit.h",
+      "symbols": [
+        "Function",
+        "CJBarrierSplit",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJBarrierSplit"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJBoolSlotOpt.h",
+      "symbols": [
+        "CJBoolSlotOpt",
+        "run"
+      ],
+      "patterns": [
+        "CJBoolSlotOpt",
+        "run"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJDevirtualOpt.h",
+      "symbols": [
+        "Function",
+        "CJDevirtualOpt",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJDevirtualOpt"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJEndianLoadOpt.h",
+      "symbols": [
+        "Function",
+        "CJEndianLoadOpt",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJEndianLoadOpt"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJExceptionTailOutline.h",
+      "symbols": [
+        "Module",
+        "CJExceptionTailOutline",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "CJExceptionTailOutline"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJFillMetadata.h",
+      "symbols": [
+        "ClassInfoFieldType",
+        "TypeKind",
+        "TypeTemplateFieldType",
+        "TypeFlag",
+        "ExtensionDefFieldType"
+      ],
+      "patterns": [
+        "ClassInfoFieldType",
+        "TypeKind"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJFinalFieldCSE.h",
+      "symbols": [
+        "CJFinalFieldCSEPass",
+        "run"
+      ],
+      "patterns": [
+        "CJFinalFieldCSEPass",
+        "run"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJFrontendLoopOpt.h",
+      "symbols": [
+        "Function",
+        "CJStringLiteralOptPass",
+        "CJFrontendLoopOptPass",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJStringLiteralOptPass"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJGCLiveAnalysis.h",
+      "symbols": [
+        "FieldInfo",
+        "PtrLiveData",
+        "StructLiveData",
+        "SafepointRecord",
+        "values"
+      ],
+      "patterns": [
+        "FieldInfo",
+        "PtrLiveData"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJGenericIntrinsicOpt.h",
+      "symbols": [
+        "Function",
+        "CJTypeInfoContext",
+        "CJGenericReturnOpt",
+        "CJGenericIntrinsicOpt",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJTypeInfoContext"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJIRVerifier.h",
+      "symbols": [
+        "Module",
+        "CJIRVerifier",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "CJIRVerifier"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJInsertRemoveLocalFinalizer.h",
+      "symbols": [
+        "Function",
+        "CJInsertRemoveLocalFinalizer",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJInsertRemoveLocalFinalizer"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJLoopFloatOpt.h",
+      "symbols": [
+        "Function",
+        "CJLoopFloatOpt",
+        "run"
+      ],
+      "patterns": [
+        "Function",
+        "CJLoopFloatOpt"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJObjectReuseOpt.h",
+      "symbols": [
+        "CJObjectReuseOpt",
+        "run",
+        "collectNoEscapeValue",
+        "adjustForReuseByLiveInterval",
+        "transformForMemReuse"
+      ],
+      "patterns": [
+        "CJObjectReuseOpt",
+        "run"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJRSSCE.h",
+      "symbols": [
+        "CJRSSCEPass",
+        "run",
+        "hasMemoryDefBetween"
+      ],
+      "patterns": [
+        "CJRSSCEPass",
+        "run"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJRewriteStatepoint.h",
+      "symbols": [
+        "DataLayout",
+        "DominatorTree",
+        "Function",
+        "Module",
+        "TargetTransformInfo"
+      ],
+      "patterns": [
+        "DataLayout",
+        "DominatorTree"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJRuntimeLowering.h",
+      "symbols": [
+        "CallInst",
+        "CJStructTypeGCInfo",
+        "Module",
+        "CJRuntimeLowering",
+        "Mode"
+      ],
+      "patterns": [
+        "CallInst",
+        "CJStructTypeGCInfo"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJScalarizeGCPtrVectors.h",
+      "symbols": [
+        "CJScalarizeGCPtrVectors",
+        "run"
+      ],
+      "patterns": [
+        "CJScalarizeGCPtrVectors",
+        "run"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJSimpleOpt.h",
+      "symbols": [
+        "CJSimpleOpt",
+        "CJAfterInlineSimpleOpt",
+        "run"
+      ],
+      "patterns": [
+        "CJSimpleOpt",
+        "CJAfterInlineSimpleOpt"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJSimpleRangeAnalysis.h",
+      "symbols": [
+        "CJSimpleRangeAnalysisPass",
+        "ConditionResult",
+        "TermCR",
+        "FPRegion",
+        "ConditionState"
+      ],
+      "patterns": [
+        "CJSimpleRangeAnalysisPass",
+        "ConditionResult"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJSpecificOpt.h",
+      "symbols": [
+        "Module",
+        "CJSpecificOpt",
+        "OptLevel",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "CJSpecificOpt"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJWasmRoots.h",
+      "symbols": [
+        "Module",
+        "CJWasmRootsPass",
+        "CJWasmLowerAddrSpacePass",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "CJWasmRootsPass"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/CJWideMulOpt.h",
+      "symbols": [
+        "CJWideMulOpt",
+        "run"
+      ],
+      "patterns": [
+        "CJWideMulOpt",
+        "run"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/InsertCJTBAA.h",
+      "symbols": [
+        "Function",
+        "InsertCJTBAA",
+        "run",
+        "prepareCJTBAA",
+        "updateTBAA"
+      ],
+      "patterns": [
+        "Function",
+        "InsertCJTBAA"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/ManagedABIGateVerifier.h",
+      "symbols": [
+        "Module",
+        "ManagedABIGateVerifierPass",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "ManagedABIGateVerifierPass"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/PlaceSafepoints.h",
+      "symbols": [
+        "Module",
+        "PlaceSafepoints",
+        "run"
+      ],
+      "patterns": [
+        "Module",
+        "PlaceSafepoints"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Scalar/ReflectionInfo.h",
+      "symbols": [
+        "PackageInfoType",
+        "ClassReflectionType",
+        "ClassDebugInfoType",
+        "EnumReflectionType",
+        "EnumCtorReflectionType"
+      ],
+      "patterns": [
+        "PackageInfoType",
+        "ClassReflectionType"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Utils/CJSimpleGraphColoring.h",
+      "symbols": [
+        "InstrWithLiveIntervalNode",
+        "InstrLiveIntervalConflictGraph",
+        "GraphTraits",
+        "SimpleGraphColoring",
+        "begin"
+      ],
+      "patterns": [
+        "InstrWithLiveIntervalNode",
+        "InstrLiveIntervalConflictGraph"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/include/cjcj/Transforms/Utils/CJStringAttrs.h",
+      "symbols": [
+        "CJCJ_LLVM_UTILS_CJ_STRING_ATTRS_H"
+      ],
+      "patterns": [
+        "CJCJ_LLVM_UTILS_CJ_STRING_ATTRS_H"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp",
+      "symbols": [
+        "CJFunctionVarLifeTime",
+        "analysisLiveInterval",
+        "linerByRPOT"
+      ],
+      "patterns": [
+        "CJFunctionVarLifeTime::analysisLiveInterval",
+        "SSAVarToLiveInterval\\[&Instr\\]"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Analysis/ObfConfig.cpp",
+      "symbols": [
+        "ConfigFile",
+        "desc",
+        "ConfigSeed",
+        "ObfLevel",
+        "EnableConfigFlatten"
+      ],
+      "patterns": [
+        "ConfigFile",
+        "desc"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJAliasAnalysis.cpp",
+      "symbols": [
+        "CJAAResult",
+        "checkHeapMallocAlias",
+        "isGCPointerOrGlobalBase",
+        "isPEADegradedAlloca"
+      ],
+      "patterns": [
+        "checkHeapMallocAlias",
+        "DT->dominates\\(I, CB\\)",
+        "isGCPointerOrGlobalBase\\(V, --MaxLookup\\)",
+        "CJAAResult::getModRefInfo"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJAllocationSizeCheck.cpp",
+      "symbols": [
+        "CJAllocationSizeCheck"
+      ],
+      "patterns": [
+        "CJAllocationSizeCheck::run"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierOpt.cpp",
+      "symbols": [
+        "BarrierNeed",
+        "scanPathLoop",
+        "scanPreForSafepoint",
+        "BarriersCheck",
+        "hasProvenNonHeapDestination",
+        "hasGlobalOrArgumentOrigin",
+        "optFreshHeapRefBarrier",
+        "optStructBarrier",
+        "optNativeStackAccess",
+        "propagateManagedHeapSlotMetadata",
+        "rangesDisjoint"
+      ],
+      "patterns": [
+        "scanPreForSafepoint\\(CurLoop->getHeader\\(\\)",
+        "bool hasProvenNonHeapDestination\\(",
+        "bool hasGlobalOrArgumentOrigin\\(",
+        "propagateManagedHeapSlotMetadata"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierSplit.cpp",
+      "symbols": [
+        "CJBarrierSplit",
+        "keepsIntrinsicBaseObj"
+      ],
+      "patterns": [
+        "CJBarrierSplit::run",
+        "keepsIntrinsicBaseObj",
+        "cj_gcwrite_struct"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJFillMetadata.cpp",
+      "symbols": [
+        "when",
+        "type",
+        "instance",
+        "so",
+        "reflect"
+      ],
+      "patterns": [
+        "when",
+        "type"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJGCLiveAnalysis.cpp",
+      "symbols": [
+        "GCLiveAnalysis",
+        "StackPointeeObjects"
+      ],
+      "patterns": [
+        "GCLiveAnalysis",
+        "StackPointeeObjects"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJIRInvariantVerifier.cpp",
+      "symbols": [
+        "CJIRVerifierPass"
+      ],
+      "patterns": [
+        "CJIRVerifierPass::run"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJIRVerifier.cpp",
+      "symbols": [
+        "VerifierMode",
+        "VerifierReportWriter",
+        "RejectKind",
+        "CJVerifier",
+        "so"
+      ],
+      "patterns": [
+        "VerifierMode",
+        "VerifierReportWriter"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJPassRegistration.cpp",
+      "symbols": [
+        "registerCangjiePasses"
+      ],
+      "patterns": [
+        "registerCangjiePasses"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJPipeline.cpp",
+      "symbols": [
+        "registerCangjiePipeline"
+      ],
+      "patterns": [
+        "registerCangjiePipeline"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJPlugin.cpp",
+      "symbols": [
+        "include"
+      ],
+      "patterns": [
+        "include"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJRewriteStatepoint.cpp",
+      "symbols": [
+        "CJRewriteStatepoint",
+        "BDVState",
+        "hasCompatibleSRetLayout",
+        "findBasePointers"
+      ],
+      "patterns": [
+        "BDVState",
+        "hasCompatibleSRetLayout",
+        "findBasePointers"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJRuntimeLowering.cpp",
+      "symbols": [
+        "CJRuntimeLowering",
+        "replaceNewArray",
+        "replaceWithAlloca",
+        "expandVTableOuterFastSite"
+      ],
+      "patterns": [
+        "CJRuntimeLowering::run",
+        "replaceNewArray",
+        "replaceWithAlloca"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJScalarizeGCPtrVectors.cpp",
+      "symbols": [
+        "CJScalarizeGCPtrVectors"
+      ],
+      "patterns": [
+        "CJScalarizeGCPtrVectors"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJSimpleGraphColoring.cpp",
+      "symbols": [
+        "llvm",
+        "InstrLiveIntervalConflictGraph",
+        "overlapLifeInterval",
+        "color",
+        "sort"
+      ],
+      "patterns": [
+        "llvm",
+        "InstrLiveIntervalConflictGraph"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJSupport.cpp",
+      "symbols": [
+        "llvm::isHandledGCPointerType",
+        "llvm::containsGCVector",
+        "llvm::any_of",
+        "containsGCVector",
+        "llvm::isMemoryContainsGCPtrType"
+      ],
+      "patterns": [
+        "llvm::isHandledGCPointerType",
+        "llvm::containsGCVector"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJWasmLowerAddrSpace.cpp",
+      "symbols": [
+        "CJWasmLowerAddrSpacePass"
+      ],
+      "patterns": [
+        "CJWasmLowerAddrSpacePass::run"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJWasmRoots.cpp",
+      "symbols": [
+        "CJWasmRootsPass",
+        "emitFiberStackChecks",
+        "planSlots"
+      ],
+      "patterns": [
+        "CJWasmRootsPass::run",
+        "emitFiberStackChecks",
+        "planSlots"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CangjieDemangle.cpp",
+      "symbols": [
+        "DemangleData::GetPkgName",
+        "DemangleData::GetFullName",
+        "DemangleData::IsFunctionLike",
+        "DemangleData::IsValid",
+        "DemangleData::SetPrivateDeclaration"
+      ],
+      "patterns": [
+        "DemangleData::GetPkgName",
+        "DemangleData::GetFullName"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/InsertCJTBAA.cpp",
+      "symbols": [
+        "prepareCJTBAA",
+        "updateTBAA",
+        "getMallocType"
+      ],
+      "patterns": [
+        "return TBAAUnit\\.SrcTy == nullptr;",
+        "prepareCJTBAA"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/ManagedABIGateVerifier.cpp",
+      "symbols": [
+        "ManagedABIGateVerifierPass"
+      ],
+      "patterns": [
+        "ManagedABIGateVerifierPass::run"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/PlaceSafepoints.cpp",
+      "symbols": [
+        "PlaceSafepoints",
+        "InsertSafepointPoll",
+        "CJAggressiveSafepoint"
+      ],
+      "patterns": [
+        "PlaceSafepoints::run",
+        "TrueInt / FalseInt",
+        "CJAggressiveSafepoint"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/CJCFI/PtrAuthBackwardCFI.cpp",
+      "symbols": [
+        "PtrAuthBackwardCFIPass::run",
+        "get",
+        "PreservedAnalyses::none"
+      ],
+      "patterns": [
+        "PtrAuthBackwardCFIPass::run",
+        "get"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/IPO/CJPartialEscapeAnalysis.cpp",
+      "symbols": [
+        "CJPartialEscapeAnalysisPass",
+        "CJEscapeAnalysis",
+        "EscapeInfo",
+        "isPayloadFullyReinitialized"
+      ],
+      "patterns": [
+        "CJPartialEscapeAnalysisPass::run",
+        "EscapeInfo",
+        "isPayloadFullyReinitialized"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Instrumentation/CJThreadSanitizer.cpp",
+      "symbols": [
+        "CJThreadSanitizerPass",
+        "rewriteAtomic"
+      ],
+      "patterns": [
+        "CJThreadSanitizerPass",
+        "__tsan_atomic"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Obfuscator/ControlFlowObfuscator.cpp",
+      "symbols": [
+        "ControlFlowObfuscatorPass::getRandNum",
+        "ControlFlowObfuscatorPass::renameOperand",
+        "ControlFlowObfuscatorPass::isBinaryOpcode",
+        "ControlFlowObfuscatorPass::isFloatOpcode",
+        "ControlFlowObfuscatorPass::handleBinaryInstruction"
+      ],
+      "patterns": [
+        "ControlFlowObfuscatorPass::getRandNum",
+        "ControlFlowObfuscatorPass::renameOperand"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Obfuscator/DataObfuscator.cpp",
+      "symbols": [
+        "whose",
+        "getStringPayload",
+        "DataObfuscatorPass::getGlobalString",
+        "StringRef",
+        "DataObfuscatorPass::getGlobalStringData"
+      ],
+      "patterns": [
+        "whose",
+        "getStringPayload"
+      ]
+    },
+    {
+      "model": "WasmObfCFIPipelineInfra",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Obfuscator/LayoutObfuscator.cpp",
+      "symbols": [
+        "SymbolMapping::saveOutputMappingFile",
+        "report_fatal_error",
+        "SplitBySeparator",
+        "SymbolMapping::loadMappingFiles",
+        "loadMappingFile"
+      ],
+      "patterns": [
+        "SymbolMapping::saveOutputMappingFile",
+        "report_fatal_error"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJAnnotationOutline.cpp",
+      "symbols": [
+        "AnnotationInitCandidate",
+        "AnnotationFactoryCandidate",
+        "getPrevNonDebugInstruction",
+        "isHelperInstruction",
+        "isStaticRefWrite"
+      ],
+      "patterns": [
+        "AnnotationInitCandidate",
+        "AnnotationFactoryCandidate"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJBoolSlotOpt.cpp",
+      "symbols": [
+        "collectFlagAccesses",
+        "widenAccess",
+        "Builder",
+        "CJBoolSlotOpt::run",
+        "append_range"
+      ],
+      "patterns": [
+        "collectFlagAccesses",
+        "widenAccess"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJDevirtualOpt.cpp",
+      "symbols": [
+        "CJDevirtualOpt",
+        "replaceIsSubType",
+        "isWellFormedTypeInfo"
+      ],
+      "patterns": [
+        "CJDevirtualOpt",
+        "replaceIsSubType",
+        "isWellFormedTypeInfo"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "symbols": [
+        "EndianReadKind",
+        "StdBinaryReadSpec",
+        "ByteOrigin",
+        "LoadTreeInfo",
+        "EnableCJEndianLoadOpt"
+      ],
+      "patterns": [
+        "EndianReadKind",
+        "StdBinaryReadSpec"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJExceptionTailOutline.cpp",
+      "symbols": [
+        "CJExceptionTailOutliner",
+        "ExceptionTailHelperKind",
+        "HelperEntry",
+        "constructor",
+        "getNextNonDebugInstruction"
+      ],
+      "patterns": [
+        "CJExceptionTailOutliner",
+        "ExceptionTailHelperKind"
+      ]
+    },
+    {
+      "model": "ZGCBarrierPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJFinalFieldCSE.cpp",
+      "symbols": [
+        "CJFinalFieldCSEPass",
+        "isEligibleFinalScalarLoad",
+        "getFinalFieldKey"
+      ],
+      "patterns": [
+        "CJFinalFieldCSEPass::run",
+        "isEligibleFinalScalarLoad"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJFrontendLoopOpt.cpp",
+      "symbols": [
+        "CJFrontendLoopOptPass",
+        "CJStringLiteralOptPass"
+      ],
+      "patterns": [
+        "CJFrontendLoopOptPass",
+        "CJStringLiteralOptPass"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJGenericIntrinsicOpt.cpp",
+      "symbols": [
+        "CJGenericIntrinsicOpt",
+        "CJGenericReturnOpt",
+        "isStackToStackCopy",
+        "processGenericBarrier"
+      ],
+      "patterns": [
+        "isStackToStackCopy",
+        "!isGCPointerType\\(SrcBaseTy\\) && !isGCPointerType\\(DstBaseTy\\)",
+        "processGenericBarrier"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJInsertRemoveLocalFinalizer.cpp",
+      "symbols": [
+        "CJInsertRemoveLocalFinalizer",
+        "LocalFinalizerRemover",
+        "computeRepLiveness"
+      ],
+      "patterns": [
+        "CJInsertRemoveLocalFinalizer",
+        "LocalFinalizerRemover",
+        "computeRepLiveness"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJLoopFloatOpt.cpp",
+      "symbols": [
+        "CJLoopFloatOpt",
+        "isNoDecimalDouble"
+      ],
+      "patterns": [
+        "CJLoopFloatOpt",
+        "isNoDecimalDouble"
+      ]
+    },
+    {
+      "model": "PEALocalDevirtGeneric",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp",
+      "symbols": [
+        "CJObjectReuseOpt",
+        "adjustForReuseByLiveInterval",
+        "transformForMemReuse"
+      ],
+      "patterns": [
+        "CJObjectReuseOpt::run",
+        "HaveBeenReplacedIndex\\.count\\(ReplacerIndex\\)",
+        "CJVarLiveInterval\\.first = LifeTimeResult\\.InstrsToIndex"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJRSSCE.cpp",
+      "symbols": [
+        "is",
+        "copy",
+        "SourcePropagationState",
+        "IVInfo",
+        "DestPropagationState"
+      ],
+      "patterns": [
+        "is",
+        "copy"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleOpt.cpp",
+      "symbols": [
+        "CallRetState",
+        "CallRetUnit",
+        "MutexLockLower",
+        "ICmpOptimization",
+        "ArraySizeConstantFold"
+      ],
+      "patterns": [
+        "CallRetState",
+        "CallRetUnit"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "symbols": [
+        "CJSimpleRangeAnalysisPass",
+        "emitBoundsCheckGuard"
+      ],
+      "patterns": [
+        "CJSimpleRangeAnalysisPass",
+        "emitBoundsCheckGuard"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSpecificOpt.cpp",
+      "symbols": [
+        "CJSpecificOpt",
+        "inferGCLeaf",
+        "inlineUpdateVMTFastPath",
+        "inlineIsSubTypeFastPath",
+        "cacheConstantTypeInfoCalls",
+        "fuseResidualMTableOuterTIPairs"
+      ],
+      "patterns": [
+        "inferGCLeaf",
+        "inlineUpdateVMTFastPath",
+        "inlineIsSubTypeFastPath",
+        "cacheConstantTypeInfoCalls"
+      ]
+    },
+    {
+      "model": "ScalarLoopAliasPipeline",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJWideMulOpt.cpp",
+      "symbols": [
+        "CJWideMulOpt",
+        "matchLowHalf"
+      ],
+      "patterns": [
+        "CJWideMulOpt::run",
+        "matchLowHalf"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/test/cj-rewrite-statepoint-sret-layout.ll",
+      "symbols": [
+        "thunk",
+        "weak_thunk",
+        "local",
+        "wrong_offset",
+        "wrong_size"
+      ],
+      "patterns": [
+        "cj-rewrite-statepoint",
+        "thunk"
+      ]
+    },
+    {
+      "model": "StatepointStackMapLiveness",
+      "repo": "cjcj",
+      "file": "llvm_passes/test/cj-rewrite-statepoint-sret-merge.ll",
+      "symbols": [
+        "registered",
+        "registered_loop",
+        "mixed_phi",
+        "mixed_select",
+        "mixed_loop"
+      ],
+      "patterns": [
+        "cj-rewrite-statepoint",
+        "registered"
+      ]
+    }
+  ]
+}

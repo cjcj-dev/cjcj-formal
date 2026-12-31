@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ rightU.mutant.ll
+@@ -1053,7 +1053,7 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %shift.range.check = icmp uge i64 %y, 16, !dbg !364
++  %shift.range.check = icmp ugt i64 %y, 16, !dbg !364
+   br i1 %shift.range.check, label %shift.overshift, label %shift.ok, !dbg !364, !prof !234
+ 
+ shift.overshift:                                  ; preds = %bb0

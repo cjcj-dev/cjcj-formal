@@ -1,10 +1,10 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **159 个验证套件**（共 **163 个执行步骤**：121 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 24 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **184 个验证套件**（共 **188 个执行步骤**：134 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 36 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **7 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
-## 1. TLA+ 并发、状态机与语言规范套件（121 组 / `tla/` 下 152 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（134 组 / `tla/` 下 154 规约）
 
-### `cjcj-runtime`（26 组 / 42 规约）
+### `cjcj-runtime`（28 组 / 44 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
@@ -33,6 +33,8 @@
 | `tla/rt_api_mem_asm_deep` | `RtApiMemAsm`（运行时公开 API、页分配/链表与 5 架构汇编帧对齐/上下文切换 + Z3） |
 | `tla/spec_rt_schmon_width_iouring` | `SpecRtSchmonIoUring`（Wave 20 规范双向：`schmon` 空闲解臂、自适应 cgroup/PSI 宽度控制、128B 填充与 `io_uring` 排空/代际安全 + 活性与 Z3） |
 | `tla/spec_rt_zgc_barriers_stackmap` | `SpecRtZgcBarriers`（Wave 21 规范双向：ZGC 染色指针屏障、StateWord 位域、并发挂起栈扫描/StackMap 根与无锁转发 CAS + Z3） |
+| `tla/rt_remaining_100pct` | `Coordinator`、`Pending`（Wave 24：补齐 `cjcj-runtime` 剩余 22 份生产文件至 **138/138 = 100%** + 96 Z3 证明 + 6 TLC 运行） |
+| `tla/rt_top50_l0_symbols` | Wave 30 Top-L0：`cjcj-runtime` 33 个高决策点核心函数的分支级模型（36 正向证明 + 88 拒绝反例） |
 
 ### `cjcj` 编译器（25 组 / 26 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -62,7 +64,7 @@
 | `tla/spec_cjcj_plugin_driver_options` | `SpecPluginDriver`（Wave 22 规范双向：编译器插件阶段调度、Wasm 插件主机帧协议、驱动选项与目标三元组解析 + Z3） |
 | `tla/spec_chir_llvm_wasm_refinement` | `SpecChirRefinement`（Wave 20 规范双向：Blood P0 CGU 分级调度、CHIR 2-hop 差分界传播与 Wasm 紧凑 Trap 表精化 + Z3） |
 
-### `cjcj` 语言规范双向验证（Wave 19，覆盖 `cangjie_spec` 全 18 章，10 组 / 10 规约）
+### `cjcj` 语言规范双向验证（Wave 19 + Wave 24–25 深度缺口，覆盖 `cangjie_spec` 全 18 章，12 组 / 10 规约）
 | 套件目录 | 规约 / 覆盖章节与双向验证重点（Soundness + Completeness） |
 |---|---|
 | `tla/spec_ch01_bnf_lexical_grammar` | `SpecLexBnf`（Ch01 词法结构与附录 BNF 关键字、字面量后缀、运算符优先级阶梯） |
@@ -75,6 +77,8 @@
 | `tla/spec_ch13_interop_c_ffi` | `SpecInteropC`（Ch13 C 互操作、`@C` 结构体/函数、无捕获约束与 `CPointer`/`CString` ABI） |
 | `tla/spec_ch14_metaprogramming` | `SpecMetaprogramming`（Ch14 宏展开、Token 引用/插值、属性宏与上下文消息协议） |
 | `tla/spec_ch16_ch17_const_eval_anno` | `SpecConstAnno`（Ch16 编译期常量求值与 Ch17 注解目标、参数及校验规则） |
+| `tla/spec_ch01_to_ch12_deep_gaps` | Wave 25 Spec Ch01–Ch12 & Ch15 深度缺口（数值/Option/成员/资源/锁/值语义，20 Z3 证明 + 38 反例） |
+| `tla/spec_ch13_to_ch17_conformance` | Wave 24 Spec Ch13–Ch17 一致性（FFI/宏/并发/常量/注解，状态机 + Z3 证明与反例） |
 
 ### `cjcj-llvm` 后端 Pass（3 组 / 3 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -83,7 +87,7 @@
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
 | `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
-### `cangjie-runtime` 标准库（25 组 / 33 规约）
+### `cangjie-runtime` 标准库（29 组 / 33 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
@@ -111,8 +115,12 @@
 | `tla/spec_stdlib_time_sort_sync_pool` | `SpecStdlibTimeSortSync`（Wave 21 规范双向：`time` 400 年历法、`TimSort`/`IntroSort`、同步原语与 `ObjectPool` CAS + 205 项 Z3） |
 | `tla/spec_stdlib_collections_deep` | `SpecStdlibCollections`（Wave 22 规范双向：`TreeMap`/`TreeSet` 6 阶 B-树、`ArrayList`/`ArrayDeque`/`LinkedList`/`ConcurrentHashMap` 并发与边界 + Z3） |
 | `tla/spec_stdlib_swisstable_string` | `SpecStdlibSwissString`（Wave 20 规范双向：SwissTable 哈希表控制字节/扩容/探查链与重叠字 `String.==` 等价精化 + Z3） |
+| `tla/stdlib_io_regex_reflect_math` | Wave 24：`std.{io,regex,reflect,unicode,sort,convert,database.sql}` 99 份文件 Z3 证明与反例 |
+| `tla/stdlib_remaining_100pct` | Wave 26：`stdlib` 剩余 94 份文件（48 Z3 证明 + 23 闭图 + 23 反例） |
+| `tla/stdlib_final_100pct` | Wave 28：`stdlib` 最终 108 份文件封顶 **100%**（55 Z3 证明 + 86 FSM + 31 反例） |
+| `tla/stdlib_stdx_tools_top_l0_symbols` | Wave 30 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓 29 个最高决策点符号（90 Z3 证明 + 72 反例，覆盖 2,113 决策点） |
 
-### `cangjie-stdx`（23 组 / 29 规约）
+### `cangjie-stdx`（26 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/wasm_tls` | `TlsSessionWatchdog` 等 2 规约 |
@@ -138,8 +146,11 @@
 | `tla/spec_stdx_url_tar_zlib_ser` | `SpecStdxFormats`（Wave 21 规范双向：URL 路径归一化、Tar/Zlib 流边界与序列化 `Option`/`DataModel` 往返 + Z3） |
 | `tla/spec_stdx_http2_hpack_ws` | `SpecStdxHttp2Ws`（Wave 22 规范双向：HTTP/2 帧长与错误码 RFC 9113/9218、HPACK、WebSocket 与 Multipart 边界 + Z3） |
 | `tla/spec_stdx_actors_syntax_log` | `SpecStdxActorsSyntaxLog`（Wave 22 规范双向：Actor 邮箱/Future 调度排空、语法树编解码与结构化日志管线 + Z3） |
+| `tla/stdx_protocols_codecs_actors` | Wave 24：`stdx` 协议/编解码/Actor 95 份文件（89 Z3 证明 + 14 状态图 + 13 反例） |
+| `tla/stdx_remaining_100pct` | Wave 26：`stdx` 剩余 98 份文件（40 Z3 证明 + 11 状态机 + 19 反例） |
+| `tla/stdx_final_100pct` | Wave 28：`stdx` 最终 56 份文件封顶 **297/297 = 100%**（11 状态机 + Z3 证明与反例） |
 
-### `cjcj-tools`（10 组 / 10 规约）
+### `cjcj-tools`（12 组 / 10 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/cjpm_resolver` | `CjpmBuildGraph`（CJPM 依赖解析、环检测、锁文件与增量构建图） |
@@ -152,6 +163,8 @@
 | `tla/tools_trace_head_compat` | `ToolsTraceHeadCompat`（追踪文件头解析、版本兼容性与多工具边界校验 + Z3） |
 | `tla/spec_tools_lsp_cjpm_incremental` | `SpecToolsLspCjpm`（Wave 21 规范双向：LSP 通知锁/代际取消、`cjpm` 并行构建缓存指纹与 `cjpm map` 工作区环检测 + Z3） |
 | `tla/spec_tools_cjfmt_cjlint_cov_prof` | `SpecToolsQuality`（Wave 22 规范双向：`cjfmt` 幂等性、`cjlint` 棘轮基线/抑制指令、`cjcov`/`cjprof` 聚合与 `cjtrace-recover` + Z3） |
+| `tla/tools_cjpm_lint_fmt_cov_prof` | Wave 24：`cjcj-tools` 95 份文件（47 Z3 证明 + 6 状态机 + 12 反例） |
+| `tla/tools_final_100pct` | Wave 28：`cjcj-tools` 最终 100 份文件封顶 **237/237 = 100%**（61 Z3 证明 + 11 状态机 + 39 反例） |
 
 ---
 
@@ -176,7 +189,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（24 组 / 20 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（36 组 / 20 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -204,11 +217,37 @@
 | `llvm_smt/compiler_chir_closure_eh_cfg` | Compiler | CHIR 可变捕获装箱别名、异常边 SSA 支配性、常量折叠与无副作用 DCE |
 | `llvm_smt/stdlib_core_math` | Stdlib | UTF-8 扫描/切片、54 项溢出策略（`QF_BV` + `QF_LIA`）、`gcd`/`lcm`/`pow`/`sqrt`、日历与 `Duration` 算术 |
 | `llvm_smt/rt_asm_mc_binary_lowering` | Runtime MC | 5 平台（Linux/Darwin x86-64 & AArch64、Win64 COFF）统一汇编与 `atomics_and_hooks.ll` 经 Clang/LLVM-MC 降级逐指令解码与 6 项对抗反例验证 |
+| `llvm_smt/chir_lowering_closure_vtable` | Compiler W24 | CHIR 闭包/虚表/降级 56 份文件（15 Z3 证明 + 10 反例 + 307 符号） |
+| `llvm_smt/codegen_abi_rtti_dwarf` | Compiler W24 | SysV/Win64/AAPCS64 ABI、RTTI、EH LSDA 与 DWARF 50 份文件（64 Z3 证明 + 17 反例 + 8,400 布局校验） |
+| `llvm_smt/frontend_parse_macro_driver` | Compiler W24 | 前端词法/解析/宏/驱动 72 份文件（26 Z3 证明 + 7 状态机 + 14 反例） |
+| `llvm_smt/llvm_passes_cj_pipeline` | Compiler W24 | `cjcj/llvm_passes/` 仓颉专属 LLVM Pass 97 份文件（状态点/屏障/混淆/布局管线 Z3 证明） |
+| `llvm_smt/sema_flow_patterns_generics` | Compiler W24 | Sema 数据流/模式匹配/泛型 51 份文件（41 Z3 证明 + 25 反例） |
+| `llvm_smt/chir_remaining_100pct` | Compiler W25 | CHIR 剩余 59 份文件补齐（62 Z3 证明 + 33 反例） |
+| `llvm_smt/sema_remaining_100pct` | Compiler W25 | Sema 剩余 112 份文件补齐（64 Z3 证明 + 7 状态机 + 33 反例） |
+| `llvm_smt/codegen_driver_remaining_100pct` | Compiler W26 | CodeGen/Driver 剩余 110 份文件补齐（61 Z3 证明 + 5 状态机 + 34 反例） |
+| `llvm_smt/cjcj_final_100pct` | Compiler W27 | `cjcj` 最终 91 份文件封顶 **797/797 = 100%**（核心包 710/710 = 100%） |
+| `llvm_smt/llvm_cangjie_upstream_passes` | `cjcj-llvm` W25 | `cjcj-llvm` 98 份上游仓颉定制 Pass/IR/CodeGen 文件（25 Z3 证明 + 27 反例，与既有 48 文件合计覆盖 118 份 `cjcj-llvm` 源码） |
+| `llvm_smt/chir_top_l0_symbols` | Compiler W30 | CHIR 12 个最高决策点 Top-L0 符号分支级模型（覆盖 2,083 静态决策点，全部升格至 L2） |
+| `llvm_smt/sema_wasm_top_l0_symbols` | Compiler W30 | Sema/Parse/AST/Wasm 14 个 Top-L0 符号分支级模型（539 Z3 证明 + 16,712 状态 + 32 反例） |
 
 ---
 
-## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
+## 4. Step A/B/C 零侵入覆盖率、变异与翻译验证引擎（`engines/`，7 套）
+
+| 引擎目录 | 定位 | 核心成果与运行方式 |
+|---|---|---|
+| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,096 文件 / 55,893 符号 / 164,972 决策点；L2+L3 12.30%，`cjcj-runtime` 22.85%） |
+| `engines/cbmc_branch_mcdc` | Step A2 | 46 个 CBMC 桩真实 C 分支（**90.74%**）与 LLVM MC/DC（**79.11%**）覆盖率采集与门禁，含 30 个原生扩展驱动与单测 |
+| `engines/rt_branch_mutation` | Step B1 | `cjcj-runtime` 真实源码分支变异引擎与存活变异体分类台账（本地需预编译 `cjc` SDK 运行实时活动） |
+| `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
+| `engines/chir_alive2_tv` | Step C1 | 外部零侵入 CHIR Alive2 风格翻译验证（59/59 函数证明 + 16/16 反例；75 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
+| `engines/chir_to_llvm_tv` | Step C2 | 外部零侵入 CHIR→LLVM 降级翻译验证（56 函数 / 583 UNSAT 义务 + 25/25 合法 LLVM 变异反例） |
+| `engines/chir_smt_corpus` | Step C3 | 真实生产包 CHIR SMT 语料提取与校验引擎（覆盖 `rt_*`、`stdlib`、`sema`/`chir` 语料） |
+
+---
+
+## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 158 份 `anchors.json`，验证 2,156 条文件锚点与 13,836 个符号未发生漂移。
-- `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。
+- `scripts/check_source_anchors.py`：扫描全部 183 份 `anchors.json`，验证 3,896 条文件锚点与 18,678 个符号未发生漂移。
+- `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，138/138 文件 100%）与 `cjcj` 核心包（17/17，710/710 文件 100%）覆盖率门禁。

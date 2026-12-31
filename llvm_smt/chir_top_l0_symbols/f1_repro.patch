@@ -1,0 +1,35 @@
+--- a/packages/chir/src/opt/ArenaWave2Soundness_test.cj
++++ b/packages/chir/src/opt/ArenaWave2Soundness_test.cj
+@@ -314,7 +314,7 @@
+         }
+     }
+ 
+-    private func BuildFormDLoop(earlyExit!: Bool = false, skipLatchContinue!: Bool = false): Array<ChirTypeId> {
++    private func BuildFormDLoop(earlyExit!: Bool = false, skipLatchContinue!: Bool = false, start!: UInt64 = 0): Array<ChirTypeId> {
+         let types = ChirTypeArena()
+         let pkg = ChirArenaPackage(types, name: "w2.formd")
+         let intTy = W2Type(types, TypeKind.TYPE_INT64, [])
+@@ -342,7 +342,7 @@
+         let counterSlot = body.CreateValue(ARENA_LOCAL, ArenaOptRef(types, intTy))
+         body.AppendExpr(allocBlock, ExprKind.ALLOCATE, [], result: counterSlot, payload: [UInt64(intTy)])
+         let zero = body.CreateValue(ARENA_LOCAL, intTy)
+-        body.AppendExpr(allocBlock, ExprKind.CONSTANT, [ArenaOptLiteral(body, intTy, LiteralKind.INT, bits: 0)], result: zero)
++        body.AppendExpr(allocBlock, ExprKind.CONSTANT, [ArenaOptLiteral(body, intTy, LiteralKind.INT, bits: start)], result: zero)
+         body.AppendExpr(allocBlock, ExprKind.STORE, [zero, counterSlot])
+ 
+         let group = body.RootGroup()
+@@ -405,4 +405,14 @@
+         // Continue from loop body directly to headerBlock skipping latch ARRAY_SET -> must reject.
+         @Expect(BuildFormDLoop(skipLatchContinue: true).isEmpty(), true)
+     }
++
++    @TestCase
++    func reproControlStartOne(): Unit {
++        @Expect(BuildFormDLoop(start: 1).size, 0)
++    }
++
++    @TestCase
++    func reproNegativeCounterStart(): Unit {
++        @Expect(BuildFormDLoop(start: 0xffffffffffffffffu64).size, 0)
++    }
+ }

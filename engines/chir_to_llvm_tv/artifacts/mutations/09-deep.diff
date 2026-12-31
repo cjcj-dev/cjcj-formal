@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ deep.mutant.ll
+@@ -395,7 +395,7 @@
+ 
+ bb0:                                              ; preds = %allocas
+   %field = getelementptr inbounds nuw %"record.tv:Tree", ptr %x, i32 0, i32 1, !dbg !228
+-  %field1 = getelementptr inbounds nuw %"record.tv:Leaf", ptr %field, i32 0, i32 2, !dbg !228
++  %field1 = getelementptr inbounds nuw %"record.tv:Leaf", ptr %field, i32 0, i32 0, !dbg !228
+   %0 = load i16, ptr %field1, align 1, !dbg !228
+   store i16 %0, ptr %alloca, align 2
+   %1 = load i16, ptr %alloca, align 2, !dbg !228

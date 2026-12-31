@@ -1,0 +1,423 @@
+{
+ "rt_zgc-00": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "at cur==capacity the skipped return and the computed (B-cur)>>4 are both 0",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-01": {
+  "cls": "(a) missing test",
+  "reason": "load-good predicate inverted; no test drives this helper",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-02": {
+  "cls": "(a) missing test",
+  "reason": "finalizable-good predicate widened (null and bad pointers accepted); no test drives it",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-03": {
+  "cls": "(a) missing test",
+  "reason": "forwarding claim result inverted; the relocation race on claim is not asserted"
+ },
+ "rt_zgc-04": {
+  "cls": "(a) missing test",
+  "reason": "null input to the colour helper is not tested",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-05": {
+  "cls": "(a) missing test",
+  "reason": "push at cur==capacity (empty buffer) is not tested: >= would reject the first push",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-06": {
+  "cls": "(a) missing test",
+  "reason": "mark-good predicate inverted; no test drives this helper",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-07": {
+  "cls": "(a) missing test",
+  "reason": "forwarding probe loop bound: && to || loops past the end of a full table; no full-table or collision test"
+ },
+ "rt_zgc-08": {
+  "cls": "(a) missing test",
+  "reason": "remembered-bit generation choice inverted; no test asserts it"
+ },
+ "rt_zgc-09": {
+  "cls": "(a) missing test",
+  "reason": "null granule-map entry is not tested",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-10": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "at cur==capacity the skipped return and (B-cur)>>4 are both 0"
+ },
+ "rt_zgc-12": {
+  "cls": "(a) missing test",
+  "reason": "object allocation past the page limit: overflow half of the bound check is not tested",
+  "no_in_tree_caller_found": true
+ },
+ "rt_zgc-14": {
+  "cls": "(a) missing test",
+  "reason": "null and out-of-range address given to the forwarding table is not tested"
+ },
+ "rt_zgc-15": {
+  "cls": "(a) missing test",
+  "reason": "address exactly at offsetMax is not tested: the mutant reads one entry past the table"
+ },
+ "rt_zgc_cycle-00": {
+  "cls": "(a) missing test",
+  "reason": "tests cover sizes above the overflow limit but not the largest size that still fits, where the mutant returns 0"
+ },
+ "rt_zgc_cycle-01": {
+  "cls": "(a) missing test",
+  "reason": "pinned allocation success and failure swapped; pinned byte allocation is never run"
+ },
+ "rt_zgc_cycle-02": {
+  "cls": "(a) missing test",
+  "reason": "generic write with one local side is never run"
+ },
+ "rt_zgc_cycle-04": {
+  "cls": "(a) missing test",
+  "reason": "inline copy tail (length not a multiple of 8) is never run"
+ },
+ "rt_zgc_cycle-05": {
+  "cls": "(a) missing test",
+  "reason": "small heap copy ending exactly at the limit is never run"
+ },
+ "rt_zgc_cycle-06": {
+  "cls": "(a) missing test",
+  "reason": "struct-array copy always takes the raw memmove path, so reference elements lose their GC barriers, and no check notices"
+ },
+ "rt_zgc_cycle-08": {
+  "cls": "(a) missing test",
+  "reason": "tail after the last reference slot in a local struct copy is never run"
+ },
+ "rt_zgc_cycle-09": {
+  "cls": "(a) missing test",
+  "reason": "relocation target allocation result is ignored; worker target path is never run"
+ },
+ "rt_zgc_cycle-10": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "<= only adds a final copy of length 0"
+ },
+ "rt_zgc_cycle-12": {
+  "cls": "(a) missing test",
+  "reason": "SATB marking of the old value on compare-and-swap of a non-heap field: a non-heap old value would be marked during marking; not tested"
+ },
+ "rt_zgc_cycle-14": {
+  "cls": "(a) missing test",
+  "reason": "local array allocation failure is not tested"
+ },
+ "rt_zgc_cycle-17": {
+  "cls": "(a) missing test",
+  "reason": "generic payload write with one null/zero argument is never run"
+ },
+ "rt_zgc_cycle-18": {
+  "cls": "(a) missing test",
+  "reason": "the exported generic array copy is never run, so inverting its empty-copy guard (dropping every real copy) is unseen"
+ },
+ "rt_zgc_cycle-19": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "for raw==0 the code after the guard also returns 0 (h==0 returns raw; zResolveLoad(0) returns 0), so the guard is only a shortcut"
+ },
+ "rt_zgc_cycle-20": {
+  "cls": "(a) missing test",
+  "reason": "allocated-bytes count for a TLAB of exactly the small-object limit is never read"
+ },
+ "rt_zgc_cycle-22": {
+  "cls": "(a) missing test",
+  "reason": "overlapping small copy would use memcpy instead of memmove; this path is never run, a silent corruption risk"
+ },
+ "rt_zgc_cycle-25": {
+  "cls": "(b) equivalent/redundant",
+  "reason": ">= only adds a gap copy of length 0"
+ },
+ "rt_zgc_cycle-26": {
+  "cls": "(a) missing test",
+  "reason": "the exported heap-field store barrier becomes a no-op for every store made through this entry point (no old-value marking, no remembered-set entry); checks reach the branch but assert neither effect"
+ },
+ "rt_zgc_cycle-27": {
+  "cls": "(a) missing test",
+  "reason": "SATB marking of the old value on atomic swap: the mutant marks outside a mark phase; no test swaps inside and outside marking"
+ },
+ "rt_sched-00": {
+  "cls": "(a) missing test",
+  "reason": "visit of stopped stacks reads one shard past the array; never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sched-01": {
+  "cls": "(a) missing test",
+  "reason": "wake before a blocking call is never run"
+ },
+ "rt_sched-02": {
+  "cls": "(a) missing test",
+  "reason": "waiting and modified timers can no longer be stopped by this branch; the stop result is not asserted for them"
+ },
+ "rt_sched-03": {
+  "cls": "(a) missing test",
+  "reason": "schedule exit from the bootstrap thread is never run"
+ },
+ "rt_sched-05": {
+  "cls": "(a) missing test",
+  "reason": "cooldown boundary (exactly equal) in the width controller is not asserted; its only check also depends on host load"
+ },
+ "rt_sched-06": {
+  "cls": "(a) missing test",
+  "reason": "public thread count walk is never run"
+ },
+ "rt_sched-08": {
+  "cls": "(a) missing test",
+  "reason": "signal registration path is never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sched-09": {
+  "cls": "(a) missing test",
+  "reason": "null handshake arguments are not tested",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sched-10": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "when equal, the value stored is the value already there"
+ },
+ "rt_sched-12": {
+  "cls": "(a) missing test",
+  "reason": "join of self or of thread id 0 at shutdown is never run"
+ },
+ "rt_sched-13": {
+  "cls": "(a) missing test",
+  "reason": "null and non-null poll pointer swapped; never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sched-14": {
+  "cls": "(a) missing test",
+  "reason": "schedule start without a schedule is not tested"
+ },
+ "rt_sched-19": {
+  "cls": "(a) missing test",
+  "reason": "timer creation without a default schedule is never run"
+ },
+ "rt_sched-20": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "one extra spin before the same fallback; no change in result"
+ },
+ "rt_sched-21": {
+  "cls": "(a) missing test",
+  "reason": "exit-task result wait is never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sync-00": {
+  "cls": "(a) missing test",
+  "reason": "future wait reaching exactly its deadline is not tested; the remaining time would be 0"
+ },
+ "rt_sync-04": {
+  "cls": "(a) missing test",
+  "reason": "bad handle or zero count is never passed"
+ },
+ "rt_sync-05": {
+  "cls": "(a) missing test",
+  "reason": "overflow slots of the active saferegion count are never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sync-06": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "only moves the spin round at which owner-in-saferegion is checked; locking result unchanged, latency may differ"
+ },
+ "rt_sync-07": {
+  "cls": "(a) missing test",
+  "reason": "condition wait with only one bad argument is never run"
+ },
+ "rt_sync-08": {
+  "cls": "(a) missing test",
+  "reason": "notify-all on a multi-condition monitor wakes no waiter; the only soundness call checks just the return value"
+ },
+ "rt_sync-09": {
+  "cls": "(a) missing test",
+  "reason": "wait on an already complete future is never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_sync-10": {
+  "cls": "(a) missing test",
+  "reason": "table init writes one entry past the last thread slot; no bounds check or guard page detects it"
+ },
+ "rt_sync-11": {
+  "cls": "(a) missing test",
+  "reason": "slow lock with a null mutex is never run"
+ },
+ "rt_mem-00": {
+  "cls": "(a) missing test",
+  "reason": "differs only if a free happens with a page count of 0 (underflow); no double-free or accounting test",
+  "no_in_tree_caller_found": true
+ },
+ "rt_mem-02": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "needs both conditions, so it only does extra work: copying 0 bytes or copying onto itself leaves memory unchanged"
+ },
+ "rt_mem-03": {
+  "cls": "(a) missing test",
+  "reason": "try-lock always fails on a free futex mutex; tests reach it but do not assert that it succeeds"
+ },
+ "rt_mem-04": {
+  "cls": "(a) missing test",
+  "reason": "try-lock on a held ticket lock is never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_mem-05": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "adjacent ranges use the overlap-safe path instead; same bytes result"
+ },
+ "rt_mem-06": {
+  "cls": "(a) missing test",
+  "reason": "compare-exchange result inverted; never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_mem-08": {
+  "cls": "(a) missing test",
+  "reason": "the compare loop never runs, so any two buffers compare equal; tests only ever expect equality, so the io_uring payload checks pass without comparing anything",
+  "no_in_tree_caller_found": true
+ },
+ "rt_obj-01": {
+  "cls": "(a) missing test",
+  "reason": "catch-all type entry (rel==0) is never decoded"
+ },
+ "rt_obj-02": {
+  "cls": "(a) missing test",
+  "reason": "landing pad with a missing action table is not tested"
+ },
+ "rt_obj-03": {
+  "cls": "(a) missing test",
+  "reason": "line-number record bounds are never run"
+ },
+ "rt_obj-04": {
+  "cls": "(a) missing test",
+  "reason": "frame without line-number index is never run"
+ },
+ "rt_obj-05": {
+  "cls": "(a) missing test",
+  "reason": "two-byte bit field read is never run"
+ },
+ "rt_obj-06": {
+  "cls": "(a) missing test",
+  "reason": "LSDA with and without a type table is never decoded"
+ },
+ "rt_obj-07": {
+  "cls": "(a) missing test",
+  "reason": "superclass walk end condition"
+ },
+ "rt_obj-09": {
+  "cls": "(a) missing test",
+  "reason": "null type info is not tested"
+ },
+ "rt_net-00": {
+  "cls": "(a) missing test",
+  "reason": "io_uring submit result of exactly 0 in the worker is never run"
+ },
+ "rt_net-01": {
+  "cls": "(a) missing test",
+  "reason": "recvfrom with a bad buffer or a valid one is not told apart"
+ },
+ "rt_net-02": {
+  "cls": "(a) missing test",
+  "reason": "failed accept completion is never run"
+ },
+ "rt_net-03": {
+  "cls": "(a) missing test",
+  "reason": "worker drain on the same flush generation is never run"
+ },
+ "rt_net-04": {
+  "cls": "(a) missing test",
+  "reason": "failed read lock in timed receive is not tested"
+ },
+ "rt_net-05": {
+  "cls": "(a) missing test",
+  "reason": "accept giving descriptor 0 is never run"
+ },
+ "rt_net-06": {
+  "cls": "(a) missing test",
+  "reason": "double close of a socket buffer is never run"
+ },
+ "rt_net-07": {
+  "cls": "(a) missing test",
+  "reason": "buffer-ring registration with one bad argument is not tested",
+  "no_in_tree_caller_found": true
+ },
+ "rt_net-09": {
+  "cls": "(a) missing test",
+  "reason": "last reference drop during receive is never run"
+ },
+ "rt_net-12": {
+  "cls": "(a) missing test",
+  "reason": "stream wait owner/slot state is never run"
+ },
+ "rt_net-13": {
+  "cls": "(a) missing test",
+  "reason": "the brief poll before parking is entered when it should not be; tests do not check which path was used"
+ },
+ "rt_net-14": {
+  "cls": "(a) missing test",
+  "reason": "receive with null buffer or zero length is not tested"
+ },
+ "rt_net-15": {
+  "cls": "(a) missing test",
+  "reason": "send returning exactly 0 is never run"
+ },
+ "rt_net-17": {
+  "cls": "(a) missing test",
+  "reason": "send with only one bad argument is not tested"
+ },
+ "rt_net-18": {
+  "cls": "(a) missing test",
+  "reason": "non-blocking receive fast path result is never run"
+ },
+ "rt_net-19": {
+  "cls": "(a) missing test",
+  "reason": "second close of a descriptor entry is not tested"
+ },
+ "rt_loader-00": {
+  "cls": "(b) equivalent/redundant",
+  "reason": "with one generic argument both branches give 1"
+ },
+ "rt_loader-03": {
+  "cls": "(a) missing test",
+  "reason": "generic argument count limits are never run"
+ },
+ "rt_loader-04": {
+  "cls": "(a) missing test",
+  "reason": "malformed ELF section header is not tested"
+ },
+ "rt_loader-05": {
+  "cls": "(a) missing test",
+  "reason": "cache probe one slot past the set is not tested"
+ },
+ "rt_loader-06": {
+  "cls": "(a) missing test",
+  "reason": "library symbol registration is never run",
+  "no_in_tree_caller_found": true
+ },
+ "rt_loader-07": {
+  "cls": "(a) missing test",
+  "reason": "tuple test for a null or non-tuple type is never run"
+ },
+ "rt_loader-09": {
+  "cls": "(a) missing test",
+  "reason": "unload while another unload is running is not tested"
+ },
+ "rt_loader-10": {
+  "cls": "(a) missing test",
+  "reason": "string section index equal to the section count is not tested: reads past the section table"
+ },
+ "rt_loader-11": {
+  "cls": "(a) missing test",
+  "reason": "image with and without metadata is not told apart"
+ },
+ "rt_loader-12": {
+  "cls": "(a) missing test",
+  "reason": "bare generic parameter info is never run"
+ },
+ "rt_loader-13": {
+  "cls": "(a) missing test",
+  "reason": "pinned library buffer leaks (or a zero mapping is unmapped); no resource count is checked"
+ },
+ "rt_loader-14": {
+  "cls": "(a) missing test",
+  "reason": "arena allocation failure is not tested"
+ }
+}

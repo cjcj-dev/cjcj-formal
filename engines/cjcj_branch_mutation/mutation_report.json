@@ -1,0 +1,3499 @@
+{
+  "total_mutants": 50,
+  "killed": 34,
+  "survived": 16,
+  "kill_rate_pct": 68.0,
+  "gcov": {
+    "total": 8286,
+    "executed": 3430,
+    "taken": 2342,
+    "taken_pct": 28.26
+  },
+  "sampled": {
+    "decisions": 50,
+    "reached": 50,
+    "both_outcomes": 36,
+    "taken": 86,
+    "total": 100,
+    "taken_pct": 86.0,
+    "outcomes_by_group": {
+      "unit": 73,
+      "formal": 71
+    }
+  },
+  "files": {
+    "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj": {
+      "sha256": "1391f9ee7e12d3059bb4f9a7bc5c2d580da945b244c3c2b6a731d0c126f4e0f0",
+      "gcov": {
+        "runs": 2,
+        "total": 134,
+        "executed": 76,
+        "taken": 53,
+        "taken_pct": 39.55
+      },
+      "sampled": {
+        "decisions": 9,
+        "reached": 9,
+        "both_outcomes": 6,
+        "taken": 15,
+        "total": 18,
+        "taken_pct": 83.33
+      },
+      "total_mutants": 9,
+      "killed": 5,
+      "survived": 4,
+      "kill_rate_pct": 55.56
+    },
+    "packages/sema/src/LegalityOfUsage/InitializationChecker.cj": {
+      "sha256": "95ed89efc4de73b95d0c8873c528a1425142f0dd7c43b72221f9f2e6b0fa2543",
+      "gcov": {
+        "runs": 2,
+        "total": 2104,
+        "executed": 346,
+        "taken": 212,
+        "taken_pct": 10.08
+      },
+      "sampled": {
+        "decisions": 8,
+        "reached": 8,
+        "both_outcomes": 3,
+        "taken": 11,
+        "total": 16,
+        "taken_pct": 68.75
+      },
+      "total_mutants": 8,
+      "killed": 3,
+      "survived": 5,
+      "kill_rate_pct": 37.5
+    },
+    "packages/sema/src/ConstEvaluationChecker.cj": {
+      "sha256": "307c262d5fb988a9cbe215bd55c55c628da95eaebcdba3590e2315a79ec5ff8e",
+      "gcov": {
+        "runs": 2,
+        "total": 746,
+        "executed": 130,
+        "taken": 75,
+        "taken_pct": 10.05
+      },
+      "sampled": {
+        "decisions": 6,
+        "reached": 6,
+        "both_outcomes": 4,
+        "taken": 10,
+        "total": 12,
+        "taken_pct": 83.33
+      },
+      "total_mutants": 6,
+      "killed": 5,
+      "survived": 1,
+      "kill_rate_pct": 83.33
+    },
+    "packages/chir/src/ArenaFlatForIn.cj": {
+      "sha256": "7e767e6bfd33ab49a78d49f9dc6b324c574fcb243a2cfa816cd7ab6b730d34dd",
+      "gcov": {
+        "runs": 2,
+        "total": 108,
+        "executed": 86,
+        "taken": 59,
+        "taken_pct": 54.63
+      },
+      "sampled": {
+        "decisions": 7,
+        "reached": 7,
+        "both_outcomes": 6,
+        "taken": 13,
+        "total": 14,
+        "taken_pct": 92.86
+      },
+      "total_mutants": 7,
+      "killed": 6,
+      "survived": 1,
+      "kill_rate_pct": 85.71
+    },
+    "packages/chir/src/opt/ArenaRangeAnalysis.cj": {
+      "sha256": "3bd52f544992cd19513993e44f2946a08b848dcc4ab1909d1a93c59ba945aace",
+      "gcov": {
+        "runs": 2,
+        "total": 2566,
+        "executed": 1414,
+        "taken": 1005,
+        "taken_pct": 39.17
+      },
+      "sampled": {
+        "decisions": 8,
+        "reached": 8,
+        "both_outcomes": 8,
+        "taken": 16,
+        "total": 16,
+        "taken_pct": 100.0
+      },
+      "total_mutants": 8,
+      "killed": 5,
+      "survived": 3,
+      "kill_rate_pct": 62.5
+    },
+    "packages/chir/src/opt/ArenaLatePasses.cj": {
+      "sha256": "26374636e26ae1682a9ada33e5cd2223d65085235bb324642eea0ee1997cde08",
+      "gcov": {
+        "runs": 2,
+        "total": 1086,
+        "executed": 186,
+        "taken": 130,
+        "taken_pct": 11.97
+      },
+      "sampled": {
+        "decisions": 4,
+        "reached": 4,
+        "both_outcomes": 4,
+        "taken": 8,
+        "total": 8,
+        "taken_pct": 100.0
+      },
+      "total_mutants": 4,
+      "killed": 4,
+      "survived": 0,
+      "kill_rate_pct": 100.0
+    },
+    "packages/codegen/src/CHIRSplitter.cj": {
+      "sha256": "0a50a97381f51a63f0fd24f1a6b16726e71119637b9500fbe338f6e93a84625a",
+      "gcov": {
+        "runs": 4,
+        "total": 1542,
+        "executed": 1192,
+        "taken": 808,
+        "taken_pct": 52.4
+      },
+      "sampled": {
+        "decisions": 8,
+        "reached": 8,
+        "both_outcomes": 5,
+        "taken": 13,
+        "total": 16,
+        "taken_pct": 81.25
+      },
+      "total_mutants": 8,
+      "killed": 6,
+      "survived": 2,
+      "kill_rate_pct": 75.0
+    }
+  },
+  "kills_by_group": {
+    "unit_only": 8,
+    "formal_only": 12,
+    "both": 14
+  },
+  "test_commands": {
+    "unit": [
+      "./suite",
+      "--no-progress",
+      "--filter=-*.formal*"
+    ],
+    "formal": [
+      "./suite",
+      "--no-progress",
+      "--filter=*.formal*"
+    ]
+  },
+  "TMPDIR": "/root/cj_build/.tmp_work",
+  "mutants": [
+    {
+      "id": "M01",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 23,
+      "column": 5,
+      "mutation": "negate",
+      "condition": "!Ty.IsTyCorrect(typeValue)",
+      "before": "!Ty.IsTyCorrect(typeValue)",
+      "after": "!(!Ty.IsTyCorrect(typeValue))",
+      "edit_line": 23,
+      "edit_column": 9,
+      "mutant_sha256": "0eb17fddf027cf1eef84845999271fd1a623114d1b56e0f8fc4a59bfed8ebae8",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalExtensionLattice"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 24.67,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M02",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 32,
+      "column": 5,
+      "mutation": "remove guard",
+      "condition": "!visited.add(tyValue.objectId)",
+      "before": "if (!visited.add(tyValue.objectId)) { return (None, true) }",
+      "after": "",
+      "edit_line": 32,
+      "edit_column": 5,
+      "mutant_sha256": "7aa2d1ef8cb29abc870f785e48fd323487b3053e222e23bc87a4509e5ebf9590",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 26.59,
+      "killed_by": [],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M03",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 41,
+      "column": 13,
+      "mutation": "force false",
+      "condition": "!IsCompatibleAccessLevel(srcLevel, GetAccessLevel(decl))",
+      "before": "!IsCompatibleAccessLevel(srcLevel, GetAccessLevel(decl))",
+      "after": "false",
+      "edit_line": 41,
+      "edit_column": 17,
+      "mutant_sha256": "e2d1e5597a009a24241b20618074042352d3fe09cad85261ec6c65b1ae06b7c0",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalExtensionLattice"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 22.22,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M04",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 130,
+      "column": 9,
+      "mutation": "|| -> &&",
+      "condition": "ed.TestAttr(Attribute.IMPORTED) || !ed.TestAnyAttr(Attribute.PUBLIC, Attribute.PROTECTED, Attribute.INTERNAL)",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 130,
+      "edit_column": 45,
+      "mutant_sha256": "4769bd85a1f8d3837b5873b746f74b824a75d41f9afcb1ca1fbac41aeb7d5604",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 27.71,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M05",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 140,
+      "column": 17,
+      "mutation": "< -> <=",
+      "condition": "AccessRank(ifaceLevel) < AccessRank(extendLevel)",
+      "before": "<",
+      "after": "<=",
+      "edit_line": 140,
+      "edit_column": 44,
+      "mutant_sha256": "77454ff55d7a216c6a16ee5fe007fc88fb2bf12222aabb0216005c086c2c7998",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": []
+      },
+      "status": "SURVIVED",
+      "seconds": 31.49,
+      "killed_by": [],
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "M06",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 151,
+      "column": 9,
+      "mutation": "<= -> <",
+      "condition": "AccessRank(extendLevel) <= AccessRank(AccessLevel.INTERNAL)",
+      "before": "<=",
+      "after": "<",
+      "edit_line": 151,
+      "edit_column": 37,
+      "mutant_sha256": "9ed7f92cb99dd059c21ec5ff1f50f6aabcadbe4424a4ad8796f8593630fda5e3",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 26.82,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M07",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 155,
+      "column": 13,
+      "mutation": "&& -> ||",
+      "condition": "!member.TestAttr(Attribute.PRIVATE) && !member.TestAttr(Attribute.FROM_COMMON_PART)",
+      "before": "&&",
+      "after": "||",
+      "edit_line": 155,
+      "edit_column": 53,
+      "mutant_sha256": "4fe611ee0ad2872704ba76d375d5cce8664b29410f4f06c39032b6d559886862",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 21.18,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M08",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 163,
+      "column": 17,
+      "mutation": "> -> >=",
+      "condition": "AccessRank(effectiveLevel) > AccessRank(AccessLevel.INTERNAL)",
+      "before": ">",
+      "after": ">=",
+      "edit_line": 163,
+      "edit_column": 48,
+      "mutant_sha256": "765eaeb4d8c1c5b9a1a50a8286c4fbb0c2676b904b37f9fcf6887daa129b32f6",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalExtensionLattice"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 15.99,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M09",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "line": 189,
+      "column": 9,
+      "mutation": "negate",
+      "condition": "!accessible",
+      "before": "!accessible",
+      "after": "!(!accessible)",
+      "edit_line": 189,
+      "edit_column": 13,
+      "mutant_sha256": "9e41801022ffe753b2f6b3e09d3d1a03b22ef0b123bca9000c789819d5a729f6",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 0,
+        "errors": 1,
+        "failures": [
+          "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalExtensionLattice"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 17.71,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M10",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 609,
+      "column": 9,
+      "mutation": "force true",
+      "condition": "node.TestAttr(Attribute.HAS_BROKEN) || node.TestAttr(Attribute.IMPORTED)",
+      "before": "node.TestAttr(Attribute.HAS_BROKEN) || node.TestAttr(Attribute.IMPORTED)",
+      "after": "true",
+      "edit_line": 609,
+      "edit_column": 13,
+      "mutant_sha256": "eb3a105955606b70ba37bf50942a793cf77788e5179e824a3d204a03daa8cb12",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "nonCommonFieldWithoutInitializerStillRejectedInCommonClass"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstructorObligations"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 14.93,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M11",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 872,
+      "column": 25,
+      "mutation": "== -> !=",
+      "condition": "member.astKind == ASTKind.VAR_DECL && !member.TestAttr(Attribute.INITIALIZED)",
+      "before": "==",
+      "after": "!=",
+      "edit_line": 872,
+      "edit_column": 44,
+      "mutant_sha256": "6717a29d8622e80603cbc06a519039ca8e9f3c41bd6d0f0fc14d6d8172e268bd",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 17.58,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M12",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 926,
+      "column": 25,
+      "mutation": "!= -> ==",
+      "condition": "member.astKind != ASTKind.VAR_DECL || member.TestAttr(Attribute.STATIC)",
+      "before": "!=",
+      "after": "==",
+      "edit_line": 926,
+      "edit_column": 44,
+      "mutant_sha256": "9ac9b4347818b6d8c9f63a015aacbe8dbe07dc484ae4f707652227b40bb058b3",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 15.49,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M13",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 2483,
+      "column": 24,
+      "mutation": "negate",
+      "condition": "!decl.TestAttr(Attribute.INITIALIZED)",
+      "before": "!decl.TestAttr(Attribute.INITIALIZED)",
+      "after": "!(!decl.TestAttr(Attribute.INITIALIZED))",
+      "edit_line": 2483,
+      "edit_column": 28,
+      "mutant_sha256": "82f56fcfb14aa61c3c65fd33d7a6f4d23a4972f31d32ec57a0148a72418d7c69",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "nonCommonFieldWithoutInitializerStillRejectedInCommonClass"
+        ],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstructorObligations"
+        ],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 13.82,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "M14",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 2502,
+      "column": 13,
+      "mutation": "|| -> &&",
+      "condition": "initFunc.TestAttr(Attribute.INITIALIZATION_CHECKED) ||\n                (initFunc.TestAttr(Attribute.COMMON) && !initFunc.TestAttr(Attribute.COMMON_WITH_DEFAULT))",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 2502,
+      "edit_column": 69,
+      "mutant_sha256": "f7a3646e026679d5f6fe676fc0188d004aa3d3b1532602df89f647248b4e3df5",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 14.72,
+      "killed_by": [],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M15",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 2533,
+      "column": 9,
+      "mutation": "remove guard",
+      "condition": "opts.compileCjd",
+      "before": "if (opts.compileCjd) {\n            return\n        }",
+      "after": "",
+      "edit_line": 2533,
+      "edit_column": 9,
+      "mutant_sha256": "9b2bdbb9b448a0b2c007bf4571bfbe91b86e0f6e0ea223d37e44e7d1c6777a52",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 14.97,
+      "killed_by": [],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M16",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 2576,
+      "column": 13,
+      "mutation": "|| -> &&",
+      "condition": "decl.TestAttr(Attribute.COMMON) ||\n                ((initialized || decl.TestAttr(Attribute.INITIALIZED)) && !uninitialized)",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 2576,
+      "edit_column": 49,
+      "mutant_sha256": "d90b6a93e4bb0e54e42ef04d6d89deca3b79a89d9b1cbd12524c7d45fa640818",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "commonFieldWithoutInitializerAllowedInCommonConstructor"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstructorObligations"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 15.12,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M17",
+      "package": "sema.LegalityOfUsage",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 2598,
+      "column": 20,
+      "mutation": "force false",
+      "condition": "funcDecl.TestAttr(Attribute.CONSTRUCTOR)",
+      "before": "funcDecl.TestAttr(Attribute.CONSTRUCTOR)",
+      "after": "false",
+      "edit_line": 2598,
+      "edit_column": 24,
+      "mutant_sha256": "60044bf9775a71b3b5eb88d78fafec286ee725fd8e636197d546871f1fe2da99",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 14.16,
+      "killed_by": [],
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "M18",
+      "package": "sema",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "line": 233,
+      "column": 13,
+      "mutation": "force false",
+      "condition": "node.TestAnyAttr(Attribute.IMPORTED, Attribute.IS_BROKEN, Attribute.HAS_BROKEN)",
+      "before": "node.TestAnyAttr(Attribute.IMPORTED, Attribute.IS_BROKEN, Attribute.HAS_BROKEN)",
+      "after": "false",
+      "edit_line": 233,
+      "edit_column": 17,
+      "mutant_sha256": "ee7fbd63e02f7d4189a5666f7caac76633b4a4970260b284b3b8798d3b62b271",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstTruthTable"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 98.17,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M19",
+      "package": "sema",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "line": 241,
+      "column": 17,
+      "mutation": "negate",
+      "condition": "decl.IsConst()",
+      "before": "decl.IsConst()",
+      "after": "!(decl.IsConst())",
+      "edit_line": 241,
+      "edit_column": 21,
+      "mutant_sha256": "b22550e6b8bcc9c8df6eccdc69990e1257e71692588a1ceb6ae76e9dfd0e67af",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "rejectsRuntimeReferenceInConstant"
+        ],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstTruthTable"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 89.77,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M20",
+      "package": "sema",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "line": 301,
+      "column": 9,
+      "mutation": "remove guard",
+      "condition": "!vd.isConst",
+      "before": "if (!vd.isConst) {\n            return\n        }",
+      "after": "",
+      "edit_line": 301,
+      "edit_column": 9,
+      "mutant_sha256": "5fa2b08804b2d22528155df6a1aa97b920f9b18fa3e42073a6d00418fb74a167",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 97.52,
+      "killed_by": [],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M21",
+      "package": "sema",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "line": 336,
+      "column": 9,
+      "mutation": "force false",
+      "condition": "vd.isVar",
+      "before": "vd.isVar",
+      "after": "false",
+      "edit_line": 336,
+      "edit_column": 13,
+      "mutant_sha256": "a0181c1e6c51ffebad149602e86c5d609ea3a9cb770d05fa09c1c6cc1127a1ca",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstTruthTable"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 99.58,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M22",
+      "package": "sema",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "line": 739,
+      "column": 13,
+      "mutation": "&& -> ||",
+      "condition": "!IsClassOrEnumConstructor(target) &&\n                (refExpr.isThis || refExpr.isSuper || IsInstanceMember(target)) &&\n                !ContainsConstRef(constThisOrSuper, refExpr)",
+      "before": "&&",
+      "after": "||",
+      "edit_line": 739,
+      "edit_column": 51,
+      "mutant_sha256": "4281053aa2ef431067ab26b79a0a91b24c4290638540820a0f1641f6ea30ff28",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "rejectsRuntimeReferenceInConstant"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstTruthTable"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 88.28,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M23",
+      "package": "sema",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "line": 748,
+      "column": 13,
+      "mutation": "|| -> &&",
+      "condition": "target.TestAttr(Attribute.ENUM_CONSTRUCTOR) || target.IsConst()",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 748,
+      "edit_column": 61,
+      "mutant_sha256": "68bed2c05461e9a688c1a18838bd9c2c050188c740d41a7287dfd7b7ae4e0099",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "rejectsRuntimeReferenceInConstant"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalConstTruthTable"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 76.96,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M24",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 77,
+      "column": 9,
+      "mutation": "remove guard",
+      "condition": "body.FunctionId() != ARENA_INVALID_ID &&\n            (body.Types().ReadFunction(body.FunctionId()).attrBits & ArenaAttr(Attribute.SKIP_ANALYSIS)) != 0",
+      "before": "if (body.FunctionId() != ARENA_INVALID_ID &&\n            (body.Types().ReadFunction(body.FunctionId()).attrBits & ArenaAttr(Attribute.SKIP_ANALYSIS)) != 0) {\n            return\n        }",
+      "after": "",
+      "edit_line": 77,
+      "edit_column": 9,
+      "mutant_sha256": "88f45c294ac005ffe443ca951127a8d72dde213a7ee419924f1f4e39de068cf8",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalLoopFlags"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 62.72,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M25",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 121,
+      "column": 9,
+      "mutation": "negate",
+      "condition": "markConst",
+      "before": "markConst",
+      "after": "!(markConst)",
+      "edit_line": 121,
+      "edit_column": 13,
+      "mutant_sha256": "8535c10340ef1513211745329bbaeef30af8edfb08a4ceb5476b281c0ca75026",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalLoopFlags"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 56.27,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M26",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 126,
+      "column": 26,
+      "mutation": "== -> !=",
+      "condition": "boolType == ARENA_INVALID_ID",
+      "before": "==",
+      "after": "!=",
+      "edit_line": 126,
+      "edit_column": 39,
+      "mutant_sha256": "d6b076cac5e81426dc5d059c25220c21bf9df6161d1d4095d038adc31dc1d5f8",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalLoopFlags"
+        ],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 71.38,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "M27",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 132,
+      "column": 20,
+      "mutation": "== -> !=",
+      "condition": "first == 0",
+      "before": "==",
+      "after": "!=",
+      "edit_line": 132,
+      "edit_column": 30,
+      "mutant_sha256": "f6a2c158f62d91485368d97a85b684364e8c484d4fa5093b4c3f1dea4a4e678a",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 55.65,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M28",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 139,
+      "column": 22,
+      "mutation": "force false",
+      "condition": "first == 0",
+      "before": "first == 0",
+      "after": "false",
+      "edit_line": 139,
+      "edit_column": 26,
+      "mutant_sha256": "58a4ccec819a2638637cca1af29fd303afa59f33ba7ec0c62f3e74e25ff457f2",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 43,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "flattenRangesAndIteratorsPreserveLoopControlFlow"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 54.04,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M29",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 142,
+      "column": 26,
+      "mutation": "== -> !=",
+      "condition": "i == testAfter",
+      "before": "==",
+      "after": "!=",
+      "edit_line": 142,
+      "edit_column": 32,
+      "mutant_sha256": "1699d155245636daba7ac436c2c5e96271c87d7daeb2c89bf7437edf7a3f6411",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 43,
+        "failed": 0,
+        "errors": 1,
+        "failures": [
+          "flattenRangesAndIteratorsPreserveLoopControlFlow"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 48.83,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M30",
+      "package": "chir",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "line": 152,
+      "column": 9,
+      "mutation": "force false",
+      "condition": "first == 0",
+      "before": "first == 0",
+      "after": "false",
+      "edit_line": 152,
+      "edit_column": 13,
+      "mutant_sha256": "86939fd632ee3ace05048fa59acfbccb1510342c57e3b423299fafce04d3db6b",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalLoopFlags"
+        ],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 32.19,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M31",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 45,
+      "column": 16,
+      "mutation": ">= -> >",
+      "condition": "kind >= 1 && kind <= 5",
+      "before": ">=",
+      "after": ">",
+      "edit_line": 45,
+      "edit_column": 25,
+      "mutant_sha256": "33e0c3cd5f886db821ea82e6437af5e4f0e3163b678fe33d0496a0af98cc2952",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 51,
+        "failed": 0,
+        "errors": 5,
+        "failures": [
+          "throwingOverflowIsReportedAcrossWorkers",
+          "signedAndUnsignedWrappingStayInType",
+          "productBoundsAccountForSignsAndWrapping",
+          "nothingParameterSuppressesBodyAnalysis",
+          "rangeExceptionalTargetKeepsCatchReachableForNaAndCheckedOverflow"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSignedByteIndices"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 93.69,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M32",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 58,
+      "column": 9,
+      "mutation": "<= -> <",
+      "condition": "width <= 1",
+      "before": "<=",
+      "after": "<",
+      "edit_line": 58,
+      "edit_column": 19,
+      "mutant_sha256": "17b5db4b96bdc6164cca43d79ef744640b9bf7e2958954c87ce6a0463f6c5ff3",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 56,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSignedByteIndices"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 89.29,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M33",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 59,
+      "column": 9,
+      "mutation": "< -> <=",
+      "condition": "r.hi < sign || (r.lo >= sign && Bits(r.lo) >= length)",
+      "before": "<",
+      "after": "<=",
+      "edit_line": 59,
+      "edit_column": 18,
+      "mutant_sha256": "71abdf89e4af47c1f3b4721ae21cdc6b781491ed2a91f8c114edbed08d04cc0e",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 56,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSignedByteIndices"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 98.17,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M34",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 60,
+      "column": 9,
+      "mutation": "< -> <=",
+      "condition": "r.lo >= sign && Bits(r.hi) < length",
+      "before": "<",
+      "after": "<=",
+      "edit_line": 60,
+      "edit_column": 40,
+      "mutant_sha256": "46ce02f1424f887bbb7ca9018ca464f32a4440e423969295491f5dfdfe7a31f6",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 56,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 99.1,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M35",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 72,
+      "column": 16,
+      "mutation": "!= -> ==",
+      "condition": "(raw & sign) != 0",
+      "before": "!=",
+      "after": "==",
+      "edit_line": 72,
+      "edit_column": 33,
+      "mutant_sha256": "1093d955a751100c4f276e2b61519cc50790597c4fe2c56caa256a4b5996c7d9",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 52,
+        "failed": 4,
+        "errors": 0,
+        "failures": [
+          "unreachableTryShiftAndFloatComparisonSkipDivisorDiagnostic",
+          "knownComparisonAndBranchFoldTogether",
+          "nativeShiftComparisonFoldsAtTargetWidth",
+          "integerCastPreservesBoundsForCheckedArithmetic"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSignedByteIndices"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 86.53,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M36",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 107,
+      "column": 9,
+      "mutation": "|| -> &&",
+      "condition": "range.Single() || (range.possibleBits & mask) == mask || (span & range.possibleBits) == span",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 107,
+      "edit_column": 28,
+      "mutant_sha256": "16fec5ed340846e9cbc7cb84d410f8a084119ba5e6050438f1f9e8ceb3d9c5b1",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 55,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "singletonNeverCarriesAMask"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": []
+      },
+      "status": "KILLED",
+      "seconds": 62.87,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M37",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 128,
+      "column": 14,
+      "mutation": "< -> <=",
+      "condition": "widen && rhs.lo < old.lo",
+      "before": "<",
+      "after": "<=",
+      "edit_line": 128,
+      "edit_column": 34,
+      "mutant_sha256": "99167f610bb3645ecf3314c78a4c656fcd683c899f624f6555b288c079f4e53d",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 56,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 49.97,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M38",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 129,
+      "column": 14,
+      "mutation": "> -> >=",
+      "condition": "widen && rhs.hi > old.hi",
+      "before": ">",
+      "after": ">=",
+      "edit_line": 129,
+      "edit_column": 34,
+      "mutant_sha256": "50413c199b283ea8f201254257072b68604f6ffd756f6b6f0cfab3fb8d5e10b0",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 56,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 47.81,
+      "killed_by": [],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M39",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "line": 42,
+      "column": 13,
+      "mutation": "== -> !=",
+      "condition": "(fn.attrBits & ArenaAttr(Attribute.IMPORTED)) == 0 || retained.contains(id)",
+      "before": "==",
+      "after": "!=",
+      "edit_line": 42,
+      "edit_column": 63,
+      "mutant_sha256": "29feed4977d5b29ca9fda73e0842f32cfcb90760819e693c9d7019fd0c810e6f",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 55,
+        "failed": 0,
+        "errors": 1,
+        "failures": [
+          "importedBodiesDetachAndGlobalUsesAreRebuilt"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": []
+      },
+      "status": "KILLED",
+      "seconds": 47.29,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M40",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "line": 620,
+      "column": 9,
+      "mutation": "&& -> ||",
+      "condition": "!coverage && option.pcTable",
+      "before": "&&",
+      "after": "||",
+      "edit_line": 620,
+      "edit_column": 23,
+      "mutant_sha256": "b8a1cefa1c828203abf8388387879ac63e2942fac7da74e484a7b2f21fe39ece",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 55,
+        "failed": 0,
+        "errors": 1,
+        "failures": [
+          "sanitizerStackDepthInstrumentsFunctionEntry"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSanitizerOptions"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 49.86,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M41",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "line": 624,
+      "column": 9,
+      "mutation": "|| -> &&",
+      "condition": "(coverage && option.coverageType == SanitizerCoverageType.SCK_NONE) || (!coverage && selected)",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 624,
+      "edit_column": 81,
+      "mutant_sha256": "3146b02fc3dd7d3b5553a3c8f2e329b7f0f91c2cac0b78f38d94769d6e870b5b",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 56,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSanitizerOptions"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 46.26,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M42",
+      "package": "chir.opt",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "line": 628,
+      "column": 9,
+      "mutation": "force false",
+      "condition": "coverage || option.traceCmp || option.traceMemCmp || option.stackDepth",
+      "before": "coverage || option.traceCmp || option.traceMemCmp || option.stackDepth",
+      "after": "false",
+      "edit_line": 628,
+      "edit_column": 13,
+      "mutant_sha256": "8a34caeec1d487017a8ad5f3632f44451df310ade7d6bc8ebe4abe8a42ab401f",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 54,
+        "failed": 1,
+        "errors": 1,
+        "failures": [
+          "sanitizerStackDepthInstrumentsFunctionEntry",
+          "sanitizerCountersHaveInitializerBodies"
+        ],
+        "baseline_outcomes": [
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 45.88,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M43",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 228,
+      "column": 9,
+      "mutation": "remove guard",
+      "condition": "names.contains(name)",
+      "before": "if (names.contains(name)) {\n            return false\n        }",
+      "after": "",
+      "edit_line": 228,
+      "edit_column": 9,
+      "mutant_sha256": "0c09cff0ead03d6881081b23c5b7cd0c36a20134373bef8d6e60831b20b5dd39",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 103.81,
+      "killed_by": [],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M44",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 541,
+      "column": 9,
+      "mutation": "&& -> ||",
+      "condition": "!options.adaptiveOptimizedAPC && !options.adaptiveUnoptimizedAPC",
+      "before": "&&",
+      "after": "||",
+      "edit_line": 541,
+      "edit_column": 43,
+      "mutant_sha256": "73c5e5055bab8859612221f185381b785dd87a069452a6472a0a8b226327475c",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 18,
+        "failed": 5,
+        "errors": 0,
+        "failures": [
+          "workAboveExpressionFloorStillSplits",
+          "mediumO2PackageDoesNotDegradeToOneModule",
+          "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour",
+          "largePackageKeepsParallelWidthAndUniqueOwners",
+          "boundedWeightedOpCeilingExpandsShardsForCallHeavyPackages"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSplitPartition"
+        ],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 103.47,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "M45",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 553,
+      "column": 9,
+      "mutation": "< -> <=",
+      "condition": "bodyFuncCount < SMALL_PACKAGE_BODY_LIMIT",
+      "before": "<",
+      "after": "<=",
+      "edit_line": 553,
+      "edit_column": 27,
+      "mutant_sha256": "8f0fea3e8fae84f600e8d0c54807f51d23d4e8e450e87aca56ce8d74df54744a",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSplitPartition"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 111.78,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M46",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 559,
+      "column": 22,
+      "mutation": "|| -> &&",
+      "condition": "rest < 2000 || rest * 100 < totalExprs * 15",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 559,
+      "edit_column": 38,
+      "mutant_sha256": "e19a39ac8e2193f3e959eef574f0658afb2a9b5776f66a394e97b0f3e9a5bd20",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 21,
+        "failed": 2,
+        "errors": 0,
+        "failures": [
+          "smallExpressionCountStaysInOneModule",
+          "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSplitPartition"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 111.08,
+      "killed_by": [
+        "unit",
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M47",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 576,
+      "column": 20,
+      "mutation": ">= -> >",
+      "condition": "bodyFuncCount >= 96 && rest >= 3000",
+      "before": ">=",
+      "after": ">",
+      "edit_line": 576,
+      "edit_column": 38,
+      "mutant_sha256": "3a48dc325e39ef0da52e8829d74a83f4a3ef5d00316f8da848dfd0dabb1a2eb8",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "formalSplitPartition"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 97.63,
+      "killed_by": [
+        "formal"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M48",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 590,
+      "column": 20,
+      "mutation": ">= -> >",
+      "condition": "bodyFuncCount >= 128 && rest >= 6000",
+      "before": ">=",
+      "after": ">",
+      "edit_line": 590,
+      "edit_column": 38,
+      "mutant_sha256": "a28d0bca4885f156b0b526d034b4fbb117af811247e7c9659bde607a06b170a0",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 22,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": []
+      },
+      "status": "KILLED",
+      "seconds": 72.54,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M49",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 662,
+      "column": 20,
+      "mutation": "|| -> &&",
+      "condition": "singleObjForDarwin || threadsJspiOwner || (options.limitDefaultAPCForSmallPackages && bodyFuncCount < SMALL_PACKAGE_BODY_LIMIT)",
+      "before": "||",
+      "after": "&&",
+      "edit_line": 662,
+      "edit_column": 43,
+      "mutant_sha256": "62241bcff5f4c08c6d622e81910f473f01e7bc4a802afaded6b600b48559b216",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 1,
+        "passed": 22,
+        "failed": 1,
+        "errors": 0,
+        "failures": [
+          "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour"
+        ],
+        "baseline_outcomes": [
+          false,
+          true
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "KILLED",
+      "seconds": 59.97,
+      "killed_by": [
+        "unit"
+      ],
+      "outcomes": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "M50",
+      "package": "codegen",
+      "file": "packages/codegen/src/CHIRSplitter.cj",
+      "line": 690,
+      "column": 9,
+      "mutation": "> -> >=",
+      "condition": "splitNum > bodyFuncCount",
+      "before": ">",
+      "after": ">=",
+      "edit_line": 690,
+      "edit_column": 22,
+      "mutant_sha256": "5c6f05e683de87c38e6b492bf0b6386ea1e96776f5f2f08b868cd4eeea292901",
+      "compile_exit_code": 0,
+      "unit": {
+        "exit_code": 0,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "formal": {
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "failures": [],
+        "baseline_outcomes": [
+          false
+        ]
+      },
+      "status": "SURVIVED",
+      "seconds": 58.21,
+      "killed_by": [],
+      "outcomes": [
+        false
+      ]
+    }
+  ],
+  "controls": {
+    "sema.LegalityOfUsage": {
+      "baseline": {
+        "id": "baseline-sema.LegalityOfUsage",
+        "package": "sema.LegalityOfUsage",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes",
+            "commonFieldWithoutInitializerAllowedInCommonConstructor",
+            "nonCommonFieldWithoutInitializerStillRejectedInCommonClass"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 2,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalExtensionLattice",
+            "formalConstructorObligations"
+          ],
+          "hits": []
+        },
+        "seconds": 17.2
+      },
+      "coverage": {
+        "id": "coverage-sema.LegalityOfUsage",
+        "package": "sema.LegalityOfUsage",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes",
+            "commonFieldWithoutInitializerAllowedInCommonConstructor",
+            "nonCommonFieldWithoutInitializerStillRejectedInCommonClass"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 2,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalExtensionLattice",
+            "formalConstructorObligations"
+          ],
+          "hits": []
+        },
+        "seconds": 38.44
+      },
+      "trace": {
+        "id": "trace-sema.LegalityOfUsage",
+        "package": "sema.LegalityOfUsage",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "extendImplementingProtectedInterfaceAllowsProtectedSignatureTypes",
+            "commonFieldWithoutInitializerAllowedInCommonConstructor",
+            "nonCommonFieldWithoutInitializerStillRejectedInCommonClass"
+          ],
+          "hits": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            30,
+            32,
+            33,
+            35
+          ]
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 2,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalExtensionLattice",
+            "formalConstructorObligations"
+          ],
+          "hits": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            30,
+            32,
+            33,
+            35
+          ]
+        },
+        "seconds": 17.12
+      }
+    },
+    "sema": {
+      "baseline": {
+        "id": "baseline-sema",
+        "package": "sema",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "abstractStaticWithBodyInCommonClassReportsBothDiagnostics",
+            "enumPropDoesNotOverwriteEnumGenericParamOuterDecl",
+            "rejectsRuntimeReferenceInConstant",
+            "clonesOwnedByOneFileUseAllOverflowPartitions",
+            "singlePassSerialAndParallelPreserveNestedOverflowScopes",
+            "naOptionStrategyStillSetsOverflowFlagsWithoutOverwritingStrategy"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalConstTruthTable"
+          ],
+          "hits": []
+        },
+        "seconds": 59.84
+      },
+      "coverage": {
+        "id": "coverage-sema",
+        "package": "sema",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "abstractStaticWithBodyInCommonClassReportsBothDiagnostics",
+            "enumPropDoesNotOverwriteEnumGenericParamOuterDecl",
+            "rejectsRuntimeReferenceInConstant",
+            "clonesOwnedByOneFileUseAllOverflowPartitions",
+            "singlePassSerialAndParallelPreserveNestedOverflowScopes",
+            "naOptionStrategyStillSetsOverflowFlagsWithoutOverwritingStrategy"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalConstTruthTable"
+          ],
+          "hits": []
+        },
+        "seconds": 179.88
+      },
+      "trace": {
+        "id": "trace-sema",
+        "package": "sema",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "abstractStaticWithBodyInCommonClassReportsBothDiagnostics",
+            "enumPropDoesNotOverwriteEnumGenericParamOuterDecl",
+            "rejectsRuntimeReferenceInConstant",
+            "clonesOwnedByOneFileUseAllOverflowPartitions",
+            "singlePassSerialAndParallelPreserveNestedOverflowScopes",
+            "naOptionStrategyStillSetsOverflowFlagsWithoutOverwritingStrategy"
+          ],
+          "hits": [
+            36,
+            39,
+            40,
+            42,
+            44,
+            46,
+            47
+          ]
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalConstTruthTable"
+          ],
+          "hits": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            46,
+            47
+          ]
+        },
+        "seconds": 83.16
+      }
+    },
+    "chir": {
+      "baseline": {
+        "id": "baseline-chir",
+        "package": "chir",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 44,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "StructuralKeysAndRealInvalidRow",
+            "ModalTypeKeysStayDistinct",
+            "DistinctGenericBindersAndRecursiveNominals",
+            "StringAndConstantPoolsKeepExactBytesAndBits",
+            "ReplacingDuplicateOperandRetainsOneUse",
+            "ReplacingSingleOperandRemovesItsUse",
+            "RepeatedSwitchTargetsKeepPredecessorsUntilLastEdge",
+            "WideOperandsKeepExactCountsAndPayloadOffsets",
+            "LayoutEditsAndFreezeKeepStableIds",
+            "LocationsAndHighAttributeWordsRoundTrip",
+            "ClassifiesEachOpcodeAndExceptionalTerminator",
+            "BuildBodyWithCallsSwitchNestedCaptureAndCatch",
+            "CodeGenRetentionFlagsAreIndependent",
+            "ReflectionSkipsDetachedDefinitions",
+            "ReleasingReflectionHidesParametersInFullWirePackages",
+            "CodeGenReusesDetachedDeclarationParametersUntilReleased",
+            "DeclarationRowsPreserveAbiAndVTableOrder",
+            "InvokeVirtualOffsetAndExceptionalEdges",
+            "ArenaEncodesCompactAndOverflowFunctionLocations",
+            "ArenaPackageRecordsBothInitRoots",
+            "EnumConstructorRoundTripsNamedAnnotationFactory",
+            "LambdaParametersAndReturnSlotFollowGroupEdits",
+            "LambdaCapturesFollowOperandEdits",
+            "FreezeRejectsBranchWithoutCondition",
+            "FreezeRejectsMultiBranchCaseMismatch",
+            "FreezeRejectsMalformedAdd",
+            "FreezeRejectsTupleWithoutOperands",
+            "FreezeRejectsInoutParamWithoutOperands",
+            "FreezeRejectsMalformedSizeOfAndAlignOf",
+            "FreezeRejectsMalformedTryIntrinsic",
+            "ArenaPreservesLiveLambdaParameterDefault",
+            "ParameterDefaultRejectsBlockGroupValue",
+            "FreezeRejectsMultiBranchWithOnlyDefault",
+            "FreezeRejectsInvalidUnaryMemoryAndCastShapes",
+            "FreezeRejectsInvalidStructuredOpcodeShapes",
+            "ArenaPreservesMovedDebugUserOrder",
+            "InvokeReceiverKeepsTypeForExtendInterface",
+            "LocalLocationFollowsItsDefinition",
+            "RemoveBlockDetachesWithoutRenumbering",
+            "RemoveUnreachableBlockWithLambdaBody",
+            "ArenaSpanIndexAcceptsLastSlotWithoutOverflow",
+            "ConcurrentBodiesShareLocationStrings",
+            "RuntimeRowLayoutHasNoReferenceBits",
+            "flattenRangesAndIteratorsPreserveLoopControlFlow"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalLoopFlags"
+          ],
+          "hits": []
+        },
+        "seconds": 38.56
+      },
+      "coverage": {
+        "id": "coverage-chir",
+        "package": "chir",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 44,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "StructuralKeysAndRealInvalidRow",
+            "ModalTypeKeysStayDistinct",
+            "DistinctGenericBindersAndRecursiveNominals",
+            "StringAndConstantPoolsKeepExactBytesAndBits",
+            "ReplacingDuplicateOperandRetainsOneUse",
+            "ReplacingSingleOperandRemovesItsUse",
+            "RepeatedSwitchTargetsKeepPredecessorsUntilLastEdge",
+            "WideOperandsKeepExactCountsAndPayloadOffsets",
+            "LayoutEditsAndFreezeKeepStableIds",
+            "LocationsAndHighAttributeWordsRoundTrip",
+            "ClassifiesEachOpcodeAndExceptionalTerminator",
+            "BuildBodyWithCallsSwitchNestedCaptureAndCatch",
+            "CodeGenRetentionFlagsAreIndependent",
+            "ReflectionSkipsDetachedDefinitions",
+            "ReleasingReflectionHidesParametersInFullWirePackages",
+            "CodeGenReusesDetachedDeclarationParametersUntilReleased",
+            "DeclarationRowsPreserveAbiAndVTableOrder",
+            "InvokeVirtualOffsetAndExceptionalEdges",
+            "ArenaEncodesCompactAndOverflowFunctionLocations",
+            "ArenaPackageRecordsBothInitRoots",
+            "EnumConstructorRoundTripsNamedAnnotationFactory",
+            "LambdaParametersAndReturnSlotFollowGroupEdits",
+            "LambdaCapturesFollowOperandEdits",
+            "FreezeRejectsBranchWithoutCondition",
+            "FreezeRejectsMultiBranchCaseMismatch",
+            "FreezeRejectsMalformedAdd",
+            "FreezeRejectsTupleWithoutOperands",
+            "FreezeRejectsInoutParamWithoutOperands",
+            "FreezeRejectsMalformedSizeOfAndAlignOf",
+            "FreezeRejectsMalformedTryIntrinsic",
+            "ArenaPreservesLiveLambdaParameterDefault",
+            "ParameterDefaultRejectsBlockGroupValue",
+            "FreezeRejectsMultiBranchWithOnlyDefault",
+            "FreezeRejectsInvalidUnaryMemoryAndCastShapes",
+            "FreezeRejectsInvalidStructuredOpcodeShapes",
+            "ArenaPreservesMovedDebugUserOrder",
+            "InvokeReceiverKeepsTypeForExtendInterface",
+            "LocalLocationFollowsItsDefinition",
+            "RemoveBlockDetachesWithoutRenumbering",
+            "RemoveUnreachableBlockWithLambdaBody",
+            "ArenaSpanIndexAcceptsLastSlotWithoutOverflow",
+            "ConcurrentBodiesShareLocationStrings",
+            "RuntimeRowLayoutHasNoReferenceBits",
+            "flattenRangesAndIteratorsPreserveLoopControlFlow"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalLoopFlags"
+          ],
+          "hits": []
+        },
+        "seconds": 64.26
+      },
+      "trace": {
+        "id": "trace-chir",
+        "package": "chir",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 44,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "StructuralKeysAndRealInvalidRow",
+            "ModalTypeKeysStayDistinct",
+            "DistinctGenericBindersAndRecursiveNominals",
+            "StringAndConstantPoolsKeepExactBytesAndBits",
+            "ReplacingDuplicateOperandRetainsOneUse",
+            "ReplacingSingleOperandRemovesItsUse",
+            "RepeatedSwitchTargetsKeepPredecessorsUntilLastEdge",
+            "WideOperandsKeepExactCountsAndPayloadOffsets",
+            "LayoutEditsAndFreezeKeepStableIds",
+            "LocationsAndHighAttributeWordsRoundTrip",
+            "ClassifiesEachOpcodeAndExceptionalTerminator",
+            "BuildBodyWithCallsSwitchNestedCaptureAndCatch",
+            "CodeGenRetentionFlagsAreIndependent",
+            "ReflectionSkipsDetachedDefinitions",
+            "ReleasingReflectionHidesParametersInFullWirePackages",
+            "CodeGenReusesDetachedDeclarationParametersUntilReleased",
+            "DeclarationRowsPreserveAbiAndVTableOrder",
+            "InvokeVirtualOffsetAndExceptionalEdges",
+            "ArenaEncodesCompactAndOverflowFunctionLocations",
+            "ArenaPackageRecordsBothInitRoots",
+            "EnumConstructorRoundTripsNamedAnnotationFactory",
+            "LambdaParametersAndReturnSlotFollowGroupEdits",
+            "LambdaCapturesFollowOperandEdits",
+            "FreezeRejectsBranchWithoutCondition",
+            "FreezeRejectsMultiBranchCaseMismatch",
+            "FreezeRejectsMalformedAdd",
+            "FreezeRejectsTupleWithoutOperands",
+            "FreezeRejectsInoutParamWithoutOperands",
+            "FreezeRejectsMalformedSizeOfAndAlignOf",
+            "FreezeRejectsMalformedTryIntrinsic",
+            "ArenaPreservesLiveLambdaParameterDefault",
+            "ParameterDefaultRejectsBlockGroupValue",
+            "FreezeRejectsMultiBranchWithOnlyDefault",
+            "FreezeRejectsInvalidUnaryMemoryAndCastShapes",
+            "FreezeRejectsInvalidStructuredOpcodeShapes",
+            "ArenaPreservesMovedDebugUserOrder",
+            "InvokeReceiverKeepsTypeForExtendInterface",
+            "LocalLocationFollowsItsDefinition",
+            "RemoveBlockDetachesWithoutRenumbering",
+            "RemoveUnreachableBlockWithLambdaBody",
+            "ArenaSpanIndexAcceptsLastSlotWithoutOverflow",
+            "ConcurrentBodiesShareLocationStrings",
+            "RuntimeRowLayoutHasNoReferenceBits",
+            "flattenRangesAndIteratorsPreserveLoopControlFlow"
+          ],
+          "hits": [
+            48,
+            50,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalLoopFlags"
+          ],
+          "hits": [
+            48,
+            49,
+            50,
+            51,
+            53,
+            55,
+            57,
+            58,
+            59,
+            61
+          ]
+        },
+        "seconds": 56.08
+      }
+    },
+    "chir.opt": {
+      "baseline": {
+        "id": "baseline-chir.opt",
+        "package": "chir.opt",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 56,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "divisorsReplayInFunctionOrder",
+            "throwingOverflowIsReportedAcrossWorkers",
+            "shiftsDiagnoseNegativeAndWidth",
+            "unreachableTryShiftAndFloatComparisonSkipDivisorDiagnostic",
+            "constantFloatArithmeticComparisonPrunesDeadDivisor",
+            "signedAndUnsignedWrappingStayInType",
+            "unreachableBranchLocationIsStableAcrossWorkers",
+            "structuralReachabilityKeepsUntakenArmsOutOfDisconnectedDiagnostics",
+            "functionSkipSuppressesBranchWarning",
+            "disconnectedCodeUsesTerminalHint",
+            "disconnectedCodeWithIncompleteTerminalHintIsSilent",
+            "knownComparisonAndBranchFoldTogether",
+            "signedRightShiftWithUnsignedCount",
+            "unknownExponentDistinguishesZeroAndOne",
+            "nativeShiftComparisonFoldsAtTargetWidth",
+            "marksThrowingAdditionOnlyWhereRangeProvesNoOverflow",
+            "boundedShiftsAndProductsProveChainedArithmetic",
+            "productBoundsAccountForSignsAndWrapping",
+            "divisionProofRequiresNonzeroAndExcludesSignedMinOverMinusOne",
+            "branchFactsDoNotLeakThroughJoin",
+            "boundsProofRetainsOtherAnnotations",
+            "setExprAnnotationReplacesKindAndKeepsOtherRowsInOrder",
+            "setExprAnnotationOnBareExprAddsSingleRow",
+            "outOfBoundsKeepsCheckAndMatchesDiagnostic",
+            "nonSingletonOutOfBoundsIntervalEmitsIndexDiagnostic",
+            "arrayMethodIndexUsesInitializedLength",
+            "safeIntervalMarksCheckedArithmetic",
+            "integerCastPreservesBoundsForCheckedArithmetic",
+            "readOnlyAssignmentMatchesVariableInitialization",
+            "nothingParamFunctionSkipsDuplicateLetAssignmentDiagnostic",
+            "lambdaInsideConstantFalseBranchStillReportsDuplicateLetAssignment",
+            "lambdaAfterNothingReturningCallSkipsDuplicateLetAssignment",
+            "nothingParameterSuppressesBodyAnalysis",
+            "nothingParamConstructorSkipsReadOnlyFieldAndUninitializedDiagnostics",
+            "constructorIgnoresUnreachableMatchFallback",
+            "constructorFieldJoinReportsDeclarationAndAssignmentLines",
+            "unusedWarningUsesExpressionAnnotationAndSuppression",
+            "unusedShiftConsultsStableConstantFacts",
+            "cr01RoundTripAfterRangeFoldAndRedundantGetOrThrowElimination",
+            "cr01DefaultRunRespectsSkipDceWarningAndConstructorDebugLocation",
+            "localRunnerUsesPublishedBodiesAndAllThreePasses",
+            "replaySkipsZeroRangeLocationWithNonZeroFileIdAndEmitsValidRange",
+            "disjointReductionFoldsAndKeepsZeroTripSeed",
+            "overlappingReductionStaysUnknown",
+            "negativeSeedsKeepTheirSignBit",
+            "subWordTopDropsItsMask",
+            "singletonNeverCarriesAMask",
+            "equalEdgeKeepsAnExactValueWithoutAMask",
+            "backedgeWideningBoundsMaskGrowth",
+            "rangeExceptionalTargetKeepsCatchReachableForNaAndCheckedOverflow",
+            "cfgSimplifyDcePreservesShiftAndRuneNumericCastEvenWithNeverOverflow",
+            "redundantGetOrThrowInvalidatesMutableOnInlineAsmAndStoreElementByName",
+            "uselessAllocateFailsClosedOnImportedAndForeignClasses",
+            "importedBodiesDetachAndGlobalUsesAreRebuilt",
+            "sanitizerStackDepthInstrumentsFunctionEntry",
+            "sanitizerCountersHaveInitializerBodies"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalSignedByteIndices",
+            "formalWideningAndJoin",
+            "formalSanitizerOptions"
+          ],
+          "hits": []
+        },
+        "seconds": 60.23
+      },
+      "coverage": {
+        "id": "coverage-chir.opt",
+        "package": "chir.opt",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 56,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "divisorsReplayInFunctionOrder",
+            "throwingOverflowIsReportedAcrossWorkers",
+            "shiftsDiagnoseNegativeAndWidth",
+            "unreachableTryShiftAndFloatComparisonSkipDivisorDiagnostic",
+            "constantFloatArithmeticComparisonPrunesDeadDivisor",
+            "signedAndUnsignedWrappingStayInType",
+            "unreachableBranchLocationIsStableAcrossWorkers",
+            "structuralReachabilityKeepsUntakenArmsOutOfDisconnectedDiagnostics",
+            "functionSkipSuppressesBranchWarning",
+            "disconnectedCodeUsesTerminalHint",
+            "disconnectedCodeWithIncompleteTerminalHintIsSilent",
+            "knownComparisonAndBranchFoldTogether",
+            "signedRightShiftWithUnsignedCount",
+            "unknownExponentDistinguishesZeroAndOne",
+            "nativeShiftComparisonFoldsAtTargetWidth",
+            "marksThrowingAdditionOnlyWhereRangeProvesNoOverflow",
+            "boundedShiftsAndProductsProveChainedArithmetic",
+            "productBoundsAccountForSignsAndWrapping",
+            "divisionProofRequiresNonzeroAndExcludesSignedMinOverMinusOne",
+            "branchFactsDoNotLeakThroughJoin",
+            "boundsProofRetainsOtherAnnotations",
+            "setExprAnnotationReplacesKindAndKeepsOtherRowsInOrder",
+            "setExprAnnotationOnBareExprAddsSingleRow",
+            "outOfBoundsKeepsCheckAndMatchesDiagnostic",
+            "nonSingletonOutOfBoundsIntervalEmitsIndexDiagnostic",
+            "arrayMethodIndexUsesInitializedLength",
+            "safeIntervalMarksCheckedArithmetic",
+            "integerCastPreservesBoundsForCheckedArithmetic",
+            "readOnlyAssignmentMatchesVariableInitialization",
+            "nothingParamFunctionSkipsDuplicateLetAssignmentDiagnostic",
+            "lambdaInsideConstantFalseBranchStillReportsDuplicateLetAssignment",
+            "lambdaAfterNothingReturningCallSkipsDuplicateLetAssignment",
+            "nothingParameterSuppressesBodyAnalysis",
+            "nothingParamConstructorSkipsReadOnlyFieldAndUninitializedDiagnostics",
+            "constructorIgnoresUnreachableMatchFallback",
+            "constructorFieldJoinReportsDeclarationAndAssignmentLines",
+            "unusedWarningUsesExpressionAnnotationAndSuppression",
+            "unusedShiftConsultsStableConstantFacts",
+            "cr01RoundTripAfterRangeFoldAndRedundantGetOrThrowElimination",
+            "cr01DefaultRunRespectsSkipDceWarningAndConstructorDebugLocation",
+            "localRunnerUsesPublishedBodiesAndAllThreePasses",
+            "replaySkipsZeroRangeLocationWithNonZeroFileIdAndEmitsValidRange",
+            "disjointReductionFoldsAndKeepsZeroTripSeed",
+            "overlappingReductionStaysUnknown",
+            "negativeSeedsKeepTheirSignBit",
+            "subWordTopDropsItsMask",
+            "singletonNeverCarriesAMask",
+            "equalEdgeKeepsAnExactValueWithoutAMask",
+            "backedgeWideningBoundsMaskGrowth",
+            "rangeExceptionalTargetKeepsCatchReachableForNaAndCheckedOverflow",
+            "cfgSimplifyDcePreservesShiftAndRuneNumericCastEvenWithNeverOverflow",
+            "redundantGetOrThrowInvalidatesMutableOnInlineAsmAndStoreElementByName",
+            "uselessAllocateFailsClosedOnImportedAndForeignClasses",
+            "importedBodiesDetachAndGlobalUsesAreRebuilt",
+            "sanitizerStackDepthInstrumentsFunctionEntry",
+            "sanitizerCountersHaveInitializerBodies"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalSignedByteIndices",
+            "formalWideningAndJoin",
+            "formalSanitizerOptions"
+          ],
+          "hits": []
+        },
+        "seconds": 160.09
+      },
+      "trace": {
+        "id": "trace-chir.opt",
+        "package": "chir.opt",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 56,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "divisorsReplayInFunctionOrder",
+            "throwingOverflowIsReportedAcrossWorkers",
+            "shiftsDiagnoseNegativeAndWidth",
+            "unreachableTryShiftAndFloatComparisonSkipDivisorDiagnostic",
+            "constantFloatArithmeticComparisonPrunesDeadDivisor",
+            "signedAndUnsignedWrappingStayInType",
+            "unreachableBranchLocationIsStableAcrossWorkers",
+            "structuralReachabilityKeepsUntakenArmsOutOfDisconnectedDiagnostics",
+            "functionSkipSuppressesBranchWarning",
+            "disconnectedCodeUsesTerminalHint",
+            "disconnectedCodeWithIncompleteTerminalHintIsSilent",
+            "knownComparisonAndBranchFoldTogether",
+            "signedRightShiftWithUnsignedCount",
+            "unknownExponentDistinguishesZeroAndOne",
+            "nativeShiftComparisonFoldsAtTargetWidth",
+            "marksThrowingAdditionOnlyWhereRangeProvesNoOverflow",
+            "boundedShiftsAndProductsProveChainedArithmetic",
+            "productBoundsAccountForSignsAndWrapping",
+            "divisionProofRequiresNonzeroAndExcludesSignedMinOverMinusOne",
+            "branchFactsDoNotLeakThroughJoin",
+            "boundsProofRetainsOtherAnnotations",
+            "setExprAnnotationReplacesKindAndKeepsOtherRowsInOrder",
+            "setExprAnnotationOnBareExprAddsSingleRow",
+            "outOfBoundsKeepsCheckAndMatchesDiagnostic",
+            "nonSingletonOutOfBoundsIntervalEmitsIndexDiagnostic",
+            "arrayMethodIndexUsesInitializedLength",
+            "safeIntervalMarksCheckedArithmetic",
+            "integerCastPreservesBoundsForCheckedArithmetic",
+            "readOnlyAssignmentMatchesVariableInitialization",
+            "nothingParamFunctionSkipsDuplicateLetAssignmentDiagnostic",
+            "lambdaInsideConstantFalseBranchStillReportsDuplicateLetAssignment",
+            "lambdaAfterNothingReturningCallSkipsDuplicateLetAssignment",
+            "nothingParameterSuppressesBodyAnalysis",
+            "nothingParamConstructorSkipsReadOnlyFieldAndUninitializedDiagnostics",
+            "constructorIgnoresUnreachableMatchFallback",
+            "constructorFieldJoinReportsDeclarationAndAssignmentLines",
+            "unusedWarningUsesExpressionAnnotationAndSuppression",
+            "unusedShiftConsultsStableConstantFacts",
+            "cr01RoundTripAfterRangeFoldAndRedundantGetOrThrowElimination",
+            "cr01DefaultRunRespectsSkipDceWarningAndConstructorDebugLocation",
+            "localRunnerUsesPublishedBodiesAndAllThreePasses",
+            "replaySkipsZeroRangeLocationWithNonZeroFileIdAndEmitsValidRange",
+            "disjointReductionFoldsAndKeepsZeroTripSeed",
+            "overlappingReductionStaysUnknown",
+            "negativeSeedsKeepTheirSignBit",
+            "subWordTopDropsItsMask",
+            "singletonNeverCarriesAMask",
+            "equalEdgeKeepsAnExactValueWithoutAMask",
+            "backedgeWideningBoundsMaskGrowth",
+            "rangeExceptionalTargetKeepsCatchReachableForNaAndCheckedOverflow",
+            "cfgSimplifyDcePreservesShiftAndRuneNumericCastEvenWithNeverOverflow",
+            "redundantGetOrThrowInvalidatesMutableOnInlineAsmAndStoreElementByName",
+            "uselessAllocateFailsClosedOnImportedAndForeignClasses",
+            "importedBodiesDetachAndGlobalUsesAreRebuilt",
+            "sanitizerStackDepthInstrumentsFunctionEntry",
+            "sanitizerCountersHaveInitializerBodies"
+          ],
+          "hits": [
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            76,
+            78,
+            79,
+            80,
+            82,
+            85
+          ]
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalSignedByteIndices",
+            "formalWideningAndJoin",
+            "formalSanitizerOptions"
+          ],
+          "hits": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            69,
+            70,
+            71,
+            74,
+            75,
+            76,
+            77,
+            80,
+            81,
+            82,
+            83,
+            84
+          ]
+        },
+        "seconds": 114.78
+      }
+    },
+    "codegen": {
+      "baseline": {
+        "id": "baseline-codegen",
+        "package": "codegen",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 23,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "arenaEmissionsTrace",
+            "allEightTablesRoundTripInWireOrder",
+            "preflightRejectsInvalidLastTableAndDuplicateNames",
+            "rejectsTruncationAndInvalidFields",
+            "smallFunctionCountStaysInOneModule",
+            "lowOptimizationDefaultSplitUsesBodyCountLimit",
+            "smallExpressionCountStaysInOneModule",
+            "workAboveExpressionFloorStillSplits",
+            "mediumO2PackageDoesNotDegradeToOneModule",
+            "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour",
+            "adaptiveUnoptimizedProducesDeterministicLayouts",
+            "largePackageKeepsParallelWidthAndUniqueOwners",
+            "explicitSplitCountStillAppliesToSmallPackages",
+            "equalLengthCallHeavyBodiesAreDistributedAcrossModules",
+            "deletedExpressionsDoNotInflateModuleLoad",
+            "closedGenericParentAllowsCrossModuleInlineBody",
+            "openGenericParentKeepsBodyInOwner",
+            "coalescedCallsImportTheirLocalSymbol",
+            "parallelCoalescedCallsImportTheirLocalSymbol",
+            "identicalPackagesGetIdenticalOwnerLayouts",
+            "boundedWeightedOpCeilingExpandsShardsForCallHeavyPackages",
+            "dominantCallerCoLocatesHelperIntoSameCGU",
+            "coldInitIsolationProducesMetadataOnlyCGUAlongsideHotCGUs"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalSplitPartition"
+          ],
+          "hits": []
+        },
+        "seconds": 64.81
+      },
+      "coverage": {
+        "id": "coverage-codegen",
+        "package": "codegen",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 23,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "arenaEmissionsTrace",
+            "allEightTablesRoundTripInWireOrder",
+            "preflightRejectsInvalidLastTableAndDuplicateNames",
+            "rejectsTruncationAndInvalidFields",
+            "smallFunctionCountStaysInOneModule",
+            "lowOptimizationDefaultSplitUsesBodyCountLimit",
+            "smallExpressionCountStaysInOneModule",
+            "workAboveExpressionFloorStillSplits",
+            "mediumO2PackageDoesNotDegradeToOneModule",
+            "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour",
+            "adaptiveUnoptimizedProducesDeterministicLayouts",
+            "largePackageKeepsParallelWidthAndUniqueOwners",
+            "explicitSplitCountStillAppliesToSmallPackages",
+            "equalLengthCallHeavyBodiesAreDistributedAcrossModules",
+            "deletedExpressionsDoNotInflateModuleLoad",
+            "closedGenericParentAllowsCrossModuleInlineBody",
+            "openGenericParentKeepsBodyInOwner",
+            "coalescedCallsImportTheirLocalSymbol",
+            "parallelCoalescedCallsImportTheirLocalSymbol",
+            "identicalPackagesGetIdenticalOwnerLayouts",
+            "boundedWeightedOpCeilingExpandsShardsForCallHeavyPackages",
+            "dominantCallerCoLocatesHelperIntoSameCGU",
+            "coldInitIsolationProducesMetadataOnlyCGUAlongsideHotCGUs"
+          ],
+          "hits": []
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalSplitPartition"
+          ],
+          "hits": []
+        },
+        "seconds": 184.89
+      },
+      "trace": {
+        "id": "trace-codegen",
+        "package": "codegen",
+        "compile_exit_code": 0,
+        "unit": {
+          "exit_code": 0,
+          "passed": 23,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "arenaEmissionsTrace",
+            "allEightTablesRoundTripInWireOrder",
+            "preflightRejectsInvalidLastTableAndDuplicateNames",
+            "rejectsTruncationAndInvalidFields",
+            "smallFunctionCountStaysInOneModule",
+            "lowOptimizationDefaultSplitUsesBodyCountLimit",
+            "smallExpressionCountStaysInOneModule",
+            "workAboveExpressionFloorStillSplits",
+            "mediumO2PackageDoesNotDegradeToOneModule",
+            "adaptiveUnoptimizedSplitsSmallToOneAndScalesLargePastFour",
+            "adaptiveUnoptimizedProducesDeterministicLayouts",
+            "largePackageKeepsParallelWidthAndUniqueOwners",
+            "explicitSplitCountStillAppliesToSmallPackages",
+            "equalLengthCallHeavyBodiesAreDistributedAcrossModules",
+            "deletedExpressionsDoNotInflateModuleLoad",
+            "closedGenericParentAllowsCrossModuleInlineBody",
+            "openGenericParentKeepsBodyInOwner",
+            "coalescedCallsImportTheirLocalSymbol",
+            "parallelCoalescedCallsImportTheirLocalSymbol",
+            "identicalPackagesGetIdenticalOwnerLayouts",
+            "boundedWeightedOpCeilingExpandsShardsForCallHeavyPackages",
+            "dominantCallerCoLocatesHelperIntoSameCGU",
+            "coldInitIsolationProducesMetadataOnlyCGUAlongsideHotCGUs"
+          ],
+          "hits": [
+            86,
+            88,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        },
+        "formal": {
+          "exit_code": 0,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "failures": [],
+          "cases": [
+            "formalSplitPartition"
+          ],
+          "hits": [
+            86,
+            88,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            98,
+            100
+          ]
+        },
+        "seconds": 118.33
+      }
+    }
+  },
+  "run_directory": "/root/cj_build/.tmp_work/cjcj_mut/batch-cl_ohnlg",
+  "checkout": "/root/cj_build/wt_010_cjcj",
+  "compiler": "Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
+  "CANGJIE_HOME": "/tmp/final_stack_v5/sdk/cangjie",
+  "LLVM_VERSION": "23.1",
+  "method": "Single source edit, full target package -O0 --test builds. Separate unit and bounded formal runs. llvm-cov gcov -b -c on clean sources. Boolean outcome tracing in separate clean builds."
+}

@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ quotient.mutant.ll
+@@ -1259,7 +1259,7 @@
+   unreachable, !dbg !412
+ 
+ divisorIsNot0:                                    ; preds = %normal
+-  %div = sdiv i32 %x, %y, !dbg !412
++  %div = udiv i32 %x, %y, !dbg !412
+   store i32 %div, ptr %0, align 4, !dbg !412
+   br label %end, !dbg !412
+ 

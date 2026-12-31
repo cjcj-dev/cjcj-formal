@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ quotient.mutant.ll
+@@ -1264,7 +1264,7 @@
+   br label %end, !dbg !412
+ 
+ overflow:                                         ; preds = %bb0
+-  store i32 -2147483648, ptr %0, align 4, !dbg !412
++  store i32 2147483647, ptr %0, align 4, !dbg !412
+   br label %end, !dbg !412
+ 
+ end:                                              ; preds = %overflow, %divisorIsNot0

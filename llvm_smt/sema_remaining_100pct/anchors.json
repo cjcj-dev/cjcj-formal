@@ -1,0 +1,1873 @@
+{
+  "suite": "sema_remaining_100pct",
+  "repo": "cjcj",
+  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "baseline": {
+    "formal_revision": "98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee",
+    "prior_paths": [
+      "packages/sema/src/Assumption.cj",
+      "packages/sema/src/CalcConstExpr.cj",
+      "packages/sema/src/CandidateSignatureCache.cj",
+      "packages/sema/src/CheckTypeCompatible.cj",
+      "packages/sema/src/Collector.cj",
+      "packages/sema/src/CommonTypeAlias.cj",
+      "packages/sema/src/ConstEvaluationChecker.cj",
+      "packages/sema/src/DeclAttributeChecker.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/AsExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/BinaryExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/Create.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/ForInExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/IfExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/IsExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/Package.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/RangeExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/SpawnExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/TryExpr.cj",
+      "packages/sema/src/Desugar/AfterTypeCheck/Utils.cj",
+      "packages/sema/src/Desugar/AutoBoxing.cj",
+      "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+      "packages/sema/src/Desugar/DesugarInTypeCheck.cj",
+      "packages/sema/src/EliminateRecursiveTypes.cj",
+      "packages/sema/src/EnumSugarChecker.cj",
+      "packages/sema/src/EnumSugarTargetsFinder.cj",
+      "packages/sema/src/ExtraScopes.cj",
+      "packages/sema/src/FFI/CFFICheck.cj",
+      "packages/sema/src/FFI/CFuncLambdaGenerics.cj",
+      "packages/sema/src/FFI/FFICheck.cj",
+      "packages/sema/src/GenericInstantiation/ImplUtils.cj",
+      "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "packages/sema/src/GenericInstantiation/ValidateBoxStatus.cj",
+      "packages/sema/src/GenericInstantiationManager.cj",
+      "packages/sema/src/InheritanceChecker/GenericInheritanceChecker.cj",
+      "packages/sema/src/InheritanceChecker/InstantiatedChecker.cj",
+      "packages/sema/src/InheritanceChecker/MergeInheritedMemberHelper.cj",
+      "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "packages/sema/src/JoinAndMeet.cj",
+      "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "packages/sema/src/LegalityOfUsage/EmitLegalityOfUsage.cj",
+      "packages/sema/src/LegalityOfUsage/GlobalVarChecker.cj",
+      "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "packages/sema/src/LegalityOfUsage/LegalityOfUsage.cj",
+      "packages/sema/src/LocalTypeArgumentSynthesis.cj",
+      "packages/sema/src/LookUpImpl.cj",
+      "packages/sema/src/MemberSignature.cj",
+      "packages/sema/src/ModalValue.cj",
+      "packages/sema/src/MultiTypeSubstUtils.cj",
+      "packages/sema/src/NativeFFI/ArkTS/ArkTSLowering.cj",
+      "packages/sema/src/NativeFFI/ArkTS/BeforeBodyTypeCheck/LowerFunctions.cj",
+      "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSource.cj",
+      "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSourcePreset.cj",
+      "packages/sema/src/NativeFFI/ArkTS/Utils/TypeMapper.cj",
+      "packages/sema/src/NativeFFI/InteropLibBridge.cj",
+      "packages/sema/src/NativeFFI/InteropPasses.cj",
+      "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirrorReferenceWrapperClass.cj",
+      "packages/sema/src/NativeFFI/Java/JavaClassSignature.cj",
+      "packages/sema/src/NativeFFI/Java/JavaImplAfterTypeCheck.cj",
+      "packages/sema/src/NativeFFI/Java/JavaInteropManager.cj",
+      "packages/sema/src/NativeFFI/Java/JavaMemberSignature.cj",
+      "packages/sema/src/NativeFFI/Java/JavaSourceCodeGenerator.cj",
+      "packages/sema/src/NativeFFI/Java/JniBridge.cj",
+      "packages/sema/src/NativeFFI/Java/TypeCheckJavaInterop.cj",
+      "packages/sema/src/NativeFFI/JavaAfterTypeCheckUtils.cj",
+      "packages/sema/src/NativeFFI/ObjC/ASTQuery.cj",
+      "packages/sema/src/NativeFFI/ObjC/AfterTypeCheck.cj",
+      "packages/sema/src/NativeFFI/ObjC/AfterTypeCheckASTTransformer.cj",
+      "packages/sema/src/NativeFFI/ObjC/BeforeTypeCheckDesugar.cj",
+      "packages/sema/src/NativeFFI/ObjC/CheckForeignName.cj",
+      "packages/sema/src/NativeFFI/ObjC/CheckImplAttr.cj",
+      "packages/sema/src/NativeFFI/ObjC/CheckImplInheritMirror.cj",
+      "packages/sema/src/NativeFFI/ObjC/CheckMemberTypes.cj",
+      "packages/sema/src/NativeFFI/ObjC/CheckMirrorInheritMirror.cj",
+      "packages/sema/src/NativeFFI/ObjC/CheckTopLevelFuncTypes.cj",
+      "packages/sema/src/NativeFFI/ObjC/GenerateInMirrorInterfaceHandleWrappers.cj",
+      "packages/sema/src/NativeFFI/ObjC/InteropLibBridge.cj",
+      "packages/sema/src/NativeFFI/ObjC/NameGenerator.cj",
+      "packages/sema/src/NativeFFI/ObjC/ObjCParamMapper.cj",
+      "packages/sema/src/NativeFFI/ObjC/Transpiler.cj",
+      "packages/sema/src/NativeFFI/ObjC/TypeMapper.cj",
+      "packages/sema/src/NativeFFI/Utils.cj",
+      "packages/sema/src/NativeFFI/WasmJS/InteropSurface.cj",
+      "packages/sema/src/NativeFFI/WasmJS/ManagedValues.cj",
+      "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "packages/sema/src/PatternUsefulness.cj",
+      "packages/sema/src/PreCheck.cj",
+      "packages/sema/src/Promotion.cj",
+      "packages/sema/src/ScopeManager.cj",
+      "packages/sema/src/Search.cj",
+      "packages/sema/src/TyVarConstraintGraph.cj",
+      "packages/sema/src/TypeCheck.cj",
+      "packages/sema/src/TypeCheckAccess.cj",
+      "packages/sema/src/TypeCheckBuiltinExpr.cj",
+      "packages/sema/src/TypeCheckCall.cj",
+      "packages/sema/src/TypeCheckClassLike.cj",
+      "packages/sema/src/TypeCheckDecl.cj",
+      "packages/sema/src/TypeCheckExpr.cj",
+      "packages/sema/src/TypeCheckExpr/ArrayLit.cj",
+      "packages/sema/src/TypeCheckExpr/AssignExpr.cj",
+      "packages/sema/src/TypeCheckExpr/BinaryExpr.cj",
+      "packages/sema/src/TypeCheckExpr/Block.cj",
+      "packages/sema/src/TypeCheckExpr/CallArguments.cj",
+      "packages/sema/src/TypeCheckExpr/CallExpr.cj",
+      "packages/sema/src/TypeCheckExpr/ClosureCapture.cj",
+      "packages/sema/src/TypeCheckExpr/DeclCheck.cj",
+      "packages/sema/src/TypeCheckExpr/DefaultMembers.cj",
+      "packages/sema/src/TypeCheckExpr/FuncBodyCheck.cj",
+      "packages/sema/src/TypeCheckExpr/IfExpr.cj",
+      "packages/sema/src/TypeCheckExpr/IncOrDecExpr.cj",
+      "packages/sema/src/TypeCheckExpr/IsAsExprs.cj",
+      "packages/sema/src/TypeCheckExpr/JumpExpr.cj",
+      "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "packages/sema/src/TypeCheckExpr/LitConstExpr.cj",
+      "packages/sema/src/TypeCheckExpr/LocalModeAnalysis.cj",
+      "packages/sema/src/TypeCheckExpr/LoopExprs.cj",
+      "packages/sema/src/TypeCheckExpr/MemberAccess.cj",
+      "packages/sema/src/TypeCheckExpr/NameReferenceExpr.cj",
+      "packages/sema/src/TypeCheckExpr/OptionalChainExpr.cj",
+      "packages/sema/src/TypeCheckExpr/PackageCheck.cj",
+      "packages/sema/src/TypeCheckExpr/ParenExpr.cj",
+      "packages/sema/src/TypeCheckExpr/PostTypeCheckInvariants.cj",
+      "packages/sema/src/TypeCheckExpr/RangeExpr.cj",
+      "packages/sema/src/TypeCheckExpr/ReturnExpr.cj",
+      "packages/sema/src/TypeCheckExpr/SpawnExpr.cj",
+      "packages/sema/src/TypeCheckExpr/SubscriptExpr.cj",
+      "packages/sema/src/TypeCheckExpr/SynchronizedExpr.cj",
+      "packages/sema/src/TypeCheckExpr/ThrowExpr.cj",
+      "packages/sema/src/TypeCheckExpr/TryExpr.cj",
+      "packages/sema/src/TypeCheckExpr/TupleLit.cj",
+      "packages/sema/src/TypeCheckExpr/TypeAlias.cj",
+      "packages/sema/src/TypeCheckExpr/TypeCheckAnnotation.cj",
+      "packages/sema/src/TypeCheckExpr/TypeCheckCache.cj",
+      "packages/sema/src/TypeCheckExpr/TypeCheckMatchExpr.cj",
+      "packages/sema/src/TypeCheckExpr/TypeChecker.cj",
+      "packages/sema/src/TypeCheckExpr/TypeConvExpr.cj",
+      "packages/sema/src/TypeCheckExpr/UnaryExpr.cj",
+      "packages/sema/src/TypeCheckExtend.cj",
+      "packages/sema/src/TypeCheckGeneric.cj",
+      "packages/sema/src/TypeCheckMatchExpr.cj",
+      "packages/sema/src/TypeCheckOverflow.cj",
+      "packages/sema/src/TypeCheckPattern.cj",
+      "packages/sema/src/TypeCheckReference.cj",
+      "packages/sema/src/TypeCheckType.cj",
+      "packages/sema/src/TypeCheckUtil.cj",
+      "packages/sema/src/TypeCheckerImpl.cj",
+      "packages/sema/src/TypeManager.cj",
+      "packages/sema/src/TypeRelations.cj",
+      "packages/sema/src/Utils.cj"
+    ]
+  },
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "symbols": [
+        "SyntaxFilterCandidates",
+        "CompareFuncCandidates",
+        "RemoveShadowedFunc",
+        "ShadowingScopeLevel",
+        "FilterShadowedFuncInPlace"
+      ],
+      "lines": [
+        616,
+        1198,
+        783,
+        804,
+        811
+      ],
+      "sha256": "a8258bf7c01b993015536650e287a3190adf8e2b567f3316c18ce9f8eed27322",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/InheritanceChecker/BuiltInInheritanceHelper.cj",
+      "symbols": [
+        "GetBuiltinUnaryReturnKindForInheritance",
+        "GetBuiltinBinaryReturnKindForInheritance",
+        "IsBuiltInOperatorFuncInExtend"
+      ],
+      "lines": [
+        23,
+        41,
+        88
+      ],
+      "sha256": "8fe8de5e88bfba986f3a5bd36ab94bd16bc3a15180869a6e1eb915c20d70d893",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/TypeCheckExpr/Diags.cj",
+      "symbols": [
+        "IsOverloadableOperator"
+      ],
+      "lines": [
+        34
+      ],
+      "sha256": "5b36b9282eec8f54dba1dbe2f26e4ced4b0a596b6b904dae9b6fe9b5aba977f8",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/CallExpr.cj",
+      "symbols": [
+        "GetIntrinsicOp",
+        "DesugarComparableIntrinsic"
+      ],
+      "lines": [
+        21,
+        77
+      ],
+      "sha256": "0721e2d05b2a4dad23dbe84d1154ad9d10e35027f9a2a31c823495cc40540784",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/TypeCheckOverflow.cj",
+      "symbols": [
+        "IsOverflowOp",
+        "SetAssignOverflowExpr"
+      ],
+      "lines": [
+        7,
+        57
+      ],
+      "sha256": "7335803ebdf78aea059e54fc7698a1e65091454dd4ef9a1b0bcb663cabedc17c",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/TypeCheckUtil.cj",
+      "symbols": [
+        "GENERAL_ARITHMIC_INT_TYPE_MAP",
+        "GENERAL_ARITHMIC_TYPE_MAP",
+        "GENERAL_RELATION_NUMERIC_TYPE_MAP",
+        "BINARY_EXPR_TYPE_MAP",
+        "SEMA_EXP_TYPES",
+        "IsBuiltinBinaryExpr"
+      ],
+      "lines": [
+        101,
+        117,
+        126,
+        166,
+        194,
+        250
+      ],
+      "sha256": "1aece1d9d80945106f122ae22ece6072c7af1bcd7b53be73f30c40b064900b12",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "operators",
+      "file": "packages/sema/src/Desugar/DesugarInTypeCheck.cj",
+      "symbols": [
+        "GetCompoundAssignBaseOp",
+        "DesugarSubscriptOverloadExpr",
+        "DesugarOperatorOverloadExpr"
+      ],
+      "lines": [
+        39,
+        537,
+        580
+      ],
+      "sha256": "304023415e3879808b365849da6612868fe65221239b6450cd8377b31ae82935",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "assignment",
+      "file": "packages/sema/src/TypeCheckExpr/AssignExpr.cj",
+      "symbols": [
+        "IsAssignable",
+        "CheckMatchOfDimensionAndTypes",
+        "PreCheckCompoundAssign",
+        "IsShiftAssignValid",
+        "InferAssignExprCheckCaseOverloading",
+        "SynAssignExpr"
+      ],
+      "lines": [
+        67,
+        162,
+        238,
+        274,
+        294,
+        377
+      ],
+      "sha256": "799e9fee7a0f138f830831e0d69c617a20615e016461971d70187cd489f33c01",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "assignment",
+      "file": "packages/sema/src/DiagSuppressor.cj",
+      "symbols": [
+        "GetSuppressedDiag",
+        "ReportDiag",
+        "close"
+      ],
+      "lines": [
+        24,
+        31,
+        54
+      ],
+      "sha256": "d5b3e76f1ae659bb945f55661999ddd7e9de769f5656ddff19594c525528cc58",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "assignment",
+      "file": "packages/sema/src/Diags.cj",
+      "symbols": [
+        "DiagInvalidAssign",
+        "DiagCannotAssignToImmutable"
+      ],
+      "lines": [
+        432,
+        439
+      ],
+      "sha256": "3bbe8cd9f8df47f851089c2d01049a2cb9ac331de3165cd64b1d2257a8b5137d",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "assignment",
+      "file": "packages/sema/src/TypeCheckExpr/Extern.cj",
+      "symbols": [
+        "CheckExternRuntime",
+        "CheckExternIndex",
+        "CheckExternMember",
+        "SynExternUpdate"
+      ],
+      "lines": [
+        8,
+        15,
+        21,
+        68
+      ],
+      "sha256": "9675463a24f188c852dc80526ce62d0d6c47be2f0100b6e3cb4ce231c11a01ed",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "assignment",
+      "file": "packages/sema/src/TypeCheckExpr/ExternDesugaring.cj",
+      "symbols": [
+        "Update"
+      ],
+      "lines": [
+        189
+      ],
+      "sha256": "bf9e7cadb11f65ca2bf1276077fd118e0d940fc7de599a4e4183bd68432bf2d5",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "inference",
+      "file": "packages/sema/src/TypeCheckExpr/LitConstExpr.cj",
+      "symbols": [
+        "GetInnerNumericType",
+        "IsFloatLiteralBoxable",
+        "DefaultIntegerKind",
+        "DefaultFloatKind",
+        "ChkLitConstExprOfTypeInteger",
+        "ChkLitConstExprOfTypeFloat",
+        "ChkLitConstExpr"
+      ],
+      "lines": [
+        15,
+        35,
+        47,
+        51,
+        87,
+        125,
+        323
+      ],
+      "sha256": "662abad6cf6c68fb4b1ddf1d187beb693957a1faebce0829f6d5fda4f5790b77",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inference",
+      "file": "packages/sema/src/TypeCheckExpr/BinaryExpr.cj",
+      "symbols": [
+        "SynBuiltinBinaryFromRight",
+        "SynBuiltinBinaryFromLeft",
+        "SynShiftExpr"
+      ],
+      "lines": [
+        483,
+        526,
+        921
+      ],
+      "sha256": "a4e88dd6eaee1223ef4a24f6c20a6682b00af0ac88075688cbfd2217f47af283",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inference",
+      "file": "packages/sema/src/TypeCheckExpr/CallArguments.cj",
+      "symbols": [
+        "ChkFuncArg"
+      ],
+      "lines": [
+        54
+      ],
+      "sha256": "521f73bab93c6b560b30f12cbbd912063fac47b5267840a05978b6020dc0b3d1",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inference",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "IsLitBoxableType"
+      ],
+      "lines": [
+        2210
+      ],
+      "sha256": "bb409a29e81330f8e8f7e3b8e148e25a2982728750d2ef5b0df03d213757df9c",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inference",
+      "file": "packages/sema/src/CalcConstExpr.cj",
+      "symbols": [
+        "ChkLitConstExprRange"
+      ],
+      "lines": [
+        66
+      ],
+      "sha256": "763e1a6d7b3ae8f8edf03f8343320ce5bea25c613891f0e92dc230b0c2bbc35c",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inference",
+      "file": "packages/sema/src/TypeCheckExpr/InlineAsmExpr.cj",
+      "symbols": [
+        "MaskAsmBits",
+        "SignExtendAsmBits"
+      ],
+      "lines": [
+        297,
+        304
+      ],
+      "sha256": "2f3db6c1730f29d0d5d70ba792c1fbe2af11a94d2fc4ecb39660d84bc6af5f53",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr/TypeChecker.cj",
+      "symbols": [
+        "Check"
+      ],
+      "lines": [
+        568
+      ],
+      "sha256": "1922d5c43c8c959dca8e69a3891499c388e651bb288bf168c7bd641a0ed088c7",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckBuiltinExpr.cj",
+      "symbols": [
+        "SynArrayLit",
+        "ChkArrayLit"
+      ],
+      "lines": [
+        320,
+        368
+      ],
+      "sha256": "5c8376361c8e77790b6d63d84670668fb08511144e10d8ee07d6df5f05c5ce67",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/LegalityOfUsage/LegalityOfUsage.cj",
+      "symbols": [
+        "CheckVArraySubscript"
+      ],
+      "lines": [
+        374
+      ],
+      "sha256": "a6844778c0ee5b4a2419ca7030125e8df6c6643c74c835ca922ffa8e326166c9",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr/TupleLit.cj",
+      "symbols": [
+        "unboxOptionType",
+        "SynTupleLit",
+        "ChkTupleLit"
+      ],
+      "lines": [
+        15,
+        67,
+        81
+      ],
+      "sha256": "4be6cb3c046d3621f0d20f7dbe45f83fda74650576683b3c32e7414d50907817",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr/ArrayLit.cj",
+      "symbols": [
+        "ChkArrayLit"
+      ],
+      "lines": [
+        24
+      ],
+      "sha256": "b97c0f9566ef33c483f221bf7a18c32fec106a0939122d853133b83e515a93ca",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr/RangeExpr.cj",
+      "symbols": [
+        "SynRangeExprInferElemTy",
+        "CheckRangeElements",
+        "SynRangeExpr",
+        "ChkRangeExpr"
+      ],
+      "lines": [
+        17,
+        36,
+        71,
+        91
+      ],
+      "sha256": "8fa15323dbadb1958058e307c92128d8a47c8867a95d6ccc35a5cadf83ee521d",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr/OptionalChainExpr.cj",
+      "symbols": [
+        "SynOptionalChainExpr",
+        "ChkOptionalChainExpr"
+      ],
+      "lines": [
+        16,
+        25
+      ],
+      "sha256": "fefda11d0646ae2dc6b11a5e4fa098326385517aa87879d8639dfdd7219f3d18",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr.cj",
+      "symbols": [
+        "CheckOptionBox"
+      ],
+      "lines": [
+        6
+      ],
+      "sha256": "52c6d19cc18c911d7d263d9418826f4496fd84bf06aefdb5c7f952c73ee68367",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/TypeCheckExpr/SubscriptExpr.cj",
+      "symbols": [
+        "ChkTupleAccess",
+        "ChkVArrayAccess"
+      ],
+      "lines": [
+        103,
+        161
+      ],
+      "sha256": "473cf77d001ccd42bd5587eadc0066519bec2501603f1a5ca218138b1c288aba",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/ExtendBoxMarker.cj",
+      "symbols": [
+        "MarkBoxPointHandleArrayLit",
+        "MarkBoxPointHandleTupleLit"
+      ],
+      "lines": [
+        255,
+        335
+      ],
+      "sha256": "d4726d22f737ef1b0ffe94a94748708fa1232b8a09cd1531ebe3eca8c5ea1721",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/FuncParam.cj",
+      "symbols": [
+        "IsArrayArgLineInfoKind",
+        "IsDefaultParamLineInfoKind",
+        "ProcessDefaultParamLineInfo"
+      ],
+      "lines": [
+        6,
+        11,
+        111
+      ],
+      "sha256": "d127a074d087b1f80ff5d78db3ec7c3564b998c2439da5cefb3ab27e1bcbdc6e",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "aggregates",
+      "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+      "symbols": [
+        "DesugarOptionalChainWithMatchCase",
+        "DesugarOptionalChainExpr"
+      ],
+      "lines": [
+        360,
+        397
+      ],
+      "sha256": "93032a47ae0c27542d8b93c97830944d8b875602bf19a90c3034333d745a621d",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/TypeCheckExpr/PackageDeclLookup.cj",
+      "symbols": [
+        "IndexPackageDecls",
+        "lookupResolvedPackageDecl"
+      ],
+      "lines": [
+        11,
+        29
+      ],
+      "sha256": "55d893377b433d6f0da5f9bdb7e542c46c5f651bb18261ebf05303ba0a06f036",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/TypeCheckExpr/MemberAccess.cj",
+      "symbols": [
+        "GetUpperBoundTargets",
+        "GetMemberAccessExposedTarget"
+      ],
+      "lines": [
+        117,
+        503
+      ],
+      "sha256": "84dcc636a253c14ebd23af3fe8c4bedf712de5f5b0d3184cb0f289b3d0f4958c",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbols": [
+        "AccessIsVisible",
+        "IsLegalAccess"
+      ],
+      "lines": [
+        96,
+        367
+      ],
+      "sha256": "2622ae40df5ba5f8b5541a63481096b0e2aa5e6df9e08caf35459d30cf51a466",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/LookUpImpl.cj",
+      "symbols": [
+        "nodeVisibleInRelation",
+        "accessLevelRank",
+        "importAllowsAccess",
+        "importedPackageMemberVisible",
+        "PreferNonBrokenFunctions"
+      ],
+      "lines": [
+        388,
+        395,
+        404,
+        761,
+        865
+      ],
+      "sha256": "189ee10e544eca4d203a2ed79e4e2024d9abc4cc092dce43ee689aea75071857",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/TypeCheckForLSP.cj",
+      "symbols": [
+        "FindLSPBaseName"
+      ],
+      "lines": [
+        16
+      ],
+      "sha256": "5087c73a7f892f38f715f47af504c8dffe62bfb435d2a8e54451c71b9a526ee8",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/StrInterpolationExpr.cj",
+      "symbols": [
+        "MatchAppendFuncByParamTy",
+        "ReceiverIsLocal"
+      ],
+      "lines": [
+        110,
+        126
+      ],
+      "sha256": "a78473f1a36f2f2d104aa33686e319ee25d29ddc9a98c26c553003780e7d7a91",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/SemanticUsageCollector.cj",
+      "symbols": [
+        "CollectUseOfParentByTy",
+        "CollectUseOfQualifedMember"
+      ],
+      "lines": [
+        89,
+        118
+      ],
+      "sha256": "de4dd7f429de8b5847e2b47a0ff08499ae5f962fd12a0acecb17ef7176acc443",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "lookup",
+      "file": "packages/sema/src/Desugar/DesugarAfterInstantiation.cj",
+      "symbols": [
+        "UsedImportTarget"
+      ],
+      "lines": [
+        35
+      ],
+      "sha256": "a4aadcc81133c8f6e52c341c01154989da6934f3592719a95608b4fc81c00825",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "exports",
+      "file": "packages/sema/src/CheckFuncInline.cj",
+      "symbols": [
+        "CanExportForInline",
+        "CanInlineFunctionReference",
+        "CanInlinePropertyReference"
+      ],
+      "lines": [
+        21,
+        35,
+        47
+      ],
+      "sha256": "494fc595082bab0a498089a2f54fb96611fb3cdd6cb37b01fd7f0511502b5d70",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "exports",
+      "file": "packages/sema/src/CheckFunctionLinkage.cj",
+      "symbols": [
+        "MarkFunctionLinkage",
+        "MarkFunctionAsExternalLinkage",
+        "Run",
+        "AddSrcExportedDecl",
+        "AddExportedTy",
+        "AnalyzeExternalLinkageByExportedTy"
+      ],
+      "lines": [
+        29,
+        49,
+        259,
+        268,
+        277,
+        450
+      ],
+      "sha256": "94f190c0c357995bd9e8f27f0b3706f20d96108bea8bddfa63643ffe3c599ed5",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "exports",
+      "file": "packages/sema/src/CheckUnusedImportImpl.cj",
+      "symbols": [
+        "CollectNeedCheckImports",
+        "GetImportModifier",
+        "IsInternalImportNeedExport",
+        "GetImportedDeclVisibleName"
+      ],
+      "lines": [
+        125,
+        389,
+        396,
+        405
+      ],
+      "sha256": "903a694c05b09db4a9f80da5fcea948c18a24be740d0f21fcdfcdbaf1a0eb2d8",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "exports",
+      "file": "packages/sema/src/IncrementalUtils.cj",
+      "symbols": [
+        "IsInstanceMemberVar",
+        "IsStaticMemberVar",
+        "MarkIncrementalCheckForCtor"
+      ],
+      "lines": [
+        10,
+        16,
+        21
+      ],
+      "sha256": "206d12dcc8d3d207a6bbc77c3dfb1fcdcf26cf0319caa61d8cf59351fd097d8e",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "exports",
+      "file": "packages/sema/src/TypeCheckExpr/ProgramEntry.cj",
+      "symbols": [
+        "CheckEntryFunc"
+      ],
+      "lines": [
+        189
+      ],
+      "sha256": "c8ca6058f334d56e92f970160795e6fe9cdc9114a80f69ba0b97a21f22d3165d",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "inheritance",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbols": [
+        "TypeCheckClassLikeCheckSealedInheritance",
+        "TypeCheckClassLikeCheckAndAddSubDecls",
+        "TypeCheckClassLikeCheckInterfaceInheritedTypes"
+      ],
+      "lines": [
+        120,
+        222,
+        343
+      ],
+      "sha256": "e83876ed5d42e8e33fd4902a78075ca6631da054074b613ae6ef9eda5403a80d",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inheritance",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "AreFuncParameterNameIdentical",
+        "AreReturnTypesCompatible",
+        "CheckImplementationRelation",
+        "CheckAccessVisibility"
+      ],
+      "lines": [
+        185,
+        1449,
+        2105,
+        2246
+      ],
+      "sha256": "4ff8aab9b149f09b7a328680c842ae9bbd1397a955d6e3c5a2d1f36c8ee764be",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inheritance",
+      "file": "packages/sema/src/InheritanceChecker/MergeInheritedMemberHelper.cj",
+      "symbols": [
+        "UpdateUpperBoundsSetForInheritance"
+      ],
+      "lines": [
+        7
+      ],
+      "sha256": "80354c330629de3d8ac691ca388f3ea05f780482acae83c4c2ce4ef5274b394a",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "inheritance",
+      "file": "packages/sema/src/OverrideFunctionResolver.cj",
+      "symbols": [
+        "RemoveImplementedSupers",
+        "AddInstTyToFuncs",
+        "IsImplementationFunc"
+      ],
+      "lines": [
+        191,
+        244,
+        255
+      ],
+      "sha256": "4b61c747e8b64b07825e0d288b6ce030c1b71115d067df76d939392468426917",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "inheritance",
+      "file": "packages/sema/src/InheritanceChecker/NativeFFIInheritanceChecker.cj",
+      "symbols": [
+        "NeedCheckForeignName"
+      ],
+      "lines": [
+        195
+      ],
+      "sha256": "d114b0082c1f9c59d50d095e0947ad389399a34b981c2945474ae68782cde7f3",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "inheritance",
+      "file": "packages/sema/src/TypeCheckDecl.cj",
+      "symbols": [
+        "TypeCheckDeclCheckImplementedInterfaces",
+        "TypeCheckDeclCheckEnumInheritedTypes",
+        "TypeCheckDeclCheckEnumMemberRules",
+        "TypeCheckDeclCheckStructInheritedTypes"
+      ],
+      "lines": [
+        804,
+        828,
+        832,
+        853
+      ],
+      "sha256": "091bcdbe783d6f04ce8823b910a15799b1859dae4c91be91cd1d94a7b25fd2a4",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/CJMP/CheckCJMP.cj",
+      "symbols": [
+        "RemoveCommonCandidatesIfHasSpecific"
+      ],
+      "lines": [
+        663
+      ],
+      "sha256": "ae2071c8a27b051a5fc1fb1ef4d3515144e35ba118892c4e05f7401df4c21f8d",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/CJMP/CheckCJMPAnnotations.cj",
+      "symbols": [
+        "FuncArgEquals",
+        "AnnotationEquals",
+        "FindAnnotationIndex"
+      ],
+      "lines": [
+        101,
+        117,
+        135
+      ],
+      "sha256": "eb0c95ca545020b9b09011f21382f8920d5e9db0f89124ce6707094b661b4915",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/CJMP/Parameters.cj",
+      "symbols": [
+        "MatchCJMPFunctionParameters"
+      ],
+      "lines": [
+        57
+      ],
+      "sha256": "989df7f45eeca81f14aaad9b9a6cc7765baa98dbf859efeaa07a8c197e558aaa",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/Plugin/APILevelVersion.cj",
+      "symbols": [
+        "ToEncoded",
+        "ParseChecked",
+        "IsValidFormat",
+        "isDecimalComponent"
+      ],
+      "lines": [
+        67,
+        119,
+        155,
+        196
+      ],
+      "sha256": "8f2e005f58869a3b6c2b76aaa1ed6f1ece6ffa05170b89c446eef8f4d98b5b7d",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/Plugin/PluginCustomAnnoChecker.cj",
+      "symbols": [
+        "CheckLevel"
+      ],
+      "lines": [
+        566
+      ],
+      "sha256": "6e95d92c55c814a75d6e1b86a409861437c0ede75a618ef50f2961a6abc148b1",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/TypeCheckExpr/IfAvailableExpr.cj",
+      "symbols": [
+        "IsValidIfAvailableLevelLiteral"
+      ],
+      "lines": [
+        15
+      ],
+      "sha256": "0bfe785c5fba08f9451f0aedf9936eda1a78e98d33b4be6727fcba3680ff2aa9",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "platform",
+      "file": "packages/sema/src/Plugin/ParseJson.cj",
+      "symbols": [
+        "CountBackslashesBefore",
+        "IsNonEscapedChar"
+      ],
+      "lines": [
+        42,
+        52
+      ],
+      "sha256": "21e0d2bd95b0e47842f680ac46289b1f33b0d13e50f6627076164844a362ed5f",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck.cj",
+      "symbols": [
+        "CheckCompoundPropertyRead",
+        "DesugarCheckedProperties"
+      ],
+      "lines": [
+        33,
+        46
+      ],
+      "sha256": "a7c4c8bfc018f66a73583805ee60c1022d9117397ca99ce0e5c5d597443c8db0",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/Interop/ArkTSChecks.cj",
+      "symbols": [
+        "ArkTSWriteOnlyProp",
+        "ArkTSWriteOnlyTargetProp",
+        "DiagnoseWriteOnlyRead",
+        "CheckArkTSWriteOnlyCompoundTarget"
+      ],
+      "lines": [
+        30,
+        34,
+        47,
+        54
+      ],
+      "sha256": "f261f9724fce6583d5bd8703e1af5a17941c1089fc5b4c3fa7fe239488b06c2e",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/Interop/ArkTSDeclarations.cj",
+      "symbols": [
+        "CapabilityEnabled",
+        "PassEnabled",
+        "ArkTSTargetSupported",
+        "IsArkTSInteropEnabled"
+      ],
+      "lines": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "sha256": "03fc85697a3d0f5c5756b7e3fb934691022f7c7a83476e57f369a72c634aeb48",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeBodyTypeCheck/LowerClasses.cj",
+      "symbols": [
+        "OwnsField",
+        "CheckParents"
+      ],
+      "lines": [
+        22,
+        30
+      ],
+      "sha256": "d21674530638651d2d5e394e0c35c38618fb7989469fb1dac8e18cf636b3dd82",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeTypeCheck/ArkTSImports.cj",
+      "symbols": [
+        "ImportPresent",
+        "AddArkTSInteropImports"
+      ],
+      "lines": [
+        39,
+        66
+      ],
+      "sha256": "2b30868e26c707f97f2d7ec103db318fac50a730246ef3318b520acea3ecfca9",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeTypeCheck/DiagnoseDeclarations.cj",
+      "symbols": [
+        "DiagnoseArkTSWriteOnlyPlacement"
+      ],
+      "lines": [
+        229
+      ],
+      "sha256": "1ce375dc262429af708597ef7f3f7c112edb25c8b4793fef48c749822eadcbfc",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeTypeCheck/PrepareClasses.cj",
+      "symbols": [
+        "CheckWrapperShape"
+      ],
+      "lines": [
+        85
+      ],
+      "sha256": "0a877667871c804a4feaafc9d97f8b2f243eebfd18b17ac646a9eee9cae57f96",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeTypeCheck/PrepareInterfaces.cj",
+      "symbols": [
+        "PrepareInterface"
+      ],
+      "lines": [
+        14
+      ],
+      "sha256": "f06b7dfeff99d7babcd4e4376bf7bf60ebb1a164336c6da84eb47cd42a4a7ddb",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeTypeCheck/PrepareTypeCheck.cj",
+      "symbols": [
+        "AlreadyGenerated",
+        "PrepareTypeCheck"
+      ],
+      "lines": [
+        49,
+        61
+      ],
+      "sha256": "6b9be50c9446bf669647ca5d74f5d225dde9a99e9cc75dc226f0a75ea829cc9c",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/ASTFactory.cj",
+      "symbols": [
+        "CreateEntry"
+      ],
+      "lines": [
+        22
+      ],
+      "sha256": "6c36bb89d8fd131f34726106bc97e4436a2a9b77547bc4092865f06687b379cb",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/EntrySelection.cj",
+      "symbols": [
+        "IsArkTSEntry",
+        "IsArkTSForeignClass",
+        "IsArkTSForeignInterface"
+      ],
+      "lines": [
+        12,
+        19,
+        24
+      ],
+      "sha256": "f9c6aed79f823dd158dfc8e228a12d856bbf56ea11d50a72d38de7c25e2f267c",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "arkts",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/ReferenceMembers.cj",
+      "symbols": [
+        "InsertArkTSReferenceMembers"
+      ],
+      "lines": [
+        38
+      ],
+      "sha256": "0cab11c7bb4ab8f3d93d3a868b4e3fa8dec713c215167084a06c5a53936ddbe6",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/GenerateJavaImplRegistryCompanion.cj",
+      "symbols": [
+        "GenerateRegistryCompanion",
+        "Process"
+      ],
+      "lines": [
+        12,
+        19
+      ],
+      "sha256": "0b63e940d7aa85e8e1d7299185ea2d66f8b91c8cae2e264fdfa0bbacd754451f",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirrorInterfaceDefaultMethodStub.cj",
+      "symbols": [
+        "RemoveAbstractAttributeForJavaHasDefaultMethods",
+        "InsertJavaHasDefaultMethodStubs"
+      ],
+      "lines": [
+        7,
+        21
+      ],
+      "sha256": "59c75cfda8ef8d397b19823d170aaf032dc8955f43c6955956a1669607e9a8b6",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/JavaInteropManager.cj",
+      "symbols": [
+        "FlushGeneratedDecls",
+        "Process"
+      ],
+      "lines": [
+        31,
+        65
+      ],
+      "sha256": "46923b1edb09205e925fcd32bc0c17f546eb0ebc4510574446008289d65dbc77",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/PreTypeCheck.cj",
+      "symbols": [
+        "PrepareTypeCheck"
+      ],
+      "lines": [
+        8
+      ],
+      "sha256": "721a49b24900fdf233debb76de8a923112f00b2510e1e710dec6525f00bb584b",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/RewriteJavaMirrorFields.cj",
+      "symbols": [
+        "Process"
+      ],
+      "lines": [
+        10
+      ],
+      "sha256": "efb44cbd056998e540f9c2b3e98266d6630d7a46b7fdd6f03bb5ceebb79796a8",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/Utils.cj",
+      "symbols": [
+        "CloneVisibilityAttribute",
+        "CloneClassSkeleton",
+        "InsertMethodStub"
+      ],
+      "lines": [
+        12,
+        25,
+        47
+      ],
+      "sha256": "00cc8c9852aa281d055c71f0db970d81900db6816ecebb8a141b984f5e104f1b",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/GenerateJavaForeignAbstractStub.cj",
+      "symbols": [
+        "GenerateJavaForeignAbstractStub"
+      ],
+      "lines": [
+        10
+      ],
+      "sha256": "b43cb4faf3dd56b9cf53c81533fa3b54808424d8aca13a2f63f53cebee9e8517",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/GenerateJavaMirrorApiStub.cj",
+      "symbols": [
+        "InsertWrappingConstructor",
+        "Process"
+      ],
+      "lines": [
+        55,
+        108
+      ],
+      "sha256": "33cfa50d9e7552683649337d4c45b49062e427037a0a314f9cdba9102d3b65ea",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/GenerateJavaReferenceFieldInJObject.cj",
+      "symbols": [
+        "InsertJavaReferenceField",
+        "Process"
+      ],
+      "lines": [
+        29,
+        45
+      ],
+      "sha256": "bac27cd2236ba4430eb3980806f9066c88c5e9a1fb2bb4eb085ff79bca9c5d33",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/JavaDesugarManager.cj",
+      "symbols": [
+        "GenerateInMirror"
+      ],
+      "lines": [
+        302
+      ],
+      "sha256": "564cfe584f01adc6d6ea749f8d2129da5f10ac4ebdae97c32993a9d8a57d0d83",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/PopulateJavaMirrorStubs.cj",
+      "symbols": [
+        "PopulateUserProperty",
+        "Process"
+      ],
+      "lines": [
+        289,
+        296
+      ],
+      "sha256": "ea443e58e2069729539e97c29494741b6376631ddd1cce4ab57a4b47dee32196",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/TypeCheckAnnotation.cj",
+      "symbols": [
+        "CheckJavaHasDefaultAnnotation"
+      ],
+      "lines": [
+        19
+      ],
+      "sha256": "0566d168a248505f5fdc1a6e9d9cca4d75930929dfcd578d825c4eb7caa077aa",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/Utils.cj",
+      "symbols": [
+        "GetMirrorReferenceWrapperNameFromClassLike",
+        "GetImplRegistryCompanionClassName",
+        "GetJavaMirrors"
+      ],
+      "lines": [
+        8,
+        16,
+        23
+      ],
+      "sha256": "fca75c0c7f2308dc5b48e3eeefa34bbe54cd5bf1ba8fd1f3f8879a55ea05baf7",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "java",
+      "file": "packages/sema/src/NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirrorReferenceWrapperClass.cj",
+      "symbols": [
+        "InsertSuperTypes",
+        "ShouldHaveMirrorReferenceWrapper"
+      ],
+      "lines": [
+        10,
+        25
+      ],
+      "sha256": "e406479c38a468d6a88aa6f86ecc0e2257a85cdcdd4b382625aa5c45f05cb86a",
+      "new": false
+    },
+    {
+      "repo": "cjcj",
+      "model": "foreign_types",
+      "file": "packages/sema/src/NativeFFI/Java/ASTFactory.cj",
+      "symbols": [
+        "CreateArrayAccess"
+      ],
+      "lines": [
+        224
+      ],
+      "sha256": "07e949077d6b54a63d0f00f775c605ed69b29d05c827cc4a86d320c809062c77",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "foreign_types",
+      "file": "packages/sema/src/NativeFFI/Java/DesugarJArray.cj",
+      "symbols": [
+        "IsSizeConstructor",
+        "IsSizeJNITypeConstructor",
+        "ReplaceArrayAccess"
+      ],
+      "lines": [
+        48,
+        54,
+        260
+      ],
+      "sha256": "8819a91ff0ac53285481bbc5a4265d3e31614a80e8ea55aa55bf34d834664db7",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "foreign_types",
+      "file": "packages/sema/src/NativeFFI/Java/DesugarTypeCheckingAndCasting.cj",
+      "symbols": [
+        "ShouldDesugarTypecheck"
+      ],
+      "lines": [
+        42
+      ],
+      "sha256": "ba660bf97a7237ab04f925de6253b39701ac9a0dde0f532f3c53fce64b811ce6",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "foreign_types",
+      "file": "packages/sema/src/NativeFFI/Java/ExclusiveScope.cj",
+      "symbols": [
+        "CreateCausedByMatch",
+        "CreateExclusiveExceptionDispatch"
+      ],
+      "lines": [
+        54,
+        81
+      ],
+      "sha256": "d84abbc58635a2d675ef30bc813478513517b20ccf16dde7a623bfb5b38a1322",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "foreign_types",
+      "file": "packages/sema/src/NativeFFI/ZeroValue.cj",
+      "symbols": [
+        "CreateZeroValue"
+      ],
+      "lines": [
+        8
+      ],
+      "sha256": "56cffd971bd42fcf8a11d58c0ee187313b5ef202fead17b567aac42993451959",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "caches",
+      "file": "packages/sema/src/NativeFFI/Java/AfterTypeCheckContext.cj",
+      "symbols": [
+        "AddGeneratedDecl",
+        "FlushGeneratedDecls"
+      ],
+      "lines": [
+        184,
+        188
+      ],
+      "sha256": "de6d5d14b6b641449c7fbef9308b748cc5c94a37bbdb594487236e3e39221334",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "caches",
+      "file": "packages/sema/src/NativeFFI/Java/JClassCache.cj",
+      "symbols": [
+        "GetOrPut"
+      ],
+      "lines": [
+        42
+      ],
+      "sha256": "8e58ae412b543891f2cffe7358a97b670178c632e9eeff50929f58ce7e2249d2",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "caches",
+      "file": "packages/sema/src/NativeFFI/Java/JFieldIdCache.cj",
+      "symbols": [
+        "GetOrPut"
+      ],
+      "lines": [
+        42
+      ],
+      "sha256": "9d8d7476bb8fdc31e1a18dd14c836792168da972db8f0855b0bc43d90aacfd64",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "caches",
+      "file": "packages/sema/src/NativeFFI/Java/JMethodIdCache.cj",
+      "symbols": [
+        "GetOrPut"
+      ],
+      "lines": [
+        42
+      ],
+      "sha256": "33cd27d1028b03057f3336d167f5e0a8802a474efe7994475252c2a42158d306",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "caches",
+      "file": "packages/sema/src/NativeFFI/ObjC/DeclarationCache.cj",
+      "symbols": [
+        "Clear"
+      ],
+      "lines": [
+        11
+      ],
+      "sha256": "09d55ede1da84214c5e939c361dd832470b841777b373073dfc1d408ca1c89e2",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/ASTInserter.cj",
+      "symbols": [
+        "InsertGetterInto",
+        "InsertSetterInto"
+      ],
+      "lines": [
+        82,
+        92
+      ],
+      "sha256": "1148146c6c21d04a2ee0ca0a1970ed808be57e37d092d058c55ca070f1c6b8ae",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckAbstractClass.cj",
+      "symbols": [
+        "HandleImpl"
+      ],
+      "lines": [
+        8
+      ],
+      "sha256": "5981ba895fc75a523d520baf100cc89759ec5661ec1f9b1b3bd1f9ff5abc56be",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/CheckInitMethod.cj",
+      "symbols": [
+        "HandleImpl"
+      ],
+      "lines": [
+        8
+      ],
+      "sha256": "72d592798425d1163cb8f96ab8f9429fe256702aa64e537f788586ed8c6f2335",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/Emitter.cj",
+      "symbols": [
+        "EmitProperty"
+      ],
+      "lines": [
+        255
+      ],
+      "sha256": "556d4b3ce6465565d3203dad94765ec99fe7f9ca4e8d508a205de5bced045b66",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/Handler.cj",
+      "symbols": [
+        "Use",
+        "Handle"
+      ],
+      "lines": [
+        32,
+        43
+      ],
+      "sha256": "3905393bf4f105207f8f24eae7ba968e78ca7d5edf811c537d582465cac94a97",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/MoveImplMembersToRegCompanion.cj",
+      "symbols": [
+        "OpenUpForRegCompanions",
+        "IsNamedOnAnotherInstance"
+      ],
+      "lines": [
+        40,
+        110
+      ],
+      "sha256": "d293953ec08b8b598213166097e7de51d77d1e57f3997bdf4097f3963a12c6e4",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "objc",
+      "file": "packages/sema/src/NativeFFI/ObjC/RegistryCompanions.cj",
+      "symbols": [
+        "HasBrokenObjCSuperClass",
+        "MarkIfParentIsBroken"
+      ],
+      "lines": [
+        12,
+        26
+      ],
+      "sha256": "c06584156135870e62533b12fe8f0a4a7fdef044ef412bc583e98c452d1af3a7",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/AstBuilders.cj",
+      "symbols": [
+        "wasmTypeFromString"
+      ],
+      "lines": [
+        95
+      ],
+      "sha256": "ccf8a0198a0b2e5aac4dabbb347873fcb560fbc8b4f6456831138a9d0b6aa83e",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ClassMembers.cj",
+      "symbols": [
+        "prepare",
+        "property"
+      ],
+      "lines": [
+        15,
+        50
+      ],
+      "sha256": "ed792ab03efa45f78217de76b709cb4712f5a2b775fda9adc1ad239ac1914502",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ForeignMembers.cj",
+      "symbols": [
+        "memberAccess"
+      ],
+      "lines": [
+        45
+      ],
+      "sha256": "e685503d85ba21bfe584b7e2f621788cae00516a48147d67f0512493bf875323",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/FutureResults.cj",
+      "symbols": [
+        "prepare"
+      ],
+      "lines": [
+        11
+      ],
+      "sha256": "77a0df9785187785e02423603bb45985a521d50bf650c464d4d022c5f9c5a333",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ImportAccess.cj",
+      "symbols": [
+        "functionAccess",
+        "checkAccessResult",
+        "checkVariableAccess",
+        "checkBridgedSignature"
+      ],
+      "lines": [
+        10,
+        23,
+        32,
+        47
+      ],
+      "sha256": "1ebaf57326af7cfff0f8399c53bf36cd5dcd76f423cb11222da0ba8991489192",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ImportGlobals.cj",
+      "symbols": [
+        "PrepareWasmJsGlobals",
+        "bindingAccessor"
+      ],
+      "lines": [
+        8,
+        35
+      ],
+      "sha256": "aed4a21992c156aaa3198b25c107a79c5c1d81e99449c5cce8d5477b9a2ee0c4",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "wasm",
+      "file": "packages/sema/src/NativeFFI/WasmJS/StructMembers.cj",
+      "symbols": [
+        "needsStructReceiver"
+      ],
+      "lines": [
+        11
+      ],
+      "sha256": "92d645525df40d0f2c494be1bd5760c6ddbe7c4706baa0f2049dcd65f1047366",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "effects",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/EffectHandlers.cj",
+      "symbols": [
+        "DesugarPerformExpr",
+        "DesugarResumeExpr"
+      ],
+      "lines": [
+        259,
+        354
+      ],
+      "sha256": "de30fa61237999a5eb409d77829e3042087417b2665ef702bb275eb2025539e0",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "effects",
+      "file": "packages/sema/src/TypeCheckExpr/PerformExpr.cj",
+      "symbols": [
+        "PromoteToCommandTy",
+        "SynPerformExpr"
+      ],
+      "lines": [
+        9,
+        29
+      ],
+      "sha256": "08b26c69900e164c1bac497d16ff852b9d528e738494f70163174f02c582e426",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "effects",
+      "file": "packages/sema/src/TypeCheckExpr/ResumeExpr.cj",
+      "symbols": [
+        "SynResumeExpr"
+      ],
+      "lines": [
+        14
+      ],
+      "sha256": "8ab7d0aa8672014149ff579c034ea53520c8921154bcb1ef4aada3e429cb038f",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "effects",
+      "file": "packages/sema/src/Desugar/DesugarMacro.cj",
+      "symbols": [
+        "AppendUInt16",
+        "AppendUInt32",
+        "SerializeQuoteTokens"
+      ],
+      "lines": [
+        18,
+        23,
+        46
+      ],
+      "sha256": "cd725d369a21656da83d8a2a8d659b46dfa4df4203f196be51b7f8314cc33ba7",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "effects",
+      "file": "packages/sema/src/TypeCheckExpr/QuoteExpr.cj",
+      "symbols": [
+        "ChkIfImportLibAST",
+        "ChkQuoteExpr",
+        "SynQuoteExpr"
+      ],
+      "lines": [
+        10,
+        24,
+        45
+      ],
+      "sha256": "264457c30f3c661aafd6b433dd8525519749e48ab9f1740adfcac638c58af07b",
+      "new": true
+    },
+    {
+      "repo": "cjcj",
+      "model": "workers",
+      "file": "packages/sema/src/TypeCheckExpr/ParallelBodies.cj",
+      "symbols": [
+        "Claim",
+        "Release"
+      ],
+      "lines": [
+        33,
+        57
+      ],
+      "sha256": "eb346b02522a5558ed1a4eb02ccff58db871f1a1096e824a0c9eb021c6e8b430",
+      "new": true
+    }
+  ]
+}

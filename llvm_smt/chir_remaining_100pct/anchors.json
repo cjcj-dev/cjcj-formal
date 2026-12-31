@@ -1,0 +1,624 @@
+{
+  "suite": "llvm_smt/chir_remaining_100pct",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "case": "memory",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaPrivateFields.cj",
+      "symbols": [
+        "func CollectInitializer(",
+        "func PromoteFields(",
+        "func ForwardFill(",
+        "fields[Int64(index)] = body.Operand(expr, 0)",
+        "!ArenaIsFreshArrayFill(body, fill, raw, body.Operand(fill, 1))",
+        "IntrinsicKind.ARRAY_GET_UNCHECKED"
+      ]
+    },
+    {
+      "case": "memory",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLocalOptRunner.cj",
+      "symbols": [
+        "func RunOnPackage(",
+        "if (!selected(body.FunctionId()))",
+        "ArenaRedundantLoadElimination.Run(body",
+        "ArenaUselessAllocateElimination.Run(body)"
+      ]
+    },
+    {
+      "case": "memory",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorInlineAsm.cj",
+      "symbols": [
+        "func Visit(expr: AstInlineAsmExpr)",
+        "if (isNomem) { flags |= INLINE_ASM_FLAG_NOMEM }",
+        "if (isReadonly) { flags |= INLINE_ASM_FLAG_READONLY }"
+      ]
+    },
+    {
+      "case": "memory",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorArray.cj",
+      "symbols": [
+        "func TryCreate(",
+        "emit.CreateRawArrayInitByValue(pool.GetUnitTy(), rawArrayRef, sizeValue, initValue,",
+        "func Visit(expr: AstArrayExpr)"
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaFlatForIn.cj",
+      "symbols": [
+        "func FlattenGroup(",
+        "func Flatten(",
+        "let testAfter = if (first == 2) { first } else if (first == 1) { third } else { second }",
+        "let onTrue = if (first == 0) { third } else { 0 }",
+        "let target = if (i == testAfter) { test } else { entries[order[(part + 1) % order.size]] }",
+        "body.RedirectExit(term, target)"
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTypeInfoHoist.cj",
+      "symbols": [
+        "func Loop(",
+        "func Available(",
+        "func NonNull(",
+        "func Move(",
+        "!(immediate || NonNull(object, before))"
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRecursiveBaseCase.cj",
+      "symbols": [
+        "func BaseCaseComparison(",
+        "func GuardRecursiveCall(",
+        "func ExactIntegerArguments("
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTailRecursion.cj",
+      "symbols": [
+        "func IdentityBits(",
+        "func FindSite(",
+        "func Rewrite(",
+        "case ExprKind.MUL => 1u64",
+        "case ExprKind.BITAND => UInt64.Max",
+        "overflow != OverflowStrategy.WRAPPING"
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorLoop.cj",
+      "symbols": [
+        "func PreparePrimitiveRange(",
+        "func TranslateScalarForIn(",
+        "func TranslateForInClosedRangeLatch(",
+        "func TranslateForInClosedRangeCond(",
+        "func TranslateForInIterBody(",
+        "func TranslateForInIterLatch(",
+        "func TranslateForInIterCondition(",
+        "let groups = [bodyBlockGroup, latchBlockGroup, condBlockGroup]",
+        "emit.CreateStore(selector, iterNextLocation, CurrentBlock())",
+        "emit.CreateStore(hasValue, condVar, CurrentBlock())",
+        "let distance = sub(sub(laterBits, earlierBits), skipEnd)"
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorAST.cj",
+      "symbols": [
+        "func IsRangeStepOne(",
+        "func IsClosedRangeIncrement(",
+        "return stepValue == 1 || stepValue == -1"
+      ]
+    },
+    {
+      "case": "loops",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorCondition.cj",
+      "symbols": [
+        "func TransShortCircuitAnd(",
+        "func TransShortCircuitOr("
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDataflowFramework.cj",
+      "symbols": [
+        "func OrderGroup(",
+        "func Schedule(",
+        "func Solve(",
+        "tail = (tail + 1) % queue.size",
+        "head = (head + 1) % queue.size"
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaGCLeaf.cj",
+      "symbols": [
+        "func IsAcyclic(",
+        "func VisitBlock(",
+        "if (!active.add(block)) { return false }"
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaRuntimeChecks.cj",
+      "symbols": [
+        "func CollectCalleesAndViolations(",
+        "func Visit(",
+        "if (writeBarrier && active.contains(callee))"
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaCallGraph.cj",
+      "symbols": [
+        "func BuildDirectEdges(",
+        "func BuildFullEdges(",
+        "func DirectCallCount(",
+        "if (seen.add(target)) { outgoing.add(target) }"
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaPackage.cj",
+      "symbols": [
+        "func WalkGlobalUses(",
+        "func WireDeclaration(",
+        "func DetachBody(",
+        "let execute = body.WordAt(body.Payload(expr), 0)",
+        "body.SetParameterDefaultValue(param, value)"
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaPruneUnusedStdInits.cj",
+      "symbols": [
+        "func RunOnPackage(",
+        "if (usedPackages.contains(cand.pkgName))",
+        "if (!prunedPackages.contains(entry[0]))"
+      ]
+    },
+    {
+      "case": "graphs",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ConstantUtils.cj",
+      "symbols": [
+        "public let GLOBAL_VALUE_PREFIX: String = \"@\""
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaClone.cj",
+      "symbols": [
+        "func ValidateCaptures(",
+        "func ReserveParameters(",
+        "if (graft && substitutions.contains(id)) { continue }"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaCompaction.cj",
+      "symbols": [
+        "func Keep(",
+        "func Value(",
+        "values[i] = (values[i] & 0xE000_0000u32) | valueCount"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaDeclarationMetadata.cj",
+      "symbols": [
+        "func ArenaRemapDetachedParameters(",
+        "func ArenaEmitCall(",
+        "func ArenaCreateFunctionBody(",
+        "let key = (UInt64(extra.hostFunc) << 32) | UInt64(extra.hostParam)",
+        "let operands = [callee].concat(args)"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaPayloadViews.cj",
+      "symbols": [
+        "struct ArenaCallPayload",
+        "prop typeArgs: ArenaTypeArgs",
+        "prop virtualOffset: Option<UInt64>",
+        "const ARENA_CALL_RECEIVER: UInt32 = 1u32"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaTestSupport.cj",
+      "symbols": [
+        "func SetDefaultHost(",
+        "func DefaultHost("
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTestFixtures.cj",
+      "symbols": [
+        "func Apply(",
+        "func Invoke(",
+        "payload: [0u64, UInt64(receiver), 0u64, 1u64, 0u64]"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaTestFixtures.cj",
+      "symbols": [
+        "func Call(",
+        "call.desugarArgs = Some(typedArgs)"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaDeclarations.cj",
+      "symbols": [
+        "func ParameterValue(",
+        "func LinkDefaultHelper(",
+        "func RefreshDefaultHosts(",
+        "return (UInt32(ARENA_PARAMETER) << 29) | slot"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorDecl.cj",
+      "symbols": [
+        "func BindingFuncParam(",
+        "let value = RootParam(idx + offset)"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorMember.cj",
+      "symbols": [
+        "func GetInstCalleeInfoInGeneral(",
+        "paramTys.add(GetThisTypeWithModal(thisType, originalFuncDecl), at: 0)"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/PluginLowering.cj",
+      "symbols": [
+        "func AppendHiddenParameter(",
+        "row.signature = typeArena.GetFuncTy(args.concat([ty]), ret)"
+      ]
+    },
+    {
+      "case": "bindings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/Utils.cj",
+      "symbols": [
+        "func ConstructorReturnsReceiver(",
+        "func JoinStrings("
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaCHIRType.cj",
+      "symbols": [
+        "func FillGenericArgType(",
+        "func Fork(",
+        "filledBounds.add(ty.objectId)"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaLocalInternPool.cj",
+      "symbols": [
+        "func Provisional(",
+        "func InternString(",
+        "func CommitTo(",
+        "return ARENA_PROVISIONAL_BIT | UInt32(index)"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaBodyTranslationContext.cj",
+      "symbols": [
+        "class ArenaBodyTranslationContext",
+        "pool = ArenaLocalInternPool(types)",
+        "chirType = baseTypes.Fork(pool)"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIRHelpers.cj",
+      "symbols": [
+        "func ArenaDirectBatchEnd(",
+        "if (total - lo > step) { lo + step } else { total }"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/DeclTranslator.cj",
+      "symbols": [
+        "func CreateMonoFunction(",
+        "attrs.Disable(Attribute.GENERIC)",
+        "attrs.Disable(Attribute.VIRTUAL)",
+        "attrs.Disable(Attribute.ABSTRACT)"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorType.cj",
+      "symbols": [
+        "func SubstituteGenericType(",
+        "for (i in 0..min(genericParams.size, replacements.size))"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorExpr.cj",
+      "symbols": [
+        "func EffectiveOverflow(",
+        "if (subst.isNone() || expr.overflowStrategy != OverflowStrategy.NA)"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/FaithfulAST2CHIRNodeMap.cj",
+      "symbols": [
+        "func TryGetSameSymbolFunc(",
+        "funcByMangledName.get(decl.mangledName)"
+      ]
+    },
+    {
+      "case": "types",
+      "repo": "cjcj",
+      "file": "packages/chir/src/AttributeInfo.cj",
+      "symbols": [
+        "func Enable(",
+        "func Disable(",
+        "func Test(",
+        "func FromWords(",
+        "if (index < 64) { lo = lo | mask } else { hi = hi | mask }"
+      ]
+    },
+    {
+      "case": "dispatch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaMethodIndex.cj",
+      "symbols": [
+        "func Candidates(",
+        "struct ArenaMethodKey",
+        "list.add((id, raw))"
+      ]
+    },
+    {
+      "case": "dispatch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaTypeQueries.cj",
+      "symbols": [
+        "func ArenaOptSubstitute(",
+        "func ArenaGetExpectedFunc(",
+        "func ArenaMethodAccepts(",
+        "for (relaxed in [false, true])",
+        "if (let Some(mapped) <- bindings.get(id)) { return mapped }"
+      ]
+    },
+    {
+      "case": "dispatch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaVTable.cj",
+      "symbols": [
+        "func ArenaFuncSigIsMatched(",
+        "func VTableOverride(",
+        "slot.genericParams.len != candidate.genericParams.len",
+        "result.signature = slot.signature"
+      ]
+    },
+    {
+      "case": "dispatch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/NominalDeclTranslator.cj",
+      "symbols": [
+        "func AddMethodIfPresent(",
+        "driver.AddMethod(def, fn)"
+      ]
+    },
+    {
+      "case": "wire",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferBindingsValue.cj",
+      "symbols": [
+        "class PackageFormat_Value",
+        "return GetField(CHIRFB_VALUE_VT_TYPE, 0u32)",
+        "return GetField(CHIRFB_INT_LITERAL_VT_VAL, 0u64)",
+        "return GetField(CHIRFB_FLOAT_LITERAL_VT_VAL, 1.0f64)"
+      ]
+    },
+    {
+      "case": "wire",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferWriteBindingsValue.cj",
+      "symbols": [
+        "func CreateValue(",
+        "func CreateIntLiteral(",
+        "func CreateFloatLiteral(",
+        "builder.AddU32(1, `type`, defaultValue: 0u32)"
+      ]
+    },
+    {
+      "case": "wire",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferWriteBindingsCore.cj",
+      "symbols": [
+        "func CreateType(",
+        "func CreateFuncType(",
+        "func CreateRawArrayType("
+      ]
+    },
+    {
+      "case": "wire",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaWireModel.cj",
+      "symbols": [
+        "func IsEmpty(",
+        "func Clone(",
+        "copy.declarationParams[k] = v.clone()"
+      ]
+    },
+    {
+      "case": "wire",
+      "repo": "cjcj",
+      "file": "packages/chir/src/DebugLocation.cj",
+      "symbols": [
+        "func PackDebugIds(",
+        "func PathId(",
+        "func ScopeId(",
+        "if (path < 0x8000u32 && scope < 0x10000u32) { return (path << 16) | scope }"
+      ]
+    },
+    {
+      "case": "text_format",
+      "repo": "cjcj",
+      "file": "packages/chir/src/CHIRSerializationFormat.cj",
+      "symbols": [
+        "func CHIRWireEncodeField(",
+        "func CHIRWireDecodeField(",
+        "func CHIRWireJoinList(",
+        "func CHIRWireSplitList(",
+        "func CHIRKnownAttributes(",
+        "func CHIRAttributeFromIndex(",
+        "if (value.isEmpty()) {",
+        "return JoinStrings(encoded, CHIR_LIST_SEPARATOR)"
+      ]
+    },
+    {
+      "case": "text_format",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaAnnotations.cj",
+      "symbols": [
+        "func SkipKindIndex(",
+        "func GetArgValues(",
+        "let argStr = JoinStrings(argValues, \", \")"
+      ]
+    },
+    {
+      "case": "text_format",
+      "repo": "cjcj",
+      "file": "packages/chir/src/CHIRMangling.cj",
+      "symbols": [
+        "func ManglePrimitive(",
+        "func ReplaceManglePrefixWith(",
+        "func GenerateGenericBaseClassMangleName("
+      ]
+    },
+    {
+      "case": "text_format",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaPrinter.cj",
+      "symbols": [
+        "func Name(",
+        "func ValueName(",
+        "func FunctionName("
+      ]
+    },
+    {
+      "case": "text_format",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ToStringUtils.cj",
+      "symbols": [
+        "func IndentToString(",
+        "func StringJoin("
+      ]
+    },
+    {
+      "case": "bytecode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIR.cj",
+      "symbols": [
+        "func Push8Bytes(",
+        "func Get8Bytes(",
+        "return bytecode[index] | (bytecode[index + 1] << 32)"
+      ]
+    },
+    {
+      "case": "bytecode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRIntrinsic.cj",
+      "symbols": [
+        "func ToByteCodeKind(",
+        "func IsArrayGetUnchecked(",
+        "func ReferenceEquals("
+      ]
+    },
+    {
+      "case": "bytecode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/CHIR2BCHIR.cj",
+      "symbols": [
+        "class CHIR2BCHIR",
+        "let stringMemo = HashMap<String, Int64>()",
+        "let typeMemo = HashMap<ChirTypeId, Int64>()"
+      ]
+    },
+    {
+      "case": "bytecode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/CHIR2BCHIRAtomic.cj",
+      "symbols": [
+        "func BCHIRSwitchCaseValue(",
+        "value & ((1u64 << width) - 1u64)"
+      ]
+    },
+    {
+      "case": "bytecode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/Interpreter.cj",
+      "symbols": [
+        "public enum IResult",
+        "INotRun",
+        "IException(InterpreterValue)",
+        "ISuccess(InterpreterValue)"
+      ]
+    },
+    {
+      "case": "bytecode",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/InterpreterValueUtils.cj",
+      "symbols": [
+        "func Equals(",
+        "func IsTruthy("
+      ]
+    }
+  ]
+}

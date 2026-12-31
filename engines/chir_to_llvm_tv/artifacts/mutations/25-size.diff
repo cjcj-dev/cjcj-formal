@@ -1,0 +1,11 @@
+--- checked/final.ll
++++ size.mutant.ll
+@@ -368,7 +368,7 @@
+   br i1 %i2i.lower, label %lower.bound.ok, label %lower.bound.overflow, !dbg !77, !prof !78
+ 
+ lower.bound.ok:                                   ; preds = %bb0
+-  %i2i.upper = icmp sle i64 %x, 32767, !dbg !77
++  %i2i.upper = icmp sle i64 %x, 32766, !dbg !77
+   br i1 %i2i.upper, label %upper.bound.ok, label %upper.bound.overflow, !dbg !77, !prof !78
+ 
+ upper.bound.ok:                                   ; preds = %lower.bound.ok

@@ -156,6 +156,19 @@ BFS_SCRIPTS = [
     ("tla:spec_stdx_actors_syntax_log", ROOT / "tla/spec_stdx_actors_syntax_log/run_spec_stdx_actors_syntax_log.py"),
     ("tla:spec_stdlib_swisstable_string", ROOT / "tla/spec_stdlib_swisstable_string/run_spec_stdlib_swisstable_string.py"),
     ("tla:spec_chir_llvm_wasm_refinement", ROOT / "tla/spec_chir_llvm_wasm_refinement/run_spec_chir_llvm_wasm_refinement.py"),
+    ("tla:rt_remaining_100pct", ROOT / "tla/rt_remaining_100pct/run.py"),
+    ("tla:spec_ch13_to_ch17_conformance", ROOT / "tla/spec_ch13_to_ch17_conformance/run.py"),
+    ("tla:stdlib_io_regex_reflect_math", ROOT / "tla/stdlib_io_regex_reflect_math/run.py"),
+    ("tla:stdx_protocols_codecs_actors", ROOT / "tla/stdx_protocols_codecs_actors/run.py"),
+    ("tla:tools_cjpm_lint_fmt_cov_prof", ROOT / "tla/tools_cjpm_lint_fmt_cov_prof/run.py"),
+    ("tla:spec_ch01_to_ch12_deep_gaps", ROOT / "tla/spec_ch01_to_ch12_deep_gaps/run.py"),
+    ("tla:stdlib_remaining_100pct", ROOT / "tla/stdlib_remaining_100pct/run.py"),
+    ("tla:stdlib_final_100pct", ROOT / "tla/stdlib_final_100pct/run.py"),
+    ("tla:stdx_remaining_100pct", ROOT / "tla/stdx_remaining_100pct/run.py"),
+    ("tla:stdx_final_100pct", ROOT / "tla/stdx_final_100pct/run.py"),
+    ("tla:tools_final_100pct", ROOT / "tla/tools_final_100pct/run.py"),
+    ("tla:rt_top50_l0_symbols", ROOT / "tla/rt_top50_l0_symbols/run.py"),
+    ("tla:stdlib_stdx_tools_top_l0_symbols", ROOT / "tla/stdlib_stdx_tools_top_l0_symbols/run.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -200,6 +213,18 @@ SMT_SCRIPTS = [
     ("llvm_smt:compiler_sema_overload_inference", ROOT / "llvm_smt/compiler_sema_overload_inference/run_compiler_sema_overload_inference.py"),
     ("llvm_smt:compiler_chir_closure_eh_cfg", ROOT / "llvm_smt/compiler_chir_closure_eh_cfg/run_compiler_chir_closure_eh_cfg.py"),
     ("llvm_smt:rt_asm_mc_binary_lowering", ROOT / "llvm_smt/rt_asm_mc_binary_lowering/run_rt_asm_mc_binary_lowering.py"),
+    ("llvm_smt:chir_lowering_closure_vtable", ROOT / "llvm_smt/chir_lowering_closure_vtable/run.py"),
+    ("llvm_smt:codegen_abi_rtti_dwarf", ROOT / "llvm_smt/codegen_abi_rtti_dwarf/run.py"),
+    ("llvm_smt:frontend_parse_macro_driver", ROOT / "llvm_smt/frontend_parse_macro_driver/run.py"),
+    ("llvm_smt:llvm_passes_cj_pipeline", ROOT / "llvm_smt/llvm_passes_cj_pipeline/run.py"),
+    ("llvm_smt:sema_flow_patterns_generics", ROOT / "llvm_smt/sema_flow_patterns_generics/run.py"),
+    ("llvm_smt:chir_remaining_100pct", ROOT / "llvm_smt/chir_remaining_100pct/run.py"),
+    ("llvm_smt:cjcj_final_100pct", ROOT / "llvm_smt/cjcj_final_100pct/run.py"),
+    ("llvm_smt:codegen_driver_remaining_100pct", ROOT / "llvm_smt/codegen_driver_remaining_100pct/run.py"),
+    ("llvm_smt:llvm_cangjie_upstream_passes", ROOT / "llvm_smt/llvm_cangjie_upstream_passes/run.py"),
+    ("llvm_smt:sema_remaining_100pct", ROOT / "llvm_smt/sema_remaining_100pct/run.py"),
+    ("llvm_smt:chir_top_l0_symbols", ROOT / "llvm_smt/chir_top_l0_symbols/run.py"),
+    ("llvm_smt:sema_wasm_top_l0_symbols", ROOT / "llvm_smt/sema_wasm_top_l0_symbols/run.py"),
 ]
 
 SIBLING_PROBES = {
@@ -271,10 +296,10 @@ def script_supported_flags(script: Path) -> set[str]:
         return set()
 
 
-def run_step(name: str, cmd: list[str], cwd: Path | None = None) -> tuple[str, float]:
+def run_step(name: str, cmd: list[str], cwd: Path | None = None, env: dict[str, str] | None = None) -> tuple[str, float]:
     print(f"\n>>> [{name}] {' '.join(cmd)}", flush=True)
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=str(cwd) if cwd else None)
+    p = subprocess.run(cmd, cwd=str(cwd) if cwd else None, env=env)
     dt = time.time() - t0
     status = "PASS" if p.returncode == 0 else "FAIL"
     print(f"<<< [{name}] {status} (exit={p.returncode}, {dt:.2f}s)", flush=True)
@@ -374,9 +399,21 @@ def main() -> int:
 
     repos = resolve_repos(args)
     repo_args: list[str] = []
+    step_env = dict(os.environ)
+    step_env["FORMAL_ROOT"] = str(ROOT)
+    ENV_MAP = {
+        "rt": ("RUNTIME_ROOT", "RT_ROOT", "CJCJ_RUNTIME"),
+        "cjcj": ("CJCJ_ROOT", "CJCJ"),
+        "stdlib": ("STDLIB_ROOT",),
+        "stdx": ("STDX_ROOT",),
+        "tools": ("TOOLS_ROOT", "CJCJ_TOOLS_ROOT"),
+        "llvm": ("LLVM_ROOT", "CJ_LLVM_SRC"),
+    }
     for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
         if key in repos:
             repo_args.extend([f"--{key}", str(repos[key])])
+            for env_name in ENV_MAP[key]:
+                step_env[env_name] = str(repos[key])
 
     def forward_repo_flags(script: Path) -> list[str]:
         flags = script_supported_flags(script)
@@ -387,6 +424,8 @@ def main() -> int:
                     out.extend([f"--{key}", str(repos[key])])
                 elif key == "rt" and "--runtime" in flags:
                     out.extend(["--runtime", str(repos[key])])
+                elif key == "tools" and "--repo" in flags:
+                    out.extend(["--repo", str(repos[key])])
         return out
 
     start = time.time()
@@ -409,7 +448,7 @@ def main() -> int:
             if args.require_tlc and "--require-tlc" in flags:
                 cmd.append("--require-tlc")
             cmd.extend(forward_repo_flags(script))
-            st, dt = run_step(name, cmd)
+            st, dt = run_step(name, cmd, env=step_env)
             summary.append((name, st, dt))
 
     if args.suite in ("all", "tla", "tla-tlc"):
@@ -432,7 +471,7 @@ def main() -> int:
             if args.verbose and ("--verbose" in flags):
                 cmd.append("--verbose")
             cmd.extend(forward_repo_flags(cbmc_script))
-            st, dt = run_step(name, cmd)
+            st, dt = run_step(name, cmd, env=step_env)
             summary.append((name, st, dt))
 
     # ---- Suite 3: LLVM / SMT ----
@@ -451,7 +490,7 @@ def main() -> int:
             if args.verbose and ("--verbose" in flags):
                 cmd.append("--verbose")
             cmd.extend(forward_repo_flags(smt_script))
-            st, dt = run_step(name, cmd)
+            st, dt = run_step(name, cmd, env=step_env)
             summary.append((name, st, dt))
 
     # ---- Suite 4: Cross-Repo ABI Matrix, Source Anchors & Coverage Gate ----

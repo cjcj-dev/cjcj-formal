@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ lessU.mutant.ll
+@@ -794,7 +794,7 @@
+   br label %bb0
+ 
+ bb0:                                              ; preds = %allocas
+-  %LT = icmp ult i32 %x, %y, !dbg !300
++  %LT = icmp slt i32 %x, %y, !dbg !300
+   store i1 %LT, ptr %alloca, align 1
+   %0 = load i1, ptr %alloca, align 1, !dbg !300
+   ret i1 %0, !dbg !300

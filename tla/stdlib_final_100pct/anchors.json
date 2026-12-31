@@ -1,0 +1,2033 @@
+{
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "file": "stdlib/libs/std/ast/common.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "isValidPosition"
+      ],
+      "lines": {
+        "isValidPosition": 15
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isValidPosition\\b"
+      ],
+      "sha256": "e89b6b549928ef2186109e71b6428daf75d6df0d5ca879105e75e9f3dfc35232"
+    },
+    {
+      "file": "stdlib/libs/std/ast/decls.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "ClassDecl",
+        "traverseCommonChild"
+      ],
+      "lines": {
+        "ClassDecl": 240,
+        "traverseCommonChild": 230
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ClassDecl\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+traverseCommonChild\\b"
+      ],
+      "sha256": "e17a2e5513fb7fd1316bca6fcc8b57e2b7869451713467b843de2c4aafc1178a"
+    },
+    {
+      "file": "stdlib/libs/std/ast/diag_report.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "diagReport",
+        "DiagReportLevel"
+      ],
+      "lines": {
+        "diagReport": 27,
+        "DiagReportLevel": 14
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+diagReport\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DiagReportLevel\\b"
+      ],
+      "sha256": "2e6c21bf6a5a489a9b37460582867b70ad776eb55776bc1c6a74035974b9b963"
+    },
+    {
+      "file": "stdlib/libs/std/ast/exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "ASTException",
+        "ParseASTException"
+      ],
+      "lines": {
+        "ASTException": 11,
+        "ParseASTException": 23
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ASTException\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ParseASTException\\b"
+      ],
+      "sha256": "eba55cef971d4c19f0ca7c148563d6c8798481bd3dee6360c4c8f5187dd309cc"
+    },
+    {
+      "file": "stdlib/libs/std/ast/exprs.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "BinaryExpr"
+      ],
+      "lines": {
+        "BinaryExpr": 127
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+BinaryExpr\\b"
+      ],
+      "sha256": "f41cfbc80b9de58328f657f3805fb4820b77f07ed398ae80f2df2f32ebd5566c"
+    },
+    {
+      "file": "stdlib/libs/std/ast/ffi.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "parseFragment"
+      ],
+      "lines": {
+        "parseFragment": 117
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parseFragment\\b"
+      ],
+      "sha256": "640469f3ebba50f3fa40efb9af394f2eb3aa69953bc379fa5b25a5f5ebba9aed"
+    },
+    {
+      "file": "stdlib/libs/std/ast/modal.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "ModalInfo",
+        "createModalInfo"
+      ],
+      "lines": {
+        "ModalInfo": 64,
+        "createModalInfo": 162
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ModalInfo\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+createModalInfo\\b"
+      ],
+      "sha256": "c0b695fb3acb1bc7038de15c8ea874126f7e4f9f368e7e9592c554f2a0270207"
+    },
+    {
+      "file": "stdlib/libs/std/ast/nodes.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "Annotation",
+        "Node"
+      ],
+      "lines": {
+        "Annotation": 50,
+        "Node": 13
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Annotation\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Node\\b"
+      ],
+      "sha256": "a76cd7248ddee90d7bb6f90cac2cd50350590f46b8b3f11315274856c9c821b3"
+    },
+    {
+      "file": "stdlib/libs/std/ast/parse_decl.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "parseDeclFragmentImpl",
+        "generateDeclAST"
+      ],
+      "lines": {
+        "parseDeclFragmentImpl": 57,
+        "generateDeclAST": 111
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parseDeclFragmentImpl\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+generateDeclAST\\b"
+      ],
+      "sha256": "15f46c3e9e2d6562e2dcdd1bf6f07aa57cb6b75cce0b8276b9006019e12daa4f"
+    },
+    {
+      "file": "stdlib/libs/std/ast/parse_expr.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "parseExprFragment",
+        "generateExprAST"
+      ],
+      "lines": {
+        "parseExprFragment": 32,
+        "generateExprAST": 54
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parseExprFragment\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+generateExprAST\\b"
+      ],
+      "sha256": "e00750b9acb393faeb488f472d2e04d68c8f0dfb4ddcd2958232a2a5e15507f8"
+    },
+    {
+      "file": "stdlib/libs/std/ast/parse_node.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "generateNode",
+        "EXPR_LIST",
+        "DECL_LIST",
+        "PATTERN_LIST"
+      ],
+      "lines": {
+        "generateNode": 113,
+        "EXPR_LIST": 13,
+        "DECL_LIST": 59,
+        "PATTERN_LIST": 76
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+generateNode\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+EXPR_LIST\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DECL_LIST\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+PATTERN_LIST\\b"
+      ],
+      "sha256": "b3d5fffb8650f5c5c36fa6116a51710f837b138d24632f0260f42ab424ba39bf"
+    },
+    {
+      "file": "stdlib/libs/std/ast/parse_pattern.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "parsePatternFragment",
+        "generatePatternAST"
+      ],
+      "lines": {
+        "parsePatternFragment": 32,
+        "generatePatternAST": 54
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parsePatternFragment\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+generatePatternAST\\b"
+      ],
+      "sha256": "d56f95fcc3ff7015fd758d5e7615dea34594a956f3b6355199cb08472762463e"
+    },
+    {
+      "file": "stdlib/libs/std/ast/parse_type.cj",
+      "model": "parsers",
+      "contract": "Fragment offsets, unique parser routes, AST kind dispatch and multi-file diagnostic guards.",
+      "symbols": [
+        "parseTypeFragment",
+        "generateTypeAST"
+      ],
+      "lines": {
+        "parseTypeFragment": 32,
+        "generateTypeAST": 54
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parseTypeFragment\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+generateTypeAST\\b"
+      ],
+      "sha256": "c5ec7326bc7d4974746e6ff40e91370822923e6eca11d7e1d0e2f00c2b1c2baa"
+    },
+    {
+      "file": "stdlib/libs/std/ast/patterns.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "ConstPattern"
+      ],
+      "lines": {
+        "ConstPattern": 50
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ConstPattern\\b"
+      ],
+      "sha256": "4d3cc187d1a0057534e7e1bde87aeb24efe8df42801d508b0e456d287a9cfa45"
+    },
+    {
+      "file": "stdlib/libs/std/ast/position.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "Position",
+        "isEmpty",
+        "getSize"
+      ],
+      "lines": {
+        "Position": 11,
+        "isEmpty": 36,
+        "getSize": 71
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Position\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isEmpty\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getSize\\b"
+      ],
+      "sha256": "664e0400477ad7c17c0ef868fcbb919c19ae5f6b8e9e7a675e24963ac900158d"
+    },
+    {
+      "file": "stdlib/libs/std/ast/to_bytes.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "castUInt32ToBytes",
+        "castUInt16ToBytes",
+        "castStringToBytes"
+      ],
+      "lines": {
+        "castUInt32ToBytes": 16,
+        "castUInt16ToBytes": 31,
+        "castStringToBytes": 62
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+castUInt32ToBytes\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+castUInt16ToBytes\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+castStringToBytes\\b"
+      ],
+      "sha256": "d9ff8adbff6500e76f6f5c72645b1428b7484438f6eaf56676a62b6c80de0f8d"
+    },
+    {
+      "file": "stdlib/libs/std/ast/token.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "Token",
+        "addPosition",
+        "refreshPos",
+        "getSize"
+      ],
+      "lines": {
+        "Token": 11,
+        "addPosition": 90,
+        "refreshPos": 194,
+        "getSize": 177
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Token\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+addPosition\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+refreshPos\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getSize\\b"
+      ],
+      "sha256": "07db7758952b83d944c35d90cac650c038f4c883a1bc0832c24ed72a85dc2bf5"
+    },
+    {
+      "file": "stdlib/libs/std/ast/token_kind.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "PATTERNS",
+        "getTokenID",
+        "getTokenKind"
+      ],
+      "lines": {
+        "PATTERNS": 1078,
+        "getTokenID": 1251,
+        "getTokenKind": 1427
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+PATTERNS\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getTokenID\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getTokenKind\\b"
+      ],
+      "sha256": "9d0d9261c8107759da43561270c1f763411a61a14fe74aaa48eadf68f6b10b97"
+    },
+    {
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "TokensIterator",
+        "peek",
+        "next",
+        "toBytes"
+      ],
+      "lines": {
+        "TokensIterator": 14,
+        "peek": 28,
+        "next": 44,
+        "toBytes": 309
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+TokensIterator\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+peek\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+next\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+toBytes\\b"
+      ],
+      "sha256": "2d5da247421ae8423edd5b8163f35381062d53a01a14ebe2d2ac347b1628dd57"
+    },
+    {
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "model": "tokens",
+      "contract": "Token ID inverse, little endian serialization, position sentinel, signed literals and cursor bounds.",
+      "symbols": [
+        "ToTokens",
+        "toTokens"
+      ],
+      "lines": {
+        "ToTokens": 11,
+        "toTokens": 12
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ToTokens\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+toTokens\\b"
+      ],
+      "sha256": "f03f6017cdbd29b5c6e5bc3062f180ce8e6025e402c5c2729445774ec60c0b96"
+    },
+    {
+      "file": "stdlib/libs/std/ast/types.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "RefType",
+        "TypeNode"
+      ],
+      "lines": {
+        "RefType": 134,
+        "TypeNode": 13
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+RefType\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+TypeNode\\b"
+      ],
+      "sha256": "31124ce8c031134c3ce92f408c89e29a284f384a46a84a943ff1a0b626141bc6"
+    },
+    {
+      "file": "stdlib/libs/std/ast/visit.cj",
+      "model": "traversal",
+      "contract": "Parent dispatch precedes the stop check. Present modal leaves consume only their own stop requests.",
+      "symbols": [
+        "Visitor",
+        "needBreakTraverse",
+        "breakTraverse"
+      ],
+      "lines": {
+        "Visitor": 11,
+        "needBreakTraverse": 17,
+        "breakTraverse": 25
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Visitor\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+needBreakTraverse\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+breakTraverse\\b"
+      ],
+      "sha256": "ebfd34e2ae27c6b4738757569207cf4a340ee272b0218adaa72c8c801ec8fd53"
+    },
+    {
+      "file": "stdlib/libs/std/collection/concurrent_modification_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "ConcurrentModificationException"
+      ],
+      "lines": {
+        "ConcurrentModificationException": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ConcurrentModificationException\\b"
+      ],
+      "sha256": "21899135c7c7961f15ac20599f066e8279b06f42bf51a3bae6cb42636d509498"
+    },
+    {
+      "file": "stdlib/libs/std/collection/end_operation.cj",
+      "model": "pipelines",
+      "contract": "Iterator stride, shorter zip, stable filtering and flattening, quantifiers and delimiter placement.",
+      "symbols": [
+        "at",
+        "count",
+        "any",
+        "all",
+        "none"
+      ],
+      "lines": {
+        "at": 235,
+        "count": 76,
+        "any": 171,
+        "all": 152,
+        "none": 190
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+at\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+count\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+any\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+all\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+none\\b"
+      ],
+      "sha256": "26c2dc26a39c0d109671e5388dfaecd9a913aea93b9509eb730c16f4e259d0ee"
+    },
+    {
+      "file": "stdlib/libs/std/collection/list_interface.cj",
+      "model": "containers",
+      "contract": "Abstract sequence endpoints and FIFO/LIFO laws, set retention, map conditional updates.",
+      "symbols": [
+        "ReadOnlyList",
+        "get"
+      ],
+      "lines": {
+        "ReadOnlyList": 16,
+        "get": 19
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ReadOnlyList\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+get\\b"
+      ],
+      "sha256": "2dcd2d810338dbc9b90478a32ea6648844a4e4147473414274fe84f2941c8b1b"
+    },
+    {
+      "file": "stdlib/libs/std/collection/map_interface.cj",
+      "model": "containers",
+      "contract": "Abstract sequence endpoints and FIFO/LIFO laws, set retention, map conditional updates.",
+      "symbols": [
+        "Map",
+        "addIfAbsent",
+        "replace"
+      ],
+      "lines": {
+        "Map": 102,
+        "addIfAbsent": 183,
+        "replace": 209
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Map\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+addIfAbsent\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+replace\\b"
+      ],
+      "sha256": "a3bee42e5356cdbdc8db5f30f4c6b83a51a88ecda1532308e209fe3104c0c2ef"
+    },
+    {
+      "file": "stdlib/libs/std/collection/middle_operation.cj",
+      "model": "pipelines",
+      "contract": "Iterator stride, shorter zip, stable filtering and flattening, quantifiers and delimiter placement.",
+      "symbols": [
+        "FlattenIterator",
+        "step",
+        "zip"
+      ],
+      "lines": {
+        "FlattenIterator": 155,
+        "step": 140,
+        "zip": 91
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+FlattenIterator\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+step\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+zip\\b"
+      ],
+      "sha256": "820606260f8e60d82fa954a01b0060ebbc4fe4b285fb1d23d7db82220638d62b"
+    },
+    {
+      "file": "stdlib/libs/std/collection/queue.cj",
+      "model": "containers",
+      "contract": "Abstract sequence endpoints and FIFO/LIFO laws, set retention, map conditional updates.",
+      "symbols": [
+        "Queue",
+        "Deque",
+        "peek",
+        "removeFirst",
+        "removeLast"
+      ],
+      "lines": {
+        "Queue": 70,
+        "Deque": 21,
+        "peek": 83,
+        "removeFirst": 56,
+        "removeLast": 63
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Queue\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Deque\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+peek\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+removeFirst\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+removeLast\\b"
+      ],
+      "sha256": "3e41bdb61109166ff200bff95c0ff6759aad6574c54177ad1c3ceb153bf3fa9c"
+    },
+    {
+      "file": "stdlib/libs/std/collection/set_interface.cj",
+      "model": "containers",
+      "contract": "Abstract sequence endpoints and FIFO/LIFO laws, set retention, map conditional updates.",
+      "symbols": [
+        "ReadOnlySet",
+        "subsetOf",
+        "retain"
+      ],
+      "lines": {
+        "ReadOnlySet": 16,
+        "subsetOf": 19,
+        "retain": 90
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ReadOnlySet\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+subsetOf\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+retain\\b"
+      ],
+      "sha256": "1f7affaf2158d28714d1cab1cd445d5fd175da6ba8274cddc32bb7de8b5ef3f7"
+    },
+    {
+      "file": "stdlib/libs/std/collection/stack.cj",
+      "model": "containers",
+      "contract": "Abstract sequence endpoints and FIFO/LIFO laws, set retention, map conditional updates.",
+      "symbols": [
+        "Stack",
+        "peek",
+        "remove"
+      ],
+      "lines": {
+        "Stack": 20,
+        "peek": 26,
+        "remove": 32
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Stack\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+peek\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+remove\\b"
+      ],
+      "sha256": "144ae28364cb7fd5e1bd28741022b3a78a83e0a14aab84f48d91e4902f9004b0"
+    },
+    {
+      "file": "stdlib/libs/std/collection/transform_operation.cj",
+      "model": "pipelines",
+      "contract": "Iterator stride, shorter zip, stable filtering and flattening, quantifiers and delimiter placement.",
+      "symbols": [
+        "collectString"
+      ],
+      "lines": {
+        "collectString": 23
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+collectString\\b"
+      ],
+      "sha256": "dd537cac334bd836beaf732f0a42474844aee75a68167ccd679a5693f564a518"
+    },
+    {
+      "file": "stdlib/libs/std/core/annotation.cj",
+      "model": "declarations",
+      "contract": "Package roots, distinct annotation targets, marker visibility and alias widths.",
+      "symbols": [
+        "AnnotationKind"
+      ],
+      "lines": {
+        "AnnotationKind": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+AnnotationKind\\b"
+      ],
+      "sha256": "3065802b333bccde8de65fc92354c48407a67fcd4302ad4b87c9f6c5751198ef"
+    },
+    {
+      "file": "stdlib/libs/std/core/c_type.cj",
+      "model": "declarations",
+      "contract": "Package roots, distinct annotation targets, marker visibility and alias widths.",
+      "symbols": [
+        "CType"
+      ],
+      "lines": {
+        "CType": 14
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+CType\\b"
+      ],
+      "sha256": "702b33d71b1cf24b7b4f47b9d40fe69a6abdf1614905d54116670ed4fa0cc2a9"
+    },
+    {
+      "file": "stdlib/libs/std/core/collection.cj",
+      "model": "containers",
+      "contract": "Abstract sequence endpoints and FIFO/LIFO laws, set retention, map conditional updates.",
+      "symbols": [
+        "Collection",
+        "toArray"
+      ],
+      "lines": {
+        "Collection": 18,
+        "toArray": 25
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Collection\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+toArray\\b"
+      ],
+      "sha256": "2de2046dde4b019ad2033c23ab93853553ee5c013028309d15f076f5bcb119f1"
+    },
+    {
+      "file": "stdlib/libs/std/core/error.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "Error",
+        "toString",
+        "resetFailureMessageV1"
+      ],
+      "lines": {
+        "Error": 11,
+        "toString": 45,
+        "resetFailureMessageV1": 41
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Error\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+toString\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+resetFailureMessageV1\\b"
+      ],
+      "sha256": "003b86f54b43ae69e9a8ae25f112101533df1e7d47de6f96ba53467895ac8b6b"
+    },
+    {
+      "file": "stdlib/libs/std/core/exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "Exception",
+        "getStackTraceImpl",
+        "resetFailureMessageV1"
+      ],
+      "lines": {
+        "Exception": 56,
+        "getStackTraceImpl": 27,
+        "resetFailureMessageV1": 104
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Exception\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getStackTraceImpl\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+resetFailureMessageV1\\b"
+      ],
+      "sha256": "9702a867f59e1229b133c2076c7b3e4107faaf4f00bece7214101ee32b80dc6a"
+    },
+    {
+      "file": "stdlib/libs/std/core/exclusive_scope.cj",
+      "model": "dispatch",
+      "contract": "Thread state decoding, handler outcomes, implicit errors and reset callback status precedence.",
+      "symbols": [
+        "exclusiveScope",
+        "ExclusiveScopeException"
+      ],
+      "lines": {
+        "exclusiveScope": 23,
+        "ExclusiveScopeException": 63
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+exclusiveScope\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ExclusiveScopeException\\b"
+      ],
+      "sha256": "a1bacc39b0776e239769fbd839aab079751465cae2c3cac517dcde3e11b53269"
+    },
+    {
+      "file": "stdlib/libs/std/core/extern_runtime.cj",
+      "model": "references",
+      "contract": "Composition order, identity, payload store/load and single-threaded handle initialization.",
+      "symbols": [
+        "Extern",
+        "getPayload",
+        "setExtern",
+        "getExtern"
+      ],
+      "lines": {
+        "Extern": 29,
+        "getPayload": 42,
+        "setExtern": 19,
+        "getExtern": 14
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Extern\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getPayload\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+setExtern\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getExtern\\b"
+      ],
+      "sha256": "53f92c47885700356d8bee15a5a57ad1d7dafd02a602888170a4092681eb7890"
+    },
+    {
+      "file": "stdlib/libs/std/core/flow.cj",
+      "model": "references",
+      "contract": "Composition order, identity, payload store/load and single-threaded handle initialization.",
+      "symbols": [
+        "composition"
+      ],
+      "lines": {
+        "composition": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+composition\\b"
+      ],
+      "sha256": "49b5a8db4aa339453c2ce3a11fc0bea5d09940e20c99c433215405523d28485a"
+    },
+    {
+      "file": "stdlib/libs/std/core/illegal_memory_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "IllegalMemoryException"
+      ],
+      "lines": {
+        "IllegalMemoryException": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+IllegalMemoryException\\b"
+      ],
+      "sha256": "b51014114ea82291c61be439aa9d60fd8979161d57e04d27dec1eac2e28e23b8"
+    },
+    {
+      "file": "stdlib/libs/std/core/incompatible_package_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "IncompatiblePackageException"
+      ],
+      "lines": {
+        "IncompatiblePackageException": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+IncompatiblePackageException\\b"
+      ],
+      "sha256": "0ec2fc4c879cd5365a287bc90e2cb38179a3a8f23999a52b63c3d5d7354389b5"
+    },
+    {
+      "file": "stdlib/libs/std/core/iterator.cj",
+      "model": "pipelines",
+      "contract": "Iterator stride, shorter zip, stable filtering and flattening, quantifiers and delimiter placement.",
+      "symbols": [
+        "StepIterator",
+        "ZipIterator"
+      ],
+      "lines": {
+        "StepIterator": 139,
+        "ZipIterator": 344
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+StepIterator\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ZipIterator\\b"
+      ],
+      "sha256": "c664c7e27c0b3a2165540ed3b8de3e304c7f2134af02f9fd7a10639735261c19"
+    },
+    {
+      "file": "stdlib/libs/std/core/libc.cj",
+      "model": "buffers",
+      "contract": "Copy checks, CString chunk conservation and base-100 formatting bounds.",
+      "symbols": [
+        "LibC",
+        "mallocCString"
+      ],
+      "lines": {
+        "LibC": 37,
+        "mallocCString": 54
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+LibC\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+mallocCString\\b"
+      ],
+      "sha256": "7b448342483f5e55cf19dc1c43d8ad7d4671bb163a7d924169f4eb12948080bf"
+    },
+    {
+      "file": "stdlib/libs/std/core/local_region_out_of_memory_error.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "LocalRegionOutOfMemoryError"
+      ],
+      "lines": {
+        "LocalRegionOutOfMemoryError": 12
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+LocalRegionOutOfMemoryError\\b"
+      ],
+      "sha256": "badd107f3ef54375acb6f231f79647e91deee0eeb99cd3ce07e2ab3df02cb10b"
+    },
+    {
+      "file": "stdlib/libs/std/core/macro_reset_failure.cj",
+      "model": "dispatch",
+      "contract": "Thread state decoding, handler outcomes, implicit errors and reset callback status precedence.",
+      "symbols": [
+        "reportResetFailureV1"
+      ],
+      "lines": {
+        "reportResetFailureV1": 19
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+reportResetFailureV1\\b"
+      ],
+      "sha256": "785f8340d5aeb9c40105af97b428de73683513c977e8fb6157ee275bba3360d7"
+    },
+    {
+      "file": "stdlib/libs/std/core/native.cj",
+      "model": "buffers",
+      "contract": "Copy checks, CString chunk conservation and base-100 formatting bounds.",
+      "symbols": [
+        "memcpy_s"
+      ],
+      "lines": {
+        "memcpy_s": 26
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+memcpy_s\\b"
+      ],
+      "sha256": "c4a347318d9b96767eb296d658a3cead6b1d84dd3e7657e78ff01abf20b11983"
+    },
+    {
+      "file": "stdlib/libs/std/core/negative_array_size_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "NegativeArraySizeException"
+      ],
+      "lines": {
+        "NegativeArraySizeException": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+NegativeArraySizeException\\b"
+      ],
+      "sha256": "71db8f3c477ed49a71884b58e002660cf79d30f93d23a9975bab2ec3ca3cf0be"
+    },
+    {
+      "file": "stdlib/libs/std/core/object.cj",
+      "model": "references",
+      "contract": "Composition order, identity, payload store/load and single-threaded handle initialization.",
+      "symbols": [
+        "refEq",
+        "intrinsicRefEq"
+      ],
+      "lines": {
+        "refEq": 30,
+        "intrinsicRefEq": 56
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+refEq\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+intrinsicRefEq\\b"
+      ],
+      "sha256": "0c924a42b2279d5b1a998b451a645db08022f4d75a65c382cfeac168205b1e33"
+    },
+    {
+      "file": "stdlib/libs/std/core/out_of_memory_error.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "OutOfMemoryError"
+      ],
+      "lines": {
+        "OutOfMemoryError": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+OutOfMemoryError\\b"
+      ],
+      "sha256": "e30d7dc329c757c49f75a76cfd8c25aca303b9f5dddf8b4dbb844e45e4626a2b"
+    },
+    {
+      "file": "stdlib/libs/std/core/print.cj",
+      "model": "buffers",
+      "contract": "Copy checks, CString chunk conservation and base-100 formatting bounds.",
+      "symbols": [
+        "writeStackDigits64"
+      ],
+      "lines": {
+        "writeStackDigits64": 160
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+writeStackDigits64\\b"
+      ],
+      "sha256": "393db06698e1fb9f72343983596e4eba699f7fc92497714b6eac3fdaaee77ba5"
+    },
+    {
+      "file": "stdlib/libs/std/core/runtime_call_throw_exception.cj",
+      "model": "dispatch",
+      "contract": "Thread state decoding, handler outcomes, implicit errors and reset callback status precedence.",
+      "symbols": [
+        "throwImplicitException"
+      ],
+      "lines": {
+        "throwImplicitException": 18
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+throwImplicitException\\b"
+      ],
+      "sha256": "750f847af0f6ca0caf7476a76ea759c4e0a11bad37d21ebfe2f0d1a20dc79a79"
+    },
+    {
+      "file": "stdlib/libs/std/core/spawn_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "SpawnException"
+      ],
+      "lines": {
+        "SpawnException": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+SpawnException\\b"
+      ],
+      "sha256": "d756f6fff2e3cf16cec22accb6ddafb5585eac8cb341e70daaeb85b15971e988"
+    },
+    {
+      "file": "stdlib/libs/std/core/stack_overflow_error.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "StackOverflowError",
+        "getIsFolded",
+        "printStackTrace"
+      ],
+      "lines": {
+        "StackOverflowError": 11,
+        "getIsFolded": 17,
+        "printStackTrace": 36
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+StackOverflowError\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getIsFolded\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+printStackTrace\\b"
+      ],
+      "sha256": "2eaeaa44ac08ab3e0c99de3581b3615ea7c1a3e6f2f9363908c581242e3e2e3c"
+    },
+    {
+      "file": "stdlib/libs/std/core/stack_trace_element.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "StackTraceElement",
+        "equals",
+        "decodeRawStackTrace"
+      ],
+      "lines": {
+        "StackTraceElement": 11,
+        "equals": 39,
+        "decodeRawStackTrace": 60
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+StackTraceElement\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+equals\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+decodeRawStackTrace\\b"
+      ],
+      "sha256": "63360260574dc860d86098005b989363db2421e58502a363d3bf828ce6fa4c5d"
+    },
+    {
+      "file": "stdlib/libs/std/core/thread.cj",
+      "model": "dispatch",
+      "contract": "Thread state decoding, handler outcomes, implicit errors and reset callback status precedence.",
+      "symbols": [
+        "ThreadState",
+        "parse"
+      ],
+      "lines": {
+        "ThreadState": 45,
+        "parse": 68
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ThreadState\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parse\\b"
+      ],
+      "sha256": "bfba77b9c8ef8ecbd7acf6eaddac38e65cdb89c46ef56aed1156de16cc80a6b7"
+    },
+    {
+      "file": "stdlib/libs/std/core/thread_common.cj",
+      "model": "dispatch",
+      "contract": "Thread state decoding, handler outcomes, implicit errors and reset callback status precedence.",
+      "symbols": [
+        "handleError",
+        "handleException"
+      ],
+      "lines": {
+        "handleError": 36,
+        "handleException": 14
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+handleError\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+handleException\\b"
+      ],
+      "sha256": "0bc8d8a01d2ee59f5a9cc4fbfffff4619f54384fae9af9e2a90a99e36535a43e"
+    },
+    {
+      "file": "stdlib/libs/std/core/type_alias.cj",
+      "model": "declarations",
+      "contract": "Package roots, distinct annotation targets, marker visibility and alias widths.",
+      "symbols": [
+        "Byte",
+        "Int",
+        "UInt"
+      ],
+      "lines": {
+        "Byte": 11,
+        "Int": 13,
+        "UInt": 15
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Byte\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Int\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+UInt\\b"
+      ],
+      "sha256": "7087f509758831aeab5598b9e7c928dd57af1042d8aad890a362c9bda59907fd"
+    },
+    {
+      "file": "stdlib/libs/std/core/unimplemented_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "UnimplementedException"
+      ],
+      "lines": {
+        "UnimplementedException": 17
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+UnimplementedException\\b"
+      ],
+      "sha256": "fbb65357e570e52677fcf5933bd1b9e2eda5ea75ba21f9c42eeed84998590b43"
+    },
+    {
+      "file": "stdlib/libs/std/core/unsupported_exception.cj",
+      "model": "failures",
+      "contract": "Dynamic exception names, detail propagation, frame triples, filtering and fold markers.",
+      "symbols": [
+        "UnsupportedException"
+      ],
+      "lines": {
+        "UnsupportedException": 11
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+UnsupportedException\\b"
+      ],
+      "sha256": "0f2548742c4d244adaa9a630161400803cd59b7848c8c30997b313cf6d3f4016"
+    },
+    {
+      "file": "stdlib/libs/std/crypto/cipher/cipher.cj",
+      "model": "wrappers",
+      "contract": "Opaque algorithm calls only. Buffer sizes, stream chunk accounting and reset order.",
+      "symbols": [
+        "BlockCipher",
+        "encrypt",
+        "decrypt"
+      ],
+      "lines": {
+        "BlockCipher": 11,
+        "encrypt": 16,
+        "decrypt": 22
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+BlockCipher\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+encrypt\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+decrypt\\b"
+      ],
+      "sha256": "73664284cc4423a202f15b8082add1662c162d235ea9075fd7859cc3924c138e"
+    },
+    {
+      "file": "stdlib/libs/std/crypto/crypto.cj",
+      "model": "declarations",
+      "contract": "Package roots, distinct annotation targets, marker visibility and alias widths.",
+      "symbols": [
+        "std.crypto"
+      ],
+      "lines": {
+        "std.crypto": 9
+      },
+      "patterns": [
+        "\\bpackage\\s+std\\.crypto\\b"
+      ],
+      "sha256": "8be91a7745cdcf583caa28747041459b3c444d81300780a68e8e2ac3e645d8b8"
+    },
+    {
+      "file": "stdlib/libs/std/crypto/digest/cryptolib.cj",
+      "model": "wrappers",
+      "contract": "Opaque algorithm calls only. Buffer sizes, stream chunk accounting and reset order.",
+      "symbols": [
+        "Digest",
+        "finish",
+        "digest"
+      ],
+      "lines": {
+        "Digest": 18,
+        "finish": 27,
+        "digest": 47
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Digest\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+finish\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+digest\\b"
+      ],
+      "sha256": "bdd8a0ca8ee499d710fdd24df32995d871a9a6415a99844d75edb224d9f32060"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/Derive.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "Derive",
+        "reportNonDeclInput"
+      ],
+      "lines": {
+        "Derive": 19,
+        "reportNonDeclInput": 44
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Derive\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+reportNonDeclInput\\b"
+      ],
+      "sha256": "9748c2d46cf6ce4c00f7cff35eda5f370a61cb3f8c0511125d3bd817da8b1b6e"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/DeriveExclude.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "DeriveExclude",
+        "DeriveExcludeData",
+        "Key"
+      ],
+      "lines": {
+        "DeriveExclude": 13,
+        "DeriveExcludeData": 37,
+        "Key": 42
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveExclude\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveExcludeData\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Key\\b"
+      ],
+      "sha256": "eff568ba980a4570609bfe6b99e13e00c3fd42eaf63699450fb4f8548a060949"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/DeriveInclude.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "DeriveInclude",
+        "DeriveIncludeData",
+        "Key"
+      ],
+      "lines": {
+        "DeriveInclude": 13,
+        "DeriveIncludeData": 37,
+        "Key": 42
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveInclude\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveIncludeData\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Key\\b"
+      ],
+      "sha256": "4c9293761fad9ed2df7a51595123f3975747b6fc30f3b708557aa385f51dd46f"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/DeriveOrder.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "DeriveOrder",
+        "parseNames",
+        "canSkip"
+      ],
+      "lines": {
+        "DeriveOrder": 14,
+        "parseNames": 33,
+        "canSkip": 57
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveOrder\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parseNames\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+canSkip\\b"
+      ],
+      "sha256": "cf680936afe7ab38305082707ab56b71554ee954689a84cdcf6bf82b09cf58b0"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/api.cj",
+      "model": "names",
+      "contract": "Identifier value equality, component validation, first matching settings and explicit bound overrides.",
+      "symbols": [
+        "DerivingTarget",
+        "interfaceNames",
+        "findIntefaceSettings"
+      ],
+      "lines": {
+        "DerivingTarget": 57,
+        "interfaceNames": 25,
+        "findIntefaceSettings": 73
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DerivingTarget\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+interfaceNames\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+findIntefaceSettings\\b"
+      ],
+      "sha256": "136fd096a3061c1bb9bce05eb0b6c9da5cda690872e4c7a5f0725605afdf569d"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/constraints.cj",
+      "model": "names",
+      "contract": "Identifier value equality, component validation, first matching settings and explicit bound overrides.",
+      "symbols": [
+        "genericConstraints",
+        "defaultGenericConstrtaints"
+      ],
+      "lines": {
+        "genericConstraints": 69,
+        "defaultGenericConstrtaints": 98
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+genericConstraints\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+defaultGenericConstrtaints\\b"
+      ],
+      "sha256": "b960bf50e7557fefa4c271ffbc70339c6317b28dab866d2334d8e9f9edd0214f"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/declTypesImpl.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "isNonFinal",
+        "isFinal",
+        "isSealedClass",
+        "isAbstractClass"
+      ],
+      "lines": {
+        "isNonFinal": 14,
+        "isFinal": 26,
+        "isSealedClass": 30,
+        "isAbstractClass": 38
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isNonFinal\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isFinal\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isSealedClass\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isAbstractClass\\b"
+      ],
+      "sha256": "41d79b6a24c33e7884085acf9e58dda2f3dec469bf858aba61edac292fdb488c"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/deriving.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "Deriving",
+        "supportedInterfaces",
+        "queryInterfaceInfo"
+      ],
+      "lines": {
+        "Deriving": 12,
+        "supportedInterfaces": 16,
+        "queryInterfaceInfo": 21
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Deriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+supportedInterfaces\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+queryInterfaceInfo\\b"
+      ],
+      "sha256": "39dedf010a506bd3b1a251bee4d5043a2c0b9f821e31a4c4f632aab0e7b5c566"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/diagnostics.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "Logger",
+        "CollectingLogger",
+        "log",
+        "clear"
+      ],
+      "lines": {
+        "Logger": 13,
+        "CollectingLogger": 33,
+        "log": 30,
+        "clear": 45
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Logger\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+CollectingLogger\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+log\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+clear\\b"
+      ],
+      "sha256": "2a0c5bf2c5a0094cf4c0fa38c3c2f821fa7b2994527a754937c46ff0a0892f8c"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/generics.cj",
+      "model": "names",
+      "contract": "Identifier value equality, component validation, first matching settings and explicit bound overrides.",
+      "symbols": [
+        "GenericDecl",
+        "hasUpperBounds"
+      ],
+      "lines": {
+        "GenericDecl": 39,
+        "hasUpperBounds": 19
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+GenericDecl\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+hasUpperBounds\\b"
+      ],
+      "sha256": "bb1b040074da6e68d7e3f352cbda2affe9245eb84e311c76d07d478140b52efe"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/identifier.cj",
+      "model": "names",
+      "contract": "Identifier value equality, component validation, first matching settings and explicit bound overrides.",
+      "symbols": [
+        "Identifier",
+        "value",
+        "hashCode"
+      ],
+      "lines": {
+        "Identifier": 12,
+        "value": 26,
+        "hashCode": 42
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Identifier\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+value\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+hashCode\\b"
+      ],
+      "sha256": "3ebb1d5e4391a5c1930a64b595ff11bfdb0217d15fcd25ed4d013550f139bf6a"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/libast_ext.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "hasModifier",
+        "isStatic"
+      ],
+      "lines": {
+        "hasModifier": 23,
+        "isStatic": 31
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+hasModifier\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isStatic\\b"
+      ],
+      "sha256": "395b94180d327aedeb29b58399211afa0e00abb1b4ca9120058acde02b784815"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/qname.cj",
+      "model": "names",
+      "contract": "Identifier value equality, component validation, first matching settings and explicit bound overrides.",
+      "symbols": [
+        "QualifiedName",
+        "simpleName",
+        "validate"
+      ],
+      "lines": {
+        "QualifiedName": 18,
+        "simpleName": 69,
+        "validate": 131
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+QualifiedName\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+simpleName\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+validate\\b"
+      ],
+      "sha256": "be0757c6e45f70777b2e6451c69e1f90511f95a02873e94a3a9ff32b28a05293"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/registry.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "Registration",
+        "registerDeriving",
+        "findDerivings",
+        "interfacesBySimpleName"
+      ],
+      "lines": {
+        "Registration": 72,
+        "registerDeriving": 17,
+        "findDerivings": 44,
+        "interfacesBySimpleName": 65
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Registration\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+registerDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+findDerivings\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+interfacesBySimpleName\\b"
+      ],
+      "sha256": "3132142b853471d72100afe099b57a9b629654f2a1e95d064642176f5fd95951"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/api/typeQuery.cj",
+      "model": "names",
+      "contract": "Identifier value equality, component validation, first matching settings and explicit bound overrides.",
+      "symbols": [
+        "GenericsInjector",
+        "noGenerics",
+        "singleRecursive"
+      ],
+      "lines": {
+        "GenericsInjector": 12,
+        "noGenerics": 35,
+        "singleRecursive": 36
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+GenericsInjector\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+noGenerics\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+singleRecursive\\b"
+      ],
+      "sha256": "279a21ddb3e412c91a31ba01ffd1924ecf7da0c01a766f06493418bd299f5543"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/arbitrary.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "ArbitraryDeriving",
+        "pickGenerator"
+      ],
+      "lines": {
+        "ArbitraryDeriving": 16,
+        "pickGenerator": 191
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ArbitraryDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+pickGenerator\\b"
+      ],
+      "sha256": "3ffc64c5f92aecb74389fbc9fca62e8d7230c2b86c4503ecacbab56f6b4b4d89"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/comparable.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "ComparableDeriving",
+        "compareFuncBody"
+      ],
+      "lines": {
+        "ComparableDeriving": 14,
+        "compareFuncBody": 94
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ComparableDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+compareFuncBody\\b"
+      ],
+      "sha256": "21d806fa4a5337fa5cf2ce20443c7feb593afd63e8e11af9b4b32ec770f96d1a"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/equatable.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "EquatableDeriving",
+        "enumCasesCompare"
+      ],
+      "lines": {
+        "EquatableDeriving": 14,
+        "enumCasesCompare": 101
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+EquatableDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+enumCasesCompare\\b"
+      ],
+      "sha256": "be6aa2ef7d90f0da75ffaa96b51c9cf8ded50512d5d15ab96f39d3edb37a393c"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/hashable.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "HashableDeriving",
+        "casesMatch"
+      ],
+      "lines": {
+        "HashableDeriving": 14,
+        "casesMatch": 51
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+HashableDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+casesMatch\\b"
+      ],
+      "sha256": "097c7caa9280882578d82188e674920efe9802ac57131ca4488d16ea87fe55e5"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/shrink.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "ShrinkDeriving",
+        "constructorShrink"
+      ],
+      "lines": {
+        "ShrinkDeriving": 14,
+        "constructorShrink": 128
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ShrinkDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+constructorShrink\\b"
+      ],
+      "sha256": "7af717cfec2f3b8755f9eb1d2090e17b1a3d3233ffdd69bb12786bacb10c3c42"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/tostring.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "ToStringDeriving",
+        "joinAppends"
+      ],
+      "lines": {
+        "ToStringDeriving": 15,
+        "joinAppends": 145
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ToStringDeriving\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+joinAppends\\b"
+      ],
+      "sha256": "787f29fe9f2a3f4670633bb32b177780bede0774b837df5f24525d46fa1fe239"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/builtins/utils.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "destructEnumCase",
+        "isEnumHasEllipsis"
+      ],
+      "lines": {
+        "destructEnumCase": 14,
+        "isEnumHasEllipsis": 39
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+destructEnumCase\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isEnumHasEllipsis\\b"
+      ],
+      "sha256": "2d185575c43dbe62e59896a305b5382ca37751d0a8381aadb93ef60a2ffce32f"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/classLikeSettings.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "applyFieldsOrder",
+        "filterFields"
+      ],
+      "lines": {
+        "applyFieldsOrder": 61,
+        "filterFields": 87
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+applyFieldsOrder\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+filterFields\\b"
+      ],
+      "sha256": "15788e9f6311e413bd2162cab2ff7bad4fdbd5d5fba690829eabf5b871887e89"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/derive.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "collectInterfaceNames",
+        "runDerivings"
+      ],
+      "lines": {
+        "collectInterfaceNames": 93,
+        "runDerivings": 62
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+collectInterfaceNames\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+runDerivings\\b"
+      ],
+      "sha256": "cfb5593a31566ce5af21e0c76eaad089ce5115e3d7863db0d2db855f69a75ca3"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/diagnostics.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "diagnoseOrdering",
+        "findDuplicates"
+      ],
+      "lines": {
+        "diagnoseOrdering": 155,
+        "findDuplicates": 247
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+diagnoseOrdering\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+findDuplicates\\b"
+      ],
+      "sha256": "39b433f89366eb10d809e991639680697859537107490fd95e0c36597c857aa2"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/enumSettings.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "settingsForEnum"
+      ],
+      "lines": {
+        "settingsForEnum": 14
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+settingsForEnum\\b"
+      ],
+      "sha256": "99b3c0a9d3f2cda879296e1788be41cd8984a2f0d5751e885699e4a47bd86608"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/extract.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "allFields",
+        "unwrapParams",
+        "argsToField"
+      ],
+      "lines": {
+        "allFields": 43,
+        "unwrapParams": 78,
+        "argsToField": 112
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+allFields\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+unwrapParams\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+argsToField\\b"
+      ],
+      "sha256": "fcd8cf29d36c98519c102fbff4fae582637f1f5ca835a40b87ac19b8266c8d35"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/filter.cj",
+      "model": "selection",
+      "contract": "Modifier gates, member extraction, user ordering, missing-name fallback and duplicate diagnostics.",
+      "symbols": [
+        "settingsFor"
+      ],
+      "lines": {
+        "settingsFor": 32
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+settingsFor\\b"
+      ],
+      "sha256": "9f939cccbc5481159336f58e2cf745ca14797f76349b36226f5ecebba044eedd"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/interfaceResolve.cj",
+      "model": "derivations",
+      "contract": "Builtin registration and dependency closure, ordinal and field consistency, generated argument selection.",
+      "symbols": [
+        "resolveInterface",
+        "replaceSimpleName"
+      ],
+      "lines": {
+        "resolveInterface": 15,
+        "replaceSimpleName": 31
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+resolveInterface\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+replaceSimpleName\\b"
+      ],
+      "sha256": "b0aacf1b3882c4dde3833a84339d2f19e3db9fa5661617403eb48539b1269f2a"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/parseDerive.cj",
+      "model": "cursors",
+      "contract": "Pushback, mark and rewind bounds, option depth and split angle token positions.",
+      "symbols": [
+        "DeriveInputParser",
+        "repalceWrongTokens",
+        "createPrefixOptionType"
+      ],
+      "lines": {
+        "DeriveInputParser": 112,
+        "repalceWrongTokens": 480,
+        "createPrefixOptionType": 346
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveInputParser\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+repalceWrongTokens\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+createPrefixOptionType\\b"
+      ],
+      "sha256": "23088c9c3852e70e2f09a7ab6906ff8dc1d46fab8a7229dff54f1b305444e582"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/parse_utils.cj",
+      "model": "cursors",
+      "contract": "Pushback, mark and rewind bounds, option depth and split angle token positions.",
+      "symbols": [
+        "PushbackTokensIterator",
+        "mark",
+        "rewindTo"
+      ],
+      "lines": {
+        "PushbackTokensIterator": 12,
+        "mark": 56,
+        "rewindTo": 60
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+PushbackTokensIterator\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+mark\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+rewindTo\\b"
+      ],
+      "sha256": "9bb40c045117365b257fdede3de73a9c7514fc46b18d7c53eb28092e49b77807"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/impl/utils.cj",
+      "model": "pipelines",
+      "contract": "Iterator stride, shorter zip, stable filtering and flattening, quantifiers and delimiter placement.",
+      "symbols": [
+        "MapNotNoneIterator",
+        "mapNotNone"
+      ],
+      "lines": {
+        "MapNotNoneIterator": 53,
+        "mapNotNone": 38
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+MapNotNoneIterator\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+mapNotNone\\b"
+      ],
+      "sha256": "9ab6da64615d2c38db89375ac9ff561b9cb998f13ab5f7d4c86b5816fe0bc957"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/plug.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "DeriveExcludeName"
+      ],
+      "lines": {
+        "DeriveExcludeName": 13
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DeriveExcludeName\\b"
+      ],
+      "sha256": "37078a65588e25e6e25778668e966456c0addd5efb67babdc6ce1ee4803a0f6f"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/resolve/blocks.cj",
+      "model": "resolver",
+      "contract": "First local binding wins, invalid locals shadow parents, tuple arity gates and literal type suffixes.",
+      "symbols": [
+        "flow",
+        "blockType"
+      ],
+      "lines": {
+        "flow": 63,
+        "blockType": 35
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+flow\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+blockType\\b"
+      ],
+      "sha256": "881039fe615db152976bc9d9c286c842ed0bee2514d380d76ae93e0bc82e03c6"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/resolve/exprs.cj",
+      "model": "resolver",
+      "contract": "First local binding wins, invalid locals shadow parents, tuple arity gates and literal type suffixes.",
+      "symbols": [
+        "integerLiteralType",
+        "floatLiteralType"
+      ],
+      "lines": {
+        "integerLiteralType": 112,
+        "floatLiteralType": 140
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+integerLiteralType\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+floatLiteralType\\b"
+      ],
+      "sha256": "2a7b0268a5b6f9b517bf98b08f5868f4a4a84f1e8dadd6539c5ca346c6ac1dab"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/resolve/patterns.cj",
+      "model": "resolver",
+      "contract": "First local binding wins, invalid locals shadow parents, tuple arity gates and literal type suffixes.",
+      "symbols": [
+        "patternExpr",
+        "optionType"
+      ],
+      "lines": {
+        "patternExpr": 13,
+        "optionType": 73
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+patternExpr\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+optionType\\b"
+      ],
+      "sha256": "b1f5e627cd83eee947373eb2f44db7ba824475da1693bd3bb04be32cb5d65b5e"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/resolve/scope.cj",
+      "model": "resolver",
+      "contract": "First local binding wins, invalid locals shadow parents, tuple arity gates and literal type suffixes.",
+      "symbols": [
+        "Scope",
+        "append",
+        "lookup"
+      ],
+      "lines": {
+        "Scope": 53,
+        "append": 87,
+        "lookup": 68
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Scope\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+append\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+lookup\\b"
+      ],
+      "sha256": "d5467f7f2cc2a3279ebda73d3ef8feee9fb855f69b53a75a545dc1359f33dc42"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/resolve/types.cj",
+      "model": "resolver",
+      "contract": "First local binding wins, invalid locals shadow parents, tuple arity gates and literal type suffixes.",
+      "symbols": [
+        "Types",
+        "isSame",
+        "unionApprox"
+      ],
+      "lines": {
+        "Types": 13,
+        "isSame": 30,
+        "unionApprox": 136
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+Types\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+isSame\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+unionApprox\\b"
+      ],
+      "sha256": "15054f333564c933ef385cf0b6e72c8610f888a34368e5c0b29137044cde2f76"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/resolve/utils_resolve.cj",
+      "model": "pipelines",
+      "contract": "Iterator stride, shorter zip, stable filtering and flattening, quantifiers and delimiter placement.",
+      "symbols": [
+        "myReduce",
+        "unopt"
+      ],
+      "lines": {
+        "myReduce": 12,
+        "unopt": 21
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+myReduce\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+unopt\\b"
+      ],
+      "sha256": "726b7ee8d96639f1b40d32c5f18f422be5f71adcbf8327afb7d32ff1e3435602"
+    },
+    {
+      "file": "stdlib/libs/std/deriving/utils_deriving.cj",
+      "model": "messages",
+      "contract": "Derive child message keys, safe parse result routing, order recovery and severity preservation.",
+      "symbols": [
+        "DerivingMacroMessage",
+        "parseDeclUnwrapSafe"
+      ],
+      "lines": {
+        "DerivingMacroMessage": 13,
+        "parseDeclUnwrapSafe": 24
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+DerivingMacroMessage\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+parseDeclUnwrapSafe\\b"
+      ],
+      "sha256": "8a3a5791f8153ea88ef55204f2d68ab428916a3a15b391a22bf8288b62c17e7b"
+    },
+    {
+      "file": "stdlib/libs/std/interop/arkts/arkts.cj",
+      "model": "declarations",
+      "contract": "Package roots, distinct annotation targets, marker visibility and alias widths.",
+      "symbols": [
+        "ArkTSType"
+      ],
+      "lines": {
+        "ArkTSType": 20
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ArkTSType\\b"
+      ],
+      "sha256": "aaa58bcc9221ad7187285b14749f869480599a35706c1f1b9986b853931868cc"
+    },
+    {
+      "file": "stdlib/libs/std/interop/interop.cj",
+      "model": "references",
+      "contract": "Composition order, identity, payload store/load and single-threaded handle initialization.",
+      "symbols": [
+        "ExportedRef",
+        "validateHandle",
+        "invalidHandle"
+      ],
+      "lines": {
+        "ExportedRef": 32,
+        "validateHandle": 44,
+        "invalidHandle": 33
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ExportedRef\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+validateHandle\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+invalidHandle\\b"
+      ],
+      "sha256": "75387537608a3cbe2c76ce405594cba0dcba15d1d91039e4a534883cdaa0aef1"
+    },
+    {
+      "file": "stdlib/libs/std/runtime/runtime_signal.cj",
+      "model": "runtime",
+      "contract": "Mutex-linearized signal membership and snapshots, trace mask closure and stop gating.",
+      "symbols": [
+        "SignalManager",
+        "registerSignalHandler",
+        "unregisterSignalHandler",
+        "resetSignalHandler",
+        "signalHandler"
+      ],
+      "lines": {
+        "SignalManager": 35,
+        "registerSignalHandler": 53,
+        "unregisterSignalHandler": 76,
+        "resetSignalHandler": 94,
+        "signalHandler": 117
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+SignalManager\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+registerSignalHandler\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+unregisterSignalHandler\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+resetSignalHandler\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+signalHandler\\b"
+      ],
+      "sha256": "9499d193ab2762ceefbf0e2c2bf236e714f1a31a96b6588873b511905d2e24d3"
+    },
+    {
+      "file": "stdlib/libs/std/runtime/runtime_threadInfo.cj",
+      "model": "dispatch",
+      "contract": "Thread state decoding, handler outcomes, implicit errors and reset callback status precedence.",
+      "symbols": [
+        "ThreadInfo",
+        "getThreadCount",
+        "getNativeThreadCount",
+        "getBlockingThreadCount"
+      ],
+      "lines": {
+        "ThreadInfo": 25,
+        "getThreadCount": 53,
+        "getNativeThreadCount": 63,
+        "getBlockingThreadCount": 58
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+ThreadInfo\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getThreadCount\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getNativeThreadCount\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+getBlockingThreadCount\\b"
+      ],
+      "sha256": "654eb609b627202575c6ad23856feed900d07031e104ea8bf9644c7bd8648641"
+    },
+    {
+      "file": "stdlib/libs/std/runtime/runtime_trace.cj",
+      "model": "runtime",
+      "contract": "Mutex-linearized signal membership and snapshots, trace mask closure and stop gating.",
+      "symbols": [
+        "TraceType",
+        "traceStartByConfig",
+        "traceStopByConfig"
+      ],
+      "lines": {
+        "TraceType": 22,
+        "traceStartByConfig": 100,
+        "traceStopByConfig": 124
+      },
+      "patterns": [
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+TraceType\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+traceStartByConfig\\b",
+        "\\b(?:func|prop|class|struct|enum|interface|type|macro|const|let|var)\\s+traceStopByConfig\\b"
+      ],
+      "sha256": "f30524a5308c0552f8c3188161ceb9277d4135706d4b6ed730f391e6cb3bcd38"
+    },
+    {
+      "file": "stdlib/libs/std/std.cj",
+      "model": "declarations",
+      "contract": "Package roots, distinct annotation targets, marker visibility and alias widths.",
+      "symbols": [
+        "std"
+      ],
+      "lines": {
+        "std": 9
+      },
+      "patterns": [
+        "\\bpackage\\s+std\\b"
+      ],
+      "sha256": "e3dce9188331d4645295fda6d34ca2235d3e1dcbd07248653fd8efef1735db6a"
+    }
+  ]
+}

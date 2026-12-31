@@ -1,0 +1,1030 @@
+{
+  "suite": "stdx_final_100pct",
+  "wave": 28,
+  "repo": "cangjie-stdx",
+  "revision": "653bf585dcad6b2ffefadc3166d8816c0b7ac142",
+  "baseline": {
+    "cjcj-formal": {
+      "distinct": 145,
+      "added": 145
+    },
+    "wave24": {
+      "distinct": 93,
+      "added": 36
+    },
+    "wave25": {
+      "distinct": 98,
+      "added": 60
+    }
+  },
+  "production_files": 297,
+  "previously_anchored": 241,
+  "new_files": 56,
+  "anchors": [
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/compress.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.compress"
+      ],
+      "lines": {
+        "stdx.compress": 9
+      },
+      "sha256": "1ec6f579f3b3253917f6caa40180c61a45b98e9f1abb159dc08eb8e5fa80cdd9",
+      "new_to_baseline": true,
+      "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/certificate.cj",
+      "model": "kits",
+      "symbols": [
+        "Certificate"
+      ],
+      "lines": {
+        "Certificate": 11
+      },
+      "sha256": "7e31727e5f1766da62b78f5a534be9147543071584bb66b24e6ec611bd304704",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/crypto_kit.cj",
+      "model": "kits",
+      "symbols": [
+        "CryptoKit",
+        "setGlobalCryptoKit",
+        "getGlobalCryptoKit"
+      ],
+      "lines": {
+        "CryptoKit": 11,
+        "setGlobalCryptoKit": 27,
+        "getGlobalCryptoKit": 31
+      },
+      "sha256": "a81e440f3b8d0bfed1fe640b3192e08449b24b170e02aac53e133f79fbefdeba",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/der_blob.cj",
+      "model": "x509",
+      "symbols": [
+        "DerBlob",
+        "body",
+        "hashCode"
+      ],
+      "lines": {
+        "DerBlob": 11,
+        "body": 24,
+        "hashCode": 39
+      },
+      "sha256": "97e9005cedb8017c88eff7aabebe2f136547cc835cfd8839c75731deab537ce8",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/keys.cj",
+      "model": "wrappers",
+      "symbols": [
+        "Key",
+        "PublicKey",
+        "PrivateKey",
+        "DHParameters"
+      ],
+      "lines": {
+        "Key": 14,
+        "PublicKey": 43,
+        "PrivateKey": 77,
+        "DHParameters": 60
+      },
+      "sha256": "582b667eb0a5888f1d59652ddcb35b4634f573a493088dba3ff246078de27c65",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/pem.cj",
+      "model": "pem",
+      "symbols": [
+        "Pem",
+        "encode",
+        "decode"
+      ],
+      "lines": {
+        "Pem": 11,
+        "encode": 20,
+        "decode": 28
+      },
+      "sha256": "6837577b0cac435f768bc2d03f21de64282b7b0561a02a13549704a0ce808485",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/pem_entry.cj",
+      "model": "pem",
+      "symbols": [
+        "PemEntry",
+        "HeadersIterator",
+        "next"
+      ],
+      "lines": {
+        "PemEntry": 18,
+        "HeadersIterator": 75,
+        "next": 83
+      },
+      "sha256": "5ec7f97239d34c937c13f3c9641a1287c3139dcff5b5111960b65de2342b374e",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/pem_formatter.cj",
+      "model": "pem",
+      "symbols": [
+        "format",
+        "formatEntry",
+        "formatBase64",
+        "LINE_FEED"
+      ],
+      "lines": {
+        "format": 15,
+        "formatEntry": 25,
+        "formatBase64": 60,
+        "LINE_FEED": 13
+      },
+      "sha256": "4d6fd19e177f4a406317c7c97ead6c35603a951118b9f50ec9953eb7ef38d1ad",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/pem_parser.cj",
+      "model": "pem",
+      "symbols": [
+        "parsePem",
+        "validateLabel",
+        "searchEnd",
+        "trimInnerSpaces"
+      ],
+      "lines": {
+        "parsePem": 24,
+        "validateLabel": 69,
+        "searchEnd": 97,
+        "trimInnerSpaces": 227
+      },
+      "sha256": "7995d9416c170355c95aab26fc318e539cef7827cd320bcbc2e6a9d06296587a",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/random_generator.cj",
+      "model": "wrappers",
+      "symbols": [
+        "RandomGenerator",
+        "nextBits",
+        "nextBytes"
+      ],
+      "lines": {
+        "RandomGenerator": 11,
+        "nextBits": 12,
+        "nextBytes": 13
+      },
+      "sha256": "b34c3d498eb72b54fbeded69b8e2d2506c02fe9ccd38bf0d294d25facc0113f5",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/utils.cj",
+      "model": "pem",
+      "symbols": [
+        "ArrayBuilder",
+        "append",
+        "grow"
+      ],
+      "lines": {
+        "ArrayBuilder": 11,
+        "append": 23,
+        "grow": 42
+      },
+      "sha256": "440468ba39bfebadb9da99e6f559088db7819d9a22c1ce1d72feb190403d60f1",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.crypto"
+      ],
+      "lines": {
+        "stdx.crypto": 9
+      },
+      "sha256": "b3800b6f0346ad87c6e3b88de375e40d05042959bd26feac566490fef72a9252",
+      "new_to_baseline": true,
+      "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/secure_random.cj",
+      "model": "wrappers",
+      "symbols": [
+        "SecureRandom",
+        "nextBits",
+        "nextBytes"
+      ],
+      "lines": {
+        "SecureRandom": 55,
+        "nextBits": 127,
+        "nextBytes": 87
+      },
+      "sha256": "d678d775e307aec6a786608388365eec57ad935947dc7066e06ddb85876f1190",
+      "new_to_baseline": true,
+      "kind": "declaration",
+      "declaration_lines": {
+        "nextBytes": [
+          87,
+          112
+        ]
+      }
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/ecdsa.cj",
+      "model": "wrappers",
+      "symbols": [
+        "ECDSAPrivateKey",
+        "ECDSAPublicKey",
+        "encodeToPem"
+      ],
+      "lines": {
+        "ECDSAPrivateKey": 32,
+        "ECDSAPublicKey": 135,
+        "encodeToPem": 69
+      },
+      "sha256": "71e71b27ab6eebfe98f191c958918b0eba197b4a6d955bb7d1b9365683150002",
+      "new_to_baseline": true,
+      "kind": "declaration",
+      "declaration_lines": {
+        "encodeToPem": [
+          69,
+          79,
+          170
+        ]
+      }
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/keys.cj",
+      "model": "wrappers",
+      "symbols": [
+        "isPrivateKey",
+        "isEncrypted",
+        "isPublicKey",
+        "isDHParameters"
+      ],
+      "lines": {
+        "isPrivateKey": 16,
+        "isEncrypted": 22,
+        "isPublicKey": 26,
+        "isDHParameters": 30
+      },
+      "sha256": "b58dc85a3f47801d3462ee792933fe558148b62f0f29a795dab48d5ff3b7888f",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/native.cj",
+      "model": "wrappers",
+      "symbols": [
+        "ExceptionData",
+        "hasException",
+        "throwException",
+        "clear"
+      ],
+      "lines": {
+        "ExceptionData": 587,
+        "hasException": 591,
+        "throwException": 597,
+        "clear": 608
+      },
+      "sha256": "05ff44f122f4a8968c47e819cc5665950f41d3368504e0e7555a6772df821312",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/rsa.cj",
+      "model": "wrappers",
+      "symbols": [
+        "RSAPrivateKey",
+        "RSAPublicKey",
+        "encodeToPem"
+      ],
+      "lines": {
+        "RSAPrivateKey": 49,
+        "RSAPublicKey": 177,
+        "encodeToPem": 96
+      },
+      "sha256": "c576ebf8fb80b076ac038449bb47db7048601581cb8f6a73867efcae8d1600f3",
+      "new_to_baseline": true,
+      "kind": "declaration",
+      "declaration_lines": {
+        "encodeToPem": [
+          96,
+          106,
+          202
+        ]
+      }
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/keys/sm2.cj",
+      "model": "wrappers",
+      "symbols": [
+        "SM2PrivateKey",
+        "SM2PublicKey",
+        "encodeToPem"
+      ],
+      "lines": {
+        "SM2PrivateKey": 19,
+        "SM2PublicKey": 120,
+        "encodeToPem": 54
+      },
+      "sha256": "343e89afac90e4634699c125e9e1c92f034f5ea6da21366bb4c4140d32f13c66",
+      "new_to_baseline": true,
+      "kind": "declaration",
+      "declaration_lines": {
+        "encodeToPem": [
+          54,
+          58,
+          144
+        ]
+      }
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/kit/default_crypto_kit.cj",
+      "model": "kits",
+      "symbols": [
+        "DefaultCryptoKit"
+      ],
+      "lines": {
+        "DefaultCryptoKit": 16
+      },
+      "sha256": "6469aef62277373ce979883dd2191e4985c70eaa806727930581fa25dbda036c",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/certificate_info.cj",
+      "model": "x509",
+      "symbols": [
+        "X509CertificateInfo"
+      ],
+      "lines": {
+        "X509CertificateInfo": 14
+      },
+      "sha256": "d98edb3d7f8a747d5e0e33d7698572c7c000e7682e4ceb5dd7fcfc88ccd37cc0",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/csr.cj",
+      "model": "x509",
+      "symbols": [
+        "X509CertificateRequestInfo",
+        "setAttributes"
+      ],
+      "lines": {
+        "X509CertificateRequestInfo": 17,
+        "setAttributes": 213
+      },
+      "sha256": "c946a3695cd55cd3f9a3c9a78b221527535038a3e2a3e7247217c19fafd8c380",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/csr_blob.cj",
+      "model": "x509",
+      "symbols": [
+        "X509CsrBlob",
+        "SIGNATURE_OFFSET",
+        "ATTRIBUTES_OFFSET"
+      ],
+      "lines": {
+        "X509CsrBlob": 13,
+        "SIGNATURE_OFFSET": 26,
+        "ATTRIBUTES_OFFSET": 30
+      },
+      "sha256": "a67c7a16ef8e8ea64a8d2d512f0c3f0d3b10f088e84d994f135f0c16a75d75db",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der.cj",
+      "model": "der",
+      "symbols": [
+        "DerField",
+        "formDerType",
+        "formDerLength"
+      ],
+      "lines": {
+        "DerField": 17,
+        "formDerType": 98,
+        "formDerLength": 135
+      },
+      "sha256": "11cba3b0079eab4b59977a78bd01a177fe8fea875da9ff7298500f4164734338",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "model": "der",
+      "symbols": [
+        "parseDerType",
+        "parseDerLength",
+        "parseDerObjId"
+      ],
+      "lines": {
+        "parseDerType": 67,
+        "parseDerLength": 117,
+        "parseDerObjId": 151
+      },
+      "sha256": "cc0c0f942af4e8cae70489ccc2a7639685a49a6cf9e45e7c6cec82e3893b5ed0",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_principal.cj",
+      "model": "der",
+      "symbols": [
+        "fieldById",
+        "fields",
+        "filterNotNone"
+      ],
+      "lines": {
+        "fieldById": 27,
+        "fields": 58,
+        "filterNotNone": 84
+      },
+      "sha256": "896fa0cbc76130718565cedb9e93a66576b8f31470530aad4afea7684add0866",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/der_type.cj",
+      "model": "der",
+      "symbols": [
+        "DerType",
+        "DerClass"
+      ],
+      "lines": {
+        "DerType": 11,
+        "DerClass": 50
+      },
+      "sha256": "b9c957cb8b96782c09b88f4ac573e4d9b32238559c46b97bae54fae996f9ad31",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/key_info.cj",
+      "model": "wrappers",
+      "symbols": [
+        "encodePublicKeyToPem",
+        "decodePublicKeyFromPem"
+      ],
+      "lines": {
+        "encodePublicKeyToPem": 14,
+        "decodePublicKeyFromPem": 22
+      },
+      "sha256": "360ec2828f154120c42b7a78cbee841aaaadd8ae13dc0cb7eb9debcd2f8e4e7c",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/keys.cj",
+      "model": "wrappers",
+      "symbols": [
+        "GeneralDHParameters",
+        "encodeToPem",
+        "decodeFromPem"
+      ],
+      "lines": {
+        "GeneralDHParameters": 14,
+        "encodeToPem": 23,
+        "decodeFromPem": 39
+      },
+      "sha256": "c01ea1bb1bac8877dbb15226b05fa79b7b9e429d5797f9db00e3d8b4e6dc3062",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/native.cj",
+      "model": "x509",
+      "symbols": [
+        "CJ_FAIL",
+        "CJ_NEED_READ",
+        "CJ_NEED_WRITE",
+        "CJ_OK"
+      ],
+      "lines": {
+        "CJ_FAIL": 13,
+        "CJ_NEED_READ": 14,
+        "CJ_NEED_WRITE": 15,
+        "CJ_OK": 16
+      },
+      "sha256": "78cbc27d5afd84bdd3ec27c1b007ff186824fc05d223b3887f0c7c73f684e0bb",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/oid.cj",
+      "model": "der",
+      "symbols": [
+        "Oid"
+      ],
+      "lines": {
+        "Oid": 13
+      },
+      "sha256": "46a33f64f8531154385d8a4cb3fcf77e8eec17e66c1b6a3f40282245815aa5ef",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/oid_principals.cj",
+      "model": "der",
+      "symbols": [
+        "PrincipalOids"
+      ],
+      "lines": {
+        "PrincipalOids": 11
+      },
+      "sha256": "cb1595d3d09deb73136f916c0480a988667366316e166c8690c698647ebc07d2",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/serial_number.cj",
+      "model": "x509",
+      "symbols": [
+        "SerialNumber",
+        "toString"
+      ],
+      "lines": {
+        "SerialNumber": 15,
+        "toString": 42
+      },
+      "sha256": "1fe05472fca4e9b3a6dc1a54a461cbcc44e1b0d10dfa7468e1e0fe0d85b0f0fb",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/signature.cj",
+      "model": "x509",
+      "symbols": [
+        "Signature",
+        "signatureValue",
+        "hashCode"
+      ],
+      "lines": {
+        "Signature": 17,
+        "signatureValue": 24,
+        "hashCode": 38
+      },
+      "sha256": "0ea86c9db7543291428a16fad1fe75709144ab0b55f12efb2064e556f03f372a",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/x509/utils.cj",
+      "model": "x509",
+      "symbols": [
+        "formIpv6",
+        "ipAddressToString"
+      ],
+      "lines": {
+        "formIpv6": 198,
+        "ipAddressToString": 208
+      },
+      "sha256": "53544bd91af76b32291ff4649d21a238569c4983edbec0eea02e265e9365d770",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/unused/unused.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.effect.unused"
+      ],
+      "lines": {
+        "stdx.effect.unused": 23
+      },
+      "sha256": "467d6534d57ff60d6c12db6df9bb96aa0d404747182514ac4987cea8cc987108",
+      "new_to_baseline": true,
+      "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/encoding.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.encoding"
+      ],
+      "lines": {
+        "stdx.encoding": 9
+      },
+      "sha256": "fa8a348d27c1046c9a8a9036362987be1de817ff6e0d2330a421bbeecc6702c1",
+      "new_to_baseline": true,
+      "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/net.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.net"
+      ],
+      "lines": {
+        "stdx.net": 9
+      },
+      "sha256": "45e2f80f15b53f8543dd64c82bfc089fb86e13a29bd307f892ba8e937e1af19d",
+      "new_to_baseline": true,
+      "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/bridge.cj",
+      "model": "tls",
+      "symbols": [
+        "Bridge",
+        "register",
+        "remove",
+        "findByStream"
+      ],
+      "lines": {
+        "Bridge": 17,
+        "register": 35,
+        "remove": 51,
+        "findByStream": 75
+      },
+      "sha256": "51c093962af4823014da4008641195454a7f8d06bab0f9e2bcfb4e8ec08661e8",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/certificate.cj",
+      "model": "tls",
+      "symbols": [
+        "convertNativeChain",
+        "convertNativeCertificate",
+        "CertChainItem"
+      ],
+      "lines": {
+        "convertNativeChain": 60,
+        "convertNativeCertificate": 91,
+        "CertChainItem": 98
+      },
+      "sha256": "c9a897e063dcecaf11fbecaae38ba4b6927cdc0e48e07b397402b69230c9cebf",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/common/tls_common.cj",
+      "model": "kits",
+      "symbols": [
+        "TlsConfig",
+        "TlsSession",
+        "TlsConnection"
+      ],
+      "lines": {
+        "TlsConfig": 35,
+        "TlsSession": 57,
+        "TlsConnection": 43
+      },
+      "sha256": "9b5cfdba06322294e5b992309a0d26b6f04310293c7e988b1fe255f77787395a",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/common/tls_kit.cj",
+      "model": "kits",
+      "symbols": [
+        "TlsKit",
+        "setGlobalTlsKit",
+        "getGlobalTlsKit"
+      ],
+      "lines": {
+        "TlsKit": 13,
+        "setGlobalTlsKit": 21,
+        "getGlobalTlsKit": 25
+      },
+      "sha256": "65b879e3e7c96100add70f518b83e11de9e757acc0beea7103531eb4e13b75fe",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/context.cj",
+      "model": "tls",
+      "symbols": [
+        "TlsContext",
+        "withContext",
+        "close",
+        "isClosed"
+      ],
+      "lines": {
+        "TlsContext": 15,
+        "withContext": 42,
+        "close": 88,
+        "isClosed": 77
+      },
+      "sha256": "89612cee428d821a5181fad0b8a51b5767e2cde0946c065b3d1266e29e0cc46e",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/default_tls_kit.cj",
+      "model": "kits",
+      "symbols": [
+        "DefaultTlsKit"
+      ],
+      "lines": {
+        "DefaultTlsKit": 14
+      },
+      "sha256": "2629ea17e9f2b7c2678887f1c6b1fd92dc42f97c19b88e904f8bd96ee968aa97",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/keylog.cj",
+      "model": "tls",
+      "symbols": [
+        "keylogCallback"
+      ],
+      "lines": {
+        "keylogCallback": 14
+      },
+      "sha256": "ea64f53c3f9b6f314825072358ea642b00590d8f71e828c84483f2f62fc7b08f",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_config.cj",
+      "model": "tls",
+      "symbols": [
+        "setRequestedHostName",
+        "setHostNameForVerify"
+      ],
+      "lines": {
+        "setRequestedHostName": 24,
+        "setHostNameForVerify": 45
+      },
+      "sha256": "b5770f2c94b3c567ee3008f43eb2999881faeffd5959a8e40b6e425edd40af65",
+      "new_to_baseline": true,
+      "kind": "declaration",
+      "declaration_lines": {
+        "setRequestedHostName": [
+          24,
+          30
+        ],
+        "setHostNameForVerify": [
+          45,
+          51
+        ]
+      }
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_signature.cj",
+      "model": "tls",
+      "symbols": [
+        "SignatureType",
+        "SignatureSchemeType",
+        "sigalgsToByteArray"
+      ],
+      "lines": {
+        "SignatureType": 18,
+        "SignatureSchemeType": 49,
+        "sigalgsToByteArray": 142
+      },
+      "sha256": "5996e704ddb768acb8a9824e1eb97aa5eb6c679054ef0136621e415ab985d5e1",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/serialization/serialization.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.serialization"
+      ],
+      "lines": {
+        "stdx.serialization": 9
+      },
+      "sha256": "1e5aecdcda77deceed253b8984dc6b256198a78e6b81b8ab3ccbcaa45f0efc40",
+      "new_to_baseline": true,
+      "kind": "package"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/stdx.cj",
+      "model": "path_setup",
+      "symbols": [
+        "setOpenSslPath",
+        "formatOpenSslPathError"
+      ],
+      "lines": {
+        "setOpenSslPath": 23,
+        "formatOpenSslPathError": 18
+      },
+      "sha256": "64a614fd4082af05f5bbf38f66dc826c202639c3c73e86ab7e486d970730fd51",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/dpor_pop.cj",
+      "model": "dpor",
+      "symbols": [
+        "DporPopHb",
+        "hbEdge",
+        "adjacent",
+        "dporGuideMatchesDecision",
+        "exceedsSwitchBound"
+      ],
+      "lines": {
+        "DporPopHb": 129,
+        "hbEdge": 308,
+        "adjacent": 345,
+        "dporGuideMatchesDecision": 375,
+        "exceedsSwitchBound": 858
+      },
+      "sha256": "d99051d60faa43db328f414eb02b7a3d19a6c226dfc10adb7823a67e4c022124",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/dpor_report.cj",
+      "model": "dpor",
+      "symbols": [
+        "dporRecordWindowRaces",
+        "DporReport"
+      ],
+      "lines": {
+        "dporRecordWindowRaces": 142,
+        "DporReport": 48
+      },
+      "sha256": "6620b32cec2024a80487c256df44a8539089a787b410cf80ed33d7e75385731c",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/pct_coordinator.cj",
+      "model": "pct",
+      "symbols": [
+        "fairYieldLocked",
+        "transferLocked",
+        "abortIterationLocked"
+      ],
+      "lines": {
+        "fairYieldLocked": 1245,
+        "transferLocked": 1256,
+        "abortIterationLocked": 1208
+      },
+      "sha256": "bfef6914e7077a75adff361ea22865ce356b1fec1a3c2889c2a6b1cca3a71bb4",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/pct_window.cj",
+      "model": "pct",
+      "symbols": [
+        "runWindowInternal",
+        "runInitialActor"
+      ],
+      "lines": {
+        "runWindowInternal": 158,
+        "runInitialActor": 123
+      },
+      "sha256": "25225963709001b8955b27f95be85df8ecc9eec9e0e9cfd68c15f81ec52a1af8",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/scenario_engine.cj",
+      "model": "scenarios",
+      "symbols": [
+        "ModeEngine",
+        "DporEngine",
+        "runIteration",
+        "deliver"
+      ],
+      "lines": {
+        "ModeEngine": 39,
+        "DporEngine": 374,
+        "runIteration": 56,
+        "deliver": 450
+      },
+      "sha256": "d477e66c721d5ee51910da82d3fe2bd94b4ab804cfc35349db251985a1489f69",
+      "new_to_baseline": true,
+      "kind": "declaration",
+      "declaration_lines": {
+        "runIteration": [
+          56,
+          117
+        ]
+      }
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/scenario_result.cj",
+      "model": "scenarios",
+      "symbols": [
+        "isSuccess",
+        "allSucceeded",
+        "failureCount",
+        "totalFailureCount",
+        "report",
+        "withoutArtifacts",
+        "withDporReport"
+      ],
+      "lines": {
+        "isSuccess": 26,
+        "allSucceeded": 113,
+        "failureCount": 147,
+        "totalFailureCount": 221,
+        "report": 280,
+        "withoutArtifacts": 79,
+        "withDporReport": 92
+      },
+      "sha256": "4256402c6369329f8277cbb55ea71f98140d446475491e1194a6d60edf1fe351",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/concurrent/scenario_runner.cj",
+      "model": "scenarios",
+      "symbols": [
+        "failedIterationResult",
+        "runValidationTail"
+      ],
+      "lines": {
+        "failedIterationResult": 64,
+        "runValidationTail": 255
+      },
+      "sha256": "49a0048f14b5eb56ba766cd1108cdc6d6f36f546812848786e6e94f690fbbee3",
+      "new_to_baseline": true,
+      "kind": "declaration"
+    },
+    {
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/unittest/unittest.cj",
+      "model": "packages",
+      "symbols": [
+        "stdx.unittest"
+      ],
+      "lines": {
+        "stdx.unittest": 9
+      },
+      "sha256": "850a13ea6025e9582bee7b0404941d0120006ed1eb6de0691ab846307173afef",
+      "new_to_baseline": true,
+      "kind": "package"
+    }
+  ]
+}

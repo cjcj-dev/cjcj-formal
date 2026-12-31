@@ -1,0 +1,744 @@
+{
+  "repo": "cjcj",
+  "root": "/root/cj_build/wt_010_cjcj",
+  "spec_root": "/tmp/cangjie_spec",
+  "sections": {
+    "visibility": {
+      "file": "docs/Chapter_11_Packages_and_Modules.md",
+      "line": 209,
+      "heading": "#### 修饰顶层成员:en{Modifying Top-Level Members}:",
+      "clauses": {
+        "219": "- `private` means visible only in the current file. Other files cannot access such members.",
+        "223": "- `internal` means visible only in the current package and its subpackages, including descendant subpackages. Files in the same package can access such members without importing them; subpackages can access them through import.",
+        "227": "- `protected` means visible only in the current module. Files in the same package can access such members without importing them; other packages in the same module can access them through import; packages in different modules cannot access them.",
+        "231": "- `public` means visible both inside and outside the module. Files in the same package can access such members without importing them; other packages can access them through import.",
+        "257": "- Other top-level declarations support all access modifiers, and their default modifier is `internal`."
+      }
+    },
+    "unsafe": {
+      "file": "docs/Chapter_13_Interop.md",
+      "line": 3,
+      "heading": "## unsafe 上下文:en{`unsafe` Context}:",
+      "clauses": {
+        "35": "Every `unsafe` function and every function of type `CFunc` must be called in an `unsafe` context."
+      }
+    },
+    "foreign": {
+      "file": "docs/Chapter_13_Interop.md",
+      "line": 70,
+      "heading": "#### foreign 关键字和 @C:en{The `foreign` Keyword and `@C`}:",
+      "clauses": {
+        "116": "A `foreign` function must link to a C function with the same name, and their parameter and return types must match. Only types satisfying the `CType` constraint may be used for the parameters and return type of a `foreign` function. See the `CType` interface section below for its definition.",
+        "122": "`foreign` functions do not support named parameters or default parameter values. They may have variadic parameters, written as `...`, only at the end of the parameter list. Every variadic argument must satisfy the `CType` constraint, but the arguments need not have the same type."
+      }
+    },
+    "unit": {
+      "file": "docs/Chapter_13_Interop.md",
+      "line": 349,
+      "heading": "#### 基础类型:en{Primitive Types}:",
+      "clauses": {
+        "390": "> - As in C, in C interoperability `Unit` may be used only as the return type of a `CFunc` and as the type argument of `CPointer`."
+      }
+    },
+    "array": {
+      "file": "docs/Chapter_13_Interop.md",
+      "line": 539,
+      "heading": "#### `Array` 类型:en{`Array` Type}:",
+      "clauses": {
+        "544": "Cangjie's `Array` type does not satisfy `CType`, so it cannot be used as a parameter or return type of a `foreign` function. When the element type of an `Array` satisfies `CType`, Cangjie permits the following two functions to acquire and release a pointer to the array's elements."
+      }
+    },
+    "varray": {
+      "file": "docs/Chapter_13_Interop.md",
+      "line": 575,
+      "heading": "#### `VArray` 类型:en{`VArray` Type}:",
+      "clauses": {
+        "580": "Cangjie uses `VArray` to map to C array types. If the element type `T` of `VArray<T, $N>` satisfies `CType`, then `VArray<T, $N>` also satisfies `CType`.",
+        "595": "`VArray` may be a parameter type in a `CFunc` signature but must not be its return type."
+      }
+    },
+    "macro": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 341,
+      "heading": "### 宏声明:en{Macro Declarations}:",
+      "clauses": {
+        "387": "- `macro` must be preceded by `public`, indicating visibility outside the package.",
+        "395": "- Macro parameters are enclosed in `()`. A non-attribute macro has exactly one parameter of type `Tokens` for the macro input. An attribute macro has exactly two parameters of type `Tokens`, corresponding to the macro attribute and the macro input in that order.",
+        "399": "- The optional function return type is fixed as `Tokens`."
+      }
+    },
+    "export": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 827,
+      "heading": "### 宏作用域和包的导入:en{Macro Scope and Package Imports}:",
+      "clauses": {
+        "832": "A macro must be defined at the top level of a source file, and its scope is the entire `package`.",
+        "838": "The `package` containing a macro definition must be declared with `macro package`. In a package qualified by `macro package`, only macro definitions may be declared externally visible. Other declarations are visible only inside the package, and an error is reported if they are marked externally visible."
+      }
+    },
+    "nesting": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 917,
+      "heading": "### 嵌套宏和递归宏:en{Nested and Recursive Macros}:",
+      "clauses": {
+        "928": "When a macro-invocation expression contains another macro invocation, such as `@Outer @Inner(2+3)`, the inner macro executes before the outer macro. The `Tokens` result returned by the inner macro is concatenated with other `Tokens` and passed to the outer macro invocation. The inner and outer macros may be different macros or the same macro."
+      }
+    },
+    "when": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 1207,
+      "heading": "#### 条件编译:en{Conditional Compilation}:",
+      "clauses": {
+        "1252": "- The built-in marker `@When` can be used only on declaration nodes and import nodes.",
+        "1262": "As a built-in compile directive, `@When[...]` is processed before imports. If code generated by macro expansion contains `@When[...]`, compilation reports an error."
+      }
+    },
+    "builtin": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 1273,
+      "heading": "###### 编译器内置条件变量:en{Compiler-built-in Condition Variables}:",
+      "clauses": {
+        "1278": "The compiler provides seven built-in condition variables for conditional compilation: `os`, `backend`, `arch`, `env`, `cjc_version`, `debug`, and `test`, which are used to obtain the corresponding values in the current build environment. Built-in condition variables support comparison operations and logical operations. Among them, `os`, `backend`, `arch`, `env`, and `cjc_version` are variables of type `String` and support comparison operations. In a comparison operation, the condition variable can be used only as the left operand of a binary operator, and the right operand of the binary operator must be a literal value of type `String`. `debug` and `test` are variables of type `Bool` and support only logical operations.",
+        "1373": "`debug` is a conditional-compilation identifier that indicates whether the code currently being compiled is a debug version. It is used to switch between debug and release versions when compiling code. Code modified by `@When[debug]` is compiled only in debug versions; code modified by `@When[!debug]` is compiled only in release versions.",
+        "1379": "`test` is a conditional-compilation identifier used to mark test code. Test code is usually located in the same file as ordinary source code. Code modified by `@When[test]` is compiled only when the `--test` option is used during compilation; otherwise, that part of the code is excluded."
+      }
+    },
+    "custom": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 1382,
+      "heading": "###### 用户自定义条件变量:en{User-defined Condition Variables}:",
+      "clauses": {
+        "1396": "- A custom condition variable supports comparison operations only with the equality and inequality relational operators.",
+        "1400": "- A user-defined compilation condition variable must be of type `String`."
+      }
+    },
+    "logic": {
+      "file": "docs/Chapter_14_Metaprogramming.md",
+      "line": 1510,
+      "heading": "#### 多条件编译:en{Multi-condition Compilation}:",
+      "clauses": {
+        "1515": "Logical AND (`&&`) and logical OR (`||`) may be used to combine multiple compilation conditions. Their precedence and associativity are consistent with logical expressions (see [Logical Expressions](*04*#~)). Parentheses may be used to enclose compilation conditions, and a compilation condition enclosed in parentheses is treated as a separate computation unit and is computed first."
+      }
+    },
+    "spawn": {
+      "file": "docs/Chapter_15_Concurrency.md",
+      "line": 34,
+      "heading": "### 创建线程:en{Creating Threads}:",
+      "clauses": {
+        "39": "A thread is created and started by a `spawn` keyword, an optional default argument of type `ThreadContext` (see [Thread Context](~)), and a parameterless `lambda` expression. The expression returns an instance of `Future<T>` (see [Generic Class `Future<T>`](~) below). The BNF for a `spawn` expression is:",
+        "98": "While a `spawn` expression executes, the closure is packaged as a runtime task and submitted to the scheduler, whose policy determines when the task runs. Once the `spawn` expression completes, the thread for the task becomes runnable. A closure (see [Closures](*05*#~)) in a `spawn` expression must not capture a local variable declared with `var`."
+      }
+    },
+    "future": {
+      "file": "docs/Chapter_15_Concurrency.md",
+      "line": 159,
+      "heading": "### 泛型类 `Future<T>`:en{Generic Class `Future<T>`}:",
+      "clauses": {
+        "164": "A `Future<T>` object represents an unfinished computation or task and can be used to obtain a thread's result. `T` is the thread's return type, namely the return type of the `lambda` in the `spawn` expression that created the thread. A `Future<T>` object `r` provides a reference to the thread's return value, which can be obtained through `r.get`. The `get` method has two overloads. When the parameterless `r.get()` is called after the thread has finished, it returns the generated value directly; otherwise, it blocks the current thread until the thread finishes. The other overload, `get(timeout: Duration)`, waits for at most `timeout` when the thread has not finished. It returns the value if the thread finishes within that time or has already finished; otherwise it throws a `TimeoutException`."
+      }
+    },
+    "lock": {
+      "file": "docs/Chapter_15_Concurrency.md",
+      "line": 398,
+      "heading": "##### synchronized:en{`synchronized`}:",
+      "clauses": {
+        "430": "- Before entering a block protected by `synchronized`, a thread automatically acquires the lock of the `Lock` object. If it cannot acquire the lock, the current thread blocks.",
+        "434": "- After leaving a block protected by `synchronized`, a thread automatically releases the lock. Only one release operation is performed, so `synchronized` blocks using the same lock may be nested.",
+        "438": "- When a `return e` expression is reached in a `synchronized` block, `e` is first evaluated to `v`, the lock is released, and then `v` is returned.",
+        "442": "- If a `break` or `continue` expression in a `synchronized` block causes control to leave the block, the lock is released automatically.",
+        "446": "- If an exception leaves a `synchronized` block, the lock is released automatically."
+      }
+    },
+    "hb": {
+      "file": "docs/Chapter_15_Concurrency.md",
+      "line": 507,
+      "heading": "### happens-before:en{happens-before}:",
+      "clauses": {
+        "511": "- **Program-order rule**: Every operation in a thread happens-before any subsequent operation in that thread.",
+        "532": "- **Thread-start rule**: If thread A creates thread B with `spawn`, thread A's `spawn` operation happens-before every operation in thread B.",
+        "560": "- **Thread-termination rule**: If thread A calls `futureB.get()` and it returns successfully, every operation in thread B happens-before the call to `futureB.get()` in thread A. If thread A calls `futureB.cancel()` and thread B subsequently accesses `hasPendingCancellation`, the two calls form a happens-before relation.",
+        "599": "- **Transitivity rule**: If A happens-before B and B happens-before C, then A happens-before C."
+      }
+    },
+    "race": {
+      "file": "docs/Chapter_15_Concurrency.md",
+      "line": 484,
+      "heading": "### 数据竞争 Data Race:en{Data Race}:",
+      "clauses": {
+        "489": "A data race occurs when two threads access the same data, at least one access is a write, and the two operations have no [happens-before](~) relation."
+      }
+    },
+    "variable": {
+      "file": "docs/Chapter_16_Constant_Evaluation.md",
+      "line": 3,
+      "heading": "## const 变量:en{`const` Variables}:",
+      "clauses": {
+        "14": "Unlike variables declared with `let` or `var`, a `const` variable must be initialized at its definition with an expression in the set of [const expressions](~). Its type must therefore be one supported by const expressions."
+      }
+    },
+    "expr": {
+      "file": "docs/Chapter_16_Constant_Evaluation.md",
+      "line": 146,
+      "heading": "## const 表达式:en{Const Expressions}:",
+      "clauses": {
+        "162": "- Literals of numeric types, `Bool`, `Unit`, `Rune`, and `String` (excluding interpolated strings).",
+        "166": "- `Array` literals whose elements are all const expressions (but not of type `Array`), and tuple literals.",
+        "178": "- Calls to `const` functions, including `const` constructors. The function expression and all arguments must be const expressions.",
+        "186": "- Arithmetic, relational, and bitwise expressions of numeric types, `Bool`, `Unit`, `Rune`, and `String`, where every operand is a const expression."
+      }
+    },
+    "context": {
+      "file": "docs/Chapter_16_Constant_Evaluation.md",
+      "line": 205,
+      "heading": "## const 上下文:en{Const Contexts}:",
+      "clauses": {
+        "210": "A const context is a context in which every expression must be a const expression and is always evaluated at compile time.",
+        "216": "The initializer expression of a `const` variable is a const context."
+      }
+    },
+    "function": {
+      "file": "docs/Chapter_16_Constant_Evaluation.md",
+      "line": 219,
+      "heading": "## const 函数:en{Const Functions}:",
+      "clauses": {
+        "224": "A `const` function is a special function that can be evaluated at compile time. When called in a const context, it performs its computation at compile time. When called in another, non-const context, it executes at run time like an ordinary function.",
+        "247": "- A `const` function may use `let` and `const` to declare new local variables, but it must not use `var`.",
+        "251": "- The parameter and return types of a `const` function have no special requirements. If an argument at a call does not satisfy the requirements for a const expression, the call cannot be used as a const expression but may still be used as an ordinary expression."
+      }
+    },
+    "annotation": {
+      "file": "docs/Chapter_17_Annotation.md",
+      "line": 56,
+      "heading": "## 自定义注解:en{Custom Annotations}:",
+      "clauses": {
+        "85": "When a `class` declaration is annotated with `@Annotation`, it must provide at least one `const init` function; otherwise, the compiler reports an error.",
+        "136": "Annotation information is generated at compile time and bound to the type. A custom annotation application must therefore construct a valid instance by using `const init`.",
+        "147": "1. The syntax of an annotation declaration is the same as the syntax of a declaration macro. Arguments in the following `[]` brackets must use positional or named-argument syntax, and every argument must be a const expression.",
+        "166": "The same annotation class may be declared more than once for the same annotation target.",
+        "229": "- Type declarations (`class`, `struct`, `enum`, and `interface`)",
+        "233": "- Parameters of member functions or constructors",
+        "237": "- Constructor declarations",
+        "241": "- Member-function declarations",
+        "245": "- Member-variable declarations",
+        "249": "- Member-property declarations",
+        "253": "- Enum-constructor declarations",
+        "257": "- Top-level function declarations",
+        "261": "- Top-level variable declarations",
+        "265": "- Extension declarations",
+        "310": "When no `target` is specified, the custom annotation may be applied at all of the locations listed above. When `target` is specified, it may be applied only at the locations in that list."
+      }
+    }
+  },
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModulesUtils.cj",
+      "symbol": "GetPackageRelation",
+      "line": 57,
+      "end": 83,
+      "rules": [
+        "visibility"
+      ],
+      "sha256": "433de9d3c4c5f862e7bb61f8e6a7d72201860261df60351a180c9fa8c5d28d3c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportLookup.cj",
+      "symbol": "IsVisibleFromPackage",
+      "line": 513,
+      "end": 518,
+      "rules": [
+        "visibility"
+      ],
+      "sha256": "5844c2ba73c54729b800ebbb2fec86f80246c09673ca4f8e504e3fab45f1c37f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbol": "AccessIsVisible",
+      "line": 96,
+      "end": 101,
+      "rules": [
+        "visibility"
+      ],
+      "sha256": "ddf6b40dd353e97abab148d4ad571780abf7314e5a1ef77848f2ecefccdcf16e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbol": "IsLegalAccess",
+      "line": 367,
+      "end": 420,
+      "rules": [
+        "visibility"
+      ],
+      "sha256": "54bf0eba53a5b77741cf949646ca7629cf37dd740cebe54bfc114f314847d36a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/LookUpImpl.cj",
+      "symbol": "isTargetVisibleToNode",
+      "line": 301,
+      "end": 311,
+      "rules": [
+        "visibility"
+      ],
+      "sha256": "ca26004a1bd3b961ba6965aa75ad1a7c3f12fdc79ee7221e0ba0b7ec55ce1912"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/FFI/CFFICheck.cj",
+      "symbol": "CheckCFuncParam",
+      "line": 404,
+      "end": 421,
+      "rules": [
+        "foreign",
+        "unit",
+        "array"
+      ],
+      "sha256": "bd06cd23278bff05f62d456c090e73a10a61109dcf46a891c355ac3c54aacfae"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/FFI/CFFICheck.cj",
+      "symbol": "CheckCFuncSignature",
+      "line": 435,
+      "end": 469,
+      "rules": [
+        "foreign",
+        "varray"
+      ],
+      "sha256": "4b2e8155d431e37b6d54cf9632b9fb31b79b6e9ff5f036879fe6e3cc36517fdb"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/FFI/CFFICheck.cj",
+      "symbol": "CheckUnsafeInvoke",
+      "line": 512,
+      "end": 537,
+      "rules": [
+        "unsafe"
+      ],
+      "sha256": "bc806306b52a9b5e26462485321cc00ba7b3fd0c05dfb717403e1391d75b821d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbol": "ParseTopLevelDecl",
+      "line": 139,
+      "end": 167,
+      "rules": [
+        "export"
+      ],
+      "sha256": "4462cbc4d264fdfb582a26147c041be0cf851a41a582f1b1869404e59b28e83d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbol": "ParseMacroDecl",
+      "line": 742,
+      "end": 784,
+      "rules": [
+        "macro",
+        "export"
+      ],
+      "sha256": "563011cb929a832a8fae43b82846f54379e8a2895b34581c7cc2e2c8e84c907b"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbol": "ParseMacroParameterList",
+      "line": 820,
+      "end": 846,
+      "rules": [
+        "macro"
+      ],
+      "sha256": "cd10ae07a5ace61ed25114f93176bf339ea5c0f3e92c8babce9ec809c19a3440"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbol": "CheckMacroParamType",
+      "line": 848,
+      "end": 865,
+      "rules": [
+        "macro"
+      ],
+      "sha256": "c4f4390b50f1b1901c3b4bd48e6ed1f9817297e9c2aa731c0b163dbb9b90e262"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbol": "refreshMacroCallArgs",
+      "line": 308,
+      "end": 364,
+      "rules": [
+        "nesting"
+      ],
+      "sha256": "d20f6931c7178830c2b8d3b5138aaa0b0ad9ea6fd225a22e5aaf3a05c7f3b5d0"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbol": "IsMacroCallReadyForEval",
+      "line": 518,
+      "end": 543,
+      "rules": [
+        "nesting"
+      ],
+      "sha256": "07f19475594af452d383c496e8c2f1e371d42767444845d6d9178d1d8b7da34a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansion.cj",
+      "symbol": "CheckWhenAfterMacroExpand",
+      "line": 85,
+      "end": 97,
+      "rules": [
+        "when"
+      ],
+      "sha256": "0ea42643bd0814dbc718878401531121d2f29c0634f2da93e666f7df64e39d59"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "symbol": "RunPipeline",
+      "line": 81,
+      "end": 111,
+      "rules": [
+        "when"
+      ],
+      "sha256": "4cf360697531d17e465b36e16b4b8d5c4abaaf1ba731f692a786fdb5a36e6e2c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "BACKEND_STR",
+      "line": 16,
+      "end": 28,
+      "rules": [
+        "builtin"
+      ],
+      "sha256": "8a53ac6a7a054039ed63df5b1bf68f3ffe1a8ef7d3448f73d898bec39410d771"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "InitBuiltinConditionCache",
+      "line": 90,
+      "end": 108,
+      "rules": [
+        "builtin"
+      ],
+      "sha256": "40e1ac2417b20deb1cfc919168f6bbdd404abe44e1b24107e28a83a22e3407cd"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "EvalLogicBinaryExpr",
+      "line": 226,
+      "end": 232,
+      "rules": [
+        "logic"
+      ],
+      "sha256": "4bd5bd46d7dae937335aedfad990ffc99f31cb51cf49b6c827bbb320c32df486"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "CheckJudgeBinaryExpr",
+      "line": 259,
+      "end": 282,
+      "rules": [
+        "custom",
+        "builtin"
+      ],
+      "sha256": "72ab9eee551ab2a491f3c90bbbf6c96c04233eff517b38316219f311c56a8ef5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "CheckJudgeConditionExpr",
+      "line": 299,
+      "end": 304,
+      "rules": [
+        "custom"
+      ],
+      "sha256": "abdeb38db95e97ac65ae50aee015aa9de019bacde48e8d2405b3e3523dc4399f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "Eval",
+      "line": 387,
+      "end": 396,
+      "rules": [
+        "custom"
+      ],
+      "sha256": "3c38372b3fc46eb356113272fe2104a18edf6d01abc377feef76a7d8464761d2"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "CheckConditionOp",
+      "line": 432,
+      "end": 439,
+      "rules": [
+        "custom"
+      ],
+      "sha256": "85713bfe007c92f473831cc119e556aab4bf3be630156acdc03aebfd3e5384bd"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbol": "HandleFileConditionalCompilation",
+      "line": 462,
+      "end": 478,
+      "rules": [
+        "when"
+      ],
+      "sha256": "a5c8d92faa37edf6c6852b8ebe0351761bb3a31717889007c2ae7e561c7d81a9"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilationTables.cj",
+      "symbol": "TARGET_CONDITION",
+      "line": 5,
+      "end": 19,
+      "rules": [
+        "builtin"
+      ],
+      "sha256": "c9e162102c8362411bfe600e107497b305fe96b4cb7cde0334c19dfb0794c03e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilationTables.cj",
+      "symbol": "CONDITION_OP",
+      "line": 21,
+      "end": 42,
+      "rules": [
+        "builtin",
+        "custom"
+      ],
+      "sha256": "190e3fbdf082c5b4755794a34e07d82a8fb19d9e5d48b213fa2d4b06714bc55f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilationTables.cj",
+      "symbol": "ConditionSupportsOp",
+      "line": 76,
+      "end": 83,
+      "rules": [
+        "custom"
+      ],
+      "sha256": "f65e68a76720a1b2ebd464c139a4b77be259aee7cf64b62685e9cd602e4a2fc5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/Diags.cj",
+      "symbol": "DiagUseClosureCaptureVarAlone",
+      "line": 126,
+      "end": 138,
+      "rules": [
+        "spawn"
+      ],
+      "sha256": "5dabb6de244ec2f0f73234179335bfe73f2411909680a31e690c6b6034a37d55"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/SpawnExpr.cj",
+      "symbol": "SynSpawnExpr",
+      "line": 74,
+      "end": 122,
+      "rules": [
+        "spawn",
+        "future"
+      ],
+      "sha256": "06ce9d181870aa2f86b4d6847577f994bb78ef3b866e1b9e5c042e7cdfd35f32"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorExpr.cj",
+      "symbol": "Visit",
+      "line": 358,
+      "end": 372,
+      "rules": [
+        "spawn",
+        "future",
+        "hb",
+        "race"
+      ],
+      "sha256": "73947e49e639945d14b597844844fe2190a5ba68eb71c8edf9de479c36dcebf6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+      "symbol": "DesugarSynchronizedExpr",
+      "line": 242,
+      "end": 286,
+      "rules": [
+        "lock"
+      ],
+      "sha256": "375c016803498507c5ce656f517eff563505702973dea052472ab756adb340e5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbol": "ChkVarDeclAbstract",
+      "line": 334,
+      "end": 345,
+      "rules": [
+        "variable",
+        "context",
+        "function"
+      ],
+      "sha256": "85a304beaf0bad68faf18276a12a43b741952a16ec2d0b92e24e7685a10ddb18"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbol": "ChkLitConstExpr",
+      "line": 697,
+      "end": 710,
+      "rules": [
+        "expr"
+      ],
+      "sha256": "524ca07b2496cacdfe780f66b8817d809e9d53c411ab8f2834b7184bc8da699d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbol": "ChkArrayLit",
+      "line": 726,
+      "end": 735,
+      "rules": [
+        "expr"
+      ],
+      "sha256": "8720b7ebc059d4fecb2cebd56574141ac18a65d86a3c28c2c2dc2ea61915a57d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Types.cj",
+      "symbol": "IsStructArray",
+      "line": 562,
+      "end": 569,
+      "rules": [
+        "expr"
+      ],
+      "sha256": "bb09b36724b91539dd808a527390442f5863870b91107540ff6c5bae08f0320f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbol": "ChkRefExpr",
+      "line": 737,
+      "end": 760,
+      "rules": [
+        "expr"
+      ],
+      "sha256": "d44621aec33c29e794eae46929585a6e089e44a2d8c69a01165fe9df56aadc40"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbol": "ChkCallExpr",
+      "line": 762,
+      "end": 786,
+      "rules": [
+        "expr",
+        "function"
+      ],
+      "sha256": "761d71fa898d69945e78865806979b77054bd56728dfe90dc58c0c0c8f776dc2"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstEval.cj",
+      "symbol": "EvaluateInitializers",
+      "line": 101,
+      "end": 130,
+      "rules": [
+        "variable",
+        "context",
+        "function"
+      ],
+      "sha256": "f09dcddb202901d0a04037953e6f1f948b14d2d4ff9b671127de419ccd425518"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbol": "ChkAnnotations",
+      "line": 264,
+      "end": 282,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "9a3dbc9ace7d7e303741ac55ee5ed6619fd5ec814ac57d2c7f2b93b448428555"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbol": "TypeCheckClassLikeCheckAnnotationHasConstInit",
+      "line": 81,
+      "end": 97,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "b23709d30428f75383d5d5a83ba7a5c3d9742616379e16a82dd427025e08f771"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeCheckAnnotation.cj",
+      "symbol": "CheckAnnotations",
+      "line": 123,
+      "end": 157,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "00195c26d85c3419583d1e7659277981fcb7dd2e63c44fc42d6652553a5731de"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeCheckAnnotation.cj",
+      "symbol": "CheckAnnotationDecl",
+      "line": 160,
+      "end": 192,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "80d8374e81abd735db8bc44ff54b6f29a82fc31a57dd18d3c24653a25af8fb23"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "symbol": "CheckWire",
+      "line": 535,
+      "end": 579,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "96054e0dbcc0e1eac06b24bc5e3ccc2959664dea65950a5f30a1e222e2d7305b"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "symbol": "FunctionTarget",
+      "line": 581,
+      "end": 586,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "bd448a2f2a2f55b63ef62057ac244608feb9c44899b668d50bc539b74a992fb9"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "symbol": "Check",
+      "line": 588,
+      "end": 608,
+      "rules": [
+        "annotation"
+      ],
+      "sha256": "26879fe1683fa7734426dbcef0386964de45881a39afe60c63f57a787d2e2aa4"
+    }
+  ]
+}

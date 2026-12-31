@@ -1,0 +1,11 @@
+--- tv/final.ll
++++ right.mutant.ll
+@@ -824,7 +824,7 @@
+ 
+ shift.ok:                                         ; preds = %bb0
+   %sext = sext i8 %y to i32, !dbg !302
+-  %ashr = ashr i32 %x, %sext, !dbg !302
++  %ashr = lshr i32 %x, %sext, !dbg !302
+   store i32 %ashr, ptr %alloca, align 4
+   %0 = load i32, ptr %alloca, align 4, !dbg !302
+   ret i32 %0, !dbg !302

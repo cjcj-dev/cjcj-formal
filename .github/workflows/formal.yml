@@ -113,15 +113,41 @@ jobs:
           ref: ${{ needs.pins.outputs.llvm_sha }}
           path: repos/cjcj-llvm
           sparse-checkout: |
+            llvm/include/llvm/AsmParser/LLToken.h
+            llvm/include/llvm/CodeGen/AsmPrinter.h
             llvm/include/llvm/CodeGen/CJMetadata.h
+            llvm/include/llvm/CodeGen/CJStackPointerInserter.h
             llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h
             llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h
             llvm/include/llvm/CodeGen/GCMetadata.h
             llvm/include/llvm/CodeGen/MachineFunction.h
+            llvm/include/llvm/CodeGen/MachineInstr.h
+            llvm/include/llvm/CodeGen/Passes.h
             llvm/include/llvm/CodeGen/StackMapEncode.h
+            llvm/include/llvm/CodeGen/StackMaps.h
+            llvm/include/llvm/CodeGen/TargetFrameLowering.h
+            llvm/include/llvm/IR/CJIntrinsics.h
             llvm/include/llvm/IR/CJStructTypeGCInfo.h
+            llvm/include/llvm/IR/CallingConv.h
             llvm/include/llvm/IR/DerivedTypes.h
+            llvm/include/llvm/IR/Function.h
+            llvm/include/llvm/IR/IRBuilder.h
+            llvm/include/llvm/IR/Instructions.h
+            llvm/include/llvm/IR/IntrinsicInst.h
+            llvm/include/llvm/IR/Intrinsics.td
+            llvm/include/llvm/IR/SafepointIRVerifier.h
             llvm/include/llvm/IR/Statepoint.h
+            llvm/include/llvm/MC/MCObjectFileInfo.h
+            llvm/lib/Analysis/AliasSetTracker.cpp
+            llvm/lib/Analysis/BasicAliasAnalysis.cpp
+            llvm/lib/Analysis/LoopAccessAnalysis.cpp
+            llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
+            llvm/lib/Analysis/MemoryLocation.cpp
+            llvm/lib/Analysis/MemorySSA.cpp
+            llvm/lib/Analysis/ValueTracking.cpp
+            llvm/lib/Analysis/VectorUtils.cpp
+            llvm/lib/AsmParser/LLLexer.cpp
+            llvm/lib/AsmParser/LLParser.cpp
             llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp
             llvm/lib/CodeGen/CJBarrierLowering.cpp
             llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp
@@ -131,22 +157,42 @@ jobs:
             llvm/lib/CodeGen/CallingConvLower.cpp
             llvm/lib/CodeGen/FixupStatepointCallerSaved.cpp
             llvm/lib/CodeGen/GCMetadata.cpp
+            llvm/lib/CodeGen/GlobalMerge.cpp
+            llvm/lib/CodeGen/MachineFunction.cpp
+            llvm/lib/CodeGen/MachineInstr.cpp
             llvm/lib/CodeGen/PrologEpilogInserter.cpp
+            llvm/lib/CodeGen/SelectionDAG/InstrEmitter.cpp
+            llvm/lib/CodeGen/SelectionDAG/SelectionDAGBuilder.cpp
             llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp
+            llvm/lib/CodeGen/StackColoring.cpp
             llvm/lib/CodeGen/StackMaps.cpp
             llvm/lib/CodeGen/TargetFrameLoweringImpl.cpp
+            llvm/lib/CodeGen/TargetLoweringBase.cpp
+            llvm/lib/CodeGen/TargetPassConfig.cpp
+            llvm/lib/IR/AsmWriter.cpp
             llvm/lib/IR/BuiltinGCs.cpp
+            llvm/lib/IR/CJIntrinsics.cpp
             llvm/lib/IR/CJStructTypeGCInfo.cpp
+            llvm/lib/IR/IRBuilder.cpp
+            llvm/lib/IR/Instruction.cpp
             llvm/lib/IR/Mangler.cpp
             llvm/lib/IR/Module.cpp
             llvm/lib/IR/SafepointIRVerifier.cpp
+            llvm/lib/IR/Statepoint.cpp
+            llvm/lib/IR/Value.cpp
+            llvm/lib/IR/Verifier.cpp
             llvm/lib/MC/MCObjectFileInfo.cpp
+            llvm/lib/Target/AArch64/AArch64AsmPrinter.cpp
             llvm/lib/Target/AArch64/AArch64AsmPrinter.h
+            llvm/lib/Target/AArch64/AArch64AvoidTrailingCall.cpp
+            llvm/lib/Target/AArch64/AArch64CallingConvention.h
             llvm/lib/Target/AArch64/AArch64CallingConvention.td
             llvm/lib/Target/AArch64/AArch64FastISel.cpp
             llvm/lib/Target/AArch64/AArch64FrameLowering.cpp
             llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
+            llvm/lib/Target/AArch64/AArch64ISelLowering.h
             llvm/lib/Target/AArch64/AArch64InstrInfo.cpp
+            llvm/lib/Target/AArch64/AArch64InstrInfo.h
             llvm/lib/Target/AArch64/AArch64PrologueEpilogue.cpp
             llvm/lib/Target/AArch64/AArch64RegisterInfo.cpp
             llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp
@@ -154,14 +200,37 @@ jobs:
             llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp
             llvm/lib/Target/X86/CangjieX86MCInstLower.cpp
             llvm/lib/Target/X86/X86AsmPrinter.cpp
+            llvm/lib/Target/X86/X86AsmPrinter.h
+            llvm/lib/Target/X86/X86AvoidTrailingCall.cpp
+            llvm/lib/Target/X86/X86CallFrameOptimization.cpp
             llvm/lib/Target/X86/X86CallingConv.td
             llvm/lib/Target/X86/X86FastISel.cpp
             llvm/lib/Target/X86/X86FrameLowering.cpp
             llvm/lib/Target/X86/X86ISelLoweringCall.cpp
             llvm/lib/Target/X86/X86MCInstLower.cpp
             llvm/lib/Target/X86/X86RegisterInfo.cpp
+            llvm/lib/Transforms/IPO/ArgumentPromotion.cpp
+            llvm/lib/Transforms/IPO/DeadArgumentElimination.cpp
+            llvm/lib/Transforms/IPO/SCCP.cpp
+            llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp
+            llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+            llvm/lib/Transforms/Scalar/DeadStoreElimination.cpp
+            llvm/lib/Transforms/Scalar/EarlyCSE.cpp
+            llvm/lib/Transforms/Scalar/GVN.cpp
+            llvm/lib/Transforms/Scalar/LICM.cpp
+            llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp
+            llvm/lib/Transforms/Scalar/MemCpyOptimizer.cpp
             llvm/lib/Transforms/Scalar/RewriteStatepointsForGC.cpp
+            llvm/lib/Transforms/Scalar/SCCP.cpp
             llvm/lib/Transforms/Scalar/SROA.cpp
+            llvm/lib/Transforms/Scalar/TailRecursionElimination.cpp
+            llvm/lib/Transforms/Utils/CodeExtractor.cpp
+            llvm/lib/Transforms/Utils/Local.cpp
+            llvm/lib/Transforms/Utils/VNCoercion.cpp
+            llvm/lib/Transforms/Vectorize/LoopVectorizationLegality.cpp
+            llvm/lib/Transforms/Vectorize/LoopVectorizationPlanner.cpp
+            llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+            llvm/lib/Transforms/Vectorize/VectorCombine.cpp
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - name: Install OpenJDK 17, GCC, Clang, Z3 & TLA+ TLC
         run: |
@@ -362,15 +431,41 @@ jobs:
           ref: ${{ needs.pins.outputs.llvm_sha }}
           path: repos/cjcj-llvm
           sparse-checkout: |
+            llvm/include/llvm/AsmParser/LLToken.h
+            llvm/include/llvm/CodeGen/AsmPrinter.h
             llvm/include/llvm/CodeGen/CJMetadata.h
+            llvm/include/llvm/CodeGen/CJStackPointerInserter.h
             llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h
             llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h
             llvm/include/llvm/CodeGen/GCMetadata.h
             llvm/include/llvm/CodeGen/MachineFunction.h
+            llvm/include/llvm/CodeGen/MachineInstr.h
+            llvm/include/llvm/CodeGen/Passes.h
             llvm/include/llvm/CodeGen/StackMapEncode.h
+            llvm/include/llvm/CodeGen/StackMaps.h
+            llvm/include/llvm/CodeGen/TargetFrameLowering.h
+            llvm/include/llvm/IR/CJIntrinsics.h
             llvm/include/llvm/IR/CJStructTypeGCInfo.h
+            llvm/include/llvm/IR/CallingConv.h
             llvm/include/llvm/IR/DerivedTypes.h
+            llvm/include/llvm/IR/Function.h
+            llvm/include/llvm/IR/IRBuilder.h
+            llvm/include/llvm/IR/Instructions.h
+            llvm/include/llvm/IR/IntrinsicInst.h
+            llvm/include/llvm/IR/Intrinsics.td
+            llvm/include/llvm/IR/SafepointIRVerifier.h
             llvm/include/llvm/IR/Statepoint.h
+            llvm/include/llvm/MC/MCObjectFileInfo.h
+            llvm/lib/Analysis/AliasSetTracker.cpp
+            llvm/lib/Analysis/BasicAliasAnalysis.cpp
+            llvm/lib/Analysis/LoopAccessAnalysis.cpp
+            llvm/lib/Analysis/MemoryDependenceAnalysis.cpp
+            llvm/lib/Analysis/MemoryLocation.cpp
+            llvm/lib/Analysis/MemorySSA.cpp
+            llvm/lib/Analysis/ValueTracking.cpp
+            llvm/lib/Analysis/VectorUtils.cpp
+            llvm/lib/AsmParser/LLLexer.cpp
+            llvm/lib/AsmParser/LLParser.cpp
             llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp
             llvm/lib/CodeGen/CJBarrierLowering.cpp
             llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp
@@ -380,22 +475,42 @@ jobs:
             llvm/lib/CodeGen/CallingConvLower.cpp
             llvm/lib/CodeGen/FixupStatepointCallerSaved.cpp
             llvm/lib/CodeGen/GCMetadata.cpp
+            llvm/lib/CodeGen/GlobalMerge.cpp
+            llvm/lib/CodeGen/MachineFunction.cpp
+            llvm/lib/CodeGen/MachineInstr.cpp
             llvm/lib/CodeGen/PrologEpilogInserter.cpp
+            llvm/lib/CodeGen/SelectionDAG/InstrEmitter.cpp
+            llvm/lib/CodeGen/SelectionDAG/SelectionDAGBuilder.cpp
             llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp
+            llvm/lib/CodeGen/StackColoring.cpp
             llvm/lib/CodeGen/StackMaps.cpp
             llvm/lib/CodeGen/TargetFrameLoweringImpl.cpp
+            llvm/lib/CodeGen/TargetLoweringBase.cpp
+            llvm/lib/CodeGen/TargetPassConfig.cpp
+            llvm/lib/IR/AsmWriter.cpp
             llvm/lib/IR/BuiltinGCs.cpp
+            llvm/lib/IR/CJIntrinsics.cpp
             llvm/lib/IR/CJStructTypeGCInfo.cpp
+            llvm/lib/IR/IRBuilder.cpp
+            llvm/lib/IR/Instruction.cpp
             llvm/lib/IR/Mangler.cpp
             llvm/lib/IR/Module.cpp
             llvm/lib/IR/SafepointIRVerifier.cpp
+            llvm/lib/IR/Statepoint.cpp
+            llvm/lib/IR/Value.cpp
+            llvm/lib/IR/Verifier.cpp
             llvm/lib/MC/MCObjectFileInfo.cpp
+            llvm/lib/Target/AArch64/AArch64AsmPrinter.cpp
             llvm/lib/Target/AArch64/AArch64AsmPrinter.h
+            llvm/lib/Target/AArch64/AArch64AvoidTrailingCall.cpp
+            llvm/lib/Target/AArch64/AArch64CallingConvention.h
             llvm/lib/Target/AArch64/AArch64CallingConvention.td
             llvm/lib/Target/AArch64/AArch64FastISel.cpp
             llvm/lib/Target/AArch64/AArch64FrameLowering.cpp
             llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
+            llvm/lib/Target/AArch64/AArch64ISelLowering.h
             llvm/lib/Target/AArch64/AArch64InstrInfo.cpp
+            llvm/lib/Target/AArch64/AArch64InstrInfo.h
             llvm/lib/Target/AArch64/AArch64PrologueEpilogue.cpp
             llvm/lib/Target/AArch64/AArch64RegisterInfo.cpp
             llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp
@@ -403,14 +518,37 @@ jobs:
             llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp
             llvm/lib/Target/X86/CangjieX86MCInstLower.cpp
             llvm/lib/Target/X86/X86AsmPrinter.cpp
+            llvm/lib/Target/X86/X86AsmPrinter.h
+            llvm/lib/Target/X86/X86AvoidTrailingCall.cpp
+            llvm/lib/Target/X86/X86CallFrameOptimization.cpp
             llvm/lib/Target/X86/X86CallingConv.td
             llvm/lib/Target/X86/X86FastISel.cpp
             llvm/lib/Target/X86/X86FrameLowering.cpp
             llvm/lib/Target/X86/X86ISelLoweringCall.cpp
             llvm/lib/Target/X86/X86MCInstLower.cpp
             llvm/lib/Target/X86/X86RegisterInfo.cpp
+            llvm/lib/Transforms/IPO/ArgumentPromotion.cpp
+            llvm/lib/Transforms/IPO/DeadArgumentElimination.cpp
+            llvm/lib/Transforms/IPO/SCCP.cpp
+            llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp
+            llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+            llvm/lib/Transforms/Scalar/DeadStoreElimination.cpp
+            llvm/lib/Transforms/Scalar/EarlyCSE.cpp
+            llvm/lib/Transforms/Scalar/GVN.cpp
+            llvm/lib/Transforms/Scalar/LICM.cpp
+            llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp
+            llvm/lib/Transforms/Scalar/MemCpyOptimizer.cpp
             llvm/lib/Transforms/Scalar/RewriteStatepointsForGC.cpp
+            llvm/lib/Transforms/Scalar/SCCP.cpp
             llvm/lib/Transforms/Scalar/SROA.cpp
+            llvm/lib/Transforms/Scalar/TailRecursionElimination.cpp
+            llvm/lib/Transforms/Utils/CodeExtractor.cpp
+            llvm/lib/Transforms/Utils/Local.cpp
+            llvm/lib/Transforms/Utils/VNCoercion.cpp
+            llvm/lib/Transforms/Vectorize/LoopVectorizationLegality.cpp
+            llvm/lib/Transforms/Vectorize/LoopVectorizationPlanner.cpp
+            llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+            llvm/lib/Transforms/Vectorize/VectorCombine.cpp
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - name: Install GCC, Clang, LLVM tools & Z3
         run: |
@@ -451,6 +589,25 @@ jobs:
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
             | tee -a formal_llvm_abi.log
+      - name: Verify Step A/B/C Offline Engines & Z3 SMT2 Replay
+        run: |
+          (cd engines/cbmc_branch_mcdc && python3 -B -m unittest test_coverage)
+          (cd engines/cjcj_branch_mutation && python3 -B -m unittest test_branch_mutator)
+          python3 - <<'EOF'
+          from pathlib import Path
+          import z3
+          smt_dir = Path("engines/chir_alive2_tv/smt2")
+          files = sorted(smt_dir.rglob("*.smt2"))
+          unsat = sat = other = 0
+          for f in files:
+              s = z3.Solver(); s.set("timeout", 15000); s.from_file(str(f))
+              r = s.check()
+              if r == z3.unsat: unsat += 1
+              elif r == z3.sat: sat += 1
+              else: other += 1
+          print(f"[PASS] chir_alive2_tv offline smt2 replay: total={len(files)} unsat={unsat} sat={sat} other={other}")
+          assert len(files) == 75 and unsat == 59 and sat == 16 and other == 0
+          EOF
       - name: Publish LLVM/ABI/Coverage Summary
         if: always()
         run: |

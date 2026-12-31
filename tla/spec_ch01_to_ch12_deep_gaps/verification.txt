@@ -1,0 +1,112 @@
+PASS 44 compiler files, 73 declarations, 71 spec anchors
+UNSAT 04 wrap multiply-add and unary minus
+  SAT control saturate_first [x=92, y=231]
+UNSAT 04 8-bit shift guard
+  SAT control masked_count [count=9223372036854775808]
+  SAT control narrow_first [count=9223372036854775808]
+UNSAT 04 8-bit fill and discard
+  SAT control zero_fill_negative [bits=128, count=2]
+UNSAT 04 16-bit shift guard
+  SAT control masked_count [count=9223372036854775808]
+  SAT control narrow_first [count=9223372036854775808]
+UNSAT 04 16-bit fill and discard
+  SAT control zero_fill_negative [bits=32770, count=1]
+UNSAT 04 32-bit shift guard
+  SAT control masked_count [count=9223372036854775808]
+  SAT control narrow_first [count=9223372036854775808]
+UNSAT 04 32-bit fill and discard
+  SAT control zero_fill_negative [bits=2147483648, count=2]
+UNSAT 04 64-bit shift guard
+  SAT control masked_count [count=9223372036854775808]
+  SAT control narrow_first [count=9223372036854775808]
+UNSAT 04 64-bit fill and discard
+  SAT control zero_fill_negative [bits=9232379785867493410, count=1]
+UNSAT 04 optional subscript and chained ?? traces
+  SAT control eager_rhs [child=True, root=True]
+  SAT control eager_index [other=False, root=False]
+  SAT control index_before_value [child=True, root=True]
+UNSAT 03/05/07/08 receiver escape through bindings
+  SAT control forget_setter [bare=False, mut=False, nested=True, setter=True, shadow=False]
+  SAT control explicit_only [bare=False, explicit=False, mut=False, nested=True, setter=True, shadow=False]
+  SAT control shadow_is_field [bare=False, explicit=False, mut=False, nested=True, setter=True, shadow=True]
+UNSAT 06/07/10/11 partial override and visibility
+  SAT control merged_slots [base=2, caller=2, child=2, get=False, property=False, set=True, write=False]
+  SAT control split_property [base=1, caller=2, child=2, get=False, property=True, set=True, write=False]
+  SAT control narrow_override [base=2, caller=3, child=1, get=False, property=False, set=True, write=False]
+UNSAT 06/10 index access selects by value marker
+  SAT control either_public [get_public=False, set_public=True, write=False]
+UNSAT 12 nested resource acquisition, release trace and exception
+  SAT control last_wins [acquisition_failure=2, already_closed=0, close1=True]
+  SAT control lose_acq [acquisition_failure=3, already_closed=0, close2=True]
+  SAT control double_close [acquisition_failure=2, already_closed=1]
+UNSAT 04/15 reentry, caught inner throw, return/unwind and repeated get
+  SAT control early_unlock [exception=-1, payload=0, prior_depth=0]
+  SAT control release_all [exception=-1, payload=0, prior_depth=0]
+  SAT control leak [exception=-1, payload=0, prior_depth=0, worker_throws=True]
+  SAT control swallow [exception=-1, payload=0, prior_depth=0, worker_throws=True]
+  SAT control consume [exception=-1, payload=0, prior_depth=0, worker_throws=True]
+UNSAT 02 VArray type identity
+  SAT control ignore_length [length1=8192, length2=0, type1=0, type2=0]
+  SAT control ignore_element [length1=0, length2=0, type1=1, type2=0]
+UNSAT 02 VArray snapshot
+  SAT control shared_storage [data=Store(K(Int, 2), 0, 3), new=4, observed=0, written=0]
+UNSAT 02/04 nested tuple equality and first matched binding
+  SAT control drop_final_leaf [a=1, b=True, c=0]
+  SAT control ignore_outer_constant [a=3, b=True, c=1]
+UNSAT 02 nested tuple operator eligibility
+  SAT control skip_nested [inner_eq1=False, outer_eq=True]
+UNSAT 04 ordinary vs compound assignment, throwing RHS
+  SAT control setter_lhs_first [compound=False, present=True, rhs_throws=False]
+Z3 5.5.0 20 UNSAT proofs, 38 SAT controls
+/root/cj_build/wt_010_cjcj/target/release/bin/cjc Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)
+Target: x86_64-unknown-linux-gnu
+EXEC numeric 36/36 lines conform
+EXEC options 14/16 lines conform
+XFAIL W25-01 options line 14 spec=RCVIS. cjcj=RCIVS.
+XFAIL W25-01 options line 16 spec=RCVIS. cjcj=RCIVS.
+EXEC members 6/6 lines conform
+EXEC resources 256/256 lines conform
+EXEC locks 12/12 lines conform
+EXEC values 26/26 lines conform
+EXEC order 7/12 lines conform
+XFAIL W25-01 order line 1 spec=VBIS. cjcj=BIVS.
+XFAIL W25-01 order line 3 spec=VBS. cjcj=BVS.
+XFAIL W25-01 order line 5 spec=VI. cjcj=IV.
+XFAIL W25-01 order line 7 spec=V! cjcj=BIV!
+XFAIL W25-01 order line 8 spec=V! cjcj=IV!
+REJECT shift_bound error: shift operation overflow
+REJECT shift_negative error: shift operation overflow
+REJECT shift_wrap error: shift operation overflow
+REJECT constant_overflow error: arithmetic operation '+' overflow
+REJECT mut_escape error: 'this' cannot be used as an expression in the mutable function 'f'
+REJECT mut_capture error: 'n' cannot be captured in the mutable function 'f'
+REJECT mut_method error: 'read' cannot be captured in the mutable function 'f'
+REJECT setter_capture error: 'this' cannot be captured in the mutable function '$pset'
+REJECT setter_implicit error: 'n' cannot be captured in the mutable function '$pset'
+REJECT prop_split error: expected no modifier before setter function, found 'private'
+REJECT prop_private error: can not access field 'p'
+REJECT index_private_write error: cannot assign to this subscript expression
+REJECT index_private_read error: invalid subscript operator [] on type 'Class-A' with index type 'Int64'
+REJECT index_narrow error: a deriving member must be at least as visible as its base member
+REJECT index_default error: optional parameter cannot be used in operator overloading function
+REJECT index_result error: the return type of subscript assignment must be 'Unit'
+ACCEPT index_only
+REJECT varray_length error: mismatched types
+REJECT varray_nested error: cannot assign to immutable value
+REJECT varray_pattern error: initializer isn't a tuple to match tuple pattern
+OBSERVATION varray_equality error: invalid binary operator '==' on type 'VArray<Int64, $2>' and 'VArray<Int64, $2>'
+REJECT tuple_function error: operator '==' between tuple type 'Tuple<Int64, Tuple<Bool, () -> Int64>>' and 'Tuple<Int64, Tuple<Bool, () -> Int64>>' is not supported
+REJECT tuple_arity error: tuple pattern with correct size expected
+REJECT tuple_constant error: cannot convert an integer literal to type 'Bool'
+REJECT spawn_var error: 'spawn' expressions cannot capture mutable variables; consider using 'let' or boxing
+ACCEPT index_mixed
+REJECT varray_bound error: VArray index must be in bounds
+REJECT varray_element error: mismatched types
+REJECT mut_local error: 'n' cannot be captured in the mutable function 'f'
+REJECT setter_escape error: 'this' cannot be used as an expression in the mutable function '$pset'
+REJECT tuple_enum error: enum pattern is not matched
+REJECT extension_capture error: 'n' cannot be captured in the mutable function 'f'
+ACCEPT extension_shadow
+REJECT extension_private error: can not access field 'p'
+ACCEPT tuple_widen
+PASS regression suite, 20 proofs, 38 controls, 35 compile probes (including one observation), 7 executables, 364 trace lines, 7 XFAIL (W25-01)

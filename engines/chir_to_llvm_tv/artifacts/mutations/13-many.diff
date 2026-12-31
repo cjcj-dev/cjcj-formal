@@ -1,0 +1,13 @@
+--- tv/final.ll
++++ many.mutant.ll
+@@ -517,8 +517,8 @@
+ 
+ bb0:                                              ; preds = %allocas
+   switch i64 %x, label %bb6 [
+-    i64 0, label %bb3
+-    i64 1, label %bb4
++    i64 0, label %bb4
++    i64 1, label %bb3
+     i64 2, label %bb5
+   ], !dbg !239
+ 

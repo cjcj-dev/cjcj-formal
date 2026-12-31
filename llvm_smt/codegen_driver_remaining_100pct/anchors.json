@@ -1,0 +1,1828 @@
+{
+  "suite": "codegen_driver_remaining_100pct",
+  "repo": "cjcj",
+  "revision": "b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863",
+  "baseline": "cjcj-formal and wave24_codex_formal plus other available wave25 manifests, extract_entries and literal source paths",
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ExprDispatcher.cj",
+      "model": "lowering",
+      "symbols": [
+        "DispatchExpression"
+      ],
+      "lines": {
+        "DispatchExpression": 5
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "1dcea7b6530de984b98264c5e1f8fb86f10abe3d1af614a1dad7d9af369bdf65"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ConstantExprDispatcher.cj",
+      "model": "lowering",
+      "symbols": [
+        "HandleConstantExpression"
+      ],
+      "lines": {
+        "HandleConstantExpression": 3
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "7fd392b371203efc022d263d79928896f47a1ad110040c4bb4e35473ffb06da4"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/UnaryExprDispatcher.cj",
+      "model": "lowering",
+      "symbols": [
+        "HandleUnaryExpression",
+        "HandleNegExpression"
+      ],
+      "lines": {
+        "HandleUnaryExpression": 22,
+        "HandleNegExpression": 6
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "748f56fbe2acad6d10872611400501b9cb0f1193816d770adab5a2a506b48839"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LogicalOpImpl.cj",
+      "model": "lowering",
+      "symbols": [
+        "GenerateBooleanOperation",
+        "IsBooleanBinaryExprKind"
+      ],
+      "lines": {
+        "GenerateBooleanOperation": 5,
+        "IsBooleanBinaryExprKind": 41
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "fb137d2543452bbe0058bd1a58d299dd048830f824d7c196b901a5decfba9e9b"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/RuneParse.cj",
+      "model": "lowering",
+      "symbols": [
+        "TryEmitRuneParse",
+        "MatchRuneStringUse"
+      ],
+      "lines": {
+        "TryEmitRuneParse": 98,
+        "MatchRuneStringUse": 21
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "5f74282b774c2a42b883a1cd6b8036ccb3354717863a543a9975a43d28935156"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IntrinsicsDispatcher.cj",
+      "model": "lowering",
+      "symbols": [
+        "IsMathIntrinsic",
+        "GenerateArrayIndex"
+      ],
+      "lines": {
+        "IsMathIntrinsic": 316,
+        "GenerateArrayIndex": 655
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "e93f58cdb5f23e585db9c6b2b0ffb9747908c30fe342df013aa8415e048cdfe5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderIntrinsic.cj",
+      "model": "lowering",
+      "symbols": [
+        "CallIntrinsicFuncRefEq",
+        "IntrinsicLLVMName",
+        "CallMathIntrinsics",
+        "CallIntrinsicForUninitialized"
+      ],
+      "lines": {
+        "CallIntrinsicFuncRefEq": 480,
+        "IntrinsicLLVMName": 158,
+        "CallMathIntrinsics": 397,
+        "CallIntrinsicForUninitialized": 415
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "636ff9c257576f5d6fd1b25e17e88f085f96fc691a23c24bb2fd8b70190aaece"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/IntLiteral.cj",
+      "model": "lowering",
+      "symbols": [
+        "CalcWrappingValue",
+        "GetRealTypeKindOfNative"
+      ],
+      "lines": {
+        "CalcWrappingValue": 134,
+        "GetRealTypeKindOfNative": 123
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "c53793e69f0e65c853455d4fd89c273f776118353ffa834e8faa63b486f0636a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/LambdaImpl.cj",
+      "model": "closures",
+      "symbols": [
+        "GenerateLambdaExpression"
+      ],
+      "lines": {
+        "GenerateLambdaExpression": 3
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "a70a5eeec9af422c17bb080de67b75634218d77c74bf48cc9263ba49964a1ecc"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OtherExprDispatcher.cj",
+      "model": "closures",
+      "symbols": [
+        "HandleOthersExpression"
+      ],
+      "lines": {
+        "HandleOthersExpression": 15
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "74253e4196c2499d57b13315b6c4649c5b0bf77b2e7c921cd3c9cdfad51957e6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/SpawnExprImpl.cj",
+      "model": "closures",
+      "symbols": [
+        "GenerateSpawn",
+        "GenerateSpawnWithExecuteClosure"
+      ],
+      "lines": {
+        "GenerateSpawn": 5,
+        "GenerateSpawnWithExecuteClosure": 25
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "488ea67995918e22bf721e296a7acdb572409f0047a202a19a285f86518bd3f5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "model": "closures",
+      "symbols": [
+        "GenerateGenericTypeCast",
+        "EmitBoxExpression",
+        "EmitUnBoxExpression"
+      ],
+      "lines": {
+        "GenerateGenericTypeCast": 367,
+        "EmitBoxExpression": 124,
+        "EmitUnBoxExpression": 197
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "08628c9e13a746deafec75a37efb77397a78b2a3be29aa2ba462ee4d9186aba0"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InterfaceExtensionDef.cj",
+      "model": "closures",
+      "symbols": [
+        "CheckGenericParams",
+        "NeedGenerateFnForGenericType",
+        "HasRepeatedTypeArgIds",
+        "GenerateOuterTiFn"
+      ],
+      "lines": {
+        "CheckGenericParams": 336,
+        "NeedGenerateFnForGenericType": 235,
+        "HasRepeatedTypeArgIds": 593,
+        "GenerateOuterTiFn": 476
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "c8724fb59d2cb158b1105ad85488f414382c4b1cdbd75dd1f9d0b029ce16e5e6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderTypeInfo.cj",
+      "model": "closures",
+      "symbols": [
+        "GetRealUUIDForAutoEnvClass",
+        "GetRuntimeFuncTypeArgIndex"
+      ],
+      "lines": {
+        "GetRealUUIDForAutoEnvClass": 32,
+        "GetRuntimeFuncTypeArgIndex": 671
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "ef71e30949105563f02cdac0f36dd0693a66fa802bf22fa64d4fdcd81b5b10df"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ExtensionPredicateArity_test.cj",
+      "model": "closures",
+      "symbols": [
+        "repeatedGenericTypeArgsNeedWhereCondition",
+        "functionTypeArgsMapToRuntimeSignatureSlots"
+      ],
+      "lines": {
+        "repeatedGenericTypeArgsNeedWhereCondition": 13,
+        "functionTypeArgsMapToRuntimeSignatureSlots": 26
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "c1bd457cae1e6f8c92ab2fcc450f289bb322837d80da69c2ed3f420be561b374"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTCasting.cj",
+      "model": "closures",
+      "symbols": [
+        "IsClassLikeTy",
+        "IsArrayTy"
+      ],
+      "lines": {
+        "IsClassLikeTy": 53,
+        "IsArrayTy": 57
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "e545790efce341bfb87ceadb713e0910cc0504237c586d929bf78e2db0d7be43"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/ReferenceType.cj",
+      "model": "closures",
+      "symbols": [
+        "IsReferenceType"
+      ],
+      "lines": {
+        "IsReferenceType": 3
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "ef9d09593dc3989b71938a93466f3dcbbc62b4ad5ca9f97138136fbc835e482d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/MonoItem.cj",
+      "model": "closures",
+      "symbols": [
+        "RecordResolvedMethod",
+        "FindResolvedMethod",
+        "RecordCallee"
+      ],
+      "lines": {
+        "RecordResolvedMethod": 84,
+        "FindResolvedMethod": 91,
+        "RecordCallee": 101
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "fdf6b8082f7bca472384cfcdef02df893f71f73a7bebaac7ff2299e55eb48c5a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CallerLocality.cj",
+      "model": "locality",
+      "symbols": [
+        "CallerLocalityFunctionOrder",
+        "IsCallerLocalityRoot"
+      ],
+      "lines": {
+        "CallerLocalityFunctionOrder": 35,
+        "IsCallerLocalityRoot": 29
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "b901d206cf3ae77237b3ddf94e3e5dbd2ce888e8f2ff3823ccc5da597d1aad69"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CallerLocality_test.cj",
+      "model": "locality",
+      "symbols": [
+        "mutualRecursionTerminatesAndKeepsEveryFunction",
+        "repeatedOrdersAreDeterministic"
+      ],
+      "lines": {
+        "mutualRecursionTerminatesAndKeepsEveryFunction": 89,
+        "repeatedOrdersAreDeterministic": 40
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "498ba088b002e40f8d1c548af1efae7e8bcd9b76e69837b9b364c81b13cc40f3"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "model": "targets",
+      "symbols": [
+        "GenerateToolChain"
+      ],
+      "lines": {
+        "GenerateToolChain": 30
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "d87916e1663010654cc3f2c8bcdf6f8a9e498ad26a246d04ac3411fc81af8a87"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolChain.cj",
+      "model": "targets",
+      "symbols": [
+        "GetDynamicLinkerPath"
+      ],
+      "lines": {
+        "GetDynamicLinkerPath": 130
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "ef8eb2b53995d7ce4f59b02a6ab63aeea722e8bf59f5a75ee1b59e9c5cb2b1a8"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "model": "targets",
+      "symbols": [
+        "CheckTargetCPUOption"
+      ],
+      "lines": {
+        "CheckTargetCPUOption": 227
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "54e9eb1d41ae639cca3f8517747435a130f7b02b23bd2b9d39fd64bc12b393b7"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/TargetCPUs.cj",
+      "model": "targets",
+      "symbols": [
+        "X86_64_TARGET_CPUS",
+        "AARCH64_TARGET_CPUS"
+      ],
+      "lines": {
+        "X86_64_TARGET_CPUS": 4,
+        "AARCH64_TARGET_CPUS": 20
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "0c58da1802eabda22d7a35c57f11275f83b5dc412e525d07426a716498615493"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/MachO.cj",
+      "model": "targets",
+      "symbols": [
+        "GetTargetArchString"
+      ],
+      "lines": {
+        "GetTargetArchString": 468
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "0efe7ac0c4b4ca1f32a87127b0dcc85f4b7bbc87197311f1bd131f39f20bdfdf"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "model": "targets",
+      "symbols": [
+        "GetPassPluginFileName",
+        "GetLTOPostlinkPipeline"
+      ],
+      "lines": {
+        "GetPassPluginFileName": 19,
+        "GetLTOPostlinkPipeline": 31
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "2ae8b42b1f2fc1aac241251eafacc903cd84ff66a7c101d4ad871f80e6652099"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/Darwin_CJNATIVE.cj",
+      "model": "targets",
+      "symbols": [
+        "GenerateLinkOptionsForLTO",
+        "GenerateArchiveTool",
+        "GenerateLinkingTool",
+        "AppendPlatformVersionArgs"
+      ],
+      "lines": {
+        "GenerateLinkOptionsForLTO": 33,
+        "GenerateArchiveTool": 98,
+        "GenerateLinkingTool": 146,
+        "AppendPlatformVersionArgs": 19
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "58d618b3f9cfd27a9ddb152af83996d21898bee7622416f416ffccf0b9ddd888"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/Utils.cj",
+      "model": "targets",
+      "symbols": [
+        "PrepareArchiveOutput",
+        "GetDarwinSDKVersion"
+      ],
+      "lines": {
+        "PrepareArchiveOutput": 112,
+        "GetDarwinSDKVersion": 80
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "f17a17dd2e9d873ab27171896b77c081701fa4631327f029dca9e8ca7af551d6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/Archive_output_test.cj",
+      "model": "targets",
+      "symbols": [
+        "DarwinLtoKeepsDeferredFileRemoval",
+        "PreserveDirectoriesAndReplaceFiles"
+      ],
+      "lines": {
+        "DarwinLtoKeepsDeferredFileRemoval": 135,
+        "PreserveDirectoriesAndReplaceFiles": 175
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "0444121432015490d804fe2a53b2154a8da829c33c7fbbe562cb7301e7bcd2f5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/MachO_cross_host_test.cj",
+      "model": "targets",
+      "symbols": [
+        "LtoPassPluginFollowsTheHost"
+      ],
+      "lines": {
+        "LtoPassPluginFollowsTheHost": 268
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "d0e3c8a33c6552869364bf3f8e97ebdcba900ec45056b613ea11379cadfbd21f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/LTO_postlink_test.cj",
+      "model": "targets",
+      "symbols": [
+        "PipelineKeepsTheLtoModeAndLevel"
+      ],
+      "lines": {
+        "PipelineKeepsTheLtoModeAndLevel": 77
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "a70b23c595d4cd5c3db9a0c92c89f7fceb0e40aaf23e51a67a3d03e9710f7b8e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsEntry.cj",
+      "model": "windows",
+      "symbols": [
+        "ResolveWindowsEntry",
+        "FindWindowsEntry",
+        "GetApplicationPath"
+      ],
+      "lines": {
+        "ResolveWindowsEntry": 19,
+        "FindWindowsEntry": 62,
+        "GetApplicationPath": 71
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "76d7aff6683191c4f67dd643f872f37dbbb1fbc2c515299bbb9b99d06d8b8491"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile.cj",
+      "model": "windows",
+      "symbols": [
+        "WindowsLinkerNeedsResponseFile",
+        "AppendWindowsQuotedArgument",
+        "SerializeWindowsResponseFile"
+      ],
+      "lines": {
+        "WindowsLinkerNeedsResponseFile": 16,
+        "AppendWindowsQuotedArgument": 32,
+        "SerializeWindowsResponseFile": 60
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "c0e98c7d12d91d652158e593c8a90951ae25b43c2e01f144591483b5d4f7ed16"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WindowsResponseFile_test.cj",
+      "model": "windows",
+      "symbols": [
+        "OnlyTheWindowsLinkerUsesTheSizeFallback",
+        "CrtEscapingPreservesArgumentBoundaries"
+      ],
+      "lines": {
+        "OnlyTheWindowsLinkerUsesTheSizeFallback": 22,
+        "CrtEscapingPreservesArgumentBoundaries": 12
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "1ed0a94dac7a354686dd9684a23ffce5e78099e28a7e841631ee9805da0344ba"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "model": "wasm",
+      "symbols": [
+        "readExportUleb128",
+        "VerifyWasmFunctionExports"
+      ],
+      "lines": {
+        "readExportUleb128": 26,
+        "VerifyWasmFunctionExports": 175
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "d822315d0661f1909b31cd55de2bbc0632c9d63266ce968778bf404b774451fb"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify_test.cj",
+      "model": "wasm",
+      "symbols": [
+        "rejectsNonFunctionExportKind",
+        "failsClosedNamingExactMissingExport"
+      ],
+      "lines": {
+        "rejectsNonFunctionExportKind": 88,
+        "failsClosedNamingExactMissingExport": 73
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "80643b5a428bf3cc7fceedaaf5838418082f4177162cf8bf0741dcf723cae32e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmJsDependencies.cj",
+      "model": "wasm",
+      "symbols": [
+        "MergeWasmJsRecords"
+      ],
+      "lines": {
+        "MergeWasmJsRecords": 8
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "52f62b5e1646fba43496f21c973579ccca4a622aa402351b0b6b91fe16d498d2"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmJsProviderPackager.cj",
+      "model": "wasm",
+      "symbols": [
+        "readWasmUleb128",
+        "RuntimeFeatures"
+      ],
+      "lines": {
+        "readWasmUleb128": 46,
+        "RuntimeFeatures": 176
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "83465d903c45f4cd80a3e0008627bef27f574475be8b20355dd56e607ca52bd2"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmJsDtsGenerator.cj",
+      "model": "wasm",
+      "symbols": [
+        "ts"
+      ],
+      "lines": {
+        "ts": 44
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "c49e5b1618d7e3fa4e982fc97fd068226b88d80b7cdb9c469af4825e11f34299"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/WasmJsAnnotationInfo.cj",
+      "model": "wasm",
+      "symbols": [
+        "WasmJsAnnotationInfo",
+        "WasmJsGlobal"
+      ],
+      "lines": {
+        "WasmJsAnnotationInfo": 9,
+        "WasmJsGlobal": 3
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "6ec7e6eb89597ea60322724162a537f481ee36266d7fd6fbb318750fdc20ebd9"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/RevisionTable.cj",
+      "model": "revision",
+      "symbols": [
+        "BeginRevision",
+        "SetInput",
+        "CanReuse",
+        "Evaluate",
+        "Publish"
+      ],
+      "lines": {
+        "BeginRevision": 85,
+        "SetInput": 94,
+        "CanReuse": 140,
+        "Evaluate": 164,
+        "Publish": 154
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "c663fc8a9bf6eafc9969d8d1324ab68636aaf219ff0e0e5b617b1dedf868d854"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/RevisionTable_test.cj",
+      "model": "revision",
+      "symbols": [
+        "unchangedIntermediateCutsOffDependants",
+        "changedInputPropagatesThroughDependencyChain"
+      ],
+      "lines": {
+        "unchangedIntermediateCutsOffDependants": 9,
+        "changedInputPropagatesThroughDependencyChain": 31
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "58553f73eef8692b26105035661844805e6717c4e8ef7a5cd3c909767d81c9f4"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTCacheCalculator.cj",
+      "model": "revision",
+      "symbols": [
+        "Walk",
+        "WalkFileWithMemo",
+        "FileRevisionFingerprint",
+        "HashDeclForRevision",
+        "GlobalAsmFingerprint"
+      ],
+      "lines": {
+        "Walk": 381,
+        "WalkFileWithMemo": 456,
+        "FileRevisionFingerprint": 487,
+        "HashDeclForRevision": 471,
+        "GlobalAsmFingerprint": 13
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "b6e3b9ef84a87d821f29d2b4458ea438c4bd7cc7919fb05a9c26af9629b16309"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTCacheCalculator_test.cj",
+      "model": "revision",
+      "symbols": [
+        "repeatedWalkReusesUnchangedFileResults",
+        "parallelWalkMatchesSerialDeterministically",
+        "duplicateFileNameFallsBackCleanlyWithExactParity"
+      ],
+      "lines": {
+        "repeatedWalkReusesUnchangedFileResults": 192,
+        "parallelWalkMatchesSerialDeterministically": 164,
+        "duplicateFileNameFallsBackCleanlyWithExactParity": 179
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "751b0fe877e83d83be2efe67757f6d19d7565f897922ec9028b21ed3f77a4e35"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTDiff.cj",
+      "model": "revision",
+      "symbols": [
+        "CommonCompare",
+        "CompareTopLevelDecl",
+        "CompareTypeDecl"
+      ],
+      "lines": {
+        "CommonCompare": 468,
+        "CompareTopLevelDecl": 474,
+        "CompareTypeDecl": 457
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "f25d4c20e612031af7a67157205482eb6c912dea55b91e54bf7eaf275b24a8c3"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTDiff_test.cj",
+      "model": "revision",
+      "symbols": [
+        "changedBuiltInAndGlobalAsmDeclsAreComparedWithoutInvalidCasts"
+      ],
+      "lines": {
+        "changedBuiltInAndGlobalAsmDeclsAreComparedWithoutInvalidCasts": 19
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "f0b109f5deafd8cf7c9d399915f3b6bc7ee8d62b3d4b311055a46f24d3e5ad51"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedMangleMap.cj",
+      "model": "revision",
+      "symbols": [
+        "UpdateImportedInlineDeclsMangle",
+        "Clear"
+      ],
+      "lines": {
+        "UpdateImportedInlineDeclsMangle": 26,
+        "Clear": 19
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "f2e07335cc5b424e58fe9538776a2ba40ce1eedf8ff943bb7af5d60ab0dcbbc7"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/SrcCodeCacheInfo.cj",
+      "model": "revision",
+      "symbols": [
+        "SrcCodeChangeStateIndex",
+        "SrcCodeCacheInfo"
+      ],
+      "lines": {
+        "SrcCodeChangeStateIndex": 10,
+        "SrcCodeCacheInfo": 29
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "31834ab227b5c634c633d00409753006c9d1b4c573f999e05d577789cf69f3e9"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/SourceText.cj",
+      "model": "revision",
+      "symbols": [
+        "ReadFileContent",
+        "Tokenize"
+      ],
+      "lines": {
+        "ReadFileContent": 10,
+        "Tokenize": 89
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "379340f2332b1ecc26c53693dace6f50f29c4a59f8094443f2eae70cda544d95"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ASTHasher.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "HashTupleLit",
+        "CombineHash",
+        "BodyHash"
+      ],
+      "lines": {
+        "HashTupleLit": 725,
+        "CombineHash": 1388,
+        "BodyHash": 1505
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "812b51447009731e1981f0d8605092fc23aef3b990b6696b671677ca7a1d15e5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ASTHasherTuple_test.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "nestedTuplesWithSameLeavesHaveDistinctBodyHashes"
+      ],
+      "lines": {
+        "nestedTuplesWithSameLeavesHaveDistinctBodyHashes": 9
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "6a0027d575b7de1684acb505dba1870a66759b9efe880c6321acd520623457d1"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PluginFingerprint.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "PluginFingerprint",
+        "field",
+        "writeLength"
+      ],
+      "lines": {
+        "PluginFingerprint": 10,
+        "field": 59,
+        "writeLength": 64
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "bd372e2b7fa95563cd48181171b6e053989615c2103be1ca170abf7242e0a36c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PluginFingerprint_test.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "cacheKeyTracksOrderedBinariesAndCanonicalOptions",
+        "optionsWithDelimiterCharactersDoNotCollide"
+      ],
+      "lines": {
+        "cacheKeyTracksOrderedBinariesAndCanonicalOptions": 26,
+        "optionsWithDelimiterCharactersDoNotCollide": 57
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "3a46bea03181864059954d0c5a71da52591fce031db944ad957995da939fe197"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/DependencySerialization.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "CreateUsages",
+        "CreateRelations",
+        "CreateAddedRelations",
+        "CreateNameUsages",
+        "GetNameUsage"
+      ],
+      "lines": {
+        "CreateUsages": 43,
+        "CreateRelations": 80,
+        "CreateAddedRelations": 67,
+        "CreateNameUsages": 11,
+        "GetNameUsage": 116
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "50fc6e45c6cc576375fafdbf7d7cd6e24e60b3e8ace140a6ea3b3e4567876f24"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/PatternNodes.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "TuplePattern",
+        "joinPatternStrings"
+      ],
+      "lines": {
+        "TuplePattern": 154,
+        "joinPatternStrings": 6
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "ed88ca7d44948eaf6d48d7c3832383fb88fd16d24e5d1a734bbf50aabddd2f8d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/PrintNode.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "printTupleLit",
+        "printTuplePattern"
+      ],
+      "lines": {
+        "printTupleLit": 1131,
+        "printTuplePattern": 1429
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "ec1118ff0906e9d94aad6d31cc553d1e999ae9ffa2a7d26a837ed6a1ff3401fa"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Comment.cj",
+      "model": "fingerprints",
+      "symbols": [
+        "CommentGroups",
+        "IsEmpty"
+      ],
+      "lines": {
+        "CommentGroups": 66,
+        "IsEmpty": 50
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "7df488d3baaacbcd0b1e6a5f8f849165f3d97180c2c06aefc60ed75892a6fae7"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CompilationCacheSerialization.cj",
+      "model": "cache_wire",
+      "symbols": [
+        "SetSemanticInfo",
+        "TryDeserializeData"
+      ],
+      "lines": {
+        "SetSemanticInfo": 99,
+        "TryDeserializeData": 145
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "aaa42fe091705f6b3c3b88cc38bbf08d73d4b86bda7129db6de79256533b34df"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedASTFormatSchema.cj",
+      "model": "cache_wire",
+      "symbols": [
+        "HashedPackageIdentifier",
+        "HashedPackageBufferHasIdentifier"
+      ],
+      "lines": {
+        "HashedPackageIdentifier": 14,
+        "HashedPackageBufferHasIdentifier": 18
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "8ee57b3a19065acac6352bca653b39aa8ffff532f562656570c030cc805e27b7"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedASTFormatWriteBindings.cj",
+      "model": "cache_wire",
+      "symbols": [
+        "CreateHashedPackage",
+        "CreateTopDecl",
+        "CreateMemberDecl",
+        "FinishHashedPackageBuffer"
+      ],
+      "lines": {
+        "CreateHashedPackage": 133,
+        "CreateTopDecl": 113,
+        "CreateMemberDecl": 97,
+        "FinishHashedPackageBuffer": 160
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "8ce46dfac1a2cf9aa63419ba629efc1e39c4eaa40ad94d5d643db70ebe210b9a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedASTFormatReadBindings.cj",
+      "model": "cache_wire",
+      "symbols": [
+        "VerifyHashedPackageBuffer",
+        "CachedASTFormat_HashedPackage",
+        "CachedASTFormat_TopDecl"
+      ],
+      "lines": {
+        "VerifyHashedPackageBuffer": 457,
+        "CachedASTFormat_HashedPackage": 363,
+        "CachedASTFormat_TopDecl": 310
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "35f6ff1159d5b4a8e7db082798762cc4ec48c2556854bbc745e88589a70c262d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedASTFormatBindings_test.cj",
+      "model": "cache_wire",
+      "symbols": [
+        "roundTripAllFields"
+      ],
+      "lines": {
+        "roundTripAllFields": 13
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "e6853768e17a4a24a167b31229feefe41a50bdb667d951e1af06bafbfa4f2361"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWriter.cj",
+      "model": "cjo",
+      "symbols": [
+        "GetDeclIndex",
+        "PreSaveDecl"
+      ],
+      "lines": {
+        "GetDeclIndex": 725,
+        "PreSaveDecl": 750
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "e1b6eb575740c83a0af035c7b5dc52d81952af80aa2143dcf4afc225d4930d65"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/ASTSerializationTypeDef.cj",
+      "model": "cjo",
+      "symbols": [
+        "INVALID_FORMAT_INDEX",
+        "FormattedIndex"
+      ],
+      "lines": {
+        "INVALID_FORMAT_INDEX": 5,
+        "FormattedIndex": 3
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "1b421ac6ce959abd9046d740ecec0d0e21f3e84ddcc10536c4c7196069b6491d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoPackageIndex.cj",
+      "model": "cjo",
+      "symbols": [
+        "SlotForWire",
+        "EnumerateAll"
+      ],
+      "lines": {
+        "SlotForWire": 175,
+        "EnumerateAll": 223
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "3e095e74a06673447efec414b21f10746406bd6174357d8fa45035c384fc0669"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "model": "cjo",
+      "symbols": [
+        "GetFormatDeclByIndexImpl",
+        "LoadDecl"
+      ],
+      "lines": {
+        "GetFormatDeclByIndexImpl": 350,
+        "LoadDecl": 336
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "19bc15bb0a497a9ce8cf409b4df1fd471ba9da0829589eb9c73fa4290aad2273"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatStructs.cj",
+      "model": "cjo",
+      "symbols": [
+        "PackPosition",
+        "GetLine",
+        "GetColumn",
+        "GetIgnore"
+      ],
+      "lines": {
+        "PackPosition": 72,
+        "GetLine": 58,
+        "GetColumn": 62,
+        "GetIgnore": 66
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "25eabec8508dbfd35aa0bf428643c794fd32b835005978f09673d8f1d327433e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "model": "cjo",
+      "symbols": [
+        "IsInBounds",
+        "ForEachCjoWireAttrBit",
+        "ReadU32"
+      ],
+      "lines": {
+        "IsInBounds": 214,
+        "ForEachCjoWireAttrBit": 8,
+        "ReadU32": 225
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "2bdcfa7b0f9f4a18ad16470190c4b76a843c61044005fd99cfd62a5ce590a67d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoFlatBuffer_test.cj",
+      "model": "cjo",
+      "symbols": [
+        "readsLittleEndianScalarsWithinAnArraySlice",
+        "returnsZeroWhenTheScalarDoesNotFit"
+      ],
+      "lines": {
+        "readsLittleEndianScalarsWithinAnArraySlice": 9,
+        "returnsZeroWhenTheScalarDoesNotFit": 22
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "17cb91f54ae968b39e1b4e55fd4a5e2492a2a22801a5f2f008d9f7aff9a235e3"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWireAttrBits_test.cj",
+      "model": "cjo",
+      "symbols": [
+        "matchesExhaustiveProbe",
+        "sparseBitsAreAscendingAndOffsetByWord"
+      ],
+      "lines": {
+        "matchesExhaustiveProbe": 59,
+        "sparseBitsAreAscendingAndOffsetByWord": 51
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "67d944cc2414da76c2f9019d64af077b8c0af9d0a678c45aed585074939aee47"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoCacheLoader.cj",
+      "model": "cjo",
+      "symbols": [
+        "LoadCachedTypeForDecl",
+        "IsChangedDeclMayOmitType",
+        "DoNotLoadCache",
+        "LoadCachedTypeForPackage"
+      ],
+      "lines": {
+        "LoadCachedTypeForDecl": 33,
+        "IsChangedDeclMayOmitType": 10,
+        "DoNotLoadCache": 17,
+        "LoadCachedTypeForPackage": 289
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "ff1a91dee15bf522483480caf2256c69825a2560818efa2385b0a4b6adda1b0e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "model": "cjo",
+      "symbols": [
+        "LoadAnnoTargets",
+        "ApplyFlatFuncRuntimeAnnos"
+      ],
+      "lines": {
+        "LoadAnnoTargets": 1051,
+        "ApplyFlatFuncRuntimeAnnos": 721
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "83fc3aaa739d71c234ca3431b8ed9bd675a2415ba46b260889bbf7b61bc0029d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "model": "cjo",
+      "symbols": [
+        "SaveDeclBody",
+        "AddClassAnnotationTargets",
+        "FuncRuntimeAnnoBits"
+      ],
+      "lines": {
+        "SaveDeclBody": 153,
+        "AddClassAnnotationTargets": 1186,
+        "FuncRuntimeAnnoBits": 417
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "a7003e4921fc0d1d615f2787765cdfa956ca4a49315602f1cc9af6fcc2f260d6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoRuntimeAnno_test.cj",
+      "model": "cjo",
+      "symbols": [
+        "funcInfoSerializesAndVerifiesRuntimeAnnotationBitmask"
+      ],
+      "lines": {
+        "funcInfoSerializesAndVerifiesRuntimeAnnotationBitmask": 147
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "1a1f933134c436daf6831af7e905655ac2d47853201a74f466400311909d7099"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Node.cj",
+      "model": "cjo",
+      "symbols": [
+        "AnnotationTargetIndex",
+        "EnableAllTargets"
+      ],
+      "lines": {
+        "AnnotationTargetIndex": 823,
+        "EnableAllTargets": 882
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "9124ec6494e62841bc4b9c15ff207974be9abf5c999e007673244c34a568aee4"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWireMapping.cj",
+      "model": "types",
+      "symbols": [
+        "TypeKindToFlat",
+        "BuiltInTypeToFlat",
+        "OperatorKindToFlat",
+        "CallKindToFlat",
+        "OverflowPolicyToFlat",
+        "LitConstKindToFlat",
+        "StringKindToFlat"
+      ],
+      "lines": {
+        "TypeKindToFlat": 61,
+        "BuiltInTypeToFlat": 51,
+        "OperatorKindToFlat": 151,
+        "CallKindToFlat": 136,
+        "OverflowPolicyToFlat": 98,
+        "LitConstKindToFlat": 111,
+        "StringKindToFlat": 126
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "b955099d220d2cebba2ad473fb4222aaeafd2cd9123dc00eee5b9af2dc228854"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/Mapping.cj",
+      "model": "types",
+      "symbols": [
+        "ACCESS_MODIFIER_MAP",
+        "TYPE_KIND_MAP",
+        "TYPE_KIND_RMAP",
+        "OP_KIND_MAP",
+        "OP_KIND_RMAP"
+      ],
+      "lines": {
+        "ACCESS_MODIFIER_MAP": 29,
+        "TYPE_KIND_MAP": 87,
+        "TYPE_KIND_RMAP": 121,
+        "OP_KIND_MAP": 155,
+        "OP_KIND_RMAP": 204
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "5b7a85dee4f9dabb75ba48d8cf9f9eae6c4a6b2b35b64ec6a095dd208a261ee7"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoServices.cj",
+      "model": "types",
+      "symbols": [
+        "CjoTypeManager",
+        "GetTupleTy",
+        "GetFunctionTy"
+      ],
+      "lines": {
+        "CjoTypeManager": 21,
+        "GetTupleTy": 31,
+        "GetFunctionTy": 32
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "0879fd88e701b66f4be45f25eac8c4b509c1a3294b5977b1efe86a0381e6a950"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/TypeManager.cj",
+      "model": "types",
+      "symbols": [
+        "NewWriterTypes",
+        "GetTupleTy",
+        "GetFunctionTy",
+        "GetInterfaceTy"
+      ],
+      "lines": {
+        "NewWriterTypes": 27,
+        "GetTupleTy": 58,
+        "GetFunctionTy": 62,
+        "GetInterfaceTy": 86
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "e7a250ea1c9cbd42383e70e510816c2d379fe539352f96ea876d7bfd223f62c3"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/TypeKind.cj",
+      "model": "types",
+      "symbols": [
+        "TypeKindIndex",
+        "TypeKindName",
+        "TypeKindFromName"
+      ],
+      "lines": {
+        "TypeKindIndex": 43,
+        "TypeKindName": 95,
+        "TypeKindFromName": 133
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "7df387a572acd7fd4df26ea69216c768ded153e2d5101c2688de3cc249e05019"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/TyArena.cj",
+      "model": "types",
+      "symbols": [
+        "InitBuiltins",
+        "Builtin",
+        "Append",
+        "PoolIndex"
+      ],
+      "lines": {
+        "InitBuiltins": 69,
+        "Builtin": 99,
+        "Append": 134,
+        "PoolIndex": 180
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "a97ff1be5f97b8d95fd641eb4aaaa85275afca1c8bc28cb7da6e60edbfedc3a5"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Match.cj",
+      "model": "types",
+      "symbols": [
+        "As",
+        "StaticAs"
+      ],
+      "lines": {
+        "As": 5,
+        "StaticAs": 247
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "8013435956500d8487d0b0537d094cfe98e34420543685dae972a61e31eb1f4c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/FreestandingCore.cj",
+      "model": "imports",
+      "symbols": [
+        "registerFreestandingExport",
+        "SupplementFreestandingCorePackageIfNeeded"
+      ],
+      "lines": {
+        "registerFreestandingExport": 143,
+        "SupplementFreestandingCorePackageIfNeeded": 523
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "2e579e875fdd6a62547893d34e0cf9b9c1e4f7e9b4186975385e750c28a430f9"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/modules/src/SemaImportManager.cj",
+      "model": "imports",
+      "symbols": [
+        "CollectUnseenImportedDecls"
+      ],
+      "lines": {
+        "CollectUnseenImportedDecls": 38
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "1858494702cdf0eb461baa3f2b3d363e4d30c130aad7c1426118d70237b5fd9e"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/MergeAnnoFromCjd.cj",
+      "model": "imports",
+      "symbols": [
+        "UniqueCjdTarget"
+      ],
+      "lines": {
+        "UniqueCjdTarget": 83
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "1137c20d37c319ddfe0ba32af362fde22884c48f5b68f33cd2967953b74d8b35"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/TestManager.cj",
+      "model": "imports",
+      "symbols": [
+        "PrepareToMock",
+        "GetImpl"
+      ],
+      "lines": {
+        "PrepareToMock": 22,
+        "GetImpl": 30
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "5fa84d1f6ae6239fe2422c79c7f336be6e001c936285713752838a9290391245"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/OverrideFunctionIdentity.cj",
+      "model": "imports",
+      "symbols": [
+        "compare"
+      ],
+      "lines": {
+        "compare": 8
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "250ddff0cecda63c1365096aa5e66110803d75770b1b7d75bf2f1eb749e71737"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/SafePointer.cj",
+      "model": "identity",
+      "symbols": [
+        "Ptr",
+        "compare"
+      ],
+      "lines": {
+        "Ptr": 5,
+        "compare": 32
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "bae31fcb2c0a276691322e2b931a3756aced518720a085920082b9e260e63d9c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Symbol.cj",
+      "model": "identity",
+      "symbols": [
+        "GetPtrSortKey",
+        "HashID"
+      ],
+      "lines": {
+        "GetPtrSortKey": 103,
+        "HashID": 7
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "da31cc4096508d3b32cb120035df47a9145cadc3546c9bd6615cb8f038f4ee69"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/SymbolArena.cj",
+      "model": "identity",
+      "symbols": [
+        "SymbolId",
+        "Allocate",
+        "Publish"
+      ],
+      "lines": {
+        "SymbolId": 7,
+        "Allocate": 14,
+        "Publish": 49
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "230dc885d173535f5dd77eaef6a9509af2dc2e3342a49f819b3310e00360e80a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/BodyTypeckResults.cj",
+      "model": "identity",
+      "symbols": [
+        "Offset",
+        "WriteOffset",
+        "Seal",
+        "BodyTypeckDelta",
+        "SameBodyReference"
+      ],
+      "lines": {
+        "Offset": 129,
+        "WriteOffset": 146,
+        "Seal": 160,
+        "BodyTypeckDelta": 177,
+        "SameBodyReference": 205
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "c8f115c4871e84b3c1587cb94c935aecccefad940245413e8e90bf9566aa681f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/BodyTypeckResults_test.cj",
+      "model": "identity",
+      "symbols": [
+        "applyingBodyDeltaTwiceRejectsSecondPublication",
+        "expectedLocalModeIsolatesOwnedWritesAndRejectsForeignWrites"
+      ],
+      "lines": {
+        "applyingBodyDeltaTwiceRejectsSecondPublication": 226,
+        "expectedLocalModeIsolatesOwnedWritesAndRejectsForeignWrites": 36
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "1d7882d51cdd6160f4be8c9d9072329bec04b72d918c7c1c0663cf22b3b5cd0c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Cache.cj",
+      "model": "identity",
+      "symbols": [
+        "CacheKey",
+        "PutSynCache",
+        "PutChkCache"
+      ],
+      "lines": {
+        "CacheKey": 33,
+        "PutSynCache": 83,
+        "PutChkCache": 98
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "7fdb3e2180a123f124a9d7049896f83252744d719e421b9a4564e5ff10a0009c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/PackageSemaTable.cj",
+      "model": "identity",
+      "symbols": [
+        "SemaBucket",
+        "Clear"
+      ],
+      "lines": {
+        "SemaBucket": 128,
+        "Clear": 226
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "40490af10d7f6e9b8c0b10a9c38ea4d354db2ff3a34b83e3a6251493413bf7db"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/RecoverDesugar.cj",
+      "model": "identity",
+      "symbols": [
+        "RecoverFromVariadicCallExpr"
+      ],
+      "lines": {
+        "RecoverFromVariadicCallExpr": 153
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "8d9d9eb56ed6857200e7994adabac20b969c6bd335651da57b1f15616c5cde83"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Searcher.cj",
+      "model": "scopes",
+      "symbols": [
+        "GetIDsByScopeLevel"
+      ],
+      "lines": {
+        "GetIDsByScopeLevel": 732
+      },
+      "previously_anchored": true,
+      "role": "implementation",
+      "sha256": "04adb55b144008f051effaf1cda90c89ada2f98ece8c2fbb4a5a3041fbd926fd"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/ScopeArena.cj",
+      "model": "scopes",
+      "symbols": [
+        "ResolveSpellings"
+      ],
+      "lines": {
+        "ResolveSpellings": 184
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "5b69b5d4d5459ff3949361814d8dfaa7d12408d700d1ddb547a6a9dfdb006eb2"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/ScopeManagerApi.cj",
+      "model": "scopes",
+      "symbols": [
+        "GetScopeGateName",
+        "GetScopeNameWithoutTail",
+        "GetChildScopeName"
+      ],
+      "lines": {
+        "GetScopeGateName": 49,
+        "GetScopeNameWithoutTail": 21,
+        "GetChildScopeName": 39
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "bb79015d7f40e7be88a0a11db18ddee552f872bea2f331a5ab053b0707093941"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/StrScopeArena_test.cj",
+      "model": "scopes",
+      "symbols": [
+        "ScopeNameParityAndPrefixOrder"
+      ],
+      "lines": {
+        "ScopeNameParityAndPrefixOrder": 168
+      },
+      "previously_anchored": false,
+      "role": "fixture",
+      "sha256": "e6292526bc18c49d25304b4d526eb6018626a89d9ae2dd5166f24e8ee1dcb2c2"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/Query.cj",
+      "model": "scopes",
+      "symbols": [
+        "ScopeLevelQuery",
+        "PositionCompareIndex"
+      ],
+      "lines": {
+        "ScopeLevelQuery": 209,
+        "PositionCompareIndex": 75
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "a714a793ec0a75dfd7925f461d316b473b994b5fe857c69494360fda002c219d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ArkTSParserImpl.cj",
+      "model": "parser",
+      "symbols": [
+        "FilterBlockOptions",
+        "AcceptBlockOption"
+      ],
+      "lines": {
+        "FilterBlockOptions": 113,
+        "AcceptBlockOption": 125
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "01227330e904cc7fbfe634fc0b8fcabf4365ac35f7d6ae08896ea2af2272dc57"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/FFIParserImpl.cj",
+      "model": "parser",
+      "symbols": [
+        "CheckAnnotationsConflict",
+        "CheckZeroOrSingleStringLitArgAnnotation"
+      ],
+      "lines": {
+        "CheckAnnotationsConflict": 32,
+        "CheckZeroOrSingleStringLitArgAnnotation": 114
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "a5c043ec33f457ac14c0a70234bbc59cb23d84fd058db66a7b9fdfacdf0ea38d"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/JFFIParserImpl.cj",
+      "model": "parser",
+      "symbols": [
+        "CheckImplSignature"
+      ],
+      "lines": {
+        "CheckImplSignature": 47
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "ce75113237299db3a0d4b848e4426345302b0634454c820c0288617bce7d32b8"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/OCFFIParserImpl.cj",
+      "model": "parser",
+      "symbols": [
+        "CheckImplSignature"
+      ],
+      "lines": {
+        "CheckImplSignature": 94
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "66727813f81434500358d02c162210815896030f2eeaa187d213e14c16878084"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseCJMPDecl.cj",
+      "model": "parser",
+      "symbols": [
+        "CompileCommon",
+        "CompilePlatform",
+        "CheckGenericDeclFrozen"
+      ],
+      "lines": {
+        "CompileCommon": 183,
+        "CompilePlatform": 190,
+        "CheckGenericDeclFrozen": 198
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "c77ea1373b26ded9676b492e666aeca85bdc57a7f1a18a3cc56720724673ba71"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseFeatures.cj",
+      "model": "parser",
+      "symbols": [
+        "ParseFeaturesSet",
+        "ParseFeatureId"
+      ],
+      "lines": {
+        "ParseFeaturesSet": 59,
+        "ParseFeatureId": 88
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "6fc871576448aee439a0aa04db39544026494ecee7c4c1dae6da3c06dd0a48b3"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/ExecutePlugin.cj",
+      "model": "plugins",
+      "symbols": [
+        "SetSerializedData",
+        "Execute",
+        "DeserializePluginResult",
+        "FreeCachedData",
+        "close"
+      ],
+      "lines": {
+        "SetSerializedData": 51,
+        "Execute": 58,
+        "DeserializePluginResult": 77,
+        "FreeCachedData": 86,
+        "close": 34
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "406b94156dcdb09bd2ff46ad4cd9d3d20f567c889d41381a995aadb02ed86256"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/PluginDiagnostics.cj",
+      "model": "plugins",
+      "symbols": [
+        "coordinate",
+        "span",
+        "ReportPluginReply"
+      ],
+      "lines": {
+        "coordinate": 33,
+        "span": 12,
+        "ReportPluginReply": 46
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "9d9473cbd1dc05eafd99e9603a97778c83cc45b7d2ed3877b6a7b934faf54d42"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTTypeValidator.cj",
+      "model": "plugins",
+      "symbols": [
+        "hasNonZeroRange",
+        "invalidNodeDiagnosticRange"
+      ],
+      "lines": {
+        "hasNonZeroRange": 41,
+        "invalidNodeDiagnosticRange": 179
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "aa7adbf99434cc2671c6aea3c3b4bc37ce50c4967b22c1df65fac9c668748c51"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/frontend/src/PrintSymbolTable.cj",
+      "model": "plugins",
+      "symbols": [
+        "PrintPosition"
+      ],
+      "lines": {
+        "PrintPosition": 67
+      },
+      "previously_anchored": false,
+      "role": "implementation",
+      "sha256": "8795976c51b5cfba00f89c151532a519f6a43d13f95ba8ceef4fc27a456eae7e"
+    }
+  ]
+}

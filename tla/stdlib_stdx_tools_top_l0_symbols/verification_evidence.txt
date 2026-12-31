@@ -1,0 +1,154 @@
+{
+  "runs": {
+    "wave25/stdlib_stdx_tools_top_l0_symbols": {
+      "script": "/tmp/wave29_step_abc/stdlib_stdx_tools_top_l0_symbols/run.py",
+      "args": [],
+      "exit_code": 0,
+      "suite_hash": "4992ac1ddecdfd3bd3797790bd8c81aee278063a3d08ec7314d79485151c9d14",
+      "models": {
+        "token_equal": {
+          "positive": "UNSAT nested match is identity on all declared pairs and rejects unknowns",
+          "negative": "REJECT alias DOT to COMMA SAT [right = 1, left = 0]"
+        },
+        "token_display": {
+          "positive": "UNSAT 168 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "visitor": {
+          "positive": "UNSAT 100 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "nonterminal": {
+          "positive": "UNSAT 103 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "wire_kind": {
+          "positive": "UNSAT 56 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 8]"
+        },
+        "severity": {
+          "positive": "UNSAT 53 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "task_copy": {
+          "positive": "UNSAT all 46 fields have independent overrides",
+          "negative": "REJECT reuse target path for package SAT [old_packagePath = 3,  override_packagePath = False,  old_targetPath = 2]"
+        },
+        "attr_next": {
+          "positive": "UNSAT 46 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "attr_index": {
+          "positive": "UNSAT 46 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "record_window": {
+          "positive": "UNSAT guide kind disambiguation",
+          "negative": "REJECT ignore boundary kind SAT [chosen = -1, guideKind = 0, grant = 0, switch = False]"
+        },
+        "attr_display": {
+          "positive": "UNSAT 46 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 1]"
+        },
+        "immutable": {
+          "positive": "UNSAT locals, setters, normalized names and inherited field slots",
+          "negative": "REJECT allow reassigned locals SAT [writes = 2,  recorded = True,  nameLength = 1,  endsSet = False,  derived = False,  inherited = 0,  index = 0,  generic = False,  asm = False,  changed = False,  dollar = False]"
+        },
+        "source_set": {
+          "positive": "UNSAT coercion before split, last task is producer, output placement",
+          "negative": "REJECT publish compile instead of link SAT [wasm = True,  wasmOutput = 0,  macro = False,  exeCount = 0,  multiplatform = False,  lto = False,  output = 1,  product = True,  pipeline = True]"
+        },
+        "external_flow": {
+          "positive": "UNSAT source precedence, propagation, strong store and weak element update",
+          "negative": "REJECT clear whole aggregate on clean element SAT [first = False,  propagation = False,  source = False,  kind = 1,  knownGlobal = False,  marked = True]"
+        },
+        "lex_state": {
+          "positive": "UNSAT 43 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "flat_expr": {
+          "positive": "UNSAT 40 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "list_partition": {
+          "positive": "UNSAT seek/scan progress and ownership True",
+          "negative": "REJECT do not swap on GT/LT SAT [span = 3,  rightValue = 0,  right = 1,  left = 0,  leftValue = 1,  pivot = 0]"
+        },
+        "sort_partition": {
+          "positive": "UNSAT seek/scan progress and ownership True",
+          "negative": "REJECT do not swap on GT/LT SAT [span = 3,  rightValue = 0,  right = 1,  left = 0,  leftValue = 1,  pivot = 0]"
+        },
+        "func_layout": {
+          "positive": "UNSAT six function kinds and unsupported fallback",
+          "negative": "REJECT accept generics on operator SAT [constraints = False,  generics = True,  modifiers = True,  kind = 4,  operator = True]"
+        },
+        "qualified_token": {
+          "positive": "UNSAT cursor fallback, separator and balanced scan progress",
+          "negative": "REJECT unconditional two-byte optional separator SAT [start = 1,  offset = 1,  size = 2,  dot = True,  depth = 1,  whitespace = 1,  optional = True]"
+        },
+        "collect": {
+          "positive": "UNSAT 8 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "float_format": {
+          "positive": "UNSAT Int64 width and precision accumulation",
+          "negative": "REJECT ignore last digit overflow SAT [digit = 8, accumulator = 922337203685477580]"
+        },
+        "win_rename": {
+          "positive": "UNSAT backup reachable only after eligible move failure",
+          "negative": "REJECT allow both regular files SAT [srcDir = False,  moveError = 80,  dst = True,  alloc = True,  exists = True,  moved = False,  attr = True,  src = True,  dstDir = False]"
+        },
+        "serialize_base": {
+          "positive": "UNSAT 15 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "shadow": {
+          "positive": "UNSAT file reset clears remembered blocks and body entry registers a block",
+          "negative": "REJECT skip registering body SAT [file = False,  variable = False,  previouslyTracked = False,  block = True,  body = True]"
+        },
+        "rename_packages": {
+          "positive": "UNSAT readiness, project peer selection, cancellation and finally cleanup",
+          "negative": "REJECT cleanup only published packages SAT [succeeded = False,  cancelBefore = False,  completed = False,  local = False]"
+        },
+        "const_type": {
+          "positive": "UNSAT 33 actions and fallback",
+          "negative": "REJECT misroute first case SAT [tag = 0]"
+        },
+        "fmt_options": {
+          "positive": "UNSAT colon split, decimal parsing, range and ordering",
+          "negative": "REJECT permit descending region SAT [bothNonempty = True,  last = 0,  allDigits = True,  parts = 2,  first = 1]"
+        },
+        "json_value": {
+          "positive": "UNSAT number completion, leading zero and mandatory exponent digits",
+          "negative": "REJECT allow digit after zero SAT [phase = 2, byte = 48]"
+        }
+      }
+    }
+  },
+  "sources": {
+    "stdlib/stdlib/libs/std/ast/token_kind.cj": "9d0d9261c8107759da43561270c1f763411a61a14fe74aaa48eadf68f6b10b97",
+    "stdx/src/stdx/syntax/ast_visitor.cj": "49af3afd18f7e8ad07fbe0b778ef729dba5f6f4f7d2af3463e08dde3c2d7a673",
+    "stdx/src/stdx/syntax/syntax_node_impl_translator.cj": "eaafabfbd3193de7ddd9cb36e171d50897cdae2bc137c9e712d3b51264088cba",
+    "stdx/src/stdx/syntax/parser_impl.cj": "5a15a4bb6234e017d9115ae8c9e0e9dc58f82382a64bea84c55fe2c057c9ec48",
+    "tools/packages/cjlint/src/Reference.cj": "aed62424e6dd3b963c422f4367f2e5445bc0ce0c85029a8a425595c8c199fe3c",
+    "tools/packages/cjpm/src/implement/build_parallel.cj": "798b57056498cb3735d39cd9804d1c6638c6e399225f82f32e58340ab32a9b9b",
+    "stdx/src/stdx/chir/attribute.cj": "66c064ea895abfdbb42cb2ad14dfa91fa945a639b8cf2cc0ea04569d18f7ec8b",
+    "stdx/src/stdx/unittest/concurrent/dpor_pop.cj": "d99051d60faa43db328f414eb02b7a3d19a6c226dfc10adb7823a67e4c022124",
+    "tools/packages/cjlint/src/ImmutableRules.cj": "8dd017615aa01055e34631d893897776b2b68f61b0baefc1b791ded9a664b300",
+    "tools/packages/cjlint/src/TaintRules.cj": "a0b4d5b43424857fce2262766a1da3638c826d79141aa11a9591209fc0c01107",
+    "tools/packages/cjpm/src/toml/lex_state.cj": "11454c4800d4d389b6810ac39283beacc164a79eaa106bd08073bf1e1b169a1c",
+    "stdlib/stdlib/libs/std/collection/array_list.cj": "da783c98f11546f6f44f0b5f35d429bfd9737c091e6e7c07646ceb76b166caa0",
+    "stdlib/stdlib/libs/std/sort/unstable_sort.cj": "d95b8c47a3a86feec23fad2f70ce702d7f795d8e1f33ba0f863525dfa4338afe",
+    "stdx/src/stdx/syntax/syntax_node_impl_creator.cj": "bba03aab09b472a77c1fb3d5b300a0221955c4d2087a6c2f245cde828a873bb0",
+    "tools/packages/lsp/server/src/Completion.cj": "b2507708644362c458138cd1076071e0aaf217c1a49e38aa758d6c18e9018f13",
+    "tools/packages/lsp/src/Semantics.cj": "fadb8c9e3b885d5dab4a35bfc4f5a902e662172bbb45cae2d1bfbb78c7396c2a",
+    "stdlib/stdlib/libs/std/convert/formattable.cj": "40f29a9f00a90d0b1837c9c2c4c760e1af6fc5e089f6aabfff000a51e50b5ff0",
+    "stdlib/stdlib/libs/std/fs/native/file_system_win.c": "8edda1d329059f8730a2a3f562b6f8505289f2875a033b9e345e998b3ac111d4",
+    "stdx/src/stdx/chir/serialize.cj": "62b91ed0c60339bcf367ab7d7031a1c65ef8d1147cfc57738b7eb1a49d8c6fb3",
+    "tools/packages/cjlint/src/ShadowRules.cj": "dbec99520e07c5f6db2ac52a1c1252a02495020f938b7ee456173c87d68b0e2f",
+    "tools/packages/lsp/server/src/Rename.cj": "bff7df5dbdccb2b589571e0f3446e08787db7dd54bdc89a1af3f4e4d8ec688eb",
+    "stdlib/stdlib/libs/std/deriving/resolve/exprs.cj": "2a7b0268a5b6f9b517bf98b08f5868f4a4a84f1e8dadd6539c5ca346c6ac1dab",
+    "tools/packages/cjfmt/src/Options.cj": "b3cfef2d402632bca1de1dc523a2602e80bb0677a4c18bf8c37f798e590b0a08",
+    "tools/packages/cjlint/src/Json.cj": "a675e510b706b036ed3e52c0912f7626dec8391308e84de6898b4b761effbedc"
+  }
+}

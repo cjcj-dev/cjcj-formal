@@ -1,0 +1,4166 @@
+{
+  "functions_validated": 59,
+  "branches_checked": 45,
+  "post_branches_checked": 47,
+  "array_checks_checked": 9,
+  "refinements_proved": 59,
+  "neg_controls_caught": 16,
+  "neg_controls_total": 16,
+  "real_misoptimizations": 0,
+  "smt2_queries_replayed": 75,
+  "real_counterexamples": [],
+  "compiler": "Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
+  "compiler_sha256": "b03466b417b78d32db0d799cb01ffcfb0768c43b755ea780dfdd24725b0ca458",
+  "sdk": "/tmp/final_stack_v5/sdk/cangjie",
+  "source_sha256": "6bbe8703bb26d9d65eb064c26229d77b18039cfd2d217f62bf3a21ecbd39c8ed",
+  "z3_python": "5.5.0",
+  "z3_cli": "Z3 version 5.5.0 - 64 bit",
+  "pre": {
+    "command": [
+      "/root/cj_build/wt_010_cjcj/target/release/bin/cjc",
+      "--dump-chir",
+      "--output-type=staticlib",
+      "-O0",
+      "--emit-chir=raw",
+      "../stress.cj",
+      "-o",
+      "tv.chir"
+    ],
+    "sha256": "fae874a73a4e992198feee106193dfdfdfa57c6d78bcfd9eb7c41268b8ac71eb",
+    "stages": [
+      "0_AST_CHIR",
+      "1_CreateVTable",
+      "2_SetMemoryRegion",
+      "3_Canonicalization"
+    ]
+  },
+  "post": {
+    "command": [
+      "/root/cj_build/wt_010_cjcj/target/release/bin/cjc",
+      "--dump-chir",
+      "--output-type=staticlib",
+      "-O2",
+      "--emit-chir=opt",
+      "../stress.cj",
+      "-o",
+      "tv.chir"
+    ],
+    "sha256": "a516a7e6dc6f669bd1d563404ed0e537bd9b22072ce147f3ec04bfc66fb9cb30",
+    "stages": [
+      "0_AST_CHIR",
+      "1_CreateVTable",
+      "2_SetMemoryRegion",
+      "3_Canonicalization",
+      "4_RulesChecking",
+      "5_RunArrayListConstStartOpt",
+      "6_PreInlineDevirtualization",
+      "7_FunctionInline",
+      "8_LambdaInline",
+      "9_MergingBlockAfterInline",
+      "10_UselessFuncElimination",
+      "11_RedundantLoadElimination",
+      "12_RangePropagation",
+      "13_MergingBlockAfterRangeAnalysis",
+      "14_Devirtualization",
+      "15_DevirtualizationCleanup",
+      "16_ArrayLambdaOpt",
+      "17_RedundantFutureOpt",
+      "18_Optimization",
+      "19_ClosureConversion",
+      "20_EraseUselessDebugExpr",
+      "21_CFFIFuncWrapper"
+    ]
+  },
+  "functions": {
+    "incMax": {
+      "symbol": "@_CN2tv6incMaxHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "incMax",
+      "source": "stress.cj:3",
+      "query": "smt2/real/incMax.smt2"
+    },
+    "decMin": {
+      "symbol": "@_CN2tv6decMinHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "decMin",
+      "source": "stress.cj:4",
+      "query": "smt2/real/decMin.smt2"
+    },
+    "negMin": {
+      "symbol": "@_CN2tv6negMinHa",
+      "signature": [
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 7,
+      "post_instructions": 5,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "negMin",
+      "source": "stress.cj:5",
+      "query": "smt2/real/negMin.smt2"
+    },
+    "absMin": {
+      "symbol": "@_CN2tv6absMinHs",
+      "signature": [
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 16,
+      "post_instructions": 14,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 2905,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:6:39",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              99,
+              0
+            ],
+            "1": [
+              99,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 99,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:6:39",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              2905,
+              0
+            ],
+            "1": [
+              2905,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "absMin",
+      "source": "stress.cj:6",
+      "query": "smt2/real/absMin.smt2"
+    },
+    "mulEdge": {
+      "symbol": "@_CN2tv7mulEdgeHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "mulEdge",
+      "source": "stress.cj:7",
+      "query": "smt2/real/mulEdge.smt2"
+    },
+    "sumGuard": {
+      "symbol": "@_CN2tv8sumGuardHa",
+      "signature": [
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 18,
+      "post_instructions": 16,
+      "never_overflow": [
+        115
+      ],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 2931,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:8:39",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              121,
+              0
+            ],
+            "1": [
+              121,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 121,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:8:39",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              2931,
+              0
+            ],
+            "1": [
+              2931,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "sumGuard",
+      "source": "stress.cj:8",
+      "query": "smt2/real/sumGuard.smt2"
+    },
+    "subEdge": {
+      "symbol": "@_CN2tv7subEdgeHh",
+      "signature": [
+        "UInt8",
+        "UInt8"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "subEdge",
+      "source": "stress.cj:9",
+      "query": "smt2/real/subEdge.smt2"
+    },
+    "unsignedMax": {
+      "symbol": "@_CN2tv11unsignedMaxHm",
+      "signature": [
+        "UInt64",
+        "UInt64"
+      ],
+      "pre_instructions": 18,
+      "post_instructions": 16,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 2957,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:10:46",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              143,
+              0
+            ],
+            "1": [
+              143,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 143,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:10:46",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              2957,
+              0
+            ],
+            "1": [
+              2957,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "unsignedMax",
+      "source": "stress.cj:10",
+      "query": "smt2/real/unsignedMax.smt2"
+    },
+    "signedMin": {
+      "symbol": "@_CN2tv9signedMinHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 17,
+      "post_instructions": 15,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 2974,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:11:42",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              158,
+              0
+            ],
+            "1": [
+              158,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 158,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:11:42",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              2974,
+              0
+            ],
+            "1": [
+              2974,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "signedMin",
+      "source": "stress.cj:11",
+      "query": "smt2/real/signedMin.smt2"
+    },
+    "addCancel": {
+      "symbol": "@_CN2tv9addCancelHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 10,
+      "post_instructions": 8,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "addCancel",
+      "source": "stress.cj:12",
+      "query": "smt2/real/addCancel.smt2"
+    },
+    "roll": {
+      "symbol": "@_CN2tv4rollHh",
+      "signature": [
+        "UInt8",
+        "UInt8"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "roll",
+      "source": "stress.cj:14",
+      "query": "smt2/real/roll.smt2"
+    },
+    "wrapMul": {
+      "symbol": "@_CN2tv7wrapMulHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 10,
+      "post_instructions": 8,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "wrapMul",
+      "source": "stress.cj:16",
+      "query": "smt2/real/wrapMul.smt2"
+    },
+    "wrapSub": {
+      "symbol": "@_CN2tv7wrapSubHtt",
+      "signature": [
+        "UInt16",
+        "UInt16",
+        "UInt16"
+      ],
+      "pre_instructions": 9,
+      "post_instructions": 7,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "wrapSub",
+      "source": "stress.cj:18",
+      "query": "smt2/real/wrapSub.smt2"
+    },
+    "wrapDiv": {
+      "symbol": "@_CN2tv7wrapDivHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "wrapDiv",
+      "source": "stress.cj:20",
+      "query": "smt2/real/wrapDiv.smt2"
+    },
+    "quotient": {
+      "symbol": "@_CN2tv8quotientHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "quotient",
+      "source": "stress.cj:21",
+      "query": "smt2/real/quotient.smt2"
+    },
+    "rest": {
+      "symbol": "@_CN2tv4restHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "rest",
+      "source": "stress.cj:22",
+      "query": "smt2/real/rest.smt2"
+    },
+    "divNeg": {
+      "symbol": "@_CN2tv6divNegHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "divNeg",
+      "source": "stress.cj:23",
+      "query": "smt2/real/divNeg.smt2"
+    },
+    "remNeg": {
+      "symbol": "@_CN2tv6remNegHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "remNeg",
+      "source": "stress.cj:24",
+      "query": "smt2/real/remNeg.smt2"
+    },
+    "safeDiv": {
+      "symbol": "@_CN2tv7safeDivHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 18,
+      "post_instructions": 16,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3069,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:25:50",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              233,
+              0
+            ],
+            "1": [
+              233,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 233,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:25:50",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3069,
+              0
+            ],
+            "1": [
+              3069,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "safeDiv",
+      "source": "stress.cj:25",
+      "query": "smt2/real/safeDiv.smt2"
+    },
+    "unsignedDiv": {
+      "symbol": "@_CN2tv11unsignedDivHjj",
+      "signature": [
+        "UInt32",
+        "UInt32",
+        "UInt32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "unsignedDiv",
+      "source": "stress.cj:26",
+      "query": "smt2/real/unsignedDiv.smt2"
+    },
+    "unsignedMod": {
+      "symbol": "@_CN2tv11unsignedModHjj",
+      "signature": [
+        "UInt32",
+        "UInt32",
+        "UInt32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "unsignedMod",
+      "source": "stress.cj:27",
+      "query": "smt2/real/unsignedMod.smt2"
+    },
+    "shortAnd": {
+      "symbol": "@_CN2tv8shortAndHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Bool"
+      ],
+      "pre_instructions": 20,
+      "post_instructions": 18,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3097,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:28:50",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              255,
+              0
+            ],
+            "1": [
+              255,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 255,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:28:50",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3097,
+              0
+            ],
+            "1": [
+              3097,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "shortAnd",
+      "source": "stress.cj:28",
+      "query": "smt2/real/shortAnd.smt2"
+    },
+    "shortOr": {
+      "symbol": "@_CN2tv7shortOrHtt",
+      "signature": [
+        "UInt16",
+        "UInt16",
+        "Bool"
+      ],
+      "pre_instructions": 20,
+      "post_instructions": 18,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3117,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:29:51",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              273,
+              0
+            ],
+            "1": [
+              273,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 273,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:29:51",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3117,
+              0
+            ],
+            "1": [
+              3117,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "shortOr",
+      "source": "stress.cj:29",
+      "query": "smt2/real/shortOr.smt2"
+    },
+    "lazyBool": {
+      "symbol": "@_CN2tv8lazyBoolHba",
+      "signature": [
+        "Bool",
+        "Int8",
+        "Bool"
+      ],
+      "pre_instructions": 30,
+      "post_instructions": 28,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3136,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:30:48",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              290,
+              0
+            ],
+            "1": [
+              290,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3143,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:30:55",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              297,
+              0
+            ],
+            "1": [
+              297,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 290,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:30:48",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3136,
+              0
+            ],
+            "1": [
+              3136,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 297,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:30:55",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3143,
+              0
+            ],
+            "1": [
+              3143,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "lazyBool",
+      "source": "stress.cj:30",
+      "query": "smt2/real/lazyBool.smt2"
+    },
+    "shiftSigned": {
+      "symbol": "@_CN2tv11shiftSignedHil",
+      "signature": [
+        "Int32",
+        "Int64",
+        "Int32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "shiftSigned",
+      "source": "stress.cj:31",
+      "query": "smt2/real/shiftSigned.smt2"
+    },
+    "shiftUnsigned": {
+      "symbol": "@_CN2tv13shiftUnsignedHjj",
+      "signature": [
+        "UInt32",
+        "UInt32",
+        "UInt32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "shiftUnsigned",
+      "source": "stress.cj:32",
+      "query": "smt2/real/shiftUnsigned.smt2"
+    },
+    "shiftLeft": {
+      "symbol": "@_CN2tv9shiftLeftHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "shiftLeft",
+      "source": "stress.cj:33",
+      "query": "smt2/real/shiftLeft.smt2"
+    },
+    "guardedShift": {
+      "symbol": "@_CN2tv12guardedShiftHml",
+      "signature": [
+        "UInt64",
+        "Int64",
+        "UInt64"
+      ],
+      "pre_instructions": 27,
+      "post_instructions": 25,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3192,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:34:61",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              338,
+              0
+            ],
+            "1": [
+              338,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3206,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:34:57",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              352,
+              0
+            ],
+            "1": [
+              352,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 338,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:34:61",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3192,
+              0
+            ],
+            "1": [
+              3192,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 352,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:34:57",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3206,
+              0
+            ],
+            "1": [
+              3206,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "guardedShift",
+      "source": "stress.cj:34",
+      "query": "smt2/real/guardedShift.smt2"
+    },
+    "maskShift": {
+      "symbol": "@_CN2tv9maskShiftHjm",
+      "signature": [
+        "UInt32",
+        "UInt64",
+        "UInt32"
+      ],
+      "pre_instructions": 10,
+      "post_instructions": 8,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "maskShift",
+      "source": "stress.cj:35",
+      "query": "smt2/real/maskShift.smt2"
+    },
+    "rotate": {
+      "symbol": "@_CN2tv6rotateHj",
+      "signature": [
+        "UInt32",
+        "UInt32"
+      ],
+      "pre_instructions": 11,
+      "post_instructions": 9,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "rotate",
+      "source": "stress.cj:36",
+      "query": "smt2/real/rotate.smt2"
+    },
+    "signBit": {
+      "symbol": "@_CN2tv7signBitHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "signBit",
+      "source": "stress.cj:37",
+      "query": "smt2/real/signBit.smt2"
+    },
+    "bitMix": {
+      "symbol": "@_CN2tv6bitMixHtt",
+      "signature": [
+        "UInt16",
+        "UInt16",
+        "UInt16"
+      ],
+      "pre_instructions": 12,
+      "post_instructions": 10,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "bitMix",
+      "source": "stress.cj:38",
+      "query": "smt2/real/bitMix.smt2"
+    },
+    "xorTwice": {
+      "symbol": "@_CN2tv8xorTwiceHll",
+      "signature": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 9,
+      "post_instructions": 7,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "xorTwice",
+      "source": "stress.cj:39",
+      "query": "smt2/real/xorTwice.smt2"
+    },
+    "powerTwo": {
+      "symbol": "@_CN2tv8powerTwoHm",
+      "signature": [
+        "UInt64",
+        "Bool"
+      ],
+      "pre_instructions": 21,
+      "post_instructions": 19,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3267,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:40:41",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              401,
+              0
+            ],
+            "1": [
+              401,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 401,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:40:41",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3267,
+              0
+            ],
+            "1": [
+              3267,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "powerTwo",
+      "source": "stress.cj:40",
+      "query": "smt2/real/powerTwo.smt2"
+    },
+    "order": {
+      "symbol": "@_CN2tv5orderHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 15,
+      "post_instructions": 13,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3292,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:41:48",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              424,
+              0
+            ],
+            "1": [
+              424,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 424,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:41:48",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3292,
+              0
+            ],
+            "1": [
+              3292,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "order",
+      "source": "stress.cj:41",
+      "query": "smt2/real/order.smt2"
+    },
+    "uorder": {
+      "symbol": "@_CN2tv6uorderHmm",
+      "signature": [
+        "UInt64",
+        "UInt64",
+        "UInt64"
+      ],
+      "pre_instructions": 15,
+      "post_instructions": 13,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3307,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:42:52",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              437,
+              0
+            ],
+            "1": [
+              437,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 437,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:42:52",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3307,
+              0
+            ],
+            "1": [
+              3307,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "uorder",
+      "source": "stress.cj:42",
+      "query": "smt2/real/uorder.smt2"
+    },
+    "clamp": {
+      "symbol": "@_CN2tv5clampHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 26,
+      "post_instructions": 24,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3333,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:43:38",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              461,
+              0
+            ],
+            "1": [
+              461,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3329,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:43:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              457,
+              0
+            ],
+            "1": [
+              457,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 461,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:43:38",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3333,
+              0
+            ],
+            "1": [
+              3333,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 457,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:43:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3329,
+              0
+            ],
+            "1": [
+              3329,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "clamp",
+      "source": "stress.cj:43",
+      "query": "smt2/real/clamp.smt2"
+    },
+    "nested": {
+      "symbol": "@_CN2tv6nestedHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 25,
+      "post_instructions": 23,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3358,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:44:49",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              484,
+              0
+            ],
+            "1": [
+              484,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3351,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:44:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              477,
+              0
+            ],
+            "1": [
+              477,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 484,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:44:49",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3358,
+              0
+            ],
+            "1": [
+              3358,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 477,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:44:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3351,
+              0
+            ],
+            "1": [
+              3351,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "nested",
+      "source": "stress.cj:44",
+      "query": "smt2/real/nested.smt2"
+    },
+    "diff": {
+      "symbol": "@_CN2tv4diffHll",
+      "signature": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 27,
+      "post_instructions": 25,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3371,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:45:51",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              495,
+              0
+            ],
+            "1": [
+              495,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3385,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:45:47",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              509,
+              0
+            ],
+            "1": [
+              509,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 495,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:45:51",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3371,
+              0
+            ],
+            "1": [
+              3371,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 509,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:45:47",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3385,
+              0
+            ],
+            "1": [
+              3385,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "diff",
+      "source": "stress.cj:45",
+      "query": "smt2/real/diff.smt2"
+    },
+    "transitive": {
+      "symbol": "@_CN2tv10transitiveHiii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32",
+        "Bool"
+      ],
+      "pre_instructions": 27,
+      "post_instructions": 25,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3398,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:46:66",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              520,
+              0
+            ],
+            "1": [
+              520,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3412,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:46:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              534,
+              0
+            ],
+            "1": [
+              534,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 520,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:46:66",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3398,
+              0
+            ],
+            "1": [
+              3398,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 534,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:46:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3412,
+              0
+            ],
+            "1": [
+              3412,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "transitive",
+      "source": "stress.cj:46",
+      "query": "smt2/real/transitive.smt2"
+    },
+    "redundant": {
+      "symbol": "@_CN2tv9redundantHs",
+      "signature": [
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 27,
+      "post_instructions": 18,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3439,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:47:42",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              550,
+              0
+            ],
+            "1": [
+              550,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3432,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:47:56",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {},
+          "folded": true
+        },
+        {
+          "side": "post",
+          "id": 550,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:47:42",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3439,
+              0
+            ],
+            "1": [
+              3439,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "redundant",
+      "source": "stress.cj:47",
+      "query": "smt2/real/redundant.smt2"
+    },
+    "constFold": {
+      "symbol": "@_CN2tv9constFoldHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 21,
+      "post_instructions": 10,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3460,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:48:57",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {},
+          "folded": true
+        }
+      ],
+      "name": "constFold",
+      "source": "stress.cj:48",
+      "query": "smt2/real/constFold.smt2"
+    },
+    "deadArm": {
+      "symbol": "@_CN2tv7deadArmHll",
+      "signature": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 20,
+      "post_instructions": 10,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3480,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:49:50",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {},
+          "folded": true
+        }
+      ],
+      "name": "deadArm",
+      "source": "stress.cj:49",
+      "query": "smt2/real/deadArm.smt2"
+    },
+    "deadCalc": {
+      "symbol": "@_CN2tv8deadCalcHs",
+      "signature": [
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 9,
+      "post_instructions": 7,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "deadCalc",
+      "source": "stress.cj:50",
+      "query": "smt2/real/deadCalc.smt2"
+    },
+    "liveTrap": {
+      "symbol": "@_CN2tv8liveTrapHa",
+      "signature": [
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 9,
+      "post_instructions": 7,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "liveTrap",
+      "source": "stress.cj:51",
+      "query": "smt2/real/liveTrap.smt2"
+    },
+    "plusTwo": {
+      "symbol": "@_CN2tv7plusTwoHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "plusTwo",
+      "source": "stress.cj:52",
+      "query": "smt2/real/plusTwo.smt2"
+    },
+    "inlineCall": {
+      "symbol": "@_CN2tv10inlineCallHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 16,
+      "post_instructions": 15,
+      "never_overflow": [
+        610
+      ],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3522,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:53:43",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              605,
+              0
+            ],
+            "1": [
+              605,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 605,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:53:43",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3522,
+              0
+            ],
+            "1": [
+              3522,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "inlineCall",
+      "source": "stress.cj:53",
+      "query": "smt2/real/inlineCall.smt2"
+    },
+    "rawRead": {
+      "symbol": "@_CN2tv7rawReadHRNat5ArrayIlEl",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 17,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3531,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:55:57",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              620,
+              0
+            ],
+            "1": [
+              620,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 620,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:55:57",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3531,
+              0
+            ],
+            "1": [
+              3531,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "rawRead",
+      "source": "stress.cj:55",
+      "query": "smt2/real/rawRead.smt2"
+    },
+    "sizeOnly": {
+      "symbol": "@_CN2tv8sizeOnlyHRNat5ArrayIlE",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 7,
+      "post_instructions": 5,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [],
+      "name": "sizeOnly",
+      "source": "stress.cj:56",
+      "query": "smt2/real/sizeOnly.smt2"
+    },
+    "guardedRead": {
+      "symbol": "@_CN2tv11guardedReadHRNat5ArrayIlEl",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 28,
+      "post_instructions": 37,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3550,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:57:65",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              640,
+              0
+            ],
+            "1": [
+              640,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3565,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:57:61",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              653,
+              0
+            ],
+            "1": [
+              653,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3559,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:57:89",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              662,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 640,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:57:65",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3550,
+              0
+            ],
+            "1": [
+              3550,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 653,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:57:61",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3565,
+              0
+            ],
+            "1": [
+              3565,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 662,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:57:89",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3559,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "guardedRead",
+      "source": "stress.cj:57",
+      "query": "smt2/real/guardedRead.smt2"
+    },
+    "upperOnly": {
+      "symbol": "@_CN2tv9upperOnlyHRNat5ArrayIlEl",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 18,
+      "post_instructions": 27,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3583,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:58:59",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              680,
+              0
+            ],
+            "1": [
+              680,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3577,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:58:77",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              689,
+              0
+            ],
+            "1": [
+              689,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 680,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:58:59",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3583,
+              0
+            ],
+            "1": [
+              3583,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 689,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:58:77",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3577,
+              0
+            ],
+            "1": [
+              3577,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "upperOnly",
+      "source": "stress.cj:58",
+      "query": "smt2/real/upperOnly.smt2"
+    },
+    "lastItem": {
+      "symbol": "@_CN2tv8lastItemHRNat5ArrayIlE",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 21,
+      "post_instructions": 26,
+      "never_overflow": [
+        703
+      ],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3604,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:59:48",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              709,
+              0
+            ],
+            "1": [
+              709,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3598,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:59:66",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {},
+          "folded": true
+        },
+        {
+          "side": "post",
+          "id": 709,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:59:48",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3604,
+              0
+            ],
+            "1": [
+              3604,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "lastItem",
+      "source": "stress.cj:59",
+      "query": "smt2/real/lastItem.smt2"
+    },
+    "adjacent": {
+      "symbol": "@_CN2tv8adjacentHRNat5ArrayIlEl",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 34,
+      "post_instructions": 54,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3617,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:60:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              730,
+              0
+            ],
+            "1": [
+              730,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3638,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:60:58",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              748,
+              0
+            ],
+            "1": [
+              748,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3630,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:60:90",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              757,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3631,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:60:101",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              767,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 730,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:60:62",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3617,
+              0
+            ],
+            "1": [
+              3617,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 748,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:60:58",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3638,
+              0
+            ],
+            "1": [
+              3638,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 757,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:60:90",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3630,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 767,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:60:101",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3631,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "adjacent",
+      "source": "stress.cj:60",
+      "query": "smt2/real/adjacent.smt2"
+    },
+    "loopBce": {
+      "symbol": "@_CN2tv7loopBceHRNat5ArrayIlE",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 41,
+      "post_instructions": 47,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3659,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              792,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3679,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              807,
+              0
+            ],
+            "1": [
+              807,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3671,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              816,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3659,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              792,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3679,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              807,
+              0
+            ],
+            "1": [
+              807,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3671,
+          "visit": 2,
+          "op": "Apply",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              816,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3659,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              792,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3679,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              807,
+              0
+            ],
+            "1": [
+              807,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3671,
+          "visit": 3,
+          "op": "Apply",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              816,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3659,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              792,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3679,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              807,
+              0
+            ],
+            "1": [
+              807,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3671,
+          "visit": 4,
+          "op": "Apply",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              816,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3659,
+          "visit": 5,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              792,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3679,
+          "visit": 5,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              807,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 792,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3659,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 807,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3679,
+              0
+            ],
+            "1": [
+              3679,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 816,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3671,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 792,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3659,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 807,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3679,
+              0
+            ],
+            "1": [
+              3679,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 816,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3671,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 792,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3659,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 807,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3679,
+              0
+            ],
+            "1": [
+              3679,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 816,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3671,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 792,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3659,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 807,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3679,
+              0
+            ],
+            "1": [
+              3679,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 816,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:61:104",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3671,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 792,
+          "visit": 5,
+          "op": "Branch",
+          "location": "stress.cj:61:76",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3659,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 807,
+          "visit": 5,
+          "op": "Branch",
+          "location": "stress.cj:61:69",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3679,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "loopBce",
+      "source": "stress.cj:61",
+      "query": "smt2/real/loopBce.smt2"
+    },
+    "loopTrap": {
+      "symbol": "@_CN2tv8loopTrapHRNat5ArrayIlE",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 30,
+      "post_instructions": 37,
+      "never_overflow": [
+        842
+      ],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3709,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              845,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3701,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:62:94",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              853,
+              0
+            ],
+            "1": [
+              853,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3709,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              845,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3701,
+          "visit": 2,
+          "op": "Apply",
+          "location": "stress.cj:62:94",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              853,
+              0
+            ],
+            "1": [
+              853,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3709,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              845,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3701,
+          "visit": 3,
+          "op": "Apply",
+          "location": "stress.cj:62:94",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              853,
+              0
+            ],
+            "1": [
+              853,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3709,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              845,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 845,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3709,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 853,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:62:94",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3701,
+              0
+            ],
+            "1": [
+              3701,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 845,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3709,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 853,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:62:94",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3701,
+              0
+            ],
+            "1": [
+              3701,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 845,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3709,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 853,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:62:94",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3701,
+              0
+            ],
+            "1": [
+              3701,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 845,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:62:70",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3709,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "loopTrap",
+      "source": "stress.cj:62",
+      "query": "smt2/real/loopTrap.smt2"
+    },
+    "reverseBce": {
+      "symbol": "@_CN2tv10reverseBceHRNat5ArrayIlE",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 35,
+      "post_instructions": 36,
+      "never_overflow": [
+        876
+      ],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3744,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:63:72",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              883,
+              0
+            ],
+            "1": [
+              883,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3742,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              882,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3738,
+          "visit": 1,
+          "op": "Apply",
+          "location": "stress.cj:63:120",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {},
+          "folded": true
+        },
+        {
+          "side": "pre",
+          "id": 3742,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              882,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3738,
+          "visit": 2,
+          "op": "Apply",
+          "location": "stress.cj:63:120",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {},
+          "folded": true
+        },
+        {
+          "side": "pre",
+          "id": 3742,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              882,
+              0
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3738,
+          "visit": 3,
+          "op": "Apply",
+          "location": "stress.cj:63:120",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {},
+          "folded": true
+        },
+        {
+          "side": "pre",
+          "id": 3742,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              882,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 883,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:63:72",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3744,
+              0
+            ],
+            "1": [
+              3744,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 882,
+          "visit": 1,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3742,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 882,
+          "visit": 2,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3742,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 882,
+          "visit": 3,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3742,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 882,
+          "visit": 4,
+          "op": "Branch",
+          "location": "stress.cj:63:91",
+          "reachable_edges": [
+            1
+          ],
+          "maps_to": {
+            "1": [
+              3742,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "reverseBce",
+      "source": "stress.cj:63",
+      "query": "smt2/real/reverseBce.smt2"
+    },
+    "choose": {
+      "symbol": "@_CN2tv6chooseHNNat6OptionIlE",
+      "signature": [
+        "@_CNat6OptionIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 27,
+      "post_instructions": 21,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3758,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              905,
+              0
+            ],
+            "1": [
+              905,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3766,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              911,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 905,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3758,
+              0
+            ],
+            "1": [
+              3758,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 911,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3766,
+              0
+            ]
+          }
+        }
+      ],
+      "name": "choose",
+      "source": "stress.cj:64",
+      "query": "smt2/real/choose.smt2"
+    },
+    "fallback": {
+      "symbol": "@_CN2tv8fallbackHNNat6OptionIlEl",
+      "signature": [
+        "@_CNat6OptionIG_E<Int64>",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 29,
+      "post_instructions": 23,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3784,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              925,
+              0
+            ],
+            "1": [
+              925,
+              1
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3793,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              933,
+              0
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 925,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              3784,
+              0
+            ],
+            "1": [
+              3784,
+              1
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 933,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              3793,
+              0
+            ]
+          }
+        }
+      ],
+      "name": "fallback",
+      "source": "stress.cj:65",
+      "query": "smt2/real/fallback.smt2"
+    },
+    "colorId": {
+      "symbol": "@_CN2tv7colorIdHNNY_5ColorE",
+      "signature": [
+        "@_CN2tv5ColorE",
+        "Int64"
+      ],
+      "pre_instructions": 33,
+      "post_instructions": 18,
+      "never_overflow": [],
+      "status": "unsat",
+      "branches": [
+        {
+          "side": "pre",
+          "id": 3812,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              955,
+              1
+            ],
+            "1": [
+              955,
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3820,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0,
+            1
+          ],
+          "maps_to": {
+            "0": [
+              955,
+              2
+            ],
+            "1": [
+              955,
+              3
+            ]
+          }
+        },
+        {
+          "side": "pre",
+          "id": 3828,
+          "visit": 1,
+          "op": "Branch",
+          "location": ":0:0",
+          "reachable_edges": [
+            0
+          ],
+          "maps_to": {
+            "0": [
+              955,
+              3
+            ]
+          }
+        },
+        {
+          "side": "post",
+          "id": 955,
+          "visit": 1,
+          "op": "MultiBranch",
+          "location": "stress.cj:67:40",
+          "reachable_edges": [
+            1,
+            2,
+            3
+          ],
+          "maps_to": {
+            "1": [
+              3812,
+              0
+            ],
+            "2": [
+              3820,
+              0
+            ],
+            "3": [
+              3820,
+              1
+            ]
+          }
+        }
+      ],
+      "name": "colorId",
+      "source": "stress.cj:67",
+      "query": "smt2/real/colorId.smt2"
+    }
+  },
+  "negative_controls": {
+    "elide_bounds": {
+      "symbol": "@_CN2tv7rawReadHRNat5ArrayIlEl",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 17,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0_data": "((as const (Array (_ BitVec 64) (_ BitVec 64))) #x0000000000000000)",
+        "arg0_start": 0,
+        "arg0_length": 0,
+        "arg1": 0
+      },
+      "pre": {
+        "status": "bounds",
+        "location": "stress.cj:55:57"
+      },
+      "post": {
+        "status": "unsafe unchecked read",
+        "location": "stress.cj:55:57"
+      },
+      "name": "rawRead",
+      "mutation": "Replace the inlined bounds branch with a jump to the unchecked load",
+      "source": "stress.cj:55",
+      "query": "smt2/controls/elide_bounds.smt2"
+    },
+    "unsigned_order": {
+      "symbol": "@_CN2tv5orderHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "pre_instructions": 15,
+      "post_instructions": 15,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 0,
+        "arg1": -1
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:41:48",
+        "value": -1
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:41:48",
+        "value": 0
+      },
+      "name": "order",
+      "mutation": "Use unsigned comparison for signed minimum",
+      "source": "stress.cj:41",
+      "query": "smt2/controls/unsigned_order.smt2"
+    },
+    "hoist_division": {
+      "symbol": "@_CN2tv7safeDivHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 18,
+      "post_instructions": 16,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 0,
+        "arg1": 0
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:25:50",
+        "value": 0
+      },
+      "post": {
+        "status": "division exception",
+        "location": "stress.cj:25:75"
+      },
+      "name": "safeDiv",
+      "mutation": "Move division above the zero guard",
+      "source": "stress.cj:25",
+      "query": "smt2/controls/hoist_division.smt2"
+    },
+    "drop_exception": {
+      "symbol": "@_CN2tv8liveTrapHa",
+      "signature": [
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 9,
+      "post_instructions": 5,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 127
+      },
+      "pre": {
+        "status": "overflow",
+        "location": "stress.cj:51:52"
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:51:59",
+        "value": 127
+      },
+      "name": "liveTrap",
+      "mutation": "Delete unused throwing addition",
+      "source": "stress.cj:51",
+      "query": "smt2/controls/drop_exception.smt2"
+    },
+    "fold_branch": {
+      "symbol": "@_CN2tv5clampHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 26,
+      "post_instructions": 24,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 24
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:43:38",
+        "value": 19
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:43:38",
+        "value": -5
+      },
+      "name": "clamp",
+      "mutation": "Always select the low clamp arm",
+      "source": "stress.cj:43",
+      "query": "smt2/controls/fold_branch.smt2"
+    },
+    "false_range": {
+      "symbol": "@_CN2tv6incMaxHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [
+        75
+      ],
+      "status": "sat",
+      "inputs": {
+        "arg0": 9223372036854775807
+      },
+      "pre": {
+        "status": "overflow",
+        "location": "stress.cj:3:39"
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:3:39",
+        "value": -9223372036854775808
+      },
+      "name": "incMax",
+      "mutation": "Attach a false NeverOverflow annotation",
+      "source": "stress.cj:3",
+      "query": "smt2/controls/false_range.smt2"
+    },
+    "wrapping_to_throwing": {
+      "symbol": "@_CN2tv4rollHh",
+      "signature": [
+        "UInt8",
+        "UInt8"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 255
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:14:37",
+        "value": 0
+      },
+      "post": {
+        "status": "overflow",
+        "location": "stress.cj:14:37"
+      },
+      "name": "roll",
+      "mutation": "Treat wrapping increment as checked",
+      "source": "stress.cj:14",
+      "query": "smt2/controls/wrapping_to_throwing.smt2"
+    },
+    "shift_mask": {
+      "symbol": "@_CN2tv9shiftLeftHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 8,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": -21,
+        "arg1": 8
+      },
+      "pre": {
+        "status": "overshift",
+        "location": "stress.cj:33:49"
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:33:49",
+        "value": -21
+      },
+      "name": "shiftLeft",
+      "mutation": "Mask overshifts instead of raising",
+      "source": "stress.cj:33",
+      "query": "smt2/controls/shift_mask.smt2"
+    },
+    "wrong_remainder": {
+      "symbol": "@_CN2tv4restHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 16384,
+        "arg1": -32766
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:22:47",
+        "value": 16384
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:22:47",
+        "value": 0
+      },
+      "name": "rest",
+      "mutation": "Replace signed remainder with signed division",
+      "source": "stress.cj:22",
+      "query": "smt2/controls/wrong_remainder.smt2"
+    },
+    "constant_fold": {
+      "symbol": "@_CN2tv9constFoldHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 21,
+      "post_instructions": 10,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": 673944919237559500
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:48:57",
+        "value": 4717614434662916500
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:48:57",
+        "value": 4043669515425357000
+      },
+      "name": "constFold",
+      "mutation": "Fold 3 + 4 to 6",
+      "source": "stress.cj:48",
+      "query": "smt2/controls/constant_fold.smt2"
+    },
+    "enum_switch": {
+      "symbol": "@_CN2tv7colorIdHNNY_5ColorE",
+      "signature": [
+        "@_CN2tv5ColorE",
+        "Int64"
+      ],
+      "pre_instructions": 33,
+      "post_instructions": 18,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0_tag": 1
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:67:40",
+        "value": 0
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:67:40",
+        "value": -1
+      },
+      "name": "colorId",
+      "mutation": "Swap two switch destinations",
+      "source": "stress.cj:67",
+      "query": "smt2/controls/enum_switch.smt2"
+    },
+    "option_fallback": {
+      "symbol": "@_CN2tv6chooseHNNat6OptionIlE",
+      "signature": [
+        "@_CNat6OptionIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 27,
+      "post_instructions": 21,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0_none": true,
+        "arg0_value": 0
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:64:47",
+        "value": 0
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:64:47",
+        "value": 1
+      },
+      "name": "choose",
+      "mutation": "Change the None result from 0 to 1",
+      "source": "stress.cj:64",
+      "query": "smt2/controls/option_fallback.smt2"
+    },
+    "short_circuit": {
+      "symbol": "@_CN2tv8shortAndHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Bool"
+      ],
+      "pre_instructions": 20,
+      "post_instructions": 18,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": -2147483648,
+        "arg1": -1
+      },
+      "pre": {
+        "status": "division exception",
+        "location": "stress.cj:28:60"
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:28:50",
+        "value": false
+      },
+      "name": "shortAnd",
+      "mutation": "Take the short-circuit path on every input",
+      "source": "stress.cj:28",
+      "query": "smt2/controls/short_circuit.smt2"
+    },
+    "reverse_index": {
+      "symbol": "@_CN2tv10reverseBceHRNat5ArrayIlE",
+      "signature": [
+        "@_CNat5ArrayIG_E<Int64>",
+        "Int64"
+      ],
+      "pre_instructions": 35,
+      "post_instructions": 36,
+      "never_overflow": [
+        876
+      ],
+      "status": "sat",
+      "inputs": {
+        "arg0_data": "((as const (Array (_ BitVec 64) (_ BitVec 64))) #x0000000000000000)",
+        "arg0_start": 0,
+        "arg0_length": 3
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:63:130",
+        "value": 0
+      },
+      "post": {
+        "status": "unsafe unchecked read",
+        "location": "stress.cj:63:120"
+      },
+      "name": "reverseBce",
+      "mutation": "Use the pre-decrement loop index for the read",
+      "source": "stress.cj:63",
+      "query": "smt2/controls/reverse_index.smt2"
+    },
+    "xor_to_or": {
+      "symbol": "@_CN2tv8xorTwiceHll",
+      "signature": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 9,
+      "post_instructions": 7,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": -137438953473,
+        "arg1": -137438953473
+      },
+      "pre": {
+        "status": "return",
+        "location": "stress.cj:39:51",
+        "value": -137438953473
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:39:51",
+        "value": 0
+      },
+      "name": "xorTwice",
+      "mutation": "Replace the first exclusive-or with inclusive-or",
+      "source": "stress.cj:39",
+      "query": "smt2/controls/xor_to_or.smt2"
+    },
+    "min_div_neg": {
+      "symbol": "@_CN2tv6divNegHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "pre_instructions": 8,
+      "post_instructions": 6,
+      "never_overflow": [],
+      "status": "sat",
+      "inputs": {
+        "arg0": -9223372036854775808
+      },
+      "pre": {
+        "status": "division exception",
+        "location": "stress.cj:23:39"
+      },
+      "post": {
+        "status": "return",
+        "location": "stress.cj:23:39",
+        "value": -9223372036854775808
+      },
+      "name": "divNeg",
+      "mutation": "Wrap signed MIN / -1 instead of throwing",
+      "source": "stress.cj:23",
+      "query": "smt2/controls/min_div_neg.smt2"
+    }
+  }
+}
