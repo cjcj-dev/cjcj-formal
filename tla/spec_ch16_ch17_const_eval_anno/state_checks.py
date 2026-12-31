@@ -1,5 +1,6 @@
 """Independent finite exploration and exact TLC state-set comparison."""
 
+import os
 import re
 import shutil
 import subprocess
