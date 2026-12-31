@@ -171,6 +171,7 @@ jobs:
             gcc \
             clang \
             curl \
+            libpcre2-dev \
             python3-z3
           sudo curl -fsSL \
             "https://github.com/tlaplus/tlaplus/releases/download/${TLA2TOOLS_VERSION}/tla2tools.jar" \

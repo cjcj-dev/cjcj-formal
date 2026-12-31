@@ -1,0 +1,418 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/time/constants.cj",
+      "symbols": [
+        "MIN_YEAR",
+        "MAX_YEAR",
+        "DAYS_OF_MONTH",
+        "DAYS_BEFORE",
+        "DAYS_PER_400YEARS",
+        "SECS_PER_DAY",
+        "SECS_PER_WEEK",
+        "MAX_OFFSET",
+        "MIN_OFFSET"
+      ],
+      "patterns": [
+        "MAX_OFFSET\\s+=\\s+25\\s+\\*\\s+60\\s+\\*\\s+60\\s+\\+\\s+59\\s+\\*\\s+60\\s+\\+\\s+59",
+        "MIN_OFFSET\\s+=\\s+\\-\\(24\\s+\\*\\s+60\\s+\\*\\s+60\\s+\\+\\s+59\\s+\\*\\s+60\\s+\\+\\s+59\\)",
+        "\\[0,\\s+31,\\s+59,\\s+90,\\s+120,\\s+151,\\s+181,\\s+212,\\s+243,\\s+273,\\s+304,\\s+334,\\s+365\\]",
+        "\\[0,\\s+31,\\s+28,\\s+31,\\s+30,\\s+31,\\s+30,\\s+31,\\s+31,\\s+30,\\s+31,\\s+30,\\s+31\\]"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/time/date_time.cj",
+      "symbols": [
+        "DateTime",
+        "isoWeek",
+        "isLeapYear",
+        "getDayOfWeek",
+        "adjustYearAndSecond",
+        "daysSinceAD1",
+        "daysAD1ToYear",
+        "daysIn",
+        "toYearAndSecond",
+        "toSecondInYear",
+        "dayOfYearToDate",
+        "getDate",
+        "addMonths",
+        "addYears"
+      ],
+      "patterns": [
+        "year\\s+%\\s+4\\s+==\\s+0\\s+\\&\\&\\s+\\(year\\s+%\\s+100\\s+!=\\s+0\\s+\\|\\|\\s+year\\s+%\\s+400\\s+==\\s+0\\)",
+        "let\\s+vTuesday\\s+=\\s+4\\s+var\\s+df\\s+=\\s+vTuesday\\s+\\-\\s+getDayOfWeek\\(year,\\s+sec\\)\\s+if\\s+\\(df\\s+==\\s+vTuesday\\)\\s+\\{\\s+df\\s+=\\s+\\-3\\s+\\}",
+        "adjustYearAndSecond\\(year,\\s+sec,\\s+\\-df\\s+\\*\\s+SECS_PER_DAY\\)",
+        "Int64\\(sec_\\)\\s+/\\s+SECS_PER_WEEK\\s+\\+\\s+1",
+        "return\\s+\\-\\(daysAD1ToYear\\(\\-year\\s+\\+\\s+1\\)\\s+\\+\\s+DAYS_OF_LEAP_YEAR\\)",
+        "days\\s+\\+=\\s+years\\s+/\\s+4\\s+days\\s+\\-=\\s+years\\s+/\\s+100\\s+days\\s+\\+=\\s+years\\s+/\\s+400",
+        "if\\s+\\(month\\s+==\\s+2\\s+\\&\\&\\s+isLeapYear\\(year\\)\\)\\s+\\{\\s+return\\s+29",
+        "if\\s+\\(days\\s+==\\s+DAYS_BEFORE\\[2\\]\\)\\s+\\{\\s+return\\s+\\(Month\\.February,\\s+29\\)",
+        "if\\s+\\(monthAfter\\s+<\\s+1\\)\\s+\\{\\s+yearAfter\\s+\\-=\\s+1\\s+monthAfter\\s+\\+=\\s+MONTHS_PER_YEAR",
+        "if\\s+\\(days\\s+>\\s+dayOfMonth\\)\\s+\\{\\s+dayAfter\\s+=\\s+dayOfMonth",
+        "if \\(seconds >= curYearSec\\)",
+        "if \\(seconds < 0\\) \\{\\s+var lastYearSec",
+        "if \\(month > 2 && isLeapYear\\(year\\)\\) \\{\\s+days \\+= 1"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/time/date_time.cj",
+      "symbols": [
+        "DateTimeParser",
+        "render",
+        "format",
+        "parse",
+        "parseTime",
+        "parseOffset",
+        "parseOffsetDate",
+        "parseGMTOffset",
+        "parseSecFraction",
+        "parseISOWeek",
+        "parseYear",
+        "parseExtraInteger",
+        "checkExtraInfo",
+        "genDateTime",
+        "getInteger"
+      ],
+      "patterns": [
+        "out\\.offset\\(offset,\\s+4,\\s+false\\)",
+        "while\\s+\\(out\\.bytes\\[out\\.pos\\s+\\-\\s+1\\]\\s+==\\s+b'0'\\)",
+        "num\\s+>\\s+25",
+        "isPositive\\s+==\\s+\\-1\\s+\\&\\&\\s+num\\s+>\\s+24",
+        "loopTimes\\s+>\\s+0\\s+\\&\\&\\s+num\\s+>\\s+59",
+        "return\\s+DateTime\\(d\\.sec\\s+\\-\\s+zoneOffset,\\s+d\\.ns,\\s+TimeZone\\(zoneName,\\s+Int32\\(zoneOffset\\)\\)\\)",
+        "case\\s+FormatISOWeek\\(length\\)\\s+=>\\s+isoWeek\\s+=\\s+parser\\.parseISOWeek\\(isoWeek,\\s+length\\)",
+        "utc\\.checkExtraInfo\\(isoYear,\\s+isoWeek,\\s+dayOfWeek\\)",
+        "case\\s+FormatGMTOffset\\(length\\)\\s+=>\\s+zoneOffset\\s+=\\s+parser\\.parseGMTOffset\\(zoneOffset,\\s+length\\)",
+        "case\\s+FormatYear\\(n\\)\\s+=>\\s+out\\.year\\(year,\\s+n\\)",
+        "return\\s+nano\\s+\\*\\s+10\\s+\\*\\*\\s+UInt64\\(9\\s+\\-\\s+numLen\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/time/format.cj",
+      "symbols": [
+        "DateTimeFormat",
+        "RFC3339",
+        "DateBuffer",
+        "year",
+        "number",
+        "pair",
+        "clock",
+        "offset",
+        "parseFormat",
+        "FormatISOWeek",
+        "FormatGMTOffset"
+      ],
+      "patterns": [
+        "RFC3339:\\s+String\\s+=\\s+\"yyyy\\-MM\\-ddTHH:mm:ssOOOO\"",
+        "value\\s+==\\s+0\\s+\\&\\&\\s+width\\s+==\\s+4",
+        "width\\s+==\\s+3\\s+\\|\\|\\s+\\(width\\s+==\\s+4\\s+\\&\\&\\s+seconds\\s+%\\s+60\\s+!=\\s+0\\)",
+        "case\\s+r'W'\\s+=>\\s+return\\s+\\(end,\\s+FormatISOWeek\\(length\\)\\)",
+        "case\\s+r'Z'\\s+=>\\s+return\\s+\\(end,\\s+FormatGMTOffset\\(length\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/time/timezone.cj",
+      "symbols": [
+        "TimeZone",
+        "offsetAt",
+        "lookup",
+        "LocalTime"
+      ],
+      "patterns": [
+        "second\\s+<\\s+MIN_OFFSET\\s+\\|\\|\\s+second\\s+>\\s+MAX_OFFSET",
+        "init\\(id:\\s+String,\\s+offset:\\s+Int32\\)\\s+\\{\\s+this\\.zoneId\\s+=\\s+id\\s+this\\.localTimes\\s+=\\s+Array<LocalTime>\\(1,\\s+repeat:\\s+LocalTime\\(id,\\s+offset,\\s+false\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/time/zone_info_read.cj",
+      "symbols": [
+        "parseZones",
+        "minUTOff",
+        "maxUTOff",
+        "utoff"
+      ],
+      "patterns": [
+        "let\\s+minUTOff\\s+=\\s+\\-89999\\s+let\\s+maxUTOff\\s+=\\s+93599",
+        "Int64\\(utoff\\)\\s+<\\s+minUTOff\\s+\\|\\|\\s+Int64\\(utoff\\)\\s+>\\s+maxUTOff"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sort/sort.cj",
+      "symbols": [
+        "sort",
+        "stableSortArray",
+        "unstableSortArray"
+      ],
+      "patterns": [
+        "stableSortArray\\(data,\\s+descending:\\s+descending\\)",
+        "unstableSortArray\\(data,\\s+comparator\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "symbols": [
+        "stableSortArray",
+        "timSort",
+        "shortSort",
+        "maybeMerge",
+        "mergeAll",
+        "merge",
+        "mergeFromLeft",
+        "mergeFromRight",
+        "timSortLog2Ceil",
+        "stackLen",
+        "cmpRunStackLen"
+      ],
+      "patterns": [
+        "if\\s+\\(t1\\s+>\\s+t2\\)",
+        "if\\s+\\(leftTailValue\\s+>\\s+rightTailValue\\)",
+        "l\\s+<=\\s+ln\\s+\\+\\s+ln1\\s+\\|\\|\\s+\\(n\\s+>\\s+1\\s+\\&\\&\\s+lengthArr\\[n\\s+\\-\\s+2\\]\\s+<=\\s+lengthArr\\[n\\s+\\-\\s+1\\]\\s+\\+\\s+ln\\)",
+        "if\\s+\\(l\\s+<\\s+ln1\\)",
+        "else\\s+if\\s+\\(ln\\s+<=\\s+ln1\\)",
+        "let\\s+stackLen\\s+=\\s+\\(timSortLog2Ceil\\(this\\.size\\)\\s+\\*\\s+3\\)\\s+/\\s+2\\s+\\+\\s+8",
+        "let\\s+cmpRunStackLen\\s+=\\s+\\(timSortLog2Ceil\\(this\\.size\\)\\s+\\*\\s+3\\)\\s+/\\s+2\\s+\\+\\s+8",
+        "while\\s+\\(x\\s+>\\s+1\\)\\s+\\{\\s+x\\s+>>=\\s+1\\s+bits\\+\\+\\s+\\}\\s+return\\s+bits\\s+\\+\\s+1",
+        "cmpPrevLen <= cmpCurrLen \\+ cmpNextLen \\|\\|\\s+\\(cmpSlot > 1 && cmpRunLengthArr\\[cmpSlot - 2\\] <= cmpRunLengthArr\\[cmpSlot - 1\\] \\+ cmpCurrLen\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": [
+        "recordMergedLeftRunAndKeepRightRun",
+        "compareSwap3",
+        "getMinRunLength",
+        "binaryQueryGT",
+        "binaryInsertionSort",
+        "getSequenceLength",
+        "countDescendingRun"
+      ],
+      "patterns": [
+        "if\\s+\\(a\\s+>\\s+b\\)",
+        "else\\s+if\\s+\\(c\\s+<\\s+b\\)",
+        "while\\s+\\(b\\s+\\+\\s+1\\s+<=\\s+end\\s+\\&\\&\\s+this\\[b\\]\\s+>\\s+this\\[b\\s+\\+\\s+1\\]\\)",
+        "let\\s+l\\s+=\\s+this\\.binaryQueryGT\\(point,\\s+begin,\\s+i\\s+\\-\\s+begin\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "symbols": [
+        "unstableSortArray",
+        "introSort",
+        "selectPartitionPivot",
+        "selectPartitionPivotByComparator",
+        "getPartition",
+        "pointNum",
+        "firstPivotEqual"
+      ],
+      "patterns": [
+        "let\\s+mid:\\s+Int64\\s+=\\s+\\(len\\s+>>\\s+1\\)\\s+\\+\\s+begin",
+        "if\\s+\\(len\\s+>=\\s+64\\)\\s+\\{\\s+let\\s+off:\\s+Int64\\s+=\\s+len\\s+>>\\s+2",
+        "var\\s+e\\s+=\\s+end\\s+\\-\\s+1",
+        "this\\.swap\\(b,\\s+end\\)",
+        "pointNum\\s+==\\s+0\\s+\\|\\|\\s+\\(b\\s+\\-\\s+first\\)\\s+/\\s+pointNum\\s+>=\\s+pointNum",
+        "return\\s+\\(b\\s+\\-\\s+1,\\s+b\\s+\\+\\s+1\\)",
+        "return\\s+\\(b,\\s+hi\\s+\\+\\s+1\\)",
+        "return\\s+\\(leftScan,\\s+upperPivotBound\\s+\\+\\s+1\\)",
+        "if\\s+\\(lo\\s+\\-\\s+b\\s+<\\s+e\\s+\\-\\s+hi\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sort/primitive_sort_fast_paths.cj",
+      "symbols": [
+        "tryPrimitiveStableSort",
+        "tryPrimitiveUnstableSort",
+        "checkOrderStable",
+        "pdqSortLoopAsc",
+        "partitionRightBranchlessAsc"
+      ],
+      "patterns": [
+        "PDQ_NINTHER_THRESHOLD:\\s+Int64\\s+=\\s+128",
+        "sort3Asc\\(data,\\s+begin\\s+\\+\\s+2,\\s+begin\\s+\\+\\s+\\(s2\\s+\\+\\s+1\\),\\s+end\\s+\\-\\s+2\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "symbols": [
+        "Semaphore",
+        "acquire",
+        "tryAcquire",
+        "release",
+        "initValue",
+        "countValue",
+        "waiters"
+      ],
+      "patterns": [
+        "amount\\s+<\\s+0\\s+\\|\\|\\s+amount\\s+>\\s+initValue",
+        "while\\s+\\(countValue\\.load\\(\\)\\s+<\\s+amount\\)\\s+\\{\\s+waiters\\+\\+\\s+try\\s+\\{\\s+monitor\\.wait\\(\\)\\s+\\}\\s+finally\\s+\\{\\s+waiters\\-\\-\\s+\\}",
+        "if\\s+\\(countValue\\.load\\(\\)\\s+<\\s+amount\\)\\s+\\{\\s+return\\s+false\\s+\\}\\s+else\\s+\\{\\s+countValue\\.fetchSub\\(amount\\)",
+        "if\\s+\\(amount\\s+>\\s+initValue\\s+\\-\\s+oldValue\\)\\s+\\{\\s+countValue\\.store\\(initValue\\)\\s+\\}\\s+else\\s+\\{\\s+countValue\\.store\\(oldValue\\s+\\+\\s+amount\\)\\s+\\}",
+        "if\\s+\\(waiters\\s+>\\s+0\\)\\s+\\{\\s+monitor\\.notifyAll\\(\\)",
+        "synchronized\\(monitor\\) \\{\\s+let oldValue = countValue\\.load\\(\\)",
+        "if \\(count < 0\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sync/read_write_lock.cj",
+      "symbols": [
+        "ReadWriteLock",
+        "ReadLock",
+        "WriteLock",
+        "ReadWriteLockCondition",
+        "condition",
+        "wait",
+        "waitUntil",
+        "notify",
+        "notifyAll"
+      ],
+      "patterns": [
+        "lock\\.checkWriteLockStatus\\(\\)\\s+lock\\.checkNoReadLockHeld\\(\\)\\s+let\\s+writeCount\\s+=\\s+lock\\.getWriteCount\\(\\)",
+        "waitQueue\\.waitInLock\\(\\{=>\\s+lock\\.writeUnlock\\(writeCount:\\s+writeCount\\)\\}",
+        "lock\\.writeLock\\(writeCount:\\s+writeCount\\)",
+        "lock\\.checkWriteLockStatus\\(\\)\\s+waitQueue\\.notifyOne\\(\\)",
+        "lock\\.checkWriteLockStatus\\(\\)\\s+waitQueue\\.notifyAll\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+      "symbols": [
+        "ReadWriteLockImpl",
+        "tryReadLock",
+        "tryWriteLock",
+        "readUnlock",
+        "writeUnlock",
+        "checkNoReadLockHeld",
+        "checkWriteLockStatus",
+        "writeOwner",
+        "decodeShareCount",
+        "decodeWriteCount",
+        "SHARE_UNIT",
+        "WRITE_UNIT"
+      ],
+      "patterns": [
+        "writeOwner\\.load\\(\\)\\s+==\\s+currThread",
+        "state\\.compareAndSwap\\(currState,\\s+currState\\s+\\+\\s+SHARE_UNIT\\)",
+        "state\\.compareAndSwap\\(currState,\\s+WRITE_UNIT\\)",
+        "writeOwner\\.store\\(NO_THREAD\\)\\s+decWriteCount\\(writeCount:\\s+writeCount\\)",
+        "SHARE_UNIT: UInt64 = 1 << 32",
+        "WRITE_UNIT: UInt64 = 1\\b",
+        "state & 0xFFFFFFFF",
+        "state >> 32"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sync/lock_interface.cj",
+      "symbols": [
+        "Condition",
+        "UniqueLock",
+        "Lock",
+        "waitUntil",
+        "notify",
+        "notifyAll"
+      ],
+      "patterns": [
+        "public\\s+interface\\s+Condition"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sync/sync_list.cj",
+      "symbols": [
+        "SyncList",
+        "NotifyOnce",
+        "waitInLock",
+        "notifyOne",
+        "notifyAll",
+        "removeWaiter",
+        "notified",
+        "abandoned",
+        "waitWithTimeout"
+      ],
+      "patterns": [
+        "addWaiter\\(node\\)\\s+\\}\\s+unlock\\(\\)\\s+let\\s+notified\\s+=\\s+node\\.n\\.wait\\(timeout:\\s+timeout\\)",
+        "if\\s+\\(current\\.n\\.notify\\(\\)\\)\\s+\\{\\s+return\\s+true",
+        "if \\(!notified && !abandoned\\) \\{\\s+notified = true",
+        "if \\(restOfTimeout <= Duration\\.Zero\\) \\{\\s+abandoned = true",
+        "if \\(current\\.n\\.notify\\(\\)\\) \\{\\s+notifiedAny = true"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/sync/timer.cj",
+      "symbols": [
+        "Timer",
+        "TimerScheduler",
+        "cancel",
+        "reload",
+        "schedule",
+        "execute",
+        "cancelCount",
+        "cancelAccounted",
+        "inScheduler",
+        "isEnabled",
+        "clearCancelledTimers"
+      ],
+      "patterns": [
+        "isEnabled\\.compareAndSwap\\(true,\\s+false\\)",
+        "inScheduler\\.load\\(\\)\\s+\\&\\&\\s+cancelAccounted\\.compareAndSwap\\(false,\\s+true\\)",
+        "scheduler\\.addCancelCount\\(\\)\\s+if\\s+\\(!inScheduler\\.load\\(\\)\\s+\\&\\&\\s+cancelAccounted\\.compareAndSwap\\(true,\\s+false\\)\\)",
+        "timer\\.inScheduler\\.store\\(false\\)\\s+if\\s+\\(timer\\.cancelAccounted\\.compareAndSwap\\(true,\\s+false\\)\\)\\s+\\{\\s+cancelCount\\.fetchSub\\(1\\)",
+        "if\\s+\\(!timer\\.isEnabled\\.load\\(\\)\\)\\s+\\{\\s+return\\s+\\}\\s+let\\s+duration\\s+=\\s+timer\\.task\\(\\)",
+        "if\\s+\\(!isEnabled\\.load\\(\\)\\)\\s+\\{\\s+return\\s+\\}\\s+scheduler\\.add\\(this\\)"
+      ]
+    },
+    {
+      "model": "SpecStdlibTimeSortSync.tla",
+      "file": "stdlib/libs/std/objectpool/objectpool.cj",
+      "symbols": [
+        "ObjectPool",
+        "PoolShard",
+        "POOL_COUNT",
+        "SLOT_EMPTY",
+        "SLOT_WRITING",
+        "SLOT_FULL",
+        "SLOT_READING",
+        "slotState",
+        "slotItem",
+        "secondState",
+        "secondItem",
+        "overflow",
+        "shardIndex",
+        "put",
+        "get",
+        "putSlow",
+        "takeSlow",
+        "getSlow",
+        "resetFunc",
+        "newFunc"
+      ],
+      "patterns": [
+        "POOL_COUNT:\\s+Int64\\s+=\\s+64",
+        "Thread\\.currentThread\\.id\\s+\\&\\s+63",
+        "SLOT_EMPTY:\\s+Int64\\s+=\\s+0\\s+const\\s+SLOT_WRITING:\\s+Int64\\s+=\\s+1\\s+const\\s+SLOT_FULL:\\s+Int64\\s+=\\s+2\\s+const\\s+SLOT_READING:\\s+Int64\\s+=\\s+3",
+        "state\\.compareAndSwap\\(0,\\s+1\\)\\)\\s+\\{\\s+shard\\.slotItem\\s+=\\s+Some\\(item\\)\\s+state\\.store\\(2\\)",
+        "state\\.compareAndSwap\\(2,\\s+3\\)\\)\\s+\\{\\s+let\\s+item\\s+=\\s+shard\\.slotItem\\s+shard\\.slotItem\\s+=\\s+None\\s+state\\.store\\(0\\)",
+        "state\\.compareAndSwap\\(SLOT_EMPTY,\\s+SLOT_WRITING\\)\\)\\s+\\{\\s+secondItem\\s+=\\s+Some\\(item\\)\\s+state\\.store\\(SLOT_FULL\\)",
+        "state\\.compareAndSwap\\(SLOT_FULL,\\s+SLOT_READING\\)\\)\\s+\\{\\s+let\\s+item\\s+=\\s+secondItem\\s+secondItem\\s+=\\s+None\\s+state\\.store\\(SLOT_EMPTY\\)",
+        "overflow\\.compareAndSwap\\(None,\\s+Some\\(created\\)\\)",
+        "overflow\\.load\\(\\)\\.getOrThrow\\(\\)",
+        "return\\s+resetFn\\(object\\)"
+      ]
+    }
+  ]
+}

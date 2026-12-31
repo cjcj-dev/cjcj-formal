@@ -1,8 +1,8 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **147 个验证套件**（共 **151 个执行步骤**：110 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **149 个验证套件**（共 **153 个执行步骤**：112 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
 
-## 1. TLA+ 并发、状态机与语言规范套件（110 组 / `tla/` 下 141 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（112 组 / `tla/` 下 143 规约）
 
 ### `cjcj-runtime`（26 组 / 42 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -79,7 +79,7 @@
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
 | `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
-### `cangjie-runtime` 标准库（21 组 / 29 规约）
+### `cangjie-runtime` 标准库（23 组 / 31 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
@@ -103,6 +103,8 @@
 | `tla/stdlib_reflect_random_unittest` | `RandomRangeSampling`（反射、随机采样与单元测试钩子，1 规约） |
 | `tla/stdlib_convert_reflect_rt` | `ConvertReflectRt`（数值字符串转换、反射元数据与运行时桥接深度验证 + Z3） |
 | `tla/spec_stdlib_net_io_fs_process` | `SpecStdlibNetIoFs`（Wave 21 规范双向：`std.net`/`io`/`fs`/`process` 缓冲流游标、符号链接环路与子进程管道回收 + Z3） |
+| `tla/spec_stdlib_math_convert_regex` | `SpecStdlibMathConvRegex`（Wave 21 规范双向：`BigInt`/`Decimal`/`convert` 651 项 5^q 幂表、原生浮点/PCRE2 差分与 251 对双向 Z3） |
+| `tla/spec_stdlib_time_sort_sync_pool` | `SpecStdlibTimeSortSync`（Wave 21 规范双向：`time` 400 年历法、`TimSort`/`IntroSort`、同步原语与 `ObjectPool` CAS + 205 项 Z3） |
 
 ### `cangjie-stdx`（21 组 / 27 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -198,5 +200,5 @@
 ## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 146 份 `anchors.json`，验证 1,922 条文件锚点与 12,395 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 148 份 `anchors.json`，验证 1,953 条文件锚点与 12,710 个符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。

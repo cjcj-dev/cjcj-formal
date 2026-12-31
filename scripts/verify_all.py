@@ -145,6 +145,8 @@ BFS_SCRIPTS = [
     ("tla:spec_cjcj_chir_cjo_roundtrip", ROOT / "tla/spec_cjcj_chir_cjo_roundtrip/run_spec_cjcj_chir_cjo_roundtrip.py"),
     ("tla:spec_stdx_url_tar_zlib_ser", ROOT / "tla/spec_stdx_url_tar_zlib_ser/run_spec_stdx_url_tar_zlib_ser.py"),
     ("tla:spec_cjcj_llvm_gc_statepoint_abi", ROOT / "tla/spec_cjcj_llvm_gc_statepoint_abi/run_spec_cjcj_llvm_gc_statepoint_abi.py"),
+    ("tla:spec_stdlib_math_convert_regex", ROOT / "tla/spec_stdlib_math_convert_regex/run_spec_stdlib_math_convert_regex.py"),
+    ("tla:spec_stdlib_time_sort_sync_pool", ROOT / "tla/spec_stdlib_time_sort_sync_pool/run_spec_stdlib_time_sort_sync_pool.py"),
 ]
 
 CBMC_SCRIPTS = [
