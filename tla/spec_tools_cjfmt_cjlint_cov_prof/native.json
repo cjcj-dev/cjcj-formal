@@ -1,0 +1,239 @@
+{
+  "commit": "6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96",
+  "sha256": {
+    "packages/cjlint/src/TestQualityRules.cj": "d17af119a428f39a014479d776ffff417bd9bbbcf3acd934e508e09f8922b1b1",
+    "packages/cjlint/src/FrontendPipeline.cj": "9e082775d6c1bb60ef8adb65f5e6709e52bf4c6b544dfde8685f7dd5d5e23aaf",
+    "packages/cjlint/src/Main.cj": "cbbeb486374328667d58bf1ea9fa6c515e0ed208624d658d20d1512c40fb035b",
+    "packages/cjlint/src/RatchetDiff.cj": "63a0f4d45e3f46a7e621da181644fef62ef4c88e7dedbdad52f3b46e3806f4a3",
+    "packages/cjlint/src/Controls.cj": "1d94a1d87d1d31d638736557c8fa697d1c2f3fb228cf6fd6b1b71aa4ece6ea11",
+    "packages/cjlint/src/Report.cj": "32f11ce8cfef8fd833ee0eeebf988a57a522a67b73f77417cae582308f92cd3d",
+    "packages/cjfmt/src/FormattingInput.cj": "ba5d4d83db6579077632939b1b7d0847baa031c370537d1ab225a82413f63bc8",
+    "packages/cjfmt/src/Frontend.cj": "04427532c5404db922a4d086e90015cef6c3c05b373a1a7559f7a0b6af09f29b",
+    "packages/cjfmt/src/Layout.cj": "7a9f8b1e35c4b07dc6a0f16fe1ab6da415493e5e24860d8a2693c9e466b7b25e",
+    "packages/cjfmt/src/Region.cj": "5918ad452afd4f5b058027fb6f6219898b64d4f1d0122f29f3b031e76cbaf44c",
+    "packages/cjfmt/src/Document.cj": "f70fc18120d19aca0220ec7af6dcfb85f31f688c2640429003fa78565ebdedde",
+    "packages/cjfmt/src/Main.cj": "2fde113c9bd716b3f3a7e7f54b140577c49e5404683c292d428fbbae4b90b496",
+    "packages/cjcov/src/core/parsecov.cj": "1dda31b501639445779f90b4c5ecf270bb845e35602c7cba0bd8092cb97df469",
+    "packages/cjprof/src/elf.cj": "568c7e0602affc331487e7332f47936ca6d5241428feccb1d01a73688490c04a",
+    "packages/cjprof/src/record.cj": "ba724e4a956d7063ea9e28a9059e535f15aa7ffd9538d9dbe5b264a74ac277fa",
+    "packages/cjprof/src/sample_writer.cj": "3f9a4f4993d23db6963629876ff15b5a963fb844e892dccee0e4098eba5a4347",
+    "packages/cjprof/src/hprof.cj": "91038f53787e46bc1957284a1301b895e6b8e3347485e682834dbd3c8b9cc745",
+    "packages/cjprof/src/report.cj": "5e9a7a55ed616ada633fc98c4c0145f1818126e7738508477d8295a8baee151c",
+    "packages/cjtrace-recover/src/cjtrace-recover.cj": "497327d2d6300bc6dd660f7fa62936659a4f80df7cf90132d87195cd712bc864",
+    "lint_cases.cj": "058b014249d92b9a37270113c88f3ebc688a39e2fe066b4aff4b182bd0d58728",
+    "aggregation_probe.cj": "455d9af3d34c5bd62e4a10cb6b53f02f09225db65c202fa977f67d5b4a94cf5f",
+    "replay_native.py": "49e0804c0be1379040571582c01fb96caf556e5f24cf89e4db65da20e2f8d0df"
+  },
+  "lint": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.03",
+        "dormant"
+      ],
+      [
+        "G.TST.02",
+        "deadSleep"
+      ],
+      [
+        "G.TST.01",
+        "siblings"
+      ],
+      [
+        "G.TST.03",
+        "emptyOverload"
+      ],
+      [
+        "G.TST.03",
+        "checkedOverload"
+      ],
+      [
+        "G.TST.01",
+        "noAssert"
+      ],
+      [
+        "G.TST.02",
+        "sleepy"
+      ]
+    ],
+    "summary": ""
+  },
+  "empty": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.03",
+        "dormant"
+      ],
+      [
+        "G.TST.02",
+        "deadSleep"
+      ],
+      [
+        "G.TST.01",
+        "siblings"
+      ],
+      [
+        "G.TST.03",
+        "emptyOverload"
+      ],
+      [
+        "G.TST.03",
+        "checkedOverload"
+      ],
+      [
+        "G.TST.01",
+        "noAssert"
+      ],
+      [
+        "G.TST.02",
+        "sleepy"
+      ]
+    ],
+    "summary": ""
+  },
+  "same": {
+    "rc": 0,
+    "rows": [],
+    "summary": "cjlint ratchet-diff: baseline=7, current=7, new=0, resolved=0"
+  },
+  "duplicate": {
+    "rc": 1,
+    "rows": [
+      [
+        "G.TST.02",
+        "sleepy"
+      ]
+    ],
+    "summary": "cjlint ratchet-diff: baseline=7, current=8, new=1, resolved=0"
+  },
+  "before": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.01",
+        "moved"
+      ]
+    ],
+    "summary": ""
+  },
+  "current": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.01",
+        "moved"
+      ]
+    ],
+    "summary": ""
+  },
+  "moved": {
+    "rc": 0,
+    "rows": [],
+    "summary": "cjlint ratchet-diff: baseline=1, current=1, new=0, resolved=0"
+  },
+  "sub": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.01",
+        "moved"
+      ]
+    ],
+    "summary": ""
+  },
+  "suffix": {
+    "rc": 0,
+    "rows": [],
+    "summary": "cjlint ratchet-diff: baseline=1, current=1, new=0, resolved=0"
+  },
+  "directive_before": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.01",
+        "withDirective"
+      ]
+    ],
+    "summary": ""
+  },
+  "formatted_directive": "@Test\nfunc withDirective(): Unit {\n    sleep(Duration.second)\n} // cjlint-ignore !G.TST.02\n",
+  "directive_after": {
+    "rc": 0,
+    "rows": [
+      [
+        "G.TST.01",
+        "withDirective"
+      ],
+      [
+        "G.TST.02",
+        "withDirective"
+      ]
+    ],
+    "summary": ""
+  },
+  "fmt": {
+    "unstable": {
+      "input": "func f(a:Int64,b:Int64):Int64{a+b}\n",
+      "width": 20,
+      "first": "func f(a: Int64,\n    b: Int64\n): Int64 {\n    a + b\n}\n",
+      "first_fallback": false,
+      "second": "func f(\n    a: Int64,\n    b: Int64\n): Int64 {\n    a + b\n}\n",
+      "second_fallback": false
+    },
+    "interp": {
+      "input": "main(){let s=\"\"\"\n  ${3+4 // foo\n}\n\"\"\"\nprintln(s)}\n",
+      "width": 120,
+      "first": "main(){let s=\"\"\"\n  ${3+4 // foo\n}\n\"\"\"\nprintln(s)}\n",
+      "first_fallback": true,
+      "second": "main(){let s=\"\"\"\n  ${3+4 // foo\n}\n\"\"\"\nprintln(s)}\n",
+      "second_fallback": true
+    },
+    "list": {
+      "input": "main(){println(7 // hi\n)}\n",
+      "width": 120,
+      "first": "main(){println(7 // hi\n)}\n",
+      "first_fallback": true,
+      "second": "main(){println(7 // hi\n)}\n",
+      "second_fallback": true
+    },
+    "modal": {
+      "input": "func modal(value:Int64 @local!):Int64 @local? { value }\n",
+      "width": 120,
+      "first": "func modal(value: Int64 @local!): Int64 @local? {\n    value\n}\n",
+      "first_fallback": false,
+      "second": "func modal(value: Int64 @local!): Int64 @local? {\n    value\n}\n",
+      "second_fallback": false
+    },
+    "multi": {
+      "input": "main(){let s=\"\"\"\n  ${let a=3\nlet b=4\na+b}\n\"\"\"\nprintln(s)}\n",
+      "width": 32,
+      "first": "main() {\n    let s = \"\"\"\n  ${\n      let a = 3\n      let b = 4\n      a + b\n  }\n\"\"\"\n    println(s)\n}\n",
+      "first_fallback": false,
+      "second": "main() {\n    let s = \"\"\"\n  ${\n      let a = 3\n      let b = 4\n      a + b\n  }\n\"\"\"\n    println(s)\n}\n",
+      "second_fallback": false
+    },
+    "region": {
+      "input": "main() {\nprintln(1)\nprintln(2)\n}\n",
+      "width": 120,
+      "first": "main() {\n    println(1)\nprintln(2)\n}\n",
+      "first_fallback": false,
+      "second": "main() {\n    println(1)\nprintln(2)\n}\n",
+      "second_fallback": false
+    },
+    "nested": {
+      "input": "main(){/* outer /* inner */ end */println(7)}\n",
+      "width": 120,
+      "first": "main() {\n    /* outer /* inner */ end */ println(7)\n}\n",
+      "first_fallback": false,
+      "second": "main() {\n    /* outer /* inner */ end */ println(7)\n}\n",
+      "second_fallback": false
+    }
+  },
+  "trace": {
+    "mapping": "foo a file.cj\nbar _b file.cj\nuser.main rt file.cj\n",
+    "input": "at a(SOURCE:0)\nat _b(SOURCE:0)\nat a(my file.cj:4)\nat a(SOURCE:0)\rat a(SOURCE:0)\nat rt(SOURCE:0)\nmessage\n",
+    "output": "at foo(file.cj)\nat _b(SOURCE:0)\nat a(my file.cj:4)\nat a(SOURCE:0)at a(SOURCE:0)\nmessage\n"
+  },
+  "aggregate": "parsed=true noncode=[1, 2] branches=0,1,0\nmerged=1/2,1/2\noverlap=[]\nChildren        Self    Symbol\n========    ========    ========\n 200.00%     100.00%    loop\nChildren        Self    Symbol\n========    ========    ========\n 0.00%     100.00%    loop\nChildren        Self    Symbol\n========    ========    ========\n 100.00%     100.00%    loop\n 100.00%     0.00%    caller\nmissing-name=[]\n[A+0x2]\n[A+0x2]\n"
+}

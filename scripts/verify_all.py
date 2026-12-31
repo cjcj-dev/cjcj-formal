@@ -147,6 +147,13 @@ BFS_SCRIPTS = [
     ("tla:spec_cjcj_llvm_gc_statepoint_abi", ROOT / "tla/spec_cjcj_llvm_gc_statepoint_abi/run_spec_cjcj_llvm_gc_statepoint_abi.py"),
     ("tla:spec_stdlib_math_convert_regex", ROOT / "tla/spec_stdlib_math_convert_regex/run_spec_stdlib_math_convert_regex.py"),
     ("tla:spec_stdlib_time_sort_sync_pool", ROOT / "tla/spec_stdlib_time_sort_sync_pool/run_spec_stdlib_time_sort_sync_pool.py"),
+    ("tla:spec_cjcj_chir_opt_devirt_inline", ROOT / "tla/spec_cjcj_chir_opt_devirt_inline/run_spec_cjcj_chir_opt_devirt_inline.py"),
+    ("tla:spec_cjcj_wasm_js_codegen", ROOT / "tla/spec_cjcj_wasm_js_codegen/run_spec_cjcj_wasm_js_codegen.py"),
+    ("tla:spec_stdlib_collections_deep", ROOT / "tla/spec_stdlib_collections_deep/run_spec_stdlib_collections_deep.py"),
+    ("tla:spec_stdx_http2_hpack_ws", ROOT / "tla/spec_stdx_http2_hpack_ws/run_spec_stdx_http2_hpack_ws.py"),
+    ("tla:spec_tools_cjfmt_cjlint_cov_prof", ROOT / "tla/spec_tools_cjfmt_cjlint_cov_prof/run_spec_tools_cjfmt_cjlint_cov_prof.py"),
+    ("tla:spec_cjcj_plugin_driver_options", ROOT / "tla/spec_cjcj_plugin_driver_options/run_spec_cjcj_plugin_driver_options.py"),
+    ("tla:spec_stdx_actors_syntax_log", ROOT / "tla/spec_stdx_actors_syntax_log/run_spec_stdx_actors_syntax_log.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -248,7 +255,7 @@ def script_supported_flags(script: Path) -> set[str]:
     """Inspect `--help` output so optional flags are forwarded safely."""
     try:
         src = script.read_text(encoding="utf-8", errors="replace")
-        if not any(tok in src for tok in ("argparse", "--help", "smt.arguments(", "smt.options(", "smt.sources(")):
+        if not any(tok in src for tok in ("argparse", "--help", "smt.arguments(", "smt.options(", "smt.sources(", "options(")):
             return set()
         p = subprocess.run(
             [sys.executable, str(script), "--help"],

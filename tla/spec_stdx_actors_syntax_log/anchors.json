@@ -1,0 +1,509 @@
+{
+  "suite": "tla/spec_stdx_actors_syntax_log",
+  "repo": "cangjie-stdx",
+  "anchors": [
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/actors.cj",
+      "symbols": [
+        "SequentialDispatcher",
+        "startActorLoop",
+        "post",
+        "threadHandle"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/mailbox.cj",
+      "symbols": [
+        "Mailbox",
+        "BoundedMailbox",
+        "BoundedPriorityMailbox",
+        "DEFAULT_MAILBOX_CAPACITY",
+        "MAX_MAILBOX_PRIORITY",
+        "add",
+        "remove"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/priority_queue.cj",
+      "symbols": [
+        "ConcurrentPriorityQueue",
+        "queuePool",
+        "add",
+        "remove",
+        "DEFAULT_NUM_OF_PRIORITIES"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/semaphore.cj",
+      "symbols": [
+        "SingleConsumerSemaphore",
+        "signal",
+        "wait"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/actor_future.cj",
+      "symbols": [
+        "ActorFuture",
+        "FutureResult",
+        "execute",
+        "isReady",
+        "get",
+        "tryGet",
+        "getOrThrow"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/public_parse_apis.cj",
+      "symbols": [
+        "parseTokens",
+        "checkPos",
+        "parseText",
+        "skipRedundancy"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/parser.cj",
+      "symbols": [
+        "Parser",
+        "parseFromTokens",
+        "buildSyntaxTree"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/parser_impl.cj",
+      "symbols": [
+        "ParserImpl",
+        "getPreChildren",
+        "parseText",
+        "transRefExpr",
+        "transTokenTerminal"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/offset.cj",
+      "symbols": [
+        "Offset",
+        "move",
+        "moveNode",
+        "moveString"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/code_position.cj",
+      "symbols": [
+        "CodePosition",
+        "CodePositionRange",
+        "DEFAULT_START_POS"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_tree_node.cj",
+      "symbols": [
+        "SyntaxTreeNode",
+        "nodePos",
+        "toTokens",
+        "toString",
+        "nonTerminalToToken",
+        "getIdentifierPos"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_kind.cj",
+      "symbols": [
+        "SyntaxNodeKind",
+        "toTokenKind",
+        "toString"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_impl.cj",
+      "symbols": [
+        "NonTerminal",
+        "Terminal",
+        "RepeatedTerminal",
+        "ValuedTerminal",
+        "TokenTerminal",
+        "SyntaxNodeImplID",
+        "getOffset",
+        "flatter"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_impl_creator.cj",
+      "symbols": [
+        "SyntaxNodeImplCreator",
+        "binaryOpPrecedence",
+        "needsBinaryParens",
+        "createBinaryExprImpl",
+        "createUnaryExprImpl",
+        "createMemberAccessImpl",
+        "createSubscriptExprImpl"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "symbols": [
+        "SyntaxNodeImplTranslator",
+        "transBinaryExpr",
+        "transUnaryExpr",
+        "LocalParser",
+        "consume",
+        "moveOffset"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/prop_info.cj",
+      "symbols": [
+        "PropInfo",
+        "offset"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/expr.cj",
+      "symbols": [
+        "BinaryExpr",
+        "UnaryExpr",
+        "MemberAccess",
+        "SubscriptExpr",
+        "SymbolRef",
+        "getIdentifierPos",
+        "translateExprChild"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/decl.cj",
+      "symbols": [
+        "createPositionRange",
+        "getIdentifierPos"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/package.cj",
+      "symbols": [
+        "getIdentifierPos",
+        "getAliasNamePos",
+        "getPrefixesPos",
+        "getPackageIdentifiersPos"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/syntax/type_annotation.cj",
+      "symbols": [
+        "createTextRanges",
+        "getLabelsPos"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/logger.cj",
+      "symbols": [
+        "Logger",
+        "enabled",
+        "log",
+        "getGlobalLogger"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/log_level.cj",
+      "symbols": [
+        "LogLevel",
+        "OFF",
+        "ALL",
+        "TRACE",
+        "DEBUG",
+        "INFO",
+        "WARN",
+        "ERROR",
+        "FATAL"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/log_record.cj",
+      "symbols": [
+        "LogRecord",
+        "attrs",
+        "clone"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/attr.cj",
+      "symbols": [
+        "Attr"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/log/log_value.cj",
+      "symbols": [
+        "LogValue",
+        "writeLogObject",
+        "writeTo"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/common_logger.cj",
+      "symbols": [
+        "CommonLogger",
+        "withAttrs",
+        "log",
+        "writeLogFields",
+        "writeAttrs",
+        "logSimple",
+        "logText",
+        "logJson"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/simple_logger.cj",
+      "symbols": [
+        "SimpleLogger",
+        "log"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/text_logger.cj",
+      "symbols": [
+        "TextLogger",
+        "TextLogWriter",
+        "writeMessage",
+        "writeString",
+        "writeKey",
+        "beforeName",
+        "beforeValue",
+        "flush"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/str_ext.cj",
+      "symbols": [
+        "JsonUtils",
+        "needEscape",
+        "escapeTable",
+        "quotedReplace",
+        "needsQuoting"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/logger/json_logger.cj",
+      "symbols": [
+        "JsonLogger",
+        "JsonLogWriter",
+        "writeString",
+        "writeKey",
+        "writeValue",
+        "flush"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "symbols": [
+        "JsonWriter",
+        "writeName",
+        "beforeValue",
+        "writeWrap"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/string_serialize.cj",
+      "symbols": [
+        "newEscapeTable",
+        "buildEscapeCodes",
+        "writeEscapeAscii",
+        "toJson"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/common.cj",
+      "symbols": [
+        "HandlerFrame",
+        "FrameBox",
+        "HandlerCase",
+        "addHandlerCase",
+        "perf"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/immediate.cj",
+      "symbols": [
+        "ImmediateHandlerCase",
+        "tryHandle",
+        "ImmediateFrame",
+        "start"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/effect/effect.cj",
+      "symbols": [
+        "Command",
+        "defaultImpl",
+        "UnhandledCommandException"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "symbols": [
+        "BASE64_ENCODE_CHARS",
+        "buildBase64DecodeTable",
+        "fromBase64",
+        "toBase64",
+        "fromBase64String",
+        "toBase64String"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "symbols": [
+        "HEX_ENCODE_CHARS_LOW",
+        "buildHexDecodeTable",
+        "decodeHexBytes",
+        "encode",
+        "fromHexString",
+        "toHexString"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/intern_string.cj",
+      "symbols": [
+        "Internable",
+        "InternStringPoolHolder",
+        "poolRef",
+        "intern",
+        "configInternPool"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/intern_string_pool.cj",
+      "symbols": [
+        "InternStringPool",
+        "intern"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/cache_proxy.cj",
+      "symbols": [
+        "CacheProxy",
+        "putObjectIfAbsent"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/base_memory_cache.cj",
+      "symbols": [
+        "BaseMemoryCache",
+        "get",
+        "putIfAbsent"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/base_double_linked_list_memory_cache.cj",
+      "symbols": [
+        "BaseDoubleLinkedListMemoryCache",
+        "spoolIfNeeded",
+        "release"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/lru_memory_cache.cj",
+      "symbols": [
+        "LRUMemoryCache",
+        "adjustCacheAfterHit",
+        "adjustCacheAfterPut"
+      ]
+    },
+    {
+      "model": "SpecStdxActorsSyntaxLog",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/string_intern/concurrent_skiping_link_list.cj",
+      "symbols": [
+        "ConcurrentSkipingLinkList",
+        "makeFirst",
+        "popLast",
+        "prepend"
+      ]
+    }
+  ]
+}

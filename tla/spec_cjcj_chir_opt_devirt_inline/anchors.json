@@ -1,0 +1,263 @@
+{
+  "suite": "tla/spec_cjcj_chir_opt_devirt_inline",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "ArenaDispatchTables",
+        "Resolve",
+        "NonOverridableTarget",
+        "GuardTargets",
+        "ExactSetGuardTargets",
+        "InterfaceGuardTargets",
+        "DeclaringReceiver",
+        "IsClosed",
+        "ExactTarget",
+        "ArenaDevirtualization",
+        "GuardDispatch",
+        "VerifyDevirtRewrite",
+        "ArenaDevirtOwnerApplies",
+        "ArenaDevirtImplOwnerApplies"
+      ],
+      "patterns": [
+        "method != target \\|\\| self != thisType",
+        "if \\(!ArenaDevirtOwnerApplies\\(types, id, receiver\\)\\) \\{ return ARENA_INVALID_ID \\}",
+        "if \\(!ArenaDevirtImplOwnerApplies\\(types, found, receiver\\)\\) \\{ return ARENA_INVALID_ID \\}",
+        "!VerifyDevirtRewrite\\(types, body, expr, arm\\.target, arm\\.concrete, false, verified\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTypeAnalysis.cj",
+      "symbols": [
+        "ArenaTypeFact",
+        "ArenaTypeAnalysis",
+        "ArenaReceiverBound",
+        "ArenaFactoryReturns",
+        "ArenaLocalArrayElementTypes"
+      ],
+      "patterns": [
+        "case \\(ArenaTypeFactRepr\\.FactExact\\(a\\), ArenaTypeFactRepr\\.FactExact\\(b\\)\\) =>",
+        "if \\(ty != ARENA_INVALID_ID && Subtype\\(ty, dest\\) && Subtype\\(ty, source\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "ArenaInlinePolicy",
+        "ArenaFunctionInline",
+        "RunOnPackage",
+        "TryInline",
+        "HasThrowBoundary",
+        "FindThrowConstructions",
+        "OutlineThrowConstruction",
+        "ArenaInlineExpansion",
+        "Prepare",
+        "CheckExits",
+        "RedirectThrow",
+        "ThrowingForm",
+        "ArenaInlineIntrinsicThrowingForm"
+      ],
+      "patterns": [
+        "if \\(target == body\\.FunctionId\\(\\) \\|\\| graph\\.IsDirectRecursive\\(target\\)\\)",
+        "if \\(throwing && ThrowingForm\\(src, expr, kind, substitute: true\\) == ExprKind\\.INVALID\\) \\{ return false \\}",
+        "ArenaRequire\\(replacement != ExprKind\\.INVALID, \"inline exception preflight disagrees with clone\"\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaInlineFuel.cj",
+      "symbols": [
+        "ArenaInlineFallbackReason",
+        "ArenaInlineFuelController",
+        "ArenaInlineFuelFor",
+        "ArenaInlineLoopBlocks"
+      ],
+      "patterns": [
+        "ArenaRequire\\(spent <= budget, \"inline fuel budget exceeded\"\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "ArenaConstCell",
+        "ArenaStrategy",
+        "IntegerWidth",
+        "FoldInteger",
+        "ArenaConstAnalysis",
+        "BranchOperand",
+        "KnownIntegerTrap",
+        "ArenaConstFacts"
+      ],
+      "patterns": [
+        "let checked = strategy != OverflowStrategy\\.WRAPPING && strategy != OverflowStrategy\\.SATURATING",
+        "if \\(checked && result\\.isOverflow\\) \\{ return unknown \\}",
+        "else if \\(scalarOp != kind && KnownIntegerTrap\\(expr, scalarOp, row\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "OverflowChecker",
+        "IsIntOverflow",
+        "IsUIntOverflow",
+        "IsExpOverflow",
+        "IsTypecastOverflowForInt",
+        "CutOffHighBits"
+      ],
+      "patterns": [
+        "if \\(x == minValue && y == -1\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaCFGSimplify.cj",
+      "symbols": [
+        "ArenaDeadIfUnused",
+        "ArenaLiveCode",
+        "Mark",
+        "Sweep",
+        "ArenaCFGSimplify",
+        "RunDCE",
+        "RunMergeBlocks"
+      ],
+      "patterns": [
+        "producer == ExprKind\\.ALLOCATE \\|\\| producer == ExprKind\\.TRY_ALLOCATE",
+        "strategy == OverflowStrategy\\.WRAPPING \\|\\| strategy == OverflowStrategy\\.SATURATING",
+        "if \\(!ArenaDeadIfUnused\\(body, expr\\)\\) \\{ Expr\\(expr\\) \\}"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "symbols": [
+        "ArenaSmallOpts",
+        "RunMergeBlocks",
+        "RunRemoveUnreachableBlocks",
+        "ConstantSuccessor",
+        "RunDeadCodeElimination",
+        "IsDead",
+        "RunUselessFuncElimination",
+        "CollectExternalReachableRoots"
+      ],
+      "patterns": [
+        "!ArenaOptKind\\(types, body\\.ReadValue\\(row\\.result\\)\\.typeId, TypeKind\\.TYPE_RUNE\\)",
+        "case ExprKind\\.DIV \\| ExprKind\\.MOD \\| ExprKind\\.LSHIFT \\| ExprKind\\.RSHIFT => false"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaUselessAllocateElimination.cj",
+      "symbols": [
+        "ArenaUselessAllocateElimination",
+        "HasFinalizer",
+        "OnlyWritten",
+        "RemoveUsers"
+      ],
+      "patterns": [
+        "if \\(!returns\\.contains\\(result\\) && !HasFinalizer\\(arena, expr\\) &&"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConcreteClass.cj",
+      "symbols": [
+        "ArenaConcreteClass",
+        "DeclaresFinalizer",
+        "NeverFinalized"
+      ],
+      "patterns": [
+        "if \\(ArenaHasAttr\\(attrs, Attribute\\.IMPORTED\\) \\|\\| ArenaHasAttr\\(attrs, Attribute\\.FOREIGN\\)\\) \\{ return false \\}"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRedundantLoadElimination.cj",
+      "symbols": [
+        "ArenaLocalFlow",
+        "ArenaRedundantLoadElimination",
+        "CanTrack",
+        "ArenaReachingLoads",
+        "Escapes",
+        "ImmutablePath",
+        "ReadOnlyIntrinsic",
+        "PrepareLambda"
+      ],
+      "patterns": [
+        "let joined = if \\(first \\|\\| old == input\\) \\{ input \\} else \\{ ARENA_NO_FACT \\}",
+        "case ExprKind\\.STORE_ELEMENT_REF \\| ExprKind\\.STORE_ELEMENT_BY_NAME =>",
+        "if \\(\\(flags & \\(INLINE_ASM_FLAG_NOMEM \\| INLINE_ASM_FLAG_READONLY\\)\\) == 0\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRedundantGetOrThrowElimination.cj",
+      "symbols": [
+        "ArenaRedundantGetOrThrowElimination",
+        "IsCoreOptionGetOrThrow",
+        "ArenaGetOrThrowFlow",
+        "InvalidateMutable",
+        "EdgeFact"
+      ],
+      "patterns": [
+        "if \\(types\\.ReadType\\(row\\.signature\\)\\.argLen != 2u32\\)",
+        "if \\(successor == 0 && IsArenaGetOrThrow\\(arena, term, callee\\) && arena\\.IsTerminator\\(term\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "ArenaInterval",
+        "ArenaNumber",
+        "ArenaJoinFact",
+        "ArenaRangeAnalysis",
+        "VArrayTarget",
+        "ProductBounds",
+        "Selected",
+        "ExceptionalTarget",
+        "RefineEdge"
+      ],
+      "patterns": [
+        "if \\(r\\.lo >= sign && Bits\\(r\\.hi\\) < length\\) \\{ return 0 \\}",
+        "if \\(kind == ExprKind\\.TRY_NUMERIC_CAST\\)"
+      ]
+    },
+    {
+      "model": "SpecChirOptDeep",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangePropagation.cj",
+      "symbols": [
+        "ArenaVArrayTarget",
+        "ArenaRangePropagation",
+        "CollectEdits",
+        "ApplyEdits",
+        "ProvesNoOverflow",
+        "FoldConstant"
+      ],
+      "patterns": [
+        "if \\(dimension == 1 \\|\\| target == 0\\) \\{ target = dimension \\}",
+        "if \\(target == 0 && ArenaAnnotationBits\\(body, annotations, CHIRFB_ANNOTATION_NEED_CHECK_ARRAY_BOUND, 1\\) != 0\\)",
+        "return num\\.sign == 0 \\|\\| x\\.lo != 0 \\|\\| y\\.lo > num\\.sign - 1 \\|\\| y\\.hi < num\\.sign - 1"
+      ]
+    }
+  ]
+}

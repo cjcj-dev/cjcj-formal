@@ -1,0 +1,292 @@
+{
+  "suite": "tla/spec_stdx_http2_hpack_ws",
+  "anchors": [
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/constants.cj",
+      "symbols": [
+        "MAX_WINDOW",
+        "DEFAULT_WINDOW_SIZE",
+        "MIN_FRAME_SIZE",
+        "MAX_FRAME_SIZE",
+        "MAX_STREAM_ID"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "symbols": [
+        "Status",
+        "Idle",
+        "ReservedLocal",
+        "ReservedRemote",
+        "Open",
+        "HalfClosedLocal",
+        "HalfClosedRemote",
+        "Closed",
+        "checkStreamId",
+        "H2Setting",
+        "SettingsInitialWindowSize",
+        "H2Error",
+        "FrameSizeError",
+        "ProtocolError",
+        "readUInt32"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/frame.cj",
+      "symbols": [
+        "FrameTypes",
+        "value",
+        "matchType",
+        "Frame",
+        "read",
+        "decode",
+        "writeHead",
+        "DataFrame",
+        "HeadersFrame",
+        "ContinuationFrame",
+        "SettingsFrame",
+        "WindowUpdateFrame",
+        "RstStreamFrame",
+        "PushFrame",
+        "PingFrame",
+        "GoawayFrame",
+        "PriorityUpdateFrame",
+        "orderedSettings",
+        "parseSettings",
+        "promisedId",
+        "padLen",
+        "fieldBlock",
+        "streamDependency"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client2_0.cj",
+      "symbols": [
+        "HttpClientEngine2",
+        "parseFrame",
+        "onWindowUpdateRead",
+        "onSettingsRead",
+        "setActiveStreamWindow",
+        "onConnDataConsumed",
+        "createPushStream"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server2_0.cj",
+      "symbols": [
+        "HttpServer2",
+        "readFrames",
+        "readContinuationFieldBlocks",
+        "processDataFlow",
+        "windowUpdateOnDataConsumed",
+        "sendWindowUpdate",
+        "writeFrame",
+        "onWindowUpdateRead",
+        "onSettingsRead",
+        "setActiveStreamWindow",
+        "onPriorityUpdateRead"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "symbols": [
+        "ClientStream",
+        "onFieldsWrite",
+        "onHeadersRead",
+        "onDataWrite",
+        "onDataRead",
+        "onWindowUpdateRead",
+        "onRstRead"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "symbols": [
+        "Stream",
+        "onFieldsRead",
+        "onHeadersFieldsWrite",
+        "onDataRead",
+        "onDataWrite",
+        "onWindowUpdateRead",
+        "onRSTRead"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_utils.cj",
+      "symbols": [
+        "HeaderField",
+        "fieldSize"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "symbols": [
+        "HeaderTable",
+        "headerTableSize",
+        "insert",
+        "reduceSizeTo",
+        "insertedCnt",
+        "evictedCnt",
+        "get"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "symbols": [
+        "Decoder",
+        "decode",
+        "decodeIntAt",
+        "decodeHuffmanRange",
+        "isHuffmanPadding",
+        "updateDynamicTableSize"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_encoder.cj",
+      "symbols": [
+        "Encoder",
+        "receiveSettingsHeaderTableSize",
+        "encodeTo",
+        "writeInt",
+        "writeString"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "symbols": [
+        "QuickHuffman",
+        "CODES",
+        "EOS_LSB",
+        "EOS_LEN",
+        "buildTrie",
+        "addChar",
+        "addEOS",
+        "decode"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/websocket_frame.cj",
+      "symbols": [
+        "WebSocketFrame",
+        "WebSocketFrameType",
+        "toWebSocketFrameFromFirstTwoBytes",
+        "toWebSocketFrameBytesExceptPayload",
+        "FIN",
+        "MASK",
+        "OPCODE"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/websocket.cj",
+      "symbols": [
+        "WebSocket",
+        "read",
+        "updatePayloadLen",
+        "checkFragmentationState",
+        "validateCloseFrame",
+        "isValidCloseStatusCode",
+        "writeCloseFrame",
+        "writeControlFrame",
+        "writeDataFrames"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/websocket_status_code.cj",
+      "symbols": [
+        "WebSocketStatusCode",
+        "NORMAL_CLOSURE",
+        "INVALID_RESPONSE"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie.cj",
+      "symbols": [
+        "Cookie",
+        "isCookieNameValid",
+        "isCookieValueValid",
+        "isCookieValueCharValid"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "symbols": [
+        "CookieJar",
+        "parseSetCookieHeader",
+        "parseAttributes"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/message_utils.cj",
+      "symbols": [
+        "isTokenString"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/str.cj",
+      "symbols": [
+        "Str",
+        "isValidToken"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "symbols": [
+        "checkBoundary"
+      ]
+    },
+    {
+      "model": "SpecStdxHttp2Ws",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_handler.cj",
+      "symbols": [
+        "FileHandler",
+        "handlerUpLoad",
+        "MultipartReader",
+        "readPayload",
+        "checkBoundaryEnd",
+        "MultipartParser",
+        "parse"
+      ]
+    }
+  ]
+}

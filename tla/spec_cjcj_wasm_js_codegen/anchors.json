@@ -1,0 +1,402 @@
+{
+  "suite": "tla/spec_cjcj_wasm_js_codegen",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "symbols": [
+        "ByteBuf",
+        "u32",
+        "i32",
+        "i64",
+        "WasmFuncBuilder",
+        "WasmModuleBuilder",
+        "memOp",
+        "addData",
+        "addExport",
+        "currentDataEnd",
+        "finish",
+        "callIndirect",
+        "brTable"
+      ],
+      "patterns": [
+        "code\\.byte\\(op\\); code\\.u32\\(align\\); code\\.u32\\(offset\\)",
+        "body\\.byte\\(0x0Bu8\\)",
+        "let off = \\(nextDataOffset \\+ mask\\) \\& \\(!mask\\)",
+        "memSec\\.u32\\(initialPages\\)",
+        "s\\.i32\\(Int32\\(seg\\.offset\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "symbols": [
+        "WasmEmitOptions",
+        "ChirWasmEmitter",
+        "Run",
+        "wireTypeKind",
+        "wasmValType",
+        "wasmSignatureOf",
+        "layoutOfDef",
+        "emitFunctionBody",
+        "emitTerminator",
+        "nonTryEquivalent",
+        "emitExpr",
+        "emitIntrinsic",
+        "emitLoadScalar",
+        "emitStoreScalar",
+        "emitBinaryOp",
+        "emitApply",
+        "emitConstant",
+        "internStringData",
+        "isVoidType"
+      ],
+      "patterns": [
+        "let results: Array<UInt8> = if \\(isVoidType\\(retTy\\)\\) \\{ \\[\\] \\} else \\{ \\[wasmValType\\(retTy\\)\\] \\}",
+        "f\\.brTable\\(targets, UInt32\\(nBlocks \\- 1\\)\\)",
+        "f\\.callIndirect\\(typeIdx\\)",
+        "let firstSucc = body\\.FirstSuccessor\\(eid\\)",
+        "case ExprKind\\.TRY_DIV => ExprKind\\.DIV",
+        "let off = mod\\.addData\\(bytes, align: 1u32\\)",
+        "opts\\.exportMap\\.get\\(sname\\)",
+        "f\\.call\\(rt\\.fnRuneToStr\\)",
+        "mod\\.addFunc\\(\\[\\], \\[WASM_I64\\]\\)",
+        "let \\(_, retWasmTypes\\) = wasmSignatureOf\\(frow\\.signature\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "symbols": [
+        "WasmRuntime",
+        "emitRuneToStr",
+        "emitAlloc",
+        "emitRawArrayNew",
+        "emitStrNew",
+        "emitStrEq",
+        "emitStrConcat",
+        "emitSbAppendStr",
+        "finalizeHeapBase",
+        "emitPanicWithMsg"
+      ],
+      "patterns": [
+        "let base = mod\\.currentDataEnd\\(\\)",
+        "f\\.memoryGrow\\(\\)",
+        "f\\.i32Const\\(0x10FFFF\\)",
+        "f\\.i32Const\\(0xD800\\)",
+        "f\\.i32Store8\\(offset: 3u32\\)",
+        "f\\.localGet\\(lBuf\\); f\\.localGet\\(lLen\\); f\\.call\\(fnStrNew\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "symbols": [
+        "browserCompileImpl",
+        "scanJsExports",
+        "nextExportToken",
+        "isExportModifier",
+        "generateStandaloneGlue"
+      ],
+      "patterns": [
+        "exportMap: jsExports",
+        "token\\.kind == TokenKind\\.AT \\|\\| token\\.kind == TokenKind\\.AT_EXCL",
+        "raw\\[1\\.\\.raw\\.size \\- 1\\]",
+        "if \\(token\\.kind == TokenKind\\.LSQUARE\\) \\{ depth\\+\\+ \\}",
+        "if \\(token\\.kind == TokenKind\\.RSQUARE\\) \\{ depth\\-\\- \\}",
+        "if \\(!isExportModifier\\(token\\.kind\\)\\) \\{ sawAttr = false \\}"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseWasmJsAnnotations.cj",
+      "symbols": [
+        "ParseWasmJsAnnotation",
+        "CheckWasmJsOptions",
+        "FinalizeWasmJsDecl"
+      ],
+      "patterns": [
+        "case \"name\" => info\\.name = stringValue",
+        "case \"ignore\" => info\\.ignore = flag",
+        "decl\\.EnableAttr\\(Attribute\\.JS_EXPORT_IGNORE\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/chir/src/Enums.cj",
+      "symbols": [
+        "TypeKindIndex",
+        "LiteralKindIndex",
+        "ExprKindIndex",
+        "ToExprKind"
+      ],
+      "patterns": [
+        "case TypeKind\\.TYPE_REFTYPE => 29",
+        "case LiteralKind\\.RUNE => 4",
+        "case ExprKind\\.TRY_EXP => 15",
+        "case ExprKind\\.TRY_INVOKESTATIC => 7"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaBodyBuilder.cj",
+      "symbols": [
+        "EmitTry",
+        "CreateTryApply",
+        "CreateTryBinaryExpression",
+        "CreateTryIntrinsic",
+        "CreateTryInvokeStatic",
+        "CreateRaiseException"
+      ],
+      "patterns": [
+        "\\[left\\.id, right\\.id, Target\\(success\\), Target\\(error\\)\\]",
+        "EmitTry\\(ExprKind\\.TRY_APPLY",
+        "AppendControlEdge\\(ExprKind\\.RAISE_EXCEPTION, parent, \\[value\\.id, Target\\(handler\\)\\]\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/chir/src/IntrinsicKind.cj",
+      "symbols": [
+        "LookupMathIntrinsicKind",
+        "ArenaIntrinsicKind",
+        "ArenaIntrinsicOrdinal"
+      ],
+      "patterns": [
+        "case \"intrinsicAbs\" => IntrinsicKind\\.ABS",
+        "case \"intrinsicFabs\" => IntrinsicKind\\.FABS"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderIntrinsic.cj",
+      "symbols": [
+        "IntrinsicLLVMName",
+        "CallMathIntrinsics"
+      ],
+      "patterns": [
+        "case IntrinsicKind\\.ABS => Some\\(\"llvm\\.abs\"\\)",
+        "case IntrinsicKind\\.FABS => Some\\(\"llvm\\.fabs\"\\)",
+        "parameters\\.add\\(GetFalse\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/WasmJsInteropCodeGen.cj",
+      "symbols": [
+        "EmitWasmJsInterop",
+        "EmitWasmJsBindings",
+        "EmitWasmJsFunction",
+        "WasmJsHandleCall",
+        "EmitWasmJspiFunction"
+      ],
+      "patterns": [
+        "let offset = if \\(unit \\&\\& slot\\.isSome\\(\\)\\) \\{ 1 \\} else \\{ 0 \\}",
+        "let last = binding\\.parameters\\.size \\+ offset",
+        "if \\(count != last \\+ \\(if \\(owned\\) \\{ 1 \\} else \\{ 0 \\}\\)\\)",
+        "\\(buffer\\.value \\+ i\\)\\.write\\(i32\\)",
+        "UInt32\\(count \\- offset\\)",
+        "if \\(offset == 1\\) \\{ AddSRetAttribute\\(call, slot\\.getOrThrow\\(\\)\\) \\}"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/WasmJspiCodeGen.cj",
+      "symbols": [
+        "WasmJspiLowering",
+        "EmitExport",
+        "signature",
+        "blockType",
+        "LowerImports"
+      ],
+      "patterns": [
+        "LLVMCountParamTypes\\(ty\\) \\}\\) \\- \\(if \\(owned\\) \\{ 1 \\} else \\{ 0 \\}\\)",
+        "LLVMGetPointerAddressSpace\\(param\\) != 0u32",
+        "field\\(block, heapData, params\\.size \\+ 1\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGCFunctionType.cj",
+      "symbols": [
+        "CTargetABI",
+        "NarrowScalarExtAttr",
+        "ClassifyWasmAggregate",
+        "FindWasmSingletonScalar"
+      ],
+      "patterns": [
+        "if \\(target\\.sysV \\|\\| target\\.wasm\\) \\{ byVal\\.add",
+        "size == data\\.GetTypeAllocSize\\(scalar\\) \\&\\& alignment <= UInt64\\(data\\.GetABITypeAlignment\\(scalar\\)\\)",
+        "LLVMGetArrayLength\\(ty\\) \\} == 1u32"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/WasmPluginHost.cj",
+      "symbols": [
+        "PluginLength",
+        "LengthAt",
+        "ReadPluginFrame",
+        "WasiRunner",
+        "RunWasiCommand",
+        "execute"
+      ],
+      "patterns": [
+        "length > limit \\|\\| length > bytes\\.size \\- start \\- 4",
+        "end \\+ 4 \\+ size != bytes\\.size",
+        "core = header\\[4\\.\\.8\\] == \\[1u8, 0u8, 0u8, 0u8\\]",
+        "header\\[4\\.\\.8\\] != \\[13u8, 0u8, 1u8, 0u8\\]",
+        "stage != \"describe\" \\|\\| !core",
+        "!error\\.contains\\(\"exceptions proposal not enabled\"\\)",
+        "if \\(!core\\) \\{ throw IllegalStateException\\(\"WASI components require wasmtime\"\\) \\}"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "symbols": [
+        "WasmReader",
+        "WriteSleb33",
+        "SignedS33",
+        "CoreSurface",
+        "CoreValueCode",
+        "ExportSignature",
+        "WitScalar",
+        "CheckP3Exports",
+        "P3ComponentEncoder",
+        "LoadExport",
+        "ExportRun",
+        "ExportFunctions",
+        "ValidateWasiP3Component",
+        "P3TrampolineModule"
+      ],
+      "patterns": [
+        "P3_MAX_FLAT_PARAMS: Int64 = 16",
+        "item\\.params\\.size > P3_MAX_FLAT_PARAMS",
+        "signature != params \\+ \">\" \\+ results",
+        "if \\(kind != 0 \\|\\| index >= functions\\.size\\) \\{ return None \\}",
+        "while \\(rest >= 0x40\\)",
+        "WriteSleb33\\(body\\.Byte\\(0x41\\), i\\)\\.Byte\\(0x11\\)\\.Unsigned\\(i\\)\\.Unsigned\\(0\\)",
+        "if \\(item\\.isAsync\\) \\{ 0x43 \\} else \\{ 0x40 \\}"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "symbols": [
+        "BuildInProcessBackendConfig"
+      ],
+      "patterns": [
+        "if \\(opts\\.target\\.IsWasiComponent\\(\\)\\) \\{ args\\.add\\(\"\\-\\-wasm\\-use\\-legacy\\-eh=false\"\\) \\}"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "symbols": [
+        "LLCSetOptions"
+      ],
+      "patterns": [
+        "SetOptionIf\\(setOptionHandler, driverOptions\\.target\\.IsWasiComponent\\(\\), \"\\-\\-wasm\\-use\\-legacy\\-eh=false\"\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "TripleInfo",
+        "IsWasm",
+        "IsWasiComponent"
+      ],
+      "patterns": [
+        "IsWasm\\(\\) \\&\\& \\(os == OSType\\.WASIP2 \\|\\| os == OSType\\.WASIP3\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIR.cj",
+      "symbols": [
+        "ArenaAST2CHIR",
+        "CreateInitShell",
+        "GeneratePackageInitBase",
+        "CreatePackageInit"
+      ],
+      "patterns": [
+        "this\\.DeclareFunction\\(types\\.GetFuncTy\\(\\[\\], types\\.GetUnitTy\\(\\)\\), name,",
+        "let fn = CreateInitShell\\(name, name, \"\", arena\\.name",
+        "types\\.SetPackageInitFuncIds\\(arena\\.initFunc, packageInit\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirTypeArena.cj",
+      "symbols": [
+        "GetUnitTy",
+        "GetVoidTy",
+        "GetFuncTy"
+      ],
+      "patterns": [
+        "GetUnitTy\\(\\): ChirTypeId \\{ GetBuiltinTy\\(TypeKind\\.TYPE_UNIT\\) \\}",
+        "return ResolveOptType\\(row, paramTypes\\.concat\\(\\[retType\\]\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/InteropSurface.cj",
+      "symbols": [
+        "WasmJsSurface",
+        "annotation",
+        "project"
+      ],
+      "patterns": [
+        "let name = info\\.name \\?\\? cj"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TerminatorExprDispatcher.cj",
+      "symbols": [
+        "HandleWithExceptionTerminator",
+        "HandleRaiseException"
+      ],
+      "patterns": [
+        "GetOrCreateTerminatorDest\\(irBuilder, chirExpr\\.Successor\\(1\\)\\)",
+        "CodeGenUnwindBlockScope\\(irBuilder\\.GetCGModule\\(\\), unwindDest\\)"
+      ]
+    },
+    {
+      "model": "SpecWasmJsCodegen",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "symbols": [
+        "WasmJsExportRecord",
+        "validate"
+      ],
+      "patterns": [
+        "let helpers = \\[\"init\",\"load\",\"dispose\""
+      ]
+    }
+  ]
+}

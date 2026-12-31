@@ -1,0 +1,604 @@
+{
+  "suite": "tla/spec_cjcj_plugin_driver_options",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Model.cj",
+      "symbols": [
+        "PluginMeta",
+        "PLUGIN_ABI_V1",
+        "OptionSpec",
+        "SymbolRef"
+      ],
+      "patterns": [
+        "PLUGIN_ABI_V1: UInt32 = 1u32",
+        "IncrementalMode\\.INPUT_HASHED"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Hooks.cj",
+      "symbols": [
+        "CompilerPlugin",
+        "PluginContext",
+        "DeclarationGeneratorRegistry",
+        "SemaCheckerRegistry",
+        "IrLoweringRegistry",
+        "writeSymbolMeta"
+      ],
+      "patterns": [
+        "plan\\.add\\(\"meta\", sym\\.id, key, value, \\[\\]\\)",
+        "hooks\\.add",
+        "pre\\.add\\(f\\)",
+        "post\\.add\\(f\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "symbols": [
+        "PluginRuntime",
+        "dispatch",
+        "dispatchNative",
+        "run",
+        "decodeFieldLength"
+      ],
+      "patterns": [
+        "plugin\\.registerGenerators\\(gen\\)",
+        "plugin\\.registerCheckers\\(checks\\)",
+        "plugin\\.registerLowering\\(ir\\)",
+        "stages \\+= 8",
+        "return descriptor\\(plugin\\.meta, stages\\)",
+        "unknown plugin stage"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Wire.cj",
+      "symbols": [
+        "descriptor",
+        "symbol",
+        "readMap"
+      ],
+      "patterns": [
+        "\\(\"protocol\", \"2\"\\)",
+        "readMap\\(j\\.required\\(\"pluginMeta\"\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Ir.cj",
+      "symbols": [
+        "IrContext",
+        "IrModuleView",
+        "IrPatchPlan",
+        "serialize"
+      ],
+      "patterns": [
+        "super\\.writeSymbolMeta\\(fn\\.symbol, key, value\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/PluginJson.cj",
+      "symbols": [
+        "PluginJsonReader",
+        "PluginQuote"
+      ],
+      "patterns": [
+        "depth <= 32",
+        "!fields\\.contains\\(key\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/meta_transformation/src/CompilerPlugin.cj",
+      "symbols": [
+        "PluginDescriptor",
+        "PluginHostRegistry",
+        "register",
+        "load",
+        "PLUGIN_ALL_STAGES"
+      ],
+      "patterns": [
+        "PLUGIN_ALL_STAGES: UInt32 = 15u32",
+        "active\\.remove\\(token\\)",
+        "host\\.plugin\\.isSome\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "symbols": [
+        "LoadedPlugin",
+        "CompilerPlugins",
+        "close",
+        "load",
+        "add",
+        "run",
+        "runAst",
+        "parse",
+        "sema",
+        "chir"
+      ],
+      "patterns": [
+        "descriptor\\.stages > PLUGIN_ALL_STAGES",
+        "runners\\.get\\(path\\) \\?\\? makeRunner\\(path\\)",
+        "incremental = incremental \\&\\& item\\.descriptor\\.incremental",
+        "descriptor\\.priority > item\\.descriptor\\.priority",
+        "\\(item\\.descriptor\\.stages \\& stage\\) != 0",
+        "cache\\.invalidate\\(\\)",
+        "item\\.options\\.clone\\(\\)",
+        "runners\\.clear\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/WasmPluginHost.cj",
+      "symbols": [
+        "WasiRunner",
+        "NodeWorker",
+        "ProtocolPlugin",
+        "ReadPluginFrame",
+        "LengthAt",
+        "exchange",
+        "execute",
+        "invoke",
+        "describe",
+        "validate",
+        "NODE_RUNNER"
+      ],
+      "patterns": [
+        "new WebAssembly\\.Instance\\(mod",
+        "setImmediate\\(next\\)",
+        "header\\.required\\(\"id\"\\)\\.numberValue\\(\\) != sequence",
+        "worker = None",
+        "synchronized\\(lock\\)",
+        "worker\\.isNone\\(\\)",
+        "stage != \"describe\" \\|\\| !core",
+        "spec\\.required\\(\"required\"\\)",
+        "end \\+ 4 \\+ size != bytes\\.size"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/PluginJson.cj",
+      "symbols": [
+        "PluginQuote",
+        "PluginJsonReader"
+      ],
+      "patterns": [
+        "if \\(code < 32\\)",
+        "out\\.append\\(\"\\\\\\\\u00\"\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/PluginSymbols.cj",
+      "symbols": [
+        "PluginSymbol",
+        "PluginLocation",
+        "WritePluginMeta",
+        "RunAstHook",
+        "PreservePluginAnnotations"
+      ],
+      "patterns": [
+        "name\\.startsWith\\(\"cjcj\\.\"\\) \\|\\| d\\.TestAttr\\(Attribute\\.IMPORTED\\)",
+        "snapshot\\.writeMeta\\(key, patch\\)",
+        "meta\\[\"cjcj\\.span\"\\] = PluginLocation\\(sm, d\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/PluginIr.cj",
+      "symbols": [
+        "appendParam",
+        "syncSignatures",
+        "apply"
+      ],
+      "patterns": [
+        "WritePluginMeta\\(decls\\[localId\\(p\\)\\], p\\)",
+        "\\[\"cjcj\\.hidden\"\\] = JsonArray"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "symbols": [
+        "SavePluginMeta",
+        "SaveDeclBody",
+        "normalizePluginSpanPaths",
+        "decodeJsonStringSlice"
+      ],
+      "patterns": [
+        "sort\\(keys\\)",
+        "builder\\.AddOffset\\(1, v\\)",
+        "builder\\.AddOffset\\(0, k\\)",
+        "pluginMeta: SavePluginMeta\\(decl\\)",
+        "!saveFileWithAbsPath \\&\\& !serializingCommon"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "symbols": [
+        "ApplyFlatDeclBasicInfo"
+      ],
+      "patterns": [
+        "Int64\\(MF_DECL_VT_PLUGINMETA\\)",
+        "meta\\[reader\\.StringField\\(entry, 4\\)\\] = reader\\.StringField\\(entry, 6\\)",
+        "decl\\.pluginMeta = Some\\(meta\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatSchema.cj",
+      "symbols": [
+        "MF_DECL_VT_PLUGINMETA"
+      ],
+      "patterns": [
+        "MF_DECL_VT_PLUGINMETA: UInt16 = 46u16"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatWriteBindings.cj",
+      "symbols": [
+        "CreateDecl"
+      ],
+      "patterns": [
+        "builder\\.StartTable\\(22\\)",
+        "builder\\.AddOffset\\(21, pluginMeta\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatReadBindings.cj",
+      "symbols": [
+        "PackageFormat_Decl",
+        "Verify"
+      ],
+      "patterns": [
+        "verifier\\.VerifyVectorOfTables\\(GetPointer\\(MF_DECL_VT_PLUGINMETA\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionTable.cj",
+      "symbols": [
+        "OptionTable",
+        "ParseArgs",
+        "ParseOptionArg",
+        "matchesName",
+        "ParseArgumentName"
+      ],
+      "patterns": [
+        "if \\(argStr == \"\\-\\-\"\\)",
+        "arg\\.value = argsStrs\\[idx\\]",
+        "kind == Kind\\.FLAG_WITH_ARG \\|\\| kind == Kind\\.SEPARATED"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/option/src/Options.cj",
+      "symbols": [
+        "CreateOptionDefinitions",
+        "optionValues"
+      ],
+      "patterns": [
+        "\"\\-\\-target\", ID\\.TARGET",
+        "\"\\-\\-sysroot\", ID\\.SYSROOT",
+        "\"\\-\\-plugin\\-arg\", ID\\.PLUGIN_OPTION",
+        "\"\\-\\-plugin\\-option\", ID\\.PLUGIN_OPTION",
+        "\"\\-\\-plugin\", ID\\.PLUGIN_PATH",
+        "\"\\-\\-output\\-type\", ID\\.OUTPUT_TYPE",
+        "\"\\-\\-compile\\-target\", ID\\.COMPILE_TARGET"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "symbols": [
+        "ParseAction",
+        "IsPluginName",
+        "ParseTargetTriple",
+        "ParseWasmTargetTriple",
+        "parseAppleTargetTriple",
+        "parseOutputType",
+        "parseCompileTarget"
+      ],
+      "patterns": [
+        "values\\[raw\\[colon \\+ 1\\.\\.equals\\]\\] = raw\\[equals \\+ 1\\.\\.\\]",
+        "apiLevel < 23 \\|\\| apiLevel > 10000",
+        "opts\\.target\\.arch = ArchType\\.WASM32",
+        "opts\\.outputMode = OutputMode\\.CJO"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "symbols": [
+        "GlobalOptions",
+        "ParseFromArgs",
+        "TryParseOption",
+        "PerformPostActions",
+        "GenerateFrontendOptions",
+        "OccurrenceCheck"
+      ],
+      "patterns": [
+        "pluginOptions\\[id\\] = values\\.clone\\(\\)",
+        "The last one is chosen",
+        "if \\(target\\.os == OSType\\.WASIP2 \\&\\& wasmThreads\\)",
+        "compileTarget = CompileTarget\\.EXECUTABLE"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "TripleInfo",
+        "ToTripleString",
+        "ToFullTripleString",
+        "GetEffectiveTripleString",
+        "IsPossibleMatchingTripleName",
+        "IsWasiComponent"
+      ],
+      "patterns": [
+        "return \"wasm32\\-unknown\\-wasip2\"",
+        "return \"x86_64\\-w64\\-mingw32\"",
+        "parts\\[parts\\.size \\- 2\\] != info\\.OSToString\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "symbols": [
+        "DriverOptions",
+        "ParseOption",
+        "SetupSysroot",
+        "PerformPostActions"
+      ],
+      "patterns": [
+        "target\\.IsWasiComponent\\(\\) \\&\\& invalidSysroot",
+        "!customizedSysroot \\&\\& target\\.IsMacOS\\(\\)",
+        "sysroot = maybePath\\.value"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "symbols": [
+        "Driver",
+        "ParseArgs",
+        "ExecuteCompilation",
+        "InvokeCompileToolchain"
+      ],
+      "patterns": [
+        "CreateOptionTable\\(frontendMode: false\\)",
+        "ExecuteFrontendPhase\\(this\\)",
+        "driverOptions\\.outputMode == OutputMode\\.CJO",
+        "driverOptions\\.IsEmitCHIREnable\\(\\) \\|\\| driverOptions\\.outputMode == OutputMode\\.CHIR"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "symbols": [
+        "GenerateToolChain"
+      ],
+      "patterns": [
+        "TC = Wasm_CJNATIVE",
+        "TC = MinGW_CJNATIVE",
+        "TC = Darwin_CJNATIVE",
+        "TC = Android_CJNATIVE",
+        "TC = IOS_CJNATIVE"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "symbols": [
+        "ExecuteFrontendPhase",
+        "PrintFrontendCommand"
+      ],
+      "patterns": [
+        "driver\\.driverOptions\\.GenerateFrontendOptions\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/GCCPathScanner.cj",
+      "symbols": [
+        "IsPossibleMatchingTripleName",
+        "IsCompatiableTripleName"
+      ],
+      "patterns": [
+        "parts\\[parts\\.size \\- 2\\] != info\\.OSToString\\(\\)",
+        "name == \"x86_64\\-w64\\-mingw32\""
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/MinGW_CJNATIVE.cj",
+      "symbols": [
+        "AddCRuntimeLibraryPaths"
+      ],
+      "patterns": [
+        "IsPossibleMatchingTripleName\\(driverOptions\\.target, directory\\.name\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/driver/src/MachO.cj",
+      "symbols": [
+        "AddCRuntimeLibraryPaths"
+      ],
+      "patterns": [
+        "IsPossibleMatchingTripleName\\(driverOptions\\.target, directory\\.name\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "PerformPluginLoad",
+        "PerformMacroExpand",
+        "PerformSema"
+      ],
+      "patterns": [
+        "MacroExpand\\(\\) \\&\\& plugins\\.parse\\(this\\)",
+        "RunRealSema\\(\\) \\&\\& plugins\\.sema\\(this\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "symbols": [
+        "CompileStageIndex",
+        "RunCompileStages",
+        "RunPipeline",
+        "PerformStage"
+      ],
+      "patterns": [
+        "core\\.plugins\\.close\\(\\)",
+        "CompileStage\\.SAVE_CJO \\&\\& core\\.plugins\\.lowering",
+        "stages\\.PerformCHIRCompilation\\(\\) \\&\\& stages\\.PerformCjoSaving\\(\\)",
+        "idx \\+= 2"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "symbols": [
+        "RunLoweredArenaPipeline",
+        "PerformPlugin"
+      ],
+      "patterns": [
+        "options\\.outputMode == OutputMode\\.CHIR",
+        "options\\.emitCHIRPhase == CandidateEmitCHIRPhase\\.RAW",
+        "instance\\.plugins\\.chir\\(instance, arena, PLUGIN_STAGE_CHIR_POST_OPT\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "symbols": [
+        "ExecuteCompile",
+        "PerformDumpAction"
+      ],
+      "patterns": [
+        "return instance\\.CompileCjoInterface\\(\\)",
+        "!isEmitCHIR \\&\\& globalOptions\\.outputMode != OutputMode\\.CHIR",
+        "instance\\.PerformResultsSaving\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/DefaultCompilerInstance.cj",
+      "symbols": [
+        "CompileCjoInterface",
+        "PerformCjoSaving",
+        "PerformResultsSaving"
+      ],
+      "patterns": [
+        "Compile\\(stage: CompileStage\\.SAVE_CJO\\)",
+        "SaveCjos\\(core\\.GetSourcePackages\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferBuilder.cj",
+      "symbols": [
+        "FlatBufferBuilder",
+        "CreateSharedString",
+        "CreateVectorOffsets",
+        "AddOffset",
+        "Finish"
+      ],
+      "patterns": [
+        "public type FlatBufferOffset = UInt32"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "CjoFlatBuffer",
+        "VectorField",
+        "StringField",
+        "TableField",
+        "VectorOffsetElement"
+      ],
+      "patterns": [
+        "StringAt\\(OffsetField\\(table, slot\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionEnums.cj",
+      "symbols": [
+        "Kind",
+        "OutputMode",
+        "CompileTarget",
+        "OutputModeIndex",
+        "ArchType",
+        "OSType"
+      ],
+      "patterns": [
+        "case OutputMode\\.CJO => 5",
+        "case OutputMode\\.CHIR => 3"
+      ]
+    },
+    {
+      "model": "SpecPluginDriver",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/PluginAuthoring.cj",
+      "symbols": [
+        "SynthesizePluginEntry",
+        "LinkPluginSDK"
+      ],
+      "patterns": [
+        "PluginRuntime\\.run\\(",
+        "PluginRuntime\\.dispatchNative\\("
+      ]
+    }
+  ]
+}

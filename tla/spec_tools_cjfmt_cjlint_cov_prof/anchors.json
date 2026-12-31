@@ -1,0 +1,333 @@
+{
+  "suite": "tla/spec_tools_cjfmt_cjlint_cov_prof",
+  "repo": "cjcj-tools",
+  "pinned_commit": "6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96",
+  "anchors": [
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/TestQualityRules.cj",
+      "symbols": [
+        "CheckFlow",
+        "mustCheck",
+        "TestQualityAnalyzer",
+        "registerHelper",
+        "collectLocalFuncs",
+        "resolveCalleeIds",
+        "isSleepCall",
+        "isDirectCheckNode",
+        "callHasAnyCheck",
+        "callMustCheck",
+        "nodeHasAnyCheck",
+        "evalSeq",
+        "evalFlow",
+        "computeHelperFixpoints",
+        "checkSleepCalls",
+        "analyze",
+        "checkTestQualityPackage"
+      ],
+      "patterns": [
+        "while \\(changed \\&\\& iter <= n\\)",
+        "if \\(helperAny\\[id\\]\\)",
+        "if \\(!helperMust\\[id\\]\\)",
+        "if \\(!entry\\.skipped",
+        "selected\\.contains\\(\"G\\.TST\\.02\"\\)",
+        "node as JumpExpr",
+        "localByFn\\.get\\(fn\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/FrontendPipeline.cj",
+      "symbols": [
+        "analyzeWithFrontend"
+      ],
+      "patterns": [
+        "checkTestQualityPackage\\(selected, collected, pkg\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Main.cj",
+      "symbols": [
+        "Options",
+        "parse",
+        "run"
+      ],
+      "patterns": [
+        "\"\\-\\-ratchet\\-diff\" \\| \"\\-\\-baseline\"",
+        "name\\.startsWith\\(\"\\-\\-ratchet\\-diff=\"\\)",
+        "name\\.startsWith\\(\"\\-\\-baseline=\"\\)",
+        "ratchetFailed = !ratchet\\.newFindings\\.isEmpty\\(\\)",
+        "invalidEncoding \\|\\| !frontendSucceeded \\|\\| ratchetFailed"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/RatchetDiff.cj",
+      "symbols": [
+        "RatchetResult",
+        "normalizeSourcePrefixes",
+        "normalizePathForRatchet",
+        "matchBaselinePath",
+        "replaceLineNumbersAfterMarker",
+        "normalizeDescriptionForRatchet",
+        "ruleKeyFromFields",
+        "ratchetFingerprint",
+        "extractBaselineItems",
+        "computeRatchetDiff"
+      ],
+      "patterns": [
+        "remaining\\[fp\\] = credit \\- 1",
+        "newFindings\\.add\\(finding\\)",
+        "resolved \\+= left",
+        "if \\(count == 1\\) \\{ return matched \\}"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Controls.cj",
+      "symbols": [
+        "IgnoreDirective",
+        "DiagnosticControls",
+        "directives",
+        "retain"
+      ],
+      "patterns": [
+        "finding\\.begin\\.line == directive\\.line"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Report.cj",
+      "symbols": [
+        "Finding",
+        "normalizeFindings"
+      ],
+      "patterns": [
+        "let description: String"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/FormattingInput.cj",
+      "symbols": [
+        "FormattingInput",
+        "parseFormattingFile"
+      ],
+      "patterns": [
+        "parseOpts\\.enableLocalMode = true",
+        "parser\\.SetCompileOptions\\(parseOpts\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Frontend.cj",
+      "symbols": [
+        "Syntax",
+        "collect",
+        "selectedRegion",
+        "sameProgram",
+        "tokenKey",
+        "commentKey"
+      ],
+      "patterns": [
+        "lexer\\.GetComments\\(\\)",
+        "commentsBefore\\[i\\] != commentsAfter\\[i\\]",
+        "nested\\.tokenKey\\(item\\)",
+        "addPosition\\(multiline, params\\.leftParenPos\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Layout.cj",
+      "symbols": [
+        "Layout",
+        "literal",
+        "comment",
+        "separator",
+        "sequence",
+        "formatSource",
+        "formatSelectedComments"
+      ],
+      "patterns": [
+        "body\\.body\\.size > 1",
+        "block\\.add\\(group\\(doc\\)\\)",
+        "if \\(forcedList\\) \\{ hard\\(\\) \\}",
+        "syntax\\.selectedRegion\\(args\\.first, args\\.last\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Region.cj",
+      "symbols": [
+        "RegionFormattingTracker",
+        "FormattingBegin",
+        "ExpandToInclude"
+      ],
+      "patterns": [
+        "ASTKind\\.BINARY_EXPR"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Document.cj",
+      "symbols": [
+        "Renderer",
+        "flattenLines",
+        "render",
+        "renderFill",
+        "finish"
+      ],
+      "patterns": [
+        "case 9 => render\\(doc\\.children\\[0\\], lineIndent"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Main.cj",
+      "symbols": [
+        "formatBytes",
+        "parseFormattingSource"
+      ],
+      "patterns": [
+        "if \\(!syntax\\.sameProgram\\(checked\\)\\)",
+        "return \\(bom \\+ formatted\\)\\.toArray\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/parsecov.cj",
+      "symbols": [
+        "GcovData",
+        "CoverageData",
+        "coverage",
+        "calculateCoverage",
+        "processGcovBranch",
+        "processGcovBody",
+        "mergeBranchData",
+        "mergeGcovData",
+        "saturatingAdd"
+      ],
+      "patterns": [
+        "newLine\\.contains\\(\"@Test\"\\)",
+        "Int64\\.tryParse\\(fields\\[3\\]\\) \\?\\? 0",
+        "newUncovered\\.remove\\(uncovered\\)",
+        "saturatingAdd\\(newData\\[key\\], value\\)",
+        "this\\.branches\\[line\\]\\[branch\\] > 0"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/elf.cj",
+      "symbols": [
+        "ElfSymbol",
+        "ElfImage",
+        "symbol",
+        "SymbolResolver",
+        "refresh",
+        "resolve"
+      ],
+      "patterns": [
+        "maps\\.clear\\(\\)",
+        "names\\.get\\(address\\)",
+        "address\\-s\\.address<s\\.size"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/record.cj",
+      "symbols": [
+        "drain"
+      ],
+      "patterns": [
+        "session\\.resolver\\.resolve\\(address\\)",
+        "if\\(mapsChanged\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/sample_writer.cj",
+      "symbols": [
+        "ProfileWriter",
+        "sample",
+        "write"
+      ],
+      "patterns": [
+        "counts\\[Int64\\(index\\)\\]\\+\\+",
+        "out\\.big\\(wireCount,4\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/hprof.cj",
+      "symbols": [
+        "Profile",
+        "parse",
+        "StackFrame",
+        "StackTrace",
+        "text"
+      ],
+      "patterns": [
+        "entries\\.get\\(trace\\) \\?\\? 0",
+        "samples\\[period\\] = entries"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/report.cj",
+      "symbols": [
+        "SampleReport",
+        "SampleStack",
+        "FlatCount",
+        "FlameNode",
+        "flat",
+        "flame",
+        "flameFrames",
+        "percent"
+      ],
+      "patterns": [
+        "count\\.children \\+= stack\\.count",
+        "funcs\\[stack\\.names\\[0\\]\\]\\.self \\+= stack\\.count",
+        "child\\.count \\+= stack\\.count",
+        "names\\.add\\(profile\\.text\\(frame\\.name\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsQuality.tla",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "symbols": [
+        "getMapping",
+        "getAllMapping",
+        "getDemangle",
+        "splitByChar",
+        "needFilt",
+        "recoverTrace"
+      ],
+      "patterns": [
+        "symbolMap\\.add\\(obfName, \\(oriName, path\\)\\)",
+        "name = name\\[1\\.\\.name\\.size\\]",
+        "if \\(needFilt\\(oriName\\)\\)",
+        "findPatten\\.find\\(strLine\\)"
+      ]
+    }
+  ]
+}
