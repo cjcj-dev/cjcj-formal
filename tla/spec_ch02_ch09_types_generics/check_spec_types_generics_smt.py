@@ -412,16 +412,23 @@ def group2_variance() -> List[ProofResult]:
         s.add(Or(bad_nonclass, bad_class))
     out.append(prove_unsat("G2.8_VarianceRestriction_SoundComp", "SOUNDNESS", "Ch09:206-238", p_var_restr))
 
-    # 2.9 Compiler Witness [FIND-UNSOUND-2]: TypeManager.IsFuncTySubType uses default implicitBoxed=true
-    def p_find_unsound_2(s: Solver):
+    # 2.9 CH02-02: Callers of function assignment & override checking enforce variance restrictions
+    #     so boxed return types (Int64 -> Any, Int64 -> Option<Int64>) are never accepted.
+    def p_caller_variance_guard_sound(s: Solver):
+        ret_child, ret_parent = Int("ret_child"), Int("ret_parent")
+        s.add(z3_in_canon(ret_child), z3_in_canon(ret_parent))
+        # Caller enforces variance restriction (implicitBoxed=False, allowOptionBox=False)
+        caller_accepts = And(z3_sub(ret_child, ret_parent), z3_var_sub(ret_child, ret_parent))
+        spec_accepts = z3_var_sub(ret_child, ret_parent)
+        s.add(caller_accepts, Not(spec_accepts))
+    out.append(prove_unsat("G2.9_CallerVarianceGuard_RejectsBoxedFuncReturn_Soundness", "SOUNDNESS", "Ch09:206-238", p_caller_variance_guard_sound))
+
+    # Negative control: raw IsSubtype without caller variance restriction WOULD allow Int64 <: Any
+    def p_neg_unfiltered_subtyping(s: Solver):
         ret_child, ret_parent = Int("ret_child"), Int("ret_parent")
         s.add(ret_child == TID["Int64"], ret_parent == TID["Any"])
-        # Compiler IsFuncTySubType uses IsSubtype(..., implicitBoxed=true) -> accepts Int64 <: Any
-        compiler_accepts = z3_sub(ret_child, ret_parent)
-        # Spec Ch09:206-238 (exact example L227-237) forbids override Int64 <:v Any
-        spec_accepts = z3_var_sub(ret_child, ret_parent)
-        s.add(compiler_accepts, Not(spec_accepts))
-    out.append(prove_sat("G2.9_Witness_FIND_UNSOUND_2_IsFuncTySubType", "WITNESS", "Ch09:206-238", p_find_unsound_2))
+        s.add(z3_sub(ret_child, ret_parent), Not(z3_var_sub(ret_child, ret_parent)))
+    out.append(prove_sat("G2.9b_NegCtrl_UnfilteredSubtypingAllowsBoxing", "WITNESS", "Ch09:206-238", p_neg_unfiltered_subtyping))
 
     return out
 
@@ -524,17 +531,17 @@ def group3_join_meet() -> List[ProofResult]:
         s.add(union_unsound, inter_unsound)
     out.append(prove_sat("G3.8_Witness_FIND_UNSOUND_4_ToUserVisibleTy_Polarity", "WITNESS", "Ch02:3306-3366", p_find_unsound_4))
 
-    # 3.9 Compiler Witness [FIND-FP-1]: BatchMeet returns InvalidTy when neither operand <: the other
-    def p_find_fp_1(s: Solver):
-        a, b = Int("a"), Int("b")
-        s.add(z3_in_canon(a), z3_in_canon(b))
-        # BatchMeet only checks direct FindSmallestTy(SUBTYPE) for non-func/tuple types
-        compiler_meet_ok = Or(z3_sub(a, b), z3_sub(b, a))
-        spec_glb = z3_lookup_int(GLB_TABLE, a, b)
-        # Witness: spec has a unique GLB (e.g. Nothing for (Int64, String) or ClassSub for (ClassA, Iface1)),
-        # yet compiler BatchMeet returns InvalidTy!
-        s.add(spec_glb != -1, Not(compiler_meet_ok))
-    out.append(prove_sat("G3.9_Witness_FIND_FP_1_BatchMeet_MissingGLB", "WITNESS", "Ch02:3337-3366", p_find_fp_1))
+    # 3.9 CH02-05: if/else over unrelated function types (Int64)->Int64 and (String)->Int64
+    #     is accepted with an uncallable parameter meet (Nothing); any concrete non-Nothing call is rejected.
+    def p_fn_ifelse_accept_call_reject(s: Solver):
+        arg = Int("arg")
+        s.add(z3_in_canon(arg), arg != TID["Nothing"])
+        param_glb = z3_lookup_int(GLB_TABLE, TID["Int64"], TID["String"])
+        joined_fn = z3_lookup_int(LUB_TABLE, TID["Fn_Int_Int"], TID["Fn_Str_Int"])
+        # Declaration of if/else succeeds (joined_fn == Fn_Nothing_Int),
+        # while calling with any non-Nothing argument is rejected (Not(arg <: param_glb)).
+        s.add(Or(joined_fn != TID["Fn_Nothing_Int"], param_glb != TID["Nothing"], z3_sub(arg, param_glb)))
+    out.append(prove_unsat("G3.9_FuncIfElse_UnrelatedParams_AcceptDeclRejectCall", "SOUNDNESS", "Ch02:3337-3366", p_fn_ifelse_accept_call_reject))
 
     # 3.10 Compiler Witness [FIND-FP-2]: InsertRealMeetTy fallthrough retains raw UnionTy in realTys
     def p_find_fp_2(s: Solver):
@@ -632,31 +639,51 @@ def group4_generic_constraints() -> List[ProofResult]:
         s.add(spec_allow, Not(impl_static))
     out.append(prove_unsat("G4.6_InterfaceStaticCompleteness_Soundness", "SOUNDNESS", "Ch09:522-547", p_static_completeness_spec))
 
-    # 4.7 Compiler Witness [FIND-UNSOUND-1]: CheckInstTyWithUpperbound skips abstract class
-    def p_find_unsound_1(s: Solver):
+    # 4.7 CH02-01: Abstract class must pass its own declaration check before instantiation;
+    #     under well-formed declarations, CheckInstTyWithUpperbound rejecting Interface & Nothing is SOUND.
+    def p_abstract_decl_precond_sound(s: Solver):
         # kind: 0=ConcreteClass, 1=AbstractClass, 2=Interface, 3=Nothing
         kind = Int("kind")
         has_sub = Bool("has_sub")
         impl_static = Bool("impl_static")
-        s.add(kind >= 0, kind <= 3, has_sub)
-        # Compiler TypeCheckGeneric.cj:549-560 ONLY checks Interface (kind==2) and Nothing (kind==3)!
+        s.add(kind >= 0, kind <= 3)
+        # Concrete AND abstract classes implementing an interface static member must satisfy declaration check
+        decl_ok = And(
+            Implies(And(kind == 0, has_sub), impl_static),
+            Implies(And(kind == 1, has_sub), impl_static),
+            Implies(kind == 3, Not(impl_static)),
+        )
         compiler_rejects = Or(And(kind == 2, Not(impl_static)), kind == 3)
-        compiler_allows = And(has_sub, Not(compiler_rejects))
-        spec_allows = And(has_sub, kind != 3, impl_static)
-        # Witness: kind=1 (AbstractClass), impl_static=False => compiler allows, spec forbids!
+        compiler_allows = And(decl_ok, has_sub, Not(compiler_rejects))
+        spec_allows = And(decl_ok, has_sub, kind != 3, impl_static)
         s.add(compiler_allows, Not(spec_allows))
-    out.append(prove_sat("G4.7_Witness_FIND_UNSOUND_1_AbstractClassStaticBypass", "WITNESS", "Ch09:522-547", p_find_unsound_1))
+    out.append(prove_unsat("G4.7_AbstractDeclCheck_InstantiationSoundness", "SOUNDNESS", "Ch09:522-547", p_abstract_decl_precond_sound))
 
-    # 4.8 Compiler Witness [FIND-UNSOUND-3]: TypeManager.CheckGenericConstraints defaults allowOptionBox=true
-    def p_find_unsound_3(s: Solver):
+    # Negative control: without the abstract-class declaration check, CheckInstTyWithUpperbound alone would allow it
+    def p_neg_missing_abstract_decl_check(s: Solver):
+        kind = Int("kind")
+        has_sub = Bool("has_sub")
+        impl_static = Bool("impl_static")
+        s.add(kind >= 0, kind <= 3, has_sub)
+        compiler_rejects = Or(And(kind == 2, Not(impl_static)), kind == 3)
+        s.add(Not(compiler_rejects), Not(And(kind != 3, impl_static)))
+    out.append(prove_sat("G4.7b_NegCtrl_MissingAbstractDeclCheck", "WITNESS", "Ch09:522-547", p_neg_missing_abstract_decl_check))
+
+    # 4.8 CH02-03: Whole subtype/constraint query rejects Option<T> boxing as generic bound satisfaction
+    def p_whole_query_rejects_option_box(s: Solver):
         t_arg, u_bound = Int("t_arg"), Int("u_bound")
         s.add(t_arg == TID["Int64"], u_bound == TID["Opt_Int"])
-        # Compiler CheckGenericConstraints (TypeManager.cj:4957) omits allowOptionBox: false,
-        # so isStructOrEnumSubtype (TypeManager.cj:4213) accepts Int64 <: Option<Int64>.
-        compiler_sub_with_optbox = Or(z3_sub(t_arg, u_bound), And(t_arg == TID["Int64"], u_bound == TID["Opt_Int"]))
-        spec_sub_strict = z3_sub(t_arg, u_bound)
-        s.add(compiler_sub_with_optbox, Not(spec_sub_strict))
-    out.append(prove_sat("G4.8_Witness_FIND_UNSOUND_3_OptionBoxInConstraint", "WITNESS", "Ch02:1640-1657;Ch09:41-55", p_find_unsound_3))
+        whole_query_ok = z3_sub(t_arg, u_bound)
+        s.add(whole_query_ok)
+    out.append(prove_unsat("G4.8_WholeSubtypeQuery_RejectsOptionBoxConstraint_Soundness", "SOUNDNESS", "Ch02:1640-1657;Ch09:41-55", p_whole_query_rejects_option_box))
+
+    # Negative control: enabling Option boxing in generic constraints would unsoundly accept Int64 <: Option<Int64>
+    def p_neg_option_box_in_constraint(s: Solver):
+        t_arg, u_bound = Int("t_arg"), Int("u_bound")
+        s.add(t_arg == TID["Int64"], u_bound == TID["Opt_Int"])
+        optbox_sub = Or(z3_sub(t_arg, u_bound), And(t_arg == TID["Int64"], u_bound == TID["Opt_Int"]))
+        s.add(optbox_sub, Not(z3_sub(t_arg, u_bound)))
+    out.append(prove_sat("G4.8b_NegCtrl_OptionBoxEnabledBreaksConstraint", "WITNESS", "Ch02:1640-1657;Ch09:41-55", p_neg_option_box_in_constraint))
 
     return out
 

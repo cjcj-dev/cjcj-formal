@@ -494,8 +494,10 @@ class Audit:
             ("a++", True),
             ("++a", False),
             ("a++--", False),
-            ("f()++", True),
-            ("1++", True),
+            # f()++ and 1++ are rejected as non-lvalue ++ operands (early in cjcj ParseExpr.cj,
+            # semantically in upstream); count semantic rejection as rejected.
+            ("f()++", False),
+            ("1++", False),
             ("a++()", False),
             ("a.b[0]--", True),
             ("!-a", True),

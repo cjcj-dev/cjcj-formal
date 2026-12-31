@@ -136,6 +136,15 @@ BFS_SCRIPTS = [
     ("tla:spec_ch13_interop_c_ffi", ROOT / "tla/spec_ch13_interop_c_ffi/run_spec_ch13_interop_c_ffi.py"),
     ("tla:spec_ch14_metaprogramming", ROOT / "tla/spec_ch14_metaprogramming/run_spec_ch14_metaprogramming.py"),
     ("tla:spec_ch16_ch17_const_eval_anno", ROOT / "tla/spec_ch16_ch17_const_eval_anno/run_spec_ch16_ch17_const_eval_anno.py"),
+    ("tla:spec_rt_schmon_width_iouring", ROOT / "tla/spec_rt_schmon_width_iouring/run_spec_rt_schmon_width_iouring.py"),
+    ("tla:spec_stdx_http_timer_json_swar", ROOT / "tla/spec_stdx_http_timer_json_swar/run_spec_stdx_http_timer_json_swar.py"),
+    ("tla:spec_rt_zgc_barriers_stackmap", ROOT / "tla/spec_rt_zgc_barriers_stackmap/run_spec_rt_zgc_barriers_stackmap.py"),
+    ("tla:spec_cjcj_local_mode_modal", ROOT / "tla/spec_cjcj_local_mode_modal/run_spec_cjcj_local_mode_modal.py"),
+    ("tla:spec_tools_lsp_cjpm_incremental", ROOT / "tla/spec_tools_lsp_cjpm_incremental/run_spec_tools_lsp_cjpm_incremental.py"),
+    ("tla:spec_stdlib_net_io_fs_process", ROOT / "tla/spec_stdlib_net_io_fs_process/run_spec_stdlib_net_io_fs_process.py"),
+    ("tla:spec_cjcj_chir_cjo_roundtrip", ROOT / "tla/spec_cjcj_chir_cjo_roundtrip/run_spec_cjcj_chir_cjo_roundtrip.py"),
+    ("tla:spec_stdx_url_tar_zlib_ser", ROOT / "tla/spec_stdx_url_tar_zlib_ser/run_spec_stdx_url_tar_zlib_ser.py"),
+    ("tla:spec_cjcj_llvm_gc_statepoint_abi", ROOT / "tla/spec_cjcj_llvm_gc_statepoint_abi/run_spec_cjcj_llvm_gc_statepoint_abi.py"),
 ]
 
 CBMC_SCRIPTS = [

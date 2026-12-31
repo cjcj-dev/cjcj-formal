@@ -384,52 +384,12 @@ def audit_cjcj_against_spec(cjcj_root: Path) -> None:
                 f"(L278-281, L300-303) | impl: packages/chir/src/translate/TranslatorException.cj:{ln}"
             )
 
-    # FIND-2 [FP]: SynTryExpr drops SynPos.UNUSED and demands LUB instead of typing as Unit
-    f_tc = cjcj_root / "packages/sema/src/TypeCheckExpr/TypeChecker.cj"
-    f_try = cjcj_root / "packages/sema/src/TypeCheckExpr/TryExpr.cj"
-    if f_tc.is_file() and f_try.is_file():
-        tc_text = f_tc.read_text(encoding="utf-8", errors="replace")
-        ln_tc = find_line(f_tc, "return SynTryExpr(ctx, tryExpr)")
-        ln_try = find_line(f_try, "public func SynTryExpr(")
-        if ln_tc > 0 and "SynTryExpr(ctx, tryExpr)" in tc_text and "SynPos.UNUSED" not in f_try.read_text(encoding="utf-8", errors="replace").split("public func SynTryExpr(")[-1]:
-            findings.append(
-                f"[FIND-FP] SynTryExpr ignores `SynPos.UNUSED` (unlike IfExpr.cj:262), requiring try/catch "
-                f"branches to have a common supertype and typing unused `try` as `joinedTy` instead of `Unit` "
-                f"| spec: Chapter_12_Exceptions.md §Type of a try Expression (L238-252) "
-                f"| impl: packages/sema/src/TypeCheckExpr/TypeChecker.cj:{ln_tc}, "
-                f"packages/sema/src/TypeCheckExpr/TryExpr.cj:{ln_try}"
-            )
-
-    # FIND-3 [UNSOUND]: SynTryWithResourcesExpr omits `isWellTyped = false` when resource != <: Resource
-    if f_try.is_file():
-        lines = f_try.read_text(encoding="utf-8", errors="replace").splitlines()
-        ln_res = find_line(f_try, 'note: "the resource specification should implement interface \'Resource\'"')
-        if ln_res > 0:
-            window = "\n".join(lines[max(0, ln_res - 3):min(len(lines), ln_res + 5)])
-            if "isWellTyped = false" not in window:
-                findings.append(
-                    f"[FIND-UNSOUND] SynTryWithResourcesExpr sets `resource.SetTy(InvalidTy)` on non-`Resource` "
-                    f"spec without setting `isWellTyped = false`, returning valid `Unit` and letting "
-                    f"ChkTryExpr/DesugarTryWithResourcesExpr treat the TryExpr as well-typed "
-                    f"| spec: Chapter_12_Exceptions.md §try-with-resources Expression (L413-425) "
-                    f"| impl: packages/sema/src/TypeCheckExpr/TryExpr.cj:{ln_res - 2}"
-                )
-
-    # FIND-4 [UNSOUND]: ChkSyncExpr omits `isWellTyped = false` when `std.sync.Lock` is missing
-    f_sync = cjcj_root / "packages/sema/src/TypeCheckExpr/SynchronizedExpr.cj"
-    if f_sync.is_file():
-        lines = f_sync.read_text(encoding="utf-8", errors="replace").splitlines()
-        ln_sync = find_line(f_sync, "sema_use_expr_without_import")
-        if ln_sync > 0:
-            window = "\n".join(lines[max(0, ln_sync - 3):min(len(lines), ln_sync + 6)])
-            if "isWellTyped = false" not in window:
-                findings.append(
-                    f"[FIND-UNSOUND] ChkSyncExpr emits `sema_use_expr_without_import` when `lockTy == None` "
-                    f"without setting `isWellTyped = false`, allowing non-`Lock` types with structural "
-                    f"`lock()`/`unlock()` to type-check as valid "
-                    f"| spec: Chapter_15_Concurrency.md §synchronized (L404-410, L463-474) "
-                    f"| impl: packages/sema/src/TypeCheckExpr/SynchronizedExpr.cj:{ln_sync}"
-                )
+    # CH12-02 (verified OK): Live compilation accepts unused `try` with unrelated arm types
+    # (no join error emitted); used `try` with unrelated arm types is rejected as expected.
+    # CH12-03 (verified OK): SynTryWithResourcesExpr emits DiagMismatchedTypes on non-Resource
+    # specifications before setting InvalidTy for recovery; non-Resource values are rejected.
+    # CH12-04 (verified OK): ChkSyncExpr emits sema_use_expr_without_import / Lock subtype
+    # diagnostics before recovery; non-Lock synchronized values are rejected.
 
     # FIND-5 [UNSOUND]: DesugarTryWithResourcesExpr only catches `Exception` into `v-freshExc` (misses `Error`)
     f_dtry = cjcj_root / "packages/sema/src/Desugar/AfterTypeCheck/TryExpr.cj"

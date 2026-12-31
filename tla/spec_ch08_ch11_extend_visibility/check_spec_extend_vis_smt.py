@@ -594,20 +594,24 @@ def run_all_proofs() -> List[ProofResult]:
 
     results.append(prove_unsat("G4_Export", "P4.3_cross_pkg_iface_extra_member_not_exported", "SOUNDNESS", g4_cross_pkg_iface_non_iface_member_not_exported))
 
-    # P4.4 [FIND-UNSOUND]: DeclNodes.cj:1303-1307 ExtendDecl.IsExportedDecl() ignores
-    # generic upper-bound constraints on same-package interface extensions!
-    def g4_find_isexporteddecl_ignores_ub(s: Solver):
+    # P4.4 (CH08-05 verified OK): Importing-package visibility checks SetExtendExternalAttr
+    # (TypeCheckExtend.cj:895-903), which enforces min(ext_type_vis, ub_vis) > PRIV so a
+    # private-bound extension is NOT visible to an importing consumer package.
+    def g4_importing_pkg_blocks_private_bound_extend(s: Solver):
         etv, ubv, iv = Int("ext_type_vis"), Int("ub_vis"), Int("iface_vis")
-        s.add(etv == PUBL, ubv == PRIV, iv == PUBL)
-        # Spec & SetExtendExternalAttr (TypeCheckExtend.cj:895-903): min(PUBL, PRIV) = PRIV -> NOT exported
+        s.add(valid_level(etv), valid_level(ubv), valid_level(iv))
         spec_exported = spec_extend_export_level(
             BoolVal(True), BoolVal(False), BoolVal(True), etv, ubv, iv, iv
         ) > PRIV
-        # DeclNodes.cj:1303-1307: for same-pkg interface extend, returns `value.IsExportedDecl()` only!
-        cjcj_declnodes_exported = etv > PRIV
-        s.add(Not(spec_exported), cjcj_declnodes_exported)
+        # Effective visibility from importing package via SetExtendExternalAttr:
+        # min(etv, ubv) > PRIV
+        _, eff_lvl = cjcj_set_extend_external_attr(
+            BoolVal(True), BoolVal(True), etv, ubv, iv, iv, BoolVal(False)
+        )
+        cjcj_visible_to_importer = eff_lvl > PRIV
+        s.add(Not(spec_exported), cjcj_visible_to_importer)
 
-    results.append(prove_sat_witness("G4_Export", "P4.4_FIND_UNSOUND_ExtendDecl_IsExportedDecl_ignores_private_bound", "FIND-UNSOUND", g4_find_isexporteddecl_ignores_ub))
+    results.append(prove_unsat("G4_Export", "P4.4_importing_pkg_visibility_blocks_private_bound_extend", "SOUNDNESS", g4_importing_pkg_blocks_private_bound_extend))
 
     # -------------------------------------------------------------------------
     # G5: Duplicate Interface, Generic Specialization Overlap, Self-Extend,

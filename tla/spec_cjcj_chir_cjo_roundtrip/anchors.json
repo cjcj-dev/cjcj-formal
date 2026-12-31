@@ -1,0 +1,611 @@
+{
+  "suite": "tla/spec_cjcj_chir_cjo_roundtrip",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoVersion.cj",
+      "symbols": [
+        "CJO_MAJOR_VERSION",
+        "CJO_MINOR_VERSION",
+        "CJO_PATCH_VERSION",
+        "CheckCjoVersionCompat"
+      ],
+      "patterns": [
+        "CJO_MAJOR_VERSION: UInt8 = 2u8",
+        "CJO_MINOR_VERSION: UInt8 = 3u8",
+        "CJO_PATCH_VERSION: UInt8 = 0u8",
+        "cjoMajor != CJO_MAJOR_VERSION",
+        "cjoMinor > CJO_MINOR_VERSION"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWireMapping.cj",
+      "symbols": [
+        "CjoVersionBytes",
+        "DeclKindToFlat"
+      ],
+      "patterns": [
+        "out.add\\(CJO_MAJOR_VERSION\\)\\s+out.add\\(CJO_MINOR_VERSION\\)\\s+out.add\\(CJO_PATCH_VERSION\\)",
+        "as ExtendDecl\\).isSome\\(\\)\\) \\{ return 10u16",
+        "as InterfaceDecl\\).isSome\\(\\)\\) \\{ return 2u16"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWriter.cj",
+      "symbols": [
+        "CJO_FILE_IDENTIFIER",
+        "SerializePackageToCjoFlatBuffer",
+        "AST2FB",
+        "PreSaveDecl"
+      ],
+      "patterns": [
+        "CJO_FILE_IDENTIFIER: String = \"CJOF\"",
+        "builder\\.Finish\\(root, CJO_FILE_IDENTIFIER\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "CreateFullIdForDecl",
+        "SavePackageName",
+        "SaveType",
+        "SaveFuncTyInfo",
+        "SaveMode",
+        "SaveGenericTyInfo",
+        "SaveFuncTy"
+      ],
+      "patterns": [
+        "SaveFullId\\(Int64\\(packageIndex\\), id, 0u32\\)",
+        "UInt32\\(allTypes.size \\+ 1\\)",
+        "slots.add\\(SaveMode\\(funcTy.ParamMode\\(j\\)\\)\\)",
+        "paramTypes.add\\(SaveType\\(paramTy\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "symbols": [
+        "SaveGeneric",
+        "SaveGenericConstraint",
+        "SaveInterfaceInfo",
+        "SaveExtendInfo",
+        "SaveInheritedTypes",
+        "SaveInlineLabel",
+        "SaveFuncBody",
+        "ShouldSaveFunctionBody"
+      ],
+      "patterns": [
+        "typeParameters.add\\(GetDeclIndex\\(declToSave\\)\\)",
+        "builder.AddBool\\(5, SaveInlineLabel\\(funcDecl\\)\\)",
+        "builder.AddBool\\(4, funcDecl.isConst\\)",
+        "builder.AddU32\\(2, bodyIdx\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprWriter.cj",
+      "symbols": [
+        "SaveExpr",
+        "SaveExpression"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprLoader.cj",
+      "symbols": [
+        "LoadFlatBlock",
+        "LoadFlatExprRaw"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "CjoFlatBuffer",
+        "VerifyPackageBuffer",
+        "VerifyImportExtensions"
+      ],
+      "patterns": [
+        "!VerifyCjoPackage\\(data\\)",
+        "\\.VerifyFunctionModes\\(verifier\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "LoadOwnedPackageDependenciesImpl",
+        "CheckCjoVersion",
+        "GetDeclFromIndex",
+        "LoadPackageDecls",
+        "LoadRefs"
+      ],
+      "patterns": [
+        "present && \\(let CjoVersionCompat.COMPATIBLE <- CheckCjoVersionCompat\\(version.major, version.minor\\)",
+        "FlatImportExportMap\\(reader, slot, fullPackageName\\)",
+        "exportIdDeclMap.get\\(exportId\\)",
+        "if \\(!CheckCjoVersion\\(reader\\)\\) \\{ return false \\}\\s*data = Some\\(newData\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoPackageIndex.cj",
+      "symbols": [
+        "CjoSpanHash",
+        "Matches",
+        "LookupByName",
+        "LookupByExportId",
+        "CheckCjoTypeIndex"
+      ],
+      "patterns": [
+        "row.nameHash == hash && Matches\\(key, row.nameOff, row.nameLen\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "symbols": [
+        "FlatMode",
+        "SetFlatGeneric",
+        "MapFlatGenericParameters",
+        "ShouldImportFlatFuncBody",
+        "LoadFlatFuncBodyContent",
+        "AddMember"
+      ],
+      "patterns": [
+        "if \\(always \\|\\| funcDecl.isInline \\|\\| funcDecl.isConst\\)",
+        "reader.U32Field\\(bodyTable, 8, 0u32\\)",
+        "reader.U8Field\\(infoTable, 14, 0u8\\) != 0u8\\) && canInline"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeLoader.cj",
+      "symbols": [
+        "ReadFunctionModes",
+        "LoadGenericConstraintsRef",
+        "LoadInheritedTypes",
+        "LoadType",
+        "LoadTypeArgs"
+      ],
+      "patterns": [
+        "let index = tyIndex - 1u32",
+        "LoadType\\(upperBounds.GetUInt32\\(upperIndex\\)\\)",
+        "GetInfoAsInterfaceInfo.*GetInheritedTypes",
+        "GetInfoAsExtendInfo.*GetInheritedTypes",
+        "GetFunctionTy\\(LoadTypeArgs\\(typeObj\\), LoadType\\(info.GetRetType\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatReadBindings.cj",
+      "symbols": [
+        "VerifyPackageBuffer",
+        "VerifyFunctionModes",
+        "VerifyModes",
+        "GetParamModes",
+        "GetRetMode"
+      ],
+      "patterns": [
+        "Local\\(\\) <= 2u8",
+        "modes.size\\(\\) == arity"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ASTSerialization.cj",
+      "symbols": [
+        "ASTLoader",
+        "LoadPackageDepInfo",
+        "VerifyForData",
+        "CheckCjoVersion"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTModalInfo.cj",
+      "symbols": [
+        "ASTMode",
+        "WireValue",
+        "FromWire"
+      ],
+      "patterns": [
+        "case FULL => 1u8",
+        "case HALF => 2u8",
+        "case 1u8 => FULL",
+        "case 2u8 => HALF"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Utils.cj",
+      "symbols": [
+        "CanBeSrcExported"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "VerifyCjoPackage",
+        "verifyCjoBuffer"
+      ],
+      "patterns": [
+        "data\\[4\\] != b'C' \\|\\| data\\[5\\] != b'J' \\|\\| data\\[6\\] != b'O' \\|\\| data\\[7\\] != b'F'",
+        "root >= 8"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "VerifyBufferFromStart",
+        "VerifyBuffer",
+        "VerifyOffset"
+      ],
+      "patterns": [
+        "size_ >= 12"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ConstructorABI.cj",
+      "symbols": [
+        "CONSTRUCTOR_ABI_CHIR_IDENTIFIER",
+        "HasCurrentConstructorABI"
+      ],
+      "patterns": [
+        "CONSTRUCTOR_ABI_CHIR_IDENTIFIER: String = \"CR01\"",
+        "data\\[index \\+ 4\\] != identifier\\[index\\]"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaIds.cj",
+      "symbols": [
+        "ARENA_INVALID_ID"
+      ],
+      "patterns": [
+        "ARENA_INVALID_ID: UInt32 = 0xFFFF_FFFFu32"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/Enums.cj",
+      "symbols": [
+        "ExprKindIndex"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirFuncArena.cj",
+      "symbols": [
+        "arenaExprKinds",
+        "ArenaExprKind"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/ChirArenaSerializer.cj",
+      "symbols": [
+        "ChirArenaSerializer",
+        "Serialize",
+        "WireUnionRows",
+        "WireId",
+        "ReserveBody",
+        "Definition",
+        "ExpressionEntry",
+        "ArenaWireOpcode",
+        "WireOverflow"
+      ],
+      "patterns": [
+        "b.Finish\\(root, CONSTRUCTOR_ABI_CHIR_IDENTIFIER\\)",
+        "tags\\[Int64\\(id\\) - 1\\]",
+        "ids.V\\(body.Operand\\(id, i\\)\\)",
+        "UInt8\\(value - 1\\)",
+        "F\\(pkg.initFunc\\), pkg.phase, F\\(pkg.literalInit\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/ChirArenaDeserializer.cj",
+      "symbols": [
+        "ChirArenaDeserializer",
+        "Deserialize",
+        "Decode",
+        "WireDirectory",
+        "BuildReadWireOpcodes",
+        "ArenaReadWireOpcode",
+        "DecodeExpr",
+        "DecodeOperands",
+        "RebuildExtendInterfaces"
+      ],
+      "patterns": [
+        "ArenaRequire\\(HasCurrentConstructorABI\\(data\\)",
+        "count == this.offsets.size\\(\\)",
+        "id > 0 && id <= count",
+        "expected == tag",
+        "value.GetAssociatedExpr\\(\\) == wire && body.ReadValue\\(result\\).typeId == resultTy",
+        "if \\(seen.add\\(ty\\)\\)",
+        "initFunc: F\\(pkg.GetPackageInitFunc\\(\\)\\), literalInit: F\\(pkg.GetPackageLiteralInitFunc\\(\\)\\)",
+        "result\\[wire\\] = \\(kind, tag\\)",
+        "ArenaRequire\\(liveExpressions.size == Int64\\(exprs.count\\)",
+        "CHIRFB_CHIR_EXPR_KIND_GET_RTTI_STATIC \\|\\| k == CHIRFB_CHIR_EXPR_KIND_GET_RTTI"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferSchema.cj",
+      "symbols": [
+        "GetCHIRPackage",
+        "CHIRFB_CHIR_EXPR_KIND_ADD",
+        "CHIRFB_EXPRESSION_ELEM_BINARY_EXPRESSION_BASE"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferWriteBindingsPackage.cj",
+      "symbols": [
+        "CreateCHIRPackageDirect"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferBindingsPackage.cj",
+      "symbols": [
+        "PackageFormat_CHIRPackage",
+        "GetDefs",
+        "GetTypes",
+        "GetValues",
+        "GetExprs",
+        "GetPhase",
+        "GetPackageInitFunc",
+        "GetPackageLiteralInitFunc"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferWriteBindingsExpression.cj",
+      "symbols": [
+        "CreateExpressionDirect",
+        "add_operands",
+        "add_resultTy"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ser/CHIRFlatBufferBindingsExpression.cj",
+      "symbols": [
+        "GetKind",
+        "GetOperands",
+        "GetResultTy"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "symbols": [
+        "joinSortedStrings",
+        "GenerateNamesOfCachedDirAndFile",
+        "GenerateCachedPathName",
+        "GenerateCachedPathNameForCodeGen"
+      ],
+      "patterns": [
+        "StableHashString\\(fileName\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionSupport.cj",
+      "symbols": [
+        "StableHashString"
+      ],
+      "patterns": [
+        "UInt64ToHex\\(SipHash.GetHashValue\\(value\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "InvalidateCachedInfoOnDisk",
+        "StageCachedInfoToDisk",
+        "UpdateAndWriteCachedInfoToDisk",
+        "WriteCachedInfo",
+        "WriteCachedInfoToPath",
+        "ShouldWriteCacheFile"
+      ],
+      "patterns": [
+        "if \\(!InvalidateCachedInfoOnDisk\\(\\)\\)",
+        "!WriteCachedInfoToPath\\(stagedPath\\)",
+        "if \\(!InvalidateCachedInfoOnDisk\\(\\)\\) \\{\\s*return \\(false, .{6,12}\\)\\s*\\}\\s*updateCachedInfo\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "symbols": [
+        "ExecuteFrontendWithResult",
+        "ExecuteFrontendByDriver"
+      ],
+      "patterns": [
+        "instance.StageCachedInfoToDisk\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "symbols": [
+        "PerformCodeGen",
+        "PublishedCjoMatchesCache",
+        "CheckCachedObjFile"
+      ],
+      "patterns": [
+        "!core.InvalidateCachedInfoOnDisk\\(\\)",
+        "return exists && bytes == output",
+        "if \\(!core.InvalidateCachedInfoOnDisk\\(\\)\\) \\{\\s*return false\\s*\\}\\s*(?://[^\\n]*\\s*)*let ret = CodegenAllPackages"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "symbols": [
+        "CommitPendingCachedAst",
+        "DiscardPendingCachedAst",
+        "ExecuteCompilation"
+      ],
+      "patterns": [
+        "AtomicCopyFileToCache\\(staged, target\\)",
+        "finally \\{\\s+DiscardPendingCachedAst\\(\\)",
+        "if \\(!TimeTrace.Scope<Bool>\\([^\\n]*InvokeCompileToolchain\\(\\).*\\{\\s*return false\\s*\\}\\s*return CommitPendingCachedAst\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/utils/src/FileUtil.cj",
+      "symbols": [
+        "WriteBufferToASTFile"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CGUObjectCache.cj",
+      "symbols": [
+        "AtomicCopyFileToCache",
+        "AtomicWriteBytes",
+        "AtomicReplaceFile",
+        "CGUContentHash"
+      ],
+      "patterns": [
+        "File.createTemp\\(",
+        "AtomicReplaceFile\\(tmpPath, path\\)",
+        "!ok \\|\\| bytes.isEmpty\\(\\)",
+        "tmp.write\\(data\\)\\s*\\}\\s*if \\(!unsafe \\{ AtomicReplaceFile\\(tmpPath, path\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedDataSerialization.cj",
+      "symbols": [
+        "WriteCache"
+      ],
+      "patterns": [
+        "FileUtil.WriteBufferToASTFile\\(path, writer.AST2FB\\(pkg.fullPackageName\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CompilationCacheSerialization.cj",
+      "symbols": [
+        "SetImportSpecs",
+        "HashedASTWriter",
+        "HashedASTLoader",
+        "TryDeserializeData"
+      ],
+      "patterns": [
+        "specs = PackageInputHash\\(packageValue\\)",
+        "version.str\\(\\) != CANGJIE_VERSION",
+        "cached.specs = packageInfo.specs\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedASTFormatReadBindings.cj",
+      "symbols": [
+        "CachedASTFormat_HashedPackage",
+        "specs",
+        "packageName"
+      ],
+      "patterns": [
+        "func specs\\(\\): UInt64"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTCacheCalculator.cj",
+      "symbols": [
+        "PackageInputHash",
+        "GlobalAsmFingerprint"
+      ],
+      "patterns": [
+        "func PackageInputHash\\(pkg: Package\\): UInt64",
+        "ASTHasher.HashSpecs\\(pkg\\)",
+        "\"globalAsm-v1\""
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+      "symbols": [
+        "IncrementalScopeAnalysis",
+        "LoadCacheInfo",
+        "TerminateAnalysisAndRollback"
+      ],
+      "patterns": [
+        "PackageInputHash\\(args.srcPackage\\) != previousCache.specs",
+        "serializedArgs\\[idx\\] != previousCache.compileArgs\\[idx\\]",
+        "if \\(PackageInputHash\\(args.srcPackage\\) != previousCache.specs\\) \\{\\s*return TerminateAnalysisAndRollback"
+      ]
+    },
+    {
+      "model": "SpecChirCjoRoundtrip",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTDiff.cj",
+      "symbols": [
+        "CompareCurPkgASTCache",
+        "CompareImportedASTCache",
+        "CommonCompare"
+      ],
+      "patterns": [
+        "left.sigHash != right.sigHash",
+        "left.bodyHash != right.bodyHash"
+      ]
+    }
+  ]
+}

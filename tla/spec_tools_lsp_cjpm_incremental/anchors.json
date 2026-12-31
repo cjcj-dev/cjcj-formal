@@ -1,0 +1,271 @@
+{
+  "suite": "tla/spec_tools_lsp_cjpm_incremental",
+  "repo": "tools",
+  "pinned_commit": "6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96",
+  "anchors": [
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/lsp/protocol/src/Documents.cj",
+      "symbols": [
+        "DocumentSnapshot",
+        "DocumentStore",
+        "Open",
+        "Change",
+        "Close",
+        "Snapshots"
+      ],
+      "patterns": [
+        "version <= previous\\.version",
+        "return Open\\(uri, version, text\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "symbols": [
+        "Server",
+        "schedule",
+        "receive",
+        "diagnosticsMessage",
+        "SemanticSnapshot",
+        "analyze",
+        "refresh",
+        "analyzePackage",
+        "retire",
+        "owns",
+        "publish",
+        "publishAnalysis"
+      ],
+      "patterns": [
+        "documents\\.Snapshots\\(\\)",
+        "schedule\\(invalidate: true, closed: path\\)",
+        "send\\(diagnosticsMessage\\(uri, old\\.version, \\[\\]\\)\\)",
+        "closed\\.contains\\(source\\.uri\\)",
+        "!keep\\.owns\\(key, unit\\)",
+        "SemanticDocument\\(peer, unit\\.document\\)",
+        "if \\(cancelled\\(\\)\\) \\{ return \\}"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "symbols": [
+        "AnalysisWorker",
+        "submit",
+        "cancelled",
+        "requestCancelled",
+        "run",
+        "process",
+        "commit",
+        "request",
+        "respond",
+        "cancel",
+        "stop",
+        "join"
+      ],
+      "patterns": [
+        "generation\\+\\+",
+        "pending = Some\\(next\\)",
+        "invalidated = invalidated \\|\\| invalidate",
+        "closedPaths\\.add\\(closed\\)",
+        "sleep\\(Duration\\.millisecond \\* 8\\)",
+        "next\\.analyze\\(old, closed, libraries, \\{ => cancelled\\(ticket\\) \\}\\)",
+        "if \\(stopping \\|\\| ticket != generation\\) \\{ return false \\}",
+        "if \\(stopping \\|\\| ticket != generation\\) \\{ break \\}",
+        "if \\(next\\.opened\\.isEmpty\\(\\)\\) \\{ ClearMacroExpansionCache\\(\\) \\}",
+        "closedPaths\\.clear\\(\\)",
+        "old\\.retire\\(next\\)",
+        "next\\.retire\\(old\\)",
+        "old\\.retire\\(empty\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/lsp/server/src/Analysis.cj",
+      "symbols": [
+        "PackageAnalysis",
+        "matches",
+        "release",
+        "AnalysisLibraries",
+        "refreshMacro"
+      ],
+      "patterns": [
+        "sources\\[i\\]\\.text != next\\[i\\]\\.text",
+        "document\\.compiler\\.DestroyASTResources\\(\\)",
+        "document\\.compiler\\.JoinDestroyASTResources\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/lsp/src/Semantics.cj",
+      "symbols": [
+        "SemanticDocument",
+        "CanRecover"
+      ],
+      "patterns": [
+        "this\\.snapshot = snapshot",
+        "compiler\\.Compile\\(stage: CompileStage\\.SEMA\\)",
+        "if \\(!failure\\.isEmpty\\(\\) \\|\\| cancelled\\(\\)\\) \\{ return \\}"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "symbols": [
+        "parallelBuild",
+        "createArtifactGroup",
+        "registerReadSourceTask",
+        "registerReadCompilerOptionsTask",
+        "registerCompilerCallTaskWithDeps",
+        "PackageSource",
+        "incHash",
+        "CompilerOptions",
+        "fromArgs",
+        "pluginCacheKey",
+        "ArtifactGroup",
+        "matchesSchema",
+        "hashArtifactFile",
+        "readValidCachedValue",
+        "persistentDependencies",
+        "IncrementalEngine",
+        "processAskedTasks",
+        "executeSubgraph",
+        "Rebuilder",
+        "rebuild",
+        "workerLoop",
+        "startTask",
+        "completeTask",
+        "depsToWaitFor",
+        "executeTask",
+        "canCutoffEarly",
+        "IncrementalCache",
+        "update",
+        "remove",
+        "computeDependenciesHash",
+        "forceComputeDepHash"
+      ],
+      "patterns": [
+        "\"\\$\\{name\\.size\\}:\\$\\{name\\}\\$\\{source\\.size\\}:\\$\\{source\\}\"",
+        "\"\\$\\{arg\\.size\\}:\\$\\{arg\\}\"",
+        "inputs\\.add\\(all: pkg\\.pluginHashes\\)",
+        "cached\\.matchesSchema\\(artifacts\\)",
+        "result\\.incHash\\(\\) == storedHash",
+        "dependencies\\.size != cachedDeps\\.size",
+        "cache\\.computeDependenciesHash\\(hashDeps\\) == cache\\.readInputHash\\(id\\)",
+        "rebuilder\\.isFailedOrIncomplete\\(id\\)",
+        "case Some\\(maxJobs\\) where maxJobs > 0 => maxJobs",
+        "nonDeferredCount < maxWorkers",
+        "while \\(let Some\\(id\\) <- readyQueue\\.remove\\(\\)\\)",
+        "if \\(next == 0 && !deferredMonitors\\.contains\\(child\\)\\)",
+        "withSemaphore\\(!id\\.isMonitor\\)",
+        "let source = String\\.fromUtf8\\(File\\.readFrom\\(it\\.path\\)\\)",
+        "!it\\.name\\.endsWith\\(\"_test\\.cj\"\\)",
+        "cache\\.remove\\(id\\)",
+        "case CheckContents => hashArtifactFile\\(Path\\(path\\)\\)",
+        "let hash = artifact\\.incHash\\(\\) \\?\\? return None",
+        "case _ => 8",
+        "workers\\.add\\(spawn \\{ => workerLoop\\(\\) \\}\\)",
+        "let next = inDegree\\[child\\] \\- 1"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/util/util.cj",
+      "symbols": [
+        "unorderedHash",
+        "unorderedHashHelper"
+      ],
+      "patterns": [
+        "sort\\(hashes\\)",
+        "hasher\\.write\\(hash\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/compiler_plugins.cj",
+      "symbols": [
+        "pluginDigest",
+        "configurePluginTarget",
+        "writePluginManifests",
+        "PluginArtifact",
+        "readPluginArtifact",
+        "collectPluginSources",
+        "buildSourcePlugin",
+        "resolveCompilerPlugins"
+      ],
+      "patterns": [
+        "manifest\\.put\\(\"sha256\", JsonString\\(pluginDigest\\(File\\.readFrom\\(artifact\\)\\)\\)\\)",
+        "rename\\(path \\+ \"\\.tmp\", to: path, overwrite: true\\)",
+        "let hash = pluginDigest\\(File\\.readFrom\\(path\\)\\)",
+        "if \\(sidecarHash == Some\\(hash\\)\\)",
+        "PluginArtifact\\(path, id, hash\\)",
+        "pkg\\.pluginHashes\\.add\\(artifact\\.hash\\)",
+        "manifest\\.put\\(\"id\", JsonString\\(pkg\\.pluginId \\?\\? pkg\\.rootPkgName\\)\\)",
+        "manifest\\.put\\(\"version\", JsonString\\(pkg\\.version\\)\\)",
+        "manifest\\.put\\(\"target\", JsonString\\(target\\)\\)",
+        "manifest\\.put\\(\"artifact\", JsonString\\(artifact\\.toString\\(\\)\\)\\)",
+        "if \\(!createAndWriteFile\\(path \\+ \"\\.tmp\", data\\)\\) \\{ return false \\}",
+        "return PluginArtifact\\(path, sidecarId, hash\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/command/map.cj",
+      "symbols": [
+        "MapCommand",
+        "handleLimit",
+        "handleCommand"
+      ],
+      "patterns": [
+        "if \\(parsed <= 0\\)"
+      ]
+    },
+    {
+      "model": "SpecToolsLspCjpm.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/map.cj",
+      "symbols": [
+        "MapConfig",
+        "MapSymbol",
+        "MapEdge",
+        "MapPackageSummary",
+        "MapReport",
+        "parseImportStatement",
+        "scanCangjieSource",
+        "findTarjanCycles",
+        "resolveImportedPackage",
+        "buildMapReport",
+        "renderMapJson",
+        "renderMapText",
+        "doMap"
+      ],
+      "patterns": [
+        "if \\(low\\[u\\] == index\\[u\\]\\)",
+        "if \\(members\\.size >= 2 \\|\\| selfLoop\\)",
+        "if \\(targetPkg != sf\\.pkg\\)",
+        "fanOutSets\\[sf\\.pkg\\]\\.add\\(targetPkg\\)",
+        "fanInSets\\[targetPkg\\]\\.add\\(sf\\.pkg\\)",
+        "findTarjanCycles\\(pkgNames\\.toArray\\(\\), adj\\)",
+        "let ac = a\\.fanIn \\+ a\\.fanOut",
+        "report\\.largestSymbols\\.add\\(bySize\\[idx\\]\\)",
+        "report\\.complexSymbols\\.add\\(byCc\\[idx\\]\\)",
+        "report\\.coupledPackages\\.add\\(byCoupling\\[idx\\]\\)",
+        "if \\(a\\.lines != b\\.lines\\) \\{ return b\\.lines\\.compare\\(a\\.lines\\) \\}",
+        "if \\(a\\.cc != b\\.cc\\) \\{ return b\\.cc\\.compare\\(a\\.cc\\) \\}",
+        "if \\(a\\.fanIn != b\\.fanIn\\) \\{ return b\\.fanIn\\.compare\\(a\\.fanIn\\) \\}",
+        "if \\(idx >= limit\\) \\{ break \\}",
+        "if \\(index\\[w\\] < low\\[u\\]\\) \\{ low\\[u\\] = index\\[w\\] \\}",
+        "if \\(low\\[u\\] < low\\[parent\\]\\) \\{ low\\[parent\\] = low\\[u\\] \\}"
+      ]
+    }
+  ]
+}

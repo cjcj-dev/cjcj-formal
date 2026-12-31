@@ -37,8 +37,8 @@
 
 ## B. 剩余非阻塞观察项（`v0.0.10` 跟踪）
 
-以下均为已由验证器精确锚定、以 `[FIND]` 非阻塞输出的边界/设计观察项（不影响 `v0.0.9` 主路径正确性，留待 `v0.0.10` 排期评估）：
+以下均为已由验证器精确锚定、以 `[FIND]` 非阻塞输出的边界/设计观察项（不影响 `v0.0.9` 主路径正确性，留待 `v0.0.10` 排期评估；Wave 19 中 17 项已证实为误报的静态告警已完成清理）：
 
-- **`cjcj-runtime`**：`rt_live_api.cj` 并发初始化钩子调用序、`rt_transition.cj` 极大 `cpStackSize` 加法边界、非池化栈与多后端极端边界项。
-- **`cjcj` 编译器**：Wave 19 语言规范全 18 章双向对照记录的 `[FIND-UNSOUND]`/`[FIND-FP]` 差异项（含词法运算符优先级阶梯、C 互操作、常量求值/注解与元编程细节）、NativeFFI（Java `Object` 映射、ObjC 构造函数匹配与协议重命名、ArkTS `Option<Unit>`、WasmJS 嵌套 `Option`）、`aarch64-w64-mingw32` 目标分类、`CjoVerifier` 扩展槽位与自引用畸形 `.cjo` 深度守卫、CHIR 多层嵌套结构体逃逸精度。
-- **`cangjie-runtime` / `cangjie-stdx` / `cjcj-tools`**：JSON 重复键与嵌套 `Option` 序列化、`cjlint` 同坐标诊断排序稳定性、`cjcov` 极端 gcov 行格式与 `tls_bio`/`hostname` 2 GiB/空主机名潜在边界。
+- **`cjcj-runtime`**：`z_mcc_barriers.cj` 过期染色空指针与弱引用 `markBadMask` 自愈、`z_relocate.cj` `aarch64Complement` 潜在路由、`width_ctl.cj`/`sched_live.cj` 扩容恢复与 `schmon` 空闲解臂边界、`rt_live_api.cj` 并发初始化钩子序、`rt_transition.cj` 极大 `cpStackSize` 加法边界。
+- **`cjcj` 编译器**：Wave 19 清理误报后剩余的 `[FIND-UNSOUND]`/`[FIND-FP]` 差异项（含词法、C 互操作、常量求值/注解与元编程细节）、Wave 21 Local Mode（`LocalModeAnalysis.cj` 构造/析构 `HALF` 字段存储、`TypeCheckCall.cj` `hasOrdinary` 消歧、`SynchronizedExpr` 模态传播与 `ChirArenaVerifier` 区域平衡）、CHIR/CJO 往返（`ASTLoader.LoadPackageDepInfo` `CJOF` 魔数、并发 `.pending` 写者与单文件缓存命名）、`ArenaCGCFunctionType.cj` SysV `<2 x half>` 潜在分类与 NativeFFI 边界项。
+- **`cangjie-runtime` / `cangjie-stdx` / `cjcj-tools`**：`std.process` 超时管道 FD 回收与 `executeWithOutput` `stdin`/`stdout` 双向管道死锁；`stdx` `TimerWheel` 批内顺序/取消窗口、`URL.parse` 路径先归一化后校验与无 authority `toString`、`Option<Option<T>>` 序列化丢失 `Some(None)`；`cjcj-tools` `ArtifactGroup`/依赖指纹无序哈希碰撞与 `cjpm map` 外部组织前缀剥离导致的伪环。

@@ -1,0 +1,406 @@
+{
+  "suite": "tla/spec_stdx_url_tar_zlib_ser",
+  "repo": "stdx",
+  "anchors": [
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/url/url.cj",
+      "symbols": [
+        "URL",
+        "parse",
+        "parseURL",
+        "parseScheme",
+        "parseRegHost",
+        "parsePort",
+        "parsePath",
+        "normalizePath",
+        "parseQuery",
+        "parseFragment",
+        "checkAndDecode",
+        "resolveURL",
+        "mergePaths",
+        "writeUserHostPath",
+        "writePath",
+        "toString"
+      ],
+      "patterns": [
+        "_rawPath = normalizePath\\(rawPath\\)",
+        "_path = checkAndDecode\\(VALID_PATH, _rawPath\\)"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "symbols": [
+        "removeDotSegments",
+        "VALID_PATH",
+        "VALID_QUERY",
+        "VALID_FRAGMENT"
+      ],
+      "patterns": [
+        "output.remove\\(at: output.size - 1\\)"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/url/url.cj",
+      "symbols": [
+        "encode",
+        "encodeComponent",
+        "encodeByTuple",
+        "decode",
+        "decodeComponent",
+        "decodeByTuple"
+      ],
+      "patterns": [
+        "byte >> 4",
+        "byte & 0xF",
+        "\\(h1 << 4\\) \\| h2"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "symbols": [
+        "SCHEME",
+        "PCHAR",
+        "PATH",
+        "QUERY",
+        "FRAGMENT",
+        "UNRESERVED",
+        "SUB_DELIMS",
+        "HEX_BYTE_ARR",
+        "URL_HEX_DECODE_TABLE",
+        "buildUrlHexDecodeTable",
+        "COMPONENT_SAFE",
+        "URL_SAFE"
+      ],
+      "patterns": [
+        "0123456789ABCDEF",
+        "0xFFu8"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar_header.cj",
+      "symbols": [
+        "TarHeader",
+        "tryReadHeader",
+        "tryReadCommonFields",
+        "readMagic",
+        "readVersion",
+        "readPosixFields",
+        "readUstarFields",
+        "addPaxData"
+      ],
+      "patterns": [
+        "case \"path\"\\s+=> name = value.normalizePath",
+        "case \"size\"\\s+=> size = Int64.parseDecimal"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar_entry_format.cj",
+      "symbols": [
+        "TarEntryFormat",
+        "USTAR_MAGIC",
+        "USTAR_VERSION",
+        "Ustar",
+        "Pax"
+      ],
+      "patterns": [
+        "USTAR_VERSION = \"00\""
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar_entry_type.cj",
+      "symbols": [
+        "TarEntryType",
+        "fromFlag",
+        "RegularFile",
+        "ExtendedHeader",
+        "GlobalExtendedHeader"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "symbols": [
+        "TarReader",
+        "tryGetNextEntry",
+        "generateEntry",
+        "applyPaxData",
+        "mergePaxGlobalData",
+        "readPaxData",
+        "PaxDataState",
+        "readDataStream",
+        "drainPreviousEntryData"
+      ],
+      "patterns": [
+        "paxData.clear\\(\\)",
+        "paxGlobalData \\|> concat\\(paxData\\)"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar.cj",
+      "symbols": [
+        "Tar",
+        "extract",
+        "isPathWithinDirectory",
+        "ensureRegularFileParentWithinDirectory"
+      ],
+      "patterns": [
+        "normalizedPath.startsWith"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/extension_func.cj",
+      "symbols": [
+        "normalizePath",
+        "normalizeTarPathSeparators",
+        "trimZero",
+        "readExactly"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar_header_buffer.cj",
+      "symbols": [
+        "FieldLocation",
+        "SIZE",
+        "M_TIME",
+        "CHECKSUM",
+        "TarHeaderBuffer",
+        "calaulateChecksum",
+        "readChecksumAndValidate",
+        "writeTo",
+        "TAR_BLOCK_SIZE"
+      ],
+      "patterns": [
+        "TAR_BLOCK_SIZE = 512",
+        "CHECKSUM\\s*= FieldLocation\\(M_TIME, 8\\)",
+        "expected != actural"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/encode.cj",
+      "symbols": [
+        "encodeChecksumTo",
+        "CHECKSUM_REAL_MAX",
+        "encodeOcatalTo",
+        "OCTAL"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/parse.cj",
+      "symbols": [
+        "parseNumeric",
+        "parseOctal",
+        "parseDecimal",
+        "parseString"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "symbols": [
+        "validateDataBlockSize",
+        "validatePaxHeaderSize",
+        "calculateDataBlockPadding",
+        "parseInt64",
+        "MAX_PAX_HEADER_SIZE"
+      ],
+      "patterns": [
+        "MAX_PAX_HEADER_SIZE = 8 \\* 1024 \\* 1024",
+        "\\(Int64.Max - d\\) / 10"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/compress/zlib/zlib_stream.cj",
+      "symbols": [
+        "CompressInputStream",
+        "CompressOutputStream",
+        "DecompressInputStream",
+        "DecompressOutputStream",
+        "getInput",
+        "read",
+        "write",
+        "flush",
+        "drain",
+        "flushOutBuf",
+        "close",
+        "finishDeflate",
+        "finishInflate"
+      ],
+      "patterns": [
+        "while \\(!deflater.isFinished\\(\\)\\)",
+        "if \\(!errorOccurred && !inflater.isFinished\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/zlib/deflate.cj",
+      "symbols": [
+        "Deflate",
+        "addInputBytes",
+        "deflate",
+        "needsInput",
+        "isFinished",
+        "deflateEnd"
+      ],
+      "patterns": [
+        "finished = ret == ZLIB_STREAM_END",
+        "inBufOffset \\+= availIn - remainingIn"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/zlib/inflate.cj",
+      "symbols": [
+        "Inflate",
+        "addInputBytes",
+        "inflate",
+        "needsInput",
+        "isFinished",
+        "inflateEnd"
+      ],
+      "patterns": [
+        "finished = ret == ZLIB_STREAM_END",
+        "lastConsumedIn = consumed"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/zlib/zutil.cj",
+      "symbols": [
+        "FlushType",
+        "NoFlush",
+        "Finish",
+        "getFlushValue"
+      ],
+      "patterns": [
+        "NoFlush => 0",
+        "Finish => 4"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/zlib/zlib_exception.cj",
+      "symbols": [
+        "ZLIB_OK",
+        "ZLIB_BUFFER_ERROR",
+        "ZLIB_STREAM_END",
+        "ZlibException"
+      ],
+      "patterns": [
+        "ZLIB_STREAM_END: Int32 = 1"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/compress/zlib/native/zlib.c",
+      "symbols": [
+        "CJ_ZlibStreamEncodeStep",
+        "CJ_ZlibStreamDecodeStep",
+        "CJ_ZlibStreamEncodeFini",
+        "CJ_ZlibStreamDecodeFini"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "symbols": [
+        "DataModel",
+        "DataModelNull",
+        "DataModelBool",
+        "DataModelInt",
+        "DataModelFloat",
+        "DataModelString",
+        "DataModelSeq",
+        "DataModelStruct",
+        "Field",
+        "getValue",
+        "getItems",
+        "getFields",
+        "getName",
+        "getData",
+        "add",
+        "get",
+        "addIndexed",
+        "getIndexed",
+        "buildIndex",
+        "createDataModelSeq",
+        "field"
+      ],
+      "patterns": [
+        "INDEX_THRESHOLD: Int64 = 8",
+        "dms.add\\(i.serialize\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "SpecStdxFormats",
+      "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "symbols": [
+        "Serializable",
+        "serialize",
+        "deserialize",
+        "Option",
+        "Array",
+        "HashMap",
+        "DataModelException"
+      ],
+      "patterns": [
+        "case Some\\(x\\) => x.serialize\\(\\)",
+        "case None => DataModelNull\\(\\)",
+        "case dmn: DataModelNull => Option<T>.None",
+        "case k: String => dms.add"
+      ]
+    },
+    {
+      "model": "check_spec_stdx_formats_smt",
+      "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "symbols": [
+        "checkSafeIntRange",
+        "FLOAT16_MAX_SAFE_INT",
+        "FLOAT32_MAX_SAFE_INT",
+        "FLOAT64_MAX_SAFE_INT",
+        "Int64",
+        "Float64",
+        "String",
+        "Bool"
+      ],
+      "patterns": [
+        "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991"
+      ]
+    }
+  ]
+}

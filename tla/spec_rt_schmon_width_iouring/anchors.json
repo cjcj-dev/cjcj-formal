@@ -1,0 +1,134 @@
+{
+  "suite": "tla/spec_rt_schmon_width_iouring",
+  "anchors": [
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "g_schmonSleepWord",
+        "wakeSchmon",
+        "signalSchmon",
+        "schmonDelay",
+        "schedTrampSchmonEntry",
+        "schmonRescueWork",
+        "SCH_MON_WAIT",
+        "SCH_RETRY"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "popLocked",
+        "procAlloc",
+        "procFreeBack",
+        "elect",
+        "tryRetire",
+        "probeDemand",
+        "procStopWithLastCheck",
+        "bindReserved",
+        "closeAdmission",
+        "schedLiveProcessorWake"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "symbols": [
+        "timerEarliest",
+        "wakeTimerPoller"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/netpoll_live.cj",
+      "symbols": [
+        "pollIdle",
+        "wakeTimerPoller",
+        "netpollAnyWaiters",
+        "schedLiveNetpollBreak"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/futex.cj",
+      "symbols": [
+        "sysFutexWaitRelNanos"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/width_ctl.cj",
+      "symbols": [
+        "widthCtlStep",
+        "widthApplyRejectCooldown",
+        "widthEffectiveEntitlement",
+        "widthFloorSlots",
+        "widthApplied",
+        "widthDecide"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "schmonStepWidthController",
+        "effectiveWidth",
+        "SCH_WIDTH_LIMIT"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "symbols": [
+        "ioUringPackUserData",
+        "ioUringUnpackTag",
+        "ioUringUnpackGen",
+        "ioUringUnpackSlot",
+        "ioUringNextGen",
+        "ioUringCqeIsStale"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "symbols": [
+        "IoUringSlotDrain",
+        "ioUringDrainArm",
+        "ioUringDrainBeginClose",
+        "ioUringDrainOnOpCqe",
+        "ioUringDrainOnCancelCqe",
+        "ioUringDrainCanRecycle",
+        "ioUringDrainRecycle"
+      ]
+    },
+    {
+      "model": "SpecRtSchmonIoUring",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_worker.cj",
+      "symbols": [
+        "startStream",
+        "armStreamWithUd",
+        "streamCompletion",
+        "retireStreams",
+        "checkCancellations",
+        "drainWorker",
+        "pumpWorkerRing",
+        "ST_ARMED",
+        "ST_CANCEL",
+        "ST_RETIRE",
+        "ST_INFLIGHT",
+        "ST_GEN"
+      ]
+    }
+  ]
+}

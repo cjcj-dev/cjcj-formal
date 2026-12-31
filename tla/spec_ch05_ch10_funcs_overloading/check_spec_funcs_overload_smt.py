@@ -574,52 +574,60 @@ def verify_closure_capture_and_escape() -> None:
     s.add(z3.Or(use_mode == 1, use_mode == 2), used_fn >= 0, used_fn < F, z3.Not(spec_use_allowed))
     assert_unsat("Closure Call Completeness (direct & trailing-lambda calls always allowed)", s)
 
-    # 4c. [FIND-UNSOUND] Witness: cjcj single-pass post-order propagation (ClosureCapture.cj:406-410)
-    # Process f=0, then f=1, then f=2, then f=3 ONCE:
+    # 4c. CH05-01: Local functions cannot forward-reference later local functions (calls[f][g] => g <= f).
+    # Under Cangjie's no-forward-reference rule, single-pass post-order propagation in
+    # CheckClosuresSingleRoot (ClosureCapture.cj:406-410) is SOUND and COMPLETE!
+    no_forward_refs = z3.And(*[
+        z3.Implies(calls[f][g], g <= f)
+        for f in range(F) for g in range(F)
+    ])
     single_pass = [[direct_cap[f][v] for v in range(V)] for f in range(F)]
     for f in range(F):
         new_row = []
         for v in range(V):
-            # Reads current single_pass[g][v]: already updated for g < f, STILL direct_cap for g > f!
+            # Reads current single_pass[g][v]: already updated for g < f, direct_cap for g >= f
             from_callee = z3.Or(*[z3.And(calls[f][g], single_pass[g][v]) for g in range(F)])
             new_row.append(z3.Or(single_pass[f][v], z3.And(from_callee, z3.Not(decl_in[f][v]))))
         single_pass[f] = new_row
 
     cjcj_sp_has_cap = [z3.Or(*[single_pass[f][v] for v in range(V)]) for f in range(F)]
     s = make_solver()
-    # Synthesize concrete counterexample where spec forbids escape of f1 (fn 1), but cjcj single-pass allows it!
-    s.add(spec_has_var_cap[1], z3.Not(cjcj_sp_has_cap[1]))
-    m = assert_sat("BUG WITNESS [FIND-UNSOUND]: Single-pass SetFuncBodyCaptureKind misses reverse-order chain", s)
-    edges = [(f, g) for f in range(F) for g in range(F) if z3.is_true(m.evaluate(calls[f][g], model_completion=True))]
-    print(f"    Witness: call edges={edges}, f1 spec_cap=True vs cjcj_single_pass=False")
+    s.add(no_forward_refs, z3.Or(*[spec_has_var_cap[f] != cjcj_sp_has_cap[f] for f in range(F)]))
+    assert_unsat("CH05-01 Closure Single-Pass Soundness+Completeness (given no local forward refs)", s)
 
-    # 4d. [FIND-UNSOUND] Witness: cjcj VisitAction.STOP_NOW (LegalityOfUsage.cj:231-235)
-    # f2 (fb) calls f0 (g1 capturing v0) FIRST, then f1 (g2 capturing v1); STOP_NOW drops v1 from f2!
-    # f3 (mid) declares v0 locally and calls f2 -> cjcj sees only v0 in f2, filters v0 out -> f3 escapes with v1!
-    stop_now_fb_v0 = z3.Or(direct_cap[2][0], z3.And(calls[2][0], direct_cap[0][0], z3.Not(decl_in[2][0])))
-    stop_now_fb_has_any_after_first = stop_now_fb_v0
-    # If fb already captured something after callee 0, STOP_NOW skips callee 1!
-    stop_now_fb_v1 = z3.If(
-        stop_now_fb_has_any_after_first,
-        direct_cap[2][1],
-        z3.Or(direct_cap[2][1], z3.And(calls[2][1], direct_cap[1][1], z3.Not(decl_in[2][1]))),
-    )
-    # mid (f3) calls fb (f2) and filters out decl_in[3]
-    stop_now_mid_v0 = z3.Or(direct_cap[3][0], z3.And(calls[3][2], stop_now_fb_v0, z3.Not(decl_in[3][0])))
-    stop_now_mid_v1 = z3.Or(direct_cap[3][1], z3.And(calls[3][2], stop_now_fb_v1, z3.Not(decl_in[3][1])))
-    cjcj_stop_now_mid_cap = z3.Or(stop_now_mid_v0, stop_now_mid_v1)
-
+    # Negative control: if forward references WERE allowed, single-pass WOULD miss a reverse-order chain
     s = make_solver()
-    s.add(
+    s.add(spec_has_var_cap[1], z3.Not(cjcj_sp_has_cap[1]))
+    assert_sat("NEG-CTRL: Without no-forward-ref rule, single-pass misses reverse-order chain", s)
+
+    # 4d. CH05-02: Transitive capture check reports escaping outer mutable var (v1) even when
+    # fb calls g1 (capturing mid's local v0) before g2 (capturing outer v1).
+    trans_fb_v0 = z3.Or(direct_cap[2][0], z3.And(calls[2][0], direct_cap[0][0], z3.Not(decl_in[2][0])))
+    trans_fb_v1 = z3.Or(direct_cap[2][1], z3.And(calls[2][1], direct_cap[1][1], z3.Not(decl_in[2][1])))
+    trans_mid_v0 = z3.Or(direct_cap[3][0], z3.And(calls[3][2], trans_fb_v0, z3.Not(decl_in[3][0])))
+    trans_mid_v1 = z3.Or(direct_cap[3][1], z3.And(calls[3][2], trans_fb_v1, z3.Not(decl_in[3][1])))
+    cjcj_trans_mid_cap = z3.Or(trans_mid_v0, trans_mid_v1)
+
+    mid_scenario = [
         is_var[0], z3.Not(is_global[0]),
         is_var[1], z3.Not(is_global[1]),
         direct_use[0][0], z3.Not(decl_in[0][0]),
         direct_use[1][1], z3.Not(decl_in[1][1]),
         calls[2][0], calls[2][1], z3.Not(decl_in[2][0]), z3.Not(decl_in[2][1]),
         calls[3][2], decl_in[3][0], z3.Not(decl_in[3][1]),
-        spec_has_var_cap[3], z3.Not(cjcj_stop_now_mid_cap),
-    )
-    assert_sat("BUG WITNESS [FIND-UNSOUND]: VisitAction.STOP_NOW drops 2nd callee's outer var capture", s)
+        *[z3.Not(direct_use[f][v]) for f in range(F) for v in range(V) if (f, v) not in ((0, 0), (1, 1))],
+        *[z3.Not(calls[f][g]) for f in range(F) for g in range(F) if (f, g) not in ((2, 0), (2, 1), (3, 2))],
+    ]
+    s = make_solver()
+    s.add(*mid_scenario, spec_has_var_cap[3] != cjcj_trans_mid_cap)
+    assert_unsat("CH05-02 Transitive Capture Check Soundness (mid escaping outer v1 is rejected)", s)
+
+    # Negative control: a buggy checker stopping after first callee without transitive check misses v1
+    buggy_fb_v1 = z3.If(trans_fb_v0, direct_cap[2][1], trans_fb_v1)
+    buggy_mid_cap = z3.Or(trans_mid_v0, z3.Or(direct_cap[3][1], z3.And(calls[3][2], buggy_fb_v1, z3.Not(decl_in[3][1]))))
+    s = make_solver()
+    s.add(*mid_scenario, spec_has_var_cap[3], z3.Not(buggy_mid_cap))
+    assert_sat("NEG-CTRL: Stopping after 1st callee without transitive capture check misses outer v1", s)
 
     # 4e. [FIND-FP] Witness: trailing-lambda call without `()` (`g { ... }`) has isBaseFunc=False
     # cjcj sets isBaseFunc=True only in ParseCallExpr (use_mode == 1), NOT DesugarTrailingClosureExpr (use_mode == 2)

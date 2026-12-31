@@ -1,0 +1,25 @@
+{
+  "suite": "tla/spec_stdx_http_timer_json_swar",
+  "anchors": [
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/buffered_conn.cj",
+     "symbols": ["FieldSpan", "ParsedRequestHead", "parseRequestHeadBytes", "scanRequestLine", "scanField", "tryRequestHead", "lastHeaderMask"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/str.cj",
+     "symbols": ["HTTP_CHAR_LUT", "ASCII_LOWER_LUT", "CHAR_TOKEN", "CHAR_FIELD_VALUE", "CHAR_OWS", "HDR_MASK_CONTENT_LENGTH", "HDR_MASK_TRANSFER_ENCODING", "HDR_MASK_DUPLICATE_HOST", "eqAsciiLowerSlice", "eqAsciiLowerRaw", "identifyHeaderSlice", "identifyHeaderRaw", "headerCandidate"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/http_header.cj",
+     "symbols": ["headerNames", "headerMask", "slot", "addKnown", "setKnown", "put", "remove"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/http_server1_1.cj",
+     "symbols": ["checkHeaderFields", "addField", "readOwnedFields", "checkHost", "validateHost"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/message_utils.cj",
+     "symbols": ["checkCl", "checkFirstClStr", "checkOtherClStr", "hasNoLeadingZeros"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/utils.cj",
+     "symbols": ["checkClAndTe", "checkTe", "checkLastTeStr", "checkOtherTeStr", "HttpTimer", "writeRfc9110DateLine", "formatRfc9110DateLine", "CachedHttpDate", "currentHttpDate"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/net/http/timer_wheel.cj",
+     "symbols": ["TimerWheel", "WheelSlot", "set", "next", "nextCached", "popDue", "bucketFor", "firstBucket", "linkInto", "unlinkSlot", "popHead", "popDueInBucket", "scanBucketMin", "refreshBucketMin", "detachBucket", "reinsertChain", "HttpTimeoutWheel", "arm", "cancel", "runLoop", "generations", "workerWakeMs"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/encoding/json/native/json_string_escape.c",
+     "symbols": ["swar_json_str_stop", "CJ_JSON_ScanStringStop"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/encoding/json/stream/native/utils.c",
+     "symbols": ["swar_ascii_str_stop", "swar_syntax_str_stop", "swar_structural_stop", "CJ_JSON_StreamFindStringStop", "CJ_JSON_StreamFindStructural", "CJ_ReadString"]},
+    {"model": "SpecStdxHttpTimerJson", "repo": "stdx", "file": "src/stdx/encoding/json/native.cj",
+     "symbols": ["findJsonStringStop", "scanJsonStringStopSwar"]}
+  ]
+}

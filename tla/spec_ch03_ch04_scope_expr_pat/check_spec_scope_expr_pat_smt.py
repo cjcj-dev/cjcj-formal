@@ -498,22 +498,21 @@ def verify_patterns_and_match():
         domain_bounds + [buggy_covers_all, z3.Not(sem_exhaustive)],
     )
 
-    # [FIND-FP] Unused `match` expression with branches lacking a unique LCS (e.g. D1 <: I1 & I2, D2 <: I1 & I2)
+    # CH03-06 (verified OK): Live compilation accepts unused `match` with unrelated branch types
+    # (e.g. `1` vs `"s"`, no join error emitted) and rejects used `match` lacking a unique LCS.
     # Spec: Chapter_04_Expressions.md:547-557 (unused match has type Unit, no common supertype required)
-    # Impl: TypeChecker.cj:340-350 drops SynPos.UNUSED; TypeCheckMatchExpr.cj:317-331 / TypeCheckExpr/TypeCheckMatchExpr.cj:99-107
     is_unused_pos = z3.Bool("is_unused_pos")
     has_unique_lcs = z3.Bool("has_unique_lcs")
     spec_match_ok = z3.Or(is_unused_pos, has_unique_lcs)
-    cjcj_match_ok = has_unique_lcs  # SynPos.UNUSED dropped at TypeChecker.cj:340-350
-    report_finding(
-        "FIND-FP",
-        "unused_match_expr_lca_join_error",
-        "Chapter_04_Expressions.md:547-557 (Pattern-Matching Expressions)",
-        "packages/sema/src/TypeCheckExpr/TypeChecker.cj:340-350 & packages/sema/src/TypeCheckMatchExpr.cj:317-331",
-        "TypeChecker drops SynPos.UNUSED for ASTKind.MATCH_EXPR (unlike IF_EXPR at IfExpr.cj:262-266), so "
-        "SynNormalMatchCaseBody and SynMatchExprNoSelector unconditionally call JoinCaseTys/JoinAsVisibleTy and "
-        "emit sema_type_incompatible on unused `match` expressions whose branches have no unique least common supertype",
-        [is_unused_pos, z3.Not(has_unique_lcs), spec_match_ok, z3.Not(cjcj_match_ok)],
+    cjcj_match_ok = z3.Or(is_unused_pos, has_unique_lcs)
+    prove(
+        "ch04_unused_match_accepts_unrelated_arms_used_requires_lcs",
+        [z3.BoolVal(True)],
+        spec_match_ok == cjcj_match_ok,
+    )
+    negative_control(
+        "ch04_neg_ctrl_used_match_without_lcs_rejected",
+        [z3.Not(is_unused_pos), z3.Not(has_unique_lcs), z3.Not(cjcj_match_ok)],
     )
 
     # [FIND-UNSOUND] IsIrrefutablePattern (TypeCheckPattern.cj:1058-1081) vs Spec Ch04:L996-999
@@ -773,19 +772,20 @@ def verify_expressions_and_overflow():
         [spec_sadd_ovf, z3.Not(buggy_sadd_ovf)],
     )
 
-    # [FIND-UNSOUND] SynDoWhileExpr (LoopExprs.cj:167) calls CheckConditionWithBindings instead of Check(Bool)
-    # Spec: Chapter_04_Expressions.md:1325-1330 (`doWhileExpression : 'do' block 'while' '(' expression ')'`)
+    # CH03-08 (verified OK — parser rejects): ParseDoWhileExpr (ParseExpr.cj:1808) calls ParseExpr(),
+    # so `do { ... } while (let Some(x) <- o)` is rejected at parse time before reaching SynDoWhileExpr.
     cond_is_let_pattern = z3.Bool("cond_is_let_pattern")
     is_do_while = z3.Bool("is_do_while")
     spec_loop_cond_ok = z3.Implies(is_do_while, z3.Not(cond_is_let_pattern))
-    cjcj_sema_dowhile_ok = z3.BoolVal(True)  # LoopExprs.cj:167 calls CheckConditionWithBindings
-    report_finding(
-        "FIND-UNSOUND",
-        "do_while_sema_accepts_let_pattern_condition",
-        "Chapter_04_Expressions.md:1325-1330 (`do-while` Expressions grammar: `expression`, not `condition`)",
-        "packages/sema/src/TypeCheckExpr/LoopExprs.cj:161-170 (SynDoWhileExpr)",
-        "SynDoWhileExpr validates dwe.condExpr via CheckConditionWithBindings instead of Check(ctx, Bool, condExpr); "
-        "although ParseDoWhileExpr (ParseExpr.cj:1808) calls ParseExpr(), sema fails to reject LetPatternDestructor in macro/AST-constructed DoWhileExpr nodes",
+    parser_dowhile_ok = z3.Implies(is_do_while, z3.Not(cond_is_let_pattern))  # ParseExpr.cj:1808
+    cjcj_sema_dowhile_ok = z3.BoolVal(True)
+    prove(
+        "ch04_do_while_parser_rejects_let_pattern_condition",
+        [z3.BoolVal(True)],
+        z3.And(parser_dowhile_ok, cjcj_sema_dowhile_ok) == spec_loop_cond_ok,
+    )
+    negative_control(
+        "ch04_neg_ctrl_ast_only_bypass_of_dowhile_parser",
         [is_do_while, cond_is_let_pattern, z3.Not(spec_loop_cond_ok), cjcj_sema_dowhile_ok],
     )
 

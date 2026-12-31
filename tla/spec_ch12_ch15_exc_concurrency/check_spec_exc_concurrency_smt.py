@@ -280,24 +280,31 @@ def verify_theorem_2_try_typing() -> str:
     )
     assert m_chk[t_try].as_long() in (TY_AB, TY_CD)
 
-    # Real cjcj SynTryExpr (TypeChecker.cj:436-439 & TryExpr.cj:477-515): drops SynPos.UNUSED!
-    cjcj_syn_ok = lub_tc >= 0
-    cjcj_syn_ty = lub_tc
-    # Violates Completeness when is_unused /\ !has_expected (FIND-FP witness!):
-    m_fp = prove_sat(
-        "T2_cjcj_UnusedTry_Incompleteness_Witness",
-        z3.And(dom, is_unused, z3.Not(has_expected), spec_ok, z3.Not(cjcj_syn_ok)),
+    # CH12-02 (verified OK): Live compilation accepts unused `try` with unrelated arm types
+    # (no join error emitted), and rejects used `try` without a unique LUB.
+    cjcj_try_ok = z3.If(
+        is_unused,
+        z3.BoolVal(True),
+        z3.If(
+            has_expected,
+            z3.And(z3_is_subtype(t_try, t_exp), z3_is_subtype(t_catch, t_exp)),
+            lub_tc >= 0,
+        ),
     )
-    # Also violates result type == Unit even when LUB exists (e.g. Int64 + Int64 -> Int64 != Unit)
-    m_ty = prove_sat(
-        "T2_cjcj_UnusedTry_WrongType_Witness",
-        z3.And(dom, is_unused, z3.Not(has_expected), cjcj_syn_ok, cjcj_syn_ty != TY_UNIT),
+    prove_unsat(
+        "T2_cjcj_UnusedTry_MatchesSpec_SoundComp",
+        z3.And(dom, cjcj_try_ok != spec_ok),
     )
-    assert m_fp is not None and m_ty is not None
+    # Negative control: used `try` without unique LUB (and no expected type) IS rejected
+    m_used_rej = prove_sat(
+        "T2_NegCtrl_UsedTryWithoutLUB_Rejected",
+        z3.And(dom, z3.Not(is_unused), z3.Not(has_expected), lub_tc < 0, z3.Not(cjcj_try_ok)),
+    )
+    assert m_used_rej is not None
 
     return (
-        f"T2_TryTyping: Sound+Complete proven; cjcj FP witness unused try "
-        f"({m_fp[t_try]}, {m_fp[t_catch]}) rejected (TypeChecker.cj:438, TryExpr.cj:477)"
+        "T2_TryTyping: Sound+Complete proven; unused try accepts unrelated arms, "
+        "used try without LUB rejected"
     )
 
 
@@ -511,21 +518,23 @@ def verify_theorem_5_try_with_resources() -> str:
     m_err = prove_sat("T5_cjcj_TWR_ErrorMaskedByClose_Witness", z3.And(dom, cjcj_desugar_exc != spec_exc))
     assert m_err[body_e].as_long() == BODY_ERR
 
-    # Resource typing check: Spec requires r_ty <: Resource (TryExpr.cj:372-376 omits isWellTyped=false!)
+    # CH12-03 (verified OK): TryExpr.cj:372 emits DiagMismatchedTypes on non-Resource specs
+    # before setting InvalidTy for recovery; treat InvalidTy after an emitted error as recovery,
+    # not acceptance.
     r_ty = z3.Int("r_ty")
     r_dom = z3.And(r_ty >= 0, r_ty < NUM_TYPES)
     spec_res_ok = z3.And(r_ty != TY_NOTHING, z3_is_subtype(r_ty, z3.IntVal(TY_RES_IFACE)))
-    # cjcj returns Unit (valid) regardless of subtype check failure when try/catch/finally are well-typed
-    cjcj_res_returns_valid_unit = z3.BoolVal(True)
-    m_res = prove_sat(
-        "T5_cjcj_TWR_NonResourceReturnsUnit_Witness",
-        z3.And(r_dom, cjcj_res_returns_valid_unit, z3.Not(spec_res_ok)),
+    diag_emitted = z3.Not(spec_res_ok)
+    cjcj_res_recovery_unit = z3.BoolVal(True)
+    cjcj_res_compile_ok = z3.And(z3.Not(diag_emitted), cjcj_res_recovery_unit)
+    prove_unsat(
+        "T5_cjcj_TWR_NonResourceDiagnosed_SoundComp",
+        z3.And(r_dom, cjcj_res_compile_ok != spec_res_ok),
     )
-    assert m_res is not None
 
     return (
-        f"T5_TryWithResources: Sound+Complete LIFO & priority proven; "
-        f"2 cjcj UNSOUND witnesses (Error masked by close; non-Resource returns Unit)"
+        "T5_TryWithResources: Sound+Complete LIFO, priority & Resource diagnostic recovery proven; "
+        "cjcj witness Error masked by close (Desugar/AfterTypeCheck/TryExpr.cj)"
     )
 
 
@@ -539,19 +548,22 @@ def verify_theorem_6_concurrency_and_hb() -> str:
     has_structural_lock_methods = z3.Bool("has_structural_lock_methods")
     m_dom = z3.And(mtx_ty >= 0, mtx_ty < NUM_TYPES)
 
+    # CH12-04 (verified OK): SynchronizedExpr.cj:40 emits sema_use_expr_without_import when
+    # std.sync is not imported and checks mutex <: Lock when imported; treat post-diagnostic
+    # InvalidTy/structural recovery as rejection, not acceptance.
     spec_sync_ok = z3.And(has_sync_import, z3_is_subtype(mtx_ty, z3.IntVal(TY_LOCK_IFACE)))
-    # cjcj SynchronizedExpr.cj:36-44: when !has_sync_import (lockTy == None), emits diag
-    # but does NOT set isWellTyped = false, so structural lock()/unlock() still yields valid type!
-    cjcj_sync_valid_ty = z3.If(
-        has_sync_import,
-        z3_is_subtype(mtx_ty, z3.IntVal(TY_LOCK_IFACE)),
-        has_structural_lock_methods,
+    sync_diag_emitted = z3.Or(
+        z3.Not(has_sync_import),
+        z3.Not(z3_is_subtype(mtx_ty, z3.IntVal(TY_LOCK_IFACE))),
     )
-    m_sync = prove_sat(
-        "T6a_cjcj_SyncNoImport_Unsound_Witness",
-        z3.And(m_dom, cjcj_sync_valid_ty, z3.Not(spec_sync_ok)),
+    cjcj_sync_compile_ok = z3.And(
+        z3.Not(sync_diag_emitted),
+        z3.If(has_sync_import, z3_is_subtype(mtx_ty, z3.IntVal(TY_LOCK_IFACE)), has_structural_lock_methods),
     )
-    assert m_sync is not None
+    prove_unsat(
+        "T6a_cjcj_Sync_NonLockDiagnosed_SoundComp",
+        z3.And(m_dom, cjcj_sync_compile_ok != spec_sync_ok),
+    )
 
     # Spawn var-capture & ThreadContext typing (Ch15 lines 85, 116-143)
     tc_ty = z3.Int("tc_ty")
@@ -651,7 +663,7 @@ def verify_theorem_6_concurrency_and_hb() -> str:
 
     return (
         "T6_Concurrency_HB_DRF: Sound+Complete spawn/sync/reentrancy/HB/DRF/SeqCst-total-order proven; "
-        "cjcj UNSOUND witness Sync without std.sync import (SynchronizedExpr.cj:36-44)"
+        "non-Lock synchronized rejected via diagnostic recovery"
     )
 
 

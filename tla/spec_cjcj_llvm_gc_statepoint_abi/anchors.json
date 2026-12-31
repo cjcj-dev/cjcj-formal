@@ -1,0 +1,137 @@
+{
+  "suite": "tla/spec_cjcj_llvm_gc_statepoint_abi",
+  "repo": "cjcj-llvm",
+  "anchors": [
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGCFunctionType.cj",
+      "symbols": [
+        "CTargetABI",
+        "ABIArgInfo",
+        "ArenaCGCFunctionType",
+        "ReturnType",
+        "AddParam",
+        "Classify",
+        "CollectLeaves",
+        "RegisterType",
+        "Homogeneous",
+        "ClassifyWasmAggregate",
+        "FindWasmSingletonScalar",
+        "NarrowScalarExtAttr"
+      ],
+      "patterns": [
+        "AlignedUpTo\\(lowSize, highAlign\\) != 8",
+        "size != 1 && size != 2 && size != 4 && size != 8",
+        "if \\(size > 16\\)"
+      ]
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "symbols": [
+        "AppendStructAlignmentPadding"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/WasmRoots.cj",
+      "symbols": [
+        "EmitWasmRoots",
+        "IsWasmManagedPointer",
+        "CollectWasmStaticSlots"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Types.cj",
+      "symbols": [
+        "IsPrimitiveCType",
+        "IsMetCType"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+      "symbols": [
+        "fillBMInfo",
+        "insertNonArrayTypeGCInfo",
+        "insertArrayTypeGCInfo",
+        "insertBitMapU64",
+        "insertBitMapGV",
+        "getOrInsertBitMap",
+        "isArch32Bit"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+      "symbols": [
+        "processAggregateTypeOffsets",
+        "recordGlobalVariable"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/StackMaps.cpp",
+      "symbols": [
+        "getCJSlotSize",
+        "parseImmOperand",
+        "parseRegOperand",
+        "parseCangjieStatepointOpers",
+        "parseCallsiteRefs",
+        "calculateStackSlots",
+        "getGCPointerMap",
+        "RawDataWidth"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+      "symbols": [
+        "lowerIncomingStatepointValue"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Transforms/Scalar/RewriteStatepointsForGC.cpp",
+      "symbols": [
+        "RewriteStatepointsForGC"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/AArch64InstrInfo.cpp",
+      "symbols": [
+        "getInstSizeInBytes"
+      ],
+      "patterns": []
+    },
+    {
+      "model": "SpecLlvmAbiGc",
+      "repo": "cjcj-llvm",
+      "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+      "symbols": [
+        "CallFrameSize"
+      ],
+      "patterns": []
+    }
+  ]
+}

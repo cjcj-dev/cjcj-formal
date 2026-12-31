@@ -1,0 +1,107 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/net/tcp.cj",
+      "symbols": ["TcpSocket", "readRaw", "writeRaw", "writev", "checkNativeBuffer"],
+      "patterns": ["size < 0 \\|\\| \\(size > 0 && ptr\\.isNull\\(\\)\\)", "checkNativeBuffer\\(first, len1\\)\\s+checkNativeBuffer\\(second, len2\\)", "size == 0\\) \\{ throw IllegalArgumentException"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/net/socket_impl_common.cj",
+      "symbols": ["SocketCommon", "readConnectedRaw", "writeConnectedRaw", "writeConnectedV", "startReading", "startWriting", "leaveRead", "leaveWrite"],
+      "patterns": ["socket\\.readRaw\\(ptr, size, readTimeout_\\)\\s*\\} finally \\{\\s*h\\.leaveRead\\(", "socket\\.writeRaw\\(first, len1, second, len2, writeTimeout_\\)\\s*\\} finally \\{\\s*h\\.leaveWrite\\("]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative.cj",
+      "symbols": ["SocketRuntime", "boundedSocketSize", "sendNonBlock", "recvNonBlock", "recvTimeout", "writevNonBlock", "waitAfterSendErrno"],
+      "patterns": ["if \\(size < limit\\) \\{ size \\} else \\{ limit \\}"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/net/socket_ffi_cjnative_impl.cj",
+      "symbols": ["DopraTcpSocketImpl", "readRaw", "writeRaw", "readImpl", "writeImpl", "writeAll", "writev", "retryDeadline", "acquireArrayRawData", "releaseArrayRawData"],
+      "patterns": ["boundedSocketSize\\(size - offset, Int64\\(Int32.Max\\)\\)", "sendNonBlock\\(sock, ptr \\+ offset, remaining, 0\\)", "recvTimeout\\(handle, ptr, len, nanos\\)", "while \\(off1 < len1 \\|\\| off2 < len2\\)", "n1 = boundedSocketSize\\(len1 - off1, Int64\\(Int32\\.Max\\)\\)", "n2 = boundedSocketSize\\(len2 - off2, Int64\\(Int32\\.Max\\) - n1\\)", "n <= n1\\) \\{\\s*off1 \\+= n\\s*\\} else \\{\\s*off1 \\+= n1\\s*off2 \\+= n - n1\\b", "writevNonBlock\\(sock, first \\+ off1, n1, second \\+ off2, n2, err\\)", "b\\.pointer \\+ off2, n2, err\\)\\s*releaseArrayRawData\\(b\\)\\s*releaseArrayRawData\\(a\\)", "waitAfterSendErrno\\(sock, deadline, errno\\)\\s*\\} else if \\(n == 0\\) \\{\\s*throw SocketException"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/net/native/utils.c",
+      "symbols": ["CJ_SOCKET_WritevNonBlock", "netSockWritevNonBlock", "iovec", "sendmsg", "WSASend"],
+      "patterns": ["iovec iov\\[2\\] = \\{\\{\\(void\\*\\)first, len1\\}, \\{\\(void\\*\\)second, len2\\}\\}", "msg_iovlen = 2"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "symbols": ["BufferedInputStream", "read", "readByte", "fillInBuf", "inBuf", "curPos", "availLen", "unreadLength", "seek", "position", "remainLength"],
+      "patterns": ["size = len - len % inBuf\\.size", "buffer\\.slice\\(count, size\\)", "inBuf\\.copyTo\\(buffer, curPos, count, copyLen\\)", "availLen -= copyLen", "inputStream\\.seek\\(Current\\(offset - unreadLength\\(\\)\\)\\)", "case _ => inputStream\\.seek\\(sp\\)\\s*\\}\\s*curPos = 0\\s*availLen = 0", "inputStream\\.seek\\(Current\\(0\\)\\) - unreadLength\\(\\)", "inputStream\\.seek\\(Begin\\(oldPhysicalPos\\)\\)"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "symbols": ["BufferedOutputStream", "write", "writeByte", "outBuf", "curPos", "flushOutBuf", "flush", "seek", "position"],
+      "patterns": ["len < outBufSize && len <= outBufSize - curPos", "outputStream\\.write\\(outBuf\\.slice\\(0, curPos\\)\\)\\s*\\}\\s*curPos = 0", "flushOutBuf\\(\\)\\s*outputStream\\.flush\\(\\)", "this\\.flush\\(\\)\\s*outputStream\\.seek\\(sp\\)", "this\\.flush\\(\\)\\s*outputStream\\.seek\\(Current\\(0\\)\\)"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "symbols": ["Path", "canonicalize", "canonicalizePath", "normalize", "normalizePart", "processDotDot", "CJ_FS_NormalizePathInto"],
+      "patterns": ["raw\\.copyTo\\(newPath, start, pos, len\\)", "rootLen > 0 && isSlash\\(newPath\\[rootLen - 1\\]\\)", "Array<Byte>\\(PATH_MAX_SIZE, repeat: 0\\)", "availLen <= 0", "realPathArr\\.slice\\(0, availLen\\)"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "symbols": ["PATH_MAX_SIZE", "isSlash", "getRootLen", "processPathHeader"],
+      "patterns": ["const PATH_MAX_SIZE = 4096\\b"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/fs/symboliclink.cj",
+      "symbols": ["SymbolicLink", "readFrom", "isSymbolicLink", "recursive", "CJ_FS_ReadLink"],
+      "patterns": ["if \\(recursive\\) \\{\\s*return Path\\(processPathHeader\\(path\\._rawPath, Path\\.canonicalizePath"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/fs/native/file_system_unix.c",
+      "symbols": ["CJ_FS_ReadLink", "CJ_FS_NormalizePathInto", "realpath", "readlink"],
+      "patterns": ["realpath\\(path, realPath\\)", "return -savedErrno", "calloc\\(MAX_PATH_LEN \\+ 1,", "readlink\\(path, target, MAX_PATH_LEN\\)", "target\\[len\\] = '\\\\0'"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/fs/native/file_system.h",
+      "symbols": ["MAX_PATH_LEN"],
+      "patterns": ["#define MAX_PATH_LEN 4096\\b"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/process/process_utils.cj",
+      "symbols": ["readToByteBuffer", "readLen", "tempArr"],
+      "patterns": ["readLen = inputStream\\.read\\(tempArr\\)", "if \\(readLen <= 0\\) \\{\\s*break"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/process/native/process_ffi_unix.c",
+      "symbols": ["CreatePipeCloexec", "CJ_OS_StartProcess", "InitFiledes", "CloseFiledes", "CloseParentPipes", "HandleFd", "Redirect", "CJ_OS_WaitSubProcessExitNonBlocking", "CJ_OS_CloseFile"],
+      "patterns": ["filedes\\[STDIN\\]\\[WRITE\\]", "filedes\\[STDOUT\\]\\[READ\\]", "filedes\\[STDERR\\]\\[READ\\]", "waitpid\\(pid, &status, WNOHANG\\)", "\\*exitCode = WEXITSTATUS\\(status\\)", "\\*exitCode = WTERMSIG\\(status\\)", "ret == 0 \\|\\| errno == EINTR"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/process/process.cj",
+      "symbols": ["execute", "executeImpl", "executeWithOutputImpl", "run", "launch", "initStdStream", "reapFailedChild", "finishChildSetup", "reapSubProcessAfterTimeout", "matchRedirectFileHandle"],
+      "patterns": ["case ProcessRedirect\\.Pipe => INVALID_HANDLE", "if \\(processRtnData.pid > 0\\)", "ProcessInputStream\\(FileDescriptor\\(processRtnData\\.stdOutHandle\\)\\)"]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/process/sub_process.cj",
+      "symbols": ["SubProcess", "subProcessWait", "subProcessWaitOutput", "subProcessCloseStdStream", "getWaitExitCode", "pollSubProcessExit", "reapSubProcessAfterTimeout", "_waitReaped", "_waitExitCode", "_waitMutex"],
+      "patterns": ["synchronized\\(process\\._waitMutex\\)", "return \\(1, process\\._waitExitCode\\)", "process\\._waitExitCode = exitCode\\s*process\\._waitReaped = true", "synchronized\\(process\\._stdStreamMutex\\)", "stdInPipeOutputStream\\.close\\(", "stdOutPipeInputStream\\.close\\(", "stdErrPipeInputStream\\.close\\("]
+    },
+    {
+      "model": "SpecStdlibNetIoFs.tla",
+      "file": "stdlib/libs/std/process/process_stream.cj",
+      "symbols": ["FileDescriptor", "PipeInputStream", "PipeOutputStream", "NullProcessStream", "closePipeHandle", "close", "CJ_OS_CloseFile"],
+      "patterns": ["closePipeHandle\\(handle\\)\\s*this\\._fileDescriptor\\._fileHandle = INVALID_HANDLE"]
+    }
+  ]
+}

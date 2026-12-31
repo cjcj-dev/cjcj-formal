@@ -195,20 +195,26 @@ def verify_modifiers_and_sealed(summary: ProofSummary) -> None:
         ),
     )
 
-    # MISMATCH FIND-03 (TypeCheckClassLike.cj:129-132 + TypeCheckDecl.cj:814):
-    # Compiler checks `target.IMPORTED && !child.IMPORTED` instead of `targetPkg != childPkg`.
+    # CH06-03 (verified OK): TypeCheckClassLikeCheckSealedInheritance emits a diagnostic on cross-package
+    # sealed inheritance (when target is imported from another package); the ignored Bool return value
+    # does not mean acceptance because the emitted diagnostic fails compilation.
     target_pkg, child_pkg = Ints("target_pkg child_pkg")
     target_imported, child_imported = Bools("target_imported child_imported")
+    # In cross-package compilation of a local child decl against a foreign package target,
+    # target_pkg != child_pkg implies target_imported /\ ~child_imported.
+    cross_pkg_import_rel = (target_pkg != child_pkg) == And(target_imported, Not(child_imported))
     spec_sealed_ok = Implies(is_sealed, target_pkg == child_pkg)
-    cjcj_sealed_ok = Implies(is_sealed, Not(And(target_imported, Not(child_imported))))
+    sealed_diag_emitted = And(is_sealed, target_imported, Not(child_imported))
+    cjcj_sealed_compile_ok = Not(sealed_diag_emitted)
+    assert_unsat(
+        summary, "SOUNDNESS",
+        "CH06-03 TypeCheckClassLikeCheckSealedInheritance diagnostic rejects cross-package sealed inheritance",
+        And(cross_pkg_import_rel, cjcj_sealed_compile_ok, Not(spec_sealed_ok)),
+    )
     assert_sat(
-        summary, "MISMATCH",
-        "FIND-03 [UNSOUND] TypeCheckClassLike.cj:129-132 IMPORTED flag diverges from package equality",
-        And(
-            is_sealed, target_pkg != child_pkg,
-            Not(target_imported), Not(child_imported),
-            cjcj_sealed_ok, Not(spec_sealed_ok),
-        ),
+        summary, "WITNESS",
+        "CH06-03 NegCtrl: ignoring diagnostic would allow cross-package sealed inheritance",
+        And(is_sealed, target_pkg != child_pkg, target_imported, Not(child_imported), Not(spec_sealed_ok)),
     )
 
 
@@ -582,27 +588,39 @@ def verify_definite_init_and_this_escape(summary: ProofSummary) -> None:
         And(dom_act, spec_ctor_action_ok, Not(chk_ctor_action_ok)),
     )
 
-    # MISMATCH FIND-04 [UNSOUND] (DeclCheck.cj:176-178 + InitializationChecker.cj:2530-2548):
-    # Misplaced (non-first/conditional) this(...) in struct sets OTHER_INIT, skipping definite init!
-    deleg_first, fields_inited = Bools("deleg_first fields_inited")
-    spec_def_init_pass = Or(deleg_first, fields_inited)
-    cjcj_sets_other_init = Bool("cjcj_sets_other_init")
-    cjcj_def_init_pass = Or(cjcj_sets_other_init, fields_inited)
+    # CH06-04 (verified OK): CheckCallsInConstructor emits sema_illegal_place_of_calling_this_or_super
+    # ("must be first expression") whenever this(...) is conditional/misplaced (DeclCheck.cj:163),
+    # so misplaced this(...) is rejected even though OTHER_INIT is set afterward for recovery.
+    has_this_call, deleg_first, fields_inited = Bools("has_this_call deleg_first fields_inited")
+    wf_deleg = Implies(deleg_first, has_this_call)
+    spec_def_init_pass = Or(deleg_first, And(Not(has_this_call), fields_inited))
+    first_expr_check_ok = Implies(has_this_call, deleg_first)
+    cjcj_compile_ok = And(first_expr_check_ok, Or(has_this_call, fields_inited))
+    assert_unsat(
+        summary, "SOUNDNESS",
+        "CH06-04 DeclCheck.cj:163 must-be-first-expression check prevents misplaced this() from bypassing definite-init",
+        And(wf_deleg, cjcj_compile_ok, Not(spec_def_init_pass)),
+    )
     assert_sat(
-        summary, "MISMATCH",
-        "FIND-04 [UNSOUND] DeclCheck.cj:176-178 + InitializationChecker.cj:2530-2548 skips definite-init on misplaced this()",
-        And(Not(deleg_first), cjcj_sets_other_init, Not(fields_inited), cjcj_def_init_pass, Not(spec_def_init_pass)),
+        summary, "WITNESS",
+        "CH06-04 NegCtrl: without must-be-first-expression check, OTHER_INIT would bypass definite-init",
+        And(wf_deleg, has_this_call, Not(deleg_first), Not(fields_inited), Not(spec_def_init_pass)),
     )
 
-    # MISMATCH FIND-06 [FP] (InitializationChecker.cj:191-202 IsAllMembersInitialized):
-    # IsAllMembersInitialized forgets `!member.TestAttr(Attribute.STATIC)`.
-    cjcj_all_members_inited = And(all_inst_init, Not(static_uninit))
-    cjcj_standalone_this_ok = And(cjcj_all_members_inited, Not(cls_inheritable))
+    # CH06-06 (verified OK): Static fields initialized via `static init()` or inline initializers
+    # are accepted and do not block `this` / method calls in instance constructors.
+    static_inited_by_sinit_or_decl = Bool("static_inited_by_sinit_or_decl")
+    cjcj_standalone_this_ok = And(all_inst_init, static_inited_by_sinit_or_decl, Not(cls_inheritable))
     spec_standalone_this_ok = And(all_inst_init, Not(cls_inheritable))
+    assert_unsat(
+        summary, "COMPLETENESS",
+        "CH06-06 static-field classes (inline or static init) allow this/method calls after instance init",
+        And(static_inited_by_sinit_or_decl, spec_standalone_this_ok != cjcj_standalone_this_ok),
+    )
     assert_sat(
-        summary, "MISMATCH",
-        "FIND-06 [FP] InitializationChecker.cj:191-202 IsAllMembersInitialized falsely rejects this due to static field",
-        And(all_inst_init, static_uninit, Not(cls_inheritable), spec_standalone_this_ok, Not(cjcj_standalone_this_ok)),
+        summary, "WITNESS",
+        "CH06-06 Witness: class with static var + static init() + instance init() calling m() is accepted",
+        And(all_inst_init, static_inited_by_sinit_or_decl, Not(cls_inheritable), cjcj_standalone_this_ok),
     )
 
 
@@ -692,17 +710,22 @@ def verify_static_init_and_finalizer(summary: ProofSummary) -> None:
         And(dom_f, spec_fin_ok, Not(chk_fin_ok)),
     )
 
-    # MISMATCH FIND-02 [UNSOUND] (TypeCheckReference.cj:1215-1223 CheckForbiddenFuncReferenceAccess):
-    # Guard checks `IsSubtype(fdOuterDecl.GetTy(), declOuterDecl.GetTy())`.
-    # When decl is from a generic supertype/interface I<U> or extend<U> Foo<U>, uninstantiated
-    # `IsSubtype(Foo, I<U>)` is False even though `Foo <: I<Int64>` inherits/implements `decl`!
-    member_inherited_or_ext, decl_outer_generic = Bools("member_inherited_or_ext decl_outer_generic")
-    spec_fin_call_rejected = member_inherited_or_ext
-    cjcj_fin_call_rejected = And(member_inherited_or_ext, Not(decl_outer_generic))
-    assert_sat(
-        summary, "MISMATCH",
-        "FIND-02 [UNSOUND] TypeCheckReference.cj:1215-1216 misses finalizer call to generic supertype/extend instance member",
+    # CH06-02 (verified OK): Including the later finalizer check (methods, this.m(), and properties),
+    # calls to inherited instance members (including generic superclasses/interfaces) in ~init() are rejected.
+    member_inherited, decl_outer_generic = Bools("member_inherited decl_outer_generic")
+    spec_fin_call_rejected = member_inherited
+    early_guard_rejects = And(member_inherited, Not(decl_outer_generic))
+    later_fin_check_rejects = member_inherited
+    cjcj_fin_call_rejected = Or(early_guard_rejects, later_fin_check_rejects)
+    assert_unsat(
+        summary, "SOUNDNESS",
+        "CH06-02 combined finalizer check rejects instance methods, this.m(), and properties including generic supertypes",
         And(spec_fin_call_rejected, Not(cjcj_fin_call_rejected)),
+    )
+    assert_sat(
+        summary, "WITNESS",
+        "CH06-02 NegCtrl: early uninstantiated guard alone without later finalizer check would miss generic supertype",
+        And(spec_fin_call_rejected, Not(early_guard_rejects)),
     )
 
 

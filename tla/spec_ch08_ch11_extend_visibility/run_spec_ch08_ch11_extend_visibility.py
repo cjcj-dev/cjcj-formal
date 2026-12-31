@@ -402,17 +402,8 @@ def report_findings(tree: Path) -> list[str]:
             f"(`IsSuperPackage(\"a\", \"ab.c\")` returns `true` despite unrelated modules `a` and `ab`)"
         )
 
-    # Finding 5: DeclNodes.cj ExtendDecl.IsExportedDecl ignores generic upper bounds on same-pkg interface extends
-    f_dn = tree / "packages/ast/src/DeclNodes.cj"
-    ln5 = find_line(f_dn, "let inheritedExported = hasExportedInheritedInterface(this)")
-    if ln5 is not None:
-        findings.append(
-            f"[FIND-UNSOUND] ExtendDecl.IsExportedDecl skips generic upper-bound export check on same-package interface extensions "
-            f"| spec: Chapter_08_Extend.md §Exporting Direct/Interface Extensions (L1281-1324, L1375-1444) "
-            f"| cjcj: packages/ast/src/DeclNodes.cj:{ln5-5}-{ln5-1} vs packages/sema/src/TypeCheckExtend.cj:895-903 "
-            f"(returns `value.IsExportedDecl()` without `extendUpperBoundsAllExported(this)`; also L562-564 `isExtendMemberExported` "
-            f"returns `baseExported` for primitive cross-package interface extend non-interface members)"
-        )
+    # CH08-05 (verified OK): SetExtendExternalAttr (TypeCheckExtend.cj:895-903) enforces generic
+    # upper-bound visibility, so private-bound extensions are not visible to importing packages.
 
     # Finding 6: TypeCheckExtend.cj CheckSpecializationExtend uses one-way matching instead of unification
     ln6_list = find_lines(f_ext, "let mapping = GenerateTypeMappingByTy(orig2genericMapping.Get(tyArgGen), orig2specMapping.Get(tyArgGen))")

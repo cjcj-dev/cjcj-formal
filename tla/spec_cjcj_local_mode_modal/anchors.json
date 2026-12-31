@@ -1,0 +1,177 @@
+{
+  "suite": "spec_cjcj_local_mode_modal",
+  "anchors": [
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTModalInfo.cj",
+      "symbols": [
+        "ASTMode",
+        "IsSubMode",
+        "ASTModalInfo",
+        "PropertyMode",
+        "GetReceiverMode",
+        "HasLocalModifier",
+        "LocalParameterMode",
+        "SameModalInputs",
+        "HasModalInputs"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/ModalValue.cj",
+      "symbols": [
+        "JoinResultModes",
+        "JoinKnownResultModes",
+        "BindingResultMode",
+        "BindPatternMode",
+        "ResultBranches"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LocalModeAnalysis.cj",
+      "symbols": [
+        "LocalModeAnalysis",
+        "NeedsCopyReturnExclave",
+        "CaptureCopyReturn",
+        "ExclaveOwner",
+        "AllowsExclave",
+        "CheckExclave",
+        "CheckJump",
+        "BindSlots",
+        "RegionOrigins",
+        "BindProjection",
+        "CheckReturn",
+        "CheckStore",
+        "CaptureReceiver",
+        "ResolveRef",
+        "ResolveCall",
+        "CheckFinalizerMode",
+        "ResolveValue"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "symbols": [
+        "CallSiteMode",
+        "CallSiteModeQuery",
+        "ReceiverModePermits",
+        "PermitsModalCall",
+        "MoreSpecificModes",
+        "HasWorseParameterMode",
+        "HasWorseReceiverMode",
+        "FilterConstructorReceiverModes",
+        "FilterReceiverModes",
+        "HasAnyLocalInput",
+        "CompareRawArrayIntrinsicModes",
+        "ResolveOverload"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckReference.cj",
+      "symbols": [
+        "BoundMethodEnclosingMode",
+        "FilterBoundMethodReceivers",
+        "KnownReceiverMode",
+        "FilterPropertyReceivers",
+        "CheckPropertyReceivers"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "IsFuncSubtype",
+        "IsFuncParametersSubtype",
+        "IsFuncDeclSubType",
+        "IsFuncTySubType",
+        "IsCopyInterface",
+        "IsModalCopyType"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "symbols": [
+        "ChkLamParamTys",
+        "ChkLamExpr"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "CheckPropImplRelation",
+        "CheckInheritedPropOverload",
+        "CheckPropertyInheritance"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/CHIRModalInfo.cj",
+      "symbols": [
+        "CHIRMode",
+        "ModalInfo",
+        "ASTModal2CHIRModal",
+        "HashModal"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaCanonPasses.cj",
+      "symbols": [
+        "ArenaLocalMode",
+        "ArenaCastMayBoxInLocalRegion",
+        "ArenaSetMemRegion",
+        "ArenaRegionMarker",
+        "ReturnOnlyInExclave",
+        "BoxesLocalArgument",
+        "CallNeedsRegion",
+        "SetBoundaries",
+        "Flatten"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRulesCleanup.cj",
+      "symbols": [
+        "AppendExit",
+        "InRegion"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "symbols": [
+        "EscapeLocalMode",
+        "RetainInCallerRegion",
+        "ReturnValue"
+      ]
+    },
+    {
+      "model": "SpecLocalMode.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaVerifier.cj",
+      "symbols": [
+        "VerifyShape",
+        "START_REGION",
+        "END_REGION",
+        "EXCLAVE"
+      ]
+    }
+  ]
+}

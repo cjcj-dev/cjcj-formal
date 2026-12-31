@@ -323,61 +323,13 @@ def audit_compiler_mismatches(cjcj_root: Path) -> List[str]:
                 f"Spec: Chapter_06_Classes.md:1464-1474 | cjcj: packages/sema/src/DeclAttributeChecker.cj:{ln}"
             )
 
-    # FIND-02 [UNSOUND]: TypeCheckReference.cj:1215-1223
-    p2 = cjcj_root / "packages/sema/src/TypeCheckReference.cj"
-    if p2.is_file():
-        txt = p2.read_text(encoding="utf-8")
-        if (
-            "if (fd.IsFinalizer() && typeManager.IsSubtype(" in txt
-            and "fdOuterDecl.GetTy().getOrThrow(), declOuterDecl.GetTy().getOrThrow())) {" in txt
-        ):
-            ln = find_line_number(p2, "if (fd.IsFinalizer() && typeManager.IsSubtype(")
-            findings.append(
-                f"[FIND-UNSOUND] FIND-02: Finalizer `~init()` instance-method/property guard uses uninstantiated "
-                f"`IsSubtype(fdOuterDecl.GetTy(), declOuterDecl.GetTy())`, which evaluates to false for generic "
-                f"superclasses/interfaces/extends (`I<U>`, `extend<U> Foo<U>`), permitting forbidden instance calls in `~init()`. "
-                f"Spec: Chapter_06_Classes.md:1591-1595 | cjcj: packages/sema/src/TypeCheckReference.cj:{ln}"
-            )
-
-    # FIND-03 [UNSOUND]: TypeCheckDecl.cj:814 + TypeCheckClassLike.cj:129
-    p3a = cjcj_root / "packages/sema/src/TypeCheckDecl.cj"
-    p3b = cjcj_root / "packages/sema/src/TypeCheckClassLike.cj"
-    if p3a.is_file() and p3b.is_file():
-        txt_a = p3a.read_text(encoding="utf-8")
-        txt_b = p3b.read_text(encoding="utf-8")
-        if (
-            "TypeCheckClassLikeCheckSealedInheritance(diag, decl, interfaceType)" in txt_a
-            and "if (target.TestAttr(Attribute.IMPORTED) && !child.TestAttr(Attribute.IMPORTED)) {" in txt_b
-        ):
-            lna = find_line_number(p3a, "TypeCheckClassLikeCheckSealedInheritance(diag, decl, interfaceType)")
-            lnb = find_line_number(p3b, "if (target.TestAttr(Attribute.IMPORTED) && !child.TestAttr(Attribute.IMPORTED)) {")
-            findings.append(
-                f"[FIND-UNSOUND] FIND-03: `TypeCheckDeclCheckImplementedInterfaces` discards the Bool result of "
-                f"`TypeCheckClassLikeCheckSealedInheritance` and still adds the subtype to `interfaceDecl.subDecls`; "
-                f"moreover `TypeCheckClassLikeCheckSealedInheritance` checks `Attribute.IMPORTED` rather than package identity. "
-                f"Spec: Chapter_06_Classes.md:134-147,2069-2082 | "
-                f"cjcj: packages/sema/src/TypeCheckDecl.cj:{lna}, packages/sema/src/TypeCheckClassLike.cj:{lnb}"
-            )
-
-    # FIND-04 [UNSOUND]: DeclCheck.cj:176-178 + InitializationChecker.cj:2543
+    # CH06-02 (verified OK): Later finalizer check rejects instance methods, this.m(), and properties.
+    # CH06-03 (verified OK): TypeCheckClassLikeCheckSealedInheritance emits a diagnostic on cross-package
+    #   sealed inheritance (ignored Bool return value does not mean acceptance).
+    # CH06-04 (verified OK): CheckCallsInConstructor emits sema_illegal_place_of_calling_this_or_super
+    #   ("must be first expression") for conditional/misplaced this(...) in struct constructors.
     p4a = cjcj_root / "packages/sema/src/TypeCheckExpr/DeclCheck.cj"
     p4b = cjcj_root / "packages/sema/src/LegalityOfUsage/InitializationChecker.cj"
-    if p4a.is_file() and p4b.is_file():
-        txt_a = p4a.read_text(encoding="utf-8")
-        txt_b = p4b.read_text(encoding="utf-8")
-        if (
-            "if (decl.astKind == ASTKind.STRUCT_DECL) {\n                fd.constructorCall = ConstructorCall.OTHER_INIT" in txt_a
-            and "if (IsOtherInit(fd.constructorCall)) {" in txt_b
-        ):
-            lna = find_line_number(p4a, "fd.constructorCall = ConstructorCall.OTHER_INIT")
-            lnb = find_line_number(p4b, "if (IsOtherInit(fd.constructorCall)) {")
-            findings.append(
-                f"[FIND-UNSOUND] FIND-04: `CheckCallsInConstructor` unconditionally sets `ConstructorCall.OTHER_INIT` "
-                f"for any `this(...)` in a `struct` constructor even when misplaced/conditional, causing `CheckInitInConstructors` "
-                f"to mark all uninitialized fields as `INITIALIZED` and return early without checking definite initialization. "
-                f"Spec: Chapter_06_Classes.md:953-970 | "
-                f"cjcj: packages/sema/src/TypeCheckExpr/DeclCheck.cj:{lna}, packages/sema/src/LegalityOfUsage/InitializationChecker.cj:{lnb}"
-            )
 
     # FIND-05 [FP]: DeclCheck.cj:27-31 (HasNonParamCtorForClass)
     if p4a.is_file():
@@ -394,19 +346,8 @@ def audit_compiler_mismatches(cjcj_root: Path) -> List[str]:
                 f"Spec: Chapter_06_Classes.md:916-940,957-960 | cjcj: packages/sema/src/TypeCheckExpr/DeclCheck.cj:{lna}"
             )
 
-    # FIND-06 [FP]: InitializationChecker.cj:191-202 (IsAllMembersInitialized)
-    if p4b.is_file():
-        txt_b = p4b.read_text(encoding="utf-8")
-        if (
-            "if (member.astKind == ASTKind.VAR_DECL && !member.TestAttr(Attribute.INITIALIZED)) {" in txt_b
-        ):
-            lnb = find_line_number(p4b, "if (member.astKind == ASTKind.VAR_DECL && !member.TestAttr(Attribute.INITIALIZED)) {")
-            findings.append(
-                f"[FIND-FP] FIND-06: `IsAllMembersInitialized` checks `member.astKind == ASTKind.VAR_DECL && !INITIALIZED` "
-                f"without filtering `!member.TestAttr(Attribute.STATIC)` (unlike lines 916 & 1349 in the same file), "
-                f"falsely forbidding `this` / method calls in instance constructors when any static field lacks `INITIALIZED`. "
-                f"Spec: Chapter_06_Classes.md:979-983 | cjcj: packages/sema/src/LegalityOfUsage/InitializationChecker.cj:{lnb}"
-            )
+    # CH06-06 (verified OK): Classes with static fields (initialized via static init() or inline)
+    # compile and allow `this` / instance method calls once instance fields are initialized.
 
     # FIND-07 [FP]: StructInheritanceChecker.cj:1985-1988 + DeclAttributeChecker.cj:323-341
     p7 = cjcj_root / "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj"

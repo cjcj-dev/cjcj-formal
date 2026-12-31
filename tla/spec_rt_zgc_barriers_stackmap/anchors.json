@@ -1,0 +1,221 @@
+{
+  "suite": "tla/spec_rt_zgc_barriers_stackmap",
+  "repo": "cjcj-runtime",
+  "anchors": [
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/object_header.cj",
+      "symbols": [
+        "StateWord",
+        "ObjectState",
+        "OBJECT_STATE_NORMAL",
+        "OBJECT_STATE_INVISIBLE_BIT",
+        "STATE_WORD_ADDR48_MASK",
+        "STATE_WORD_STATE_SHIFT",
+        "STATE_WORD_OBJECT_STATE_BYTE_OFFSET",
+        "encodeWithState",
+        "typeInfoAddr",
+        "stateBits",
+        "initObjectHeaderRelease",
+        "setObjectInvisibleRelease",
+        "stateWordBitsTypeInfoAddr"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "symbols": [
+        "ZPointer",
+        "ZAddress",
+        "ZAddressUnsafe",
+        "ZOffset",
+        "ZColorState",
+        "ThreadGCDataMasks",
+        "Z_POINTER_FIXED_ADDRESS_SHIFT",
+        "Z_POINTER_RESERVED_MASK",
+        "Z_POINTER_REMEMBERED_MASK",
+        "Z_POINTER_MARKED_MASK",
+        "Z_POINTER_REMAPPED_MASK",
+        "Z_POINTER_LOAD_METADATA_MASK",
+        "Z_POINTER_MARK_METADATA_MASK",
+        "Z_POINTER_STORE_METADATA_MASK",
+        "setGoodMasks",
+        "remapBits",
+        "flipYoungMarkStart",
+        "flipYoungRelocateStart",
+        "flipOldMarkStart",
+        "flipOldRelocateStart",
+        "colorNull",
+        "loadGood",
+        "markGood",
+        "storeGood",
+        "g_cjLoadGoodMask",
+        "g_cjLoadBadMask",
+        "g_cjMarkBadMask",
+        "g_cjStoreGoodMask",
+        "g_cjStoreBadMask",
+        "zGlobalsPublishMasks"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "symbols": [
+        "zBarrierIsLoadGoodOrNullFastPath",
+        "zBarrierIsMarkGoodFastPath",
+        "zBarrierIsStoreGoodFastPath",
+        "zBarrierLiveIsLoadGoodOrNull",
+        "zBarrierRemapGeneration",
+        "zBarrierSelfHealLoadGood",
+        "zBarrierSelfHealStoreGood",
+        "zBarrierMakeLoadGoodNoRelocate",
+        "zBarrierLoadOnOopField"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "symbols": [
+        "ZForwardingEntry",
+        "ZForwarding",
+        "ZForwardingTable",
+        "Z_FWD_POPULATED_BITS",
+        "Z_FWD_TO_OFFSET_BITS",
+        "Z_FWD_FROM_INDEX_BITS",
+        "Z_FWD_TO_OFFSET_SHIFT",
+        "Z_FWD_FROM_INDEX_SHIFT",
+        "zHashUInt32",
+        "zForwardingNEntries",
+        "zForwardingLiveFind",
+        "zForwardingLiveInsert",
+        "findIndex",
+        "insertIndex",
+        "zForwardingMarkDoneAtomic",
+        "Z_FWD_DONE_OFFSET",
+        "Z_FWD_REF_COUNT_OFFSET"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "symbols": [
+        "zMakeLoadGood",
+        "zForwardingOf",
+        "zForwardObject",
+        "zLoadBarrier",
+        "zResolveLoad",
+        "zLoadBarrierSlow",
+        "zRelocateObject",
+        "zRelocatePage",
+        "zCompactInPlace",
+        "zFwdRetainPage",
+        "zFwdReleasePage",
+        "zFwdClaimPage",
+        "zFwdWaitDone",
+        "zPruneForwardings",
+        "zDetachForwardings",
+        "zReleaseForwardings"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+      "symbols": [
+        "zMccLoadBarrierOnOopFieldPreloaded",
+        "zMccLoadBarrierOnWeakOopFieldPreloaded",
+        "zMccReadRefField",
+        "zMccReadRefFieldSlow",
+        "zMccReadWeakRef",
+        "zMccStoreBarrierOnHeapField"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/stackmap.cj",
+      "symbols": [
+        "CompactFuncMapEntryV3",
+        "MFuncDescELF",
+        "ResolvedFuncRange",
+        "findFuncRangeByPC",
+        "BitsCursor",
+        "decodeVarInt",
+        "FramePrologueView",
+        "StackMapTableView",
+        "findRow",
+        "countX86RegRootSlots",
+        "BorrowedSlotRow",
+        "StackSlotStream",
+        "nextSlotAddr",
+        "SlotTableView",
+        "decodeFrameEntryInPlace"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_roots_live.cj",
+      "symbols": [
+        "zClaimStack",
+        "zStartStackEpoch",
+        "zProcessCarrier",
+        "zProcessSavedStack",
+        "zProcessTask",
+        "zSweepStacks",
+        "zStackWorker",
+        "zConstructTask",
+        "zRootsLiveWatermarkColor",
+        "zRootsLiveWatermarkSave"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+      "symbols": [
+        "zMutatorPublishMasks",
+        "zSwitchStack",
+        "zPinRoot",
+        "zPinExactRoot",
+        "zVisitExactSlots",
+        "zVisitPrologueSaves",
+        "zRepinExactSlots",
+        "zScanStack",
+        "zRepinStack"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_heap.cj",
+      "symbols": [
+        "ZH_COLOR",
+        "ZH_LOAD_BAD",
+        "ZH_STORE_BAD",
+        "ZH_STORE_GOOD",
+        "ZH_COLOR_NULL",
+        "ZH_STACK_WATERMARK_EPOCH",
+        "zColor",
+        "zSetColor"
+      ]
+    },
+    {
+      "model": "SpecRtZgcBarriers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "CJT_OFF_ROOT_LOCK",
+        "cjthreadInitFields",
+        "schedTrampMexit",
+        "schedLiveCJThreadVisitRoots",
+        "schedLiveScheduleAllCJThreadVisit"
+      ]
+    }
+  ]
+}

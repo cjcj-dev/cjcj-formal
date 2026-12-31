@@ -1,10 +1,10 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **138 个验证套件**（共 **142 个执行步骤**：101 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **147 个验证套件**（共 **151 个执行步骤**：110 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
 
-## 1. TLA+ 并发、状态机与语言规范套件（101 组 / `tla/` 下 132 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（110 组 / `tla/` 下 141 规约）
 
-### `cjcj-runtime`（24 组 / 40 规约）
+### `cjcj-runtime`（26 组 / 42 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
@@ -31,8 +31,10 @@
 | `tla/rt_abi_sys` | `AsmTransitionAbi`、`DarwinKqueueClose`（2 规约） |
 | `tla/rt_obj_diag_sys_deep` | `RtObjDiagSys`（对象头/StateWord、诊断采样与系统底层原语深度校验 + Z3） |
 | `tla/rt_api_mem_asm_deep` | `RtApiMemAsm`（运行时公开 API、页分配/链表与 5 架构汇编帧对齐/上下文切换 + Z3） |
+| `tla/spec_rt_schmon_width_iouring` | `SpecRtSchmonIoUring`（Wave 20 规范双向：`schmon` 空闲解臂、自适应 cgroup/PSI 宽度控制、128B 填充与 `io_uring` 排空/代际安全 + 活性与 Z3） |
+| `tla/spec_rt_zgc_barriers_stackmap` | `SpecRtZgcBarriers`（Wave 21 规范双向：ZGC 染色指针屏障、StateWord 位域、并发挂起栈扫描/StackMap 根与无锁转发 CAS + Z3） |
 
-### `cjcj` 编译器（19 组 / 20 规约）
+### `cjcj` 编译器（21 组 / 22 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/compiler_pipeline` | `IncrementalCacheSoundness`、`ParallelDriverPipeline`（2 规约） |
@@ -53,6 +55,8 @@
 | `tla/compiler_codegen_aarch64_win64` | `CodegenAarch64Win64`（AArch64/Win64 调用约定、结构体聚合传递与栈帧生成状态机 + Z3） |
 | `tla/compiler_runtime_vtable_apply` | 编译器/运行时 vtable 接口分发与 5 架构 `rt_apply` 汇编桩 ABI Z3 证明 |
 | `tla/compiler_mangle_when_ast` | `MangleWhenModel`（符号修饰/反修饰、`@When` 15 目标配置、AST 克隆与位置比较 + Z3） |
+| `tla/spec_cjcj_local_mode_modal` | `SpecLocalMode`（Wave 21 规范双向：Local Mode `@~local`/`@local!`/`@local?`/`exclave`/`demode` 存储、闭包捕获、重载与 CHIR 区域平衡 + Z3） |
+| `tla/spec_cjcj_chir_cjo_roundtrip` | `SpecChirCjoRoundtrip`（Wave 21 规范双向：CHIR CR01 线格式与 `.cjo` FlatBuffers 往返、增量缓存提交/失效原子性 + Z3） |
 
 ### `cjcj` 语言规范双向验证（Wave 19，覆盖 `cangjie_spec` 全 18 章，10 组 / 10 规约）
 | 套件目录 | 规约 / 覆盖章节与双向验证重点（Soundness + Completeness） |
@@ -68,13 +72,14 @@
 | `tla/spec_ch14_metaprogramming` | `SpecMetaprogramming`（Ch14 宏展开、Token 引用/插值、属性宏与上下文消息协议） |
 | `tla/spec_ch16_ch17_const_eval_anno` | `SpecConstAnno`（Ch16 编译期常量求值与 Ch17 注解目标、参数及校验规则） |
 
-### `cjcj-llvm` 后端 Pass（2 组 / 2 规约）
+### `cjcj-llvm` 后端 Pass（3 组 / 3 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/llvm_zgc_statepoint_deep` | `LlvmZgcStatepoint`（ZGC 屏障消除、BDV 格、StackMap 槽位对齐与 Spill/Reload 不变量 + Z3） |
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
+| `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
-### `cangjie-runtime` 标准库（20 组 / 28 规约）
+### `cangjie-runtime` 标准库（21 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
@@ -97,8 +102,9 @@
 | `tla/stdlib_format_math_sb` | `StringBuilderFormat`（`StringBuilder` 扩容、`format` 宽度精度与 `math` 常量表 + Z3） |
 | `tla/stdlib_reflect_random_unittest` | `RandomRangeSampling`（反射、随机采样与单元测试钩子，1 规约） |
 | `tla/stdlib_convert_reflect_rt` | `ConvertReflectRt`（数值字符串转换、反射元数据与运行时桥接深度验证 + Z3） |
+| `tla/spec_stdlib_net_io_fs_process` | `SpecStdlibNetIoFs`（Wave 21 规范双向：`std.net`/`io`/`fs`/`process` 缓冲流游标、符号链接环路与子进程管道回收 + Z3） |
 
-### `cangjie-stdx`（19 组 / 25 规约）
+### `cangjie-stdx`（21 组 / 27 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/wasm_tls` | `TlsSessionWatchdog` 等 2 规约 |
@@ -120,8 +126,10 @@
 | `tla/stdx_syntax_effect_serial` | `StdxEffectSerial`（效应处理器、序列化 `Option`/`DataModel`、驻留池与 Fuzz 数据提供器 + Z3） |
 | `tla/stdx_syntax_aspect_dynload` | `StdxSyntaxAspectDynload`（语法树遍历、切面拦截与动态库加载生命周期 + Z3） |
 | `tla/stdx_fuzz_contract_loader` | `FuzzDataProviderState`（Fuzz 输入消费、契约与动态加载，1 规约） |
+| `tla/spec_stdx_http_timer_json_swar` | `SpecStdxHttpTimerJson`（Wave 20 规范双向：HTTP/1.1 字节头解析、RFC 9110 日期、三级时间轮与 JSON SWAR 扫描器编译级 C 差分 + Z3） |
+| `tla/spec_stdx_url_tar_zlib_ser` | `SpecStdxFormats`（Wave 21 规范双向：URL 路径归一化、Tar/Zlib 流边界与序列化 `Option`/`DataModel` 往返 + Z3） |
 
-### `cjcj-tools`（8 组 / 8 规约）
+### `cjcj-tools`（9 组 / 9 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/cjpm_resolver` | `CjpmBuildGraph`（CJPM 依赖解析、环检测、锁文件与增量构建图） |
@@ -132,6 +140,7 @@
 | `tla/tools_prof_trace_compat` | `TraceRecoverModel`（性能剖析追踪恢复与兼容性判定） |
 | `tla/tools_fmt_lint_cov_prof` | `ToolsPipelineModel`（`cjfmt`/`cjlint`/`cjcov`/`cjprof` 端到端管线与边界统计 + Z3） |
 | `tla/tools_trace_head_compat` | `ToolsTraceHeadCompat`（追踪文件头解析、版本兼容性与多工具边界校验 + Z3） |
+| `tla/spec_tools_lsp_cjpm_incremental` | `SpecToolsLspCjpm`（Wave 21 规范双向：LSP 通知锁/代际取消、`cjpm` 并行构建缓存指纹与 `cjpm map` 工作区环检测 + Z3） |
 
 ---
 
@@ -189,5 +198,5 @@
 ## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 137 份 `anchors.json`，验证 1,774 条文件锚点与 11,471 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 146 份 `anchors.json`，验证 1,922 条文件锚点与 12,395 个符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。
