@@ -1,0 +1,72 @@
+{
+  "suite": "tla/spec_ch01_bnf_lexical_grammar",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "Scan", "ScanBase", "LookupKeyword", "ScanIdentifierOrKeyword", "ScanIdentifierContinue",
+        "ScanUnicodeIdentifierStart", "NormalizeIdentifierNFC", "isCJXIDStart", "isXIDContinue",
+        "ScanBackquotedIdentifier", "ScanBackquotedIdentifierPart", "ScanSymbol",
+        "ScanNumber", "ScanNumberIntegerPart", "IsIllegalStartDecimalPart", "ProcessDigits",
+        "ScanNumberDecimalPart", "ProcessNumberExponentPart", "ScanNumberExponentPart",
+        "ProcessIntegerSuffix", "ProcessFloatSuffix", "ProcessNumberFloatSuffix",
+        "ScanCharOrString", "ScanChar", "ScanByteUInt8", "ProcessEscape", "ProcessUnicodeEscape",
+        "ScanStringOrJString", "ScanMultiLineString", "ScanMultiLineRawString",
+        "ScanInterpolationStringLiteralHoleBalancedText", "ProcessStringInterpolation",
+        "ProcessInterpolationStringLiteralLineBreak", "ScanMultiLineComment", "ScanComment",
+        "ScanSymbolQuest", "IsCurrentCharLineTerminator"
+      ]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Tokens.cj",
+      "symbols": ["TokenKindIndex", "TOKEN_TO_OPERATOR_PRECEDENCE", "TokenPrecedence", "GetContextualKeyword", "IsContextualKeyword"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": ["ParseExpr", "ParseUnaryExpr", "ParseBaseExpr", "ParseIncOrDec", "Precedence", "SeeingExprOperator", "CheckLeftExpression", "ParseExprWithRightExprOrType", "RegisterRightExpr", "IsAssignment", "IsLeftValueExpression"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseAtom.cj",
+      "symbols": ["ParseAtom", "ParseLitConst", "ProcessStringInterpolation", "ParseInterpolationExpr"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserUtils.cj",
+      "symbols": ["SeeingContextualKeyword", "CombinedKind", "ParseIdentifierFromToken", "IsPackageIdentifierOrContextualKeyword"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserDiag.cj",
+      "symbols": ["IsNoneAssociative", "DiagNoneAssociativeOp"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParsePattern.cj",
+      "symbols": ["ParsePattern", "ParseConstPattern"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseImports.cj",
+      "symbols": ["ParseImportSingle", "ExpectPackageIdentifierWithPos"]
+    },
+    {
+      "model": "SpecLexBnf.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": ["ParseTopLevel"]
+    }
+  ]
+}

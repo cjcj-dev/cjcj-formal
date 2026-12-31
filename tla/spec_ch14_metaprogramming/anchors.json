@@ -1,0 +1,191 @@
+{
+  "suite": "tla/spec_ch14_metaprogramming",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseQuote.cj",
+      "symbols": [
+        "GenerateTokenPart",
+        "ParseQuoteEscapeToken",
+        "ParseQuoteDollarInterpolation",
+        "ParseQuoteDollarInterpolationWithParen",
+        "ParseQuoteTokens",
+        "ParseQuoteExpr"
+      ],
+      "patterns": [
+        "Seeing\\(\\[TokenKind\\.DOLLAR, TokenKind\\.LPAREN\\]\\)",
+        "if \\(!Seeing\\(TokenKind\\.RPAREN\\)\\)",
+        "parse_expect_escape_dollar_token"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "PeekView",
+        "Next"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "ParseTopLevelDecl",
+        "ParseMacroDecl",
+        "ParseMacroBody",
+        "ParseMacroParameterList",
+        "CheckMacroParamType",
+        "IsTokensRefType",
+        "MakeTokensRefType",
+        "ParseParamInParamList"
+      ],
+      "patterns": [
+        "CheckDeclarationInScope\\(scopeKind, DefKind\\.MACRO\\)",
+        "DiagExpectPublicBeforeMacroCall\\(ret\\)",
+        "parse_expected_macro_decl_define_in_macro_package"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseModifiersRules.cj",
+      "symbols": [
+        "FindRule",
+        "TopLevelMacroRule"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseImports.cj",
+      "symbols": [
+        "ParsePackageHeader",
+        "ParseImportSpec",
+        "CheckImportSpec"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseMacro.cj",
+      "symbols": [
+        "ParseMacroInvocation",
+        "ParseMacroCallArg",
+        "ParseMacroCallDeclInput",
+        "IsValidMacroInputDeclKind",
+        "ParseMacroCallTokens",
+        "ParseMacroCallIdentifier",
+        "ParseMacroCallAttr",
+        "ParseMacroCallArgsWithParen",
+        "ParseMacroCallEscapeTokens"
+      ],
+      "patterns": [
+        "ParseMacroCallTokens\\(TokenKind\\.LSQUARE, TokenKind\\.RSQUARE, invocation\\.attrs, true\\)",
+        "ParseMacroCallTokens\\(TokenKind\\.LPAREN, TokenKind\\.RPAREN, invocation\\.args, false\\)"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCallResolve.cj",
+      "symbols": [
+        "GetMacroFuncName",
+        "GetAllDeclsForMacroName",
+        "GetValidFuncDecl",
+        "BindDefinition",
+        "collectParentMacroName"
+      ],
+      "patterns": [
+        "macro_ambiguous_match",
+        "GetImportedDeclsByName\\(file, identifier\\)"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbols": [
+        "preprocessTokens",
+        "isEscapedAt",
+        "hasMacroCallToEval",
+        "refreshMacroCallArgs",
+        "CheckMacroCallArgs",
+        "IsMacroCallReadyForEval",
+        "evaluateNativeMacro",
+        "EvalMacros",
+        "CheckAttrTokens",
+        "ProcessTokensInQuoteExpr",
+        "CreateChildMacroCall",
+        "CreateMacroCallTree",
+        "ReEvalAfterEvalMacroCalls",
+        "ProcessNewTokens",
+        "NeedCreateMacroCallTreeForFirstEval"
+      ],
+      "patterns": [
+        "successCount == macCall\\.children\\.size",
+        "appendTokens\\(tokensAfterEval, childInv\\.newTokens\\)",
+        "invokeAttrNativeMacro\\(macCall, attrBytes, inputBytes\\)"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCall.cj",
+      "symbols": [
+        "CheckParentContext",
+        "TraverseParentMacroNode",
+        "SetItemMacroContext",
+        "GetChildMessagesFromMacroContext",
+        "TraverseMacroNode"
+      ],
+      "patterns": [
+        "if \\(!success && report\\)",
+        "return TraverseParentMacroNode\\(parent, parentName\\)"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroContextABI.cj",
+      "symbols": [
+        "CJ_CheckParentContext",
+        "CJ_SetItemInfo",
+        "CJ_GetChildMessages"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvalMsgSerializer.cj",
+      "symbols": [
+        "CollectChildMessages"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/macro/src/TokenSerialization.cj",
+      "symbols": [
+        "GetTokensBytes",
+        "GetTokensFromBytes",
+        "GetTokensFromNativeBuffer"
+      ],
+      "patterns": [
+        "UInt16\\(TokenKindIndex\\(token\\.kind\\)\\)",
+        "let valueBytes = token\\.Value\\(\\)\\.toArray\\(\\)"
+      ]
+    },
+    {
+      "model": "SpecMetaprogramming",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportDiagnostics.cj",
+      "symbols": [
+        "CheckImports"
+      ]
+    }
+  ]
+}

@@ -269,6 +269,10 @@ static void verify_eh_frame_table_offsets(void) {
     assert(FT_N2C < FT_EXCLUSIVE_FULL);
     assert(FT_EXCLUSIVE_FULL < FT_EXCLUSIVE);
     assert(FT_EXCLUSIVE < FT_C2N);
+    assert(FT_C2N < FT_C2N_FAILURE);
+    assert(FT_C2N_FAILURE < FT_STACK_GROW);
+    assert(FT_STACK_GROW < FT_C2R);
+    assert(FT_C2R < FT_SAFEPOINT);
     assert(FT_SAFEPOINT < FT_FN_STACK_GUARD_RECOVER);
     assert(FT_FN_STACK_GUARD_RECOVER + 8 <= 224); /* table fits in reasonable size */
 }

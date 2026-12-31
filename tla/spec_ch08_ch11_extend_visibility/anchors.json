@@ -1,0 +1,131 @@
+{
+  "suite": "spec_ch08_ch11_extend_visibility",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbols": [
+        "AccessIsVisible",
+        "SearchTargetDeclForProtectMember",
+        "AccessIsExtendAllUpperBoundsImported",
+        "AccessIsExtendAccessible",
+        "AccessFindImplementInterface",
+        "AccessIsExtendMemberImported",
+        "AccessIsExtendMemberAccessible",
+        "IsLegalAccess",
+        "IsTargetMemberVisibleToNode"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "symbols": [
+        "TypeCheckExtendAccessRank",
+        "TypeCheckExtendMinAccess",
+        "TypeCheckExtendMaxAccess",
+        "CheckExtendGenerics",
+        "CheckExtendedTypeValidity",
+        "PreCheckExtend",
+        "CheckExtendOrphanRule",
+        "TypeCheckExtendCheckSpecializationExtendDupInstantiation",
+        "TypeCheckExtendCheckSpecializationExtend",
+        "SetExtendExternalAttr",
+        "PreCheckAllExtendInterface",
+        "CheckExtendInterfaces",
+        "CheckSpecializationExtendDupImstantation",
+        "CheckSpecializationExtend",
+        "CheckExtendRules"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "symbols": [
+        "AccessRank",
+        "IsCompatibleAccessLevel",
+        "IsAccessible",
+        "CollectGenericTyAccessibility",
+        "CheckAccessLevelValidity",
+        "CheckNonPrivateDeclAccessLevelValidity",
+        "CheckNominalDeclAccessLevelValidity",
+        "CheckFuncAccessLevelValidity",
+        "CheckPatternVarAccessLevelValidity"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModulesUtils.cj",
+      "symbols": [
+        "PackageRelation",
+        "GetPackageRelation",
+        "IsSuperPackage",
+        "startsWithPath"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportManager.cj",
+      "symbols": [
+        "IsExtendAccessible",
+        "IsExtendMemberImported",
+        "IsExtendMemberAccessible"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportLookup.cj",
+      "symbols": [
+        "IsVisibleImportedDecl",
+        "IsVisibleFromPackage",
+        "IsCompatibleImportAccessLevel"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportDiagnostics.cj",
+      "symbols": [
+        "package_root_package_should_be_public",
+        "package_accessibility",
+        "package_re_export_package_name"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/ast/src/DeclNodes.cj",
+      "symbols": [
+        "IsExportedDecl",
+        "extendTypeArgsAllExported",
+        "extendUpperBoundsAllExported",
+        "hasExportedInheritedInterface",
+        "isExtendMemberExported"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Utils.cj",
+      "symbols": [
+        "GetAccessLevel",
+        "GetAttrByAccessLevel"
+      ]
+    },
+    {
+      "model": "SpecExtendVis.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "DeterminingSkipExtendByInheritanceRelationship",
+        "CheckExtendExportDependence"
+      ]
+    }
+  ]
+}

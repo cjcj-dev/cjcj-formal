@@ -332,18 +332,51 @@ def run():
         "IsLegalAccess, allowing a subclass in the same file (LookUpImpl.cj:989) to resolve its superclass's `private` members.",
     )
 
-    # FIND-VIS-5: CheckNominalDeclAccessLevelValidity skips EXTEND_DECL completely (CheckInternalTypeUse.cj:126)
-    is_extend_decl = z3.Bool("f_vis5_is_extend")
-    ext_is_public = z3.Bool("f_vis5_ext_public")
-    ext_member_vis = z3.Int("f_vis5_ext_member_vis")
-    ext_ret_ty_vis = z3.Int("f_vis5_ext_ret_ty_vis")
-    checked_by_pass = z3.Not(is_extend_decl)
-    leak_detected = z3.And(checked_by_pass, ext_member_vis > ext_ret_ty_vis)
-    actual_leak = z3.And(ext_is_public, ext_member_vis == PUB, ext_ret_ty_vis < PUB)
-    find(
-        "FIND-VIS-5_check_internal_type_use_skips_extend_decl",
-        [is_extend_decl, valid_access(ext_member_vis), valid_access(ext_ret_ty_vis), actual_leak, z3.Not(leak_detected)],
-        "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj:126",
-        "CheckNominalDeclAccessLevelValidity returns early on `ASTKind.EXTEND_DECL`, allowing public members "
-        "in exported `extend` blocks to expose private/internal types in their signatures.",
+    # Proof 10: Bidirectional Soundness + Completeness of CheckNominalDeclAccessLevelValidity
+    # on ExtendDecl (`packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj:126-156`).
+    # In Cangjie, interface-implementing extend members MUST be declared `public` even when an
+    # implemented interface has lower visibility (e.g. `extend PublicType <: ProtectedInterface`,
+    # as in `std.unittest.common/pretty_serialization.cj`). The effective export bound is:
+    #   export_bound = min(extended_ty_vis, iface_vis)
+    # where `iface_vis = PUB` when no interface is implemented (direct extend).
+    ext_ty_vis, ext_iface_vis, ext_sig_vis = z3.Ints("ext_ty_vis ext_iface_vis ext_sig_vis")
+    ext_accepts = z3.Bool("ext_accepts")
+    export_bound = z3.If(ext_ty_vis <= ext_iface_vis, ext_ty_vis, ext_iface_vis)
+
+    def extend_check_accepts(ty_v, if_v, sig_v, ignore_iface_vis=False, skip_extend=False):
+        if skip_extend:
+            return z3.BoolVal(True)
+        bound = ty_v if ignore_iface_vis else z3.If(ty_v <= if_v, ty_v, if_v)
+        return z3.Implies(bound > PRIV, bound <= sig_v)
+
+    # Spec contract: an extend member signature is legal iff every caller who can access BOTH
+    # the extended type and the implemented interface (rank <= export_bound) can also access
+    # the types exposed in the member's signature (rank <= ext_sig_vis), i.e., export_bound <= ext_sig_vis
+    # whenever export_bound > PRIV (private extends cannot leak outside their defining file).
+    spec_extend_legal = z3.Implies(export_bound > PRIV, export_bound <= ext_sig_vis)
+
+    prove(
+        "vis_extend_export_bound_bidirectional_sound_and_complete",
+        [
+            valid_access(ext_ty_vis), valid_access(ext_iface_vis), valid_access(ext_sig_vis),
+            ext_accepts == extend_check_accepts(ext_ty_vis, ext_iface_vis, ext_sig_vis),
+        ],
+        z3.And(
+            # Soundness: every accepted extend member obeys the spec (no leakage past export_bound)
+            z3.Implies(ext_accepts, spec_extend_legal),
+            # Completeness: every spec-legal extend member (including `extend PublicType <: ProtectedInterface`
+            # using a `protected` type in its public method signature, e.g. `pretty_serialization.cj`) is accepted!
+            z3.Implies(spec_extend_legal, ext_accepts),
+        ),
+        {
+            "skip_extend_decl_unsound": [
+                valid_access(ext_ty_vis), valid_access(ext_iface_vis), valid_access(ext_sig_vis),
+                ext_accepts == extend_check_accepts(ext_ty_vis, ext_iface_vis, ext_sig_vis, skip_extend=True),
+            ],
+            "ignore_iface_vis_false_positive_on_protected_iface": [
+                valid_access(ext_ty_vis), valid_access(ext_iface_vis), valid_access(ext_sig_vis),
+                ext_ty_vis == PUB, ext_iface_vis == PROT, ext_sig_vis == PROT,
+                ext_accepts == extend_check_accepts(ext_ty_vis, ext_iface_vis, ext_sig_vis, ignore_iface_vis=True),
+            ],
+        },
     )

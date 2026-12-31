@@ -1,0 +1,248 @@
+{
+  "suite": "tla/spec_ch16_ch17_const_eval_anno",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbols": [
+        "ConstEvaluationChecker",
+        "CheckConstEvaluation",
+        "ChkAllDeclsByWalk",
+        "ChkAnnotations",
+        "ChkVarDeclAbstract",
+        "ChkFuncDecl",
+        "ChkFuncBody",
+        "ChkDeclHasConstAllConstInitializers",
+        "ChkDeclNoConstInitNoConstFunc",
+        "ChkClassDeclHasConstInitNoVarMember",
+        "ChkClassDecl",
+        "ChkStructDecl",
+        "ChkExtendDecl",
+        "ChkExpr",
+        "ChkDesugarExpr",
+        "ChkLitConstExpr",
+        "ChkArrayLit",
+        "ChkRefExpr",
+        "ChkCallExpr",
+        "ChkLambdaExpr",
+        "ChkTryExpr",
+        "ChkMemberAccess",
+        "ChkSubscriptExpr",
+        "IsTupleOrVArrayExpr",
+        "ChkAssignExpr",
+        "ChkIncOrDecExpr"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/PackageCheck.cj",
+      "symbols": [
+        "PostTypeCheck",
+        "CheckOverflowSingleRoot"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/DeclCheck.cj",
+      "symbols": [
+        "SynthesizeDecl"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/MemberAccess.cj",
+      "symbols": [
+        "GetObjMemberAccessTarget"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckReference.cj",
+      "symbols": [
+        "TypeCheckReferenceFilterAndGetTargetsOfObjAccess"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbols": [
+        "CheckMutationInStruct",
+        "CheckLetInstanceAccessMutableFunc"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "symbols": [
+        "NotAssignableVariable",
+        "CheckInitInAssignExpr"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "AcceptsConstraints"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbols": [
+        "TypeCheckClassLikeCheckAnnotationHasConstInit",
+        "TypeCheckClassLikeCheckAnnotationVisibility",
+        "TypeCheckClassLikeCheckNominalAnnotationRules"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeCheckAnnotation.cj",
+      "symbols": [
+        "CheckCustomAnnotationPlace",
+        "CheckAnnotationDecl",
+        "CheckCustomAnnotation",
+        "DesugarCustomAnnotation",
+        "DesugarAnnotationsArray",
+        "CheckAnnotations"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/CallExpr.cj",
+      "symbols": [
+        "RemoveNonAnnotationCandidates",
+        "GetCallBaseCandidates"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CalcConstExpr.cj",
+      "symbols": [
+        "ChkLitConstExprRange",
+        "ChkFloatTypeOverflow"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckOverflow.cj",
+      "symbols": [
+        "EffectiveOverflowStrategy",
+        "SetOverflowFlag",
+        "SetIntegerOverflowStrategy"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/ChirArena2BCHIR.cj",
+      "symbols": [
+        "Compile",
+        "Arithmetic"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRLinker.cj",
+      "symbols": [
+        "RunForConstEval",
+        "GenerateCallsToConstInitFunctions"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "symbols": [
+        "BCHIRInterpreter",
+        "Run",
+        "EnterCall",
+        "BinRegOpInt",
+        "PushIfNotOverflow",
+        "DispatchOrRaiseOverflow",
+        "TryDispatchBuiltinException",
+        "ReportConstEvalException",
+        "OverflowStrategyFromCell",
+        "UnwindToHandler"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "OverflowChecker",
+        "IsIntOverflow",
+        "IsSignedAddOverflow",
+        "IsUnsignedAddOverflow",
+        "IsUnsignedSubOverflow",
+        "IsSignedSubOverflow",
+        "IsSignedDivOverflow",
+        "IsSignedModOverflow"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIR.cj",
+      "symbols": [
+        "SetAnnotationTargets"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "symbols": [
+        "ArenaAnnotationChecker",
+        "CalculateTarget",
+        "CheckWire",
+        "FunctionTarget",
+        "Check"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "CheckVarDeclModifiers",
+        "CheckAnnotationAnno"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseModifiersRules.cj",
+      "symbols": [
+        "ClassBodyFuncRule",
+        "StructBodyFuncRule",
+        "ExtendBodyFuncRule"
+      ]
+    },
+    {
+      "model": "SpecConstAnno.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseAnnotations.cj",
+      "symbols": [
+        "ParseAnnotations",
+        "ParseCustomAnnotation",
+        "ParseAnnotationArguments"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[cjcj] /root/cj_build/wt_010_cjcj
+[anchors] 88 declarations in 22 cjcj files
+[FIND-FP] cangjie_spec Ch16 §const init L337 | cjcj packages/sema/src/ConstEvaluationChecker.cj:502 | class const init rejects a static var  probes=static-field  [static = True, variableIsVar = True]
+[FIND-UNSOUND] cangjie_spec Ch16 §Const Expressions L194 | cjcj packages/sema/src/ConstEvaluationChecker.cj:893 | indexing admits VArray as well as tuple  probes=varray-index varray-bad-arg  [operands = True, tuple = False, VArray = True]
+[FIND-FP] cangjie_spec Ch16 §Const Expressions L170, §Const Contexts L216 | cjcj packages/sema/src/ConstEvaluationChecker.cj:745 | nested const initializer rejects a const-function parameter or local (see scope note)  probes=weak-param param-let
+[FIND-FP] cangjie_spec Ch16 §Const Functions L239 | cjcj packages/sema/src/ConstEvaluationChecker.cj:542 | extension loses unqualified instance fields, explicit this works  probes=extend-read extend-this
+[FIND-UNSOUND] cangjie_spec Ch16 §Const Functions L267 | cjcj packages/parse/src/ParseModifiersRules.cj:257 | struct extension permits a mut const instance function  probes=extend-mut
+[FIND-UNSOUND] cangjie_spec Ch16 §Const Functions in Interfaces L313 | cjcj packages/sema/src/TypeCheckExpr/MemberAccess.cj:219 + packages/sema/src/TypeCheckReference.cj:1053 | interface-typed receiver calls a const member outside a generic constraint  probes=iface
+[FIND-FP] cangjie_spec Ch16 §Const Expressions L194 (intrinsic member reading) | cjcj packages/sema/src/TypeCheckExpr/MemberAccess.cj:250 + packages/sema/src/ConstEvaluationChecker.cj:594 | VArray.size lowers to a literal which the desugaring path rejects (conditional)  probes=varray-size
+[FIND-UNSOUND] cangjie_spec Ch17 §Annotations (annotationArgumentList) L36-47 | cjcj packages/parse/src/ParseAnnotations.cj:145 | empty argument list accepted  probes=empty-args empty-meta
+[FIND-FP] cangjie_spec Ch17 §Annotations (annotationArgumentList) L36-47 | cjcj packages/parse/src/ParseAnnotations.cj:156 | optional trailing comma diagnosed  probes=comma comma-meta
+[FIND-UNSOUND] cangjie_spec Ch17 §Custom Annotations L67,229-265,291-303 | cjcj packages/sema/src/TypeCheckExpr/TypeCheckAnnotation.cj:79 | parameter of local function admitted  probes=local-param
+[FIND-UNSOUND] cangjie_spec Ch17 §Custom Annotations L147 | cjcj packages/sema/src/ConstEvaluationChecker.cj:242 + packages/sema/src/ConstEvaluationChecker.cj:403 | non-const argument on const function/init parameter  probes=bad-param-anno bad-init-param bad-param-used
+[FIND-UNSOUND] cangjie_spec Ch17 §Custom Annotations L136 | cjcj packages/sema/src/ConstEvaluationChecker.cj:242 + packages/sema/src/ConstEvaluationChecker.cj:403 | ordinary constructor overload on const function parameter  probes=ctor-arg
+[FIND-UNSOUND] cangjie_spec Ch17 §Custom Annotations L212-265,310 | cjcj packages/chir/src/opt/ArenaLatePasses.cj:592 + packages/chir/src/translate/ArenaAST2CHIR.cj:1636 | target membership, explicit [] collapses to unrestricted when empty  probes=empty-target wrong-target param-global  [dispatchSlot = 6, site = 1, mask = 0, explicit = True]
+[source] 13 non-blocking findings in 35 projections
+[SMT] Z3 4.13.3 timeout=15000ms per query
+[SMT] 16 expressions and nested purity  Soundness UNSAT  Completeness UNSAT
+[SMT control] property as field violates Soundness SAT
+[SMT control] ban enum construction violates Completeness SAT
+[SMT] 16/17 child-list induction step  Soundness UNSAT  Completeness UNSAT
+[SMT] 16 variable and compile-time result  Soundness UNSAT  Completeness UNSAT
+[SMT control] defer failed initializer violates Soundness SAT
+[SMT] 16 transitive immutability  Soundness UNSAT  Completeness UNSAT
+[SMT] 16 context versus ordinary call  Soundness UNSAT  Completeness UNSAT
+[SMT] 16 functions, reads and writes  Soundness UNSAT  Completeness UNSAT
+[SMT control] allow mutable local violates Soundness SAT
+[SMT] 16 interface implementation and use  Soundness UNSAT  Completeness UNSAT
+[SMT] 16 const init, superclass and field defaults  Soundness UNSAT  Completeness UNSAT
+[SMT control] ban static var in class violates Completeness SAT
+[SMT] 4/16 UInt8 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 UInt16 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 UInt32 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 UInt64 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 Int8 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 Int16 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 Int32 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 Int64 add/sub legality  Soundness UNSAT  Completeness UNSAT
+[SMT] 4/16 Int64 MIN and zero divisor (uncaught)  Soundness UNSAT  Completeness UNSAT
+[SMT control] swallow zero divisor violates Soundness SAT
+[SMT] 17 built-in @Annotation  Soundness UNSAT  Completeness UNSAT
+[SMT] 17 all 1024 target sets plus omitted  Soundness UNSAT  Completeness UNSAT
+[SMT control] explicit empty treated as omitted violates Soundness SAT
+[SMT control] drop Extension violates Completeness SAT
+[SMT] 17 selected const init and const arguments  Soundness UNSAT  Completeness UNSAT
+[SMT control] skip tail argument violates Soundness SAT
+[SMT control] accept ordinary overload violates Soundness SAT
+[SMT] 17 multiplicity and non-inheritance  Soundness UNSAT  Completeness UNSAT
+[SMT control] inherit metadata violates Soundness SAT
+[SMT control] reject repeated annotations violates Completeness SAT
+[SMT] 17 macro precedence and visibility  Soundness UNSAT  Completeness UNSAT
+[BFS] 3396 states, both verdicts in all 7 families, Soundness + Completeness passed
+[TLC] Soundness + Completeness passed, all 3396 states match BFS
+[BFS control] fault=1 caught Soundness violation
+[TLC control] fault=1 Invariant Soundness is violated
+[BFS control] fault=2 caught Completeness violation
+[TLC control] fault=2 Invariant Completeness is violated
+[BFS control] fault=3 caught Soundness violation
+[TLC control] fault=3 Invariant Soundness is violated
+[BFS control] fault=4 caught Completeness violation
+[TLC control] fault=4 Invariant Completeness is violated
+[PASS] model obligations and controls passed in 4.43s. Source findings are non-blocking.

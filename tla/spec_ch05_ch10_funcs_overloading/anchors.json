@@ -1,0 +1,128 @@
+{
+  "suite": "spec_ch05_ch10_funcs_overloading",
+  "anchors": [
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "symbols": [
+        "CheckArgsWithParamName",
+        "CheckArgsWithParamNameWithSig",
+        "IsPossibleVariadicFunction",
+        "FuncDeclsGroupByFixedPositionalArity",
+        "ChkVariadicCallExpr",
+        "FilterCandidates",
+        "FilterShadowedFuncInPlace",
+        "RemoveShadowedFunc",
+        "GetOrderedCandidates",
+        "CompareParamTys",
+        "CompareFuncCandidates",
+        "CompareExplicitParamTypes",
+        "ResolveOverload",
+        "MatchFunctionForCall",
+        "CheckCandidate",
+        "CheckMatchResult",
+        "CheckUseTrailingClosureWithFunctionType"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/CallExpr.cj",
+      "symbols": [
+        "FilterCandidatesWithReExport",
+        "GetCallBaseCandidates",
+        "ChkCallExpr",
+        "SynTrailingClosure"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/ClosureCapture.cj",
+      "symbols": [
+        "SetCaptureKind",
+        "CanTargetOfRefBeCaptured",
+        "CanTargetOfRefBeCapturedCaseMutFunc",
+        "MarkAndCheckRefExprVarCaptureStatus",
+        "CheckWarningOfCaptureVariable",
+        "CheckLegalUseOfClosure",
+        "CheckClosuresSingleRoot",
+        "CheckClosures"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/LegalityOfUsage.cj",
+      "symbols": [
+        "CollectMutableVars",
+        "GetCapturedTargetFuncBody",
+        "SetFuncBodyCaptureKind",
+        "CheckLegalityOfUsage"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PreCheck.cj",
+      "symbols": [
+        "preCheckFuncSameSignature",
+        "preCheckFuncRedefinitionForEnum",
+        "preCheckFuncStaticConflict",
+        "preCheckFuncRedefinitionWithSameSignature",
+        "PreCheckFuncRedefinition"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+      "symbols": [
+        "DesugarTrailingClosureExpr"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/DesugarInTypeCheck.cj",
+      "symbols": [
+        "DesugarVariadicCallExpr"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "ParseParamInParamList"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "ParseCallExpr",
+        "CheckBaseOfTrailingClosureExpr",
+        "ParseTrailingClosureExpr"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/ast/src/DeclNodes.cj",
+      "symbols": [
+        "isReExportedOrRenamed"
+      ]
+    },
+    {
+      "model": "SpecFuncsOverload.tla",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Create.cj",
+      "symbols": [
+        "CreateCallExpr"
+      ]
+    }
+  ]
+}

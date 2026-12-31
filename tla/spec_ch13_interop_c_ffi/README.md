@@ -1,0 +1,62 @@
+# Chapter 13 C interoperability verification
+
+Run from this directory with Python 3.10+ and the Python package `z3-solver`. The suite was tested with 4.13.3.0. It runs the local TLC distribution if available.
+
+```sh
+python3 run_spec_ch13_interop_c_ffi.py
+python3 run_spec_ch13_interop_c_ffi.py --cjcj /root/cj_build/wt_010_cjcj
+CJCJ_ROOT=/root/cj_build/wt_010_cjcj python3 run_spec_ch13_interop_c_ffi.py
+python3 check_spec_interop_c_smt.py
+python3 interop_bfs.py
+```
+
+The command-line path takes precedence over the environment variable, then the path above is the default. The runner puts temporary files, TLC traces and raw CHIR output under this directory and removes them after each run. It reads the checkout without rebuilding it.
+
+## Normative extraction
+
+The source is [Chapter 13, Cross-Language Interoperability](/tmp/cangjie_spec/docs/Chapter_13_Interop.md). The headings are unnumbered. The tables use the English section titles and one-based lines in that file. The runner checks the chapter digest when available. All sections below except **unsafe Context** are under **C Interoperability**. Implementation locations are relative to `packages/sema/src/` unless prefixed by `packages/`. These locations trace the comparison, never define the reference policy.
+
+### Context and Calling C Functions
+
+| Chapter 13 section and lines | Required behavior | Relevant cjcj code |
+|---|---|---|
+| unsafe Context L8–41, L50–58 and C Interoperability L65 | An unsafe block has its block's type. An unsafe function declaration also provides context. Every unsafe function call and CFunc call needs this context. An unsafe function cannot be a first-class expression, assignment source, argument or result even there. | TypeCheckExpr/Block.cj:134, FFI/CFFICheck.cj:512–537, TypeCheckCall.cj:5113, TypeCheckReference.cj:1340,1431 |
+| The foreign Keyword and @C L75–87 | Only foreign functions, top-level nongeneric functions and structs admit @C. A C foreign function defaults to @C, is top-level, package-visible, nongeneric, has no other modifiers or body, and specifies parameter and result types. Native C ABI, unmangled name. | FFI/FFICheck.cj:6–29, FFI/CFFICheck.cj:148–169,350–400, packages/parse/src/ParseDecl.cj:961–989,1843–1855 |
+| The foreign Keyword and @C L103,116,122 | Blocks contain functions only. Copy block annotations to every member. The linked name and signature must match C. Require CType slots, no named/default parameters. A trailing ellipsis permits heterogeneous CType arguments. | packages/parse/src/ParseDecl.cj:178–233,1398–1441, FFI/CFFICheck.cj:404–469, TypeCheckUtil.cj:1093 |
+| CFunc L130–147,174–211 and Functions L746 | A foreign function, @C function or typed lambda gives a C function pointer. A CFunc lambda cannot capture variables. A CFunc takes a function signature with CType inputs and result, no named/default parameters and no external type dependency even within another type. Invocation needs unsafe. Construction accepts a CPointer with any CType pointee. | TypeCheck.cj:245–270, TypeCheckType.cj:485–508,554–609, TypeCheckExpr/FuncBodyCheck.cj:413–441, TypeCheckExpr/ClosureCapture.cj:240–277,317–351, FFI/CFuncLambdaGenerics.cj:17–43,64–93, TypeCheckBuiltinExpr.cj:877–924 |
+| inout Parameters L236–265 | Only at CFunc calls. A mutable var of CType other than CString yields CPointer<T>. Top-level, local and struct members qualify. Exclude direct and indirect class-instance origins. C cannot retain the pointer beyond the call. | TypeCheckExpr/CallArguments.cj:11–33,72–123,126–269, TypeCheckCall.cj:4606–4632,5094–5118, FFI/CFFICheck.cj:539–559 |
+| Calling Convention L316–338 | Caller and callee agree. Only CDECL is supported and omission selects it. @CallingConv applies to foreign blocks, individual foreign functions and top-level CFunc functions. Distribute block annotations to members. | FFI/CFFICheck.cj:232–260, packages/parse/src/ParseDecl.cj:205–207,224–233 |
+
+### Type Mapping and CType Interface
+
+| Chapter 13 section and lines | Required behavior | Relevant cjcj code |
+|---|---|---|
+| Type Mapping L346 and Primitive Types L354–390 | Primitive values copy. Unit maps to void, Bool to bool, signed/unsigned 8, 16, 32, 64 to the matching fixed-width C types, IntNative/UIntNative to ssize_t/size_t and Float32/Float64 to float/double. Unit is a CType usable only for a CFunc result or a CPointer pointee in C interop. | packages/ast/src/Types.cj:837–865, FFI/CFFICheck.cj:413,497, TypeCheckType.cj:28 |
+| Pointers L425–444,451–489 | CPointer<T> corresponds to T* with a CType pointee and platform size/alignment. Addition, subtraction, read, write and pointer reinterpretation need unsafe. Default construction gives NULL. isNull tests it. A CFunc can construct a pointer with any valid pointee. | InheritanceChecker/InstantiatedChecker.cj:711–747, TypeCheckBuiltinExpr.cj:791–864, FFI/CFFICheck.cj:528–534 |
+| Strings L505–534, CType Interface L766–790 and inout Parameters L251 | CString is a CType representing a NUL-terminated C string, including const char*. Use its constructor or LibC.mallocCString, and LibC.free for release on the Cangjie side. Exclude it from inout. | packages/ast/src/Types.cj:863, TypeCheckBuiltinExpr.cj:931–965, TypeCheckExpr/CallArguments.cj:22,108 |
+| Array Type L544–554 and VArray Type L580–613 | Array fails CType. Raw array access uses unsafe acquire/release with CType elements. Fixed-size VArray inherits element membership. Permit it in parameters, prohibit it as a CFunc result. An exact element and size match plus inout is mandatory for an array formal. The array can also pass by inout to CPointer<T>. Both lower to CPointer<T>. CPointer<VArray<T,N>> equals CPointer<T>. | packages/ast/src/Types.cj:856–865, TypeCheckExpr/CallArguments.cj:29–32,82–95,117–122, TypeManager.cj:4236–4253, TypeCheckExpr/FuncBodyCheck.cj:432 |
+| Structs L634,672–705,724–738 | An @C struct implicitly meets CType. Require CType members, no type parameters, no interface implementation or extension, no enum payload use and no closure capture. Match C layout including VArray members. Zero-length fixed arrays occur in the example. Flexible arrays have no supported mapping. | FFI/CFFICheck.cj:471–510, TypeCheckDecl.cj:537–560,853–871, TypeCheckExtend.cj:247–264, TypeCheckExpr/ClosureCapture.cj:341–366 |
+| Functions L746 and CType Interface L766–801 | Ordinary function types fail CType. Supported concrete types implicitly subtype the built-in empty interface. CType itself fails its constraint. Forbid explicit inheritance, implementation and extension. All underlying use restrictions persist. | packages/ast/src/Types.cj:856–865, TypeManager.cj:2061, PreCheck.cj:1161–1180, TypeCheckExtend.cj:161–176, TypeCheckCall.cj:3211 |
+
+## What the checks establish
+
+* **Soundness** excludes a reference checker acceptance that the chapter rules reject. **Completeness** excludes rejection of a chapter-legal instance. The model allows an invalid input to reach a final rejection, so neither direction relies on filtering inputs to valid programs.
+* **TLA+ and Python BFS** compute the least closure on a 32-type graph, then check six use positions per type and powersets of facts for eleven other decisions. The graph includes empty and composite structs, invalid children and multi-level pointer, array and callback dependencies. TLA+ compares forward saturation with enumerated legal derivations. Python independently uses recursive membership and accepting combinations of facts. During an accepted inout call the loan is live, then it expires. Each terminal state stutters. The runner checks TLC's count against BFS, requires both outcomes per rule in BFS, and reruns both engines with two defects. Allowing captures must violate Soundness. Banning zero-sized operands must violate Completeness.
+* **SMT** uses quantifier-free Boolean and integer obligations with a 15,000 ms timeout per check. Each pair refutes the two possible differences between positive rules and a validator built from error conditions. Each domain must contain both a legal and an illegal witness. Constructor steps assume agreement on immediate children. List and dependency steps cover empty, leaf and composite cases by structural induction. The induction argument is external to Z3. Field and signature summaries stand for previously checked subtrees. Unit membership is distinct from slot legality, including the element slot of a VArray. Array sizes are arbitrary nonnegative integers. Equality after pointer decay is an input relation. The composed call check joins declaration, slot, context and inout rules. Mutation checks require SAT. Unknown, timeout or an unexpected verdict fails verification.
+* **Scope** covers static rules for finite, resolved type expressions. The models abstract away parsing, name resolution, recursive nominal layouts, platform code generation and external C execution. Matching layout is a premise. The loan models validity, without observing C storage. The suite cannot establish actual linking, binary layout, foreign pointer retention or allocation correctness. These are separate obligations. Examples showing safe construction and isNull qualify the broad unsafe statement at L65. The explicit requirements at L35,190,440–444 govern calls and pointer operations.
+
+## Compiler comparison
+
+`interop_probes.py` contains the shared header and one-line probes with independent chapter verdicts. `--emit-chir=raw` exercises the checkout's release compiler through semantic analysis without executing or linking any test program. The runner uses `CANGJIE_HOME` or the local SDK at `/root/verify_each_work/sdk`. It accepts a batch only on a clean compilation producing CHIR. Rejections must have a source diagnostic. Survivors are retried separately from rejected lines. The isolated body-only generic diagnostic may report a synthetic location. The driver also verifies real function declarations in every anchor. Line numbers are for the reviewed revision. For a missing binary or SDK, the runner labels a replay of `compiler_observations.json` and checks hashes of the reviewed files and probe definitions. In the recording, null indicates successful compilation and a string gives the first diagnostic. The binary was already built, so its correspondence to the checkout is assumed.
+
+The compiler is tested by examples. The mathematical proofs cover the reference policy. Every disagreement is printed with its chapter heading, lines and the relevant accepting or rejecting source branch. An accepting branch locates a missing condition without claiming to uniquely identify its cause. The findings do not change the exit status. Verification failures, invalid anchors and failed compiler invocations do.
+
+### Reading the results
+
+The reviewed build produced **9 [FIND-UNSOUND]** and **11 [FIND-FP]** across 80 probes. Counts are per example, so the same missing condition can appear on multiple call paths.
+
+* Accepted examples include an unguarded pointer cast, external generic dependencies under CPointer in both signature positions, Unit as a VArray element, scalar inout passed to three by-value call paths, CType as a variadic argument and an outer parameter captured through a nested lambda. The last case crosses the CFunc boundary even though the immediate reference belongs to an ordinary lambda.
+* Rejections include both directions of pointer equivalence and the corresponding inout call, the chapter's `VArray(item: 0)` example and an implicit struct-to-CType argument conversion that succeeds on assignment.
+* **Interpretation-sensitive findings** use Chapter 13 alone. Its inout list gives no additional minimum-size test. Its CFunc restrictions concern captured variables and signature dependencies, so a body-only type parameter use with a closed signature is treated as legal. L122 requires a final ellipsis and gives no minimum number of fixed parameters. L601 conditions mandatory inout on a declared VArray formal, so the model allows a CType VArray as an untyped variadic extra. Foreign functions are CFunc values and L41 restricts first-class use of explicitly unsafe functions, so the comparison allows binding a variadic foreign function. These are review candidates. Other chapters or ABI constraints may further restrict these cases.
+
+The verified run found **3,273 distinct states**, **1,632 decisions**, **30 UNSAT implications** and **23 SAT mutation witnesses**. Neither SMT nor TLC assumes compiler acceptance as a normative rule.

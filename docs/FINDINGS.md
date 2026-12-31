@@ -23,14 +23,14 @@
 | `tla/stdx_http1` + `stdx_protocols` + `stdx_actors_encoding` + `cbmc/ext_ffi` + `cbmc/stdx_crypto` + `cbmc/stdlib_io_fs` | HTTP/1.1、HPACK、WebSocket、`keys.c`、`der_cert.c`、`zlib`/`tar`/ActorFuture | `NoSmuggling` / `OversizedPasswordRejected` / `SecretCleansed` / `NoNullBodyOk` | `cangjie-stdx@6fdc0db8` | 修复 HTTP/1.1 keep-alive/chunked、HPACK 1–4、WebSocket 1–3、`DYN_CjPemPasswordCb` 超长口令返回 `-1`、`keys.c` 5 项内存/清零/长度回绕、X.509/Tar/Zlib FFI 及 ActorFuture 缺陷。 |
 | `tla/compiler_tools` + `tla/cjpm_resolver` | `cjcj-tools` `Framing.cj` / `cjpm` resolver | `ResyncToNextFrame` / `AtomicRollback` / `AcyclicGraph` | `cjcj-tools@e48eb1be`、`cjcj-tools@3ae7f9fd` | LSP 畸形头字节级重同步；修复 CJPM 依赖求解回滚、二进制依赖环、并发扫描与图遍历缺陷。 |
 
-### 2. Wave 11–18 集中修复（随 `v0.0.9` RC 全部合入 `master`）
+### 2. Wave 11–19 集中修复（随 `v0.0.9` 定版全部合入 `master`）
 | 仓库 | 目标提交 | 集中修复摘要（150+ 项形式化验证缺陷） |
 |---|---|---|
-| `cjcj` | `a28d38a2` | 修复词法 UTF-8 截断越界与 `CheckArraySize`、Sema 泛型/重写/型变/Local Mode 装箱与 NativeFFI（Java/ObjC 继承与 `JavaClassSignature`）、Plugin `Wire.readMap` 强类型校验、CHIR `IsDead` 策略检查与 `ArenaFunctionInline` 阈值取 `max`、x86-64 SysV 窄整型 `signext`/`zeroext`、`FrontendTool` `ExecuteCompile` 保存门控、CJO `LoadPos`/字符串校验与符号修饰/AST 克隆缺陷。 |
+| `cjcj` | `1f4868f6` | 修复词法 UTF-8 截断越界与 `CheckArraySize`、Sema 泛型/重写/型变/Local Mode 装箱、`CheckNominalDeclAccessLevelValidity` 扩展导出界 `min(extended_ty_vis, iface_vis)` 双向精确化（消除 `extend PublicType <: ProtectedInterface` 误报）与 NativeFFI（Java/ObjC 继承与 `JavaClassSignature`）、Plugin `Wire.readMap` 强类型校验、CHIR `IsDead` 策略检查与 `ArenaFunctionInline` 阈值取 `max`、x86-64 SysV 窄整型 `signext`/`zeroext`、`FrontendTool` `ExecuteCompile` 保存门控、CJO `LoadPos`/字符串校验与符号修饰/AST 克隆缺陷。 |
 | `cjcj-runtime` | `d067240a` | 修复 Wasm JSPI `cjw_fiber_resume_unwind` 双栈指针分流（同步异常丢弃导入帧 vs 异步拒绝恢复实时事件循环 SP）、x86-64/Darwin/Win64 安全点蹦床改用 `leaq` 保护 `RFLAGS`、`rt_asm` 平台无关 `CjContext`/`CjSafepointFrame` 类型别名、`rt_mn` 保护页栈底限、`rt_live_api` 并发初始化/清理原子标志、同步原语饱和超时、M:N 调度器/定时器、动态库卸载竞态、ZGC 页分配/搬迁、io_uring 反应器加固与信号展开缺陷。 |
 | `cangjie-runtime` (`stdlib`) | `46d54b40` | 修复 `BigInt.toBytes`/`div` 符号与长度边界、`Duration.getResult` 缩放子单位计算、`StringLazySplitIterator` `maxSplits`、`Matcher.allCount`/`replace` 区域边界、`StringBuilder` 扩容溢出、`unstable_sort` 枢轴平方溢出、`ArrayList`/`ConcurrentHashMap`/`ReadWriteLockImpl`/`ResourcePool` 并发与边界，以及 `process_ffi_unix.c`、`process_impl_linux.c`、`string_strstr.c`、`regex_match.c`、`time_common.c` 等原生 C 缺陷。 |
-| `cangjie-stdx` | `0e83bcf0` | 修复 `tar_native_unix.c` 防符号链接跟随（`open(O_NOFOLLOW)` + `fchmod` + `utimensat`）及线程安全 `getpwuid_r`/`getgrgid_r`、`tls_bio.c` `BioDestroy` OpenSSL 契约、`zlib.c` 状态初始化、`der_cert.c`/`ciphers.c`/`alpn.c`/`sessions.c` 原生 C 边界、HTTP/2 流控与设置项、Multipart 边界重填、Cookie/Header、Tar/Zlib 流及驻留池锁外读尺寸缺陷。 |
-| `cjcj-tools` | `985f9bad` | 修复 `cjpm` 工作区锁/测试成员与依赖并发、`cjlint` 规则过滤与排除路径、`cjcov` 分支解析、`cjfmt` 幂等性、`cjprof`/追踪头及 LSP 取消/工作线程并发缺陷。 |
+| `cangjie-stdx` | `e03488a9` | 修复 `tar_native_unix.c` 防符号链接跟随（`open(O_NOFOLLOW)` + `fchmod` + `utimensat`）及线程安全 `getpwuid_r`/`getgrgid_r`、`tls_bio.c` `BioDestroy` OpenSSL 契约、`zlib.c` 状态初始化、`der_cert.c`/`ciphers.c`/`alpn.c`/`sessions.c` 原生 C 边界、HTTP/2 流控与设置项、Multipart 边界重填、Cookie/Header、Tar/Zlib 流、驻留池锁外读尺寸及 HTTP/1.1 与 JSON SWAR 路径加固。 |
+| `cjcj-tools` | `6ec7cd57` | 修复 `cjpm` 工作区锁/测试成员与依赖并发、`cjlint` 规则过滤与排除路径、`cjcov` 分支解析、`cjfmt` 幂等性、`cjprof`/追踪头及 LSP 取消/工作线程并发缺陷。 |
 | `cjcj-llvm` | `15fa2e78` | 修复 `CJMetadata.cpp` ELF/Mach-O 逐字名（`"\01..."`）返回轮询标志与栈回溯调试名查找，以及 ZGC 状态点与后端元数据边界。 |
 
 ---
@@ -40,5 +40,5 @@
 以下均为已由验证器精确锚定、以 `[FIND]` 非阻塞输出的边界/设计观察项（不影响 `v0.0.9` 主路径正确性，留待 `v0.0.10` 排期评估）：
 
 - **`cjcj-runtime`**：`rt_live_api.cj` 并发初始化钩子调用序、`rt_transition.cj` 极大 `cpStackSize` 加法边界、非池化栈与多后端极端边界项。
-- **`cjcj` 编译器**：NativeFFI（Java `Object` 映射、ObjC 构造函数匹配与协议重命名、ArkTS `Option<Unit>`、WasmJS 嵌套 `Option`）、`aarch64-w64-mingw32` 目标分类、`CjoVerifier` 扩展槽位与自引用畸形 `.cjo` 深度守卫、CHIR 多层嵌套结构体逃逸精度。
+- **`cjcj` 编译器**：Wave 19 语言规范全 18 章双向对照记录的 `[FIND-UNSOUND]`/`[FIND-FP]` 差异项（含词法运算符优先级阶梯、C 互操作、常量求值/注解与元编程细节）、NativeFFI（Java `Object` 映射、ObjC 构造函数匹配与协议重命名、ArkTS `Option<Unit>`、WasmJS 嵌套 `Option`）、`aarch64-w64-mingw32` 目标分类、`CjoVerifier` 扩展槽位与自引用畸形 `.cjo` 深度守卫、CHIR 多层嵌套结构体逃逸精度。
 - **`cangjie-runtime` / `cangjie-stdx` / `cjcj-tools`**：JSON 重复键与嵌套 `Option` 序列化、`cjlint` 同坐标诊断排序稳定性、`cjcov` 极端 gcov 行格式与 `tls_bio`/`hostname` 2 GiB/空主机名潜在边界。

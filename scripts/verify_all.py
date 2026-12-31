@@ -126,6 +126,16 @@ BFS_SCRIPTS = [
     ("tla:stdlib_sync_atomic_conc", ROOT / "tla/stdlib_sync_atomic_conc/run_stdlib_sync_atomic_conc.py"),
     ("tla:stdx_actors_crypto_tls_x509", ROOT / "tla/stdx_actors_crypto_tls_x509/run_stdx_actors_crypto_tls_x509.py"),
     ("tla:tools_cjpm_workspace_lock", ROOT / "tla/tools_cjpm_workspace_lock/run_tools_cjpm_workspace_lock.py"),
+    ("tla:spec_ch01_bnf_lexical_grammar", ROOT / "tla/spec_ch01_bnf_lexical_grammar/run_spec_ch01_bnf_lexical_grammar.py"),
+    ("tla:spec_ch02_ch09_types_generics", ROOT / "tla/spec_ch02_ch09_types_generics/run_spec_ch02_ch09_types_generics.py"),
+    ("tla:spec_ch03_ch04_scope_expr_pat", ROOT / "tla/spec_ch03_ch04_scope_expr_pat/run_spec_ch03_ch04_scope_expr_pat.py"),
+    ("tla:spec_ch05_ch10_funcs_overloading", ROOT / "tla/spec_ch05_ch10_funcs_overloading/run_spec_ch05_ch10_funcs_overloading.py"),
+    ("tla:spec_ch06_ch07_classes_props_init", ROOT / "tla/spec_ch06_ch07_classes_props_init/run_spec_ch06_ch07_classes_props_init.py"),
+    ("tla:spec_ch08_ch11_extend_visibility", ROOT / "tla/spec_ch08_ch11_extend_visibility/run_spec_ch08_ch11_extend_visibility.py"),
+    ("tla:spec_ch12_ch15_exc_concurrency", ROOT / "tla/spec_ch12_ch15_exc_concurrency/run_spec_ch12_ch15_exc_concurrency.py"),
+    ("tla:spec_ch13_interop_c_ffi", ROOT / "tla/spec_ch13_interop_c_ffi/run_spec_ch13_interop_c_ffi.py"),
+    ("tla:spec_ch14_metaprogramming", ROOT / "tla/spec_ch14_metaprogramming/run_spec_ch14_metaprogramming.py"),
+    ("tla:spec_ch16_ch17_const_eval_anno", ROOT / "tla/spec_ch16_ch17_const_eval_anno/run_spec_ch16_ch17_const_eval_anno.py"),
 ]
 
 CBMC_SCRIPTS = [

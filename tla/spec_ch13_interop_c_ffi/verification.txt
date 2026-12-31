@@ -1,0 +1,70 @@
+[BFS PASS] 3273 states, 1632 decisions, 17 rules with both outcomes
+[BFS control] allowCapture violates Soundness at ('capture', ['cLambda', 'nested'])
+[BFS control] banZero violates Completeness at ('inout', ['cfunc', 'ctype', 'unsafe', 'var', 'zero'])
+Z3 4.13.3 timeout=15000ms
+[SMT] CType closure (leaf + constructor step)  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] all slots (nil/cons)  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT] CType implicit membership only  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT] Unit / VArray placement  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] @C struct declaration + uses  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] CFunc signature  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT] @C function / implicit foreign / varargs  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] external dependency propagation  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT] CFunc capture prohibition  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] unsafe calls, first-class values and pointer operations  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] CPointer and CFunc interconversion  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT] inout origin, CType, target and decay  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] VArray formal requires exact inout  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT] declared C function through inout call  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+  [control] FP mutant SAT
+[SMT] @CallingConv default / explicit / block  Soundness UNSAT  Completeness UNSAT
+  [control] unsound mutant SAT
+[SMT PASS] 30 implications, 23 mutation witnesses
+[anchors] 72 function declarations in 22 files at /root/cj_build/wt_010_cjcj
+[TLC PASS] 4905 generated, 3273 distinct, matches BFS
+[TLC control] allowCapture violates Soundness
+[TLC control] banZero violates Completeness
+[cjcj] live raw CHIR probes via /root/cj_build/wt_010_cjcj/target/release/bin/cjc
+[FIND-UNSOUND] pointer reinterpretation outside unsafe | cangjie_spec/docs/Chapter_13_Interop.md §Pointers 440-444 | cjcj/packages/sema/src/TypeCheckBuiltinExpr.cj:839
+[FIND-UNSOUND] external T hidden under CPointer in parameter | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 211 | cjcj/packages/sema/src/TypeCheckType.cj:504
+[FIND-UNSOUND] external T hidden under CPointer in result | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 211 | cjcj/packages/sema/src/TypeCheckType.cj:507
+[FIND-UNSOUND] Unit in a VArray element slot | cangjie_spec/docs/Chapter_13_Interop.md §Primitive Types 390 | cjcj/packages/ast/src/Types.cj:859
+[FIND-UNSOUND] inout Int32 supplied to by-value foreign Int32 | cangjie_spec/docs/Chapter_13_Interop.md §inout Parameters 236 | cjcj/packages/sema/src/TypeCheckExpr/CallArguments.cj:95
+[FIND-UNSOUND] inout Int32 supplied to by-value @C Int32 | cangjie_spec/docs/Chapter_13_Interop.md §inout Parameters 236 | cjcj/packages/sema/src/TypeCheckExpr/CallArguments.cj:95
+[FIND-UNSOUND] inout Int32 supplied to by-value callback Int32 | cangjie_spec/docs/Chapter_13_Interop.md §inout Parameters 236 | cjcj/packages/sema/src/TypeCheckExpr/CallArguments.cj:95
+[FIND-UNSOUND] CType itself passed as variadic argument | cangjie_spec/docs/Chapter_13_Interop.md §The foreign Keyword and @C 122 + CType Interface 795 | cjcj/packages/sema/src/TypeCheckUtil.cj:1093
+[FIND-UNSOUND] nested lambda captures an outer parameter across CFunc | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 147 | cjcj/packages/sema/src/TypeCheckExpr/ClosureCapture.cj:263
+[FIND-FP] by-value VArray vararg without a declared VArray formal (Chapter 13 reading) | cangjie_spec/docs/Chapter_13_Interop.md §The foreign Keyword and @C 122 + VArray Type 580-601 | cjcj/packages/sema/src/TypeCheckCall.cj:4623
+[FIND-FP] binding a variadic foreign CFunc to a variable (Chapter 13 reading) | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 130-174 + The foreign Keyword and @C 122 | cjcj/packages/sema/src/TypeCheckDecl.cj:489
+[FIND-FP] inout empty @C struct rejected as zero-sized | cangjie_spec/docs/Chapter_13_Interop.md §inout Parameters 247-265 + Structs 699 | cjcj/packages/sema/src/FFI/CFFICheck.cj:548
+[FIND-FP] inout zero-length VArray rejected as zero-sized | cangjie_spec/docs/Chapter_13_Interop.md §VArray Type 580-607 + inout Parameters 251 | cjcj/packages/sema/src/FFI/CFFICheck.cj:136
+[FIND-FP] CPointer<VArray<T,N>> to CPointer<T> | cangjie_spec/docs/Chapter_13_Interop.md §VArray Type 613 | cjcj/packages/sema/src/TypeManager.cj:4250
+[FIND-FP] CPointer<T> to CPointer<VArray<T,N>> | cangjie_spec/docs/Chapter_13_Interop.md §VArray Type 613 | cjcj/packages/sema/src/TypeManager.cj:4250
+[FIND-FP] inout VArray to equivalent pointer formal | cangjie_spec/docs/Chapter_13_Interop.md §VArray Type 607-613 | cjcj/packages/sema/src/TypeCheckExpr/CallArguments.cj:85
+[FIND-FP] chapter example VArray(item: 0) requires repeat instead | cangjie_spec/docs/Chapter_13_Interop.md §Structs 705-732 | cjcj/packages/sema/src/TypeCheckBuiltinExpr.cj:721
+[FIND-FP] implicit @C struct subtype rejected at CType argument | cangjie_spec/docs/Chapter_13_Interop.md §CType Interface 766-790 | cjcj/packages/sema/src/TypeCheckCall.cj:3211
+[FIND-FP] body-only generic use with closed signature (Chapter 13 reading) | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 147,211 | cjcj/packages/sema/src/FFI/CFuncLambdaGenerics.cj:91
+[FIND-FP] sole trailing ellipsis rejected (Chapter 13 reading) | cangjie_spec/docs/Chapter_13_Interop.md §The foreign Keyword and @C 122 | cjcj/packages/parse/src/ParseDecl.cj:1426
+[cjcj] 80 probes, 9 unsound, 11 FP (non-blocking)
+[PASS] Chapter 13 reference checks completed in 4.72s

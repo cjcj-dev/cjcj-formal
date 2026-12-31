@@ -1,0 +1,160 @@
+{
+  "suite": "spec_formal/spec_ch06_ch07_classes_props_init",
+  "anchors": [
+    {
+      "case": "ch06_class_interface_modifiers_and_open_vis_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/DeclAttributeChecker.cj",
+      "symbols": [
+        "private func CheckClassAttribute(",
+        "private func CheckInterfaceAttribute(",
+        "private func CheckAttributesForPropAndFuncDeclInClass(",
+        "sema_non_abstract_class_cannot_be_sealed",
+        "sema_invalid_member_visibility_in_class",
+        "sema_ignore_open",
+        "sema_finalizer_forbidden_in_class"
+      ]
+    },
+    {
+      "case": "ch06_single_inheritance_and_sealed_checks",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbols": [
+        "public func TypeCheckClassLikeCheckSealedInheritance(",
+        "public func TypeCheckClassLikeCheckAndAddSubDecls(",
+        "public func TypeCheckClassLikeCheckClassInheritedTypes(",
+        "public func TypeCheckClassLikeCheckInterfaceInheritedTypes(",
+        "sema_illegal_multi_inheritance",
+        "sema_superclass_must_be_placed_at_first",
+        "sema_non_inheritable_super_class"
+      ]
+    },
+    {
+      "case": "ch06_ch07_inheritance_override_redef_prop_vis",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "public func CheckMembersWithInheritedDecls(",
+        "public func UpdateInheritedMemberIfNeeded(",
+        "private func AreReturnTypesCompatible(",
+        "private func DiagnoseForUnimplementedInterfaces(",
+        "private func CheckInheritanceAttributes(",
+        "private func CheckPropertyInheritance(",
+        "private func CheckImplementationRelation(",
+        "private func CheckMutModifierCompatible(",
+        "private func CheckAccessVisibility(",
+        "sema_property_must_implement_both"
+      ]
+    },
+    {
+      "case": "ch06_generic_constraint_override_check",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/GenericInheritanceChecker.cj",
+      "symbols": [
+        "public func GetAllGenericUpperBounds(",
+        "public func CheckGenericTypeBoundsMapped(",
+        "sema_generic_constraint_not_looser"
+      ]
+    },
+    {
+      "case": "ch06_ctor_delegation_nonparam_super_and_finalizer",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/DeclCheck.cj",
+      "symbols": [
+        "private func HasNonParamCtorForClass(",
+        "private func CheckConstructor(",
+        "private func CheckCallsInConstructor(",
+        "private func CheckConstructorSuper(",
+        "private func CheckFinalizer(",
+        "private func SynthesizePropDecl("
+      ]
+    },
+    {
+      "case": "ch06_ctor_cycle_check",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Utils.cj",
+      "symbols": [
+        "private func CheckRecursiveCtorFoundCycle(",
+        "public func CheckRecursiveConstructorCall("
+      ]
+    },
+    {
+      "case": "ch06_definite_init_this_escape_and_static_init",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "symbols": [
+        "private func IsAllMembersInitialized(",
+        "private func NotAssignableVariable(",
+        "private func CheckStaticInitForTypeDecl(",
+        "private func CheckIllegalMemberAccess(",
+        "private func CheckInitInRefExpr(",
+        "private func CheckInitInMemberAccess(",
+        "private func CheckInitInConstructors("
+      ]
+    },
+    {
+      "case": "ch06_open_ctor_and_finalizer_reference_guards",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckReference.cj",
+      "symbols": [
+        "func CheckImmutableFuncAccessMutableFunc(",
+        "func CheckForbiddenFuncReferenceAccess(",
+        "func CheckForbiddenMemberAccess(",
+        "private func CheckUsageOfThis(",
+        "private func CheckUsageOfSuper("
+      ]
+    },
+    {
+      "case": "ch06_ctor_and_finalizer_closure_capture",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/ClosureCapture.cj",
+      "symbols": [
+        "private func IsFieldCapturedOutside(",
+        "public func CanTargetOfRefBeCapturedCaseNominalDecl(",
+        "public func CanTargetOfRefBeCapturedCaseMutFunc("
+      ]
+    },
+    {
+      "case": "ch07_prop_decl_and_enum_struct_interface_checks",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckDecl.cj",
+      "symbols": [
+        "public func CheckPropDecl(",
+        "public func CheckEnumDecl(",
+        "private func TypeCheckDeclCheckImplementedInterfaces(",
+        "public func TypeCheckDeclCheckStructInheritedTypes(",
+        "sema_immutable_type_illegal_property"
+      ]
+    },
+    {
+      "case": "ch07_prop_accessor_inheritance_check",
+      "repo": "cjcj",
+      "file": "packages/sema/src/DeclAttributeChecker.cj",
+      "symbols": [
+        "private func CanInheritAccessor(",
+        "private func CheckPropDeclAttributes(",
+        "sema_property_must_have_accessors",
+        "sema_immutable_property_with_setter"
+      ]
+    },
+    {
+      "case": "ch07_immutable_type_extend_and_any_check",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "symbols": [
+        "private func TypeCheckExtendDiagNonExtendableCoreInterface(",
+        "public func CheckImmutableInheritance(",
+        "public func CheckExtendDeclAfterBodies("
+      ]
+    },
+    {
+      "case": "ch06_this_return_type_override_check",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckUtil.cj",
+      "symbols": [
+        "public func IsFuncReturnThisType(",
+        "public func CheckThisTypeCompatibility("
+      ]
+    }
+  ]
+}

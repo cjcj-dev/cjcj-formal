@@ -75,6 +75,11 @@ static double stub_strtod(const char* s, char** end)
 #define strtod stub_strtod
 #endif
 
+#if defined(__CPROVER__) && defined(EXT_LEN) && EXT_LEN < 8
+/* Avoid CBMC symbolically unrolling 16B/8B SWAR loops that are unreachable for EXT_LEN < 8. */
+#undef __BYTE_ORDER__
+#endif
+
 #include EXT_JSON_STREAM_UTILS_C
 
 #ifdef __CPROVER__

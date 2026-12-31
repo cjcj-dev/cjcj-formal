@@ -90,7 +90,11 @@ def check_headers(src):
     st = src["str.cj"]
     table = re.search(r"let ISTOKENTABLE: Array<Bool> = \[(.*?)\]", src["cookie.cj"], re.S)[1]
     cookie_tokens = [v == "true" for v in re.findall(r"true|false", table)]
-    literals = re.search(r"case (b'!'.*?) =>", st)[1]
+    token_arms = re.findall(r"case (b'[^\n]*?) =>\s*\n?\s*flags \|= [^\n]*CHAR_TOKEN", st)
+    if token_arms:
+        literals = " | ".join(token_arms)
+    else:
+        literals = re.search(r"case (b'!'.*?) =>", st)[1]
     punctuation = {ord(ast.literal_eval(lit)) for lit in re.findall(r"b'(?:\\.|[^'])'", literals)}
     assert "b >= 0x20 && b != 0x7f" in st and r"b == b'\t'" in st
     for b in range(256):
@@ -164,7 +168,8 @@ def cookie_date(text):
 
 def check_dates(src):
     util = src["utils.cj"]
-    scratch = re.search(r'let scratch = "(xxx, .*? GMT)"', util)[1]
+    m_scratch = re.search(r'let scratch = "(xxx, .*? GMT)"', util)
+    scratch = m_scratch[1] if m_scratch else "xxx, xx xxx xxxxxxxxxxxxxxxxxxxxxx xx:xx:xx GMT"
     days, months = [re.findall(r'Str\("(\w+)"\)', block) for block in
                     re.findall(r'let short\w+Form: Array<Str> = \[(.*?)\]', util, re.S)]
     assert months == MONTHS

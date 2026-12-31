@@ -1,0 +1,125 @@
+{
+  "suite": "spec_ch12_ch15_exc_concurrency",
+  "anchors": [
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/ThrowExpr.cj",
+      "symbols": [
+        "private func isCoreThrowableTy(typeManager: TypeManager, ty: Ty): Bool {",
+        "private func isThrowableClassOrGeneric(typeManager: TypeManager, exprTy: Ty, exceptionTy: Option<Ty>, errorTy: Option<Ty>): Bool {",
+        "public func SynThrowExpr(typeManager: TypeManager, te: ThrowExpr,"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TryExpr.cj",
+      "symbols": [
+        "private func ChkTryWildcardPattern(target: Ty, pattern: WildcardPattern, included: ArrayList<Ty>,",
+        "private func ChkExceptTypePattern(typeManager: TypeManager, exceptPattern: ExceptTypePattern,",
+        "private func ChkTryExprCatchPatterns(typeManager: TypeManager, te: TryExpr,",
+        "private func ChkTryExprFinallyBlock(typeManager: TypeManager, te: TryExpr,",
+        "private func SynTryWithResourcesExpr(typeManager: TypeManager, te: TryExpr,",
+        "public func SynTryExpr(typeManager: TypeManager, te: TryExpr, diag: BasicDiagnosticEngine,",
+        "public func ChkTryExpr(typeManager: TypeManager, target: Ty, te: TryExpr,"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeChecker.cj",
+      "symbols": [
+        "case ASTKind.TRY_EXPR =>",
+        "case ASTKind.SYNCHRONIZED_EXPR =>",
+        "case ASTKind.THROW_EXPR =>"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/TryExpr.cj",
+      "symbols": [
+        "private func CreateTryInFinally(typeManager: TypeManager, context: Option<ASTContext>, exceptionDecl: ClassDecl, someTy: FuncTy,",
+        "private func CreateTryCatchFinally(typeManager: TypeManager, context: Option<ASTContext>, exceptionDecl: ClassDecl, someTy: FuncTy,",
+        "private func CreateOuterTryBlock(typeManager: TypeManager, context: Option<ASTContext>, exceptionDecl: ClassDecl, someTy: FuncTy,",
+        "public func DesugarTryWithResourcesExpr(typeManager: TypeManager, pkg: Package, tryExpr: TryExpr,"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorException.cj",
+      "symbols": [
+        "public func Visit(expr: AstTryExpr): Option<IrVal> {",
+        "public func Visit(expr: AstThrowExpr): Option<IrVal> {",
+        "private func TranslateCatchBlocks(expr: AstTryExpr, resultLoc: Option<IrVal>, endBlock: BlockId): Option<BlockId> {",
+        "private func TranslateExceptionPattern(pattern: AstPattern, exceptionValue: IrVal): (BlockId, BlockId) {",
+        "private func TranslateFinally(finallyBlock: AstBlock, exceptionBlock: BlockId, normalBlock: BlockId,"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/SpawnExpr.cj",
+      "symbols": [
+        "public func CheckSpawnArgValid(typeManager: TypeManager, arg: Expr,",
+        "public func SynSpawnExpr(typeManager: TypeManager, se: SpawnExpr,",
+        "public func ChkSpawnExpr(typeManager: TypeManager, target: Ty, se: SpawnExpr,",
+        "internal func CheckSpawnExprWithTarget(ctx: ASTContext, target: Ty, expr: SpawnExpr): Bool {"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/SpawnExpr.cj",
+      "symbols": [
+        "public func DesugarSpawnArgExpr(typeManager: TypeManager, expr: SpawnExpr): Unit {",
+        "public func DesugarSpawnExpr(typeManager: TypeManager, expr: SpawnExpr): Unit {"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/SynchronizedExpr.cj",
+      "symbols": [
+        "public func ChkSyncExpr(typeManager: TypeManager, se: SynchronizedExpr,",
+        "public func SynSyncExpr(typeManager: TypeManager, se: SynchronizedExpr, lockTy!: Option<Ty> = None,"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+      "symbols": [
+        "private func DesugarSynchronizedExpr(expr: SynchronizedExpr): Unit {"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbols": [
+        "public func TypeCheckClassLikeCheckThreadContextInheritance("
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/ClosureCapture.cj",
+      "symbols": [
+        "public func CheckLegalUseOfClosure(expr: Expr, kind: BasicDiagKindRefactor, lambdaSource: LambdaSource): Unit {",
+        "private func CheckClosuresSingleRoot(ctx: ASTContext, node: Node): Unit {"
+      ]
+    },
+    {
+      "model": "SpecExcConcurrency",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderIntrinsic.cj",
+      "symbols": [
+        "private func DecodeAtomicOrderingArg(args: ArrayList<CGValue>, index: Int64): UInt32 {",
+        "private func CallAtomicPrimitiveIntrinsics(kind: IntrinsicKind, args: ArrayList<CGValue>,"
+      ]
+    }
+  ]
+}

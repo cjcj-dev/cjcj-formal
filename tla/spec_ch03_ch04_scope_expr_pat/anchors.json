@@ -1,0 +1,230 @@
+{
+  "suite": "spec_ch03_ch04_scope_expr_pat",
+  "anchors": [
+    {
+      "case": "scope_manager_and_loop_jump_boundary",
+      "repo": "cjcj",
+      "file": "packages/sema/src/ScopeManager.cj",
+      "symbols": [
+        "public func InitializeScope(ctx: ASTContext): Unit {",
+        "public func FinalizeScope(ctx: ASTContext): Unit {",
+        "public static func GetRefLoopSymbol(ctx: ASTContext, self: Node): Option<Symbol> {",
+        "private func ScopeContainsJump(root: Option<Expr>, self: Node): Bool {",
+        "private func IsRefLoopSymbol(symbol: Symbol, self: Node): Bool {"
+      ]
+    },
+    {
+      "case": "scope_collector_lexical_constructs",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Collector.cj",
+      "symbols": [
+        "private func CollectCondition(ctx: ASTContext, e: Expr): Unit {",
+        "private func AssignIfExpr(ctx: ASTContext, ie: IfExpr): Unit {",
+        "private func AssignForInExpr(ctx: ASTContext, fie: ForInExpr): Unit {",
+        "private func AssignWhileExpr(ctx: ASTContext, we: WhileExpr): Unit {",
+        "private func AssignDoWhileExpr(ctx: ASTContext, dwe: DoWhileExpr): Unit {",
+        "private func AssignMatchCase(ctx: ASTContext, mc: MatchCase): Unit {",
+        "private func AssignTryExpr(ctx: ASTContext, te: TryExpr): Unit {"
+      ]
+    },
+    {
+      "case": "scope_lookup_shadowing_and_order",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LookUpImpl.cj",
+      "symbols": [
+        "private func isDefinedAfter(target: Decl, ref: Node): Bool {",
+        "private func isNodeInVarDecl(ctx: ASTContext, node: Node, vd: VarDecl): Bool {",
+        "private func findRealResult(",
+        "private func lookupImpl(",
+        "public func Lookup("
+      ]
+    },
+    {
+      "case": "def_init_mutability_and_findings",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "symbols": [
+        "private func NotAssignableVariable(vd: VarDecl, inInitFunction: Bool): Bool {",
+        "private func IsAssignLetDefinedOuterLoop(ctx: ASTContext, vd: VarDecl, curExpr: Expr): Bool {",
+        "private func MayBeStructTy(target: VarDecl): Bool {",
+        "private func CheckLetFlag(assignOrInc: Expr, expr: Expr): Unit {",
+        "private func CheckLetFlagInMemberAccess(assignExpr: Expr, member: MemberAccess, inInitFunction: Bool): Unit {",
+        "private func CheckInitInAssignExpr(assign: AssignExpr): Bool {",
+        "private func CheckInitInWhileExpr(whileExpr: WhileExpr): Bool {",
+        "private func CheckInitInDoWhileExpr(loop: DoWhileExpr): Bool {",
+        "private func CheckInitInForInExpr(forIn: ForInExpr): Bool {",
+        "private func CheckInitInBinaryExpr(binary: BinaryExpr): Bool {",
+        "private func CheckInitInMatchExpr(matchExpr: MatchExpr): Bool {",
+        "private func CheckInitInIfExpr(ifExpr: IfExpr): Bool {"
+      ]
+    },
+    {
+      "case": "struct_mut_func_access_and_chain_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbols": [
+        "public func MaybeStruct(ty: Ty): Bool {",
+        "public func CheckMutationInStruct(diag: BasicDiagnosticEngine, ctx: ASTContext, expr: Expr): Unit {",
+        "public func CheckLetInstanceAccessMutableFunc(",
+        "public func CheckMutationInStructNonMut(diag: BasicDiagnosticEngine, structDecl: StructDecl, expr: Expr): Unit {"
+      ]
+    },
+    {
+      "case": "pattern_typing_irrefutability_and_scope_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckPattern.cj",
+      "symbols": [
+        "public func ChkConstPattern(",
+        "public func ChkTypePattern(",
+        "public func ChkVarPattern(",
+        "public func ChkEnumPattern(",
+        "public func ChkVarOrEnumPattern(",
+        "public func ChkTuplePattern(",
+        "public func IsIrrefutablePattern(pattern: Pattern): Bool {"
+      ]
+    },
+    {
+      "case": "pattern_enum_ctor_flat_lookup_finding",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTContext.cj",
+      "symbols": [
+        "public func IsEnumConstructor(name: String): Bool {",
+        "public func InsertEnumConstructor(name: String, argSize: UInt64, decl: Decl,"
+      ]
+    },
+    {
+      "case": "pattern_exhaustiveness_and_reachability",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "symbols": [
+        "public func IsCoveredBy(typeManager: TypeManager, other: PatternCtor): Bool {",
+        "public func CanSpecialize(typeManager: TypeManager, otherCtor: PatternCtor): Bool {",
+        "public func FindWitnesses(vec: PatternStack): ArrayList<PatternStack> {",
+        "private static func SplitWildcard(",
+        "private func FindWitnessesForExpandedOr(vecs: ArrayList<PatternStack>): ArrayList<PatternStack> {",
+        "public func CheckMatchExprHasSelectorExhaustivenessAndReachability("
+      ]
+    },
+    {
+      "case": "match_or_pattern_and_unused_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckMatchExpr.cj",
+      "symbols": [
+        "public func ChkNoVarPatternInOrPattern(",
+        "public func ChkPatternsSameASTKind(",
+        "public func CheckMatchExprNoSelectorExhaustiveness(",
+        "public func SynNormalMatchCaseBody(",
+        "public func ChkMatchExprHasSelector("
+      ]
+    },
+    {
+      "case": "unused_match_dispatch_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeChecker.cj",
+      "symbols": [
+        "case ASTKind.IF_EXPR =>",
+        "case ASTKind.MATCH_EXPR =>",
+        "let matchTy = this.SynMatchExpr(ctx, matchExpr)"
+      ]
+    },
+    {
+      "case": "if_let_while_let_and_dowhile_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/IfExpr.cj",
+      "symbols": [
+        "private func CollectVariables(ctx: ASTContext, node: Node): ArrayList<Node> {",
+        "private func CheckLetPatternCondition(",
+        "internal func CheckConditionWithBindings(",
+        "if (pos == SynPos.UNUSED) {"
+      ]
+    },
+    {
+      "case": "loops_and_dowhile_condition_finding",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LoopExprs.cj",
+      "symbols": [
+        "private func SynthesizeForInExpr(ctx: ASTContext, forInExpr: ForInExpr): Ty {",
+        "public func SynWhileExpr(ctx: ASTContext, we: WhileExpr): Ty {",
+        "public func SynDoWhileExpr(ctx: ASTContext, dwe: DoWhileExpr): Ty {"
+      ]
+    },
+    {
+      "case": "expr_is_as_jump_return_nothing",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/IsAsExprs.cj",
+      "symbols": [
+        "public func SynIsExpr(typeManager: TypeManager, ie: IsExpr): Ty {",
+        "public func SynAsExpr(typeManager: TypeManager, ae: AsExpr, optionDecl: Option<EnumDecl>,"
+      ]
+    },
+    {
+      "case": "expr_jump_and_return_nothing_typing",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/JumpExpr.cj",
+      "symbols": [
+        "public func SynLoopControlExpr(ctx: ASTContext, je: JumpExpr): Ty {",
+        "let nothingTy = TypeManager.GetNothingTy()"
+      ]
+    },
+    {
+      "case": "expr_return_nothing_typing",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/ReturnExpr.cj",
+      "symbols": [
+        "public func SynReturnExpr(typeManager: TypeManager, re: ReturnExpr): Ty {",
+        "internal func SynthesizeReturnExpr(ctx: ASTContext, re: ReturnExpr): Ty {"
+      ]
+    },
+    {
+      "case": "expr_binary_coalescing_short_circuit",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/BinaryExpr.cj",
+      "symbols": [
+        "private func SynLogicalExpr(",
+        "private func SynShiftExpr(",
+        "private func SynCoalescingExpr(",
+        "private func ChkCoalescingExpr("
+      ]
+    },
+    {
+      "case": "overflow_strategy_sema_and_chir",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckOverflow.cj",
+      "symbols": [
+        "private func EffectiveOverflowStrategy(",
+        "private func WalkOverflowSubtree(",
+        "public func SetOverflowStrategyForPackages("
+      ]
+    },
+    {
+      "case": "chir_overflow_arithmetic_semantics",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "public static func IsIntOverflow(",
+        "public static func IsUIntOverflow(",
+        "public static func IsExpOverflow(",
+        "private func IsSignedDivOverflow(",
+        "private func IsSignedModOverflow("
+      ]
+    },
+    {
+      "case": "chir_assignment_eval_order",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorAssignment.cj",
+      "symbols": [
+        "private func TranslateTrivialAssign(",
+        "private func TranslateCompoundAssign("
+      ]
+    },
+    {
+      "case": "chir_rules_checking_and_ctor_let_finding",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRulesChecking.cj",
+      "symbols": [
+        "private func CheckAssignments(body: ChirFuncArena, out: ArrayList<ArenaFinding>): Unit {",
+        "private class ArenaConstructorCheck {"
+      ]
+    }
+  ]
+}

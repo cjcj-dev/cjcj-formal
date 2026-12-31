@@ -19,8 +19,8 @@
     },
     {
       "model": "check_cookie_header_smt", "repo": "stdx", "file": "src/stdx/net/http/str.cj",
-      "symbols": ["Str", "fieldBytes", "isHttpTokenByte", "isValidToken", "isValidHeaderValue", "headerCandidate", "headerId", "equals", "toLower", "hashCode"],
-      "patterns": ["toLower\\(a\\) != toLower\\(b\\)", "122 - 90", "h = \\(h << 5\\) \\+ h \\+ UInt32\\(toLower\\(raw\\[i\\]\\)\\)"]
+      "symbols": ["Str", "identifyHeaderSlice", "isHttpTokenByte", "isValidToken", "isValidHeaderValue", "headerId", "equals", "toLower", "hashCode"],
+      "patterns": ["122 - 90", "h = \\(h << 5\\) \\+ h \\+ UInt32\\(toLower\\(raw\\[i\\]\\)\\)"]
     },
     {
       "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/message_utils.cj",

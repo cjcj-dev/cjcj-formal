@@ -1,0 +1,187 @@
+{
+  "suite": "spec_ch02_ch09_types_generics",
+  "anchors": [
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func IsSubtype(leaf: Ty, root: Ty, implicitBoxed!: Bool = true, allowOptionBox!: Bool = true,",
+        "private func ComputeSubtype(leaf: Ty, root: Ty, implicitBoxed: Bool, allowOptionBox: Bool,",
+        "public func IsFuncSubtype(leaf: Ty, root: Ty,",
+        "public func IsFuncParametersSubtype(leaf: FuncTy, root: FuncTy,",
+        "public func IsTupleSubtype(leaf: Ty, root: Ty,",
+        "public func IsTyEqual(subTy: Ty, baseTy: Ty): Bool {",
+        "public func IsFuncTySubType(type1: FuncTy, type2: FuncTy): Bool {",
+        "public func GetAllCommonSuperTys(tys: TySet): TySet {",
+        "public func SubstituteTypeAliasInTy(ty: Ty, needSubstituteGeneric!: Bool = false,",
+        "private func isGenericSubtype(leaf: Ty, root: Ty, implicitBoxed: Bool, allowOptionBox: Bool,",
+        "private func isClassLikeSubtype(leaf: Ty, root: Ty, implicitBoxed: Bool, allowOptionBox: Bool,",
+        "private func isStructOrEnumSubtype(leaf: Ty, root: Ty, implicitBoxed: Bool, allowOptionBox: Bool,",
+        "private func CheckGenericConstraints(decl: Decl, instantiateMap: TypeSubst): Bool {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeRelations.cj",
+      "symbols": [
+        "public func SameTypeArgs(lhs: ArrayList<Ty>, rhs: ArrayList<Ty>): Bool {",
+        "private func SameNominalTy(lhs: Ty, rhs: Ty): Bool {",
+        "public func SameTy(lhs: Ty, rhs: Ty): Bool {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/JoinAndMeet.cj",
+      "symbols": [
+        "private func FindSmallestTy(tm: TypeManager, tys: TySet, order: TyOrder): Ty {",
+        "private func ModeBound(tm: TypeManager, mode: JoinMeetMode): Ty {",
+        "private func JoinOrMeetFuncTy(tm: TypeManager, mode: JoinMeetMode, tys: TySet, ignoredTyVars: TySet,",
+        "private func JoinOrMeetTupleTy(tm: TypeManager, mode: JoinMeetMode, tys: TySet, ignoredTyVars: TySet,",
+        "private func InsertRealJoinTy(tm: TypeManager, realTys: TySet, ty: Ty, ignoredTyVars: TySet): Unit {",
+        "private func InsertRealMeetTy(tm: TypeManager, realTys: TySet, ty: Ty, ignoredTyVars: TySet,",
+        "private func BatchJoin(tm: TypeManager, tys: TySet, ignoredTyVars: TySet,",
+        "private func BatchMeet(tm: TypeManager, tys: TySet, ignoredTyVars: TySet,",
+        "private func ToUserVisibleTy(tm: TypeManager, ty: Ty, curFile: Option<File>): Ty {",
+        "public func JoinAsVisibleTy(tm: TypeManager, tys: TySet, ignoredTyVars!: TySet = TySet(),",
+        "public func MeetAsVisibleTy(tm: TypeManager, tys: TySet, ignoredTyVars!: TySet = TySet(),"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckGeneric.cj",
+      "symbols": [
+        "public func CheckGenericConstraints(ctx: ASTContext, typeManager: TypeManager, diag: BasicDiagnosticEngine,",
+        "public func CheckInstTyWithUpperbound(typeManager: TypeManager, typeMapping: TypeSubst): Bool {",
+        "private func HasIncompleteStaticFuncOrProp(ctx: ASTContext, decl: InheritableDecl,",
+        "private func CheckInstTyWithUpperbound(ctx: ASTContext, typeMapping: TypeSubst, instTys: ArrayList<Ty>,",
+        "public func CheckInstTypeCompleteness(ctx: ASTContext, expr: NameReferenceExpr): Bool {",
+        "public func CheckGenericDeclInstantiation(decl: Option<Decl>, typeArgs: ArrayList<Ty>,"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Assumption.cj",
+      "symbols": [
+        "func IsGenericParamExistInUpperBounds(gTy: GenericsTy, upper: Ty): Bool {",
+        "func AreUpperBoundsDirectlyRecursive(visitedGenerics: HashSet<Ptr<GenericsTy>>, upperBound: Ty): Bool {",
+        "func CheckAndReduceUpperBounds(typeManager: TypeManager, genericTy: GenericsTy,",
+        "func ValidRecursiveConstraintCheck(diag: BasicDiagnosticEngine, generic: Generic): Bool {",
+        "func SanityCheckForClassUpperBounds(typeManager: TypeManager, diag: BasicDiagnosticEngine,",
+        "func SanityCheckForOneGenericTy(typeManager: TypeManager, diag: BasicDiagnosticEngine,",
+        "func ExposeGenericUpperBounds(ctx: ASTContext, generic: Generic): Unit {",
+        "public func Assumption(typeManager: TypeManager, typeConstraintCollection: TyVarEnv,"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PreCheck.cj",
+      "symbols": [
+        "private func IgnoreAssumptionForTypeAliasDecls(decls: ArrayList<Decl>): Unit {",
+        "private func CheckAssumption(typeManager: TypeManager, ctx: ASTContext, diag: BasicDiagnosticEngine,",
+        "public func CollectAndCheckAssumption(ctx: ASTContext): Unit {",
+        "private func AddObjectSuperClass(ctx: ASTContext, pkg: Package, classDecl: ClassDecl,"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheck.cj",
+      "symbols": [
+        "public func ConstructDiagInfoForCycle(root: Decl, path: ArrayList<Decl>): String {",
+        "private func CheckTypeAliasCycleForOneDecl(diag: Option<BasicDiagnosticEngine>, tad: TypeAliasDecl,",
+        "private func CheckTypeAliasCycleForOneType(diag: Option<BasicDiagnosticEngine>, typeNode: Type,",
+        "public func TypeAliasCircleCheck(diag: Option<BasicDiagnosticEngine>, ctx: ASTContext): Unit {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckType.cj",
+      "symbols": [
+        "private func CheckExpandedAliasConstraints(diag: BasicDiagnosticEngine, tm: TypeManager, typeNode: Type,",
+        "public func CheckTypeParametersForAliasRef(",
+        "private func HandleAliasForRefType(diag: BasicDiagnosticEngine, tm: TypeManager, refType: RefType,",
+        "private func CheckRefTypeWithRealTarget(diag: BasicDiagnosticEngine, tm: TypeManager,"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckDecl.cj",
+      "symbols": [
+        "public func GetUnusedTysInTypeAlias(tad: TypeAliasDecl): ArrayList<Ty> {",
+        "public func CheckTypeAliasAccess(diag: BasicDiagnosticEngine, tad: TypeAliasDecl): Unit {",
+        "public func CheckTypeAlias("
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeAlias.cj",
+      "symbols": [
+        "private func GenerateTypeMappingForTypeAliasDecl(tad: TypeAliasDecl): TypeSubst {",
+        "private func GenerateTypeMappingForTypeAliasUse(tad: TypeAliasDecl, usage: NameReferenceExpr): TypeSubst {",
+        "private func GetLastTypeAliasTarget(decl: TypeAliasDecl): TypeAliasDecl {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Utils.cj",
+      "symbols": [
+        "private class StructRecursionChecker {",
+        "public func CheckValueTypeRecursive(pkg: Package): Unit {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/EliminateRecursiveTypes.cj",
+      "symbols": [
+        "private class RecursiveTypeGraph {",
+        "public func PerformRecursiveTypesElimination(importedPkgs: ArrayList<PackageDecl>, typeManager: TypeManager): Unit {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/GenericInheritanceChecker.cj",
+      "symbols": [
+        "public func GetAllGenericUpperBounds(typeManager: TypeManager, decl: Decl): ArrayList<TySet> {",
+        "public func CheckGenericTypeBoundsMapped("
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/InstantiatedChecker.cj",
+      "symbols": [
+        "private func WillCauseInfiniteInstantiation(",
+        "func CheckInstDupFuncsRecursively(checker: StructInheritanceChecker, cache: InstantiationNodeCache,"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "symbols": [
+        "public func RequireInstantiation(decl: Decl, eager!: Bool = false): Bool {"
+      ]
+    },
+    {
+      "model": "SpecTypesGenerics",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "symbols": [
+        "public func CollectPackageMonoItems(pkg: Package, typeManager: TypeManager, mangler: BaseMangler,",
+        "private func Register(decl: Decl, ctx: MonoBindings, owner: Option<MonoItem>): Option<MonoItem> {"
+      ]
+    }
+  ]
+}

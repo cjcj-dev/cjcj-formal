@@ -1,0 +1,81 @@
+[SPEC] Chapter 01 keywords and suffixes, BNF operator spellings, layers and repetition checked
+[PASS] 68 symbol anchors in 9 files under /root/cj_build/wt_010_cjcj
+[SOURCE SMT] strict precedence Soundness 22 extra pairs, Completeness 22 missing pairs
+[SOURCE] 67 hard, 11 contextual, 40 operator spellings
+[PASS] BFS Soundness + Completeness, 13257 distinct states
+[CONTROL] BFS Soundness violated by comment ('+', '-')
+[CONTROL] BFS Completeness violated by rawId ('s',)
+Z3 4.13.3 timeout=15000 ms/query
+[SMT] Ident / RawIdent  Soundness UNSAT  Completeness UNSAT
+[SMT] ContextIdent in identifier position  Soundness UNSAT  Completeness UNSAT
+[SMT] booleanLiteral  Soundness UNSAT  Completeness UNSAT
+[SMT] canonical name keys (given NFC)  Soundness UNSAT  Completeness UNSAT
+[SMT] IntegerLiteral  Soundness UNSAT  Completeness UNSAT
+[SMT] FloatLiteral decimal / hex  Soundness UNSAT  Completeness UNSAT
+[SMT] EscapeSeq / UniCharacterLiteral  Soundness UNSAT  Completeness UNSAT
+[SMT] RuneLiteral  Soundness UNSAT  Completeness UNSAT
+[SMT] SingleCharByte  Soundness UNSAT  Completeness UNSAT
+[SMT] ByteEscapeSeq  Soundness UNSAT  Completeness UNSAT
+[SMT] lineStringLiteral  Soundness UNSAT  Completeness UNSAT
+[SMT] multiLineStringLiteral  Soundness UNSAT  Completeness UNSAT
+[SMT] MultiLineRawStringLiteral / first close  Soundness UNSAT  Completeness UNSAT
+[SMT] line / multiline interpolation  Soundness UNSAT  Completeness UNSAT
+[SMT] DelimitedComment / balanced hole braces  Soundness UNSAT  Completeness UNSAT
+[SMT] LineComment body  Soundness UNSAT  Completeness UNSAT
+[SMT] NL token  Soundness UNSAT  Completeness UNSAT
+[SMT] end / longest match  Soundness UNSAT  Completeness UNSAT
+[SMT] BNF infix grouping / associativity  Soundness UNSAT  Completeness UNSAT
+[SMT] operator spelling to precedence  Soundness UNSAT  Completeness UNSAT
+[SMT] rangeExpression optional step  Soundness UNSAT  Completeness UNSAT
+[SMT] assignment LHS  Soundness UNSAT  Completeness UNSAT
+[SMT] prefixUnary / postfix / incAndDec  Soundness UNSAT  Completeness UNSAT
+[PASS] 23 bidirectional SMT checks, 37 SAT negative controls
+[PASS] TLC checked both directions, 13257 distinct states agree with BFS
+[CONTROL] TLC fault 1 violated Soundness
+[CONTROL] TLC fault 2 violated Completeness
+[PROBE] 5338 inputs including 1600 ordered operator pairs
+[OBSERVED] left fold on repeated operators |> ~> || && | ^ & << >> + - * / %
+[OBSERVED] right fold on repeated operators ?? **
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Lexer.cj:660 | reserved word usable as name | 'from'
+[FIND-FP] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Lexer.cj:815 | ordinary name reserved | 'with'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Tokens.cj:441 | extra contextual role | 'common'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Tokens.cj:442 | extra contextual role | 'features', 'specific'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | missing strict order (looser, tighter) | ('..', '!='), ('..', '&'), ('..', '<'), ('..', '<='), ('..', '=='), ('..', '>'), ('..', '>='), ('..', '^'), ('..', 'as'), ('..', 'is'), ('..', '|')
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | missing strict order (looser, tighter) | ('..=', '!='), ('..=', '&'), ('..=', '<'), ('..=', '<='), ('..=', '=='), ('..=', '>'), ('..=', '>='), ('..=', '^'), ('..=', 'as'), ('..=', 'is'), ('..=', '|')
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | extra strict order (looser, tighter) | ('!=', '..'), ('&', '..'), ('<', '..'), ('<=', '..'), ('==', '..'), ('>', '..'), ('>=', '..'), ('^', '..'), ('as', '..'), ('is', '..'), ('|', '..')
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | extra strict order (looser, tighter) | ('!=', '..='), ('&', '..='), ('<', '..='), ('<=', '..='), ('==', '..='), ('>', '..='), ('>=', '..='), ('^', '..='), ('as', '..='), ('is', '..='), ('|', '..=')
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Lexer.cj:660 | ordinary identifier produced 'from', expected rejection | 'from'
+[FIND-FP] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Lexer.cj:815 | ordinary identifier missing ('with',) | 'with'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Package Declarations and Package Imports L424-430,456-462 | cjcj/packages/parse/src/ParseImports.cj:263 | raw package prefix produced 'ok', expected rejection | 'import `a.b`.foo\n', 'import `a b`.foo\n', 'import `a-b`.foo\n', 'import `if`.foo\n'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Lexer.cj:660 | binding name produced 'ok', expected rejection | 'func f() { let from = 0 }'
+[FIND-FP] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Identifiers and Keywords L17-63,79-126 | cjcj/packages/lex/src/Lexer.cj:815 | binding name missing ('ok',) | 'func f() { let with = 0 }'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Floating-Point Literals L336-378 | cjcj/packages/lex/src/Lexer.cj:1747 | numeric literal produced 'float_literal', expected rejection | '0_.1', '0_.1E-03', '0_.1E-03f16', '0_.1E-03f32', '0_.1E-03f64', '0_.1e0', '0_.1e0f16', '0_.1e0f32', '0_.1e0f64', '0_.1f16', '0_.1f32', '0_.1f64', '0_E-03', '0_E-03f16', '0_E-03f32', '0_E-03f64', '0_e0', '0_e0f16', '0_e0f32', '0_e0f64'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Rune Literals L509-540 | cjcj/packages/lex/src/Lexer.cj:2554 | literal produced 'char_literal', expected rejection | "r'\r'", 'r"\r"'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §String Literals L419-445 | cjcj/packages/lex/src/Lexer.cj:2205 | literal produced 'string_literal', expected rejection | "'\r'", '"\r"'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §String Literals L419-445 | cjcj/packages/lex/src/Lexer.cj:2300 | literal produced 'string_literal', expected rejection | '"${#"a\nb"#}"'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §String Literals L419-445 | cjcj/packages/lex/src/Lexer.cj:2282 | literal produced 'string_literal', expected rejection | '"${"""\nx"""}"'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1317-1337 | cjcj/packages/lex/src/Lexer.cj:2962 | literal produced 'jstring_literal', expected rejection | 'J"x"'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Lexical Grammar / Literals L288-322 | cjcj/packages/lex/src/Lexer.cj:2584 | literal produced 'rune_byte_literal', expected rejection | 'b\'"\''
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Lexical Grammar / Literals L288-322 | cjcj/packages/lex/src/Lexer.cj:2619 | literal missing ('byte_string_array_literal',) | 'b"abc"'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Comments L630-650 | cjcj/packages/lex/src/Lexer.cj:2495 | comment boundary produced 'ok', expected rejection | 'a //x\rb'
+[FIND-FP] cangjie_spec/docs/Chapter_01_Lexical_Structure.md §Semicolons and Newlines L128-183 | cjcj/packages/parse/src/ParseExpr.cj:773 | longest expression before operator missing ('ok',) | 'a\n?? b', 'a\n- b', 'a\r\n?? b', 'a\r\n- b'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | infix AST root column produced '8', expected ('3',) | 'a .. b | c', 'a .. b ^ c', 'a .. b & c', 'a .. b != c', 'a .. b == c', 'a .. b < c', 'a .. b > c', 'a .. b <= c', 'a .. b >= c', 'a .. b is c', 'a .. b as c'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | infix AST root column missing ('3',) | 'a .. b | c', 'a .. b ^ c', 'a .. b & c', 'a .. b != c', 'a .. b == c', 'a .. b < c', 'a .. b > c', 'a .. b <= c', 'a .. b >= c', 'a .. b is c', 'a .. b as c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | infix AST root column produced '9', expected ('3',) | 'a ..= b | c', 'a ..= b ^ c', 'a ..= b & c', 'a ..= b != c', 'a ..= b == c', 'a ..= b < c', 'a ..= b > c', 'a ..= b <= c', 'a ..= b >= c', 'a ..= b is c', 'a ..= b as c'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | infix AST root column missing ('3',) | 'a ..= b | c', 'a ..= b ^ c', 'a ..= b & c', 'a ..= b != c', 'a ..= b == c', 'a ..= b < c', 'a ..= b > c', 'a ..= b <= c', 'a ..= b >= c', 'a ..= b is c', 'a ..= b as c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | infix AST root column produced '3', expected ('7',) | 'a | b .. c', 'a ^ b .. c', 'a & b .. c', 'a < 1 .. c', 'a > b .. c'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | infix AST root column missing ('7',) | 'a | b .. c', 'a ^ b .. c', 'a & b .. c', 'a < 1 .. c', 'a > b .. c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | infix AST root column produced '3', expected ('7',) | 'a | b ..= c', 'a ^ b ..= c', 'a & b ..= c', 'a < 1 ..= c', 'a > b ..= c'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | infix AST root column missing ('7',) | 'a | b ..= c', 'a ^ b ..= c', 'a & b ..= c', 'a < 1 ..= c', 'a > b ..= c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | infix AST root column produced '3', expected ('8',) | 'a != b .. c', 'a == b .. c', 'a <= b .. c', 'a >= b .. c'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:404 | infix AST root column missing ('8',) | 'a != b .. c', 'a == b .. c', 'a <= b .. c', 'a >= b .. c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | infix AST root column produced '3', expected ('8',) | 'a != b ..= c', 'a == b ..= c', 'a <= b ..= c', 'a >= b ..= c'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/lex/src/Tokens.cj:405 | infix AST root column missing ('8',) | 'a != b ..= c', 'a == b ..= c', 'a <= b ..= c', 'a >= b ..= c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/parse/src/ParseExpr.cj:649 | infix AST root column produced '8', expected rejection | 'a is b > c', 'a is b <= c', 'a is b >= c', 'a is b << c', 'a is b >> c', 'a is b + c', 'a is b - c', 'a is b * c', 'a is b / c', 'a is b % c', 'a is b ** c', 'a as b > c', 'a as b <= c', 'a as b >= c', 'a as b << c', 'a as b >> c', 'a as b + c', 'a as b - c', 'a as b * c', 'a as b / c', 'a as b % c', 'a as b ** c'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/parse/src/ParseExpr.cj:708 | root column produced '12', expected ('3',) | 'a .. b : c | d'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/parse/src/ParseExpr.cj:708 | root column missing ('3',) | 'a .. b : c | d', 'a ..= b : c == d'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/parse/src/ParseExpr.cj:708 | root column produced '13', expected ('3',) | 'a ..= b : c == d'
+[FIND-UNSOUND] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/parse/src/ParseExpr.cj:686 | nonrecursive range produced 'ok', expected rejection | 'a .. b | c .. d', 'a .. b == c .. d'
+[FIND-FP] cangjie_spec/docs/Chapter_Appendix_BNF.md §Expression Syntax L1135-1243,1651-1705 | cjcj/packages/parse/src/ParseExpr.cj:483 | syntactic postfix/prefix missing ('ok',) | 'f()++', '1++'
+[AUDIT] 201 differences in 41 groups (non-blocking)
+[PASS] verification complete in 2.93s

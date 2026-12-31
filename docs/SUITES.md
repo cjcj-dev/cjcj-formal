@@ -1,8 +1,8 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **128 个验证套件**（共 **132 个执行步骤**：91 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **138 个验证套件**（共 **142 个执行步骤**：101 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
 
-## 1. TLA+ 并发与状态机套件（91 组 / `tla/` 下 122 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（101 组 / `tla/` 下 132 规约）
 
 ### `cjcj-runtime`（24 组 / 40 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -53,6 +53,20 @@
 | `tla/compiler_codegen_aarch64_win64` | `CodegenAarch64Win64`（AArch64/Win64 调用约定、结构体聚合传递与栈帧生成状态机 + Z3） |
 | `tla/compiler_runtime_vtable_apply` | 编译器/运行时 vtable 接口分发与 5 架构 `rt_apply` 汇编桩 ABI Z3 证明 |
 | `tla/compiler_mangle_when_ast` | `MangleWhenModel`（符号修饰/反修饰、`@When` 15 目标配置、AST 克隆与位置比较 + Z3） |
+
+### `cjcj` 语言规范双向验证（Wave 19，覆盖 `cangjie_spec` 全 18 章，10 组 / 10 规约）
+| 套件目录 | 规约 / 覆盖章节与双向验证重点（Soundness + Completeness） |
+|---|---|
+| `tla/spec_ch01_bnf_lexical_grammar` | `SpecLexBnf`（Ch01 词法结构与附录 BNF 关键字、字面量后缀、运算符优先级阶梯） |
+| `tla/spec_ch02_ch09_types_generics` | `SpecTypesGenerics`（Ch02 类型系统与 Ch09 泛型、子类型、`Any`/`Nothing` 与约束） |
+| `tla/spec_ch03_ch04_scope_expr_pat` | `SpecScopeExprPat`（Ch03 作用域/名称遮蔽与 Ch04 表达式、模式匹配及溢出语义） |
+| `tla/spec_ch05_ch10_funcs_overloading` | `SpecFuncsOverload`（Ch05 函数与 Ch10 重载决议、特化偏序与默认/命名参数） |
+| `tla/spec_ch06_ch07_classes_props_init` | `SpecClassesInit`（Ch06 类与接口、Ch07 属性及构造/确定初始化语义） |
+| `tla/spec_ch08_ch11_extend_visibility` | `SpecExtendVis`（Ch08 扩展与 Ch11 包/模块可见性、导出界 `min(ty_vis, iface_vis)` 与孤儿规则） |
+| `tla/spec_ch12_ch15_exc_concurrency` | `SpecExcConcurrency`（Ch12 异常/try-with-resources 与 Ch15 并发/原子/同步内存模型） |
+| `tla/spec_ch13_interop_c_ffi` | `SpecInteropC`（Ch13 C 互操作、`@C` 结构体/函数、无捕获约束与 `CPointer`/`CString` ABI） |
+| `tla/spec_ch14_metaprogramming` | `SpecMetaprogramming`（Ch14 宏展开、Token 引用/插值、属性宏与上下文消息协议） |
+| `tla/spec_ch16_ch17_const_eval_anno` | `SpecConstAnno`（Ch16 编译期常量求值与 Ch17 注解目标、参数及校验规则） |
 
 ### `cjcj-llvm` 后端 Pass（2 组 / 2 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -175,5 +189,5 @@
 ## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 127 份 `anchors.json`，验证 1,626 条文件锚点与 10,825 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 137 份 `anchors.json`，验证 1,774 条文件锚点与 11,471 个符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。
