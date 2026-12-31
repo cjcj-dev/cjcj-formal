@@ -199,6 +199,17 @@ class Wave34(unittest.TestCase):
             trace.with_suffix(".cfg").write_text("SPECIFICATION Spec")
             self.assertNotEqual(sc.fingerprint(folder), before)
 
+    def test_paired_suite_data_affects_receipts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "paired_smt.py").touch()
+            for name in ("models.txt", "policies.txt", "sources.sha256"):
+                data = folder / name
+                data.write_text("original")
+                before = sc.fingerprint(folder)
+                data.write_text("changed")
+                self.assertNotEqual(sc.fingerprint(folder), before, name)
+
     def test_exact_pairs_only(self):
         log = """[PASS] a/fixed: z3 UNSAT (ok)
 [PASS] ab/neg: z3 SAT

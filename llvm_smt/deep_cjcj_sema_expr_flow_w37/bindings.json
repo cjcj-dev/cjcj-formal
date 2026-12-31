@@ -1,0 +1,2956 @@
+{
+  "inspect_unreachable_initializer": {
+    "entry": 175,
+    "effect": "return initExpr.TestAttr(Attribute.UNREACHABLE)",
+    "inputs": {
+      "a": "vd.TestAttr(Attribute.INITIALIZED)",
+      "b": "some:vd.initializer"
+    }
+  },
+  "pending_instance_field": {
+    "entry": 188,
+    "effect": "return false",
+    "inputs": {
+      "a": "member.astKind==ASTKind.VAR_DECL",
+      "b": "member.TestAttr(Attribute.INITIALIZED)"
+    }
+  },
+  "reject_nonconstructor_member_let": {
+    "entry": 198,
+    "effect": "return true",
+    "inputs": {
+      "a": "vd.isVar",
+      "b": "vd.TestAnyAttr(Attribute.GLOBAL,Attribute.INITIALIZED,Attribute.ENUM_CONSTRUCTOR)",
+      "c": "vd.TestAnyAttr(Attribute.IN_STRUCT,Attribute.IN_CLASSLIKE,Attribute.IN_EXTEND)",
+      "d": "inInitFunction"
+    }
+  },
+  "compound_outer_let_read": {
+    "entry": 217,
+    "effect": "return false",
+    "inputs": {
+      "a": "vd.isVar",
+      "b": "some:(curExpr as AssignExpr)",
+      "c": "vd.TestAttr(Attribute.INITIALIZED)",
+      "d": "assign.isCompound"
+    }
+  },
+  "reject_outer_loop_let": {
+    "entry": 217,
+    "effect": "return true",
+    "inputs": {
+      "a": "vd.isVar",
+      "b": "some:(curExpr as AssignExpr)",
+      "c": "vd.TestAttr(Attribute.INITIALIZED)",
+      "d": "assign.isCompound",
+      "e": "occurredInRight.value",
+      "f": "some:GetRefLoopSymbol(ctx,curExpr)",
+      "g": "loopNode.begin>vd.begin"
+    }
+  },
+  "member_walk_initialized_hit": {
+    "entry": 425,
+    "effect": "initialized.value = true",
+    "inputs": {
+      "a": "some:node.GetTarget()",
+      "b": "target.TestAttr(Attribute.INITIALIZED)"
+    }
+  },
+  "restore_missing_init": {
+    "entry": 504,
+    "effect": "decl.EnableAttr(Attribute.INITIALIZED)",
+    "inputs": {
+      "a": "initialized==decl.TestAttr(Attribute.INITIALIZED)",
+      "b": "initialized"
+    }
+  },
+  "restore_excess_init": {
+    "entry": 504,
+    "effect": "decl.DisableAttr(Attribute.INITIALIZED)",
+    "inputs": {
+      "a": "initialized==decl.TestAttr(Attribute.INITIALIZED)",
+      "b": "initialized"
+    }
+  },
+  "collect_live_try_exit": {
+    "entry": 537,
+    "effect": "flowExits.add(InitFlowExit(expr, SaveFlow(), exceptional))",
+    "inputs": {
+      "a": "flowReachable",
+      "b": "exceptional",
+      "c": "flowTryDepth>0"
+    }
+  },
+  "ctor_normal_return_merge": {
+    "entry": 918,
+    "effect": "completion = MergeFlow(completion, exit.state)",
+    "inputs": {
+      "a": "exit.exceptional",
+      "b": "exit.node.astKind==ASTKind.RETURN_EXPR"
+    }
+  },
+  "ctor_completed_field": {
+    "entry": 926,
+    "effect": "uninitialized.initializedDecls.add(member)",
+    "inputs": {
+      "a": "member.astKind==ASTKind.VAR_DECL",
+      "b": "member.TestAttr(Attribute.STATIC)",
+      "c": "completion.reachable",
+      "d": "index.isSome()",
+      "e": "completion.IsDefinite(index.getOrThrow())"
+    }
+  },
+  "ctor_incomplete_field": {
+    "entry": 926,
+    "effect": "uninitialized.decls.add(member)",
+    "inputs": {
+      "a": "member.astKind==ASTKind.VAR_DECL",
+      "b": "member.TestAttr(Attribute.STATIC)",
+      "c": "completion.reachable",
+      "d": "index.isSome()",
+      "e": "completion.IsDefinite(index.getOrThrow())"
+    }
+  },
+  "enum_implicit_init": {
+    "entry": 972,
+    "effect": "vd.EnableAttr(Attribute.INITIALIZED)",
+    "inputs": {
+      "a": "some:vd.initializer",
+      "b": "vd.TestAttr(Attribute.ENUM_CONSTRUCTOR)"
+    }
+  },
+  "immutable_common_ctor": {
+    "entry": 1042,
+    "effect": "DiagCJMPCannotAssignToImmutableCommonInCtor(diag, assignOrInc, refExpr)",
+    "inputs": {
+      "a": "some:(expr as RefExpr)",
+      "b": "some:refExpr.GetTarget()",
+      "c": "some:(target as VarDecl)",
+      "d": "NotAssignableVariable(varDecl,inInitFunction)",
+      "e": "varDecl.isVar",
+      "f": "possibleReassignments.contains(varDecl)",
+      "g": "IsAssignLetDefinedOuterLoop(ctx,varDecl,assignOrInc)",
+      "h": "varDecl.TestAttr(Attribute.COMMON)",
+      "i": "inInitFunction"
+    }
+  },
+  "let_reassignment": {
+    "entry": 1042,
+    "effect": "DiagCannotAssignToImmutable(diag, assignOrInc, refExpr)",
+    "inputs": {
+      "a": "some:(expr as RefExpr)",
+      "b": "some:refExpr.GetTarget()",
+      "c": "some:(target as VarDecl)",
+      "d": "NotAssignableVariable(varDecl,inInitFunction)",
+      "e": "varDecl.isVar",
+      "f": "possibleReassignments.contains(varDecl)",
+      "g": "IsAssignLetDefinedOuterLoop(ctx,varDecl,assignOrInc)",
+      "h": "varDecl.TestAttr(Attribute.COMMON)",
+      "i": "inInitFunction"
+    }
+  },
+  "varray_temporary_base": {
+    "entry": 1042,
+    "effect": "DiagCannotAssignToImmutable(diag, assignOrInc, base)",
+    "inputs": {
+      "a": "some:(expr as RefExpr)",
+      "b": "some:(expr as MemberAccess)",
+      "c": "some:(expr as SubscriptExpr)",
+      "d": "some:subscript.baseExpr",
+      "e": "some:base.GetTy()",
+      "f": "some:(baseTy as VArrayTy)",
+      "g": "base.astKind==ASTKind.SUBSCRIPT_EXPR",
+      "h": "base.astKind==ASTKind.CALL_EXPR"
+    }
+  },
+  "member_let_reassignment": {
+    "entry": 1089,
+    "effect": "DiagCannotAssignToImmutable(diag, assignExpr, member)",
+    "inputs": {
+      "a": "some:member.baseExpr",
+      "b": "some:member.target",
+      "c": "some:(target as VarDecl)",
+      "d": "NotAssignableVariable(varDecl,inInitFunction)",
+      "e": "varDecl.isVar",
+      "f": "possibleReassignments.contains(varDecl)"
+    }
+  },
+  "forbid_struct_temporary_write": {
+    "entry": 1089,
+    "effect": "DiagCannotAssignToImmutable(diag, assignExpr, realBase)",
+    "inputs": {
+      "a": "some:member.baseExpr",
+      "b": "some:member.target",
+      "c": "some:(target as VarDecl)",
+      "d": "realBase.astKind==ASTKind.CALL_EXPR",
+      "e": "realBase.astKind==ASTKind.SUBSCRIPT_EXPR",
+      "f": "isStructBase"
+    }
+  },
+  "forbid_property_struct_write": {
+    "entry": 1089,
+    "effect": "DiagCannotAssignToImmutable(diag, assignExpr, nameRef)",
+    "inputs": {
+      "a": "some:member.baseExpr",
+      "b": "some:member.target",
+      "c": "some:(target as VarDecl)",
+      "d": "some:(memberBase as NameReferenceExpr)",
+      "e": "some:nameRef.GetTarget()",
+      "f": "baseTarget.astKind==ASTKind.PROP_DECL",
+      "g": "isStructBase"
+    }
+  },
+  "immutable_struct_base": {
+    "entry": 1089,
+    "effect": "DiagCannotAssignToImmutable(diag, assignExpr, refExpr)",
+    "inputs": {
+      "a": "some:member.baseExpr",
+      "b": "some:(memberBase as RefExpr)",
+      "c": "some:refExpr.GetTarget()",
+      "d": "some:(target as VarDecl)",
+      "e": "varDecl.isVar",
+      "f": "MayBeStructTy(varDecl)"
+    }
+  },
+  "nested_immutable_struct": {
+    "entry": 1089,
+    "effect": "DiagCannotAssignToImmutable(diag, assignExpr, member)",
+    "inputs": {
+      "a": "some:member.baseExpr",
+      "b": "some:(memberBase as RefExpr)",
+      "c": "some:(memberBase as MemberAccess)",
+      "d": "some:baseMember.target",
+      "e": "some:(target as VarDecl)",
+      "f": "MayBeStructTy(varDecl)",
+      "g": "varDecl.isVar"
+    }
+  },
+  "nested_mutable_struct_recurse": {
+    "entry": 1089,
+    "effect": "CheckLetFlag(assignExpr, memberBase)",
+    "inputs": {
+      "a": "some:member.baseExpr",
+      "b": "some:(memberBase as RefExpr)",
+      "c": "some:(memberBase as MemberAccess)",
+      "d": "some:baseMember.target",
+      "e": "some:(target as VarDecl)",
+      "f": "MayBeStructTy(varDecl)",
+      "g": "varDecl.isVar"
+    }
+  },
+  "related_constructor_privilege": {
+    "entry": 1212,
+    "effect": "return true",
+    "inputs": {
+      "a": "some:expr.GetTarget()",
+      "b": "IsInDifferentFunction(expr,decl)",
+      "c": "decl.TestAnyAttr(Attribute.IN_STRUCT,Attribute.IN_CLASSLIKE)",
+      "d": "some:symOfVdStruct",
+      "e": "some:symOfExprStruct",
+      "f": "some:symOfExprFunc",
+      "g": "currentFunc.TestAttr(Attribute.CONSTRUCTOR)",
+      "h": "sameStaticStatus",
+      "i": "IsRelatedTypeDecl(structOfExpr,structOfVd)"
+    }
+  },
+  "member_outside_ctor_lookup": {
+    "entry": 1238,
+    "effect": "return !outerMostFunc.TestAttr(Attribute.CONSTRUCTOR)",
+    "inputs": {
+      "a": "isNotMemberVar",
+      "b": "some:ScopeManager.GetOutMostSymbol(ctx,SymbolKind.FUNC,expr.scopeName)",
+      "c": "some:(outerMostSymbol.node.getOrThrow() as FuncDecl)"
+    }
+  },
+  "compare_enclosing_functions": {
+    "entry": 1252,
+    "effect": "return !SameSymbol(usageSym, declSym)",
+    "inputs": {
+      "a": "usageSymbol.isNone()",
+      "b": "IsGlobalOrStaticVar(target)",
+      "c": "some:ScopeManager.GetCurSymbolByKind(SymbolKind.FUNC_LIKE,ctx,target.scopeName)"
+    }
+  },
+  "compare_nonctor_owners": {
+    "entry": 1252,
+    "effect": "return target.outerDecl != usageDecl.outerDecl",
+    "inputs": {
+      "a": "usageSymbol.isNone()",
+      "b": "IsGlobalOrStaticVar(target)",
+      "c": "some:ScopeManager.GetCurSymbolByKind(SymbolKind.FUNC_LIKE,ctx,target.scopeName)",
+      "d": "some:target.outerDecl",
+      "e": "some:(usageNode as FuncDecl)",
+      "f": "usageDecl.TestAttr(Attribute.CONSTRUCTOR)"
+    }
+  },
+  "forward_static_use": {
+    "entry": 1273,
+    "effect": "return true",
+    "inputs": {
+      "a": "checkNode.begin==INVALID_POSITION",
+      "b": "targetNode.begin==INVALID_POSITION",
+      "c": "IsSameFile(checkNode,targetNode)",
+      "d": "targetNode.astKind==ASTKind.VAR_DECL",
+      "e": "checkNode.IsStaticOrGlobal()",
+      "f": "targetNode.IsStaticOrGlobal()",
+      "g": "checkNode.begin<targetNode.begin"
+    }
+  },
+  "forward_peer_use": {
+    "entry": 1273,
+    "effect": "return true",
+    "inputs": {
+      "a": "checkNode.begin==INVALID_POSITION",
+      "b": "targetNode.begin==INVALID_POSITION",
+      "c": "IsSameFile(checkNode,targetNode)",
+      "d": "targetNode.astKind==ASTKind.VAR_DECL",
+      "e": "checkNode.IsStaticOrGlobal()",
+      "f": "targetNode.IsStaticOrGlobal()",
+      "g": "checkNode.begin<targetNode.begin",
+      "h": "checkNode.scopeLevel==targetNode.scopeLevel"
+    }
+  },
+  "forward_nested_use": {
+    "entry": 1273,
+    "effect": "return true",
+    "inputs": {
+      "a": "checkNode.begin==INVALID_POSITION",
+      "b": "targetNode.begin==INVALID_POSITION",
+      "c": "IsSameFile(checkNode,targetNode)",
+      "d": "targetNode.astKind==ASTKind.VAR_DECL",
+      "e": "checkNode.IsStaticOrGlobal()",
+      "f": "targetNode.IsStaticOrGlobal()",
+      "g": "checkNode.begin<targetNode.begin",
+      "h": "checkNode.scopeLevel==targetNode.scopeLevel",
+      "i": "checkNode.scopeLevel>targetNode.scopeLevel",
+      "j": "some:(targetNode as VarDecl)",
+      "k": "IsInRelatedNominalDecl(varDecl)",
+      "l": "ScopeContains(targetNode.scopeName,checkNode.scopeName)"
+    }
+  },
+  "isolate_snapshot_write": {
+    "entry": 1352,
+    "effect": "possibleReassignments = possibleReassignments.clone()",
+    "inputs": {
+      "a": "flowReachable",
+      "b": "assignmentsShared"
+    }
+  },
+  "method_without_body": {
+    "entry": 1375,
+    "effect": "AddIllegalMemberUse(expr, target)",
+    "inputs": {
+      "a": "some:curFuncBody",
+      "b": "target.IsFuncOrProp()"
+    }
+  },
+  "premature_instance_call": {
+    "entry": 1375,
+    "effect": "AddIllegalMemberUse(expr, target)",
+    "inputs": {
+      "a": "some:curFuncBody",
+      "b": "some:outerMostFunc",
+      "c": "some:outerMostFuncDecl.outerDecl",
+      "d": "outerMostFuncDecl.outerDecl.getOrThrow().IsNominalDecl()",
+      "e": "IsAllMembersInitialized(targetStruct)",
+      "f": "leftVariable",
+      "g": "IsInstanceConstructor(outerMostFuncDecl)",
+      "h": "target.IsFuncOrProp()"
+    }
+  },
+  "premature_lambda_member": {
+    "entry": 1375,
+    "effect": "AddIllegalMemberUse(expr, target)",
+    "inputs": {
+      "a": "some:curFuncBody",
+      "b": "some:outerMostFunc",
+      "c": "some:outerMostFuncDecl.outerDecl",
+      "d": "outerMostFuncDecl.outerDecl.getOrThrow().IsNominalDecl()",
+      "e": "IsAllMembersInitialized(targetStruct)",
+      "f": "leftVariable",
+      "g": "IsInstanceConstructor(outerMostFuncDecl)",
+      "h": "target.IsFuncOrProp()",
+      "i": "some:curFuncBody.getOrThrow().funcDecl"
+    }
+  },
+  "premature_nested_member": {
+    "entry": 1375,
+    "effect": "AddIllegalMemberUse(expr, target)",
+    "inputs": {
+      "a": "some:curFuncBody",
+      "b": "some:outerMostFunc",
+      "c": "some:outerMostFuncDecl.outerDecl",
+      "d": "outerMostFuncDecl.outerDecl.getOrThrow().IsNominalDecl()",
+      "e": "IsAllMembersInitialized(targetStruct)",
+      "f": "leftVariable",
+      "g": "IsInstanceConstructor(outerMostFuncDecl)",
+      "h": "target.IsFuncOrProp()",
+      "i": "some:curFuncBody.getOrThrow().funcDecl",
+      "j": "curFuncBody.getOrThrow().funcDecl.getOrThrow()==outerMostFuncDecl"
+    }
+  },
+  "local_receiver_validation": {
+    "entry": 1425,
+    "effect": "return CheckIllegalMemberAccess(refExpr, target, targetStruct)",
+    "inputs": {
+      "a": "some:refExpr.GetTarget()",
+      "b": "SameSymbol(topLevelRef,topLevelTarget)",
+      "c": "some:topLevelRef.node"
+    }
+  },
+  "super_without_owner": {
+    "entry": 1425,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_illegal_usage_of_super_member, refExpr, arguments: [refExpr.ref.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "some:refExpr.GetTarget()",
+      "b": "SameSymbol(topLevelRef,topLevelTarget)",
+      "c": "target.astKind==ASTKind.VAR_DECL",
+      "d": "hasInheritableOuter"
+    }
+  },
+  "premature_this_escape": {
+    "entry": 1460,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_illegal_usage_of_member, refExpr, arguments: [\"this\"]).Emit()",
+    "inputs": {
+      "a": "some:GetRealTarget(refExpr.GetTarget())",
+      "b": "target.astKind==ASTKind.GENERIC_PARAM_DECL",
+      "c": "invalidThis"
+    }
+  },
+  "global_forward_diagnostic": {
+    "entry": 1498,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_undefined_variable,",
+    "inputs": {
+      "a": "some:(target as FuncParam)",
+      "b": "target.IsFuncOrProp()",
+      "c": "IsMemberUseOutsideCtor(ctx,refExpr,target)",
+      "d": "refExpr.ShouldDiagnose(allowCompilerAdd:true)",
+      "e": "target.TestAttr(Attribute.GLOBAL)",
+      "f": "IsSameFile(refExpr,target)",
+      "g": "refExpr.begin<target.begin"
+    }
+  },
+  "capture_before_initialization": {
+    "entry": 1504,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_capture_before_initialization,",
+    "inputs": {
+      "a": "refExpr.ShouldDiagnose(allowCompilerAdd:true)",
+      "b": "target.TestAttr(Attribute.GLOBAL)",
+      "c": "IsSameFile(refExpr,target)",
+      "d": "refExpr.begin<target.begin",
+      "e": "target.TestAttr(Attribute.INITIALIZED)",
+      "f": "IsInDifferentFunction(refExpr,target)"
+    }
+  },
+  "local_read_before_init": {
+    "entry": 1504,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_used_before_initialization, refExpr, arguments: [refExpr.ref.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "refExpr.ShouldDiagnose(allowCompilerAdd:true)",
+      "b": "target.TestAttr(Attribute.GLOBAL)",
+      "c": "IsSameFile(refExpr,target)",
+      "d": "refExpr.begin<target.begin",
+      "e": "target.TestAttr(Attribute.INITIALIZED)",
+      "f": "IsInDifferentFunction(refExpr,target)",
+      "g": "refExpr.TestAttr(Attribute.LEFT_VALUE)"
+    }
+  },
+  "inherited_field_without_owner": {
+    "entry": 1536,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_illegal_usage_of_super_member,",
+    "inputs": {
+      "a": "some:GetThisOrSuper(member.baseExpr)",
+      "b": "refExpr.isThis",
+      "c": "some:refExpr.GetTarget()",
+      "d": "target.astKind==ASTKind.VAR_DECL",
+      "e": "SameDecl(targetOuter,baseTarget)",
+      "f": "owner.flatMap({d=>d as InheritableDecl}).isNone()"
+    }
+  },
+  "premature_super_dispatch": {
+    "entry": 1556,
+    "effect": "return false",
+    "inputs": {
+      "a": "refExpr.isSuper",
+      "b": "target.IsFuncOrProp()",
+      "c": "some:CurrentNominalDeclForUsage(target)",
+      "d": "CheckIllegalMemberAccess(member,target,currentNominal)"
+    }
+  },
+  "member_forward_diagnostic": {
+    "entry": 1567,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_undefined_variable,",
+    "inputs": {
+      "a": "target.IsFuncOrProp()",
+      "b": "IsMemberUseOutsideCtor(ctx,member,target)",
+      "c": "target.TestAttr(Attribute.GLOBAL)",
+      "d": "IsSameFile(member,target)",
+      "e": "member.begin<target.begin"
+    }
+  },
+  "capture_uninitialized_member": {
+    "entry": 1583,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_capture_before_initialization,",
+    "inputs": {
+      "a": "isInSameDecl",
+      "b": "IsInitialized(member)",
+      "c": "IsInDifferentFunction(member,target)"
+    }
+  },
+  "member_read_before_init": {
+    "entry": 1583,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_used_before_initialization, member, arguments: [target.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "isInSameDecl",
+      "b": "IsInitialized(member)",
+      "c": "IsInDifferentFunction(member,target)",
+      "d": "member.TestAttr(Attribute.LEFT_VALUE)"
+    }
+  },
+  "compound_short_circuit_join": {
+    "entry": 1609,
+    "effect": "RestoreFlow(MergeFlow(skipped, SaveFlow()))",
+    "inputs": {
+      "a": "some:assign.leftValue",
+      "b": "some:assign.rightExpr",
+      "c": "assign.isCompound",
+      "d": "assign.op==TokenKind.AND_ASSIGN",
+      "e": "assign.op==TokenKind.OR_ASSIGN"
+    }
+  },
+  "compound_exception_edge": {
+    "entry": 1609,
+    "effect": "RecordFlowExit(assign, exceptional: true, terminates: false)",
+    "inputs": {
+      "a": "some:assign.leftValue",
+      "b": "some:assign.rightExpr",
+      "c": "assign.isCompound",
+      "d": "OverloadableMayThrow(assign)"
+    }
+  },
+  "setter_exception_edge": {
+    "entry": 1609,
+    "effect": "RecordFlowExit(assign, exceptional: true, terminates: false)",
+    "inputs": {
+      "a": "some:assign.leftValue",
+      "b": "some:assign.rightExpr",
+      "c": "some:left.GetTarget()",
+      "d": "target.astKind==ASTKind.PROP_DECL"
+    }
+  },
+  "simple_store_target_check": {
+    "entry": 1609,
+    "effect": "CheckInitInExpr(left)",
+    "inputs": {
+      "a": "some:assign.leftValue",
+      "b": "some:assign.rightExpr",
+      "c": "some:left.GetTarget()",
+      "d": "assign.isCompound",
+      "e": "needCheck"
+    }
+  },
+  "same_function_store_commit": {
+    "entry": 1609,
+    "effect": "UpdateInitializationStatus(target)",
+    "inputs": {
+      "a": "some:assign.leftValue",
+      "b": "some:assign.rightExpr",
+      "c": "some:left.GetTarget()",
+      "d": "target.TestAttr(Attribute.INITIALIZATION_CHECKED)",
+      "e": "IsInDifferentFunction(assign,target)"
+    }
+  },
+  "reachable_desugared_flow": {
+    "entry": 1729,
+    "effect": "return CheckInitInExpr(desugar)",
+    "inputs": {
+      "a": "flowReachable",
+      "b": "some:expr.desugarExpr"
+    }
+  },
+  "nonassignment_operator_exception": {
+    "entry": 1768,
+    "effect": "RecordFlowExit(expr, exceptional: true, terminates: false)",
+    "inputs": {
+      "a": "some:(expr as OverloadableExpr)",
+      "b": "expr.astKind==ASTKind.ASSIGN_EXPR",
+      "c": "OverloadableMayThrow(overloadable)"
+    }
+  },
+  "property_read_exception": {
+    "entry": 1773,
+    "effect": "RecordFlowExit(expr, exceptional: true, terminates: false)",
+    "inputs": {
+      "a": "expr.IsReferenceExpr()",
+      "b": "expr.TestAttr(Attribute.LEFT_VALUE)",
+      "c": "some:expr.GetTarget()",
+      "d": "target.astKind==ASTKind.PROP_DECL"
+    }
+  },
+  "delegate_this_fields": {
+    "entry": 1802,
+    "effect": "for (decl in uninitDecls) {",
+    "inputs": {
+      "a": "some:(expr as CallExpr)",
+      "b": "some:currentDelegatingCtorUninitDecls",
+      "c": "some:call.baseFunc",
+      "d": "some:(baseExpr as RefExpr)",
+      "e": "baseRef.isThis"
+    }
+  },
+  "break_to_loop_exit": {
+    "entry": 2057,
+    "effect": "outgoing = MergeFlow(outgoing, exit.state)",
+    "inputs": {
+      "a": "some:(exit.node as JumpExpr)",
+      "b": "some:jump.refLoop",
+      "c": "refEq(target,loop)",
+      "d": "jump.isBreak"
+    }
+  },
+  "continue_to_condition": {
+    "entry": 2057,
+    "effect": "condition = MergeFlow(condition, exit.state)",
+    "inputs": {
+      "a": "some:(exit.node as JumpExpr)",
+      "b": "some:jump.refLoop",
+      "c": "refEq(target,loop)",
+      "d": "jump.isBreak"
+    }
+  },
+  "propagate_foreign_jump": {
+    "entry": 2057,
+    "effect": "flowExits.add(exit)",
+    "inputs": {
+      "a": "some:(exit.node as JumpExpr)",
+      "b": "some:jump.refLoop",
+      "c": "refEq(target,loop)"
+    }
+  },
+  "inspect_constant_range_step": {
+    "entry": 2102,
+    "effect": "let value = step.constNumValue.asInt.`Int64`()",
+    "inputs": {
+      "a": "some:forIn.inExpression",
+      "b": "some:input.GetTy()",
+      "c": "ty.IsString()",
+      "d": "ty.IsRange()",
+      "e": "ty.typeArgs.isEmpty()",
+      "f": "ty.typeArgs[0].IsInteger()",
+      "g": "some:(input as RangeExpr)",
+      "h": "some:range.stepExpr",
+      "i": "step.isConst"
+    }
+  },
+  "cleanup_exception_on_transfer": {
+    "entry": 2254,
+    "effect": "exceptions.add(InitFlowExit(tryExpr, exit.state, true))",
+    "inputs": {
+      "a": "tryExpr.resourceSpec.isEmpty()",
+      "b": "exit.exceptional"
+    }
+  },
+  "merge_compatible_catch": {
+    "entry": 2264,
+    "effect": "exceptional = MergeFlow(exceptional, exit.state)",
+    "inputs": {
+      "a": "idx>=tryExpr.catchPatterns.size",
+      "b": "CatchMayReceive(tryExpr.catchPatterns[idx],exit)"
+    }
+  },
+  "logical_condition_join": {
+    "entry": 2366,
+    "effect": "RestoreFlow(MergeFlow(condition.onTrue, condition.onFalse))",
+    "inputs": {
+      "a": "binary.op==TokenKind.AND",
+      "b": "binary.op==TokenKind.OR"
+    }
+  },
+  "optional_rhs_join": {
+    "entry": 2366,
+    "effect": "RestoreFlow(MergeFlow(left, SaveFlow()))",
+    "inputs": {
+      "a": "binary.op==TokenKind.AND",
+      "b": "binary.op==TokenKind.OR",
+      "c": "binary.op==TokenKind.COALESCING"
+    }
+  },
+  "java_synthetic_field": {
+    "entry": 2556,
+    "effect": "decl.EnableAttr(Attribute.INITIALIZED)",
+    "inputs": {
+      "a": "decl.astKind==ASTKind.VAR_DECL",
+      "b": "decl.TestAttr(Attribute.COMPILER_ADD)",
+      "c": "decl.identifier.Val()==JAVA_REF_FIELD_NAME"
+    }
+  },
+  "ctor_restore_precedence": {
+    "entry": 2572,
+    "effect": "decl.EnableAttr(Attribute.INITIALIZED)",
+    "inputs": {
+      "a": "decl.TestAttr(Attribute.COMMON)",
+      "b": "initialized",
+      "c": "decl.TestAttr(Attribute.INITIALIZED)",
+      "d": "uninitialized"
+    }
+  },
+  "missing_primary_field": {
+    "entry": 2572,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_class_uninitialized_field, fd, arguments: [decl.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "decl.TestAttr(Attribute.COMMON)",
+      "b": "initialized",
+      "c": "decl.TestAttr(Attribute.INITIALIZED)",
+      "d": "uninitialized",
+      "e": "fd.TestAttr(Attribute.COMPILER_ADD)",
+      "f": "fd.TestAttr(Attribute.PRIMARY_CONSTRUCTOR)"
+    }
+  },
+  "missing_explicit_field": {
+    "entry": 2572,
+    "effect": "DiagnoseRefactor(diag, BasicDiagKindRefactor.sema_class_uninitialized_field, diagNode, arguments: [decl.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "decl.TestAttr(Attribute.COMMON)",
+      "b": "initialized",
+      "c": "decl.TestAttr(Attribute.INITIALIZED)",
+      "d": "uninitialized",
+      "e": "fd.TestAttr(Attribute.COMPILER_ADD)",
+      "f": "fd.TestAttr(Attribute.PRIMARY_CONSTRUCTOR)"
+    }
+  },
+  "mark_owned_capture": {
+    "entry": 30,
+    "effect": "decl.EnableAttr(Attribute.IS_CAPTURE)",
+    "inputs": {
+      "a": "some:deferredCaptureMarks",
+      "b": "some:decl.curFile",
+      "c": "refEq(declFile,ownedFile)"
+    }
+  },
+  "defer_foreign_capture": {
+    "entry": 30,
+    "effect": "deferred.add(decl)",
+    "inputs": {
+      "a": "some:deferredCaptureMarks",
+      "b": "some:decl.curFile",
+      "c": "refEq(declFile,ownedFile)"
+    }
+  },
+  "mark_outer_local": {
+    "entry": 53,
+    "effect": "MarkDeclCaptured(varDecl)",
+    "inputs": {
+      "a": "targetFuncBody.isSome()",
+      "b": "isLocal",
+      "c": "some:targetFuncBody",
+      "d": "target==curFuncBody",
+      "e": "some:(decl as VarDecl)"
+    }
+  },
+  "mutable_capture": {
+    "entry": 53,
+    "effect": "curFuncBody.AddCapturedVar(nre)",
+    "inputs": {
+      "a": "targetFuncBody.isSome()",
+      "b": "isLocal",
+      "c": "some:targetFuncBody",
+      "d": "target==curFuncBody",
+      "e": "some:(decl as VarDecl)",
+      "f": "varDecl.isVar"
+    }
+  },
+  "mark_outer_function": {
+    "entry": 53,
+    "effect": "MarkDeclCaptured(funcDecl)",
+    "inputs": {
+      "a": "targetFuncBody.isSome()",
+      "b": "isLocal",
+      "c": "some:targetFuncBody",
+      "d": "target==curFuncBody",
+      "e": "some:(decl as VarDecl)",
+      "f": "some:(decl as FuncDecl)"
+    }
+  },
+  "fallback_mutable_capture": {
+    "entry": 53,
+    "effect": "curFuncBody.captureKind = CaptureKind.CAPTURE_VAR",
+    "inputs": {
+      "a": "targetFuncBody.isSome()",
+      "b": "isLocal",
+      "c": "IsLocalDeclOutOfFuncBody(decl,curFuncBody)",
+      "d": "some:(decl as VarDecl)",
+      "e": "varDecl2.isVar"
+    }
+  },
+  "inherited_member_subtype": {
+    "entry": 97,
+    "effect": "return true",
+    "inputs": {
+      "a": "memberOwner.astKind==ASTKind.CLASS_DECL",
+      "b": "owner.astKind==ASTKind.STRUCT_DECL",
+      "c": "memberOwner.astKind==ASTKind.INTERFACE_DECL",
+      "d": "Ty.IsTyCorrect(owner.GetTy())",
+      "e": "Ty.IsTyCorrect(memberOwner.GetTy())",
+      "f": "impl.typeManager.IsSubtype(owner.GetTy().getOrThrow(),memberOwner.GetTy().getOrThrow())"
+    }
+  },
+  "ctor_capture_this": {
+    "entry": 117,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_illegal_capture_this, nre, arguments: [if (inStruct) {",
+    "inputs": {
+      "a": "GetCurFuncBody(ctx,decl.scopeName).isSome()",
+      "b": "some:curFuncBody.funcDecl",
+      "c": "currentFuncDecl.TestAttr(Attribute.CONSTRUCTOR)",
+      "d": "decl.TestAttr(Attribute.CONSTRUCTOR)",
+      "e": "decl.TestAttr(Attribute.STATIC)",
+      "f": "funcDecl.TestAttr(Attribute.CONSTRUCTOR)",
+      "g": "needCheck",
+      "h": "some:decl.outerDecl",
+      "i": "funcOuter==declOuter",
+      "j": "IsInheritedMember(funcOuter,declOuter)",
+      "k": "some:impl.diag"
+    }
+  },
+  "nested_mut_receiver": {
+    "entry": 153,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_capture_this_or_instance_field_in_func, nre, arguments: [decl.identifier.Val(),",
+    "inputs": {
+      "a": "some:ScopeManager.GetOutMostSymbol(ctx,SymbolKind.FUNC,nre.scopeName)",
+      "b": "some:funcSource.node",
+      "c": "some:(node as FuncDecl)",
+      "d": "structField",
+      "e": "implicitReceiver",
+      "f": "IsNestedInMutFunc(curFuncBody,funcDecl)",
+      "g": "some:impl.diag"
+    }
+  },
+  "finalizer_capture": {
+    "entry": 153,
+    "effect": "DiagnoseRefactor(diagValue2, BasicDiagKindRefactor.sema_capture_this_or_instance_field_in_func, nre, arguments: [decl.identifier.Val(), \"finalizer\"]).Emit()",
+    "inputs": {
+      "a": "some:ScopeManager.GetOutMostSymbol(ctx,SymbolKind.FUNC,nre.scopeName)",
+      "b": "some:funcSource.node",
+      "c": "some:(node as FuncDecl)",
+      "d": "funcDecl.IsFinalizer()",
+      "e": "decl.TestAttr(Attribute.IN_CLASSLIKE)",
+      "f": "decl.TestAttr(Attribute.IN_EXTEND)",
+      "g": "decl.TestAttr(Attribute.CONSTRUCTOR)",
+      "h": "IsDeclaredFuncOrProp(decl)",
+      "i": "IsFieldCapturedOutside(decl,curFuncBody,funcDecl)",
+      "j": "decl.TestAttr(Attribute.STATIC)",
+      "k": "some:impl.diag"
+    }
+  },
+  "nonglobal_capture_target": {
+    "entry": 180,
+    "effect": "SetCaptureKind(ctx, nre, curFuncBody)",
+    "inputs": {
+      "a": "target.IsTypeDecl()",
+      "b": "target.TestAttr(Attribute.STATIC)",
+      "c": "target.TestAttr(Attribute.GLOBAL)"
+    }
+  },
+  "shadow_capture_hint": {
+    "entry": 221,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_capture_has_shadow_variable, re,",
+    "inputs": {
+      "a": "some:(decl as VarDecl)",
+      "b": "decl.identifier==target.identifier",
+      "c": "some:impl.diag"
+    }
+  },
+  "direct_c_capture": {
+    "entry": 241,
+    "effect": "return true",
+    "inputs": {
+      "a": "target.fullPackageName==ctx.fullPackageName",
+      "b": "funcBody==targetFuncBody",
+      "c": "target.TestAttr(Attribute.GLOBAL)",
+      "d": "some:funcBody.GetTy()",
+      "e": "some:(funcBodyTy as FuncTy)",
+      "f": "funcTy.isC"
+    }
+  },
+  "enclosing_c_capture": {
+    "entry": 269,
+    "effect": "return true",
+    "inputs": {
+      "a": "outer==targetFuncBody",
+      "b": "some:outer.GetTy()",
+      "c": "some:(outerTy as FuncTy)",
+      "d": "outerFuncTy.isC"
+    }
+  },
+  "mutable_lambda_escape": {
+    "entry": 283,
+    "effect": "DiagUseClosureCaptureVarAlone(diagValue, expr, lambdaSource)",
+    "inputs": {
+      "a": "expr.TestAttr(Attribute.IS_BROKEN)",
+      "b": "some:(expr as LambdaExpr)",
+      "c": "some:lambdaExpr.funcBody",
+      "d": "letCaptureKind.CAPTURE_VAR<-funcBody.captureKind",
+      "e": "some:impl.diag"
+    }
+  },
+  "transitive_lambda_escape": {
+    "entry": 283,
+    "effect": "DiagnoseRefactor(diagValue2, kind, expr,",
+    "inputs": {
+      "a": "expr.TestAttr(Attribute.IS_BROKEN)",
+      "b": "some:(expr as LambdaExpr)",
+      "c": "some:lambdaExpr.funcBody",
+      "d": "letCaptureKind.CAPTURE_VAR<-funcBody.captureKind",
+      "e": "letCaptureKind.TRANSITIVE_CAPTURE<-funcBody.captureKind",
+      "f": "some:impl.diag"
+    }
+  },
+  "mutable_function_escape": {
+    "entry": 283,
+    "effect": "DiagUseClosureCaptureVarAlone(diagValue3, expr, lambdaSource)",
+    "inputs": {
+      "a": "expr.TestAttr(Attribute.IS_BROKEN)",
+      "b": "some:(expr as RefExpr)",
+      "c": "some:refExpr.GetTarget()",
+      "d": "some:(target as FuncDecl)",
+      "e": "letCaptureKind.CAPTURE_VAR<-funcBody2.captureKind",
+      "f": "some:impl.diag"
+    }
+  },
+  "transitive_function_escape": {
+    "entry": 283,
+    "effect": "DiagnoseRefactor(diagValue4, kind, expr, arguments: [funcDecl.identifier.Val(), \"transitively\",",
+    "inputs": {
+      "a": "expr.TestAttr(Attribute.IS_BROKEN)",
+      "b": "some:(expr as RefExpr)",
+      "c": "some:refExpr.GetTarget()",
+      "d": "some:(target as FuncDecl)",
+      "e": "letCaptureKind.CAPTURE_VAR<-funcBody2.captureKind",
+      "f": "letCaptureKind.TRANSITIVE_CAPTURE<-funcBody2.captureKind",
+      "g": "some:impl.diag"
+    }
+  },
+  "closure_initializer_check": {
+    "entry": 319,
+    "effect": "CheckLegalUseOfClosure(initializer, BasicDiagKindRefactor.sema_func_capture_var_cannot_assign, lambdaSource)",
+    "inputs": {
+      "a": "some:(node as VarDecl)",
+      "b": "some:varDecl.initializer"
+    }
+  },
+  "closure_return_check": {
+    "entry": 319,
+    "effect": "CheckLegalUseOfClosure(expr, BasicDiagKindRefactor.sema_func_capture_var_cannot_return, lambdaSource)",
+    "inputs": {
+      "a": "some:(node as VarDecl)",
+      "b": "some:(node as ReturnExpr)",
+      "c": "some:returnExpr.expr"
+    }
+  },
+  "c_callee_restriction": {
+    "entry": 319,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_cfunc_cannot_capture_var, baseRef, arguments: [baseRef.ref.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "some:(node as VarDecl)",
+      "b": "some:(node as ReturnExpr)",
+      "c": "some:(node as CallExpr)",
+      "d": "some:callExpr.baseFunc",
+      "e": "some:(baseExpr as RefExpr)",
+      "f": "IsCapturedInCFuncLambda(ctx,baseRef)",
+      "g": "some:impl.diag"
+    }
+  },
+  "captured_c_struct_use": {
+    "entry": 319,
+    "effect": "DiagnoseRefactor(diagValue2, BasicDiagKindRefactor.sema_func_capture_var_not_ctype, refExpr).Emit()",
+    "inputs": {
+      "a": "some:(node as VarDecl)",
+      "b": "some:(node as ReturnExpr)",
+      "c": "some:(node as CallExpr)",
+      "d": "some:(node as RefExpr)",
+      "e": "refExpr.isBaseFunc",
+      "f": "some:refExpr.GetTarget()",
+      "g": "some:(target as VarDecl)",
+      "h": "IsCapturedCStructOfClosure(varDecl2)",
+      "i": "some:impl.diag"
+    }
+  },
+  "c_reference_capture": {
+    "entry": 319,
+    "effect": "DiagnoseRefactor(diagValue3, BasicDiagKindRefactor.sema_cfunc_cannot_capture_var, refExpr, arguments: [refExpr.ref.identifier.Val()]).Emit()",
+    "inputs": {
+      "a": "some:(node as VarDecl)",
+      "b": "some:(node as ReturnExpr)",
+      "c": "some:(node as CallExpr)",
+      "d": "some:(node as RefExpr)",
+      "e": "refExpr.isBaseFunc",
+      "f": "IsCapturedInCFuncLambda(ctx,refExpr)",
+      "g": "some:impl.diag"
+    }
+  },
+  "standalone_lambda_check": {
+    "entry": 319,
+    "effect": "CheckLegalUseOfClosure(lambdaExpr, BasicDiagKindRefactor.sema_func_capture_var_cannot_expr, lambdaSource)",
+    "inputs": {
+      "a": "some:(node as VarDecl)",
+      "b": "some:(node as ReturnExpr)",
+      "c": "some:(node as CallExpr)",
+      "d": "some:(node as RefExpr)",
+      "e": "some:(node as LambdaExpr)",
+      "f": "lambdaExpr.isBaseFunc"
+    }
+  },
+  "captured_ctype_lookup": {
+    "entry": 363,
+    "effect": "return Ty.IsCTypeConstraint(declTy)",
+    "inputs": {
+      "a": "IsDeclMarkedCaptured(decl)",
+      "b": "some:decl.GetTy()"
+    }
+  },
+  "cast_concretize_ideal": {
+    "entry": 21,
+    "effect": "expr.SetTy(concreteTy)",
+    "inputs": {
+      "a": "some:expr.GetTy()",
+      "b": "exprTy.HasInvalidTy()",
+      "c": "exprTy.IsIdeal()"
+    }
+  },
+  "cast_preserve_concrete": {
+    "entry": 21,
+    "effect": "return exprTy",
+    "inputs": {
+      "a": "some:expr.GetTy()",
+      "b": "exprTy.HasInvalidTy()",
+      "c": "exprTy.IsIdeal()"
+    }
+  },
+  "cast_resolved_target": {
+    "entry": 36,
+    "effect": "return typeTy",
+    "inputs": {
+      "a": "some:node",
+      "b": "some:typeNode.GetTy()",
+      "c": "typeTy.HasInvalidTy()"
+    }
+  },
+  "cast_option_exact_match": {
+    "entry": 47,
+    "effect": "return true",
+    "inputs": {
+      "a": "typeManager.IsSubtype(ty,target)",
+      "b": "target.HasInvalidTy()",
+      "c": "target.IsCoreOptionType()",
+      "d": "typeManager.IsTyEqual(ty,target)"
+    }
+  },
+  "cast_inner_unary_match": {
+    "entry": 58,
+    "effect": "return true",
+    "inputs": {
+      "a": "currentTarget.typeArgs.size==1",
+      "b": "typeManager.IsTyEqual(ty,currentTarget)"
+    }
+  },
+  "is_boolean_result": {
+    "entry": 70,
+    "effect": "ie.SetTy(boolTy)",
+    "inputs": {
+      "a": "some:ie.leftExpr",
+      "b": "some:validExprTy(typeManager,left)",
+      "c": "some:validTypeNodeTy(ie.isType)"
+    }
+  },
+  "is_invalid_fallback": {
+    "entry": 70,
+    "effect": "return invalidIsExpr(ie)",
+    "inputs": {
+      "a": "some:ie.leftExpr",
+      "b": "some:validExprTy(typeManager,left)",
+      "c": "some:validTypeNodeTy(ie.isType)"
+    }
+  },
+  "is_result_coercion": {
+    "entry": 84,
+    "effect": "return true",
+    "inputs": {
+      "a": "boolTy.HasInvalidTy()",
+      "b": "typeManager.IsLitBoxableType(boolTy,target)"
+    }
+  },
+  "as_option_result": {
+    "entry": 100,
+    "effect": "ae.SetTy(optionTy)",
+    "inputs": {
+      "a": "some:ae.leftExpr",
+      "b": "some:validExprTy(typeManager,left)",
+      "c": "some:validTypeNodeTy(ae.asType)",
+      "d": "some:optionDecl"
+    }
+  },
+  "as_invalid_fallback": {
+    "entry": 100,
+    "effect": "return invalidAsExpr(ae)",
+    "inputs": {
+      "a": "some:ae.leftExpr",
+      "b": "some:validExprTy(typeManager,left)",
+      "c": "some:validTypeNodeTy(ae.asType)",
+      "d": "some:optionDecl"
+    }
+  },
+  "as_result_boxing": {
+    "entry": 119,
+    "effect": "return true",
+    "inputs": {
+      "a": "asResultTy.HasInvalidTy()",
+      "b": "checkOptionBox(typeManager,target,asResultTy)"
+    }
+  },
+  "chain_box_failure": {
+    "entry": 26,
+    "effect": "let _ = invalidOptionalChainExpr(oce)",
+    "inputs": {
+      "a": "some:oce.desugarExpr",
+      "b": "Ty.IsTyCorrect(SynOptionalChainExpr(CheckerContext(ctx,SynPos.EXPR_ARG),oce))",
+      "c": "CheckOptionBox(impl.typeManager,target,innerExpr.GetTy().getOrThrow())"
+    }
+  },
+  "chain_accept_box": {
+    "entry": 26,
+    "effect": "return true",
+    "inputs": {
+      "a": "some:oce.desugarExpr",
+      "b": "Ty.IsTyCorrect(SynOptionalChainExpr(CheckerContext(ctx,SynPos.EXPR_ARG),oce))",
+      "c": "CheckOptionBox(impl.typeManager,target,innerExpr.GetTy().getOrThrow())"
+    }
+  },
+  "let_pattern_kind_reject": {
+    "entry": 52,
+    "effect": "return false",
+    "inputs": {
+      "a": "some:letPattern.initializer",
+      "b": "ChkPatternsSameASTKind(ctx,letPattern.patterns,diag:impl.diag)"
+    }
+  },
+  "condition_binding_commit": {
+    "entry": 52,
+    "effect": "BindCollectedConditionDecls(ctx, letPattern.patterns)",
+    "inputs": {
+      "a": "some:letPattern.initializer",
+      "b": "ChkPatternsSameASTKind(ctx,letPattern.patterns,diag:impl.diag)",
+      "c": "Ty.IsTyCorrect(selectorTy)",
+      "d": "subpatternsGood"
+    }
+  },
+  "paren_condition_type": {
+    "entry": 96,
+    "effect": "parenExpr.SetTy(inner.GetTy().getOrThrow())",
+    "inputs": {
+      "a": "some:(expr as LetPatternDestructor)",
+      "b": "some:(expr as ParenExpr)",
+      "c": "some:parenExpr.expr"
+    }
+  },
+  "or_binding_diagnostic": {
+    "entry": 96,
+    "effect": "BasicDiagKindRefactor.sema_var_in_or_condition, vars[0])",
+    "inputs": {
+      "a": "some:(expr as LetPatternDestructor)",
+      "b": "some:(expr as ParenExpr)",
+      "c": "some:(expr as BinaryExpr)",
+      "d": "IsCondition(binaryExpr)",
+      "e": "binaryExpr.op==TokenKind.AND",
+      "f": "binaryExpr.op==TokenKind.OR",
+      "g": "suppressChildren",
+      "h": "vars.isEmpty()"
+    }
+  },
+  "logical_condition_type": {
+    "entry": 96,
+    "effect": "binaryExpr.SetTy(TypeManager.GetPrimitiveTy(TypeKind.TYPE_BOOLEAN))",
+    "inputs": {
+      "a": "some:(expr as LetPatternDestructor)",
+      "b": "some:(expr as ParenExpr)",
+      "c": "some:(expr as BinaryExpr)",
+      "d": "IsCondition(binaryExpr)",
+      "e": "binaryExpr.op==TokenKind.AND",
+      "f": "binaryExpr.op==TokenKind.OR",
+      "g": "ok",
+      "h": "suppressChildren"
+    }
+  },
+  "nested_missing_else": {
+    "entry": 193,
+    "effect": "return SynthesizedIfHasMissingElse(elseIf)",
+    "inputs": {
+      "a": "some:ifExpr.elseBody",
+      "b": "some:(elseExpr as IfExpr)"
+    }
+  },
+  "bottom_then_identity": {
+    "entry": 205,
+    "effect": "return ErrOrTy.TY(elseTy)",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(thenTy)",
+      "b": "Ty.IsTyCorrect(elseTy)",
+      "c": "thenTy.IsNothing()"
+    }
+  },
+  "bottom_else_identity": {
+    "entry": 205,
+    "effect": "return ErrOrTy.TY(thenTy)",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(thenTy)",
+      "b": "Ty.IsTyCorrect(elseTy)",
+      "c": "thenTy.IsNothing()",
+      "d": "elseTy.IsNothing()"
+    }
+  },
+  "visible_join_arguments": {
+    "entry": 205,
+    "effect": "return JoinAsVisibleTy(impl.typeManager, tys, curFile: curFile)",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(thenTy)",
+      "b": "Ty.IsTyCorrect(elseTy)",
+      "c": "thenTy.IsNothing()",
+      "d": "elseTy.IsNothing()"
+    }
+  },
+  "full_if_error": {
+    "entry": 221,
+    "effect": "return FinishSynthesize(ctx, ifExpr, invalidTy)",
+    "inputs": {
+      "a": "SynthesizedIfHasMissingElse(ifExpr)",
+      "b": "isWellTyped"
+    }
+  },
+  "unused_if_unit": {
+    "entry": 221,
+    "effect": "return FinishSynthesize(ctx, ifExpr, unitTy)",
+    "inputs": {
+      "a": "SynthesizedIfHasMissingElse(ifExpr)",
+      "b": "isWellTyped",
+      "c": "some:ifExpr.thenBody",
+      "d": "some:ifExpr.elseBody",
+      "e": "pos==SynPos.UNUSED"
+    }
+  },
+  "value_if_join": {
+    "entry": 221,
+    "effect": "let joinRes = JoinSynthesizedIfBranchTys(thenTy, elseTy, ifExpr.curFile)",
+    "inputs": {
+      "a": "SynthesizedIfHasMissingElse(ifExpr)",
+      "b": "isWellTyped",
+      "c": "some:ifExpr.thenBody",
+      "d": "some:ifExpr.elseBody",
+      "e": "pos==SynPos.UNUSED"
+    }
+  },
+  "placeholder_iterable": {
+    "entry": 37,
+    "effect": "return placeholderIterableTy",
+    "inputs": {
+      "a": "inTy.IsNothing()",
+      "b": "some:(inTy as GenericsTy)",
+      "c": "genericTy.isPlaceholder",
+      "d": "some:impl.typeManager.ConstrainByCtor(genericTy,iterableTy)"
+    }
+  },
+  "iterable_promotion_head": {
+    "entry": 37,
+    "effect": "return promotedTys.values[0]",
+    "inputs": {
+      "a": "inTy.IsNothing()",
+      "b": "some:(inTy as GenericsTy)",
+      "c": "genericTy.isPlaceholder",
+      "d": "some:iterableDecl",
+      "e": "promotedTys.values.isEmpty()"
+    }
+  },
+  "iterable_element_type": {
+    "entry": 66,
+    "effect": "inPatternTy = iterableTy.typeArgs[0]",
+    "inputs": {
+      "a": "some:forInExpr.inExpression",
+      "b": "some:inExpression.GetTy()",
+      "c": "Ty.IsTyCorrect(iterableTy)",
+      "d": "iterableTy.typeArgs.isEmpty()"
+    }
+  },
+  "loop_binding_mode": {
+    "entry": 66,
+    "effect": "BindPatternMode(pattern, BindingResultMode(impl.typeManager, inExpression, receiver) ?? ASTMode.NOT)",
+    "inputs": {
+      "a": "some:forInExpr.pattern",
+      "b": "localModeEnabled",
+      "c": "patternOk",
+      "d": "some:forInExpr.inExpression"
+    }
+  },
+  "loop_nonboolean_guard": {
+    "entry": 66,
+    "effect": "DiagnoseForInGuard(patternGuard)",
+    "inputs": {
+      "a": "some:forInExpr.patternGuard",
+      "b": "Check(ctx,TypeManager.GetPrimitiveTy(TypeKind.TYPE_BOOLEAN),patternGuard)"
+    }
+  },
+  "reject_refutable_iteration": {
+    "entry": 66,
+    "effect": "DiagnoseForInPattern(forInExpr)",
+    "inputs": {
+      "a": "some:forInExpr.pattern",
+      "b": "IsIrrefutablePattern(pattern2)"
+    }
+  },
+  "while_binding_inputs": {
+    "entry": 140,
+    "effect": "var isWellTyped = CheckConditionWithBindings(ctx, we.condExpr.getOrThrow(), false)",
+    "inputs": {
+      "a": "some:we.condExpr",
+      "b": "some:we.body"
+    }
+  },
+  "do_while_body_inputs": {
+    "entry": 162,
+    "effect": "var isWellTyped = Ty.IsTyCorrect(Synthesize(ctx, SynPos.UNUSED, dwe.body.getOrThrow()))",
+    "inputs": {
+      "a": "some:dwe.body",
+      "b": "some:dwe.condExpr"
+    }
+  },
+  "tuple_equality_dispatch": {
+    "entry": 257,
+    "effect": "return leftTy.IsTuple() && rightTy.IsTuple()",
+    "inputs": {
+      "a": "be.op==TokenKind.EQUAL",
+      "b": "be.op==TokenKind.NOTEQ",
+      "c": "some:be.leftExpr",
+      "d": "some:be.rightExpr",
+      "e": "some:leftExpr.GetTy()",
+      "f": "some:rightExpr.GetTy()"
+    }
+  },
+  "synth_overload_target": {
+    "entry": 279,
+    "effect": "PropagateBinaryDesugarTarget(be, desugar)",
+    "inputs": {
+      "a": "ShouldTryBinaryOverload(be)",
+      "b": "some:be.desugarExpr",
+      "c": "Ty.IsTyCorrect(desugarTy)"
+    }
+  },
+  "synth_overload_recover": {
+    "entry": 279,
+    "effect": "RecoverToBinaryExpr(be)",
+    "inputs": {
+      "a": "ShouldTryBinaryOverload(be)",
+      "b": "some:be.desugarExpr",
+      "c": "Ty.IsTyCorrect(desugarTy)"
+    }
+  },
+  "invalidate_failed_overload": {
+    "entry": 279,
+    "effect": "be.SetTy(TypeManager.GetInvalidTy())",
+    "inputs": {
+      "a": "ShouldTryBinaryOverload(be)",
+      "b": "some:be.desugarExpr",
+      "c": "Ty.IsTyCorrect(desugarTy)"
+    }
+  },
+  "checked_overload_target": {
+    "entry": 300,
+    "effect": "PropagateBinaryDesugarTarget(be, desugar)",
+    "inputs": {
+      "a": "ShouldTryBinaryOverload(be)",
+      "b": "some:be.desugarExpr",
+      "c": "ChkBinaryOperand(typeManager,target,desugar,ctx,checker)"
+    }
+  },
+  "checked_overload_recover": {
+    "entry": 300,
+    "effect": "RecoverToBinaryExpr(be)",
+    "inputs": {
+      "a": "ShouldTryBinaryOverload(be)",
+      "b": "some:be.desugarExpr",
+      "c": "ChkBinaryOperand(typeManager,target,desugar,ctx,checker)"
+    }
+  },
+  "concrete_candidate_lookup": {
+    "entry": 466,
+    "effect": "return IsBinaryCandidateKind(op, upper.kind)",
+    "inputs": {
+      "a": "ty.IsNothing()",
+      "b": "ty.IsPlaceholder()",
+      "c": "upper.IsNothing()",
+      "d": "upper.IsPlaceholder()"
+    }
+  },
+  "comparison_bool": {
+    "entry": 477,
+    "effect": "return TcBoolTy()",
+    "inputs": {
+      "a": "isArithmetic",
+      "b": "IsRelationalOperator(op)"
+    }
+  },
+  "core_option_identity": {
+    "entry": 1018,
+    "effect": "return true",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(realTy)",
+      "b": "realTy.IsEnum()",
+      "c": "enumDecl.fullPackageName==UTILS_CORE_PACKAGE_NAME",
+      "d": "enumTy.typeArgs.size==1",
+      "e": "enumDecl.identifier==STD_LIB_OPTION"
+    }
+  },
+  "nonoption_coalesce_diagnostic": {
+    "entry": 1058,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_invalid_coalescing, leftExpr).Emit()",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "CanSkipDiag(leftExpr)",
+      "e": "some:impl.diag"
+    }
+  },
+  "safe_coalesce_projection": {
+    "entry": 1058,
+    "effect": "let unboxedTy = concreteLeftTy.typeArgs[0]",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "concreteLeftTy.typeArgs.size==1"
+    }
+  },
+  "coalesce_infer_inner": {
+    "entry": 1058,
+    "effect": "be.SetTy(unboxedTy)",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "concreteLeftTy.typeArgs.size==1",
+      "e": "some:be.rightExpr",
+      "f": "ChkBinaryOperand(typeManager,unboxedTy,rightExpr,ctx,checker)"
+    }
+  },
+  "coalesce_rhs_mismatch": {
+    "entry": 1058,
+    "effect": "DiagMismatchedTypes(diagValue, rightExpr, unboxedTy)",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "concreteLeftTy.typeArgs.size==1",
+      "e": "some:be.rightExpr",
+      "f": "ChkBinaryOperand(typeManager,unboxedTy,rightExpr,ctx,checker)",
+      "g": "some:impl.diag"
+    }
+  },
+  "coalesce_target_mismatch": {
+    "entry": 1096,
+    "effect": "DiagMismatchedTypesWithFoundTy(diagValue, leftExpr, target, unboxedTy)",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "concreteLeftTy.typeArgs.size==1",
+      "e": "typeManager.IsSubtype(unboxedTy,target)",
+      "f": "Ty.IsTyCorrect(unboxedTy)",
+      "g": "some:impl.diag"
+    }
+  },
+  "coalesce_check_target": {
+    "entry": 1096,
+    "effect": "be.SetTy(target)",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "concreteLeftTy.typeArgs.size==1",
+      "e": "typeManager.IsSubtype(unboxedTy,target)",
+      "f": "some:be.rightExpr",
+      "g": "ChkBinaryOperand(typeManager,target,rightExpr,ctx,checker)"
+    }
+  },
+  "coalesce_check_rhs_error": {
+    "entry": 1096,
+    "effect": "DiagMismatchedTypes(diagValue2, rightExpr, target)",
+    "inputs": {
+      "a": "some:be.leftExpr",
+      "b": "Ty.IsTyCorrect(leftTy)",
+      "c": "IsCoalescingLeftTyValid(impl,concreteLeftTy)",
+      "d": "concreteLeftTy.typeArgs.size==1",
+      "e": "typeManager.IsSubtype(unboxedTy,target)",
+      "f": "some:be.rightExpr",
+      "g": "ChkBinaryOperand(typeManager,target,rightExpr,ctx,checker)",
+      "h": "some:impl.diag"
+    }
+  },
+  "literal_unbox_step": {
+    "entry": 16,
+    "effect": "return IsSameOrBoxable(typeManager, literalTy, target.typeArgs[0])",
+    "inputs": {
+      "a": "SameTy(literalTy,target)",
+      "b": "typeManager.IsLitBoxableType(literalTy,target)",
+      "c": "target.IsCoreOptionType()",
+      "d": "target.typeArgs.size==1"
+    }
+  },
+  "boolean_boxing": {
+    "entry": 35,
+    "effect": "lce.SetTy(boolTy)",
+    "inputs": {
+      "a": "target.IsBooleanSubType()",
+      "b": "IsSameOrBoxable(typeManager,boolTy,target)",
+      "c": "target.IsAny()",
+      "d": "target.IsCType()"
+    }
+  },
+  "unit_acceptance": {
+    "entry": 53,
+    "effect": "lce.SetTy(unitTy)",
+    "inputs": {
+      "a": "target.IsAny()",
+      "b": "target.IsUnit()",
+      "c": "target.IsCType()",
+      "d": "IsSameOrBoxable(typeManager,unitTy,target)"
+    }
+  },
+  "integer_suffix_target": {
+    "entry": 67,
+    "effect": "lce.SetTy(inner)",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsIntegerSubType()",
+      "c": "suffixKind==inner.kind",
+      "d": "suffixKind==TypeKind.TYPE_IDEAL_INT"
+    }
+  },
+  "integer_width_conflict": {
+    "entry": 67,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_cannot_convert_literal, lce, arguments: [lce.stringValue, target.String()]).Emit()",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsIntegerSubType()",
+      "c": "suffixKind==inner.kind",
+      "d": "suffixKind==TypeKind.TYPE_IDEAL_INT",
+      "e": "some:diag"
+    }
+  },
+  "integer_fallback_box": {
+    "entry": 67,
+    "effect": "lce.SetTy(basicTy)",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsIntegerSubType()",
+      "c": "typeManager.IsLitBoxableType(basicTy,target)",
+      "d": "target.IsAny()",
+      "e": "target.IsCType()"
+    }
+  },
+  "integer_reject_target": {
+    "entry": 67,
+    "effect": "DiagnoseRefactor(diagValue2, BasicDiagKindRefactor.sema_cannot_convert_literal, lce, arguments: [\"an integer\", target.String()]).Emit()",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsIntegerSubType()",
+      "c": "typeManager.IsLitBoxableType(basicTy,target)",
+      "d": "target.IsAny()",
+      "e": "target.IsCType()",
+      "f": "target.IsInvalid()",
+      "g": "some:diag"
+    }
+  },
+  "float_suffix_target": {
+    "entry": 102,
+    "effect": "lce.SetTy(inner)",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsFloatingSubType()",
+      "c": "suffixKind==inner.kind",
+      "d": "suffixKind==TypeKind.TYPE_IDEAL_FLOAT"
+    }
+  },
+  "float_width_conflict": {
+    "entry": 102,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_cannot_convert_literal, lce, arguments: [lce.stringValue, target.String()]).Emit()",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsFloatingSubType()",
+      "c": "suffixKind==inner.kind",
+      "d": "suffixKind==TypeKind.TYPE_IDEAL_FLOAT",
+      "e": "some:diag"
+    }
+  },
+  "float_fallback_box": {
+    "entry": 102,
+    "effect": "lce.SetTy(basicTy)",
+    "inputs": {
+      "a": "suffixKind==TypeKind.TYPE_INVALID",
+      "b": "inner.IsFloatingSubType()",
+      "c": "typeManager.IsLitBoxableType(basicTy,target)",
+      "d": "target.IsAny()",
+      "e": "target.IsCType()"
+    }
+  },
+  "rune_boxing": {
+    "entry": 133,
+    "effect": "lce.SetTy(runeTy)",
+    "inputs": {
+      "a": "target.IsRune()",
+      "b": "IsSameOrBoxable(typeManager,runeTy,target)",
+      "c": "target.IsAny()"
+    }
+  },
+  "refresh_synthetic_core_literal": {
+    "entry": 151,
+    "effect": "refType.SetTy(Ty.GetInitialTy())",
+    "inputs": {
+      "a": "some:ref",
+      "b": "some:refType.GetTy()",
+      "c": "Ty.IsTyCorrect(refTy)",
+      "d": "some:typeManager",
+      "e": "some:ctx",
+      "f": "refType.TestAttr(Attribute.COMPILER_ADD)",
+      "g": "refType.TestAttr(Attribute.IN_CORE)",
+      "h": "Ty.IsTyCorrect(refType.GetTy())"
+    }
+  },
+  "interpolation_requires_tostring": {
+    "entry": 210,
+    "effect": "let builder = DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_invalid_string_implementation, block, arguments: [blockTy.String()])",
+    "inputs": {
+      "a": "some:(partExpr as InterpolationExpr)",
+      "b": "tm.IsSubtype(blockTy,toStringInterfaceTy)",
+      "c": "Ty.IsTyCorrect(blockTy)",
+      "d": "some:diag"
+    }
+  },
+  "interpolation_bottom_reject": {
+    "entry": 210,
+    "effect": "let builder2 = diagValue2.DiagnoseRefactor(BasicDiagKindRefactor.sema_undeclared_identifier,",
+    "inputs": {
+      "a": "some:(partExpr as InterpolationExpr)",
+      "b": "tm.IsSubtype(blockTy,toStringInterfaceTy)",
+      "c": "blockTy.IsNothing()",
+      "d": "some:diag"
+    }
+  },
+  "interpolation_type_commit": {
+    "entry": 186,
+    "effect": "siExpr.SetTy(stringDeclTy)",
+    "inputs": {
+      "a": "some:lce.siExpr",
+      "b": "some:stringTy",
+      "c": "Ty.IsTyCorrect(ty)",
+      "d": "some:toStringTy",
+      "e": "Ty.IsTyCorrect(ty2)",
+      "f": "some:typeManager",
+      "g": "some:synthesizer",
+      "h": "some:checker",
+      "i": "literalValid"
+    }
+  },
+  "plain_string_binding": {
+    "entry": 186,
+    "effect": "SetStringLiteralRef(lce, ty)",
+    "inputs": {
+      "a": "some:lce.siExpr",
+      "b": "some:stringTy",
+      "c": "Ty.IsTyCorrect(ty)"
+    }
+  },
+  "string_reuse_current": {
+    "entry": 186,
+    "effect": "SetStringLiteralRef(lce, currentTy)",
+    "inputs": {
+      "a": "some:lce.siExpr",
+      "b": "some:stringTy",
+      "c": "Ty.IsTyCorrect(ty)",
+      "d": "some:TyFromRef(lce.ref,typeManager:typeManager,ctx:ctx)",
+      "e": "some:lce.GetTy()",
+      "f": "Ty.IsTyCorrect(currentTy)",
+      "g": "currentTy.IsString()"
+    }
+  },
+  "selectorless_nonboolean_case": {
+    "entry": 51,
+    "effect": "matchExpr.SetTy(TypeManager.GetInvalidTy())",
+    "inputs": {
+      "a": "some:(matchExpr as WildcardExpr)",
+      "b": "Check(ctx,TypeManager.GetPrimitiveTy(TypeKind.TYPE_BOOLEAN),matchExpr)"
+    }
+  },
+  "selectorless_join_error": {
+    "entry": 85,
+    "effect": "builder.Emit()",
+    "inputs": {
+      "a": "hasInvalidCase",
+      "b": "some:optErrs",
+      "c": "some:impl.diag"
+    }
+  },
+  "selectorless_inexhaustive": {
+    "entry": 85,
+    "effect": "me.SetTy(TypeManager.GetInvalidTy())",
+    "inputs": {
+      "a": "hasInvalidCase",
+      "b": "CheckMatchExprNoSelectorExhaustiveness(me,diag:impl.diag)"
+    }
+  },
+  "reject_or_pattern_bindings": {
+    "entry": 93,
+    "effect": "builder.Emit()",
+    "inputs": {
+      "a": "patterns.size<=1",
+      "b": "varPatterns.isEmpty()",
+      "c": "some:diag"
+    }
+  },
+  "pattern_kind_mismatch": {
+    "entry": 143,
+    "effect": "builder.Emit()",
+    "inputs": {
+      "a": "patterns[idx].astKind==frontKind",
+      "b": "some:diag"
+    }
+  },
+  "checked_case_type": {
+    "entry": 198,
+    "effect": "mc.SetTy(block.GetTy() ?? targetTy)",
+    "inputs": {
+      "a": "some:mc.exprOrDecls",
+      "b": "some:target",
+      "c": "some:exprChecker",
+      "d": "checker(targetTy,block)"
+    }
+  },
+  "failed_case_type": {
+    "entry": 198,
+    "effect": "mc.SetTy(TypeManager.GetInvalidTy())",
+    "inputs": {
+      "a": "some:mc.exprOrDecls",
+      "b": "some:target",
+      "c": "some:exprChecker",
+      "d": "checker(targetTy,block)"
+    }
+  },
+  "case_subtype_fallback": {
+    "entry": 198,
+    "effect": "mc.SetTy(blockTy)",
+    "inputs": {
+      "a": "some:mc.exprOrDecls",
+      "b": "some:target",
+      "c": "some:exprChecker",
+      "d": "typeManager.IsSubtype(blockTy,targetTy)"
+    }
+  },
+  "case_missing_type": {
+    "entry": 236,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_match_case_has_no_type, matchCaseOther).Emit()",
+    "inputs": {
+      "a": "Ty.IsInitialTy(matchCaseOther.GetTy())",
+      "b": "some:diag"
+    }
+  },
+  "missing_match_default": {
+    "entry": 231,
+    "effect": "DiagnoseRefactor(diagValue, BasicDiagKindRefactor.sema_match_case_must_have_default, me).Emit()",
+    "inputs": {
+      "a": "foundDefault",
+      "b": "some:diag"
+    }
+  },
+  "accumulate_valid_case": {
+    "entry": 292,
+    "effect": "caseTys.add(caseTy)",
+    "inputs": {
+      "a": "patternOk",
+      "b": "guardOk",
+      "c": "actionOk",
+      "d": "some:mc.GetTy()"
+    }
+  },
+  "match_visible_join": {
+    "entry": 281,
+    "effect": "let joinRes = JoinCaseTys(typeManager, caseTys, me.curFile)",
+    "inputs": {
+      "a": "some:me.selector",
+      "b": "Ty.IsTyCorrect(selector.GetTy())",
+      "c": "ok"
+    }
+  },
+  "match_join_error": {
+    "entry": 281,
+    "effect": "builder.Emit()",
+    "inputs": {
+      "a": "some:me.selector",
+      "b": "Ty.IsTyCorrect(selector.GetTy())",
+      "c": "ok",
+      "d": "some:optErrs",
+      "e": "some:diag"
+    }
+  },
+  "chain_nonoptional_diagnostic": {
+    "entry": 348,
+    "effect": "builder.Emit()",
+    "inputs": {
+      "a": "some:me.selector",
+      "b": "Ty.IsTyCorrect(selector.GetTy())",
+      "c": "selectorTy.IsCoreOptionType()",
+      "d": "some:diag"
+    }
+  },
+  "two_case_chain_type": {
+    "entry": 348,
+    "effect": "me.SetTy(firstTy)",
+    "inputs": {
+      "a": "some:me.selector",
+      "b": "Ty.IsTyCorrect(selector.GetTy())",
+      "c": "selectorTy.IsCoreOptionType()",
+      "d": "me.matchCases.size==2",
+      "e": "some:firstCase.GetTy()"
+    }
+  },
+  "match_exact_target": {
+    "entry": 408,
+    "effect": "me.SetTy(target)",
+    "inputs": {
+      "a": "some:me.selector",
+      "b": "Ty.IsTyCorrect(selector.GetTy())",
+      "c": "ok",
+      "d": "caseTysContains(typeManager,caseTys,target)"
+    }
+  },
+  "match_subtype_join": {
+    "entry": 408,
+    "effect": "let joinRes = JoinCaseTys(typeManager, caseTys, me.curFile)",
+    "inputs": {
+      "a": "some:me.selector",
+      "b": "Ty.IsTyCorrect(selector.GetTy())",
+      "c": "ok",
+      "d": "caseTysContains(typeManager,caseTys,target)"
+    }
+  },
+  "map_compound_operator": {
+    "entry": 97,
+    "effect": "op = mappedOp",
+    "inputs": {
+      "a": "some:(expr as AssignExpr)",
+      "b": "some:assignExpr.rightExpr",
+      "c": "assignExpr.isCompound",
+      "d": "some:CompoundAssignOp(assignExpr.op)"
+    }
+  },
+  "direct_setter_argument": {
+    "entry": 97,
+    "effect": "return Some(CreateFuncArg(clonedRight))",
+    "inputs": {
+      "a": "some:(expr as AssignExpr)",
+      "b": "some:assignExpr.rightExpr",
+      "c": "assignExpr.isCompound",
+      "d": "some:CloneExpr(assignRight)"
+    }
+  },
+  "mapped_getter_receiver": {
+    "entry": 97,
+    "effect": "leftBaseExpr = CreateMemberAccess(clonedMapped, getFunc)",
+    "inputs": {
+      "a": "some:(expr as AssignExpr)",
+      "b": "some:assignExpr.rightExpr",
+      "c": "assignExpr.isCompound",
+      "d": "some:CloneExpr(assignRight)",
+      "e": "some:rightExpr",
+      "f": "some:mapExpr",
+      "g": "some:CloneExpr(mappedExpr)"
+    }
+  },
+  "compound_read_modify_write": {
+    "entry": 97,
+    "effect": "let binaryExpr = CreateBinaryExpr(leftExpr, rightValue, op)",
+    "inputs": {
+      "a": "some:(expr as AssignExpr)",
+      "b": "some:assignExpr.rightExpr",
+      "c": "assignExpr.isCompound",
+      "d": "some:CloneExpr(assignRight)",
+      "e": "some:rightExpr",
+      "f": "some:mapExpr",
+      "g": "some:CloneExpr(mappedExpr)"
+    }
+  },
+  "qualified_getter_receiver": {
+    "entry": 157,
+    "effect": "baseExpr = Some(CreateMemberAccess(clonedBase, getFunc))",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "expr.TestAttr(Attribute.LEFT_VALUE)",
+      "d": "expr.TestAttr(Attribute.UNREACHABLE)",
+      "e": "expr.IsReferenceExpr()",
+      "f": "some:expr.GetTarget()",
+      "g": "some:(target as PropDecl)",
+      "h": "some:(usedDecl as FuncDecl)",
+      "i": "some:(expr as MemberAccess)",
+      "j": "some:member.baseExpr",
+      "k": "some:CloneExpr(memberBase)"
+    }
+  },
+  "implicit_getter_receiver": {
+    "entry": 157,
+    "effect": "baseExpr = Some(CreateRefExpr(getFunc))",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "expr.TestAttr(Attribute.LEFT_VALUE)",
+      "d": "expr.TestAttr(Attribute.UNREACHABLE)",
+      "e": "expr.IsReferenceExpr()",
+      "f": "some:expr.GetTarget()",
+      "g": "some:(target as PropDecl)",
+      "h": "some:(usedDecl as FuncDecl)",
+      "i": "some:(expr as MemberAccess)"
+    }
+  },
+  "getter_commit": {
+    "entry": 157,
+    "effect": "expr.desugarExpr = lastCall",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "expr.TestAttr(Attribute.LEFT_VALUE)",
+      "d": "expr.TestAttr(Attribute.UNREACHABLE)",
+      "e": "expr.IsReferenceExpr()",
+      "f": "some:expr.GetTarget()",
+      "g": "some:(target as PropDecl)",
+      "h": "some:(usedDecl as FuncDecl)",
+      "i": "some:baseExpr",
+      "j": "some:expr.GetTy()"
+    }
+  },
+  "transfer_assignment_effect": {
+    "entry": 203,
+    "effect": "expr.DisableAttr(Attribute.SIDE_EFFECT)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:(expr as IncOrDecExpr)",
+      "d": "some:(expr as AssignExpr)"
+    }
+  },
+  "suppress_original_property": {
+    "entry": 203,
+    "effect": "subValue.EnableAttr(Attribute.UNREACHABLE)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:subExpr",
+      "d": "Ty.IsTyCorrect(subValue.GetTy())",
+      "e": "some:subValue.GetTarget()",
+      "f": "some:(target as PropDecl)",
+      "g": "propDecl.isVar",
+      "h": "some:accessors[0]",
+      "i": "some:accessors[1]"
+    }
+  },
+  "qualified_setter_receiver": {
+    "entry": 203,
+    "effect": "baseExpr = Some(CreateMemberAccess(clonedBase, setFunc))",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:subExpr",
+      "d": "Ty.IsTyCorrect(subValue.GetTy())",
+      "e": "some:subValue.GetTarget()",
+      "f": "some:(target as PropDecl)",
+      "g": "propDecl.isVar",
+      "h": "some:accessors[0]",
+      "i": "some:accessors[1]",
+      "j": "some:(subValue as MemberAccess)",
+      "k": "some:member.baseExpr",
+      "l": "some:CloneExpr(memberBase)"
+    }
+  },
+  "implicit_setter_receiver": {
+    "entry": 203,
+    "effect": "baseExpr = Some(CreateRefExpr(setFunc))",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:subExpr",
+      "d": "Ty.IsTyCorrect(subValue.GetTy())",
+      "e": "some:subValue.GetTarget()",
+      "f": "some:(target as PropDecl)",
+      "g": "propDecl.isVar",
+      "h": "some:accessors[0]",
+      "i": "some:accessors[1]",
+      "j": "some:(subValue as MemberAccess)"
+    }
+  },
+  "share_nonnominal_receiver": {
+    "entry": 203,
+    "effect": "memberBaseExpr.mapExpr = basePtr",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:subExpr",
+      "d": "Ty.IsTyCorrect(subValue.GetTy())",
+      "e": "some:subValue.GetTarget()",
+      "f": "some:(target as PropDecl)",
+      "g": "propDecl.isVar",
+      "h": "some:accessors[0]",
+      "i": "some:accessors[1]",
+      "j": "some:baseExpr",
+      "k": "some:subValue.GetTy()",
+      "l": "some:(baseValue as MemberAccess)",
+      "m": "some:memberBase.baseExpr",
+      "n": "some:memberBaseExpr.GetTarget()",
+      "o": "targetValue.IsNominalDecl()"
+    }
+  },
+  "preserve_compound_effect": {
+    "entry": 203,
+    "effect": "lastCall.EnableAttr(Attribute.SIDE_EFFECT)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:subExpr",
+      "d": "Ty.IsTyCorrect(subValue.GetTy())",
+      "e": "some:subValue.GetTarget()",
+      "f": "some:(target as PropDecl)",
+      "g": "propDecl.isVar",
+      "h": "some:accessors[0]",
+      "i": "some:accessors[1]",
+      "j": "some:baseExpr",
+      "k": "some:subValue.GetTy()",
+      "l": "some:CreatePropCompoundArg(typeManager,expr,subTy,basePtr,getFunc)",
+      "m": "isCompound"
+    }
+  },
+  "setter_commit": {
+    "entry": 203,
+    "effect": "expr.desugarExpr = lastCall",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "Ty.IsTyCorrect(expr.GetTy())",
+      "c": "some:subExpr",
+      "d": "Ty.IsTyCorrect(subValue.GetTy())",
+      "e": "some:subValue.GetTarget()",
+      "f": "some:(target as PropDecl)",
+      "g": "propDecl.isVar",
+      "h": "some:accessors[0]",
+      "i": "some:accessors[1]",
+      "j": "some:baseExpr",
+      "k": "some:subValue.GetTy()",
+      "l": "some:CreatePropCompoundArg(typeManager,expr,subTy,basePtr,getFunc)"
+    }
+  },
+  "imported_raw_identity": {
+    "entry": 27,
+    "effect": "return left.rawMangleName == right.rawMangleName",
+    "inputs": {
+      "a": "left.TestAttr(Attribute.IMPORTED)",
+      "b": "right.TestAttr(Attribute.IMPORTED)",
+      "c": "left.rawMangleName.isEmpty()",
+      "d": "right.rawMangleName.isEmpty()"
+    }
+  },
+  "imported_mangle_fallback": {
+    "entry": 27,
+    "effect": "return left.mangledName == right.mangledName",
+    "inputs": {
+      "a": "left.TestAttr(Attribute.IMPORTED)",
+      "b": "right.TestAttr(Attribute.IMPORTED)",
+      "c": "left.rawMangleName.isEmpty()",
+      "d": "right.rawMangleName.isEmpty()",
+      "e": "left.mangledName.isEmpty()",
+      "f": "right.mangledName.isEmpty()"
+    }
+  },
+  "append_overload_eligibility": {
+    "entry": 114,
+    "effect": "return candidate",
+    "inputs": {
+      "a": "some:candidate.GetTy()",
+      "b": "some:(candidateTy as FuncTy)",
+      "c": "funcTy.paramTys.size==1",
+      "d": "refEq(funcTy.paramTys[0],paramTy)",
+      "e": "mode.IsSubMode(funcTy.ParamMode(0))",
+      "f": "ReceiverIsLocal(candidate)"
+    }
+  },
+  "builder_capacity_constructor": {
+    "entry": 171,
+    "effect": "return funcDecl",
+    "inputs": {
+      "a": "some:(member as FuncDecl)",
+      "b": "IsInstanceConstructor(funcDecl)",
+      "c": "funcDecl.identifier.Val()==\"init\"",
+      "d": "some:funcDecl.GetTy()",
+      "e": "some:(declTy as FuncTy)",
+      "f": "funcTy.paramTys.size==1",
+      "g": "SameTy(funcTy.paramTys[0],paramTy)"
+    }
+  },
+  "tostring_core_signature": {
+    "entry": 209,
+    "effect": "out.add(decl)",
+    "inputs": {
+      "a": "some:decl.GetTy()",
+      "b": "some:(declTy as FuncTy)",
+      "c": "funcTy.paramTys.isEmpty()",
+      "d": "some:stringTy",
+      "e": "SameTy(funcTy.retTy,coreStringTy)"
+    }
+  },
+  "tostring_name_fallback": {
+    "entry": 209,
+    "effect": "out.add(decl)",
+    "inputs": {
+      "a": "some:decl.GetTy()",
+      "b": "some:(declTy as FuncTy)",
+      "c": "funcTy.paramTys.isEmpty()",
+      "d": "some:stringTy",
+      "e": "funcTy.retTy.name==STRING_NAME"
+    }
+  },
+  "append_direct_part": {
+    "entry": 229,
+    "effect": "appendArgs.add(CreateFuncArg(block))",
+    "inputs": {
+      "a": "some:(partExpr as InterpolationExpr)",
+      "b": "some:appendDecl"
+    }
+  },
+  "append_converted_part": {
+    "entry": 229,
+    "effect": "appendArgs.add(CreateFuncArg(toStringCall))",
+    "inputs": {
+      "a": "some:(partExpr as InterpolationExpr)",
+      "b": "some:appendDecl"
+    }
+  },
+  "append_nonempty_literal": {
+    "entry": 229,
+    "effect": "appendArgs.add(CreateFuncArg(cloned))",
+    "inputs": {
+      "a": "some:(partExpr as InterpolationExpr)",
+      "b": "some:(partExpr as LitConstExpr)",
+      "c": "lit.rawString.isEmpty()",
+      "d": "some:CloneExpr(lit)"
+    }
+  },
+  "create_builder_temp": {
+    "entry": 297,
+    "effect": "block.body.add(sbItem)",
+    "inputs": {
+      "a": "some:litConstExpr.desugarExpr",
+      "b": "some:litConstExpr.siExpr",
+      "c": "some:litConstExpr.curFile",
+      "d": "some:FindPackageDecl(pkg,CORE_PACKAGE_NAME,STRING_BUILDER_NAME,context:context)",
+      "e": "some:sbDecl.GetTy()",
+      "f": "some:MatchConstructorBySingleParamTy(sbDecl,int64Ty)"
+    }
+  },
+  "interpolation_commit": {
+    "entry": 297,
+    "effect": "litConstExpr.desugarExpr = block",
+    "inputs": {
+      "a": "some:litConstExpr.desugarExpr",
+      "b": "some:litConstExpr.siExpr",
+      "c": "some:litConstExpr.curFile",
+      "d": "some:FindPackageDecl(pkg,CORE_PACKAGE_NAME,STRING_BUILDER_NAME,context:context)",
+      "e": "some:sbDecl.GetTy()",
+      "f": "some:MatchConstructorBySingleParamTy(sbDecl,int64Ty)",
+      "g": "toStringDecls.size==1"
+    }
+  },
+  "bind_coalesce_payload": {
+    "entry": 10,
+    "effect": "someVar.ref.target = varDecl",
+    "inputs": {
+      "a": "some:selector.GetTy()",
+      "b": "selectorTy.IsCoreOptionType()",
+      "c": "selectorTy.typeArgs.isEmpty()",
+      "d": "some:someArg.varDecl"
+    }
+  },
+  "coalesce_value_case": {
+    "entry": 10,
+    "effect": "return valMatchCase",
+    "inputs": {
+      "a": "some:selector.GetTy()",
+      "b": "selectorTy.IsCoreOptionType()",
+      "c": "selectorTy.typeArgs.isEmpty()"
+    }
+  },
+  "option_match_completion": {
+    "entry": 56,
+    "effect": "return matchExpr",
+    "inputs": {
+      "a": "some:selector.GetTy()",
+      "b": "some:(selectorTy as EnumTy)",
+      "c": "some:enumTy.declPtr",
+      "d": "some:LookupEnumMember(enumDecl,OPTION_VALUE_CTOR)",
+      "e": "some:(ctorDeclNode as FuncDecl)",
+      "f": "some:GetValueMatchCase(valueRef,someExpr,someVar,selector)"
+    }
+  },
+  "coalesce_rhs_in_wildcard": {
+    "entry": 94,
+    "effect": "wildBody.body.add(right)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.leftExpr",
+      "c": "some:expr.rightExpr",
+      "d": "some:left.GetTy()",
+      "e": "leftTy.IsCoreOptionType()",
+      "f": "leftTy.typeArgs.isEmpty()"
+    }
+  },
+  "coalesce_lower_commit": {
+    "entry": 94,
+    "effect": "expr.desugarExpr = desugar",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.leftExpr",
+      "c": "some:expr.rightExpr",
+      "d": "some:left.GetTy()",
+      "e": "leftTy.IsCoreOptionType()",
+      "f": "leftTy.typeArgs.isEmpty()",
+      "g": "some:ConstructOptionMatch(left,caseBody,wildBody,someVar,someTy)"
+    }
+  },
+  "append_unit_then": {
+    "entry": 7,
+    "effect": "thenBody.body.add(unitExpr)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.GetTy()",
+      "c": "exprTy.IsUnit()",
+      "d": "some:expr.thenBody",
+      "e": "some:thenBody.GetTy()",
+      "f": "typeManager.IsSubtype(thenTy,exprTy)",
+      "g": "thenBody.body.isEmpty()"
+    }
+  },
+  "synthesize_unit_else": {
+    "entry": 7,
+    "effect": "expr.elseBody = elseBlock",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.GetTy()",
+      "c": "exprTy.IsUnit()",
+      "d": "some:expr.thenBody",
+      "e": "some:thenBody.GetTy()",
+      "f": "typeManager.IsSubtype(thenTy,exprTy)",
+      "g": "thenBody.body.isEmpty()",
+      "h": "some:expr.elseBody"
+    }
+  },
+  "chain_member_base": {
+    "entry": 321,
+    "effect": "memberAccess.baseExpr = CreateSelector(baseExpr)",
+    "inputs": {
+      "a": "some:(expr as OptionalExpr)",
+      "b": "some:(expr as MemberAccess)",
+      "c": "some:memberAccess.baseExpr"
+    }
+  },
+  "chain_callee": {
+    "entry": 321,
+    "effect": "callExpr.baseFunc = CreateSelector(baseFunc)",
+    "inputs": {
+      "a": "some:(expr as OptionalExpr)",
+      "b": "some:(expr as MemberAccess)",
+      "c": "some:(expr as CallExpr)",
+      "d": "some:callExpr.baseFunc"
+    }
+  },
+  "chain_subscript_base": {
+    "entry": 321,
+    "effect": "subscriptExpr.baseExpr = CreateSelector(baseExpr)",
+    "inputs": {
+      "a": "some:(expr as OptionalExpr)",
+      "b": "some:(expr as MemberAccess)",
+      "c": "some:(expr as CallExpr)",
+      "d": "some:(expr as TrailingClosureExpr)",
+      "e": "some:(expr as SubscriptExpr)",
+      "f": "some:subscriptExpr.baseExpr"
+    }
+  },
+  "chain_assignment_lvalue": {
+    "entry": 321,
+    "effect": "assignExpr.leftValue = CreateSelector(leftValue)",
+    "inputs": {
+      "a": "some:(expr as OptionalExpr)",
+      "b": "some:(expr as MemberAccess)",
+      "c": "some:(expr as CallExpr)",
+      "d": "some:(expr as TrailingClosureExpr)",
+      "e": "some:(expr as SubscriptExpr)",
+      "f": "some:(expr as AssignExpr)",
+      "g": "some:assignExpr.leftValue"
+    }
+  },
+  "chain_incdec_lvalue": {
+    "entry": 321,
+    "effect": "incOrDecExpr.expr = CreateSelector(innerExpr)",
+    "inputs": {
+      "a": "some:(expr as OptionalExpr)",
+      "b": "some:(expr as MemberAccess)",
+      "c": "some:(expr as CallExpr)",
+      "d": "some:(expr as TrailingClosureExpr)",
+      "e": "some:(expr as SubscriptExpr)",
+      "f": "some:(expr as AssignExpr)",
+      "g": "some:(expr as IncOrDecExpr)",
+      "h": "some:incOrDecExpr.expr"
+    }
+  },
+  "chain_recursive_selector": {
+    "entry": 361,
+    "effect": "return DesugarOptionalChainWithMatchCase(baseExpr, matchExpr, isAssign)",
+    "inputs": {
+      "a": "some:GetOptionalExpr(expr)",
+      "b": "some:optionalExpr.baseExpr",
+      "c": "some:CloneExpr(baseExpr)"
+    }
+  },
+  "optional_assignment_unit": {
+    "entry": 398,
+    "effect": "DesugarOptionalChainWithMatchCase(clonedExpr, CreateSelector(innerExpr), true)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.expr",
+      "c": "some:CloneExpr(innerExpr)",
+      "d": "clonedExpr.astKind==ASTKind.ASSIGN_EXPR",
+      "e": "clonedExpr.astKind==ASTKind.INC_OR_DEC_EXPR"
+    }
+  },
+  "optional_value_some": {
+    "entry": 398,
+    "effect": "DesugarOptionalChainWithMatchCase(clonedExpr, CreateOptionalChainCallSome(innerExpr), false)",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.expr",
+      "c": "some:CloneExpr(innerExpr)",
+      "d": "clonedExpr.astKind==ASTKind.ASSIGN_EXPR",
+      "e": "clonedExpr.astKind==ASTKind.INC_OR_DEC_EXPR"
+    }
+  },
+  "optional_rewrite_once": {
+    "entry": 398,
+    "effect": "expr.desugarExpr = result",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.expr",
+      "c": "some:CloneExpr(innerExpr)"
+    }
+  },
+  "tuple_optional_slot": {
+    "entry": 464,
+    "effect": "optionalChainExpr.expr = CreateAssignExpr(clonedOptionalExpr, rightExpr)",
+    "inputs": {
+      "a": "some:(leftValue as TupleLit)",
+      "b": "some:GetOptionalChainExprForLeftVale(leftValue)",
+      "c": "some:optionalChain.expr",
+      "d": "some:CloneExpr(optionalExpr)"
+    }
+  },
+  "tuple_plain_slot": {
+    "entry": 464,
+    "effect": "nodes.add(tmpAssignExpr)",
+    "inputs": {
+      "a": "some:(leftValue as TupleLit)",
+      "b": "some:GetOptionalChainExprForLeftVale(leftValue)",
+      "c": "some:CloneExpr(leftValue)"
+    }
+  },
+  "tuple_assignment_commit": {
+    "entry": 490,
+    "effect": "expr.desugarExpr = block",
+    "inputs": {
+      "a": "some:expr.desugarExpr",
+      "b": "some:expr.leftValue",
+      "c": "some:(leftValue as TupleLit)",
+      "d": "some:expr.rightExpr"
+    }
+  },
+  "leading_super_reference": {
+    "entry": 158,
+    "effect": "return refExpr.isSuper",
+    "inputs": {
+      "a": "some:(node as CallExpr)",
+      "b": "some:callExpr.baseFunc",
+      "c": "some:(baseFunc as RefExpr)"
+    }
+  },
+  "hoist_explicit_super": {
+    "entry": 169,
+    "effect": "targetBody.body.getOrThrow().body.add(cloned)",
+    "inputs": {
+      "a": "decl.astKind==ASTKind.CLASS_DECL",
+      "b": "some:sourceBody.body",
+      "c": "block.body.isEmpty()",
+      "d": "IsLeadingSuperCall(block.body[0])",
+      "e": "some:CloneNodeAsSource(block.body[0])"
+    }
+  },
+  "implicit_super_eligibility": {
+    "entry": 248,
+    "effect": "AddDefaultSuperCall(funcBody)",
+    "inputs": {
+      "a": "some:(member as FuncDecl)",
+      "b": "IsInstanceConstructor(funcDecl)",
+      "c": "some:funcDecl.funcBody",
+      "d": "some:funcBody.body",
+      "e": "noConstructorCall",
+      "f": "IsCoreObjectClass(classDecl)"
+    }
+  },
+  "detect_existing_super": {
+    "entry": 272,
+    "effect": "hasSuper.value = true",
+    "inputs": {
+      "a": "some:(node as RefExpr)",
+      "b": "refExpr.isSuper",
+      "c": "refExpr.isBaseFunc"
+    }
+  },
+  "constructor_leading_call": {
+    "entry": 303,
+    "effect": "refExpr = Some(baseRef)",
+    "inputs": {
+      "a": "some:fd.funcBody",
+      "b": "some:funcBody.body",
+      "c": "body.body.isEmpty()",
+      "d": "some:(body.body[0] as CallExpr)",
+      "e": "some:callExpr.baseFunc",
+      "f": "some:(baseFunc as RefExpr)"
+    }
+  },
+  "constructor_trailing_callee": {
+    "entry": 303,
+    "effect": "refExpr = Some(baseRef)",
+    "inputs": {
+      "a": "some:fd.funcBody",
+      "b": "some:funcBody.body",
+      "c": "body.body.isEmpty()",
+      "d": "some:(body.body[0] as CallExpr)",
+      "e": "some:(body.body[0] as TrailingClosureExpr)",
+      "f": "some:trailing.desugarExpr",
+      "g": "some:(desugar as CallExpr)",
+      "h": "some:callExpr.baseFunc",
+      "i": "some:(baseFunc as RefExpr)"
+    }
+  },
+  "nonprimary_this_delegate": {
+    "entry": 303,
+    "effect": "fd.constructorCall = ConstructorCall.OTHER_INIT",
+    "inputs": {
+      "a": "some:fd.funcBody",
+      "b": "some:funcBody.body",
+      "c": "body.body.isEmpty()",
+      "d": "some:refExpr",
+      "e": "value.isThis",
+      "f": "fd.TestAttr(Attribute.PRIMARY_CONSTRUCTOR)"
+    }
+  },
+  "classify_super_ctor": {
+    "entry": 303,
+    "effect": "fd.constructorCall = ConstructorCall.SUPER",
+    "inputs": {
+      "a": "some:fd.funcBody",
+      "b": "some:funcBody.body",
+      "c": "body.body.isEmpty()",
+      "d": "some:refExpr",
+      "e": "value.isSuper"
+    }
+  },
+  "default_clone_return": {
+    "entry": 454,
+    "effect": "block.body.add(returnExpr)",
+    "inputs": {
+      "a": "some:fp.assignment",
+      "b": "some:(ASTCloner.Clone(assignment) as Expr)"
+    }
+  },
+  "foreign_default_metadata": {
+    "entry": 454,
+    "effect": "ret.toBeCompiled = false",
+    "inputs": {
+      "a": "funcDecl.TestAttr(Attribute.ARKTS)",
+      "b": "ArkTSForeignClassLikeMember(funcDecl)",
+      "c": "IsExternalForeign(funcDecl)",
+      "d": "some:funcDecl.funcBody",
+      "e": "body.body.isNone()"
+    }
+  },
+  "illegal_default_parameter": {
+    "entry": 550,
+    "effect": "DiagCannotHaveDefaultParam(diagValue, funcDecl, fp)",
+    "inputs": {
+      "a": "fp.assignment.isSome()",
+      "b": "fp.TestAttr(Attribute.HAS_INITIAL)",
+      "c": "funcDecl.op==TokenKind.ILLEGAL",
+      "d": "funcDecl.TestAnyAttr(Attribute.OPEN,Attribute.DEFAULT)",
+      "e": "funcDecl.TestAttr(Attribute.ABSTRACT)",
+      "f": "metadataOnly",
+      "g": "some:impl.diag"
+    }
+  },
+  "metadata_default_skip": {
+    "entry": 550,
+    "effect": "funcParams.add(fp)",
+    "inputs": {
+      "a": "fp.assignment.isSome()",
+      "b": "fp.TestAttr(Attribute.HAS_INITIAL)",
+      "c": "funcDecl.op==TokenKind.ILLEGAL",
+      "d": "funcDecl.TestAnyAttr(Attribute.OPEN,Attribute.DEFAULT)",
+      "e": "funcDecl.TestAttr(Attribute.ABSTRACT)",
+      "f": "metadataOnly"
+    }
+  },
+  "default_helper_expansion": {
+    "entry": 550,
+    "effect": "let desugarDecl = MakeDefaultParamFunction(fp, funcDecl, funcParams)",
+    "inputs": {
+      "a": "fp.assignment.isSome()",
+      "b": "fp.TestAttr(Attribute.HAS_INITIAL)",
+      "c": "funcDecl.op==TokenKind.ILLEGAL",
+      "d": "funcDecl.TestAnyAttr(Attribute.OPEN,Attribute.DEFAULT)",
+      "e": "funcDecl.TestAttr(Attribute.ABSTRACT)",
+      "f": "metadataOnly"
+    }
+  },
+  "instance_ctor_exists": {
+    "entry": 577,
+    "effect": "return true",
+    "inputs": {
+      "a": "member.TestAttr(Attribute.CONSTRUCTOR)",
+      "b": "member.TestAttr(Attribute.STATIC)"
+    }
+  },
+  "synthesized_iterator_call": {
+    "entry": 55,
+    "effect": "return Some(callExpr)",
+    "inputs": {
+      "a": "some:context",
+      "b": "some:synthesizer"
+    }
+  },
+  "range_start_temp": {
+    "entry": 82,
+    "effect": "return index",
+    "inputs": {
+      "a": "some:rangeExpr.startExpr",
+      "b": "some:CloneExpr(startExpr)"
+    }
+  },
+  "range_stop_temp": {
+    "entry": 105,
+    "effect": "return stop",
+    "inputs": {
+      "a": "some:rangeExpr.stopExpr",
+      "b": "some:CloneExpr(stopExpr)"
+    }
+  },
+  "string_size_getter": {
+    "entry": 167,
+    "effect": "return call",
+    "inputs": {
+      "a": "sizeDecls.isEmpty()",
+      "b": "some:FirstGetterDecl(sizeDecls[0])"
+    }
+  },
+  "string_element_result": {
+    "entry": 212,
+    "effect": "return call",
+    "inputs": {
+      "a": "some:selectedTarget",
+      "b": "some:FuncRetTyOf(target)"
+    }
+  },
+  "string_index_expected_type": {
+    "entry": 251,
+    "effect": "return funcDecl",
+    "inputs": {
+      "a": "some:AsFuncDecl(Some(target))",
+      "b": "paramTys.isEmpty()",
+      "c": "typeManager.IsSubtype(indexTy,paramTys[paramTys.size-1])",
+      "d": "some:expectedElementTy",
+      "e": "some:FuncRetTyOf(funcDecl)",
+      "f": "typeManager.IsSubtype(retTy,expectedTy)"
+    }
+  },
+  "string_index_no_expectation": {
+    "entry": 251,
+    "effect": "return funcDecl",
+    "inputs": {
+      "a": "some:AsFuncDecl(Some(target))",
+      "b": "paramTys.isEmpty()",
+      "c": "typeManager.IsSubtype(indexTy,paramTys[paramTys.size-1])",
+      "d": "some:expectedElementTy"
+    }
+  },
+  "string_pattern_binding": {
+    "entry": 273,
+    "effect": "return varDecl",
+    "inputs": {
+      "a": "some:forInExpr.pattern",
+      "b": "some:GetRangePatternVarDecl(pattern)",
+      "c": "some:CreateStringElementCall(typeManager,forInExpr,tmp,index,varDecl.GetTy())"
+    }
+  },
+  "checked_integer_step": {
+    "entry": 324,
+    "effect": "return stepValue == 1 || stepValue == -1",
+    "inputs": {
+      "a": "some:rangeExpr.startExpr",
+      "b": "some:startExpr.GetTy()",
+      "c": "startTy.IsInvalid()",
+      "d": "startTy.IsInteger()",
+      "e": "some:rangeExpr.stopExpr",
+      "f": "some:stopExpr.GetTy()",
+      "g": "stopTy.IsInvalid()",
+      "h": "stopTy.IsInteger()",
+      "i": "some:rangeExpr.stepExpr",
+      "j": "stepExpr.isConst"
+    }
+  },
+  "closed_unit_range": {
+    "entry": 401,
+    "effect": "return true",
+    "inputs": {
+      "a": "some:forInExpr.inExpression",
+      "b": "some:(inExpr as RangeExpr)",
+      "c": "some:rangeExpr.desugarExpr",
+      "d": "rangeExpr.isClosed",
+      "e": "IsStepOne(rangeExpr)"
+    }
+  },
+  "range_binding_unwrap": {
+    "entry": 517,
+    "effect": "return GetRangePatternVarDecl(realPattern)",
+    "inputs": {
+      "a": "some:(pattern as VarPattern)",
+      "b": "some:(pattern as VarOrEnumPattern)",
+      "c": "some:varOrEnum.pattern"
+    }
+  },
+  "iterator_temp_creation": {
+    "entry": 692,
+    "effect": "return iterator",
+    "inputs": {
+      "a": "some:forInExpr.inExpression",
+      "b": "some:CreateSynthesizedNoArgMemberCall(inExpr,inExpr,ITERATOR_METHOD_NAME,context,synthesizer)"
+    }
+  },
+  "iterator_ctor_lookup": {
+    "entry": 721,
+    "effect": "return refExpr",
+    "inputs": {
+      "a": "some:enumTy.declPtr",
+      "b": "some:LookupEnumMember(enumDecl,ctorName)"
+    }
+  },
+  "guarded_iteration_body": {
+    "entry": 776,
+    "effect": "return casePat",
+    "inputs": {
+      "a": "some:forInExpr.pattern",
+      "b": "some:forInExpr.body"
+    }
+  },
+  "iterator_some_case": {
+    "entry": 797,
+    "effect": "return caseSome",
+    "inputs": {
+      "a": "enumTy.typeArgs.size==1",
+      "b": "some:forInExpr.pattern",
+      "c": "some:pattern.GetTy()",
+      "d": "some:CreateOptionCtorRef(enumTy,OPTION_VALUE_CTOR,someTy)",
+      "e": "some:valuePattern.varDecl",
+      "f": "some:CreatePatternBodyCase(forInExpr,refLoop)"
+    }
+  },
+  "iterator_while_commit": {
+    "entry": 865,
+    "effect": "FinishIterDesugar(forInExpr, iterator, whileExpr)",
+    "inputs": {
+      "a": "some:CreateIteratorVar(forInExpr,context,synthesizer)",
+      "b": "some:CreateIteratorNextCall(forInExpr,iterator,context,synthesizer)",
+      "c": "some:nextCall.GetTy()",
+      "d": "some:(selectorTy as EnumTy)",
+      "e": "some:CreateNoneCaseForForInIter(enumTy,whileExpr)",
+      "f": "some:CreateSomeCaseForForInIter(typeManager,enumTy,forInExpr,whileExpr)"
+    }
+  },
+  "string_let_insertion": {
+    "entry": 916,
+    "effect": "bodyNodes.add(letValue)",
+    "inputs": {
+      "a": "some:CreateStringTmpVar(forInExpr)",
+      "b": "some:CreateStringEndVar(typeManager,forInExpr,tmp)",
+      "c": "some:CreateStringLetIter(typeManager,forInExpr,tmp,index)"
+    }
+  },
+  "range_unit_step_lowering": {
+    "entry": 943,
+    "effect": "ReArrangeForInRangeExpr(forInExpr, rangeExpr, None, None)",
+    "inputs": {
+      "a": "some:forInExpr.desugarExpr",
+      "b": "some:forInExpr.inExpression",
+      "c": "some:(inExpr as RangeExpr)",
+      "d": "IsStepOne(rangeExpr)"
+    }
+  },
+  "scalar_range_fast_path": {
+    "entry": 960,
+    "effect": "ReArrangeForInRangeExpr(forInExpr, rangeExpr, context, synthesizer)",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(forInExpr.GetTy())",
+      "b": "if(letSome(diagEngine)<-diag){diagEngine.GetErrorCount()!=0u64}else{false}",
+      "c": "some:forInExpr.desugarExpr",
+      "d": "IsClosedRangeOne(forInExpr)",
+      "e": "some:forInExpr.inExpression",
+      "f": "some:inExpr.GetTy()",
+      "g": "inTy.IsRange()",
+      "h": "inTy.typeArgs.isEmpty()",
+      "i": "inTy.typeArgs[0].IsInteger()",
+      "j": "some:(inExpr as RangeExpr)",
+      "k": "IsStepOne(rangeExpr)",
+      "l": "rangeExpr.stepExpr.isNone()",
+      "m": "inTy.typeArgs[0].kind==TypeKind.TYPE_INT64"
+    }
+  },
+  "string_rearrange_dispatch": {
+    "entry": 960,
+    "effect": "ReArrangeForInStringExpr(typeManager, forInExpr, context, synthesizer)",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(forInExpr.GetTy())",
+      "b": "if(letSome(diagEngine)<-diag){diagEngine.GetErrorCount()!=0u64}else{false}",
+      "c": "some:forInExpr.desugarExpr",
+      "d": "IsClosedRangeOne(forInExpr)",
+      "e": "some:forInExpr.inExpression",
+      "f": "some:inExpr.GetTy()",
+      "g": "inTy.IsRange()",
+      "h": "inTy.typeArgs.isEmpty()",
+      "i": "inTy.typeArgs[0].IsInteger()",
+      "j": "some:(inExpr as RangeExpr)",
+      "k": "IsStepOne(rangeExpr)",
+      "l": "rangeExpr.stepExpr.isNone()",
+      "m": "inTy.typeArgs[0].kind==TypeKind.TYPE_INT64",
+      "n": "inTy.IsPrimitiveRange()",
+      "o": "inTy.IsString()"
+    }
+  },
+  "typed_integer_range_dispatch": {
+    "entry": 999,
+    "effect": "DesugarForInRangeExpr(forInExpr)",
+    "inputs": {
+      "a": "Ty.IsTyCorrect(forInExpr.GetTy())",
+      "b": "if(letSome(diagEngine)<-diag){diagEngine.GetErrorCount()!=0u64}else{false}",
+      "c": "some:forInExpr.desugarExpr",
+      "d": "some:forInExpr.inExpression",
+      "e": "some:inExpr.GetTy()",
+      "f": "inTy.IsRange()",
+      "g": "inTy.typeArgs.isEmpty()",
+      "h": "inTy.typeArgs[0].IsInteger()",
+      "i": "some:(inExpr as RangeExpr)"
+    }
+  },
+  "exception_subtype_fallback": {
+    "entry": 52,
+    "effect": "return true",
+    "inputs": {
+      "a": "exprTy.IsClass()",
+      "b": "exprTy.IsGeneric()",
+      "c": "isCoreThrowableTy(typeManager,exprTy)",
+      "d": "some:exceptionTy",
+      "e": "typeManager.IsSubtype(exprTy,coreExceptionTy)"
+    }
+  },
+  "error_subtype_fallback": {
+    "entry": 52,
+    "effect": "return true",
+    "inputs": {
+      "a": "exprTy.IsClass()",
+      "b": "exprTy.IsGeneric()",
+      "c": "isCoreThrowableTy(typeManager,exprTy)",
+      "d": "some:exceptionTy",
+      "e": "typeManager.IsSubtype(exprTy,coreExceptionTy)",
+      "f": "some:errorTy",
+      "g": "typeManager.IsSubtype(exprTy,coreErrorTy)"
+    }
+  },
+  "throw_nothing_type": {
+    "entry": 74,
+    "effect": "return nothingTy",
+    "inputs": {
+      "a": "some:te.expr",
+      "b": "some:innerExpr.GetTy()",
+      "c": "exprTy.HasInvalidTy()",
+      "d": "isFreshResourceException(innerExpr,exprTy)",
+      "e": "isThrowableClassOrGeneric(typeManager,exprTy,exceptionTy,errorTy)"
+    }
+  },
+  "nonthrowable_diagnostic": {
+    "entry": 74,
+    "effect": "builder.Emit()",
+    "inputs": {
+      "a": "some:te.expr",
+      "b": "some:innerExpr.GetTy()",
+      "c": "exprTy.HasInvalidTy()",
+      "d": "isFreshResourceException(innerExpr,exprTy)",
+      "e": "isThrowableClassOrGeneric(typeManager,exprTy,exceptionTy,errorTy)",
+      "f": "some:diag"
+    }
+  },
+  "widen_returned_this": {
+    "entry": 13,
+    "effect": "expr.SetTy(classTy)",
+    "inputs": {
+      "a": "some:re.refFuncBody",
+      "b": "some:fb.parentClassLike",
+      "c": "some:(parent as ClassDecl)",
+      "d": "some:expr.GetTy()",
+      "e": "some:(exprTy as ClassThisTy)",
+      "f": "some:classThisTy.decl",
+      "g": "some:classDecl.GetTy()"
+    }
+  },
+  "return_ideal_replacement": {
+    "entry": 32,
+    "effect": "expr.SetTy(actualTy)",
+    "inputs": {
+      "a": "some:expr.GetTy()",
+      "b": "exprTy.HasInvalidTy()",
+      "c": "exprTy.IsIdeal()"
+    }
+  },
+  "constructor_return_unit": {
+    "entry": 61,
+    "effect": "TypeManager.GetPrimitiveTy(TypeKind.TYPE_UNIT)",
+    "inputs": {
+      "a": "some:re.refFuncBody",
+      "b": "some:fb.retType",
+      "c": "some:re.expr",
+      "d": "some:retTypeNode.GetTy()",
+      "e": "retTy.HasInvalidTy()",
+      "f": "retTy.IsQuest()",
+      "g": "some:fb.funcDecl",
+      "h": "IsInstanceConstructor(funcDecl)"
+    }
+  },
+  "concrete_return_check": {
+    "entry": 61,
+    "effect": "isWellTyped = checkReturnValue(typeManager, targetTy, innerExpr)",
+    "inputs": {
+      "a": "some:re.refFuncBody",
+      "b": "some:fb.retType",
+      "c": "some:re.expr",
+      "d": "some:retTypeNode.GetTy()",
+      "e": "retTy.HasInvalidTy()",
+      "f": "retTy.IsQuest()"
+    }
+  },
+  "infer_unresolved_return": {
+    "entry": 61,
+    "effect": "isWellTyped = synthesizeReturnValue(typeManager, innerExpr)",
+    "inputs": {
+      "a": "some:re.refFuncBody",
+      "b": "some:fb.retType",
+      "c": "some:re.expr",
+      "d": "some:retTypeNode.GetTy()",
+      "e": "retTy.HasInvalidTy()",
+      "f": "retTy.IsQuest()"
+    }
+  },
+  "return_bottom_type": {
+    "entry": 61,
+    "effect": "re.SetTy(nothingTy)",
+    "inputs": {
+      "a": "some:re.refFuncBody",
+      "b": "some:fb.retType",
+      "c": "some:re.expr",
+      "d": "isWellTyped"
+    }
+  },
+  "orphan_return": {
+    "entry": 61,
+    "effect": "return invalidReturnExpr(re)",
+    "inputs": {
+      "a": "some:re.refFuncBody",
+      "b": "some:fb.retType",
+      "c": "some:re.expr"
+    }
+  },
+  "transitive_capture_import": {
+    "entry": 225,
+    "effect": "fb.capturedVars.add(captured)",
+    "inputs": {
+      "a": "some:captured.GetTarget()",
+      "b": "ContainsDecl(vars,target)",
+      "c": "ContainsCapturedRef(fb.capturedVars,captured)"
+    }
+  },
+  "transitive_capture_status": {
+    "entry": 214,
+    "effect": "fb.captureKind = CaptureKind.TRANSITIVE_CAPTURE",
+    "inputs": {
+      "a": "some:(node as CallExpr)",
+      "b": "some:GetCapturedTargetFuncBody(callExpr)",
+      "c": "fb.capturedVars.isEmpty()"
+    }
+  },
+  "default_helper_mut_exemption": {
+    "entry": 332,
+    "effect": "return !SameDecl(ownerFunc, outer)",
+    "inputs": {
+      "a": "outer.TestAttr(Attribute.MUT)",
+      "b": "some:body.funcDecl",
+      "c": "SameDecl(funcDecl,outer)",
+      "d": "some:funcDecl.ownerFunc"
+    }
+  },
+  "retain_implicit_super": {
+    "entry": 185,
+    "effect": "return false",
+    "inputs": {
+      "a": "refExpr.isSuper",
+      "b": "ce.TestAttr(Attribute.COMPILER_ADD)",
+      "c": "ce.args.isEmpty()",
+      "d": "needEraseSuper"
+    }
+  },
+  "mark_synthesized_default": {
+    "entry": 1891,
+    "effect": "defaultArg.EnableAttr(Attribute.HAS_INITIAL)",
+    "inputs": {
+      "a": "param.TestAttr(Attribute.HAS_INITIAL)",
+      "b": "fmu.fd.TestAttr(Attribute.TOOL_ADD)"
+    }
+  },
+  "tool_default_recheck": {
+    "entry": 1891,
+    "effect": "let checker = argChecker.getOrThrow()",
+    "inputs": {
+      "a": "param.TestAttr(Attribute.HAS_INITIAL)",
+      "b": "fmu.fd.TestAttr(Attribute.TOOL_ADD)",
+      "c": "Ty.IsTyCorrect(defaultArg.GetTy())",
+      "d": "Ty.IsTyCorrect(defaultArg.expr.getOrThrow().GetTy())"
+    }
+  },
+  "retarget_loop_jump": {
+    "entry": 36,
+    "effect": "jumpExpr.refLoop = dst",
+    "inputs": {
+      "a": "some:(node as JumpExpr)",
+      "b": "some:jumpExpr.refLoop",
+      "c": "refLoop==src"
+    }
+  }
+}

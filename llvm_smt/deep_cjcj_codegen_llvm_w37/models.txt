@@ -1,0 +1,569 @@
+@life c packages/codegen/src/HomePlan.cj StartLifetime
+alloca_only ;; at:EmitMarker ;; !unsafe { LLVMIsAAllocaInst(storage) }.isNull()
+layout_match ;; at:EmitMarker ;; SameLayout(HomeLayout(expr.ResultType()), Some(unsafe { LLVMGetAllocatedType(storage) }))
+has_last_use ;; at:EmitMarker ;; lastUses.get(expr.id).isSome()
+end_queued_for_alloca ;; at:pendingEnds \[ last \] \. add ;; !unsafe { LLVMIsAAllocaInst(storage) }.isNull() && lastUses.get(expr.id).isSome()
+@life c packages/codegen/src/HomePlan.cj EndLifetimes
+only_pending ;; at:pendingEnds \. remove ;; pendingEnds.get(user.id).isSome()
+@life c packages/codegen/src/HomePlan.cj PlanLifetime
+never_wasm ;; at:lastUses \[ ;; !cgMod.GetCGContext().GetCompileOptions().target.IsWasm()
+has_user ;; at:lastUses \[ ;; last >= 0
+monotone_last ;; at:^last = at ;; at > last
+users_in_block ;; iter:UserCount ;; positions.get(user.id).isSome()
+user_kinds ;; iter:UserCount ;; user.Kind() == ExprKind.STORE || user.Kind() == ExprKind.STORE_ELEMENT_REF || user.Kind() == ExprKind.APPLY || user.Kind() == ExprKind.TUPLE
+tuple_user_has_home ;; iter:UserCount ;; user.Kind() != ExprKind.TUPLE || HomeLayout(user.ResultType()).isSome()
+@home c packages/codegen/src/HomePlan.cj HomeLayout
+no_ref_value ;; at:^Some \( layout ;; !valueTy.IsRef()
+aggregate_only ;; at:^Some \( layout ;; valueTy.IsTuple() || valueTy.IsStruct()
+positive_size ;; at:^Some \( layout ;; (cgType.GetSize() ?? 0) > 0
+nonnull_layout ;; at:^Some \( layout ;; !layout.isNull()
+struct_kind ;; at:^Some \( layout ;; unsafe { LLVMGetTypeKind(layout) } == BUILDER_LLVM_STRUCT_TYPE_KIND
+not_opaque ;; at:^Some \( layout ;; unsafe { LLVMIsOpaqueStruct(layout) } == 0
+no_managed_refs ;; at:^Some \( layout ;; !builder.IsTypeContainsRef(layout)
+@home c packages/codegen/src/HomePlan.cj SameLayout
+both_present ;; true: ;; left.isSome() && right.isSome()
+same_type ;; true: ;; l.toUIntNative() == r.toUIntNative()
+@home c packages/codegen/src/HomePlan.cj SoleUser
+one_use ;; true: ;; UserCount(value) == 1
+one_operand ;; true: ;; seen == 1
+@home c packages/codegen/src/HomePlan.cj IsUnaliased
+address_never_stored ;; iter:UserCount ;; user.Kind() == ExprKind.LOAD || user.Operand(0).id != address.id
+only_memory_users ;; iter:UserCount ;; user.Kind() == ExprKind.LOAD || user.Kind() == ExprKind.STORE || user.Kind() == ExprKind.STORE_ELEMENT_REF
+@home c packages/codegen/src/HomePlan.cj FieldLayout
+index_bound ;; true: ;; index < fields.size
+@home c packages/codegen/src/HomePlan.cj Create
+no_plan_at_O0 ;; true: ;; options.optimizationLevel != OptimizationLevel.O0
+no_plan_in_debug ;; true: ;; !options.enableCompileDebug
+sret_local_needs_sret ;; at:PlanSretLocal ;; cgFunc.IsSRet()
+@home c packages/codegen/src/HomePlan.cj PlanBlock
+kinds ;; at:PlanBorrow ;; kind == ExprKind.LOAD
+parent_is_tuple ;; at:^parents \[ ;; user.Kind() == ExprKind.TUPLE
+parent_has_home ;; at:^parents \[ ;; HomeLayout(user.ResultType()).isSome()
+parent_field_layout ;; at:^parents \[ ;; SameLayout(FieldLayout(user, i), Some(layout))
+parent_same_block ;; at:^parents \[ ;; positions.contains(user.id)
+parent_operand_is_value ;; at:^parents \[ ;; user.Operand(i).id == value.id
+store_is_placeable ;; at:^stores \[ ;; IsPlace(user, value, layout, first, positions)
+store_same_block ;; at:^stores \[ ;; positions.contains(user.id)
+store_never_load ;; at:^stores \[ ;; kind == ExprKind.APPLY || kind == ExprKind.TUPLE
+@home c packages/codegen/src/HomePlan.cj IsPlace
+stores_value ;; true: ;; store.Operand(0).id == value.id
+store_kind ;; true: ;; store.Kind() == ExprKind.STORE || store.Kind() == ExprKind.STORE_ELEMENT_REF
+target_is_local ;; true: ;; LocalOf(address).isSome()
+target_unaliased ;; true: ;; IsUnaliased(address)
+target_layout ;; true: ;; localLayout.isSome() && (!whole || SameLayout(localLayout, Some(layout)))
+@home c packages/codegen/src/HomePlan.cj PlanBorrow
+same_layout ;; at:borrows \. add ;; SameLayout(HomeLayout(local.TypeArg(0)), Some(layout))
+sole_user ;; at:borrows \. add ;; SoleUser(value).isSome() && positions.contains(user.id)
+no_clobber_between ;; iter:id != user ;; between.Kind() == ExprKind.LOAD || between.Kind() == ExprKind.CONSTANT || between.Kind() == ExprKind.FIELD || between.Kind() == ExprKind.GET_ELEMENT_REF
+not_self_copy ;; at:borrows \. add ;; user.Kind() == ExprKind.STORE || user.Kind() == ExprKind.TUPLE
+@home c packages/codegen/src/HomePlan.cj PlanSretLocal
+result_stored_once ;; at:^sretLocal = ;; SoleUser(result).isSome() && store.Operand(1).id == result.id
+borrowed_load ;; at:^sretLocal = ;; borrows.contains(load.id)
+store_then_exit ;; at:^sretLocal = ;; store.Next() != ARENA_INVALID_ID && body.ExpressionAt(store.Next()).Kind() == ExprKind.EXIT
+local_source ;; at:^sretLocal = ;; LocalOf(address).isSome()
+@home c packages/codegen/src/HomePlan.cj SretArgument
+has_attr ;; true: ;; GetTypeAttributeValueAtIndex(function, 1u32, "sret").isSome()
+type_match ;; true: ;; storage.toUIntNative() == layout.toUIntNative()
+@home c packages/codegen/src/HomePlan.cj Destination
+own_slot ;; ret:Some \( raw ;; isOwnSlot
+whole_store ;; ret:Some \( raw ;; store.Kind() == ExprKind.STORE
+field_layout ;; ret:Some \( field ;; SameLayout(Some(fieldLayout.GetLLVMType()), HomeLayout(expr.ResultType()))
+field_own_slot ;; ret:Some \( field ;; isOwnSlot && store.Kind() != ExprKind.STORE
+@home c packages/codegen/src/HomePlan.cj TakeStorage
+has_home ;; true: ;; HomeLayout(expr.ResultType()).isSome()
+placed_not_root ;; at:placed \. add ;; !roots.contains(expr.id)
+@home c packages/codegen/src/HomePlan.cj TakeCallStorage
+apply_only ;; at:placed \. add ;; call.Kind() == ExprKind.APPLY
+abi_type ;; true: ;; SameLayout(HomeLayout(call.ResultType()), Some(storageType))
+has_dest ;; at:placed \. add ;; Destination(call).isSome()
+@home c packages/codegen/src/HomePlan.cj IsPlacedOperand
+placed ;; true: ;; placed.contains(source.id)
+right_parent ;; true: ;; parentId == parent.id && field == index
+@home c packages/codegen/src/HomePlan.cj IsPlacedStore
+matching_store ;; true: ;; placed.contains(source.id) && stores.get(source.id) == Some(store.id)
+@home c packages/codegen/src/HomePlan.cj LocalStorage
+only_sret_local ;; true: ;; allocate.id == sretLocal
+@call c packages/codegen/src/IRBuilderCall.cj IsIgnoredExprBetweenTailCallAndExit
+store_to_result ;; true: ;; expr.Kind() == ExprKind.DEBUGEXPR || store.Operand(1) == retValue
+kind ;; true: ;; expr.Kind() == ExprKind.DEBUGEXPR || expr.Kind() == ExprKind.STORE
+stored_value ;; true: ;; expr.Kind() == ExprKind.DEBUGEXPR || value == applyResult || value.GetType().getOrThrow().IsUnit()
+@call c packages/codegen/src/IRBuilderCall.cj IsTailPositionApply
+reaches_exit ;; true: ;; seenApplyResultStore
+has_return_value ;; true: ;; cgMod.GetCodeGenReturnValue(callerFunc).isSome()
+nothing_observable_between ;; iter:id != ;; IsIgnoredExprBetweenTailCallAndExit(expr, retValue, applyResult)
+@call c packages/codegen/src/IRBuilderCall.cj ReuseCallerSRetForApply
+not_O0 ;; true: ;; GetCGContext().GetCompileOptions().optimizationLevel != OptimizationLevel.O0
+caller_sret ;; true: ;; callerCGFunc.IsSRet()
+pointer_type ;; true: ;; unsafe { LLVMTypeOf(callerSRetArg) }.toUIntNative() == calleeSRetArgTy.toUIntNative()
+storage_type ;; true: ;; callerStorage.toUIntNative() == calleeType.sret.toUIntNative()
+tail_position ;; true: ;; IsTailPositionApply(cgMod, applyWrapper)
+@call c packages/codegen/src/IRBuilderCall.cj TransformLLVMCallArgs
+cast_only_sret ;; at:^fixedArgs \[ 0 ;; calleeType.HasSRet() && !callArgs.isEmpty()
+@eh c packages/codegen/src/IRBuilderCall.cj CreateCallOrInvoke@1
+invoke_has_unwind ;; at:^let invokeValue ;; GetCGContext().TopUnwindBlockStack().isSome()
+invoke_has_block ;; at:^let invokeValue ;; !currentBlock.isNull()
+invoke_has_parent ;; at:^let invokeValue ;; !parentFunction.isNull()
+@call c packages/codegen/src/IRBuilderCall.cj CreateCallOrInvoke@2
+sret_noalias_only_for_sret ;; at:AddSRetAttribute ;; unsafe { LLVMSelfhostFunctionHasStructRetAttr(callee) } != 0
+@call c packages/codegen/src/IRBuilderCall.cj DoSimpleCast
+addrspace_cast_differs ;; ret:CreateAddrSpaceCast ;; rawAddrspace != destAddrspace
+bitcast_same_space ;; ret:CreateBitCast ;; rawAddrspace == destAddrspace
+@abi c packages/codegen/src/ArenaCGCFunctionType.cj IsSmallRegisterAggregate
+two_regs ;; true: ;; size > 0 && size <= 16
+struct_only ;; true: ;; isStructTy(raw)
+not_packed ;; true: ;; unsafe { LLVMIsPackedStruct(raw) } == 0
+field_count ;; true: ;; !fields.isEmpty() && fields.size <= 2
+@abi c packages/codegen/src/ArenaCGCFunctionType.cj NeedsIntegerParamNoUndef
+apple_only ;; true: ;; apple
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp useFixedLoadShift
+opt_in ;; true: ;; CJFixedLoadShift
+never_jit ;; true: ;; !CangjieJIT
+only_64bit ;; true: ;; M->getDataLayout().getPointerSizeInBits(1) == 64
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp storeStrength
+operand_exists ;; ret:getZExtValue ;; CI->arg_size() == 4
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp isPlainStorage@2
+write_barriers_only ;; ret:isPlainStorage ;; CI->getIntrinsicID() == Intrinsic::cj_gcwrite_ref || CI->getIntrinsicID() == Intrinsic::cj_gcwrite_struct
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp hasHeapSlotMetadata
+has_md ;; true: ;; MD != nullptr
+managed_space ;; true: ;; Slot->getType()->getPointerAddressSpace() == 1
+not_nonheap ;; true: ;; !hasProvenNonHeapDestination(Slot)
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp stripRelocsAndBitCasts
+only_cj_reloc ;; at:^V = Reloc ;; Reloc->getIntrinsicID() == Intrinsic::cj_gc_relocate
+base_is_derived ;; at:^V = Reloc ;; Reloc->getBasePtr() == Reloc->getDerivedPtr()
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp condImpliesNonNull
+bounded_recursion ;; true: ;; Cond != nullptr && Depth <= 4
+predicate_polarity ;; ret:^true$ ;; (NeedTrue && Pred == ICmpInst::ICMP_NE) || (!NeedTrue && Pred == ICmpInst::ICMP_EQ)
+compares_null ;; ret:^true$ ;; isa<ConstantPointerNull>(Op1) || isa<ConstantPointerNull>(Op0)
+canon_operand ;; ret:^true$ ;; stripRelocsAndBitCasts(Op0) == CanonVal || stripRelocsAndBitCasts(Op1) == CanonVal
+and_on_true_edge ;; ret:, true , CanonVal ;; NeedTrue && BO->getOpcode() == Instruction::And
+or_on_false_edge ;; ret:, false , CanonVal ;; !NeedTrue && BO->getOpcode() == Instruction::Or
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp edgeProvesNonNull
+edge_exists ;; true: ;; Pred != nullptr && Succ != nullptr
+conditional ;; true: ;; BI != nullptr && BI->isConditional()
+distinct_successors ;; true: ;; BI->getSuccessor(0) != BI->getSuccessor(1)
+taken_edge ;; ret:, true , CanonVal ;; BI->getSuccessor(0) == Succ
+fallthrough_edge ;; ret:, false , CanonVal ;; BI->getSuccessor(1) == Succ && BI->getSuccessor(0) != Succ
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp isProvenNonNullAt
+valid_query ;; true: ;; V != nullptr && AtBB != nullptr
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp hasProvenNonHeapDestination
+ptrmask_only ;; at:push_back \( II ;; II->getIntrinsicID() == Intrinsic::ptrmask
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp isHeapFieldSlot
+metadata_trusted_for_refs ;; ret:^true$ ;; CI->getIntrinsicID() == Intrinsic::cj_gcread_ref || CI->getIntrinsicID() == Intrinsic::cj_gcread_weakref || CI->getIntrinsicID() == Intrinsic::cj_gcwrite_ref
+metadata_present ;; ret:^true$ ;; hasHeapSlotMetadata(CI, Slot)
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp getAccessAddress
+load ;; ret:AtomicLoad ;; Access->getIntrinsicID() == Intrinsic::cj_atomic_load
+store ;; ret:AtomicStore ;; Access->getIntrinsicID() == Intrinsic::cj_atomic_store
+swap ;; ret:AtomicSwap ;; Access->getIntrinsicID() == Intrinsic::cj_atomic_swap
+cas ;; ret:AtomicCompareSwap ;; Access->getIntrinsicID() == Intrinsic::cj_atomic_compare_swap
+plain ;; ret:getPointerArg ;; Access->getIntrinsicID() != Intrinsic::cj_atomic_load && Access->getIntrinsicID() != Intrinsic::cj_atomic_store && Access->getIntrinsicID() != Intrinsic::cj_atomic_swap && Access->getIntrinsicID() != Intrinsic::cj_atomic_compare_swap
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp getBaseAndOffset
+no_negative_offset ;; true: ;; UnknownOffset || !Offset.isNegative()
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp isArrayAllocation
+known_callee ;; true: ;; Callee != nullptr
+@sp c llvm_passes/lib/PlaceSafepoints.cpp needsStatepoint
+not_leaf ;; true: ;; !callsGCLeafFunction(Call, TLI)
+cangjie_callee ;; true: ;; isCangjieFunc(Call->getCalledFunction())
+not_inline_asm ;; true: ;; !dyn_cast<CallInst>(Call) || !CI->isInlineAsm()
+not_already_statepoint ;; true: ;; !isa<GCStatepointInst>(Call)
+not_relocate_or_result ;; true: ;; !isa<GCRelocateInst>(Call) && !isa<GCResultInst>(Call)
+@sp c llvm_passes/lib/PlaceSafepoints.cpp isCallFreeOwnedBlocks
+no_eh_pad ;; iter:BasicBlock ;; (LI && LI->getLoopFor(BB) != L) || !BB->isEHPad()
+simple_terminator ;; iter:BasicBlock ;; (LI && LI->getLoopFor(BB) != L) || isa<CondBrInst, UncondBrInst, SwitchInst>(Term)
+leaf_calls_only ;; iter:Instruction & I ;; isa<DbgInfoIntrinsic>(I) || !dyn_cast<CallBase>(&I) || callsGCLeafFunction(Call, TLI)
+@sp c llvm_passes/lib/PlaceSafepoints.cpp doesNotRequireEntrySafepointBefore
+not_cj_statepoint ;; true: ;; !dyn_cast<IntrinsicInst>(Call) || II->getIntrinsicID() != Intrinsic::cj_gc_statepoint
+not_gc_statepoint ;; true: ;; !dyn_cast<IntrinsicInst>(Call) || II->getIntrinsicID() != Intrinsic::experimental_gc_statepoint
+not_patchpoint ;; true: ;; !dyn_cast<IntrinsicInst>(Call) || II->getIntrinsicID() != Intrinsic::experimental_patchpoint_void
+real_call_is_stackcheck ;; true: ;; dyn_cast<IntrinsicInst>(Call) || (Callee && Callee->isCangjieStackCheck())
+@sp c llvm_passes/lib/PlaceSafepoints.cpp shouldRewriteFunction
+has_gc ;; true: ;; F.hasGC()
+not_gc_leaf ;; true: ;; CangjieName != FunctionGCName || !F.hasFnAttribute("gc-leaf-function")
+not_fast_call ;; true: ;; CangjieName != FunctionGCName || !F.hasFnAttribute("cj_fast_call")
+@sp c llvm_passes/lib/PlaceSafepoints.cpp containsUnconditionalCallSafepoint
+real_statepoint ;; true: ;; needsStatepoint(Call, TLI)
+defined_callee ;; true: ;; !Call->getCalledFunction()->isDeclaration()
+not_fast_call ;; true: ;; !Call->getCalledFunction()->hasFnAttribute("cj_fast_call")
+@sp c llvm_passes/lib/PlaceSafepoints.cpp getCheckedBisectionBound
+zero_lower ;; true: ;; match(First, m_Zero())
+overflow_exits_loop ;; true: ;; Guard && !L->contains(Guard->getSuccessor(0))
+@sp c llvm_passes/lib/PlaceSafepoints.cpp scanOneBB
+successor_once ;; at:Worklist \. push_back ;; Seen.insert(Succ).second && BBI->isTerminator()
+@abi c llvm_passes/lib/CJSupport.cpp getBarrierCopyAlign
+eight_only_off_wasm ;; ret:^Align \( 8 ;; !Triple(M.getTargetTriple()).isWasm()
+eight_only_wide_ptr ;; ret:^Align \( 8 ;; DL.getPointerSize(1) >= 8
+@gc c llvm_passes/lib/CJSupport.cpp containsGCVector
+leaf_case ;; ret:isVectorTy ;; !dyn_cast<StructType>(Ty) && !dyn_cast<ArrayType>(Ty)
+@gc c llvm_passes/lib/CJSupport.cpp findMemoryBasePointer
+ptrmask_only ;; at:Cur = II ;; II->getIntrinsicID() == Intrinsic::ptrmask
+cast_from_pointer ;; at:Cur = Cast ;; Cast->getOperand(0)->getType()->isPointerTy()
+@gc c llvm_passes/lib/CJRewriteStatepoint.cpp isAddrspaceCastToGCPointer
+gc_result ;; true: ;; isGCPointerType(V->getType())
+space_changes ;; true: ;; ValTy->getAddressSpace() != DefTy->getAddressSpace()
+@gc c llvm_passes/lib/CJRewriteStatepoint.cpp isOriginalBaseResult
+not_merge ;; true: ;; !isa<PHINode>(V) && !isa<SelectInst>(V)
+not_vector_op ;; true: ;; !isa<ExtractElementInst>(V) && !isa<InsertElementInst>(V) && !isa<ShuffleVectorInst>(V)
+@eh c llvm_passes/lib/CJRewriteStatepoint.cpp normalizeForInvokeSafepoint
+split_shared_dest ;; at:^Ret = SplitBlock ;; !BB->getUniquePredecessor()
+@gc c llvm_passes/lib/CJRewriteStatepoint.cpp chainToBasePointerCost
+variable_index_penalty ;; at:^Cost \+= 2 ;; !GEP->hasAllConstantIndices()
+@gc c llvm_passes/lib/CJRewriteStatepoint.cpp AreEquivalentPhiNodes
+same_arity ;; true: ;; PhiNum == AlternateRootPhi.getNumIncomingValues()
+same_block ;; true: ;; OrigRootPhi.getParent() == AlternateRootPhi.getParent()
+each_value_known ;; iter:PhiNum~2 ;; CIVI != CurrentIncomingValues.end()
+each_edge_same ;; iter:PhiNum~2 ;; CurrentIncomingBB == AlternateRootPhi.getIncomingBlock(i)
+@gc c llvm_passes/lib/CJRewriteStatepoint.cpp canRematerializeOnEdges
+chain_from_base ;; true: ;; Chain.back()->getOperand(0) == Base
+managed_base ;; true: ;; Base->getType()->isPointerTy() && Base->getType()->getPointerAddressSpace() == 1
+constant_chain ;; iter:Chain ;; GEP && GEP->hasAllConstantIndices()
+phi_users ;; iter:uses ;; Phi && !Phi->getMetadata("noreloc")
+base_available_on_edge ;; iter:uses ;; DT.dominates(Cand, Term) && DT.dominates(Base, Term)
+@abi c llvm_passes/lib/CJRewriteStatepoint.cpp hasCompatibleSRetLayout
+same_size ;; true: ;; SlotTy == SRetTy || Size == DL.getTypeAllocSize(Result)
+fixed_size ;; true: ;; SlotTy == SRetTy || !Size.isScalable()
+no_gc_vectors ;; true: ;; SlotTy == SRetTy || (!containsGCVector(Slot) && !containsGCVector(Result))
+same_leaves ;; true: ;; SlotTy == SRetTy || computeStructTypeOffsets(Slot, SlotLayout, DL) == computeStructTypeOffsets(Result, ResultLayout, DL)
+gc_slot_is_gc_result ;; iter:SlotLayout ;; !IsGC || ResultLayout.lookup(Offset)
+@abi c llvm_passes/lib/CJRewriteStatepoint.cpp isRegisteredSRetSlot
+static_alloca ;; true: ;; !dyn_cast<AllocaInst>(Base) || (AI->isStaticAlloca() && !AI->isArrayAllocation())
+entry_alloca ;; true: ;; !dyn_cast<AllocaInst>(Base) || AI->getParent() == &AI->getFunction()->getEntryBlock()
+noalias_arg ;; true: ;; dyn_cast<AllocaInst>(Base) || Arg->hasNoAliasAttr()
+not_byval ;; true: ;; dyn_cast<AllocaInst>(Base) || !Arg->hasByValAttr()
+not_native_entry ;; true: ;; dyn_cast<AllocaInst>(Base) || (!F->hasFnAttribute("cfunc") && !F->hasFnAttribute("c2cj"))
+not_stub ;; true: ;; dyn_cast<AllocaInst>(Base) || !F->hasFnAttribute("cjstub")
+cangjie_frame ;; true: ;; dyn_cast<AllocaInst>(Base) || F->hasCangjieGC()
+native_space ;; true: ;; dyn_cast<AllocaInst>(Base) || ArgPtrTy->getAddressSpace() == 0
+@abi c llvm_passes/lib/CJRewriteStatepoint.cpp isRegisteredSRetCallArgument
+found ;; true: ;; FoundSlot
+native_pointer ;; true: ;; PtrTy && PtrTy->getAddressSpace() == 0
+typed ;; true: ;; SRetTy != nullptr
+@abi c llvm_passes/lib/CJRewriteStatepoint.cpp calleeHasNoAliasSRet
+is_sret ;; true: ;; Call.paramHasAttr(ArgNo, Attribute::StructRet)
+@abi c llvm_passes/lib/CJRewriteStatepoint.cpp diagnoseUnregisteredSRetArguments
+only_unregistered ;; at:report_fatal_error ;; !isRegisteredSRetCallArgument(Arg, SRetTy)
+only_gc_sret ;; at:report_fatal_error ;; calleeHasNoAliasSRet(*Call, ArgNo) && containsGCPtrType(SRetTy)
+@eh c llvm_passes/lib/CJRewriteStatepoint.cpp rewriteCJThrowException
+not_windows ;; at:Users \. push_back ;; !Triple(M.getTargetTriple()).isOSWindows()
+call_user ;; at:Users \. push_back ;; CB != nullptr
+not_statepoint ;; at:Users \. push_back ;; !isa<GCStatepointInst>(CB)
+@map l llvm/lib/CodeGen/CJMetadata.cpp isRootlessCJLeaf
+no_alloca ;; at:^auto \* Call = dyn_cast ;; !isa<AllocaInst>(I)
+only_statepoint_calls ;; iter:instructions ;; !Call || isa<DbgInfoIntrinsic>(Call) || SP
+no_bundles ;; iter:instructions ;; !Call || isa<DbgInfoIntrinsic>(Call) || !SP->getNumOperandBundles()
+only_runtime_checks ;; iter:instructions ;; !Call || isa<DbgInfoIntrinsic>(Call) || Name == "CJ_MCC_StackCheck" || Name == "CJ_MCC_HandleSafepoint"
+rewritten_module ;; true: ;; F.getParent()->getModuleFlag("HasRewrittenStatepoint")
+no_varargs ;; true: ;; !F.isVarArg() && !F.isDeclaration()
+unmanaged_return ;; true: ;; Ret->isVoidTy() || Ret->isIntegerTy() || Ret->isFloatingPointTy()
+@sp l llvm/lib/CodeGen/CJMetadata.cpp needsCJReturnPoll
+managed ;; true: ;; F.hasCangjieGC()
+not_leaf ;; true: ;; !F.hasFnAttribute("gc-leaf-function")
+not_fast ;; true: ;; !F.hasFnAttribute("cj_fast_call")
+not_naked ;; true: ;; !F.hasFnAttribute(Attribute::Naked)
+supported_os ;; true: ;; TT.isOSLinux() || TT.isOSDarwin() || TT.isOSWindows()
+windows_x64_only ;; true: ;; TT.isOSLinux() || TT.isOSDarwin() || TT.getArch() == Triple::x86_64
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp findPointerArgFI
+exact_offset ;; at:^Result = FI ;; Start == Offset
+pointer_sized ;; at:^Result = FI ;; Size == 8
+unique ;; at:^Result = FI ;; !Result
+not_spill ;; at:^Result = FI ;; !MFI.isSpillSlotObjectIndex(FI)
+not_dead ;; at:^Result = FI ;; !MFI.isDeadObjectIndex(FI)
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp canAlignStackPtrSlot
+offset_aligned ;; true: ;; ByteOffset % 8 == 0
+fixed_aligned ;; true: ;; !MFI.isFixedObjectIndex(FI) || (MFI.getObjectOffset(FI) + ByteOffset) % 8 == 0
+preallocated_aligned ;; true: ;; MFI.isFixedObjectIndex(FI) || !MFI.getUseLocalStackAllocationBlock() || !MFI.isObjectPreAllocated(FI) || MFI.getObjectAlign(FI) >= Align(8)
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp isNonPointerLoad
+no_side_effects ;; true: ;; !MI.mayStore() && !MI.isCall() && !MI.isInlineAsm()
+narrow_or_defines ;; true: ;; HasExplicitRegDef || (MMO->getMemoryType().isValid() && MMO->getSize().getValue() < 8)
+no_pointer_def ;; iter:defs ;; MO.isImplicit() || !MO.isReg() || !MO.getReg() || !PointerRC->contains(MO.getReg())
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp isTrackedReg
+real_use ;; true: ;; MO.isReg() && MO.isUse() && !MO.isUndef()
+nonempty ;; true: ;; MO.getReg() && !Tmp.empty()
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp touchesTrackedFI
+operand_hit ;; ret:^true$~1 ;; MO.isFI() && hasTrackedFI(MO.getIndex(), Tmp)
+memoperand_hit ;; ret:^true$~2 ;; hasTrackedFI(PSV->getFrameIndex(), Tmp)
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp isPointerInArray
+struct_in_bounds ;; ret:isPointerInStruct ;; Imm >= CurPos && Imm - CurPos < ArraySize
+struct_nonzero ;; ret:isPointerInStruct ;; StructSize != 0
+nested_in_bounds ;; ret:isPointerInArray ;; Imm >= CurPos && Imm - CurPos < ArraySize
+nested_nonzero ;; ret:isPointerInArray ;; ElementSize != 0
+pointer_in_bounds ;; ret:% PtrSize ;; Imm - CurPos < ArraySize && PtrSize != 0
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp isPointerInStruct
+in_bounds ;; true: ;; Imm >= CurPos && Imm - CurPos < StructSize
+pointer_exact ;; ret:^Offset == Imm ;; ET->isPointerTy()
+@map l llvm/lib/CodeGen/CJStackPointerInserter.cpp isPreservedByStatepoint
+no_clobber ;; iter:operands ;; !MO.isRegMask() || !MO.clobbersPhysReg(Reg)
+@wasm c llvm_passes/lib/CJWasmRoots.cpp trackedRoot
+managed ;; true: ;; holdsManaged(V->getType())
+ssa_value ;; true: ;; isa<Argument>(V) || isa<Instruction>(V)
+@wasm c llvm_passes/lib/CJWasmRoots.cpp scalarSlot
+not_array ;; true: ;; !AI.isArrayAllocation()
+scalar ;; true: ;; T->isIntegerTy() || T->isFloatingPointTy()
+load_same_type ;; iter:users ;; !dyn_cast<LoadInst>(U) || LI->getType() == T
+@wasm c llvm_passes/lib/CJWasmRoots.cpp siteMayCollect
+only_intrinsics_exempt ;; false: ;; Callee && Callee->isIntrinsic()
+cj_intrinsics_collect ;; false: ;; !Callee->getName().starts_with("llvm.cj.")
+@wasm c llvm_passes/lib/CJWasmRoots.cpp meet
+unknown_on_conflict ;; at:= UnknownSlot ;; Slots[I] != B[I]
+compact_prefix ;; at:^Published = A ;; Compact
+@wasm c llvm_passes/lib/CJWasmRoots.cpp dominatesSite
+available ;; true: ;; isa<Argument>(V) || (I && DT.dominates(I, At))
+@wasm c llvm_passes/lib/CJWasmRoots.cpp dominatesEdge
+available ;; true: ;; isa<Argument>(V) || (I && DT.dominates(I, Pred->getTerminator()))
+@wasm c llvm_passes/lib/CJWasmRoots.cpp baseNamesLeafObject
+base_is_object ;; ret:BaseIn == Root ;; objectStart(Root)
+stack_object ;; ret:stripPointerCastsOnly ;; !objectStart(Root)
+@wasm c llvm_passes/lib/CJWasmRoots.cpp basePhiCovers
+distinct ;; at:^SmallVector < PhiPair ;; &Derived != &Base
+edges_covered ;; iter:E ;; baseNamesLeafObject(BaseIn, Leaf) || (LeafPhi && BaseInPhi && Assume(LeafPhi, BaseInPhi))
+@wasm c llvm_passes/lib/CJWasmRoots.cpp findBasePhi
+covers ;; ret:& Base ;; basePhiCovers(Derived, Base)
+published ;; ret:& Base ;; !Pub || published(*Pub, Id)
+@wasm c llvm_passes/lib/CJWasmRoots.cpp mergeRanges
+worth_merging ;; at:^AllocaInst \* Merged ;; Members.size() >= 2
+bounded ;; iter:const AllocaInst \* AI ;; Bytes <= MaxRangeBytes
+untyped_only ;; at:Members \. push_back ;; !Typed.contains(AI)
+@eh c llvm_passes/lib/CJWasmRoots.cpp restoreRootTopAtLandingPads
+only_with_pads ;; at:B \. CreateStore ;; !Pads.empty()
+reports_no_change ;; true: ;; !Pads.empty()
+@wasm c llvm_passes/lib/CJWasmRoots.cpp moduleHasStackSwitching
+flagged ;; true: ;; Flag && !CI->isZero()
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp hasEpochBoundaryBetween
+known_blocks ;; false: ;; Prev.JoinBB != nullptr
+no_boundary_in_loop ;; iter:It != EndIt ;; !isEpochBoundary(*It, KnownGCDataLoads)
+no_boundary_on_path ;; iter:Instruction & I ;; !isEpochBoundary(I, KnownGCDataLoads)
+path_is_linear ;; iter:BB != Prev ;; BB && isa<BranchInst>(BB->getTerminator())
+@sp l llvm/lib/CodeGen/CJBarrierLowering.cpp isSafepointPoll
+known_callee ;; true: ;; Callee != nullptr
+@sp l llvm/lib/CodeGen/CJBarrierLowering.cpp isSafepointCall
+is_statepoint ;; true: ;; dyn_cast<GCStatepointInst>(I)
+void_signature ;; true: ;; Callee->getFunctionType() == FunctionType::get(Type::getVoidTy(I->getContext()), false)
+@bar l llvm/lib/CodeGen/CJBarrierLowering.cpp isAllocation
+known_callee ;; true: ;; Callee != nullptr
+array_bytes_bounded ;; true: ;; isCangjieNewObjFunction(Name) || Name == "CJ_MCC_NewPinnedObject" || getBoundedArrayAllocationBytes(SP) != 0
+@eh l llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp runOnFunction@1
+cangjie_only ;; at:FunctionCallee Rethrow ;; isCangjieFunction(F)
+has_eh_work ;; at:setPersonalityFn ;; !Pads.empty() || !Resumes.empty()
+rethrow_only_if_eh ;; at:FunctionCallee Rethrow ;; F.hasPersonalityFn() && isCangjieFunction(F)
+pad_uses_replaced ;; at:replaceAllUsesWith ;; !LP->use_empty()
+@eh l llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp runOnFunction@2
+foreign_only ;; at:changeToCall ;; !isCangjieFunction(F)
+landingpad_invokes_only ;; at:push_back \( II ;; II->getUnwindDest()->isLandingPad()
+@bar c packages/codegen/src/IRBuilderGC.cj IsPlainLocalReferenceAddress
+nonnull ;; true: ;; !base.isNull()
+argument_is_native ;; ret:^true$~2 ;; unsafe { LLVMGetPointerAddressSpace(LLVMTypeOf(base)) } == 0
+@bar c packages/codegen/src/IRBuilderGC.cj IsManagedAS1RefLoadInst
+is_load ;; true: ;; !unsafe { LLVMIsALoadInst(value) }.isNull()
+managed_result ;; true: ;; (GetPointerAddressSpace(value) ?? 0u32) == 1u32
+managed_slot ;; true: ;; (GetPointerAddressSpace(slot) ?? 0u32) == 1u32
+not_plain_slot ;; true: ;; LLVMGetInstructionMetadata(GetLLVMContext(), value, "cj.plain.slot").isNone()
+not_colored ;; true: ;; LLVMGetInstructionMetadata(GetLLVMContext(), value, "cj.colored.value").isNone()
+not_local ;; true: ;; !IsPlainLocalReferenceAddress(slot)
+@gc c packages/codegen/src/IRBuilderGC.cj KeepsIntrinsicBaseObj
+drop_needs_base ;; false: ;; !baseObj.isNull()
+drop_needs_managed_slot ;; false: ;; !slot.isNull() && (GetPointerAddressSpace(slot) ?? 0u32) == 1u32
+drop_never_local ;; false: ;; !IsPlainLocalReferenceAddress(slot)
+drop_unprotected ;; false: ;; !KeepsIntrinsicPointerRec(baseObj, false, HashSet<UIntNative>(), Box<Int64>(64)) && !KeepsIntrinsicPointerRec(slot, true, HashSet<UIntNative>(), Box<Int64>(64))
+@bar c packages/codegen/src/IRBuilderGC.cj IsStaticHeapClassOrRawArrayType
+not_modal ;; true: ;; !chirTy.IsModal() && !baseTy.IsModal()
+not_interface ;; true: ;; baseTy.AsClassType().isNone() || !classTy.GetClassDef().IsInterface()
+@gc c packages/codegen/src/IRBuilderGC.cj GetTrackedManagedBase
+not_plain_address ;; true: ;; !IsPlainLocalReferenceAddress(value) && !IsStackPlainOwner(value)
+not_stack_owner ;; true: ;; !IsStackPlainOwner(baseObject)
+not_null_owner ;; true: ;; !IsConstantOwner(baseObject, 1u64)
+managed_space ;; true: ;; (GetPointerAddressSpace(baseObject) ?? 0u32) == 1u32
+@bar c packages/codegen/src/IRBuilderGC.cj TryCreateManagedMemberStore
+tracked_base ;; true: ;; GetTrackedManagedBase(dest.GetRawValue()).isSome()
+known_size_struct ;; ret:StoreStructManagedMemberValue ;; destElementCGType.GetSize().isSome() && valueCGType.IsStructPtrType()
+varray_both_sides ;; ret:StoreVArrayManagedMemberValue ;; IsVArrayPtrValue(valueCGType) && destElementCGType.IsVArrayType()
+reference_write ;; ret:CallGCWrite ;; valueCGType.IsReference() || valueCGType.IsOptionLikeRef()
+@bar c packages/codegen/src/IRBuilderGC.cj StripSameAddrSpacePointerOffsets
+result_space ;; ret:^current$~2 ;; (GetPointerAddressSpace(current) ?? UInt32.Max) == expectedAS
+bounded ;; iter:steps ;; !current.isNull() || steps > 0
+@vt c packages/codegen/src/InvokeImpl.cj CanFuseOuterTypeInfoLookup
+no_prior_block ;; true: ;; invokeExpr.state.prepForVirtualCallBB.isNull()
+is_invoke ;; true: ;; invokeExpr.AsInvoke().isSome()
+not_auto_env ;; true: ;; !DeRef(invoke.Operand(1).GetType().getOrThrow()).IsAutoEnv()
+@vt c packages/codegen/src/InvokeImpl.cj GetVTableSizeOf
+interfaces_empty ;; ret:^0$ ;; classDef.IsInterface()
+class_chain ;; ret:^count$ ;; !classDef.IsInterface()
+@vt c packages/codegen/src/InterfaceExtensionDef.cj ShouldCollectExtendDef
+has_target ;; true: ;; extendDef.GetExtendedType().isSome()
+nominal_imported ;; true: ;; !extendedType.IsNominal() || customTy.GetCustomTypeDef().TestAttr(Attribute.IMPORTED)
+@vt c packages/codegen/src/InterfaceExtensionDef.cj ShouldCollectExtensionDef
+no_core_object ;; true: ;; def.AsClassDef().isNone() || !IsCoreObjectDef(classDef)
+no_closure_env ;; true: ;; def.AsClassDef().isNone() || !classDef.decls.pkg.IsAutoEnvClass(classDef.id)
+@vt c packages/codegen/src/InterfaceExtensionDef.cj IsSameTypeArgs
+same_arity ;; true: ;; left.size == right.size
+@vt c runtime_shim/cjselfhost_llvmshim.cpp hasClosedInterfaceTables
+every_module_closed ;; iter:Modules ;; Flag && Flag->isOne()
+no_open_tables ;; iter:Modules ;; !(*M)->getModuleFlag("CJ.OpenInterfaceTables")
+nonempty ;; true: ;; !Modules->empty()
+@vt c runtime_shim/cjselfhost_llvmshim.cpp LLVMSelfhostHasClosedInterfaceTables
+archive_members ;; iter:children ;; Member && hasClosedInterfaceTables(*Member)
+no_archive_error ;; ret:^Found$ ;; !Err
+@abi c runtime_shim/cjselfhost_llvmshim.cpp ConvertArgsType
+cast_only_pointers ;; at:CreatePointerCast ;; argumentType->isPointerTy()
+cast_only_on_mismatch ;; at:CreatePointerCast ;; argumentType != parameterType
+@abi c runtime_shim/cjselfhost_llvmshim.cpp CreateGCStaticAggCall
+only_zero_static_write_elided ;; ret:^nullptr$ ;; ID == Intrinsic::cj_gcwrite_static_struct
+elides_zero_size ;; ret:^nullptr$ ;; size->isZero()
+@wasm c runtime_shim/cjselfhost_llvmshim.cpp isCrossPackageTarget
+external_body ;; true: ;; F->isDeclaration() || F->hasAvailableExternallyLinkage()
+no_varargs ;; true: ;; !F->isVarArg()
+not_import ;; true: ;; !ImportSet.contains(F) && !isRuntimeOrIntrinsic(F)
+@wasm c runtime_shim/cjselfhost_llvmshim.cpp isCloneableDefinition
+has_body ;; true: ;; !F->isDeclaration() && !F->hasAvailableExternallyLinkage()
+no_varargs ;; true: ;; !F->isVarArg()
+keeps_frame ;; true: ;; !F->hasFnAttribute("cj-wasm-frameless")
+@bar c runtime_shim/cjselfhost_llvmshim.cpp DecodeC11AtomicOrdering
+relaxed ;; ret:Monotonic ;; Order == 0
+acquire_or_consume ;; ret::: Acquire$ ;; Order == 1 || Order == 2
+release ;; ret::: Release$ ;; Order == 3
+acq_rel ;; ret:AcquireRelease ;; Order == 4
+seq_cst_fallback ;; ret:SequentiallyConsistent ;; Order != 0 && Order != 1 && Order != 2 && Order != 3 && Order != 4
+@bar c runtime_shim/cjselfhost_llvmshim.cpp DecodeLoadAtomicOrdering
+weakest_exact ;; ret:Monotonic ;; DecodeC11AtomicOrdering(Order) == AtomicOrdering::Monotonic
+release_promoted ;; ret:SequentiallyConsistent ;; DecodeC11AtomicOrdering(Order) != AtomicOrdering::Acquire
+@bar c runtime_shim/cjselfhost_llvmshim.cpp DecodeStoreAtomicOrdering
+weakest_exact ;; ret:Monotonic ;; DecodeC11AtomicOrdering(Order) == AtomicOrdering::Monotonic
+acquire_promoted ;; ret:SequentiallyConsistent ;; DecodeC11AtomicOrdering(Order) != AtomicOrdering::Release
+@bar c runtime_shim/cjselfhost_llvmshim.cpp DecodeCmpXchgFailureOrdering
+release_drops_to_relaxed ;; ret:Monotonic ;; DecodeC11AtomicOrdering(Order) == AtomicOrdering::Monotonic || DecodeC11AtomicOrdering(Order) == AtomicOrdering::Release
+acquire_kept ;; ret::: Acquire$ ;; DecodeC11AtomicOrdering(Order) == AtomicOrdering::Acquire || DecodeC11AtomicOrdering(Order) == AtomicOrdering::AcquireRelease
+@abi c packages/codegen/src/ArenaCGCFunctionType.cj AddParam
+skip_only_empty ;; at:ProcessKind \. SKIP ;; ty.kind == TypeKind.TYPE_UNIT || ty.kind == TypeKind.TYPE_NOTHING || layout.size == 0
+windows_keeps_empty ;; at:ProcessKind \. SKIP ;; ty.kind == TypeKind.TYPE_UNIT || ty.kind == TypeKind.TYPE_NOTHING || !target.windows
+byval_targets ;; at:^byVal \. add ;; target.sysV || target.wasm
+indirect_justified ;; at:ProcessKind \. INDIRECT ;; info.IsIndirect() || (target.sysV && (gpr > integerRegs || sse > floatRegs))
+regs_never_negative ;; at:^integerRegs -= ;; gpr <= integerRegs
+sse_never_negative ;; at:^floatRegs -= ;; sse <= floatRegs
+regs_sysv_only ;; at:^integerRegs -= ;; target.sysV && !info.IsIndirect()
+align_stack_aapcs_only ;; at:^alignStacks \. add ;; target.aarch64 && !target.apple
+align_stack_overaligned ;; at:^alignStacks \. add ;; layout.alignment > 8 && info.IsDirect()
+@abi c packages/codegen/src/ArenaCGCFunctionType.cj Classify
+sysv_two_eightbytes ;; ret:GetExpand \( low , high ;; target.sysV && size <= 16 && size > 8
+sysv_expand_has_high_leaf ;; ret:GetExpand \( low , high ;; leaves[leaves.size - 1][0] >= 8
+sysv_direct_low ;; ret:GetDirect \( low ;; size <= 8 || leaves[leaves.size - 1][0] < 8
+windows_direct_pow2 ;; ret:IntType \( size ;; size == 1 || size == 2 || size == 4 || size == 8 || !target.windows
+wasm_classifier ;; ret:ClassifyWasmAggregate ;; target.wasm && !target.sysV && !target.windows
+@abi c packages/codegen/src/CGCommonDef.cj GetOrCreateTypeInfoType
+typeinfo_type ;; num:type ;; typeinfo
+typeinfo_flag ;; num:flag ;; typeinfo
+typeinfo_fieldNum ;; num:fieldNum ;; typeinfo
+typeinfo_instanceSize ;; num:instanceSize ;; typeinfo
+typeinfo_gctib ;; num:gctib ;; typeinfo
+typeinfo_uuid ;; num:uuid ;; typeinfo
+typeinfo_align ;; num:align ;; typeinfo
+typeinfo_typeArgsNum ;; num:typeArgsNum ;; typeinfo
+typeinfo_validInheritNum ;; num:validInheritNum ;; typeinfo
+typeinfo_fieldOffsets ;; num:fieldOffsets ;; typeinfo
+typeinfo_sourceGeneric ;; num:sourceGeneric ;; typeinfo
+typeinfo_typeArgs ;; num:typeArgs ;; typeinfo
+typeinfo_fields ;; num:fields ;; typeinfo
+typeinfo_superTypeInfo ;; num:superTypeInfo ;; typeinfo
+typeinfo_vExtensionDataStart ;; num:vExtensionDataStart ;; typeinfo
+typeinfo_mTableDesc ;; num:mTableDesc ;; typeinfo
+typeinfo_reflectInfo ;; num:reflectInfo ;; typeinfo
+typeinfo_total_size ;; num:*size ;; typeinfo
+@abi c packages/codegen/src/CGUtils.cj AlignedUpTo@1
+multiple ;; num:multiple ;; alignup
+upper_bound ;; num:upper_bound ;; alignup
+tight ;; num:tight ;; alignup
+@abi c llvm_passes/lib/CJRuntimeLowering.cpp lowerDynamicAllocation
+header_constants_agree ;; num:agree ;; headers
+length_follows_header ;; num:length_follows_header ;; headers
+payload_aligned ;; num:payload_aligned ;; headers
+offsets_64bit_only ;; at:^TI = B \. CreateFreeze ;; M.getDataLayout().getPointerSizeInBits() == 64 && M.getDataLayout().getPointerSizeInBits(1) == 64
+offsets_native_arch ;; at:^TI = B \. CreateFreeze ;; TT.getArch() == Triple::x86_64 || TT.isAArch64(64)
+gc_functions_only ;; at:^TI = B \. CreateFreeze ;; F->hasGC()
+runtime_entry_unresolved ;; at:^TI = B \. CreateFreeze ;; CI->getCalledFunction()->isDeclaration() && CI->arg_size() == 2
+@abi c packages/codegen/src/ArenaCGTypeLayouts.cj CanUseStructNiche
+nongeneric ;; true: ;; ty.row.argLen == 0 && def.genericParams.len == 0
+own_package ;; true: ;; declarations.Name(def.packageName) == declarations.GetName()
+closed_world ;; true: ;; options.disableReflection && options.outputMode == OutputMode.EXECUTABLE
+needs_nonnull_ref ;; true: ;; HasNonNullRefAtStart(payload, layout)
+reserved_ctor_name ;; true: ;; ctorName != "None"
+@abi c packages/codegen/src/ArenaCGTypeLayouts.cj HasNonNullRefAtStart
+struct_only ;; true: ;; ty.kind == TypeKind.TYPE_STRUCT
+known_size ;; true: ;; layout.knownSize.isSome()
+native_layout ;; true: ;; !def.isCStruct && !def.isPacked
+closed_type ;; true: ;; !ty.ContainsGeneric()
+at_offset_zero ;; true: ;; data.GetOffsetOfElement(layout.valueType, physical) == 0
+@abi c packages/codegen/src/ArenaCGTypeLayouts.cj CanReorderStructFields
+struct_only ;; true: ;; ty.kind == TypeKind.TYPE_STRUCT
+c_layout_fixed ;; true: ;; !def.isCStruct && !def.isPacked
+explicit_alignment_fixed ;; true: ;; !def.hasAlignment
+closed_world ;; true: ;; options.disableReflection && options.outputMode == OutputMode.EXECUTABLE
+no_incremental ;; true: ;; !options.enIncrementalCompilation && !context.GetCGPkgContext().IsIncrementEnabled()
+@abi c packages/codegen/src/ArenaCGTypeLayouts.cj TryReorderStructFields
+strictly_smaller ;; ret:Some ;; reorderedSize < originalSize
+niche_preserved ;; ret:Some ;; !HasNonNullRefAtStart(ty, ArenaCGTypeLayout(original, original, originalSize, alignment)) || HasNonNullRefAtStart(ty, ArenaCGTypeLayout(reordered, reordered, reorderedSize, alignment, fieldOrder: order))
+@abi c packages/codegen/src/ArenaCGTypeLayouts.cj FinishRecord
+callback_index_struct ;; at:callbacks \. add ;; ty.kind == TypeKind.TYPE_STRUCT && field.incompleteCFunc
+dynamic_has_no_llvm_layout ;; ret:LLVMNullType ;; field.knownSize.isNone()
+padding_only_if_aligned ;; at:AppendStructAlignmentPadding ;; def.hasAlignment
+@abi c packages/codegen/src/ArenaCGTypeLayouts.cj EnumLayout
+zero_size_single_ctor ;; ret:EXHAUSTIVE_ZERO_SIZE ;; def.isExhaustive && ctors.len == 1
+option_like_struct_niche ;; ret:STRUCT_NICHE ;; CanUseStructNiche(ty, def, arg, elem, payloadIndex)
+unassociated_no_payload ;; ret:EXHAUSTIVE_UNASSOCIATED ;; nonempty == 0
+nonref_payload ;; ret:EXHAUSTIVE_ASSOCIATED_NONREF ;; !hasRef && ty.row.argLen == 0
+non_exhaustive_payload ;; ret:NON_EXHAUSTIVE_ASSOCIATED ;; !def.isExhaustive
+@eh c packages/codegen/src/IRBuilderControlFlow.cj CreateLandingPad@1
+personality_installed_once ;; at:SetExceptionIntrinsicPersonality ;; !cgMod.HasPersonalityFunction(function)
+personality_on_real_function ;; at:SetExceptionIntrinsicPersonality ;; !function.isNull()
+@eh c packages/codegen/src/IRBuilderControlFlow.cj AddLandingPadClause
+real_pad ;; at:LLVMAddClause ;; !landingPad.isNull()
+real_clause ;; at:LLVMAddClause ;; !clause.isNull()
+@eh c packages/codegen/src/IRBuilderControlFlow.cj SetLandingPadCleanup
+real_pad ;; at:LLVMSetCleanup ;; !landingPad.isNull()
+@eh c packages/codegen/src/IRBuilderControlFlow.cj CreateUnreachable
+one_terminator ;; ret:LLVMBuildUnreachable ;; unsafe { LLVMGetBasicBlockTerminator(currentBlock) }.isNull()
+has_block ;; ret:LLVMBuildUnreachable ;; !currentBlock.isNull()
+@vt c packages/codegen/src/EmitFunctionIR.cj EmitClosureAdapterFactoryFastPath
+returns_nonnull ;; num:returns_nonnull ;; closure_cfg
+returns_matching_type ;; num:returns_matching_type ;; closure_cfg
+returns_instantiated ;; num:returns_instantiated ;; closure_cfg
+typeinfo_load_nonnull ;; num:typeinfo_load_nonnull ;; closure_cfg
+fast_or_slow_exactly_once ;; num:fast_or_slow_exactly_once ;; closure_cfg
+@vt c packages/codegen/src/EmitFunctionIR.cj IsClosureAdapterFactory
+kind ;; true: ;; chirFunc.row.closureAdapterKind == CLOSURE_ADAPTER_FACTORY
+one_input ;; true: ;; cgMod.GetCodeGenParamCount(chirFunc) == 1
+direct_return ;; true: ;; !cgFunc.IsSRet()
+returns_env_ref ;; true: ;; retTy.IsRef() && IsAutoEnvInstBaseType(retTy)
+@vt c packages/codegen/src/InterfaceExtensionDef.cj ExtensionDefFlag
+direct_bit ;; num:direct_bit ;; extension_flag
+package_bits ;; num:package_bits ;; extension_flag
+valid_bit ;; num:valid_bit ;; extension_flag
+fits_i8 ;; num:fits_i8 ;; extension_flag
+@vt c packages/codegen/src/CGCommonDef.cj GetOrCreateExtensionDefType
+initializer_layout ;; num:initializer_layout ;; extension_def
+@vt c packages/codegen/src/InvokeImpl.cj GenerateFuncPtrForNonAutoEnv
+object_mtable_not_hoisted ;; at:cj.object.mtable ;; invokeExpr.state.prepForVirtualCallBB.isNull()
+licm_info_has_block ;; at:AddVirtualCallInfo4LICM ;; !prepForVirtualCallBB.isNull()
+@vt c packages/codegen/src/InvokeImpl.cj VirtualCallCanBeHoisted
+generic_receiver ;; true: ;; callExprWrapper.GetThisType(fromObj: false).getOrThrow().IsGeneric()
+optimized_only ;; true: ;; enumIndex(options.optimizationLevel) >= enumIndex(OptimizationLevel.O2)
+@vt c packages/codegen/src/ArenaDeclarationRefs.cj VirtualMethodOffset
+slot_implementation ;; ret:UInt64 ;; method.implementation == callee.id
+slot_name ;; ret:UInt64 ;; Name(method.name) == name
+@vt c packages/codegen/src/ArenaCGDeclarations.cj VirtualMethods
+owning_table ;; ret:table . methods ;; table.parent == parent
+@vt c packages/codegen/src/CGContext.cj GetVTableSizeOf
+ctx_interface_has_none ;; ret:^0 ;; classDef.IsInterface()
+ctx_class_chain ;; ret:^count ;; !classDef.IsInterface()
+@vt c packages/codegen/src/InterfaceExtensionDef.cj EmitNonExternalExtensionDefsTable
+nonempty ;; at:LLVMSetInitializer ;; !defs.isEmpty()
+@vt c packages/codegen/src/InterfaceExtensionDef.cj EmitExternalExtensionDefsTable
+nonempty ;; at:LLVMSetInitializer ;; !defs.isEmpty()
+@eh c packages/codegen/src/CGModule.cj SetExceptionIntrinsicPersonality
+real_function ;; at:LLVMSetPersonalityFn ;; !rawFunction.isNull()
+real_personality ;; at:LLVMSetPersonalityFn ;; !personality.isNull()
+@eh c packages/codegen/src/CGModule.cj HasPersonalityFunction
+real_function ;; true: ;; !rawFunction.isNull()
+agrees_with_llvm ;; true: ;; unsafe { LLVMHasPersonalityFn(rawFunction) } != 0
+@eh c packages/codegen/src/CGModule.cj GetPersonalityFunction
+only_when_present ;; ret:LLVMGetPersonalityFn ;; HasPersonalityFunction(rawFunction)
+real_function ;; ret:LLVMGetPersonalityFn ;; !rawFunction.isNull()
+@abi c llvm_passes/lib/CJRuntimeLowering.cpp lowerDynamicAllocation
+array_size_aligned ;; num:aligned ;; alloc_math
+array_size_covers_payload ;; num:covers ;; alloc_math
+array_size_bounded ;; num:bounded ;; alloc_math

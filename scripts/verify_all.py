@@ -278,6 +278,11 @@ SMT_SCRIPTS = [
     ("llvm_smt:deep_stdlib_core_io_regex_w36", ROOT / "llvm_smt/deep_stdlib_core_io_regex_w36/run.py"),
     ("llvm_smt:deep_tools_l0_sweep_w37", ROOT / "llvm_smt/deep_tools_l0_sweep_w37/run.py"),
     ("llvm_smt:deep_cjcj_chir_mono_types_w37", ROOT / "llvm_smt/deep_cjcj_chir_mono_types_w37/run.py"),
+    ("llvm_smt:deep_runtime_l0_bmc_w37", ROOT / "llvm_smt/deep_runtime_l0_bmc_w37/run.py"),
+    ("llvm_smt:deep_cjcj_codegen_llvm_w37", ROOT / "llvm_smt/deep_cjcj_codegen_llvm_w37/run.py"),
+    ("llvm_smt:deep_cjcj_plugin_inc_w37", ROOT / "llvm_smt/deep_cjcj_plugin_inc_w37/run.py"),
+    ("llvm_smt:deep_cjcj_sema_expr_flow_w37", ROOT / "llvm_smt/deep_cjcj_sema_expr_flow_w37/run.py"),
+    ("llvm_smt:deep_stdlib_fs_sync_random_w37", ROOT / "llvm_smt/deep_stdlib_fs_sync_random_w37/run.py"),
 ]
 
 VCGEN_SCRIPTS = [

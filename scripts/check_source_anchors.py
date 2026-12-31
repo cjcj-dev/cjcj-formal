@@ -50,6 +50,11 @@ PAIRED_SUITES = (
     "deep_stdlib_core_io_regex_w36",
     "deep_tools_l0_sweep_w37",
     "deep_cjcj_chir_mono_types_w37",
+    "deep_runtime_l0_bmc_w37",
+    "deep_cjcj_codegen_llvm_w37",
+    "deep_cjcj_plugin_inc_w37",
+    "deep_cjcj_sema_expr_flow_w37",
+    "deep_stdlib_fs_sync_random_w37",
 )
 
 REPO_ALIASES = {

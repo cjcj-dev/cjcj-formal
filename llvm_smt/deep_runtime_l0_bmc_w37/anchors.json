@@ -1,0 +1,2030 @@
+{
+ "suite": "deep_runtime_l0_bmc_w37",
+ "repo": "cjcj-runtime",
+ "anchors": [
+  {
+   "model": "sym_liveBytePtr_123",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_api/src/rt_base_os.cj",
+   "line": 123,
+   "symbol": "liveBytePtr",
+   "pattern": "func liveBytePtr(addr: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_rtCarrierStackBounds_436",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_api/src/rt_carrier.cj",
+   "line": 436,
+   "symbol": "rtCarrierStackBounds",
+   "pattern": "func rtCarrierStackBounds(): (UInt64, UInt64) { return (0u64, asmReadFp()) }"
+  },
+  {
+   "model": "sym_rtEndCatch_22",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_api/src/rt_native_abi.cj",
+   "line": 22,
+   "symbol": "rtEndCatch",
+   "pattern": "func rtEndCatch(): Unit { ehEndCatch() }"
+  },
+  {
+   "model": "sym_ctrlBytePtr_177",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_api/src/rt_runtime_state.cj",
+   "line": 177,
+   "symbol": "ctrlBytePtr",
+   "pattern": "func ctrlBytePtr(byteOffset: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_rtRestoreUiStack_233",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_api/src/rt_transition.cj",
+   "line": 233,
+   "symbol": "rtRestoreUiStack",
+   "pattern": "func rtRestoreUiStack(_: UInt64): Unit {}"
+  },
+  {
+   "model": "sym_asmTriggerSafepointPoll_324",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 324,
+   "symbol": "asmTriggerSafepointPoll",
+   "pattern": "public func asmTriggerSafepointPoll(): Unit {"
+  },
+  {
+   "model": "sym_cjTrap_370",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 370,
+   "symbol": "cjTrap",
+   "pattern": "public func cjTrap(): Unit {"
+  },
+  {
+   "model": "sym_cjTrap_376",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 376,
+   "symbol": "cjTrap",
+   "pattern": "public func cjTrap(): Unit {"
+  },
+  {
+   "model": "sym_asmCpuPause_385",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 385,
+   "symbol": "asmCpuPause",
+   "pattern": "public func asmCpuPause(): Unit {"
+  },
+  {
+   "model": "sym_asmAtomicFenceAcquire_591",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 591,
+   "symbol": "asmAtomicFenceAcquire",
+   "pattern": "public func asmAtomicFenceAcquire(): Unit {"
+  },
+  {
+   "model": "sym_asmAtomicFenceRelease_600",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 600,
+   "symbol": "asmAtomicFenceRelease",
+   "pattern": "public func asmAtomicFenceRelease(): Unit {"
+  },
+  {
+   "model": "sym_asmAtomicFenceSeqCst_609",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_asm/src/rt_asm.cj",
+   "line": 609,
+   "symbol": "asmAtomicFenceSeqCst",
+   "pattern": "public func asmAtomicFenceSeqCst(): Unit {"
+  },
+  {
+   "model": "sym_diagBytePtr_133",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_diag/src/diag.cj",
+   "line": 133,
+   "symbol": "diagBytePtr",
+   "pattern": "func diagBytePtr(addr: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_ehFrameAnchor_635",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_eh/src/eh_api.cj",
+   "line": 635,
+   "symbol": "ehFrameAnchor",
+   "pattern": "func ehFrameAnchor(fp: UInt64, map: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_ehTableLock_57",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_eh/src/exception_state.cj",
+   "line": 57,
+   "symbol": "ehTableLock",
+   "pattern": "func ehTableLock(tbl: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_dynLockPtr_142",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 142,
+   "symbol": "dynLockPtr",
+   "pattern": "func dynLockPtr(cat: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_dynMetadataHeader_994",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 994,
+   "symbol": "dynMetadataHeader",
+   "pattern": "func dynMetadataHeader(handle: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_dynMetadataHeader_1005",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 1005,
+   "symbol": "dynMetadataHeader",
+   "pattern": "func dynMetadataHeader(handle: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_ptrOf_77",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/elf_image.cj",
+   "line": 77,
+   "symbol": "ptrOf",
+   "pattern": "func ptrOf(addr: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_elfUnmap_189",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/elf_image.cj",
+   "line": 189,
+   "symbol": "elfUnmap",
+   "pattern": "public func elfUnmap(_: ElfMapping): Unit {}"
+  },
+  {
+   "model": "sym_registryLock_202",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/image_registry.cj",
+   "line": 202,
+   "symbol": "registryLock",
+   "pattern": "func registryLock(reg: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_arenaLock_246",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/image_registry.cj",
+   "line": 246,
+   "symbol": "arenaLock",
+   "pattern": "func arenaLock(reg: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_piU32Ptr_114",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 114,
+   "symbol": "piU32Ptr",
+   "pattern": "func piU32Ptr(addr: UInt64): CPointer<UInt32> {"
+  },
+  {
+   "model": "sym_piLockPtr_123",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 123,
+   "symbol": "piLockPtr",
+   "pattern": "func piLockPtr(coord: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_piExitProcess_639",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 639,
+   "symbol": "piExitProcess",
+   "pattern": "func piExitProcess(_: Int64): Unit {"
+  },
+  {
+   "model": "sym_pePtrOf_143",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/pe_image.cj",
+   "line": 143,
+   "symbol": "pePtrOf",
+   "pattern": "func pePtrOf(addr: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_loaderGetQualifiedName_316",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/reflect_meta.cj",
+   "line": 316,
+   "symbol": "loaderGetQualifiedName",
+   "pattern": "public func loaderGetQualifiedName(ti: CPointer<Unit>, out: CPointer<UInt8>): Unit {"
+  },
+  {
+   "model": "sym_cjImageRecordCount_581",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info.cj",
+   "line": 581,
+   "symbol": "cjImageRecordCount",
+   "pattern": "public func cjImageRecordCount(hdr: UInt64, kind: Int32): UInt64 {"
+  },
+  {
+   "model": "sym_tfmWordPtr_56",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 56,
+   "symbol": "tfmWordPtr",
+   "pattern": "func tfmWordPtr(addr: UInt64): CPointer<UInt64> {"
+  },
+  {
+   "model": "sym_timLockPtr_134",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 134,
+   "symbol": "timLockPtr",
+   "pattern": "func timLockPtr(mgr: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_timU32Ptr_143",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 143,
+   "symbol": "timU32Ptr",
+   "pattern": "func timU32Ptr(addr: UInt64): CPointer<UInt32> {"
+  },
+  {
+   "model": "sym_timU64Ptr_152",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_manager.cj",
+   "line": 152,
+   "symbol": "timU64Ptr",
+   "pattern": "func timU64Ptr(addr: UInt64): CPointer<UInt64> {"
+  },
+  {
+   "model": "sym_atomicFenceAcquire_344",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/atomics.cj",
+   "line": 344,
+   "symbol": "atomicFenceAcquire",
+   "pattern": "public func atomicFenceAcquire(): Unit {"
+  },
+  {
+   "model": "sym_atomicFenceRelease_353",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/atomics.cj",
+   "line": 353,
+   "symbol": "atomicFenceRelease",
+   "pattern": "public func atomicFenceRelease(): Unit {"
+  },
+  {
+   "model": "sym_atomicFenceSeqCst_362",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/atomics.cj",
+   "line": 362,
+   "symbol": "atomicFenceSeqCst",
+   "pattern": "public func atomicFenceSeqCst(): Unit {"
+  },
+  {
+   "model": "sym_cpuPause_371",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/atomics.cj",
+   "line": 371,
+   "symbol": "cpuPause",
+   "pattern": "public func cpuPause(): Unit {"
+  },
+  {
+   "model": "sym_intrusiveNodeFromAddr_45",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/intrusive_list.cj",
+   "line": 45,
+   "symbol": "intrusiveNodeFromAddr",
+   "pattern": "public func intrusiveNodeFromAddr(addr: UInt64): CPointer<IntrusiveNode> {"
+  },
+  {
+   "model": "sym_toBytePtr_104",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 104,
+   "symbol": "RawAddr.toBytePtr",
+   "pattern": "public func toBytePtr(): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_fromAddr_157",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_mem/src/raw_ptr.cj",
+   "line": 157,
+   "symbol": "RawPtr.fromAddr",
+   "pattern": "public static func fromAddr(addr: UInt64): RawPtr<T> {"
+  },
+  {
+   "model": "sym_shardGroupNoopComplete_82",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_shard.cj",
+   "line": 82,
+   "symbol": "shardGroupNoopComplete",
+   "pattern": "func shardGroupNoopComplete(_: UInt64, _: Int32, _: UInt32): Unit {}"
+  },
+  {
+   "model": "sym_signalRingCloseForFd_121",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 121,
+   "symbol": "signalRingCloseForFd",
+   "pattern": "func signalRingCloseForFd(_: Int32): Unit {}"
+  },
+  {
+   "model": "sym_resetStreamHints_649",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 649,
+   "symbol": "resetStreamHints",
+   "pattern": "func resetStreamHints(_: Int32): Unit {}"
+  },
+  {
+   "model": "sym_noteReadMiss_670",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 670,
+   "symbol": "noteReadMiss",
+   "pattern": "func noteReadMiss(_: Int32, _: Int32): Unit {}"
+  },
+  {
+   "model": "sym_netPalWritev_711",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/net_pal.cj",
+   "line": 711,
+   "symbol": "netPalWritev",
+   "pattern": "func netPalWritev(fd: Int32, ptr1: UInt64, len1: UInt32, ptr2: UInt64, len2: UInt32): SysResult {"
+  },
+  {
+   "model": "sym_netU32Ptr_116",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 116,
+   "symbol": "netU32Ptr",
+   "pattern": "func netU32Ptr(addr: UInt64): CPointer<UInt32> {"
+  },
+  {
+   "model": "sym_netU64Ptr_121",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 121,
+   "symbol": "netU64Ptr",
+   "pattern": "func netU64Ptr(addr: UInt64): CPointer<UInt64> {"
+  },
+  {
+   "model": "sym_netMutexPtr_126",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 126,
+   "symbol": "netMutexPtr",
+   "pattern": "func netMutexPtr(addr: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_rawAddressSlots_365",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/sock_buffer.cj",
+   "line": 365,
+   "symbol": "rawAddressSlots",
+   "pattern": "func rawAddressSlots(): UInt64 {"
+  },
+  {
+   "model": "sym_ptrFromAddr_65",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 65,
+   "symbol": "ptrFromAddr",
+   "pattern": "public unsafe func ptrFromAddr<T>(addr: UIntNative): CPointer<T> where T <: CType {"
+  },
+  {
+   "model": "sym_rtObjHasWrappedEnv_1461",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/object_header.cj",
+   "line": 1461,
+   "symbol": "rtObjHasWrappedEnv",
+   "pattern": "public func rtObjHasWrappedEnv(obj: UInt64): Bool {"
+  },
+  {
+   "model": "sym_init_891",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_obj/stackmap.cj",
+   "line": 891,
+   "symbol": "StackSlotStream.init",
+   "pattern": "public init() {}"
+  },
+  {
+   "model": "sym_cpuPause_266",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/atomic_prim.cj",
+   "line": 266,
+   "symbol": "cpuPause",
+   "pattern": "public func cpuPause(): Unit {"
+  },
+  {
+   "model": "sym_schedThreadYield_274",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/atomic_prim.cj",
+   "line": 274,
+   "symbol": "schedThreadYield",
+   "pattern": "public func schedThreadYield(): Unit {"
+  },
+  {
+   "model": "sym_pollDecode_159",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/netpoll_live.cj",
+   "line": 159,
+   "symbol": "pollDecode",
+   "pattern": "func pollDecode(addr: UInt64): (UInt32, UInt64) {"
+  },
+  {
+   "model": "sym_u64ToU32Ptr_117",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "line": 117,
+   "symbol": "u64ToU32Ptr",
+   "pattern": "func u64ToU32Ptr(addr: UInt64): CPointer<UInt32> {"
+  },
+  {
+   "model": "sym_u64ToU64Ptr_123",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "line": 123,
+   "symbol": "u64ToU64Ptr",
+   "pattern": "func u64ToU64Ptr(addr: UInt64): CPointer<UInt64> {"
+  },
+  {
+   "model": "sym_u64ToU8Ptr_129",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "line": 129,
+   "symbol": "u64ToU8Ptr",
+   "pattern": "func u64ToU8Ptr(addr: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_u64ToUnitPtr_135",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "line": 135,
+   "symbol": "u64ToUnitPtr",
+   "pattern": "func u64ToUnitPtr(addr: UInt64): CPointer<Unit> {"
+  },
+  {
+   "model": "sym_schedLiveGetCommandLineArgCount_6244",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "line": 6244,
+   "symbol": "schedLiveGetCommandLineArgCount",
+   "pattern": "public func schedLiveGetCommandLineArgCount(): Int32 {"
+  },
+  {
+   "model": "sym_schedLiveResetRuntimeStateForTest_6429",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/sched_live.cj",
+   "line": 6429,
+   "symbol": "schedLiveResetRuntimeStateForTest",
+   "pattern": "public func schedLiveResetRuntimeStateForTest(): UInt64 {"
+  },
+  {
+   "model": "sym_signalWake_240",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/signal_live.cj",
+   "line": 240,
+   "symbol": "signalWake",
+   "pattern": "func signalWake(_: UInt64): Unit {}"
+  },
+  {
+   "model": "sym_lockdepEmitWarning_353",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_lockdep.cj",
+   "line": 353,
+   "symbol": "lockdepEmitWarning",
+   "pattern": "func lockdepEmitWarning(): Unit {"
+  },
+  {
+   "model": "sym_syncAddrToU32Ptr_72",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 72,
+   "symbol": "syncAddrToU32Ptr",
+   "pattern": "public func syncAddrToU32Ptr(addr: UInt64): CPointer<UInt32> {"
+  },
+  {
+   "model": "sym_syncAddrToU64Ptr_81",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 81,
+   "symbol": "syncAddrToU64Ptr",
+   "pattern": "public func syncAddrToU64Ptr(addr: UInt64): CPointer<UInt64> {"
+  },
+  {
+   "model": "sym_syncAddrToTsPtr_90",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 90,
+   "symbol": "syncAddrToTsPtr",
+   "pattern": "public func syncAddrToTsPtr(addr: UInt64): CPointer<KernelTimespec> {"
+  },
+  {
+   "model": "sym_poolLockPtr_99",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 99,
+   "symbol": "poolLockPtr",
+   "pattern": "func poolLockPtr(pool: UInt64): CPointer<FutexMutex> {"
+  },
+  {
+   "model": "sym_syncAddrToHookFnPtr_115",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_saferegion.cj",
+   "line": 115,
+   "symbol": "syncAddrToHookFnPtr",
+   "pattern": "func syncAddrToHookFnPtr(addr: UInt64): CPointer<SyncSaferegionHookFn> {"
+  },
+  {
+   "model": "sym_storeLock_91",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 91,
+   "symbol": "storeLock",
+   "pattern": "func storeLock(addr: UInt64): Unit {"
+  },
+  {
+   "model": "sym_storeUnlock_99",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 99,
+   "symbol": "storeUnlock",
+   "pattern": "func storeUnlock(addr: UInt64): Unit {"
+  },
+  {
+   "model": "sym_osDlopen_23",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/dynamic_library.cj",
+   "line": 23,
+   "symbol": "osDlopen",
+   "pattern": "public func osDlopen(path: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_osDlopen_30",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/dynamic_library.cj",
+   "line": 30,
+   "symbol": "osDlopen",
+   "pattern": "public func osDlopen(path: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_osDlsym_37",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/dynamic_library.cj",
+   "line": 37,
+   "symbol": "osDlsym",
+   "pattern": "public func osDlsym(handle: UInt64, symbol: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_osDlsym_44",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/dynamic_library.cj",
+   "line": 44,
+   "symbol": "osDlsym",
+   "pattern": "public func osDlsym(handle: UInt64, symbol: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_darwinBytePtr_330",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_darwin.cj",
+   "line": 330,
+   "symbol": "darwinBytePtr",
+   "pattern": "func darwinBytePtr(addr: UInt64): CPointer<UInt8> {"
+  },
+  {
+   "model": "sym_sysSchedYield_745",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_darwin.cj",
+   "line": 745,
+   "symbol": "sysSchedYield",
+   "pattern": "public func sysSchedYield(): Unit { let _ = unsafe { sched_yield() } }"
+  },
+  {
+   "model": "sym_winRawReadU32_338",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_windows.cj",
+   "line": 338,
+   "symbol": "winRawReadU32",
+   "pattern": "func winRawReadU32(addr: UInt64): UInt32 {"
+  },
+  {
+   "model": "sym_winRawReadU64_349",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_windows.cj",
+   "line": 349,
+   "symbol": "winRawReadU64",
+   "pattern": "func winRawReadU64(addr: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_winRawWriteU8_360",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_windows.cj",
+   "line": 360,
+   "symbol": "winRawWriteU8",
+   "pattern": "func winRawWriteU8(addr: UInt64, val: UInt8): Unit {"
+  },
+  {
+   "model": "sym_winRawWriteU32_371",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_windows.cj",
+   "line": 371,
+   "symbol": "winRawWriteU32",
+   "pattern": "func winRawWriteU32(addr: UInt64, val: UInt32): Unit {"
+  },
+  {
+   "model": "sym_winRawWriteU64_382",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_windows.cj",
+   "line": 382,
+   "symbol": "winRawWriteU64",
+   "pattern": "func winRawWriteU64(addr: UInt64, val: UInt64): Unit {"
+  },
+  {
+   "model": "sym_sysSchedYield_742",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sys/src/platform_windows.cj",
+   "line": 742,
+   "symbol": "sysSchedYield",
+   "pattern": "public func sysSchedYield(): Unit { let _ = unsafe { SwitchToThread() } }"
+  },
+  {
+   "model": "sym_cjwAtExitRedzones_371",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_atomics.cj",
+   "line": 371,
+   "symbol": "cjwAtExitRedzones",
+   "pattern": "func cjwAtExitRedzones(): Unit {"
+  },
+  {
+   "model": "sym_CJ_MCC_SetReferenceMethods_216",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 216,
+   "symbol": "CJ_MCC_SetReferenceMethods",
+   "pattern": "public func CJ_MCC_SetReferenceMethods(_: UInt32, _: UInt32, _: UInt32): Unit {}"
+  },
+  {
+   "model": "sym_CJ_MCC_RegisterImplicitExceptionRaisers_222",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 222,
+   "symbol": "CJ_MCC_RegisterImplicitExceptionRaisers",
+   "pattern": "public func CJ_MCC_RegisterImplicitExceptionRaisers(_: UInt32): Unit {}"
+  },
+  {
+   "model": "sym_CJ_MCC_CheckThreadLocalDataOffset_386",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 386,
+   "symbol": "CJ_MCC_CheckThreadLocalDataOffset",
+   "pattern": "public func CJ_MCC_CheckThreadLocalDataOffset(): Unit {}"
+  },
+  {
+   "model": "sym_CJ_MCC_StackCheck_392",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 392,
+   "symbol": "CJ_MCC_StackCheck",
+   "pattern": "public func CJ_MCC_StackCheck(): Unit {"
+  },
+  {
+   "model": "sym_CJ_MRT_CjRuntimeInit_673",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 673,
+   "symbol": "CJ_MRT_CjRuntimeInit",
+   "pattern": "public func CJ_MRT_CjRuntimeInit(): Unit {"
+  },
+  {
+   "model": "sym_cjw_dispose_1039",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+   "line": 1039,
+   "symbol": "cjw_dispose",
+   "pattern": "public func cjw_dispose(): Unit {"
+  },
+  {
+   "model": "sym_cjw_collect_1021",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_gc.cj",
+   "line": 1021,
+   "symbol": "cjw_collect",
+   "pattern": "public func cjw_collect(): Unit {"
+  },
+  {
+   "model": "sym_cjw_tlab_return_1042",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_gc.cj",
+   "line": 1042,
+   "symbol": "cjw_tlab_return",
+   "pattern": "public func cjw_tlab_return(_: UInt32): Unit {}"
+  },
+  {
+   "model": "sym_CJ_MCC_CrossAccessBarrier_284",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_roots.cj",
+   "line": 284,
+   "symbol": "CJ_MCC_CrossAccessBarrier",
+   "pattern": "public func CJ_MCC_CrossAccessBarrier(_: UInt64): Unit {}"
+  },
+  {
+   "model": "sym_cjw_trace_handles_311",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_roots.cj",
+   "line": 311,
+   "symbol": "cjw_trace_handles",
+   "pattern": "public func cjw_trace_handles(_: CFunc<(UInt32, UInt32) -> Unit>): Unit {}"
+  },
+  {
+   "model": "sym_SetDebugLocation_195",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_runtime.cj",
+   "line": 195,
+   "symbol": "SetDebugLocation",
+   "pattern": "public func SetDebugLocation(): Unit {}"
+  },
+  {
+   "model": "sym_CJ_MCC_ReleaseRawData_267",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_runtime.cj",
+   "line": 267,
+   "symbol": "CJ_MCC_ReleaseRawData",
+   "pattern": "public func CJ_MCC_ReleaseRawData(_: UInt32, _: UInt32, _: Int32): Unit {}"
+  },
+  {
+   "model": "sym_CJ_MCC_InvokeGC_273",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_runtime.cj",
+   "line": 273,
+   "symbol": "CJ_MCC_InvokeGC",
+   "pattern": "public func CJ_MCC_InvokeGC(_: Bool): Unit { unsafe { let _ = cjw_gc_collect() } }"
+  },
+  {
+   "model": "sym_CJ_MCC_InvokeGCImpl_279",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_runtime.cj",
+   "line": 279,
+   "symbol": "CJ_MCC_InvokeGCImpl",
+   "pattern": "public func CJ_MCC_InvokeGCImpl(_: Bool): Unit { unsafe { let _ = cjw_gc_collect() } }"
+  },
+  {
+   "model": "sym_cjw_park_343",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_threads.cj",
+   "line": 343,
+   "symbol": "cjw_park",
+   "pattern": "public func cjw_park(): Unit {"
+  },
+  {
+   "model": "sym_CJ_MCC_HandleSafepoint_456",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_threads.cj",
+   "line": 456,
+   "symbol": "CJ_MCC_HandleSafepoint",
+   "pattern": "public func CJ_MCC_HandleSafepoint(): Unit {"
+  },
+  {
+   "model": "sym_CJ_MCC_GetCurrentThreadSnapshot_746",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_wasm/wasm_threads.cj",
+   "line": 746,
+   "symbol": "CJ_MCC_GetCurrentThreadSnapshot",
+   "pattern": "public func CJ_MCC_GetCurrentThreadSnapshot(stackArray: UInt32, charArray: UInt32): CjwThreadSnapshot {"
+  },
+  {
+   "model": "sym_next_389",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_forwarding.cj",
+   "line": 389,
+   "symbol": "ZForwarding.next",
+   "pattern": "public func next(cursor: UInt64): (ZForwardingEntry, UInt64) {"
+  },
+  {
+   "model": "sym_destroy_613",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_forwarding.cj",
+   "line": 613,
+   "symbol": "ZForwardingTable.destroy",
+   "pattern": "public mut func destroy(): Unit {"
+  },
+  {
+   "model": "sym_zxLoadU64_36",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 36,
+   "symbol": "zxLoadU64",
+   "pattern": "func zxLoadU64(ptr: CPointer<UInt64>): UInt64 {"
+  },
+  {
+   "model": "sym_zxCasU64_58",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 58,
+   "symbol": "zxCasU64",
+   "pattern": "func zxCasU64(ptr: CPointer<UInt64>, expected: UInt64, desired: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxLoadU32_96",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 96,
+   "symbol": "zxLoadU32",
+   "pattern": "func zxLoadU32(ptr: CPointer<UInt32>): UInt32 {"
+  },
+  {
+   "model": "sym_zxStoreU64_118",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 118,
+   "symbol": "zxStoreU64",
+   "pattern": "func zxStoreU64(ptr: CPointer<UInt64>, value: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxAddU64_140",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 140,
+   "symbol": "zxAddU64",
+   "pattern": "func zxAddU64(ptr: CPointer<UInt64>, value: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxAddU32_161",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 161,
+   "symbol": "zxAddU32",
+   "pattern": "func zxAddU32(ptr: CPointer<UInt32>, value: UInt32): UInt32 {"
+  },
+  {
+   "model": "sym_zxPrefetch_1171",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page.cj",
+   "line": 1171,
+   "symbol": "zxPrefetch",
+   "pattern": "func zxPrefetch(address: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_destroy_60",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_page_table.cj",
+   "line": 60,
+   "symbol": "ZPageTable.destroy",
+   "pattern": "public mut func destroy(): Unit {"
+  },
+  {
+   "model": "sym_zPrefetchMark_608",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_driver.cj",
+   "line": 608,
+   "symbol": "zPrefetchMark",
+   "pattern": "func zPrefetchMark(obj: UInt64, tib: UInt64): Unit {"
+  },
+  {
+   "model": "sym_zPrefetchMark_614",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_driver.cj",
+   "line": 614,
+   "symbol": "zPrefetchMark",
+   "pattern": "func zPrefetchMark(_: UInt64, _: UInt64): Unit {}"
+  },
+  {
+   "model": "sym_zStRel_310",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_heap.cj",
+   "line": 310,
+   "symbol": "zStRel",
+   "pattern": "public func zStRel(addr: UInt64, value: UInt64): Unit {"
+  },
+  {
+   "model": "sym_zSaveRegisters_969",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+   "line": 969,
+   "symbol": "zSaveRegisters",
+   "pattern": "func zSaveRegisters(dst: UInt64): Unit {"
+  },
+  {
+   "model": "sym_zSaveRegisters_978",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+   "line": 978,
+   "symbol": "zSaveRegisters",
+   "pattern": "func zSaveRegisters(dst: UInt64): Unit {"
+  },
+  {
+   "model": "sym_zxLog2Floor_85",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+   "line": 85,
+   "symbol": "zxLog2Floor",
+   "pattern": "func zxLog2Floor(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxLog2Floor_97",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+   "line": 97,
+   "symbol": "zxLog2Floor",
+   "pattern": "func zxLog2Floor(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxLoadU64_31",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 31,
+   "symbol": "zxLoadU64",
+   "pattern": "func zxLoadU64(ptr: CPointer<UInt64>): UInt64 {"
+  },
+  {
+   "model": "sym_zxExchangeU64_53",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 53,
+   "symbol": "zxExchangeU64",
+   "pattern": "func zxExchangeU64(ptr: CPointer<UInt64>, value: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxCasU64_75",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 75,
+   "symbol": "zxCasU64",
+   "pattern": "func zxCasU64(ptr: CPointer<UInt64>, expected: UInt64, desired: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxCtz_130",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 130,
+   "symbol": "zxCtz",
+   "pattern": "func zxCtz(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "sym_zxCtz_142",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 142,
+   "symbol": "zxCtz",
+   "pattern": "func zxCtz(value: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_fastmap_insert_then_find",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 117,
+   "symbol": "tiFastMapFindInTable",
+   "pattern": "public func tiFastMapFindInTable(table: UInt64, hash: UInt64, tt: UInt64, argSize: UInt32, args: UInt64): UInt"
+  },
+  {
+   "model": "thm_fastmap_colliding_keys_both_found",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 117,
+   "symbol": "tiFastMapFindInTable",
+   "pattern": "public func tiFastMapFindInTable(table: UInt64, hash: UInt64, tt: UInt64, argSize: UInt32, args: UInt64): UInt"
+  },
+  {
+   "model": "thm_fastmap_full_table_rejects",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 142,
+   "symbol": "tiFastMapInsertIntoTable",
+   "pattern": "public func tiFastMapInsertIntoTable(table: UInt64, entry: UInt64): UInt32 {"
+  },
+  {
+   "model": "thm_fastmap_size_counts_inserts",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 142,
+   "symbol": "tiFastMapInsertIntoTable",
+   "pattern": "public func tiFastMapInsertIntoTable(table: UInt64, entry: UInt64): UInt32 {"
+  },
+  {
+   "model": "thm_fastmap_absent_key_not_found",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 97,
+   "symbol": "tiFastMapEntryMatches",
+   "pattern": "public func tiFastMapEntryMatches(entry: UInt64, hash: UInt64, tt: UInt64, argSize: UInt32, args: UInt64): UIn"
+  },
+  {
+   "model": "thm_fastmap_lockfree_reader_sees_null_or_entry",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 142,
+   "symbol": "tiFastMapInsertIntoTable",
+   "pattern": "public func tiFastMapInsertIntoTable(table: UInt64, entry: UInt64): UInt32 {"
+  },
+  {
+   "model": "thm_fastmap_capacity_is_least_power_of_two",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_info_fast_map.cj",
+   "line": 65,
+   "symbol": "tiFastMapNormalizeCapacity",
+   "pattern": "public func tiFastMapNormalizeCapacity(capacity: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_typecache_outer_tag_injective",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_lookup_cache.cj",
+   "line": 114,
+   "symbol": "timTagMatches",
+   "pattern": "func timTagMatches(tags: UInt64, tag: UInt64): Bool {"
+  },
+  {
+   "model": "thm_typecache_outer_tag_out_of_range",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_lookup_cache.cj",
+   "line": 108,
+   "symbol": "timOuterTag",
+   "pattern": "func timOuterTag(index: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_typecache_seqlock_reader_not_torn",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_lookup_cache.cj",
+   "line": 77,
+   "symbol": "timCacheFill",
+   "pattern": "func timCacheFill(slot: UInt64, epoch: UInt64, ti: UInt64, target: UInt64,"
+  },
+  {
+   "model": "thm_typecache_two_writers_no_mixed_entry",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_lookup_cache.cj",
+   "line": 77,
+   "symbol": "timCacheFill",
+   "pattern": "func timCacheFill(slot: UInt64, epoch: UInt64, ti: UInt64, target: UInt64,"
+  },
+  {
+   "model": "thm_typecache_older_epoch_cannot_overwrite",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/type_lookup_cache.cj",
+   "line": 77,
+   "symbol": "timCacheFill",
+   "pattern": "func timCacheFill(slot: UInt64, epoch: UInt64, ti: UInt64, target: UInt64,"
+  },
+  {
+   "model": "thm_pkginit_edge_visible_after_set",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 226,
+   "symbol": "piSetWaiterEdge",
+   "pattern": "func piSetWaiterEdge(coord: UInt64, caller: UInt64, stateAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_edge_updated_in_place",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 226,
+   "symbol": "piSetWaiterEdge",
+   "pattern": "func piSetWaiterEdge(coord: UInt64, caller: UInt64, stateAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_edge_clear_frees_only_own_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 254,
+   "symbol": "piClearWaiterEdge",
+   "pattern": "func piClearWaiterEdge(coord: UInt64, caller: UInt64): Unit {"
+  },
+  {
+   "model": "thm_pkginit_edge_table_full_fails_closed",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 226,
+   "symbol": "piSetWaiterEdge",
+   "pattern": "func piSetWaiterEdge(coord: UInt64, caller: UInt64, stateAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_two_party_cycle_detected",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 273,
+   "symbol": "piHasCycle",
+   "pattern": "func piHasCycle(coord: UInt64, caller: UInt64, targetState: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_three_party_cycle_detected",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 273,
+   "symbol": "piHasCycle",
+   "pattern": "func piHasCycle(coord: UInt64, caller: UInt64, targetState: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_chain_without_edge_is_no_cycle",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 273,
+   "symbol": "piHasCycle",
+   "pattern": "func piHasCycle(coord: UInt64, caller: UInt64, targetState: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_finished_state_breaks_cycle",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 273,
+   "symbol": "piHasCycle",
+   "pattern": "func piHasCycle(coord: UInt64, caller: UInt64, targetState: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_publish_no_lost_wakeup",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 296,
+   "symbol": "piPublish",
+   "pattern": "func piPublish(stateAddr: UInt64, status: UInt32, failure: UInt32): Unit {"
+  },
+  {
+   "model": "thm_pkginit_publish_payload_before_status",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 296,
+   "symbol": "piPublish",
+   "pattern": "func piPublish(stateAddr: UInt64, status: UInt32, failure: UInt32): Unit {"
+  },
+  {
+   "model": "thm_pkginit_token_bind_counts_active",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 309,
+   "symbol": "piBindToken",
+   "pattern": "func piBindToken(coord: UInt64, token: UInt64, stateAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_pkginit_token_table_full_fails_closed",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/package_init.cj",
+   "line": 309,
+   "symbol": "piBindToken",
+   "pattern": "func piBindToken(coord: UInt64, token: UInt64, stateAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_loader_pending_init_claimed_once",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 453,
+   "symbol": "loaderClaimPendingInit",
+   "pattern": "func loaderClaimPendingInit(reg: UInt64, hdr: UInt64, self: UInt64): Bool {"
+  },
+  {
+   "model": "thm_loader_pending_init_keeps_other_flags",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 453,
+   "symbol": "loaderClaimPendingInit",
+   "pattern": "func loaderClaimPendingInit(reg: UInt64, hdr: UInt64, self: UInt64): Bool {"
+  },
+  {
+   "model": "thm_loader_pending_init_owned_not_stolen",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 453,
+   "symbol": "loaderClaimPendingInit",
+   "pattern": "func loaderClaimPendingInit(reg: UInt64, hdr: UInt64, self: UInt64): Bool {"
+  },
+  {
+   "model": "thm_loader_pins_released_exactly_once",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 1829,
+   "symbol": "loaderReleasePinnedLibs",
+   "pattern": "func loaderReleasePinnedLibs(pinState: UInt64): Unit {"
+  },
+  {
+   "model": "thm_loader_pin_buffer_unmapped_iff_mapped",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_loader/src/dynamic_loader.cj",
+   "line": 1829,
+   "symbol": "loaderReleasePinnedLibs",
+   "pattern": "func loaderReleasePinnedLibs(pinState: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_siftup_restores_heap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 120,
+   "symbol": "timerSiftUp",
+   "pattern": "func timerSiftUp(heap: UInt64, idxInit: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_siftup_is_permutation",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 120,
+   "symbol": "timerSiftUp",
+   "pattern": "func timerSiftUp(heap: UInt64, idxInit: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_siftdown_restores_heap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 137,
+   "symbol": "timerSiftDown",
+   "pattern": "func timerSiftDown(heap: UInt64, idxInit: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_siftdown_checks_all_four_children",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 137,
+   "symbol": "timerSiftDown",
+   "pattern": "func timerSiftDown(heap: UInt64, idxInit: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_siftdown_is_permutation",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 137,
+   "symbol": "timerSiftDown",
+   "pattern": "func timerSiftDown(heap: UInt64, idxInit: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_pop_removes_minimum",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 191,
+   "symbol": "timerPop",
+   "pattern": "func timerPop(heap: UInt64): Unit {"
+  },
+  {
+   "model": "thm_timer_deadline_saturates",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 81,
+   "symbol": "timerCalcDeadline",
+   "pattern": "func timerCalcDeadline(now: UInt64, dur: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_timer_wake_time_is_earliest",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 252,
+   "symbol": "timerWakeTime",
+   "pattern": "func timerWakeTime(heap: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_timer_compaction_needs_quarter_zombies",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 261,
+   "symbol": "timerNeedsCompaction",
+   "pattern": "func timerNeedsCompaction(heap: UInt64): Bool {"
+  },
+  {
+   "model": "thm_timer_release_vs_removal_frees_once",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 526,
+   "symbol": "schedLiveTimerRelease",
+   "pattern": "public func schedLiveTimerRelease(handle: UInt64): Int32 {"
+  },
+  {
+   "model": "thm_timer_concurrent_stop_single_winner",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 380,
+   "symbol": "schedLiveTimerTryStop",
+   "pattern": "public func schedLiveTimerTryStop(handle: UInt64): Int32 {"
+  },
+  {
+   "model": "thm_timer_stop_running_only_if_periodic",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/timer_live.cj",
+   "line": 380,
+   "symbol": "schedLiveTimerTryStop",
+   "pattern": "public func schedLiveTimerTryStop(handle: UInt64): Int32 {"
+  },
+  {
+   "model": "thm_fwd_entry_fields_do_not_overlap",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_forwarding.cj",
+   "line": 78,
+   "symbol": "ZForwardingEntry.make",
+   "pattern": "public static func make(fromIndex: UInt64, toOffset: UInt64): ZForwardingEntry {"
+  },
+  {
+   "model": "thm_fwd_table_load_factor_at_most_half",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_forwarding.cj",
+   "line": 140,
+   "symbol": "zForwardingNEntries",
+   "pattern": "public func zForwardingNEntries(objectCountUpperBound: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_fwd_table_size_overflow_rejected",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_forwarding.cj",
+   "line": 140,
+   "symbol": "zForwardingNEntries",
+   "pattern": "public func zForwardingNEntries(objectCountUpperBound: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_relocate_target_slots_disjoint",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+   "line": 264,
+   "symbol": "zTargetSlot",
+   "pattern": "func zTargetSlot(h: UInt64, pageType: UInt64, age: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_relocate_undo_keeps_later_allocation",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+   "line": 331,
+   "symbol": "zUndoAllocTarget",
+   "pattern": "func zUndoAllocTarget(h: UInt64, to: UInt64, bytes: UInt64): Unit {"
+  },
+  {
+   "model": "thm_remset_clear_range_exact",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 189,
+   "symbol": "zRememberedSetLiveClearRange",
+   "pattern": "public func zRememberedSetLiveClearRange(map: CPointer<UInt64>, bits: UInt64,"
+  },
+  {
+   "model": "thm_remset_clear_range_no_write_past_map",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 189,
+   "symbol": "zRememberedSetLiveClearRange",
+   "pattern": "public func zRememberedSetLiveClearRange(map: CPointer<UInt64>, bits: UInt64,"
+  },
+  {
+   "model": "thm_remset_next_returns_set_bit_at_or_after",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 222,
+   "symbol": "zRememberedSetLiveNext",
+   "pattern": "public func zRememberedSetLiveNext(map: CPointer<UInt64>, bits: UInt64, from: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_remset_next_skips_no_set_bit",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 222,
+   "symbol": "zRememberedSetLiveNext",
+   "pattern": "public func zRememberedSetLiveNext(map: CPointer<UInt64>, bits: UInt64, from: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_remset_next_stays_inside_map",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 222,
+   "symbol": "zRememberedSetLiveNext",
+   "pattern": "public func zRememberedSetLiveNext(map: CPointer<UInt64>, bits: UInt64, from: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_remset_bitset_race_one_first_setter",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 277,
+   "symbol": "zBitSet",
+   "pattern": "func zBitSet(map: UInt64, off: UInt64): Bool {"
+  },
+  {
+   "model": "thm_remset_bitset_distinct_fields_distinct_bits",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 277,
+   "symbol": "zBitSet",
+   "pattern": "func zBitSet(map: UInt64, off: UInt64): Bool {"
+  },
+  {
+   "model": "thm_remset_bitnext_finds_recorded_field",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+   "line": 305,
+   "symbol": "zBitNext",
+   "pattern": "func zBitNext(map: UInt64, off: UInt64, end: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_partition_capacity_never_exceeds_max",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+   "line": 757,
+   "symbol": "zPartitionLiveIncreaseCapacity",
+   "pattern": "public func zPartitionLiveIncreaseCapacity(capacity: UInt64, maxCapacity: UInt64, size: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_partition_max_lowered_only_on_request",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+   "line": 772,
+   "symbol": "zPartitionLiveDecreaseCapacity",
+   "pattern": "public func zPartitionLiveDecreaseCapacity(capacity: UInt64, maxCapacity: UInt64, size: UInt64, setMax: UInt64"
+  },
+  {
+   "model": "thm_partition_harvest_bounded_by_cache",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+   "line": 785,
+   "symbol": "zPartitionLiveHarvestTarget",
+   "pattern": "public func zPartitionLiveHarvestTarget(size: UInt64, soft: UInt64, committed: UInt64, maxCapacity: UInt64, ca"
+  },
+  {
+   "model": "thm_partition_charge_release_balanced",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+   "line": 812,
+   "symbol": "zPartitionLiveReleaseUsed",
+   "pattern": "public func zPartitionLiveReleaseUsed(used: UInt64, size: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_markstack_push_pop_lifo",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_mark_stack.cj",
+   "line": 315,
+   "symbol": "zMarkStackPop",
+   "pattern": "public func zMarkStackPop(stackPtr: CPointer<ZMarkStripeStack>): (Bool, ZMarkStackEntry) {"
+  },
+  {
+   "model": "thm_markstack_full_push_writes_nothing",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_mark_stack.cj",
+   "line": 298,
+   "symbol": "zMarkStackPush",
+   "pattern": "public func zMarkStackPush(stackPtr: CPointer<ZMarkStripeStack>, entry: ZMarkStackEntry): Bool {"
+  },
+  {
+   "model": "thm_markstack_empty_pop_no_underflow",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_mark_stack.cj",
+   "line": 315,
+   "symbol": "zMarkStackPop",
+   "pattern": "public func zMarkStackPop(stackPtr: CPointer<ZMarkStripeStack>): (Bool, ZMarkStackEntry) {"
+  },
+  {
+   "model": "thm_markstack_list_push_race_loses_no_stack",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_mark_stack.cj",
+   "line": 555,
+   "symbol": "zMarkStackListPushAtomic",
+   "pattern": "public func zMarkStackListPushAtomic("
+  },
+  {
+   "model": "thm_sem_never_underflows",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 112,
+   "symbol": "semTryDec",
+   "pattern": "func semTryDec(semPtr: CPointer<UInt32>): Bool {"
+  },
+  {
+   "model": "thm_sem_each_permit_taken_once",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 112,
+   "symbol": "semTryDec",
+   "pattern": "func semTryDec(semPtr: CPointer<UInt32>): Bool {"
+  },
+  {
+   "model": "thm_sem_release_no_lost_wakeup",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 185,
+   "symbol": "semRelease",
+   "pattern": "func semRelease(node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_trylock_mutual_exclusion",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 296,
+   "symbol": "syncMutexTryLock",
+   "pattern": "public func syncMutexTryLock(mutexAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_mutex_trylock_reentrant_counts",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 296,
+   "symbol": "syncMutexTryLock",
+   "pattern": "public func syncMutexTryLock(mutexAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_mutex_trylock_respects_starvation",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 296,
+   "symbol": "syncMutexTryLock",
+   "pattern": "public func syncMutexTryLock(mutexAddr: UInt64): Bool {"
+  },
+  {
+   "model": "thm_mutex_lock_unlock_restores_free_state",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 484,
+   "symbol": "syncMutexUnlockCount",
+   "pattern": "public func syncMutexUnlockCount(mutexAddr: UInt64, count: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_partial_unlock_keeps_ownership",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 484,
+   "symbol": "syncMutexUnlockCount",
+   "pattern": "public func syncMutexUnlockCount(mutexAddr: UInt64, count: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_unlock_wakes_one_and_accounts_it",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 484,
+   "symbol": "syncMutexUnlockCount",
+   "pattern": "public func syncMutexUnlockCount(mutexAddr: UInt64, count: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_unlock_starving_hands_off",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 484,
+   "symbol": "syncMutexUnlockCount",
+   "pattern": "public func syncMutexUnlockCount(mutexAddr: UInt64, count: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_unlock_no_second_wake_while_spinning",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 484,
+   "symbol": "syncMutexUnlockCount",
+   "pattern": "public func syncMutexUnlockCount(mutexAddr: UInt64, count: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_unlock_vs_trylock_barging",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 484,
+   "symbol": "syncMutexUnlockCount",
+   "pattern": "public func syncMutexUnlockCount(mutexAddr: UInt64, count: UInt64): Unit {"
+  },
+  {
+   "model": "thm_cond_notify_no_lost_wakeup",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 722,
+   "symbol": "condNotifyNode",
+   "pattern": "func condNotifyNode(waitNode: UInt64, wakeAll: Bool): Unit {"
+  },
+  {
+   "model": "thm_cond_notify_without_waiters_is_silent",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 722,
+   "symbol": "condNotifyNode",
+   "pattern": "func condNotifyNode(waitNode: UInt64, wakeAll: Bool): Unit {"
+  },
+  {
+   "model": "thm_cond_notify_all_reaches_everyone",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 722,
+   "symbol": "condNotifyNode",
+   "pattern": "func condNotifyNode(waitNode: UInt64, wakeAll: Bool): Unit {"
+  },
+  {
+   "model": "thm_cond_notify_null_node_touches_nothing",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 722,
+   "symbol": "condNotifyNode",
+   "pattern": "func condNotifyNode(waitNode: UInt64, wakeAll: Bool): Unit {"
+  },
+  {
+   "model": "thm_park_predicate_matches_sequence",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 1173,
+   "symbol": "sequenceChanged",
+   "pattern": "func sequenceChanged(args: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_wake_one_fiber_does_not_wake_a_thread_too",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 1190,
+   "symbol": "wakeSequence",
+   "pattern": "func wakeSequence(word: CPointer<UInt32>, all: Bool): Unit {"
+  },
+  {
+   "model": "thm_wake_one_falls_back_to_os_thread",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 1190,
+   "symbol": "wakeSequence",
+   "pattern": "func wakeSequence(word: CPointer<UInt32>, all: Bool): Unit {"
+  },
+  {
+   "model": "thm_wake_all_reaches_fibers_and_threads",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_primitives.cj",
+   "line": 1190,
+   "symbol": "wakeSequence",
+   "pattern": "func wakeSequence(word: CPointer<UInt32>, all: Bool): Unit {"
+  },
+  {
+   "model": "thm_waitnode_reuse_starts_clean",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 107,
+   "symbol": "nodeNew",
+   "pattern": "func nodeNew(): UInt64 {"
+  },
+  {
+   "model": "thm_waitnode_concurrent_alloc_distinct",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 107,
+   "symbol": "nodeNew",
+   "pattern": "func nodeNew(): UInt64 {"
+  },
+  {
+   "model": "thm_waitnode_concurrent_free_keeps_both",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 138,
+   "symbol": "nodeFree",
+   "pattern": "func nodeFree(node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_waitnode_slab_carving_disjoint",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 107,
+   "symbol": "nodeNew",
+   "pattern": "func nodeNew(): UInt64 {"
+  },
+  {
+   "model": "thm_waitnode_alloc_failure_releases_lock",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 107,
+   "symbol": "nodeNew",
+   "pattern": "func nodeNew(): UInt64 {"
+  },
+  {
+   "model": "thm_waitnode_concurrent_link_keeps_both",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 166,
+   "symbol": "nodeLink",
+   "pattern": "func nodeLink(node: UInt64, listOff: UInt64): Unit {"
+  },
+  {
+   "model": "thm_waitnode_retire_never_takes_busy_node",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 416,
+   "symbol": "retireUnlink",
+   "pattern": "func retireUnlink(headAddr: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_waitnode_retire_clears_dead_marks",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 416,
+   "symbol": "retireUnlink",
+   "pattern": "func retireUnlink(headAddr: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_mutex_pin_unpin_balanced",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 376,
+   "symbol": "liveUnpinMutex",
+   "pattern": "func liveUnpinMutex(pin: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_pin_frame_root_token_round_trip",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 376,
+   "symbol": "liveUnpinMutex",
+   "pattern": "func liveUnpinMutex(pin: UInt64): Unit {"
+  },
+  {
+   "model": "thm_mutex_pin_blocks_retirement",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_store.cj",
+   "line": 346,
+   "symbol": "livePinMutex",
+   "pattern": "func livePinMutex(mutex: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_syncpool_inuse_balanced",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 186,
+   "symbol": "syncNodeFree",
+   "pattern": "public func syncNodeFree(node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_syncpool_concurrent_alloc_distinct",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 158,
+   "symbol": "syncNodeAlloc",
+   "pattern": "public func syncNodeAlloc(): UInt64 {"
+  },
+  {
+   "model": "thm_syncpool_alloc_vs_free_conserves_nodes",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 186,
+   "symbol": "syncNodeFree",
+   "pattern": "public func syncNodeFree(node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_syncpool_grow_carves_disjoint_nodes",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sync/src/sync_pool.cj",
+   "line": 134,
+   "symbol": "syncPoolGrowLocked",
+   "pattern": "func syncPoolGrowLocked(pool: UInt64): Bool {"
+  },
+  {
+   "model": "thm_fd_pin_after_close_fails",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 440,
+   "symbol": "schdfdPin",
+   "pattern": "func schdfdPin(entry: UInt64): Int32 {"
+  },
+  {
+   "model": "thm_fd_pin_racing_close_keeps_exact_count",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 440,
+   "symbol": "schdfdPin",
+   "pattern": "func schdfdPin(entry: UInt64): Int32 {"
+  },
+  {
+   "model": "thm_fd_pin_generation_change_drops_reference",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 440,
+   "symbol": "schdfdPin",
+   "pattern": "func schdfdPin(entry: UInt64): Int32 {"
+  },
+  {
+   "model": "thm_fd_last_user_wakes_closer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 371,
+   "symbol": "schdfdDropRef",
+   "pattern": "func schdfdDropRef(entry: UInt64): Unit {"
+  },
+  {
+   "model": "thm_fd_two_last_users_one_wake",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 371,
+   "symbol": "schdfdDropRef",
+   "pattern": "func schdfdDropRef(entry: UInt64): Unit {"
+  },
+  {
+   "model": "thm_fd_close_waits_for_users_without_deadlock",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 365,
+   "symbol": "schdfdDrained",
+   "pattern": "func schdfdDrained(entry: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_fd_double_close_wakes_once",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 343,
+   "symbol": "closeEntry",
+   "pattern": "func closeEntry(entry: UInt64): Unit {"
+  },
+  {
+   "model": "thm_fd_lock_unlock_balances_reference",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 498,
+   "symbol": "schdfdUnlockEntry",
+   "pattern": "func schdfdUnlockEntry(entry: UInt64, evType: Int32): Int32 {"
+  },
+  {
+   "model": "thm_fd_lock_racing_close_leaves_no_lock",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 463,
+   "symbol": "schdfdLockEntry",
+   "pattern": "func schdfdLockEntry(entry: UInt64, evType: Int32): Int32 {"
+  },
+  {
+   "model": "thm_fd_reader_does_not_block_writer",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 463,
+   "symbol": "schdfdLockEntry",
+   "pattern": "func schdfdLockEntry(entry: UInt64, evType: Int32): Int32 {"
+  },
+  {
+   "model": "thm_fd_same_direction_mutual_exclusion",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 498,
+   "symbol": "schdfdUnlockEntry",
+   "pattern": "func schdfdUnlockEntry(entry: UInt64, evType: Int32): Int32 {"
+  },
+  {
+   "model": "thm_fd_finite_timeout_never_becomes_infinite",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 518,
+   "symbol": "fdDeadline",
+   "pattern": "func fdDeadline(ns: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_fd_expired_deadline_has_no_time_left",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 525,
+   "symbol": "fdRemaining",
+   "pattern": "func fdRemaining(ddl: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_fd_remaining_never_exceeds_request",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/schdfd.cj",
+   "line": 518,
+   "symbol": "fdDeadline",
+   "pattern": "func fdDeadline(ns: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_uring_slot_reuse_changes_generation",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 171,
+   "symbol": "releaseOpSlot",
+   "pattern": "func releaseOpSlot(state: UInt64, slotIdx: UInt64): Unit {"
+  },
+  {
+   "model": "thm_uring_two_operations_two_slots",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 147,
+   "symbol": "allocOpSlot",
+   "pattern": "func allocOpSlot(state: UInt64, op: UInt64): (UInt64, UInt64) {"
+  },
+  {
+   "model": "thm_uring_slot_exhaustion_is_reported",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 147,
+   "symbol": "allocOpSlot",
+   "pattern": "func allocOpSlot(state: UInt64, op: UInt64): (UInt64, UInt64) {"
+  },
+  {
+   "model": "thm_uring_free_stack_returns_every_slot",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 171,
+   "symbol": "releaseOpSlot",
+   "pattern": "func releaseOpSlot(state: UInt64, slotIdx: UInt64): Unit {"
+  },
+  {
+   "model": "thm_uring_out_of_range_release_ignored",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 171,
+   "symbol": "releaseOpSlot",
+   "pattern": "func releaseOpSlot(state: UInt64, slotIdx: UInt64): Unit {"
+  },
+  {
+   "model": "thm_uring_generation_nonzero_and_fresh",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_ring.cj",
+   "line": 72,
+   "symbol": "ioUringNextGen",
+   "pattern": "public func ioUringNextGen(cur: UInt64): UInt64 {"
+  },
+  {
+   "model": "thm_uring_stream_drain_resets_tail",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 590,
+   "symbol": "popStream",
+   "pattern": "func popStream(st: UInt64, node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_uring_stream_rearm_iff_disarmed",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 590,
+   "symbol": "popStream",
+   "pattern": "func popStream(st: UInt64, node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_uring_stream_pop_keeps_rest",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_net/src/iouring_worker.cj",
+   "line": 590,
+   "symbol": "popStream",
+   "pattern": "func popStream(st: UInt64, node: UInt64): Unit {"
+  },
+  {
+   "model": "thm_deque_full_push_rejected_nothing_overwritten",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 309,
+   "symbol": "pushBottom",
+   "pattern": "public func pushBottom(dq: CPointer<WorkStealDeque>, item: UInt64): Bool {"
+  },
+  {
+   "model": "thm_deque_owner_lifo_across_wraparound",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 335,
+   "symbol": "popBottom",
+   "pattern": "public func popBottom(dq: CPointer<WorkStealDeque>): DequePopResult {"
+  },
+  {
+   "model": "thm_deque_three_thieves_no_duplicate",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 378,
+   "symbol": "stealTop",
+   "pattern": "public func stealTop(dq: CPointer<WorkStealDeque>): DequeStealResult {"
+  },
+  {
+   "model": "thm_deque_aba_pop_push_under_stalled_thief",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 335,
+   "symbol": "popBottom",
+   "pattern": "public func popBottom(dq: CPointer<WorkStealDeque>): DequePopResult {"
+  },
+  {
+   "model": "thm_deque_length_never_negative",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 286,
+   "symbol": "dequeApproxLen",
+   "pattern": "public func dequeApproxLen(dq: CPointer<WorkStealDeque>): UInt64 {"
+  },
+  {
+   "model": "thm_deque_resize_keeps_items_and_order",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 457,
+   "symbol": "dequeGrowWithDesc",
+   "pattern": "public func dequeGrowWithDesc("
+  },
+  {
+   "model": "thm_deque_resize_racing_thief",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 457,
+   "symbol": "dequeGrowWithDesc",
+   "pattern": "public func dequeGrowWithDesc("
+  },
+  {
+   "model": "thm_deque_resize_refuses_same_capacity",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_sched/work_deque.cj",
+   "line": 457,
+   "symbol": "dequeGrowWithDesc",
+   "pattern": "public func dequeGrowWithDesc("
+  },
+  {
+   "model": "thm_color_young_mark_flip_alternates",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 439,
+   "symbol": "ZColorState.flipYoungMarkStart",
+   "pattern": "public mut func flipYoungMarkStart(): Unit {"
+  },
+  {
+   "model": "thm_color_old_mark_flip_alternates",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_address.cj",
+   "line": 458,
+   "symbol": "ZColorState.flipOldMarkStart",
+   "pattern": "public mut func flipOldMarkStart(): Unit {"
+  },
+  {
+   "model": "thm_barrier_selfheal_never_overwrites_store",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 495,
+   "symbol": "zBarrierSelfHealLoadGood",
+   "pattern": "public func zBarrierSelfHealLoadGood("
+  },
+  {
+   "model": "thm_barrier_two_healers_one_winner",
+   "repo": "cjcj-runtime",
+   "file": "packages/rt_zgc/src/z_barrier.cj",
+   "line": 495,
+   "symbol": "zBarrierSelfHealLoadGood",
+   "pattern": "public func zBarrierSelfHealLoadGood("
+  }
+ ]
+}

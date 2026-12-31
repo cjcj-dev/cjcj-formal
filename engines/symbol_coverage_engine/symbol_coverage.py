@@ -489,11 +489,12 @@ def digest(path):
 
 def fingerprint(folder):
     h = hashlib.sha256()
+    suffixes = (".py", ".cfg", ".tla", ".ll", ".json", ".c", ".cj", ".h", ".inc", ".sh")
+    if (folder / "paired_smt.py").is_file():
+        # Paired suites can load theorem definitions, policies and source pins as data.
+        suffixes += (".txt", ".sha256")
     for p in sorted(folder.rglob("*")):
-        if (
-            p.suffix not in (".py", ".cfg", ".tla", ".ll", ".json", ".c", ".cj", ".h", ".inc", ".sh")
-            or not p.is_file()
-        ):
+        if p.suffix not in suffixes or not p.is_file():
             continue
         # TLC writes timestamped trace-explorer modules alongside specs
         # after negative controls. These ignored outputs vary on every run.

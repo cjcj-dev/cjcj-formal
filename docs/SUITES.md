@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **246 个验证套件**（共 **250 个执行步骤**：142 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 77 组 LLVM/SMT + 13 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **251 个验证套件**（共 **255 个执行步骤**：142 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 82 组 LLVM/SMT + 13 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -197,7 +197,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（77 组 / 29 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（82 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -278,6 +278,11 @@
 | `llvm_smt/deep_stdlib_core_io_regex_w36` | W36 | 标准库核心、I/O 与正则表达式（332 对） |
 | `llvm_smt/deep_tools_l0_sweep_w37` | W37 | 工具链剩余函数、HLE 与 TOML（265 对） |
 | `llvm_smt/deep_cjcj_chir_mono_types_w37` | W37 | CHIR 单态化、类型布局与分派（339 对） |
+| `llvm_smt/deep_runtime_l0_bmc_w37` | W37 | 运行时剩余 121 个有函数体的符号与 132 项有界性质（253 对） |
+| `llvm_smt/deep_cjcj_codegen_llvm_w37` | W37 | 代码生成、ABI、运行时布局与 LLVM 优化（425 对） |
+| `llvm_smt/deep_cjcj_plugin_inc_w37` | W37 | 插件、条件编译、增量编译与宏展开（307 对） |
+| `llvm_smt/deep_cjcj_sema_expr_flow_w37` | W37 | 表达式类型检查、初始化与控制流分析（335 对） |
+| `llvm_smt/deep_stdlib_fs_sync_random_w37` | W37 | 标准库文件系统、同步、队列、随机采样与数据库（439 对） |
 
 ### Wave 34–35 自动验证条件生成（13 组）
 
@@ -291,7 +296,7 @@
 | cangjie-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls`（W35）1,125 |
 | cjcj-tools | `vcgen/vcgen_tools` 2,495、`vcgen/vcgen_tools_ext` 637 |
 
-Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，Wave 37 新增 604 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
+Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，Wave 37 新增 2,363 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
 
 ---
 
@@ -299,7 +304,7 @@ Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，W
 
 | 引擎目录 | 定位 | 核心成果与运行方式 |
 |---|---|---|
-| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,111 文件 / 56,293 符号 / 166,593 决策点，L2+L3 **94.69%**，`cjcj-runtime` **91.69%**） |
+| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,111 文件 / 56,293 符号 / 166,593 决策点，L2+L3 **94.90%**，`cjcj-runtime` **94.19%**） |
 | `engines/cbmc_branch_mcdc` | Step A2 | 46 个 CBMC 桩真实 C 分支（**90.74%**）与 LLVM MC/DC（**79.11%**）覆盖率采集与门禁，含 30 个原生扩展驱动与单测 |
 | `engines/rt_branch_mutation` | Step B1 | `cjcj-runtime` 真实源码分支变异引擎与存活变异体分类台账（本地需预编译 `cjc` SDK 运行实时活动） |
 | `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
@@ -314,5 +319,5 @@ Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，W
 ## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 245 份 `anchors.json`，验证 68,113 条文件锚点与其标注符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 250 份 `anchors.json`，验证 69,872 条文件锚点与其标注符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，142/142 文件 100%）与 `cjcj` 核心包（17/17，714/714 文件 100%）覆盖率门禁。

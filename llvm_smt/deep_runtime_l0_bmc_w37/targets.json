@@ -1,0 +1,849 @@
+[
+{
+"file": "packages/rt_api/src/rt_base_os.cj",
+"line": 123,
+"name": "liveBytePtr",
+"qualified": "liveBytePtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_api/src/rt_carrier.cj",
+"line": 436,
+"name": "rtCarrierStackBounds",
+"qualified": "rtCarrierStackBounds",
+"level": "L0"
+},
+{
+"file": "packages/rt_api/src/rt_native_abi.cj",
+"line": 22,
+"name": "rtEndCatch",
+"qualified": "rtEndCatch",
+"level": "L1"
+},
+{
+"file": "packages/rt_api/src/rt_runtime_state.cj",
+"line": 177,
+"name": "ctrlBytePtr",
+"qualified": "ctrlBytePtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_api/src/rt_transition.cj",
+"line": 233,
+"name": "rtRestoreUiStack",
+"qualified": "rtRestoreUiStack",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 324,
+"name": "asmTriggerSafepointPoll",
+"qualified": "asmTriggerSafepointPoll",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 370,
+"name": "cjTrap",
+"qualified": "cjTrap",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 376,
+"name": "cjTrap",
+"qualified": "cjTrap",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 385,
+"name": "asmCpuPause",
+"qualified": "asmCpuPause",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 591,
+"name": "asmAtomicFenceAcquire",
+"qualified": "asmAtomicFenceAcquire",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 600,
+"name": "asmAtomicFenceRelease",
+"qualified": "asmAtomicFenceRelease",
+"level": "L0"
+},
+{
+"file": "packages/rt_asm/src/rt_asm.cj",
+"line": 609,
+"name": "asmAtomicFenceSeqCst",
+"qualified": "asmAtomicFenceSeqCst",
+"level": "L0"
+},
+{
+"file": "packages/rt_diag/src/diag.cj",
+"line": 133,
+"name": "diagBytePtr",
+"qualified": "diagBytePtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_eh/src/eh_api.cj",
+"line": 635,
+"name": "ehFrameAnchor",
+"qualified": "ehFrameAnchor",
+"level": "L0"
+},
+{
+"file": "packages/rt_eh/src/exception_state.cj",
+"line": 57,
+"name": "ehTableLock",
+"qualified": "ehTableLock",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/dynamic_loader.cj",
+"line": 142,
+"name": "dynLockPtr",
+"qualified": "dynLockPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/dynamic_loader.cj",
+"line": 994,
+"name": "dynMetadataHeader",
+"qualified": "dynMetadataHeader",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/dynamic_loader.cj",
+"line": 1005,
+"name": "dynMetadataHeader",
+"qualified": "dynMetadataHeader",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/elf_image.cj",
+"line": 77,
+"name": "ptrOf",
+"qualified": "ptrOf",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/elf_image.cj",
+"line": 189,
+"name": "elfUnmap",
+"qualified": "elfUnmap",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/image_registry.cj",
+"line": 202,
+"name": "registryLock",
+"qualified": "registryLock",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/image_registry.cj",
+"line": 246,
+"name": "arenaLock",
+"qualified": "arenaLock",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/package_init.cj",
+"line": 114,
+"name": "piU32Ptr",
+"qualified": "piU32Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/package_init.cj",
+"line": 123,
+"name": "piLockPtr",
+"qualified": "piLockPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/package_init.cj",
+"line": 639,
+"name": "piExitProcess",
+"qualified": "piExitProcess",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/pe_image.cj",
+"line": 143,
+"name": "pePtrOf",
+"qualified": "pePtrOf",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/reflect_meta.cj",
+"line": 316,
+"name": "loaderGetQualifiedName",
+"qualified": "loaderGetQualifiedName",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/type_info.cj",
+"line": 581,
+"name": "cjImageRecordCount",
+"qualified": "cjImageRecordCount",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/type_info_fast_map.cj",
+"line": 56,
+"name": "tfmWordPtr",
+"qualified": "tfmWordPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/type_info_manager.cj",
+"line": 134,
+"name": "timLockPtr",
+"qualified": "timLockPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/type_info_manager.cj",
+"line": 143,
+"name": "timU32Ptr",
+"qualified": "timU32Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_loader/src/type_info_manager.cj",
+"line": 152,
+"name": "timU64Ptr",
+"qualified": "timU64Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/atomics.cj",
+"line": 344,
+"name": "atomicFenceAcquire",
+"qualified": "atomicFenceAcquire",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/atomics.cj",
+"line": 353,
+"name": "atomicFenceRelease",
+"qualified": "atomicFenceRelease",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/atomics.cj",
+"line": 362,
+"name": "atomicFenceSeqCst",
+"qualified": "atomicFenceSeqCst",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/atomics.cj",
+"line": 371,
+"name": "cpuPause",
+"qualified": "cpuPause",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/intrusive_list.cj",
+"line": 45,
+"name": "intrusiveNodeFromAddr",
+"qualified": "intrusiveNodeFromAddr",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/raw_ptr.cj",
+"line": 104,
+"name": "toBytePtr",
+"qualified": "RawAddr.toBytePtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_mem/src/raw_ptr.cj",
+"line": 157,
+"name": "fromAddr",
+"qualified": "RawPtr.fromAddr",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/iouring_shard.cj",
+"line": 82,
+"name": "shardGroupNoopComplete",
+"qualified": "shardGroupNoopComplete",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/iouring_worker.cj",
+"line": 121,
+"name": "signalRingCloseForFd",
+"qualified": "signalRingCloseForFd",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/iouring_worker.cj",
+"line": 649,
+"name": "resetStreamHints",
+"qualified": "resetStreamHints",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/iouring_worker.cj",
+"line": 670,
+"name": "noteReadMiss",
+"qualified": "noteReadMiss",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/net_pal.cj",
+"line": 711,
+"name": "netPalWritev",
+"qualified": "netPalWritev",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/schdfd.cj",
+"line": 116,
+"name": "netU32Ptr",
+"qualified": "netU32Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/schdfd.cj",
+"line": 121,
+"name": "netU64Ptr",
+"qualified": "netU64Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/schdfd.cj",
+"line": 126,
+"name": "netMutexPtr",
+"qualified": "netMutexPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_net/src/sock_buffer.cj",
+"line": 365,
+"name": "rawAddressSlots",
+"qualified": "rawAddressSlots",
+"level": "L0"
+},
+{
+"file": "packages/rt_obj/object_header.cj",
+"line": 65,
+"name": "ptrFromAddr",
+"qualified": "ptrFromAddr",
+"level": "L1"
+},
+{
+"file": "packages/rt_obj/object_header.cj",
+"line": 1461,
+"name": "rtObjHasWrappedEnv",
+"qualified": "rtObjHasWrappedEnv",
+"level": "L0"
+},
+{
+"file": "packages/rt_obj/stackmap.cj",
+"line": 891,
+"name": "init",
+"qualified": "StackSlotStream.init",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/atomic_prim.cj",
+"line": 266,
+"name": "cpuPause",
+"qualified": "cpuPause",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/atomic_prim.cj",
+"line": 274,
+"name": "schedThreadYield",
+"qualified": "schedThreadYield",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/netpoll_live.cj",
+"line": 159,
+"name": "pollDecode",
+"qualified": "pollDecode",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/sched_live.cj",
+"line": 117,
+"name": "u64ToU32Ptr",
+"qualified": "u64ToU32Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/sched_live.cj",
+"line": 123,
+"name": "u64ToU64Ptr",
+"qualified": "u64ToU64Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/sched_live.cj",
+"line": 129,
+"name": "u64ToU8Ptr",
+"qualified": "u64ToU8Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/sched_live.cj",
+"line": 135,
+"name": "u64ToUnitPtr",
+"qualified": "u64ToUnitPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/sched_live.cj",
+"line": 6244,
+"name": "schedLiveGetCommandLineArgCount",
+"qualified": "schedLiveGetCommandLineArgCount",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/sched_live.cj",
+"line": 6429,
+"name": "schedLiveResetRuntimeStateForTest",
+"qualified": "schedLiveResetRuntimeStateForTest",
+"level": "L0"
+},
+{
+"file": "packages/rt_sched/signal_live.cj",
+"line": 240,
+"name": "signalWake",
+"qualified": "signalWake",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_lockdep.cj",
+"line": 353,
+"name": "lockdepEmitWarning",
+"qualified": "lockdepEmitWarning",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_pool.cj",
+"line": 72,
+"name": "syncAddrToU32Ptr",
+"qualified": "syncAddrToU32Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_pool.cj",
+"line": 81,
+"name": "syncAddrToU64Ptr",
+"qualified": "syncAddrToU64Ptr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_pool.cj",
+"line": 90,
+"name": "syncAddrToTsPtr",
+"qualified": "syncAddrToTsPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_pool.cj",
+"line": 99,
+"name": "poolLockPtr",
+"qualified": "poolLockPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_saferegion.cj",
+"line": 115,
+"name": "syncAddrToHookFnPtr",
+"qualified": "syncAddrToHookFnPtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_store.cj",
+"line": 91,
+"name": "storeLock",
+"qualified": "storeLock",
+"level": "L0"
+},
+{
+"file": "packages/rt_sync/src/sync_store.cj",
+"line": 99,
+"name": "storeUnlock",
+"qualified": "storeUnlock",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/dynamic_library.cj",
+"line": 23,
+"name": "osDlopen",
+"qualified": "osDlopen",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/dynamic_library.cj",
+"line": 30,
+"name": "osDlopen",
+"qualified": "osDlopen",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/dynamic_library.cj",
+"line": 37,
+"name": "osDlsym",
+"qualified": "osDlsym",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/dynamic_library.cj",
+"line": 44,
+"name": "osDlsym",
+"qualified": "osDlsym",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_darwin.cj",
+"line": 330,
+"name": "darwinBytePtr",
+"qualified": "darwinBytePtr",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_darwin.cj",
+"line": 745,
+"name": "sysSchedYield",
+"qualified": "sysSchedYield",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_windows.cj",
+"line": 338,
+"name": "winRawReadU32",
+"qualified": "winRawReadU32",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_windows.cj",
+"line": 349,
+"name": "winRawReadU64",
+"qualified": "winRawReadU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_windows.cj",
+"line": 360,
+"name": "winRawWriteU8",
+"qualified": "winRawWriteU8",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_windows.cj",
+"line": 371,
+"name": "winRawWriteU32",
+"qualified": "winRawWriteU32",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_windows.cj",
+"line": 382,
+"name": "winRawWriteU64",
+"qualified": "winRawWriteU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_sys/src/platform_windows.cj",
+"line": 742,
+"name": "sysSchedYield",
+"qualified": "sysSchedYield",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_atomics.cj",
+"line": 371,
+"name": "cjwAtExitRedzones",
+"qualified": "cjwAtExitRedzones",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+"line": 216,
+"name": "CJ_MCC_SetReferenceMethods",
+"qualified": "CJ_MCC_SetReferenceMethods",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+"line": 222,
+"name": "CJ_MCC_RegisterImplicitExceptionRaisers",
+"qualified": "CJ_MCC_RegisterImplicitExceptionRaisers",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+"line": 386,
+"name": "CJ_MCC_CheckThreadLocalDataOffset",
+"qualified": "CJ_MCC_CheckThreadLocalDataOffset",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+"line": 392,
+"name": "CJ_MCC_StackCheck",
+"qualified": "CJ_MCC_StackCheck",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+"line": 673,
+"name": "CJ_MRT_CjRuntimeInit",
+"qualified": "CJ_MRT_CjRuntimeInit",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+"line": 1039,
+"name": "cjw_dispose",
+"qualified": "cjw_dispose",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_gc.cj",
+"line": 1021,
+"name": "cjw_collect",
+"qualified": "cjw_collect",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_gc.cj",
+"line": 1042,
+"name": "cjw_tlab_return",
+"qualified": "cjw_tlab_return",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_roots.cj",
+"line": 284,
+"name": "CJ_MCC_CrossAccessBarrier",
+"qualified": "CJ_MCC_CrossAccessBarrier",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_roots.cj",
+"line": 311,
+"name": "cjw_trace_handles",
+"qualified": "cjw_trace_handles",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_runtime.cj",
+"line": 195,
+"name": "SetDebugLocation",
+"qualified": "SetDebugLocation",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_runtime.cj",
+"line": 267,
+"name": "CJ_MCC_ReleaseRawData",
+"qualified": "CJ_MCC_ReleaseRawData",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_runtime.cj",
+"line": 273,
+"name": "CJ_MCC_InvokeGC",
+"qualified": "CJ_MCC_InvokeGC",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_runtime.cj",
+"line": 279,
+"name": "CJ_MCC_InvokeGCImpl",
+"qualified": "CJ_MCC_InvokeGCImpl",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_threads.cj",
+"line": 343,
+"name": "cjw_park",
+"qualified": "cjw_park",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_threads.cj",
+"line": 456,
+"name": "CJ_MCC_HandleSafepoint",
+"qualified": "CJ_MCC_HandleSafepoint",
+"level": "L0"
+},
+{
+"file": "packages/rt_wasm/wasm_threads.cj",
+"line": 746,
+"name": "CJ_MCC_GetCurrentThreadSnapshot",
+"qualified": "CJ_MCC_GetCurrentThreadSnapshot",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_forwarding.cj",
+"line": 389,
+"name": "next",
+"qualified": "ZForwarding.next",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_forwarding.cj",
+"line": 613,
+"name": "destroy",
+"qualified": "ZForwardingTable.destroy",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 36,
+"name": "zxLoadU64",
+"qualified": "zxLoadU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 58,
+"name": "zxCasU64",
+"qualified": "zxCasU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 96,
+"name": "zxLoadU32",
+"qualified": "zxLoadU32",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 118,
+"name": "zxStoreU64",
+"qualified": "zxStoreU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 140,
+"name": "zxAddU64",
+"qualified": "zxAddU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 161,
+"name": "zxAddU32",
+"qualified": "zxAddU32",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page.cj",
+"line": 1171,
+"name": "zxPrefetch",
+"qualified": "zxPrefetch",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc/src/z_page_table.cj",
+"line": 60,
+"name": "destroy",
+"qualified": "ZPageTable.destroy",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_driver.cj",
+"line": 608,
+"name": "zPrefetchMark",
+"qualified": "zPrefetchMark",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_driver.cj",
+"line": 614,
+"name": "zPrefetchMark",
+"qualified": "zPrefetchMark",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_heap.cj",
+"line": 310,
+"name": "zStRel",
+"qualified": "zStRel",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+"line": 969,
+"name": "zSaveRegisters",
+"qualified": "zSaveRegisters",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+"line": 978,
+"name": "zSaveRegisters",
+"qualified": "zSaveRegisters",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+"line": 85,
+"name": "zxLog2Floor",
+"qualified": "zxLog2Floor",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+"line": 97,
+"name": "zxLog2Floor",
+"qualified": "zxLog2Floor",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+"line": 31,
+"name": "zxLoadU64",
+"qualified": "zxLoadU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+"line": 53,
+"name": "zxExchangeU64",
+"qualified": "zxExchangeU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+"line": 75,
+"name": "zxCasU64",
+"qualified": "zxCasU64",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+"line": 130,
+"name": "zxCtz",
+"qualified": "zxCtz",
+"level": "L0"
+},
+{
+"file": "packages/rt_zgc_cycle/src/z_remembered_set.cj",
+"line": 142,
+"name": "zxCtz",
+"qualified": "zxCtz",
+"level": "L0"
+}
+]

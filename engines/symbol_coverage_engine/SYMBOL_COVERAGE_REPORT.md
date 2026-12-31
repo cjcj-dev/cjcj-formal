@@ -2,18 +2,18 @@
 
 | 仓库 | 包 | 文件 | 符号 | L0 | L1 | L2 | L3 | L2 + L3 占比 | 源码决策点 | L0 决策点 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| cjcj-runtime | 14 | 142 | 4,840 | 399 | 3 | 4,438 | 0 | 91.69% | 13,434 | 2 |
+| cjcj-runtime | 14 | 142 | 4,840 | 280 | 1 | 4,559 | 0 | 94.19% | 13,434 | 0 |
 | cjcj | 24 | 802 | 25,186 | 868 | 2 | 24,301 | 15 | 96.55% | 94,381 | 0 |
 | cangjie-runtime | 49 | 568 | 14,084 | 1,083 | 61 | 12,755 | 185 | 91.88% | 24,186 | 0 |
 | cangjie-stdx | 48 | 358 | 8,843 | 444 | 37 | 8,030 | 332 | 94.56% | 19,520 | 9 |
 | cjcj-tools | 10 | 241 | 3,340 | 88 | 5 | 3,247 | 0 | 97.22% | 15,072 | 0 |
-| **合计** | 145 | 2,111 | 56,293 | 2,882 | 108 | 52,771 | 532 | 94.69% | 166,593 | 11 |
+| **合计** | 145 | 2,111 | 56,293 | 2,763 | 106 | 52,892 | 532 | 94.90% | 166,593 | 9 |
 
-仅统计有函数体的实现时，共 53,345 个，其中 L0 154 个、L1 28 个、L2 52,631 个、L3 532 个。
+仅统计有函数体的实现时，共 53,345 个，其中 L0 35 个、L1 26 个、L2 52,752 个、L3 532 个。
 
 ## 统计口径
 
-- 按声明位置去重，每个符号只计最高等级。共读取 245 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。196 个套件有可定位的正向验证与负对照记录。
+- 按声明位置去重，每个符号只计最高等级。共读取 250 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。201 个套件有可定位的正向验证与负对照记录。
 - **L0** 暂无可唯一归属的引用。仅文件命中、类型名、普通代码片段和无法区分的重载均不加分。
 - **L1** 有明确声明锚点或结构、ABI、MC 检查。未通过、超时或缺少对应负对照证据的模型最多计入此级。
 - **L2** 声明明确关联到形式模型，回放成功且有相应负对照被拒绝的记录。模型只覆盖选定性质。
@@ -27,56 +27,56 @@
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 1 | `cjTrap` | `packages/rt_asm/src/rt_asm.cj:370:8` |
-| 2 | 1 | `cjTrap` | `packages/rt_asm/src/rt_asm.cj:376:8` |
-| 3 | 0 | `ApplyCangjieMethodStub` | `packages/rt_api/src/rt_apply.cj:36:9` |
-| 4 | 0 | `ApplyCangjieMethodStubFloat32` | `packages/rt_api/src/rt_apply.cj:39:9` |
-| 5 | 0 | `ApplyCangjieMethodStubFloat64` | `packages/rt_api/src/rt_apply.cj:42:9` |
-| 6 | 0 | `CJ_MCC_ThrowException` | `packages/rt_api/src/rt_apply.cj:45:9` |
-| 7 | 0 | `liveBytePtr` | `packages/rt_api/src/rt_base_os.cj:123:1` |
-| 8 | 0 | `pthread_create` | `packages/rt_api/src/rt_carrier.cj:40:9` |
-| 9 | 0 | `pthread_join` | `packages/rt_api/src/rt_carrier.cj:43:9` |
-| 10 | 0 | `pthread_self` | `packages/rt_api/src/rt_carrier.cj:46:9` |
-| 11 | 0 | `ExecuteCangjieStub` | `packages/rt_api/src/rt_carrier.cj:49:9` |
-| 12 | 0 | `pthread_key_delete` | `packages/rt_api/src/rt_carrier.cj:60:9` |
-| 13 | 0 | `pthread_key_create` | `packages/rt_api/src/rt_carrier.cj:63:9` |
-| 14 | 0 | `pthread_setspecific` | `packages/rt_api/src/rt_carrier.cj:66:9` |
-| 15 | 0 | `pthread_getspecific` | `packages/rt_api/src/rt_carrier.cj:69:9` |
-| 16 | 0 | `cj_tls_set_carrier` | `packages/rt_api/src/rt_carrier.cj:133:9` |
-| 17 | 0 | `pthread_getattr_np` | `packages/rt_api/src/rt_carrier.cj:364:5` |
-| 18 | 0 | `pthread_attr_getstack` | `packages/rt_api/src/rt_carrier.cj:366:5` |
-| 19 | 0 | `pthread_attr_destroy` | `packages/rt_api/src/rt_carrier.cj:368:5` |
-| 20 | 0 | `pthread_get_stackaddr_np` | `packages/rt_api/src/rt_carrier.cj:392:5` |
-| 21 | 0 | `pthread_get_stacksize_np` | `packages/rt_api/src/rt_carrier.cj:394:5` |
-| 22 | 0 | `GetCurrentThreadStackLimits` | `packages/rt_api/src/rt_carrier.cj:416:5` |
-| 23 | 0 | `rtCarrierStackBounds` | `packages/rt_api/src/rt_carrier.cj:436:1` |
-| 24 | 0 | `exit` | `packages/rt_api/src/rt_entrypoints.cj:911:9` |
-| 25 | 0 | `getenv` | `packages/rt_api/src/rt_entrypoints.cj:1003:9` |
-| 26 | 0 | `cj_api_hook_call` | `packages/rt_api/src/rt_live_api.cj:56:9` |
-| 27 | 0 | `ctrlBytePtr` | `packages/rt_api/src/rt_runtime_state.cj:177:1` |
-| 28 | 0 | `calloc` | `packages/rt_api/src/rt_trace.cj:56:9` |
-| 29 | 0 | `free` | `packages/rt_api/src/rt_trace.cj:58:9` |
-| 30 | 0 | `rtRestoreUiStack` | `packages/rt_api/src/rt_transition.cj:233:1` |
-| 31 | 0 | `cj_sys_syscall6` | `packages/rt_asm/src/rt_asm.cj:134:9` |
-| 32 | 0 | `cj_ctx_init` | `packages/rt_asm/src/rt_asm.cj:145:9` |
-| 33 | 0 | `cj_ctx_swap` | `packages/rt_asm/src/rt_asm.cj:153:9` |
-| 34 | 0 | `cj_stack_pivot_call` | `packages/rt_asm/src/rt_asm.cj:158:9` |
-| 35 | 0 | `cj_sync_set_hooks` | `packages/rt_asm/src/rt_asm.cj:166:9` |
-| 36 | 0 | `cj_sync_hook_call` | `packages/rt_asm/src/rt_asm.cj:169:9` |
-| 37 | 0 | `cj_set_safepoint_handler` | `packages/rt_asm/src/rt_asm.cj:177:9` |
-| 38 | 0 | `cj_safepoint_poll_trampoline` | `packages/rt_asm/src/rt_asm.cj:181:9` |
-| 39 | 0 | `cj_read_sp` | `packages/rt_asm/src/rt_asm.cj:184:9` |
-| 40 | 0 | `cj_read_fp` | `packages/rt_asm/src/rt_asm.cj:188:9` |
-| 41 | 0 | `cj_tls_base` | `packages/rt_asm/src/rt_asm.cj:191:9` |
-| 42 | 0 | `cj_get_managed_tls` | `packages/rt_asm/src/rt_asm.cj:194:9` |
-| 43 | 0 | `cj_cpu_pause` | `packages/rt_asm/src/rt_asm.cj:197:9` |
-| 44 | 0 | `cj_cpu_ticks` | `packages/rt_asm/src/rt_asm.cj:200:9` |
-| 45 | 0 | `cj_rt_root_slot` | `packages/rt_asm/src/rt_asm.cj:203:9` |
-| 46 | 0 | `cj_atomic_load_u32` | `packages/rt_asm/src/rt_asm.cj:207:9` |
-| 47 | 0 | `cj_atomic_store_u32` | `packages/rt_asm/src/rt_asm.cj:209:9` |
-| 48 | 0 | `cj_atomic_cas_u32` | `packages/rt_asm/src/rt_asm.cj:211:9` |
-| 49 | 0 | `cj_atomic_xchg_u32` | `packages/rt_asm/src/rt_asm.cj:213:9` |
-| 50 | 0 | `cj_atomic_fetch_add_u32` | `packages/rt_asm/src/rt_asm.cj:215:9` |
+| 1 | 0 | `ApplyCangjieMethodStub` | `packages/rt_api/src/rt_apply.cj:36:9` |
+| 2 | 0 | `ApplyCangjieMethodStubFloat32` | `packages/rt_api/src/rt_apply.cj:39:9` |
+| 3 | 0 | `ApplyCangjieMethodStubFloat64` | `packages/rt_api/src/rt_apply.cj:42:9` |
+| 4 | 0 | `CJ_MCC_ThrowException` | `packages/rt_api/src/rt_apply.cj:45:9` |
+| 5 | 0 | `pthread_create` | `packages/rt_api/src/rt_carrier.cj:40:9` |
+| 6 | 0 | `pthread_join` | `packages/rt_api/src/rt_carrier.cj:43:9` |
+| 7 | 0 | `pthread_self` | `packages/rt_api/src/rt_carrier.cj:46:9` |
+| 8 | 0 | `ExecuteCangjieStub` | `packages/rt_api/src/rt_carrier.cj:49:9` |
+| 9 | 0 | `pthread_key_delete` | `packages/rt_api/src/rt_carrier.cj:60:9` |
+| 10 | 0 | `pthread_key_create` | `packages/rt_api/src/rt_carrier.cj:63:9` |
+| 11 | 0 | `pthread_setspecific` | `packages/rt_api/src/rt_carrier.cj:66:9` |
+| 12 | 0 | `pthread_getspecific` | `packages/rt_api/src/rt_carrier.cj:69:9` |
+| 13 | 0 | `cj_tls_set_carrier` | `packages/rt_api/src/rt_carrier.cj:133:9` |
+| 14 | 0 | `pthread_getattr_np` | `packages/rt_api/src/rt_carrier.cj:364:5` |
+| 15 | 0 | `pthread_attr_getstack` | `packages/rt_api/src/rt_carrier.cj:366:5` |
+| 16 | 0 | `pthread_attr_destroy` | `packages/rt_api/src/rt_carrier.cj:368:5` |
+| 17 | 0 | `pthread_get_stackaddr_np` | `packages/rt_api/src/rt_carrier.cj:392:5` |
+| 18 | 0 | `pthread_get_stacksize_np` | `packages/rt_api/src/rt_carrier.cj:394:5` |
+| 19 | 0 | `GetCurrentThreadStackLimits` | `packages/rt_api/src/rt_carrier.cj:416:5` |
+| 20 | 0 | `exit` | `packages/rt_api/src/rt_entrypoints.cj:911:9` |
+| 21 | 0 | `getenv` | `packages/rt_api/src/rt_entrypoints.cj:1003:9` |
+| 22 | 0 | `cj_api_hook_call` | `packages/rt_api/src/rt_live_api.cj:56:9` |
+| 23 | 0 | `calloc` | `packages/rt_api/src/rt_trace.cj:56:9` |
+| 24 | 0 | `free` | `packages/rt_api/src/rt_trace.cj:58:9` |
+| 25 | 0 | `cj_sys_syscall6` | `packages/rt_asm/src/rt_asm.cj:134:9` |
+| 26 | 0 | `cj_ctx_init` | `packages/rt_asm/src/rt_asm.cj:145:9` |
+| 27 | 0 | `cj_ctx_swap` | `packages/rt_asm/src/rt_asm.cj:153:9` |
+| 28 | 0 | `cj_stack_pivot_call` | `packages/rt_asm/src/rt_asm.cj:158:9` |
+| 29 | 0 | `cj_sync_set_hooks` | `packages/rt_asm/src/rt_asm.cj:166:9` |
+| 30 | 0 | `cj_sync_hook_call` | `packages/rt_asm/src/rt_asm.cj:169:9` |
+| 31 | 0 | `cj_set_safepoint_handler` | `packages/rt_asm/src/rt_asm.cj:177:9` |
+| 32 | 0 | `cj_safepoint_poll_trampoline` | `packages/rt_asm/src/rt_asm.cj:181:9` |
+| 33 | 0 | `cj_read_sp` | `packages/rt_asm/src/rt_asm.cj:184:9` |
+| 34 | 0 | `cj_read_fp` | `packages/rt_asm/src/rt_asm.cj:188:9` |
+| 35 | 0 | `cj_tls_base` | `packages/rt_asm/src/rt_asm.cj:191:9` |
+| 36 | 0 | `cj_get_managed_tls` | `packages/rt_asm/src/rt_asm.cj:194:9` |
+| 37 | 0 | `cj_cpu_pause` | `packages/rt_asm/src/rt_asm.cj:197:9` |
+| 38 | 0 | `cj_cpu_ticks` | `packages/rt_asm/src/rt_asm.cj:200:9` |
+| 39 | 0 | `cj_rt_root_slot` | `packages/rt_asm/src/rt_asm.cj:203:9` |
+| 40 | 0 | `cj_atomic_load_u32` | `packages/rt_asm/src/rt_asm.cj:207:9` |
+| 41 | 0 | `cj_atomic_store_u32` | `packages/rt_asm/src/rt_asm.cj:209:9` |
+| 42 | 0 | `cj_atomic_cas_u32` | `packages/rt_asm/src/rt_asm.cj:211:9` |
+| 43 | 0 | `cj_atomic_xchg_u32` | `packages/rt_asm/src/rt_asm.cj:213:9` |
+| 44 | 0 | `cj_atomic_fetch_add_u32` | `packages/rt_asm/src/rt_asm.cj:215:9` |
+| 45 | 0 | `cj_atomic_fetch_or_u32` | `packages/rt_asm/src/rt_asm.cj:217:9` |
+| 46 | 0 | `cj_atomic_fetch_and_u32` | `packages/rt_asm/src/rt_asm.cj:219:9` |
+| 47 | 0 | `cj_atomic_load_u64` | `packages/rt_asm/src/rt_asm.cj:222:9` |
+| 48 | 0 | `cj_atomic_store_u64` | `packages/rt_asm/src/rt_asm.cj:224:9` |
+| 49 | 0 | `cj_atomic_cas_u64` | `packages/rt_asm/src/rt_asm.cj:226:9` |
+| 50 | 0 | `cj_atomic_xchg_u64` | `packages/rt_asm/src/rt_asm.cj:228:9` |
 
 ## cjcj · L0 决策点最多的 50 个符号
 
