@@ -34,11 +34,14 @@ class Body(str):
         return int(m[1].replace('_',''),0)
 
     def cmp(self,expr,x,y):
-        lhs,rhs=re.split(r' (?:==|!=|>=|<=|>|<) ',expr)
-        pat=(r'(\d+)' if rhs.isdecimal() else re.escape(rhs))
-        match=re.search(re.escape(lhs)+r' ('+ (re.escape(expr.split(' ')[-2]) if rhs.isdecimal() else '==|!=|>=|<=|>|<') +') '+pat+r'(?!\w)',self)
-        if match and rhs.isdecimal(): y=int(match[2])
+        lhs,op,rhs=re.split(r' (==|!=|>=|<=|>|<) ',expr)
+        if rhs.isdecimal():
+            pattern = re.escape(lhs)+' ('+re.escape(op)+r') (\d+)'
+        else:
+            pattern = re.escape(lhs)+r' (==|!=|>=|<=|>|<) '+re.escape(rhs)
+        match=re.search(pattern+r'(?!\w)',self)
         if not match: raise ValueError(expr)
+        if rhs.isdecimal(): y=int(match[2])
         return {'==':operator.eq,'!=':operator.ne,'>=':operator.ge,'<=':operator.le,
                 '>':operator.gt,'<':operator.lt}[match[1]](x,y)
 
@@ -85,6 +88,9 @@ class Machine:
         changes[key]=pc+1 if go is None else go
         edge=And(self.v[key]==pc,guard)
         self.edges.append((t,label,edge,{a:self.v[a].sort().cast(x) for a,x in changes.items()}))
+
+    def prove(self,src,**claims):
+        self.check(claims[src.case.name])
 
     def check(self,*props):
         self.safety.extend(props)

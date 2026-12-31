@@ -1,0 +1,2269 @@
+[
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "c_8f3aa1f2ac_32_CJ_TAR_SetModificationTime",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/compress/tar/native/tar_native_win.c",
+   "line": 32,
+   "symbol": "CJ_TAR_SetModificationTime",
+   "pattern": "extern int CJ_TAR_SetModificationTime(const char *path, int64_t timestamp) {"
+  },
+  "contract": {
+   "kind": "native",
+   "safe": [],
+   "released": [],
+   "terms": [
+    [
+     "var",
+     "no_return"
+    ],
+    [
+     "num",
+     1
+    ],
+    [
+     "num",
+     0
+    ],
+    [
+     "sub",
+     2,
+     1
+    ],
+    [
+     "var",
+     "heap0"
+    ],
+    [
+     "var",
+     "path"
+    ],
+    [
+     "uf",
+     "result ToWString",
+     5,
+     4
+    ],
+    [
+     "eq",
+     6,
+     2
+    ],
+    [
+     "ite",
+     7,
+     3,
+     0
+    ],
+    [
+     "ite",
+     7,
+     2,
+     1
+    ],
+    [
+     "ite",
+     9,
+     3,
+     8
+    ],
+    [
+     "var",
+     "INVALID_HANDLE_VALUE"
+    ],
+    [
+     "uf",
+     "call ToWString",
+     5,
+     4
+    ],
+    [
+     "var",
+     "FILE_FLAG_BACKUP_SEMANTICS"
+    ],
+    [
+     "var",
+     "FILE_ATTRIBUTE_NORMAL"
+    ],
+    [
+     "bor",
+     14,
+     13
+    ],
+    [
+     "var",
+     "OPEN_EXISTING"
+    ],
+    [
+     "var",
+     "FILE_WRITE_ATTRIBUTES"
+    ],
+    [
+     "uf",
+     "result CreateFileW",
+     6,
+     17,
+     2,
+     2,
+     16,
+     15,
+     2,
+     12
+    ],
+    [
+     "eq",
+     18,
+     11
+    ],
+    [
+     "ite",
+     19,
+     10,
+     8
+    ],
+    [
+     "not",
+     9
+    ],
+    [
+     "and",
+     9,
+     21
+    ],
+    [
+     "ite",
+     19,
+     22,
+     9
+    ],
+    [
+     "ite",
+     23,
+     3,
+     20
+    ],
+    [
+     "uf",
+     "call CreateFileW",
+     6,
+     17,
+     2,
+     2,
+     16,
+     15,
+     2,
+     12
+    ],
+    [
+     "ite",
+     9,
+     25,
+     12
+    ],
+    [
+     "uf",
+     "call free",
+     6,
+     26
+    ],
+    [
+     "ite",
+     9,
+     27,
+     26
+    ],
+    [
+     "var",
+     "timestamp"
+    ],
+    [
+     "uf",
+     "call ToFileTime",
+     29,
+     28
+    ],
+    [
+     "ite",
+     23,
+     30,
+     28
+    ],
+    [
+     "var",
+     "&ft"
+    ],
+    [
+     "uf",
+     "result SetFileTime",
+     18,
+     2,
+     2,
+     32,
+     31
+    ],
+    [
+     "num",
+     32
+    ],
+    [
+     "trunc",
+     34,
+     1,
+     33
+    ],
+    [
+     "ne",
+     35,
+     2
+    ],
+    [
+     "not",
+     36
+    ],
+    [
+     "ite",
+     37,
+     24,
+     20
+    ],
+    [
+     "not",
+     23
+    ],
+    [
+     "and",
+     23,
+     39
+    ],
+    [
+     "ite",
+     37,
+     40,
+     23
+    ],
+    [
+     "ite",
+     41,
+     2,
+     38
+    ],
+    [
+     "uf",
+     "call SetFileTime",
+     18,
+     2,
+     2,
+     32,
+     31
+    ],
+    [
+     "ite",
+     23,
+     43,
+     31
+    ],
+    [
+     "uf",
+     "call CloseHandle",
+     18,
+     44
+    ],
+    [
+     "ite",
+     23,
+     45,
+     44
+    ]
+   ],
+   "post": [
+    42,
+    46
+   ],
+   "mutant": [
+    "disable guard",
+    0
+   ],
+   "qualified": "CJ_TAR_SetModificationTime"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "c_8f3aa1f2ac_52_CJ_TAR_SetAccessTime",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/compress/tar/native/tar_native_win.c",
+   "line": 52,
+   "symbol": "CJ_TAR_SetAccessTime",
+   "pattern": "extern int CJ_TAR_SetAccessTime(const char *path, int64_t timestamp) {"
+  },
+  "contract": {
+   "kind": "native",
+   "safe": [],
+   "released": [],
+   "terms": [
+    [
+     "var",
+     "no_return"
+    ],
+    [
+     "num",
+     1
+    ],
+    [
+     "num",
+     0
+    ],
+    [
+     "sub",
+     2,
+     1
+    ],
+    [
+     "var",
+     "heap0"
+    ],
+    [
+     "var",
+     "path"
+    ],
+    [
+     "uf",
+     "result ToWString",
+     5,
+     4
+    ],
+    [
+     "eq",
+     6,
+     2
+    ],
+    [
+     "ite",
+     7,
+     3,
+     0
+    ],
+    [
+     "ite",
+     7,
+     2,
+     1
+    ],
+    [
+     "ite",
+     9,
+     3,
+     8
+    ],
+    [
+     "var",
+     "INVALID_HANDLE_VALUE"
+    ],
+    [
+     "uf",
+     "call ToWString",
+     5,
+     4
+    ],
+    [
+     "var",
+     "FILE_FLAG_BACKUP_SEMANTICS"
+    ],
+    [
+     "var",
+     "FILE_ATTRIBUTE_NORMAL"
+    ],
+    [
+     "bor",
+     14,
+     13
+    ],
+    [
+     "var",
+     "OPEN_EXISTING"
+    ],
+    [
+     "var",
+     "FILE_WRITE_ATTRIBUTES"
+    ],
+    [
+     "uf",
+     "result CreateFileW",
+     6,
+     17,
+     2,
+     2,
+     16,
+     15,
+     2,
+     12
+    ],
+    [
+     "eq",
+     18,
+     11
+    ],
+    [
+     "ite",
+     19,
+     10,
+     8
+    ],
+    [
+     "not",
+     9
+    ],
+    [
+     "and",
+     9,
+     21
+    ],
+    [
+     "ite",
+     19,
+     22,
+     9
+    ],
+    [
+     "ite",
+     23,
+     3,
+     20
+    ],
+    [
+     "uf",
+     "call CreateFileW",
+     6,
+     17,
+     2,
+     2,
+     16,
+     15,
+     2,
+     12
+    ],
+    [
+     "ite",
+     9,
+     25,
+     12
+    ],
+    [
+     "uf",
+     "call free",
+     6,
+     26
+    ],
+    [
+     "ite",
+     9,
+     27,
+     26
+    ],
+    [
+     "var",
+     "timestamp"
+    ],
+    [
+     "uf",
+     "call ToFileTime",
+     29,
+     28
+    ],
+    [
+     "ite",
+     23,
+     30,
+     28
+    ],
+    [
+     "var",
+     "&ft"
+    ],
+    [
+     "uf",
+     "result SetFileTime",
+     18,
+     2,
+     32,
+     2,
+     31
+    ],
+    [
+     "num",
+     32
+    ],
+    [
+     "trunc",
+     34,
+     1,
+     33
+    ],
+    [
+     "ne",
+     35,
+     2
+    ],
+    [
+     "not",
+     36
+    ],
+    [
+     "ite",
+     37,
+     24,
+     20
+    ],
+    [
+     "not",
+     23
+    ],
+    [
+     "and",
+     23,
+     39
+    ],
+    [
+     "ite",
+     37,
+     40,
+     23
+    ],
+    [
+     "ite",
+     41,
+     2,
+     38
+    ],
+    [
+     "uf",
+     "call SetFileTime",
+     18,
+     2,
+     32,
+     2,
+     31
+    ],
+    [
+     "ite",
+     23,
+     43,
+     31
+    ],
+    [
+     "uf",
+     "call CloseHandle",
+     18,
+     44
+    ],
+    [
+     "ite",
+     23,
+     45,
+     44
+    ]
+   ],
+   "post": [
+    42,
+    46
+   ],
+   "mutant": [
+    "disable guard",
+    0
+   ],
+   "qualified": "CJ_TAR_SetAccessTime"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_c9aa95282d_12_Pem_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/common/pem.cj",
+   "line": 12,
+   "symbol": "Pem.init",
+   "pattern": "public Pem(private let items: Array<PemEntry>) {}"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "items",
+     true,
+     "Array<PemEntry>"
+    ]
+   ],
+   "drop": "items",
+   "qualified": "Pem.init"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "c_a6eb3416d4_891_DYN_EVP_EncryptInit_ex",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/crypto/native/crypto_wasm.c",
+   "line": 891,
+   "symbol": "DYN_EVP_EncryptInit_ex",
+   "pattern": "int DYN_EVP_EncryptInit_ex(void* ctx, const void* cipher, void* impl, const unsi"
+  },
+  "contract": {
+   "kind": "native",
+   "safe": [],
+   "released": [],
+   "terms": [
+    [
+     "var",
+     "heap0"
+    ],
+    [
+     "var",
+     "dynMsg"
+    ],
+    [
+     "uf",
+     "call MarkFound",
+     1,
+     0
+    ],
+    [
+     "num",
+     1
+    ],
+    [
+     "var",
+     "iv"
+    ],
+    [
+     "var",
+     "key"
+    ],
+    [
+     "var",
+     "cipher"
+    ],
+    [
+     "var",
+     "ctx"
+    ],
+    [
+     "uf",
+     "result InitCipher",
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    [
+     "uf",
+     "call InitCipher",
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
+   ],
+   "post": [
+    8,
+    9
+   ],
+   "mutant": [
+    "drop effect",
+    1
+   ],
+   "qualified": "DYN_EVP_EncryptInit_ex"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_c5be51c11a_29_SHA256_blockSize",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/digest/sha256.cj",
+   "line": 29,
+   "symbol": "blockSize",
+   "pattern": "public prop blockSize: Int64 {"
+  },
+  "contract": {
+   "kind": "projection",
+   "mapping": [
+    [
+     "result",
+     "SHA256_BLOCK_SIZE"
+    ]
+   ],
+   "line": 31
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_b5f6a89ed7_29_SHA512_blockSize",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/digest/sha512.cj",
+   "line": 29,
+   "symbol": "blockSize",
+   "pattern": "public prop blockSize: Int64 {"
+  },
+  "contract": {
+   "kind": "projection",
+   "mapping": [
+    [
+     "result",
+     "SHA512_BLOCK_SIZE"
+    ]
+   ],
+   "line": 31
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_160_X509Certificate_dnsNames",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 160,
+   "symbol": "dnsNames",
+   "pattern": "public prop dnsNames: Array<String> {"
+  },
+  "contract": {
+   "kind": "projection",
+   "mapping": [
+    [
+     "result",
+     "blob.dnsNames"
+    ]
+   ],
+   "line": 162
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_172_X509Certificate_IPAddresses",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 172,
+   "symbol": "IPAddresses",
+   "pattern": "public prop IPAddresses: Array<IP> {"
+  },
+  "contract": {
+   "kind": "projection",
+   "mapping": [
+    [
+     "result",
+     "blob.IPAddresses"
+    ]
+   ],
+   "line": 174
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_178_X509Certificate_keyUsage",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 178,
+   "symbol": "keyUsage",
+   "pattern": "public prop keyUsage: KeyUsage {"
+  },
+  "contract": {
+   "kind": "projection",
+   "mapping": [
+    [
+     "result",
+     "blob.keyUsage"
+    ]
+   ],
+   "line": 180
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_184_X509Certificate_extKeyUsage",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 184,
+   "symbol": "extKeyUsage",
+   "pattern": "public prop extKeyUsage: ExtKeyUsage {"
+  },
+  "contract": {
+   "kind": "projection",
+   "mapping": [
+    [
+     "result",
+     "blob.extKeyUsage"
+    ]
+   ],
+   "line": 186
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_230_X509Certificate_verify",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 230,
+   "symbol": "verify",
+   "pattern": "public func verify(verifyOption: VerifyOption): Bool {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 232,
+   "reject": [
+    [
+     [
+      "&&",
+      [
+       ">=",
+       "verifyOption.time",
+       "notBefore"
+      ],
+      [
+       "<=",
+       "verifyOption.time",
+       "notAfter"
+      ]
+     ],
+     "return false"
+    ],
+    [
+     [
+      "==",
+      "verifyOption.dnsName",
+      "\"\""
+     ],
+     "if(!matchDnsName(verifyOption.dnsName))"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_318_X509Certificate_matchDnsName",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 318,
+   "symbol": "matchDnsName",
+   "pattern": "private func matchDnsName(dnsName: String): Bool {"
+  },
+  "contract": {
+   "kind": "match",
+   "line": 319,
+   "reject": [
+    [
+     [
+      "!",
+      [
+       "tag",
+       "normalizeDnsName(dnsName)"
+      ]
+     ],
+     "n"
+    ],
+    [
+     [
+      "tag",
+      "normalizeDnsName(dnsName)"
+     ],
+     "return false"
+    ]
+   ],
+   "default": "unmatched"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_342_X509Certificate_matchWildcard",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 342,
+   "symbol": "matchWildcard",
+   "pattern": "internal static func matchWildcard(pattern: String, dnsName: String): Bool {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 348,
+   "reject": [
+    [
+     [
+      "==",
+      "patternLabels.size",
+      "dnsLabels.size"
+     ],
+     "return false"
+    ],
+    [
+     [
+      ">=",
+      "patternLabels.size",
+      "3"
+     ],
+     "return false"
+    ],
+    [
+     [
+      "==",
+      "patternLabels[0]",
+      "\"*\""
+     ],
+     "return false"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_6caf725b7d_607_verifyCertChain",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/certificate.cj",
+   "line": 607,
+   "symbol": "verifyCertChain",
+   "pattern": "func verifyCertChain(cert: DerBlob, roots: Array<DerBlob>, intermediates: Array<"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 612,
+   "reject": [
+    [
+     [
+      "!",
+      [
+       "bool",
+       "certs.isNull()"
+      ]
+     ],
+     "throw X509Exception(\"X509Cert verify failed: Failed to allocate memory.\")"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_de0fdda9a7_569_ExtKeyUsage_fromNative",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/der_cert.cj",
+   "line": 569,
+   "symbol": "fromNative",
+   "pattern": "static func fromNative(keys: Array<UInt16>): ExtKeyUsage {"
+  },
+  "contract": {
+   "kind": "arguments",
+   "mapping": [
+    [
+     "ExtKeyUsage#0",
+     "keys"
+    ]
+   ],
+   "line": 570
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_53ab72534c_19_DerParser_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/der_parser.cj",
+   "line": 19,
+   "symbol": "DerParser.init",
+   "pattern": "DerParser(private let body: Array<Byte>) {"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "body",
+     true,
+     "Array<Byte>"
+    ]
+   ],
+   "drop": "body",
+   "qualified": "DerParser.init"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_5234347874_17_X500Principal_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/der_principal.cj",
+   "line": 17,
+   "symbol": "X500Principal.init",
+   "pattern": "X500Principal(seq: DerField) {"
+  },
+  "contract": {
+   "kind": "stores",
+   "mapping": [
+    [
+     "content",
+     "seq"
+    ]
+   ],
+   "line": 17
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_b4d11c23cc_12_DerType_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/der_type.cj",
+   "line": 12,
+   "symbol": "DerType.init",
+   "pattern": "DerType("
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "derClass",
+     true,
+     "DerClass"
+    ],
+    [
+     "typeIdentifier",
+     true,
+     "UInt64"
+    ],
+    [
+     "primitive",
+     true,
+     "Bool = true"
+    ]
+   ],
+   "drop": "derClass",
+   "qualified": "DerType.init"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_7ecb2121f5_35_CertPublicKey_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/key_info.cj",
+   "line": 35,
+   "symbol": "CertPublicKey.init",
+   "pattern": "CertPublicKey(private let blob: X509Blob) {}"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "blob",
+     true,
+     "X509Blob"
+    ]
+   ],
+   "drop": "blob",
+   "qualified": "CertPublicKey.init"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_7ecb2121f5_71_CertRequestPublicKey_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/key_info.cj",
+   "line": 71,
+   "symbol": "CertRequestPublicKey.init",
+   "pattern": "CertRequestPublicKey(private let blob: X509CsrBlob) {}"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "blob",
+     true,
+     "X509CsrBlob"
+    ]
+   ],
+   "drop": "blob",
+   "qualified": "CertRequestPublicKey.init"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_247fcd6722_15_GeneralDHParameters_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/crypto/x509/keys.cj",
+   "line": 15,
+   "symbol": "GeneralDHParameters.init",
+   "pattern": "GeneralDHParameters(private let blob: DerBlob) {"
+  },
+  "contract": {
+   "kind": "flow",
+   "line": 16,
+   "events": [
+    [
+     "call",
+     "describe",
+     [],
+     []
+    ]
+   ]
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "c_8f89798a11_336_TryDlopenOne",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+   "line": 336,
+   "symbol": "TryDlopenOne",
+   "pattern": "static void* TryDlopenOne(const char* path)"
+  },
+  "contract": {
+   "kind": "native",
+   "safe": [],
+   "released": [],
+   "terms": [
+    [
+     "var",
+     "no_return"
+    ],
+    [
+     "num",
+     0
+    ],
+    [
+     "var",
+     "&dlopen"
+    ],
+    [
+     "eq",
+     2,
+     1
+    ],
+    [
+     "ite",
+     3,
+     1,
+     0
+    ],
+    [
+     "var",
+     "heap0"
+    ],
+    [
+     "var",
+     "RTLD_LOCAL"
+    ],
+    [
+     "var",
+     "RTLD_LAZY"
+    ],
+    [
+     "bor",
+     7,
+     6
+    ],
+    [
+     "var",
+     "path"
+    ],
+    [
+     "uf",
+     "result dlopen",
+     9,
+     8,
+     5
+    ],
+    [
+     "num",
+     1
+    ],
+    [
+     "ite",
+     3,
+     1,
+     11
+    ],
+    [
+     "ite",
+     12,
+     10,
+     4
+    ],
+    [
+     "uf",
+     "call dlopen",
+     9,
+     8,
+     5
+    ],
+    [
+     "ite",
+     12,
+     14,
+     5
+    ]
+   ],
+   "post": [
+    13,
+    15
+   ],
+   "mutant": [
+    "disable guard",
+    0
+   ],
+   "qualified": "TryDlopenOne"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "c_8f89798a11_344_TryDlopen",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+   "line": 344,
+   "symbol": "TryDlopen",
+   "pattern": "static void* TryDlopen(const char* const* candidates, size_t count)"
+  },
+  "contract": {
+   "kind": "native",
+   "safe": [],
+   "released": [],
+   "terms": [
+    [
+     "var",
+     "no_return"
+    ],
+    [
+     "var",
+     "heap0"
+    ],
+    [
+     "uf",
+     "loop1 head",
+     1
+    ],
+    [
+     "num",
+     0
+    ],
+    [
+     "uf",
+     "loop1 i",
+     3,
+     1
+    ],
+    [
+     "var",
+     "candidates"
+    ],
+    [
+     "uf",
+     "load []",
+     5,
+     4,
+     2
+    ],
+    [
+     "uf",
+     "result TryDlopenOne",
+     6,
+     2
+    ],
+    [
+     "var",
+     "count"
+    ],
+    [
+     "slt",
+     4,
+     8
+    ],
+    [
+     "ite",
+     9,
+     7,
+     0
+    ],
+    [
+     "ne",
+     7,
+     3
+    ],
+    [
+     "ite",
+     11,
+     10,
+     0
+    ],
+    [
+     "ite",
+     9,
+     12,
+     0
+    ],
+    [
+     "num",
+     1
+    ],
+    [
+     "not",
+     9
+    ],
+    [
+     "and",
+     9,
+     15
+    ],
+    [
+     "ite",
+     11,
+     16,
+     9
+    ],
+    [
+     "ite",
+     9,
+     17,
+     14
+    ],
+    [
+     "ite",
+     18,
+     3,
+     13
+    ],
+    [
+     "uf",
+     "call TryDlopenOne",
+     6,
+     2
+    ],
+    [
+     "ite",
+     9,
+     20,
+     2
+    ],
+    [
+     "uf",
+     "loop1 again",
+     9,
+     21
+    ],
+    [
+     "ite",
+     17,
+     22,
+     21
+    ],
+    [
+     "ite",
+     9,
+     23,
+     2
+    ]
+   ],
+   "post": [
+    19,
+    24
+   ],
+   "mutant": [
+    "disable guard",
+    0
+   ],
+   "qualified": "TryDlopen"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "c_8f89798a11_425_MainImageBackendAvailable",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+   "line": 425,
+   "symbol": "MainImageBackendAvailable",
+   "pattern": "static bool MainImageBackendAvailable(void)"
+  },
+  "contract": {
+   "kind": "native",
+   "safe": [],
+   "released": [],
+   "terms": [
+    [
+     "var",
+     "no_return"
+    ],
+    [
+     "num",
+     0
+    ],
+    [
+     "var",
+     "&dlsym"
+    ],
+    [
+     "eq",
+     2,
+     1
+    ],
+    [
+     "ite",
+     3,
+     1,
+     0
+    ],
+    [
+     "var",
+     "sizeof g_mainImageAnchorSymbols [ 0 ]"
+    ],
+    [
+     "var",
+     "sizeof g_mainImageAnchorSymbols"
+    ],
+    [
+     "div",
+     6,
+     5
+    ],
+    [
+     "var",
+     "heap0"
+    ],
+    [
+     "uf",
+     "loop1 i",
+     1,
+     8
+    ],
+    [
+     "num",
+     1
+    ],
+    [
+     "ite",
+     3,
+     1,
+     10
+    ],
+    [
+     "ite",
+     11,
+     9,
+     1
+    ],
+    [
+     "slt",
+     12,
+     7
+    ],
+    [
+     "and",
+     11,
+     13
+    ],
+    [
+     "ite",
+     14,
+     1,
+     4
+    ],
+    [
+     "uf",
+     "loop1 head",
+     8
+    ],
+    [
+     "ite",
+     11,
+     16,
+     8
+    ],
+    [
+     "uf",
+     "load .g_mainImageAnchorSymbols",
+     1,
+     8
+    ],
+    [
+     "uf",
+     "load .g_mainImageAnchorSymbols",
+     1,
+     16
+    ],
+    [
+     "ite",
+     11,
+     19,
+     18
+    ],
+    [
+     "uf",
+     "load []",
+     20,
+     12,
+     17
+    ],
+    [
+     "var",
+     "RTLD_MAIN_ONLY"
+    ],
+    [
+     "uf",
+     "result dlsym",
+     22,
+     21,
+     17
+    ],
+    [
+     "eq",
+     23,
+     1
+    ],
+    [
+     "ite",
+     24,
+     15,
+     4
+    ],
+    [
+     "ite",
+     14,
+     25,
+     4
+    ],
+    [
+     "not",
+     14
+    ],
+    [
+     "and",
+     14,
+     27
+    ],
+    [
+     "ite",
+     24,
+     28,
+     14
+    ],
+    [
+     "ite",
+     14,
+     29,
+     11
+    ],
+    [
+     "ite",
+     30,
+     10,
+     26
+    ],
+    [
+     "uf",
+     "call dlsym",
+     22,
+     21,
+     17
+    ],
+    [
+     "ite",
+     14,
+     32,
+     17
+    ],
+    [
+     "uf",
+     "loop1 again",
+     13,
+     33
+    ],
+    [
+     "ite",
+     29,
+     34,
+     33
+    ],
+    [
+     "ite",
+     14,
+     35,
+     17
+    ]
+   ],
+   "post": [
+    31,
+    36
+   ],
+   "mutant": [
+    "disable guard",
+    0
+   ],
+   "qualified": "MainImageBackendAvailable"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_8433a02f1d_24_Bridge_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/bridge.cj",
+   "line": 24,
+   "symbol": "Bridge.init",
+   "pattern": "Bridge("
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "socket",
+     true,
+     "TlsSocket"
+    ],
+    [
+     "ssl",
+     true,
+     "CPointer<Ssl>"
+    ],
+    [
+     "context",
+     true,
+     "CPointer<Ctx>"
+    ],
+    [
+     "sessionStore",
+     true,
+     "?SessionStore"
+    ],
+    [
+     "keylogCalback",
+     true,
+     "?KeylogCallbackFunction"
+    ],
+    [
+     "certificateVerifyCallback",
+     true,
+     "?CertificateVerifyCallbackFunction"
+    ],
+    [
+     "server",
+     true,
+     "Bool"
+    ]
+   ],
+   "drop": "socket",
+   "qualified": "Bridge.init"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_b6abca05ad_17_TransportBuffer_view",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/buffer.cj",
+   "line": 17,
+   "symbol": "view",
+   "pattern": "func view(size: Int64): Array<Byte> {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 18,
+   "reject": [
+    [
+     [
+      ">=",
+      "bytes.size",
+      "size"
+     ],
+     "bytes=Array<Byte>(size,repeat:0)"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_41fab622ab_14_CipherSuite_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/cipher_suite.cj",
+   "line": 14,
+   "symbol": "CipherSuite.init",
+   "pattern": "CipherSuite(let name: String) {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 15,
+   "reject": [
+    [
+     [
+      "!=",
+      "name.size",
+      "0"
+     ],
+     "throw IllegalArgumentException(\"Invalid argument 'name': is empty.\")"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_41fab622ab_73_freeTlsCipherSuite",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/cipher_suite.cj",
+   "line": 73,
+   "symbol": "freeTlsCipherSuite",
+   "pattern": "func freeTlsCipherSuite(suite: CPointer<TlsCipherSuite>): Unit {"
+  },
+  "contract": {
+   "kind": "flow",
+   "line": 74,
+   "events": [
+    [
+     "call",
+     "suite.read",
+     [],
+     []
+    ],
+    [
+     "apply",
+     ".name",
+     [
+      "this"
+     ],
+     [
+      [
+       "tmp",
+       0
+      ]
+     ]
+    ],
+    [
+     "call",
+     ".getChars",
+     [
+      "this"
+     ],
+     [
+      [
+       "tmp",
+       1
+      ]
+     ]
+    ],
+    [
+     "call",
+     "CRYPTO_free",
+     [
+      ""
+     ],
+     [
+      [
+       "tmp",
+       2
+      ]
+     ]
+    ],
+    [
+     "call",
+     "LibC.free",
+     [
+      ""
+     ],
+     [
+      [
+       "read",
+       "suite"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_41fab622ab_203_CJ_TLS_GetAllCipherSuites",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/cipher_suite.cj",
+   "line": 203,
+   "symbol": "CJ_TLS_GetAllCipherSuites",
+   "pattern": "func CJ_TLS_GetAllCipherSuites(): CPointer<CPointer<TlsCipherSuite>> {"
+  },
+  "contract": {
+   "kind": "flow",
+   "line": 205,
+   "events": [
+    [
+     "call",
+     "DynMsg",
+     [],
+     []
+    ],
+    [
+     "bind",
+     "dynMsg",
+     [
+      ""
+     ],
+     [
+      [
+       "tmp",
+       0
+      ]
+     ]
+    ],
+    [
+     "call",
+     "CJ_TLS_DYN_GetAllCipherSuites",
+     [
+      ""
+     ],
+     [
+      [
+       "opaque",
+       "inout dynMsg"
+      ]
+     ]
+    ],
+    [
+     "bind",
+     "res",
+     [
+      ""
+     ],
+     [
+      [
+       "tmp",
+       2
+      ]
+     ]
+    ],
+    [
+     "call",
+     "checkDynMsg",
+     [
+      ""
+     ],
+     [
+      [
+       "read",
+       "dynMsg"
+      ]
+     ]
+    ],
+    [
+     "return",
+     "",
+     [
+      ""
+     ],
+     [
+      [
+       "read",
+       "res"
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_e169dc9af1_32_ContextKey_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/context_cache.cj",
+   "line": 32,
+   "symbol": "ContextKey.init",
+   "pattern": "ContextKey(cfg: TlsConfig, certs: Array<X509Certificate>, key: Array<Byte>,"
+  },
+  "contract": {
+   "kind": "match",
+   "line": 40,
+   "reject": [
+    [
+     [
+      "!=",
+      "discriminant(cfg.verifyMode)",
+      "enum::TrustAll"
+     ],
+     "true"
+    ]
+   ],
+   "default": "false"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_e169dc9af1_127_CachedContext_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/context_cache.cj",
+   "line": 127,
+   "symbol": "CachedContext.init",
+   "pattern": "CachedContext(let key: ContextKey, let context: TlsContext) {}"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "key",
+     true,
+     "ContextKey"
+    ],
+    [
+     "context",
+     true,
+     "TlsContext"
+    ]
+   ],
+   "drop": "key",
+   "qualified": "CachedContext.init"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_7cd2fb1058_39_Lazy_configure",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/lazy.cj",
+   "line": 39,
+   "symbol": "configure",
+   "pattern": "func configure(producer: () -> T) {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 42,
+   "reject": [
+    [
+     [
+      "!",
+      [
+       "bool",
+       "holder.compareAndSwap(empty,Producer<T>(producer))"
+      ]
+     ],
+     "return"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_7cd2fb1058_51_Lazy_compute",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/lazy.cj",
+   "line": 51,
+   "symbol": "compute",
+   "pattern": "private func compute(): T {"
+  },
+  "contract": {
+   "kind": "match",
+   "line": 53,
+   "reject": [
+    [
+     [
+      "!",
+      [
+       "bool",
+       "holder.load() matches box:HasValue<T>"
+      ]
+     ],
+     "return box.value"
+    ],
+    [
+     [
+      "!",
+      [
+       "bool",
+       "holder.load() matches start:Producer<T>"
+      ]
+     ],
+     "let box=start.create()"
+    ],
+    [
+     [
+      "!",
+      [
+       "bool",
+       "holder.load() matches _:Uninitialized<T>"
+      ]
+     ],
+     "throw TlsException(\"Lazy is not initialized.\")"
+    ]
+   ],
+   "default": "break"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_73d86b3dd5_23_SocketReady_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_socket_state.cj",
+   "line": 23,
+   "symbol": "SocketReady.init",
+   "pattern": "SocketReady("
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "socket",
+     true,
+     "StreamingSocket"
+    ],
+    [
+     "config",
+     true,
+     "HandshakeConfig"
+    ]
+   ],
+   "drop": "socket",
+   "qualified": "SocketReady.init"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_73d86b3dd5_39_SocketInHandshake_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_socket_state.cj",
+   "line": 39,
+   "symbol": "SocketInHandshake.init",
+   "pattern": "SocketInHandshake(let socket: StreamingSocket) {}"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "socket",
+     true,
+     "StreamingSocket"
+    ]
+   ],
+   "drop": "socket",
+   "qualified": "SocketInHandshake.init"
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_73d86b3dd5_54_SocketConnected_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_socket_state.cj",
+   "line": 54,
+   "symbol": "SocketConnected.init",
+   "pattern": "SocketConnected("
+  },
+  "contract": {
+   "kind": "flow",
+   "line": 62,
+   "events": [
+    [
+     "call",
+     "stream.getPeerCertificate",
+     [],
+     []
+    ]
+   ]
+  }
+ },
+ {
+  "reason": "check_source_anchors.py cannot match a primary constructor named Type.init",
+  "anchor": {
+   "model": "cj_73d86b3dd5_120_SocketClosed_init",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_socket_state.cj",
+   "line": 120,
+   "symbol": "SocketClosed.init",
+   "pattern": "private SocketClosed(let selfClosed: Bool // whether it has been closed but user"
+  },
+  "contract": {
+   "kind": "primary",
+   "parameters": [
+    [
+     "selfClosed",
+     true,
+     "Bool"
+    ]
+   ],
+   "drop": "selfClosed",
+   "qualified": "SocketClosed.init"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_1bfd347b3e_37_isVersionEnabled",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_utils.cj",
+   "line": 37,
+   "symbol": "isVersionEnabled",
+   "pattern": "func isVersionEnabled(supportedVersions: Array<TlsVersion>, version: TlsVersion)"
+  },
+  "contract": {
+   "kind": "predicate",
+   "line": 38,
+   "reject": [
+    [
+     [
+      "&&",
+      [
+       "!=",
+       "supportedVersions.size",
+       "0"
+      ],
+      [
+       "!",
+       [
+        "bool",
+        "supportedVersions.contains(version)"
+       ]
+      ]
+     ],
+     "return true"
+    ]
+   ],
+   "default": "return false"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_1bfd347b3e_45_setProtoVersions",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_utils.cj",
+   "line": 45,
+   "symbol": "setProtoVersions",
+   "pattern": "func setProtoVersions(ctx: CPointer<Ctx>, supportedVersions: Array<TlsVersion>):"
+  },
+  "contract": {
+   "kind": "match",
+   "line": 49,
+   "reject": [
+    [
+     [
+      "!",
+      [
+       "bool",
+       "(supportedVersions.contains(V1_2),supportedVersions.contains(V1_3)) matches (false,false)"
+      ]
+     ],
+     "throw TlsException(\"Unsupported TLS versions: expected at least one of V1_2 or V1_3.\")"
+    ],
+    [
+     [
+      "!",
+      [
+       "bool",
+       "(supportedVersions.contains(V1_2),supportedVersions.contains(V1_3)) matches (true,false)"
+      ]
+     ],
+     "(V1_2,V1_2)"
+    ],
+    [
+     [
+      "!",
+      [
+       "bool",
+       "(supportedVersions.contains(V1_2),supportedVersions.contains(V1_3)) matches (false,true)"
+      ]
+     ],
+     "(V1_3,V1_3)"
+    ],
+    [
+     [
+      "!",
+      [
+       "bool",
+       "(supportedVersions.contains(V1_2),supportedVersions.contains(V1_3)) matches (true,true)"
+      ]
+     ],
+     "(V1_2,V1_3)"
+    ]
+   ],
+   "default": "unmatched"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_1bfd347b3e_64_checkString",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_utils.cj",
+   "line": 64,
+   "symbol": "checkString",
+   "pattern": "func checkString(str: String, sourceProperty: String): Unit {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 65,
+   "reject": [
+    [
+     [
+      "!",
+      [
+       "bool",
+       "str.contains(NULL_BYTE)"
+      ]
+     ],
+     "throw IllegalArgumentException(\"TLS config property '${sourceProperty}' contains null character.\")"
+    ]
+   ],
+   "default": "join"
+  }
+ },
+ {
+  "reason": "already anchored by an installed cjcj-formal suite",
+  "anchor": {
+   "model": "cj_1bfd347b3e_75_isIpLiteral",
+   "repo": "cangjie-stdx",
+   "file": "src/stdx/net/tls/tls_utils.cj",
+   "line": 75,
+   "symbol": "isIpLiteral",
+   "pattern": "func isIpLiteral(host: String): Bool {"
+  },
+  "contract": {
+   "kind": "if",
+   "line": 76,
+   "reject": [
+    [
+     [
+      "!=",
+      "host.size",
+      "0"
+     ],
+     "return false"
+    ],
+    [
+     [
+      "!",
+      [
+       "tag",
+       "host.indexOf(b':')"
+      ]
+     ],
+     "return true"
+    ]
+   ],
+   "default": "join"
+  }
+ }
+]

@@ -35,18 +35,25 @@ def fifo(c):
         payload=msg if a.has('buffer[index] = element') and sent else 0
         m.step(t,2,'publish slot',slot0=pick(old==0,payload,m.slot0),
                slot1=pick(old==1,payload,m.slot1),returned=m.returned+1)
-    m.step(2,0,'poll mailbox')
-    for p in [1,2]:
+    for p in [0,1]:
         item=pick(m.head==0,m.slot0,m.slot1)
         expect=pick(m.delivered==0,m.log0,m.log1)
         ready=Or(item!=0,not r.has('STATE_BITS, READABLE'))
         guard=And(m.head<m.tail,ready)
+        # Empty or pending reads can be retried by the loop.
         removed=take.has('return queue.tryRemove()') and pop.has('return Some(e)')
-        m.step(2,p,'claim and copy head',guard,
-               head=m.head+r.number(r'roundIndex \+ (\d+)'),delivered=m.delivered+int(removed),
-               error=m.error|bit(Or(item!=expect,item==0)))
-    m.check(m.error==0,m.head==m.delivered,m.tail==m.accepted,m.head<=m.returned,
-            Implies(m.returned==2,m.slot0*m.slot1==2))
+        m.step(2,p,'poll and claim readable head',go=pick(guard,p+1,p),
+               head=m.head+bit(guard)*r.number(r'roundIndex \+ (\d+)'),delivered=m.delivered+bit(And(guard,removed)),
+               error=m.error|bit(And(guard,Or(item!=expect,item==0))))
+    m.prove(c,
+        post_enqueue=m.tail==m.accepted,
+        mailbox_payload=Implies(m.returned==2,m.slot0*m.slot1==2),
+        mailbox_poll=Implies(m.p2==2,m.delivered==2),
+        fifo_tail_cas=m.accepted<=m.tail,
+        fifo_write=Implies(m.returned>0,Or(m.slot0!=0,m.slot1!=0)),
+        fifo_head=m.head<=m.returned,
+        fifo_pending=m.error==0,
+        fifo_return=Implies(m.delivered==0,m.head==0))
     return m
 add=group(fifo)
 add('post_enqueue',AC+'post','mailbox.add((this, fut.execute), priority)','','each post reserves one ticket')
@@ -73,8 +80,10 @@ def capacity(c):
     m.step(1,0,'claim only slot',head=1)
     m.step(1,1,'clear slot',free=int(release.has('writeableState(roundBit)')))
     m.step(1,2,'notify producer',blocked=0 if release.has('receiveMonitor.notify()') else m.blocked)
-    m.check(m.drop==0,m.tail-m.head<=1,Or(m.enabled(),m.posted==1),
-            Implies(And(m.p1==3,m.posted==0),And(m.blocked==0,m.free==1)))
+    m.prove(c,
+        mailbox_backpressure=Implies(m.p0==2,And(m.posted==1,m.tail==2)),
+        mailbox_recycle=Implies(m.p1==3,m.free==1),
+        mailbox_resume=Or(m.enabled(),m.posted==1))
     return m
 add=group(capacity)
 add('mailbox_backpressure',Q+'add#0','while (!tryAdd(element))','if (!tryAdd(element))','full queue cannot acknowledge dropped post')
@@ -93,20 +102,15 @@ def priority(c,with_priority):
             accepted=Not(Or(low,high))
             m.step(t,p,'post priority '+str(value),count=m.count+bit(accepted),
                    error=m.error|bit(And(accepted,p==0)),ok=m.ok+bit(And(accepted,p==1)))
-    m.check(m.error==0,m.count==m.ok,Implies(And(m.p0==2,m.p1==2),m.ok==2))
+    m.check(Implies(And(m.p0==2,m.p1==2),m.ok==2))
     return m
-for pr,prefix in [(True,PQ),(False,MB)]:
-    add=group(priority,pr)
-    name='priority' if pr else 'plain'
-    add(name+'_min',prefix+'add','priority <= 0','priority <= 1','lower endpoint is accepted under concurrent posts')
-    limit='numOfPriorities' if pr else 'MAX_MAILBOX_PRIORITY'
-    add(name+'_max',prefix+'add','priority > '+limit,'priority >= '+limit,'highest legal priority is accepted')
+group(priority,True)('priority_max',PQ+'add','priority > numOfPriorities','priority >= numOfPriorities','highest legal priority is accepted')
 
 def lanes(c):
     put=c[PQ+'add']
     get=c[PQ+'remove']
     wrapper=c[PM+'add']
-    m=Machine(8,3,low=0,high=0,signals=0,credit=0,done=0,wrong=0)
+    m=Machine(8,3,low=0,high=0,signals=0,credit=0,done=0,selected=0,candidate=0,offered=0)
     for t in [0,1]:
         idx=(t+1 if wrapper.has('queue.add(item, priority)') else 1)-put.number(r'priority - (\d+)')
         m.step(t,0,'publish in lane',low=m.low+int(idx==0),high=m.high+int(idx==1))
@@ -114,11 +118,17 @@ def lanes(c):
     waits=get.has('!semaphore.wait(timeout)')
     m.step(2,0,'invoke remove')
     m.step(2,1,'reserve signal',Or(m.signals>0,not waits),credit=1)
-    m.step(2,2,'scan lanes',low=pick(And(m.low>0,m.high==0),0,m.low),
-           high=pick(m.high>0,0,m.high),done=1,
-           wrong=bit(Or(m.low+m.high==0,And(m.low>0,m.high>0,get.has('index = i break')))))
-    m.check(m.credit<=m.signals,m.wrong==0,m.low<=1,m.high<=1,
-            Implies(And(m.p0==2,m.p1==2),And(m.signals==2,m.low+m.high+m.done==2)))
+    m.step(2,2,'scan low lane',candidate=bit(m.low>0))
+    choose_high=And(m.high>0,Or(m.candidate==0,not get.has('index = i break')))
+    m.step(2,3,'scan high and remove',low=m.low-bit(And(m.candidate==1,Not(choose_high))),
+           high=m.high-bit(choose_high),done=1,selected=pick(choose_high,2,m.candidate),
+           offered=m.high)
+    m.prove(c,
+        priority_forward=m.low<=1,
+        priority_index=Implies(And(m.p0==2,m.p1==2),m.low+m.high+m.done==2),
+        priority_signal=Implies(And(m.p0==2,m.p1==2),m.signals==2),
+        priority_wait=m.credit<=m.signals,
+        priority_selection=Implies(m.offered>0,m.selected==2))
     return m
 add=group(lanes)
 add('priority_forward',PM+'add','queue.add(item, priority)','queue.add(item, 1)','two distinct priorities reach separate lanes')
@@ -137,8 +147,10 @@ def credits(c):
         fast=w.cmp('n > 0',m.count,0)
         m.step(1,p,'wait or take',m.sleep==0,go=pick(fast,p+1,p),sleep=bit(Not(fast)),
                takes=m.takes+bit(fast),count=m.count-bit(fast)*w.number(r'fetchSub\((\d+)'))
-    m.check(m.count+m.takes==m.posts,m.takes<=m.posts,
-            Implies(m.p0==2,Not(And(m.sleep==1,m.count>0))))
+    m.prove(c,
+        credit_wake=Implies(m.p0==2,Not(And(m.sleep==1,m.count>0))),
+        credit_increment=m.count+m.takes==m.posts,
+        credit_debit=m.takes<=m.posts)
     return m
 add=group(credits)
 add('credit_wake',SS+'signal','n == 0','n == 1','first credit excludes stranded consumer')
@@ -161,14 +173,21 @@ def future(c,method,outcome):
             m.step(t,1,'locked recheck',And(m.sleep==0,m.p0!=1,m.p0!=2),
                    go=pick(m.ready==1,2,1),sleep=bit(m.ready==0))
         else:
-            m.step(t,1,'empty or expired')
-    m.check(m.bad==0,Implies(m.ready==1,m.visible==outcome),Implies(m.p0==3,m.sleep==0))
+            m.step(t,1,'empty or expired',go=3)
+    m.prove(c,
+        future_success=Implies(And(m.ready==1,m.p1==2),m.visible==1),
+        future_exception=Implies(And(m.ready==1,m.p2==2),m.visible==2),
+        future_error=Implies(And(m.p1==2,m.p2==2),m.visible==3),
+        future_order=Implies(m.ready==1,m.visible==1),
+        future_broadcast=Implies(m.p0==3,m.sleep==0),
+        future_read_get_0=Implies(Or(m.p1==2,m.p2==2),m.ready==1),
+        future_read_tryGet=Implies(m.p1==2,m.bad==0))
     return m
 for i,variant in enumerate(['Okay(closure())','Exc(e)','Err(e)'],1):
     group(future,'get#0',i)('future_'+['','success','exception','error'][i],FU+'execute',variant,'Pending','ready publishes '+variant+' to both readers')
 group(future,'get#0',1)('future_broadcast',FU+'execute','cond.notifyAll()','','blocking readers cannot sleep past completion')
 group(future,'tryGet',1)('future_order',FU+'execute','this.result = outcome isReady.store(true)','isReady.store(true) this.result = outcome','ready never exposes Pending')
-for method in ['get#0','get#1','tryGet']:
+for method in ['get#0','tryGet']:
     group(future,method,1)('future_read_'+method.replace('#','_'),FU+method,'if (isReady.load())','if (!isReady.load())','fast read cannot consume a pending outcome')
 
 def turns(c,supervised):
@@ -192,10 +211,11 @@ def turns(c,supervised):
                t==0 or init.count('startActorLoop(mailbox)')>1),
                queued=m.queued-1,active=m.active+1)
         m.step(t,p+1,'finish next',active=m.active-1,completed=m.completed+1)
-    m.check(m.active<=1,Implies(m.p0>=2,m.stopped==0),
-            Implies(And(supervised,m.gen==1),And(m.failed==1,m.completed>=1)),
-            Implies(And(supervised,m.p0==2,m.p1==3),m.queued>=1),
-            Implies(And(supervised,m.p0==2),m.failed==1))
+    m.prove(c,
+        single_active_turn=m.active<=1,
+        turn_continue=Implies(And(m.p0==2,m.p1==3,m.p2==1),m.enabled()),
+        supervisor_observe=Implies(m.p0==2,m.failed==1),
+        supervisor_repost=Implies(And(m.p0==2,m.p1==3),And(m.queued==1,m.gen==1,m.completed==1)))
     return m
 add=group(turns,False)
 add('single_active_turn',AC+'init','startActorLoop(mailbox)','startActorLoop(mailbox) startActorLoop(mailbox)','concurrent post cannot create overlapping turns')

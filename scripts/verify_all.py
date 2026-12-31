@@ -35,6 +35,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_source_anchors import PAIRED_SUITES  # noqa: E402
 
 BFS_SCRIPTS = [
     ("tla:existing", ROOT / "tla/existing/verify_formal.py"),
@@ -178,6 +180,7 @@ BFS_SCRIPTS = [
     ("tla:stdx_tools_top_l0_wave32", ROOT / "tla/stdx_tools_top_l0_wave32/run.py"),
     ("tla:rt_top_l0_wave33", ROOT / "tla/rt_top_l0_wave33/run.py"),
     ("tla:concurrency_bmc_wave34", ROOT / "tla/concurrency_bmc_wave34/run.py"),
+    ("tla:deep_zgc_sched_bmc", ROOT / "tla/deep_zgc_sched_bmc/run.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -253,6 +256,8 @@ SMT_SCRIPTS = [
     ("llvm_smt:spec_conformance_wave34", ROOT / "llvm_smt/spec_conformance_wave34/run.py"),
     ("llvm_smt:stdlib_algo_numeric_wave34", ROOT / "llvm_smt/stdlib_algo_numeric_wave34/run.py"),
     ("llvm_smt:tools_deep_wave34", ROOT / "llvm_smt/tools_deep_wave34/run.py"),
+    ("llvm_smt:deep_stdlib_stdx", ROOT / "llvm_smt/deep_stdlib_stdx/run.py"),
+    ("llvm_smt:deep_cjcj_llvm_backend", ROOT / "llvm_smt/deep_cjcj_llvm_backend/run.py"),
 ]
 
 VCGEN_SCRIPTS = [
@@ -268,6 +273,7 @@ VCGEN_SCRIPTS = [
     ("vcgen:vcgen_stdx_ext", ROOT / "vcgen/vcgen_stdx_ext/run.py"),
     ("vcgen:vcgen_tools", ROOT / "vcgen/vcgen_tools/run.py"),
     ("vcgen:vcgen_tools_ext", ROOT / "vcgen/vcgen_tools_ext/run.py"),
+    ("vcgen:vcgen_stdx_crypto_tls", ROOT / "vcgen/vcgen_stdx_crypto_tls/run.py"),
 ]
 
 SIBLING_PROBES = {
@@ -487,9 +493,9 @@ def main() -> int:
             print(f"\n>>> [{name}] FAIL ({script.relative_to(ROOT)} not present)", flush=True)
             return "FAIL", 0.0
         cmd = [sys.executable, str(script)]
-        # VCGen and Wave 34 runners read roots from step_env. Some execute
+        # VCGen and paired-proof runners read roots from step_env. Some execute
         # unconditionally on import, so never invoke them to probe --help.
-        if not (name.startswith("vcgen:") or name.endswith(("_wave34", ":deep_tools_llvm"))):
+        if not (name.startswith("vcgen:") or name.endswith("_wave34") or name.split(":")[-1] in PAIRED_SUITES):
             flags = script_supported_flags(script)
             if args.verbose and ("-v" in flags or "--verbose" in flags):
                 cmd.append("-v" if "-v" in flags else "--verbose")

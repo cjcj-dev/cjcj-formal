@@ -1,0 +1,1063 @@
+{
+ "suite": "deep_cjcj_llvm_backend",
+ "repo": "cjcj-llvm",
+ "revision": "ec186bcc40e2f5428cfcdce14e279ccca4b73b9c",
+ "anchors": [
+  {
+   "model": "enc_min_int_lossless",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 28,
+   "symbol": "getMinBytesForInt",
+   "pattern": "inline uint32_t getMinBytesForInt(int32_t Value) {"
+  },
+  {
+   "model": "enc_min_int_minimal",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 28,
+   "symbol": "getMinBytesForInt",
+   "pattern": "inline uint32_t getMinBytesForInt(int32_t Value) {"
+  },
+  {
+   "model": "enc_min_uint_lossless",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 37,
+   "symbol": "getMinBytesForUInt",
+   "pattern": "inline uint32_t getMinBytesForUInt(uint32_t Value) {"
+  },
+  {
+   "model": "enc_min_uint_minimal",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 37,
+   "symbol": "getMinBytesForUInt",
+   "pattern": "inline uint32_t getMinBytesForUInt(uint32_t Value) {"
+  },
+  {
+   "model": "enc_varint_bits_int_shape",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 50,
+   "symbol": "getVarIntBitNumsForInt",
+   "pattern": "inline uint32_t getVarIntBitNumsForInt(int32_t Value) {"
+  },
+  {
+   "model": "enc_varint_bits_uint_shape",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 57,
+   "symbol": "getVarIntBitNumsForUInt",
+   "pattern": "inline uint32_t getVarIntBitNumsForUInt(uint32_t Value) {"
+  },
+  {
+   "model": "enc_valid_bits_cover",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 64,
+   "symbol": "getValidBitNums",
+   "pattern": "inline uint32_t getValidBitNums(uint32_t Value) {"
+  },
+  {
+   "model": "enc_valid_bits_minimal",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 64,
+   "symbol": "getValidBitNums",
+   "pattern": "inline uint32_t getValidBitNums(uint32_t Value) {"
+  },
+  {
+   "model": "enc_valid_bits_shift_defined",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 64,
+   "symbol": "getValidBitNums",
+   "pattern": "inline uint32_t getValidBitNums(uint32_t Value) {"
+  },
+  {
+   "model": "enc_write_remaining_range",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_write_shifts_defined",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_write_length_advance",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_write_prefix_stable",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_write_zero_tail",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_write_zero_width_noop",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_write_read_roundtrip",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 208,
+   "symbol": "writeBits",
+   "pattern": "void writeBits(uint32_t BitNums, int64_t Value) {"
+  },
+  {
+   "model": "enc_read_shifts_and_bounds",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 332,
+   "symbol": "readBits",
+   "pattern": "uint64_t readBits(uint32_t BitNums) {"
+  },
+  {
+   "model": "enc_read_cursor",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 332,
+   "symbol": "readBits",
+   "pattern": "uint64_t readBits(uint32_t BitNums) {"
+  },
+  {
+   "model": "enc_read_width",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 332,
+   "symbol": "readBits",
+   "pattern": "uint64_t readBits(uint32_t BitNums) {"
+  },
+  {
+   "model": "enc_read_sext_i8",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 354,
+   "symbol": "readBitsAsInt",
+   "pattern": "int32_t readBitsAsInt(uint32_t BitNums) {"
+  },
+  {
+   "model": "enc_read_sext_i16",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 354,
+   "symbol": "readBitsAsInt",
+   "pattern": "int32_t readBitsAsInt(uint32_t BitNums) {"
+  },
+  {
+   "model": "enc_read_sext_i32",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 354,
+   "symbol": "readBitsAsInt",
+   "pattern": "int32_t readBitsAsInt(uint32_t BitNums) {"
+  },
+  {
+   "model": "enc_varint_signed_roundtrip",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 308,
+   "symbol": "writeVarInt",
+   "pattern": "void writeVarInt(int64_t Value, bool IsUnsigned = false) {"
+  },
+  {
+   "model": "enc_varuint_cost_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 57,
+   "symbol": "getVarIntBitNumsForUInt",
+   "pattern": "inline uint32_t getVarIntBitNumsForUInt(uint32_t Value) {"
+  },
+  {
+   "model": "enc_varint_cost_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 50,
+   "symbol": "getVarIntBitNumsForInt",
+   "pattern": "inline uint32_t getVarIntBitNumsForInt(int32_t Value) {"
+  },
+  {
+   "model": "enc_varint_length_tag",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 308,
+   "symbol": "writeVarInt",
+   "pattern": "void writeVarInt(int64_t Value, bool IsUnsigned = false) {"
+  },
+  {
+   "model": "enc_padding_byte_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 322,
+   "symbol": "writeBitsToPadding",
+   "pattern": "void writeBitsToPadding() {"
+  },
+  {
+   "model": "enc_padding_inline_nibble",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 322,
+   "symbol": "writeBitsToPadding",
+   "pattern": "void writeBitsToPadding() {"
+  },
+  {
+   "model": "enc_bitvec_exact_width",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 236,
+   "symbol": "writeBitVec",
+   "pattern": "void writeBitVec(uint32_t BitNums, const std::vector<uint64_t> &Value) {"
+  },
+  {
+   "model": "enc_run_never_raw",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 260,
+   "symbol": "writeCompressedBitVec",
+   "pattern": "void writeCompressedBitVec(uint32_t BitNums,"
+  },
+  {
+   "model": "enc_run_kind_recovered",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 260,
+   "symbol": "writeCompressedBitVec",
+   "pattern": "void writeCompressedBitVec(uint32_t BitNums,"
+  },
+  {
+   "model": "enc_run_count_recovered",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 260,
+   "symbol": "writeCompressedBitVec",
+   "pattern": "void writeCompressedBitVec(uint32_t BitNums,"
+  },
+  {
+   "model": "enc_compressed_left_nowrap",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 260,
+   "symbol": "writeCompressedBitVec",
+   "pattern": "void writeCompressedBitVec(uint32_t BitNums,"
+  },
+  {
+   "model": "enc_raw_word_payload",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/StackMapEncode.h",
+   "line": 260,
+   "symbol": "writeCompressedBitVec",
+   "pattern": "void writeCompressedBitVec(uint32_t BitNums,"
+  },
+  {
+   "model": "slots_word_index_in_vector",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_raw31_index_in_vector",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_raw31_tag_bit_clear",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_word_single_bit",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_alignment_guard_8",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_alignment_guard_4",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_decode_inverse_8",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 2077,
+   "symbol": "DataEncoder.emitCommentForSlots",
+   "pattern": "void DataEncoder::emitCommentForSlots(raw_svector_ostream &Comment,"
+  },
+  {
+   "model": "slots_decode_inverse_4",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 2077,
+   "symbol": "DataEncoder.emitCommentForSlots",
+   "pattern": "void DataEncoder::emitCommentForSlots(raw_svector_ostream &Comment,"
+  },
+  {
+   "model": "slots_run_limit",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "slots_run_cost_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1611,
+   "symbol": "calculateStackSlots",
+   "pattern": "void calculateStackSlots(MaxWidthOfRefInfo &WidthInfo,"
+  },
+  {
+   "model": "prologue_csr_offset_magnitude",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1547,
+   "symbol": "setPrologueInfo",
+   "pattern": "static void setPrologueInfo(CompressedInfo &Data,"
+  },
+  {
+   "model": "prologue_dynamic_size_sentinel",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1547,
+   "symbol": "setPrologueInfo",
+   "pattern": "static void setPrologueInfo(CompressedInfo &Data,"
+  },
+  {
+   "model": "callsite_pairs_even",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1570,
+   "symbol": "parseCallsiteRefs",
+   "pattern": "parseCallsiteRefs(const StackMaps::CallsiteInfo &CSI,"
+  },
+  {
+   "model": "item_row_byte_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "item_row_padding_minimal",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "format_choice_strictly_smaller",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "format_choice_large_frames",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "slot_column_covers_max_index",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "baseoffset_column_decodable",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "ref_register_fits_mask",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 650,
+   "symbol": "StackMaps.parseRegOperand",
+   "pattern": "StackMaps::parseRegOperand(MachineInstr::const_mop_iterator MOI,"
+  },
+  {
+   "model": "ref_register_single_bit",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1688,
+   "symbol": "addItemInfo",
+   "pattern": "addItemInfo(CompressedInfo &Data, const StackMaps::CallsiteInfo &CSI,"
+  },
+  {
+   "model": "line_column_is_maximum",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1773,
+   "symbol": "StackMaps.prepareCompressedData",
+   "pattern": "void StackMaps::prepareCompressedData(CompressedInfo &Data,"
+  },
+  {
+   "model": "flush_byte_count",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1995,
+   "symbol": "DataEncoder.emitBufferContent",
+   "pattern": "void DataEncoder::emitBufferContent() {"
+  },
+  {
+   "model": "flush_little_endian_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1995,
+   "symbol": "DataEncoder.emitBufferContent",
+   "pattern": "void DataEncoder::emitBufferContent() {"
+  },
+  {
+   "model": "liveout_mask_bit",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 793,
+   "symbol": "StackMaps.parseRegisterLiveOutMask",
+   "pattern": "StackMaps::parseRegisterLiveOutMask(const uint32_t *Mask) const {"
+  },
+  {
+   "model": "large_constant_pooled",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1054,
+   "symbol": "StackMaps.recordStackMapOpers",
+   "pattern": "void StackMaps::recordStackMapOpers(const MCSymbol &MILabel,"
+  },
+  {
+   "model": "callsite_u16_counts",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 1349,
+   "symbol": "StackMaps.emitCallsiteEntries",
+   "pattern": "void StackMaps::emitCallsiteEntries(MCStreamer &OS) {"
+  },
+  {
+   "model": "statepoint_stackptr_index_pairs",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 215,
+   "symbol": "StatepointOpers.getNumStackPtrsIdx",
+   "pattern": "unsigned StatepointOpers::getNumStackPtrsIdx() {"
+  },
+  {
+   "model": "statepoint_structarg_index_pairs",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 224,
+   "symbol": "StatepointOpers.getNumStructArgEntriesIdx",
+   "pattern": "unsigned StatepointOpers::getNumStructArgEntriesIdx() {"
+  },
+  {
+   "model": "array_root_offsets_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 401,
+   "symbol": "StackMaps.processArrayType",
+   "pattern": "void StackMaps::processArrayType(ArrayType *AT, int64_t RefOffset,"
+  },
+  {
+   "model": "vector_root_lanes_disjoint",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 379,
+   "symbol": "StackMaps.processVectorType",
+   "pattern": "void StackMaps::processVectorType(VectorType *VT, int64_t RefOffset,"
+  },
+  {
+   "model": "comment_slot_bit_test",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 2077,
+   "symbol": "DataEncoder.emitCommentForSlots",
+   "pattern": "void DataEncoder::emitCommentForSlots(raw_svector_ostream &Comment,"
+  },
+  {
+   "model": "comment_csr_bit_test",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/StackMaps.cpp",
+   "line": 2018,
+   "symbol": "DataEncoder.emitCommentForPrologueAndStackMapItemHeader",
+   "pattern": "void DataEncoder::emitCommentForPrologueAndStackMapItemHeader() {"
+  },
+  {
+   "model": "uleb_decode_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 502,
+   "symbol": "ulebEncodeSignleStr",
+   "pattern": "void ulebEncodeSignleStr(uint64_t Val, std::string &Result) {"
+  },
+  {
+   "model": "uleb_continuation_bits",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 502,
+   "symbol": "ulebEncodeSignleStr",
+   "pattern": "void ulebEncodeSignleStr(uint64_t Val, std::string &Result) {"
+  },
+  {
+   "model": "dict_split_range",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 1028,
+   "symbol": "getStrPoolDictSplitSize",
+   "pattern": "uint32_t getStrPoolDictSplitSize(uint32_t TotalSize) {"
+  },
+  {
+   "model": "dict_split_hundreds",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 1028,
+   "symbol": "getStrPoolDictSplitSize",
+   "pattern": "uint32_t getStrPoolDictSplitSize(uint32_t TotalSize) {"
+  },
+  {
+   "model": "dict_label_count",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 1041,
+   "symbol": "CJMetadataInfo.emitStringPoolDictTable",
+   "pattern": "void CJMetadataInfo::emitStringPoolDictTable() {"
+  },
+  {
+   "model": "mangled_digit_class",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 438,
+   "symbol": "isCurrentCharDigit",
+   "pattern": "bool isCurrentCharDigit(char C) { return C >= '0' && C <= '9'; }"
+  },
+  {
+   "model": "mangled_substr_in_bounds",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 440,
+   "symbol": "CJMetadataInfo.splitStr",
+   "pattern": "void CJMetadataInfo::splitStr(std::string &Str,"
+  },
+  {
+   "model": "global_root_scalar_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 127,
+   "symbol": "processAggregateTypeOffsets",
+   "pattern": "void processAggregateTypeOffsets(Type *Ty, SmallVectorImpl<uint64_t> &Refs,"
+  },
+  {
+   "model": "global_root_lane_aligned_ilp32",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 127,
+   "symbol": "processAggregateTypeOffsets",
+   "pattern": "void processAggregateTypeOffsets(Type *Ty, SmallVectorImpl<uint64_t> &Refs,"
+  },
+  {
+   "model": "global_constant_skip",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJMetadata.cpp",
+   "line": 221,
+   "symbol": "CJMetadataInfo.recordGlobalVariable",
+   "pattern": "void CJMetadataInfo::recordGlobalVariable(const GlobalVariable *GV) {"
+  },
+  {
+   "model": "gctib_lookup_pairs_even",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 170,
+   "symbol": "lookupParamLayoutMD",
+   "pattern": "static StructType *lookupParamLayoutMD(const MDNode *MD, unsigned ArgNo) {"
+  },
+  {
+   "model": "gctib_update_pairs_even",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 186,
+   "symbol": "updateParamLayoutMD",
+   "pattern": "static MDNode *updateParamLayoutMD(LLVMContext &C, const MDNode *OldMD,"
+  },
+  {
+   "model": "gctib_remap_pairs_even",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 242,
+   "symbol": "remapParamLayoutMD",
+   "pattern": "static MDNode *remapParamLayoutMD(LLVMContext &C, const MDNode *OldMD,"
+  },
+  {
+   "model": "gctib_laneoff_pointer_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 514,
+   "symbol": "CJStructTypeGCInfo.fillBMInfo",
+   "pattern": "void CJStructTypeGCInfo::fillBMInfo(Type *Ty, BitMapInfo &BMInfo,"
+  },
+  {
+   "model": "gctib_baseoff_pointer_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 514,
+   "symbol": "CJStructTypeGCInfo.fillBMInfo",
+   "pattern": "void CJStructTypeGCInfo::fillBMInfo(Type *Ty, BitMapInfo &BMInfo,"
+  },
+  {
+   "model": "gctib_word_count_ceil_8",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 564,
+   "symbol": "CJStructTypeGCInfo.insertNonArrayTypeGCInfo",
+   "pattern": "TypeGCInfo &CJStructTypeGCInfo::insertNonArrayTypeGCInfo(StructType *ST) {"
+  },
+  {
+   "model": "gctib_word_count_ceil_4",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 564,
+   "symbol": "CJStructTypeGCInfo.insertNonArrayTypeGCInfo",
+   "pattern": "TypeGCInfo &CJStructTypeGCInfo::insertNonArrayTypeGCInfo(StructType *ST) {"
+  },
+  {
+   "model": "gctib_struct_size_rounding",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 564,
+   "symbol": "CJStructTypeGCInfo.insertNonArrayTypeGCInfo",
+   "pattern": "TypeGCInfo &CJStructTypeGCInfo::insertNonArrayTypeGCInfo(StructType *ST) {"
+  },
+  {
+   "model": "gctib_inline_tag_disjoint",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 601,
+   "symbol": "CommonBitmap.insertBitMapU64",
+   "pattern": "Constant *CommonBitmap::insertBitMapU64(const std::string &BMStr,"
+  },
+  {
+   "model": "gctib_inline_length_limit",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 657,
+   "symbol": "CommonBitmap.getOrInsertBitMap",
+   "pattern": "Constant *CommonBitmap::getOrInsertBitMap(const std::string &BMStr,"
+  },
+  {
+   "model": "gctib_gv_bit_in_byte",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 614,
+   "symbol": "CommonBitmap.insertBitMapGV",
+   "pattern": "Constant *CommonBitmap::insertBitMapGV(const std::string &BMStr,"
+  },
+  {
+   "model": "gctib_gv_flush_boundary",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 614,
+   "symbol": "CommonBitmap.insertBitMapGV",
+   "pattern": "Constant *CommonBitmap::insertBitMapGV(const std::string &BMStr,"
+  },
+  {
+   "model": "gc_reference_addrspace",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/IR/CJStructTypeGCInfo.cpp",
+   "line": 485,
+   "symbol": "containsReferenceType",
+   "pattern": "static bool containsReferenceType(Type *Ty) {"
+  },
+  {
+   "model": "argslot_overlap_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 70,
+   "symbol": "findPointerArgFI",
+   "pattern": "std::optional<int> findPointerArgFI(const MachineFrameInfo &MFI, int64_t Offset) {"
+  },
+  {
+   "model": "argslot_offset_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 89,
+   "symbol": "canAlignStackPtrSlot",
+   "pattern": "bool canAlignStackPtrSlot(const MachineFrameInfo &MFI, int FI,"
+  },
+  {
+   "model": "argslot_absolute_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 89,
+   "symbol": "canAlignStackPtrSlot",
+   "pattern": "bool canAlignStackPtrSlot(const MachineFrameInfo &MFI, int FI,"
+  },
+  {
+   "model": "arg_slot_count_ceil",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 153,
+   "symbol": "parseFuncArgPointers",
+   "pattern": "bool parseFuncArgPointers(MachineFunction &MF, FuncArgPointers &AllArgPtrs,"
+  },
+  {
+   "model": "arg_gpr_even_pair",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 153,
+   "symbol": "parseFuncArgPointers",
+   "pattern": "bool parseFuncArgPointers(MachineFunction &MF, FuncArgPointers &AllArgPtrs,"
+  },
+  {
+   "model": "arg_gpr_fit_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 153,
+   "symbol": "parseFuncArgPointers",
+   "pattern": "bool parseFuncArgPointers(MachineFunction &MF, FuncArgPointers &AllArgPtrs,"
+  },
+  {
+   "model": "arg_stack_offset_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 153,
+   "symbol": "parseFuncArgPointers",
+   "pattern": "bool parseFuncArgPointers(MachineFunction &MF, FuncArgPointers &AllArgPtrs,"
+  },
+  {
+   "model": "x86_trackable_excludes_frame_regs",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1820,
+   "symbol": "isTrackableSPReg",
+   "pattern": "static bool isTrackableSPReg(unsigned Reg, const MachineFunction &MF,"
+  },
+  {
+   "model": "a64_trackable_excludes_fp_lr_sp",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1820,
+   "symbol": "isTrackableSPReg",
+   "pattern": "static bool isTrackableSPReg(unsigned Reg, const MachineFunction &MF,"
+  },
+  {
+   "model": "struct_field_probe_in_bounds",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1724,
+   "symbol": "isPointerInStruct",
+   "pattern": "bool isPointerInStruct(StructType *ST, const int64_t Imm,"
+  },
+  {
+   "model": "array_field_probe_aligned",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1683,
+   "symbol": "isPointerInArray",
+   "pattern": "bool isPointerInArray(ArrayType *AT, const int64_t Imm, int64_t CurPos = 0) {"
+  },
+  {
+   "model": "alloca_probe_in_bounds",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1757,
+   "symbol": "isPointerByLocalStack",
+   "pattern": "bool isPointerByLocalStack(const AllocaInst *AI, int ByteOffset) {"
+  },
+  {
+   "model": "alloca_element_offset_reduced",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1757,
+   "symbol": "isPointerByLocalStack",
+   "pattern": "bool isPointerByLocalStack(const AllocaInst *AI, int ByteOffset) {"
+  },
+  {
+   "model": "tracked_slot_last_byte",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1113,
+   "symbol": "overlapsTrackedSlot",
+   "pattern": "static bool overlapsTrackedSlot(int FI, int64_t AccessByteOff,"
+  },
+  {
+   "model": "stackcheck_mask_sets_one",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 2011,
+   "symbol": "placeStackCheck",
+   "pattern": "static void placeStackCheck(MachineFunction &MF, MachineInstr &MI,"
+  },
+  {
+   "model": "stackcheck_mask_clears_one",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 2011,
+   "symbol": "placeStackCheck",
+   "pattern": "static void placeStackCheck(MachineFunction &MF, MachineInstr &MI,"
+  },
+  {
+   "model": "a64_loadstackoffset_scaled",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 339,
+   "symbol": "getLoadStackOffset",
+   "pattern": "int getLoadStackOffset(const MachineInstr &MI) const {"
+  },
+  {
+   "model": "a64_storestackoffset_scaled",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 352,
+   "symbol": "getStoreStackOffset",
+   "pattern": "int getStoreStackOffset(const MachineInstr &MI) const {"
+  },
+  {
+   "model": "array_bytes_no_overflow_elt8",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "array_bytes_no_overflow_elt4",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1294,
+   "symbol": "getArrayAllocationBytes",
+   "pattern": "static uint64_t getArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "array_known_zero_segment",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1340,
+   "symbol": "getBoundedArrayAllocationBytes",
+   "pattern": "static uint64_t getBoundedArrayAllocationBytes(const GCStatepointInst *SP) {"
+  },
+  {
+   "model": "alloc_store_end_in_object",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1512,
+   "symbol": "isAllocationSlotStore",
+   "pattern": "static bool isAllocationSlotStore(CallInst *Access) {"
+  },
+  {
+   "model": "alloc_store_after_header",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1512,
+   "symbol": "isAllocationSlotStore",
+   "pattern": "static bool isAllocationSlotStore(CallInst *Access) {"
+  },
+  {
+   "model": "alloc_store_unknown_size",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1512,
+   "symbol": "isAllocationSlotStore",
+   "pattern": "static bool isAllocationSlotStore(CallInst *Access) {"
+  },
+  {
+   "model": "alloc_field_strictly_inside",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 817,
+   "symbol": "isAllocatedObjectField",
+   "pattern": "static bool isAllocatedObjectField(GEPOperator *GEP) {"
+  },
+  {
+   "model": "gep_const_offset_in_object",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1907,
+   "symbol": "isGEPInBoundedObject",
+   "pattern": "static bool isGEPInBoundedObject(GEPOperator *GEP, uint64_t ObjBytes,"
+  },
+  {
+   "model": "gep_scaled_index_in_object",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1907,
+   "symbol": "isGEPInBoundedObject",
+   "pattern": "static bool isGEPInBoundedObject(GEPOperator *GEP, uint64_t ObjBytes,"
+  },
+  {
+   "model": "deref_extent_requires_liveness",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1784,
+   "symbol": "getKnownSlotExtent",
+   "pattern": "static uint64_t getKnownSlotExtent(Value *Ptr, const DataLayout &DL) {"
+  },
+  {
+   "model": "nonnull_recursion_bounded",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 875,
+   "symbol": "condImpliesNonNull",
+   "pattern": "static bool condImpliesNonNull(Value *Cond, bool NeedTrue, Value *CanonVal,"
+  },
+  {
+   "model": "a64_addsp_three_part_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+   "line": 53,
+   "symbol": "AArch64AsmPrinter.emitAddSP",
+   "pattern": "void AArch64AsmPrinter::emitAddSP(unsigned AddSize) {"
+  },
+  {
+   "model": "a64_subsp_three_part_exact",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+   "line": 95,
+   "symbol": "AArch64AsmPrinter.emitSubSP",
+   "pattern": "void AArch64AsmPrinter::emitSubSP(unsigned Size) {"
+  },
+  {
+   "model": "a64_subsp_mid_uimm12",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+   "line": 95,
+   "symbol": "AArch64AsmPrinter.emitSubSP",
+   "pattern": "void AArch64AsmPrinter::emitSubSP(unsigned Size) {"
+  },
+  {
+   "model": "a64_ffi_frame_movk_recompose",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+   "line": 244,
+   "symbol": "AArch64AsmPrinter.extendStackAndInsertFFIInfoForJmp",
+   "pattern": "void AArch64AsmPrinter::extendStackAndInsertFFIInfoForJmp("
+  },
+  {
+   "model": "a64_ffi_frame_imm16",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp",
+   "line": 244,
+   "symbol": "AArch64AsmPrinter.extendStackAndInsertFFIInfoForJmp",
+   "pattern": "void AArch64AsmPrinter::extendStackAndInsertFFIInfoForJmp("
+  },
+  {
+   "model": "x86_stackcmp_flag_size_split",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+   "line": 38,
+   "symbol": "X86AsmPrinter.emitStackCmp",
+   "pattern": "void X86AsmPrinter::emitStackCmp(const MachineInstr &MI) {"
+  },
+  {
+   "model": "x86_stackcheck_flag",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+   "line": 61,
+   "symbol": "X86AsmPrinter.emitCJStackCheck",
+   "pattern": "void X86AsmPrinter::emitCJStackCheck(const MachineInstr &MI) {"
+  },
+  {
+   "model": "x86_sofe_flag",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+   "line": 92,
+   "symbol": "X86AsmPrinter.emitSOFECall",
+   "pattern": "int X86AsmPrinter::emitSOFECall(const MachineInstr &MI) {"
+  },
+  {
+   "model": "x86_sofe_align_down",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+   "line": 92,
+   "symbol": "X86AsmPrinter.emitSOFECall",
+   "pattern": "int X86AsmPrinter::emitSOFECall(const MachineInstr &MI) {"
+  },
+  {
+   "model": "x86_stackgrow_flag",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp",
+   "line": 157,
+   "symbol": "X86AsmPrinter.emitStackGrow",
+   "pattern": "int X86AsmPrinter::emitStackGrow(const MachineInstr &MI) {"
+  },
+  {
+   "model": "a64_step_shift_defined",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp",
+   "line": 436,
+   "symbol": "FrameVerifier.stepAArch64",
+   "pattern": "bool FrameVerifier::stepAArch64(const MachineInstr &MI, StringRef Name,"
+  },
+  {
+   "model": "x86_spillslot_operand_window",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp",
+   "line": 301,
+   "symbol": "FrameVerifier.spillSlot",
+   "pattern": "Offset FrameVerifier::spillSlot(const MachineInstr &MI,"
+  },
+  {
+   "model": "stack_limit_reported",
+   "repo": "cjcj-llvm",
+   "file": "llvm/include/llvm/CodeGen/CangjieStackSizeCheck.h",
+   "line": 64,
+   "symbol": "checkCangjieStackSize",
+   "pattern": "inline void checkCangjieStackSize(const MachineFunction &MF,"
+  }
+ ]
+}

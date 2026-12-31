@@ -22,10 +22,13 @@ def pop_steal(c,size):
     steal=And(valid,m.top==m.other)
     m.step(1,2,'steal CAS',top=pick(steal,m.other+s.number(r'topPtr, t, t \+ (\d+)'),m.top),
            stolen=pick(steal,m.other+1,0))
-    m.check(Implies(And(m.p0==4,m.p1==0),m.top==int(size==1)),Or(m.pop==0,m.pop==size),Or(m.stolen==0,m.stolen==1),
-            Or(m.pop==0,m.pop!=m.stolen),
-            Implies(And(m.p0==4,m.p1==3),And(m.bot>=m.top,
-                m.bot-m.top+bit(m.pop!=0)+bit(m.stolen!=0)==size)))
+    m.prove(c,
+        deque_last_race=Or(m.pop==0,m.pop!=m.stolen),
+        deque_loser=Implies(m.stolen>0,m.pop==0),
+        deque_restore=Implies(m.p0==4,m.top<=m.bot),
+        deque_empty=Implies(And(m.p0>=1,m.p1==3,m.stolen!=0),m.limit>m.other),
+        deque_lifo=Implies(And(m.p0==4,m.p1==0),And(m.top==0,m.pop==size)),
+        deque_fifo=Implies(And(m.p1==3,m.p0==0),And(m.top==1,m.stolen==1)))
     return m
 add=group(pop_steal,1)
 add('deque_last_race','dq:popBottom','t < b','t <= b','singleton has at most one winner')
@@ -50,7 +53,10 @@ def reuse(c):
     full=p.cmp('b - t >= Int64(ring.capacity)',m.bot-m.top,1)
     m.step(2,0,'check capacity',Not(full),replaced=bit(m.top==0))
     m.step(2,1,'reuse physical slot',slot=2,bot=m.bot+p.number(r'b \+ (\d+)'))
-    m.check(m.dup==0,m.replaced==0,m.bot-m.top<=1)
+    m.prove(c,
+        deque_aba=m.dup==0,
+        deque_full=m.replaced==0,
+        deque_push_extent=m.bot-m.top<=1)
     return m
 add=group(reuse)
 add('deque_aba','dq:stealTop','atomicCasBoolI64(','blindStore(','slot reuse cannot validate a stale ticket')
@@ -69,7 +75,7 @@ def publish(c):
     m.step(1,0,'sample top')
     m.step(1,1,'sample bottom',seen=m.tail,visible=m.pub if acquire else 0)
     m.step(1,2,'steal payload',m.seen==1,read=m.visible)
-    m.check(Implies(m.p1==3,m.read==1))
+    m.prove(c,deque_release=Implies(m.seen==1,m.pub==1),deque_acquire=Implies(m.p1==3,m.read==1))
     m.cover=[m.p1==3]
     return m
 group(publish)('deque_release','dq:pushBottom','b + 1, MEMORY_ORDER_RELEASE','b + 1, MEMORY_ORDER_RELAXED','bottom publishes payload')
@@ -80,7 +86,7 @@ def resize(c):
     put=c['dq:dequeStoreRingRelease']
     get=c['dq:dequeLoadRingAcquire']
     s=c['dq:stealTop']
-    m=Machine(7,copied=0,desc=0,ptr=0,view=0,tail=0,limit=0,old=0,ring=0)
+    m=Machine(7,copied=0,desc=0,ptr=0,view=0,tail=0,limit=0,old=0,ring=0,imported=0)
     m.step(0,0,'copy old prefix',copied=int(grow.has('while (idx < b)')))
     m.step(0,1,'initialize descriptor',desc=m.copied if grow.has('newRingDesc.write(nextDesc)') else 0)
     m.step(0,2,'publish pointer',ptr=int(grow.has('dequeStoreRingRelease(')),
@@ -90,9 +96,11 @@ def resize(c):
     m.step(1,1,'acquire bottom',limit=m.tail)
     after=s.before('atomicLoadI64(botPtr','dequeLoadRingAcquire(dq)')
     seen=m.ptr if after else m.old
-    m.step(1,2,'read descriptor',ring=seen)
-    m.check(Implies(m.ring==1,m.view==1 if get.has('MEMORY_ORDER_ACQUIRE') else m.view==0),
-            Implies(And(m.p1==3,m.limit==1),m.ring==1))
+    m.step(1,2,'read descriptor',ring=seen,imported=m.view if get.has('MEMORY_ORDER_ACQUIRE') else 0)
+    m.prove(c,grow_copy=Implies(m.ring==1,m.copied==1),
+            grow_pointer=Implies(And(m.p1==3,m.limit==1),m.ring==1),
+            grow_release=Implies(m.ring==1,m.view==1),
+            grow_acquire=Implies(m.ring==1,m.imported==1))
     return m
 add=group(resize)
 add('grow_copy','dq:dequeGrowWithDesc','while (idx < b)','while (idx > b)','published ring includes copied live prefix')
@@ -138,9 +146,14 @@ def startup(c,nowait,fail):
            state=exiting if nowait or close.has('SCHD_STATE_EXITING') else m.state)
     m.step(2,1,'join monitor',joined=m.monitor if stop.has('SCHED_HOOK_PTHREAD_JOIN, g_schmonThreadId') else 0)
     m.step(2,2,'finish stop',state=exited if stop.has('SCHD_STATE_EXITED') else exiting)
-    m.check(m.winners<=1,m.bad==0,Implies(m.p2==3,m.state==exited),
-            Implies(m.p2>=2,m.monitor==m.joined),
-            Implies(And(m.state==running,m.closed==0),m.winners==1))
+    m.prove(c,
+        scheduler_start_once=m.winners<=1,
+        scheduler_stop_gate=m.bad==0,
+        scheduler_monitor_join=Implies(m.p2==3,m.monitor==m.joined),
+        scheduler_stop_lock=Implies(m.p2>=2,m.monitor==m.joined),
+        scheduler_terminal=Implies(m.p2==3,m.state==exited),
+        scheduler_nowait_cas=And(m.winners<=1,m.bad==0),
+        scheduler_failed_create=Implies(And(m.state==running,m.closed==0),m.winners==1))
     return m
 add=group(startup,False,False)
 add('scheduler_start_once','sh:schedLiveScheduleStart','memCasU32(','blindStore(','only one starter wins INIT')
@@ -165,10 +178,41 @@ def admission(c):
            notified=bit(And(left==0,m.live==0,d.has('notifyExitWaiters()'))))
     m.step(1,0,'close admission',live=0)
     m.step(1,1,'finish drain',Or(m.starting==0,not close.has('SCH_STARTING) != 0u32')))
-    m.check(m.bad==0,m.starting==m.active,Implies(m.p1==2,m.active==0))
+    m.prove(c,
+        donation_closed=Implies(m.p1==2,m.active==0),
+        binder_charge=Implies(m.active==1,m.starting==1),
+        binder_return=Implies(m.p0==2,m.starting==0),
+        shutdown_drain=Implies(m.p1==2,m.active==0))
     return m
 add=group(admission)
 add('donation_closed','sh:admitDonation','if (live)','if (true)','closed scheduler rejects donation')
 add('binder_charge','sh:startLocked','+ 1u32','+ 2u32','each admitted binder is counted once')
 add('binder_return','sh:finishStart','- 1u32','- 0u32','finished binder discharges its count')
 add('shutdown_drain','sh:closeAdmission','SCH_STARTING) != 0u32','SCH_STARTING) == 0u32','shutdown drains outstanding starts')
+
+def ui_stop(c):
+    f=c['sh:schedLiveStopSubScheduler']
+    start=c['sh:schedLiveScheduleStart']
+    idle,run,closing,closed=[c.const('sh','SCHD_STATE_'+x) for x in ('INIT','RUNNING','EXITING','EXITED')]
+    m=Machine(8,3,st=idle,x=0,y=0,claim=0,joins=0,started=0,bad=0)
+    m.step(0,0,'start precheck',m.st==idle)
+    won=Or(m.st==idle,not start.has('memCasU32(u64ToU32Ptr(sch + SCH_OFF_STATE), SCHD_STATE_INIT'))
+    m.step(0,1,'start CAS',started=bit(won),st=pick(won,run,m.st),bad=bit(And(won,m.claim>0)))
+    for t,key in [(1,'x'),(2,'y')]:
+        old=m.v[key]
+        m.step(t,0,'stop snapshot',**{key:m.st})
+        valid=And(Or(old!=closing,not f.has('before == SCHD_STATE_EXITING')),
+                  Or(old!=closed,not f.has('before == SCHD_STATE_EXITED')))
+        success=And(valid,Or(old==m.st,not f.has('memCasU32(state, before, SCHD_STATE_EXITING)')))
+        m.step(t,1,'claim shutdown',go=pick(success,2,3),st=pick(success,closing,m.st),
+               claim=m.claim+bit(success))
+        m.step(t,2,'stop outside and join',joins=m.joins+1,st=closed)
+    m.prove(c,ui_stop_cas=m.claim<=1,ui_stop_exit=m.joins<=1,
+            ui_stop_final=Implies(m.joins>0,m.st==closed),ui_start_stop=m.bad==0)
+    return m
+add=group(ui_stop)
+key='sh:schedLiveStopSubScheduler'
+add('ui_stop_cas',key,'memCasU32(state, before, SCHD_STATE_EXITING)','blindStore(state, SCHD_STATE_EXITING)','one UI shutdown claim despite two stale loads')
+add('ui_stop_exit',key,'before == SCHD_STATE_EXITING','false','EXITING excludes a duplicate join')
+add('ui_stop_final',key,'before == SCHD_STATE_EXITED','false','EXITED cannot reopen to EXITING')
+add('ui_start_stop','sh:schedLiveScheduleStart','memCasU32(','blindStore(','UI startup cannot overtake a successful stop')

@@ -3,17 +3,17 @@
 | 仓库 | 包 | 文件 | 符号 | L0 | L1 | L2 | L3 | L2 + L3 占比 | 源码决策点 | L0 决策点 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | cjcj-runtime | 14 | 142 | 4,840 | 399 | 3 | 4,438 | 0 | 91.69% | 13,434 | 2 |
-| cjcj | 24 | 802 | 25,186 | 1,508 | 8 | 23,655 | 15 | 93.98% | 94,380 | 114 |
+| cjcj | 24 | 802 | 25,186 | 1,508 | 8 | 23,655 | 15 | 93.98% | 94,381 | 114 |
 | cangjie-runtime | 49 | 568 | 14,084 | 1,169 | 61 | 12,669 | 185 | 91.27% | 24,186 | 121 |
-| cangjie-stdx | 48 | 358 | 8,843 | 1,570 | 37 | 6,904 | 332 | 81.83% | 19,520 | 1,388 |
+| cangjie-stdx | 48 | 358 | 8,843 | 445 | 37 | 8,029 | 332 | 94.55% | 19,520 | 21 |
 | cjcj-tools | 10 | 241 | 3,340 | 200 | 7 | 3,133 | 0 | 93.80% | 15,072 | 6 |
-| **合计** | 145 | 2,111 | 56,293 | 4,846 | 116 | 50,799 | 532 | 91.19% | 166,592 | 1,631 |
+| **合计** | 145 | 2,111 | 56,293 | 3,721 | 116 | 51,924 | 532 | 93.18% | 166,593 | 264 |
 
-仅统计有函数体的实现时，共 53,345 个，其中 L0 2,118 个、L1 36 个、L2 50,659 个、L3 532 个。
+仅统计有函数体的实现时，共 53,345 个，其中 L0 993 个、L1 36 个、L2 51,784 个、L3 532 个。
 
 ## 统计口径
 
-- 按声明位置去重，每个符号只计最高等级。共读取 221 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。172 个套件有可定位的正向验证与负对照记录。
+- 按声明位置去重，每个符号只计最高等级。共读取 225 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。176 个套件有可定位的正向验证与负对照记录。
 - **L0** 暂无可唯一归属的引用。仅文件命中、类型名、普通代码片段和无法区分的重载均不加分。
 - **L1** 有明确声明锚点或结构、ABI、MC 检查。未通过、超时或缺少对应负对照证据的模型最多计入此级。
 - **L2** 声明明确关联到形式模型，回放成功且有相应负对照被拒绝的记录。模型只覆盖选定性质。
@@ -192,56 +192,56 @@
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 16 | `SM4.encrypt` | `src/stdx/crypto/crypto/sm4.cj:507:12` |
-| 2 | 16 | `ContextKey.configure` | `src/stdx/net/tls/context_cache.cj:83:5` |
-| 3 | 16 | `SignatureSchemeType.==` | `src/stdx/net/tls/tls_signature.cj:93:12` |
-| 4 | 16 | `SeeingPrimitiveTypeAndDot` | `src/stdx/syntax/native/ParserSyntaxImpl.h:101:10` |
-| 5 | 15 | `TlsContext.decryptCallbackWrapper` | `src/stdx/net/tls/handshake.cj:99:13` |
-| 6 | 15 | `SignatureSchemeType.toString` | `src/stdx/net/tls/tls_signature.cj:74:12` |
-| 7 | 15 | `ParserSyntaxImpl.Peek` | `src/stdx/syntax/native/ParserSyntaxImpl.cpp:40:14` |
-| 8 | 14 | `parseAndCheckSignatureAlgorithm` | `src/stdx/crypto/x509/der_cert.cj:203:1` |
-| 9 | 14 | `SignatureAlgorithm.toString` | `src/stdx/crypto/x509/signature.cj:66:21` |
-| 10 | 13 | `KeylessGetEcParams` | `src/stdx/net/tls/native/provider_keymgt.c:442:13` |
-| 11 | 13 | `SeeingPrimitiveTypeAndLParen` | `src/stdx/syntax/native/ParserSyntaxImpl.h:91:10` |
-| 12 | 12 | `TlsContext.signCallbackWrapper` | `src/stdx/net/tls/handshake.cj:62:13` |
-| 13 | 12 | `Mgf1` | `src/stdx/net/tls/native/provider_signature.c:144:12` |
-| 14 | 11 | `KeylessRsaSign` | `src/stdx/net/tls/native/provider_signature.c:962:12` |
-| 15 | 10 | `SM4.decrypt` | `src/stdx/crypto/crypto/sm4.cj:364:12` |
-| 16 | 10 | `KeylessImportRsa` | `src/stdx/net/tls/native/provider_keymgt.c:103:12` |
-| 17 | 9 | `getHashName` | `src/stdx/crypto/digest/hmac.cj:75:1` |
-| 18 | 9 | `Curve.getNum` | `src/stdx/crypto/keys/ecdsa.cj:18:5` |
-| 19 | 9 | `GeneralPrivateKey.decodeFromPem` | `src/stdx/crypto/keys/keys.cj:245:22` |
-| 20 | 9 | `getDigest` | `src/stdx/crypto/keys/rsa.cj:451:1` |
-| 21 | 9 | `encryptOAEP` | `src/stdx/crypto/keys/rsa.cj:620:8` |
-| 22 | 9 | `encryptSM2` | `src/stdx/crypto/keys/sm2.cj:271:1` |
-| 23 | 9 | `decryptSM2` | `src/stdx/crypto/keys/sm2.cj:319:1` |
-| 24 | 9 | `X509Name.toString` | `src/stdx/crypto/x509/certificate.cj:503:21` |
-| 25 | 9 | `DerField.asTime` | `src/stdx/crypto/x509/der.cj:41:5` |
-| 26 | 9 | `DigestLenFor` | `src/stdx/net/tls/native/provider_signature.c:744:15` |
-| 27 | 9 | `BuildRemoteAlg` | `src/stdx/net/tls/native/provider_signature.c:781:12` |
-| 28 | 8 | `signWithPadding` | `src/stdx/crypto/keys/rsa.cj:465:1` |
-| 29 | 8 | `decryptOAEP` | `src/stdx/crypto/keys/rsa.cj:719:8` |
-| 30 | 8 | `X509Certificate.init` | `src/stdx/crypto/x509/certificate.cj:30:12` |
-| 31 | 8 | `SignatureAlgorithm.getDigest` | `src/stdx/crypto/x509/signature.cj:86:5` |
-| 32 | 8 | `ContextKey.init` | `src/stdx/net/tls/context_cache.cj:32:5` |
-| 33 | 8 | `KeylessPssPrepareBuffers` | `src/stdx/net/tls/native/provider_signature.c:211:12` |
-| 34 | 8 | `ResolveMd` | `src/stdx/net/tls/native/provider_signature.c:529:22` |
-| 35 | 8 | `TlsRawSocket.tryHandshake` | `src/stdx/net/tls/stream.cj:408:13` |
-| 36 | 7 | `generateRSA` | `src/stdx/crypto/keys/rsa.cj:273:8` |
-| 37 | 7 | `encryptPKCS1` | `src/stdx/crypto/keys/rsa.cj:581:8` |
-| 38 | 7 | `TlsContext.configureVerifyMode` | `src/stdx/net/tls/handshake.cj:273:13` |
-| 39 | 7 | `DefaultDigestForKey` | `src/stdx/net/tls/native/provider_keymgt.c:375:20` |
-| 40 | 7 | `KeylessPssComputeDigest` | `src/stdx/net/tls/native/provider_signature.c:236:12` |
-| 41 | 7 | `TlsRawSocket.fill` | `src/stdx/net/tls/stream.cj:483:13` |
-| 42 | 7 | `TlsClientConfig.certificate` | `src/stdx/net/tls/tls_client_config.cj:141:16` |
-| 43 | 7 | `TokenWriter.GetTokenLength` | `src/stdx/syntax/native/TokenWriter.h:31:15` |
-| 44 | 6 | `GeneralPrivateKey.decryptImpl` | `src/stdx/crypto/keys/keys.cj:288:27` |
-| 45 | 6 | `verifyWithPadding` | `src/stdx/crypto/keys/rsa.cj:523:1` |
-| 46 | 6 | `decryptPKCS1` | `src/stdx/crypto/keys/rsa.cj:683:8` |
-| 47 | 6 | `generateSM2Key` | `src/stdx/crypto/keys/sm2.cj:184:8` |
-| 48 | 6 | `X509CsrBlob.init` | `src/stdx/crypto/x509/csr_blob.cj:36:5` |
-| 49 | 6 | `X500Principal.toString` | `src/stdx/crypto/x509/der_principal.cj:37:21` |
-| 50 | 6 | `DerClass.==` | `src/stdx/crypto/x509/der_type.cj:62:21` |
+| 1 | 12 | `Mgf1` | `src/stdx/net/tls/native/provider_signature.c:144:12` |
+| 2 | 8 | `ContextKey.init` | `src/stdx/net/tls/context_cache.cj:32:5` |
+| 3 | 1 | `CipherSuite.init` | `src/stdx/net/tls/cipher_suite.cj:14:5` |
+| 4 | 0 | `Mailbox.add` | `src/stdx/actors/mailbox.cj:26:5` |
+| 5 | 0 | `Mailbox.remove` | `src/stdx/actors/mailbox.cj:27:5` |
+| 6 | 0 | `CHIRAnno.create` | `src/stdx/chir/chir_anno.cj:44:12` |
+| 7 | 0 | `CHIRAnno.defaultValue` | `src/stdx/chir/chir_anno.cj:46:12` |
+| 8 | 0 | `CHIRAnno.get` | `src/stdx/chir/chir_anno.cj:48:5` |
+| 9 | 0 | `CHIRAnno.set` | `src/stdx/chir/chir_anno.cj:50:5` |
+| 10 | 0 | `FuncCall.getArgs` | `src/stdx/chir/expression.cj:1658:12` |
+| 11 | 0 | `Value.calculateHashCode` | `src/stdx/chir/value.cj:261:20` |
+| 12 | 0 | `CJ_TAR_GetMode` | `src/stdx/compress/tar/native.cj:90:9` |
+| 13 | 0 | `CJ_TAR_GetUid` | `src/stdx/compress/tar/native.cj:92:9` |
+| 14 | 0 | `CJ_TAR_GetGid` | `src/stdx/compress/tar/native.cj:94:9` |
+| 15 | 0 | `CJ_TAR_GetUserName` | `src/stdx/compress/tar/native.cj:96:9` |
+| 16 | 0 | `CJ_TAR_GetGroupName` | `src/stdx/compress/tar/native.cj:98:9` |
+| 17 | 0 | `CJ_TAR_GetDeviceMajor` | `src/stdx/compress/tar/native.cj:100:9` |
+| 18 | 0 | `CJ_TAR_GetDeviceMinor` | `src/stdx/compress/tar/native.cj:102:9` |
+| 19 | 0 | `CJ_TAR_SetMode` | `src/stdx/compress/tar/native.cj:105:9` |
+| 20 | 0 | `CJ_TAR_SetUid` | `src/stdx/compress/tar/native.cj:107:9` |
+| 21 | 0 | `CJ_TAR_SetGid` | `src/stdx/compress/tar/native.cj:109:9` |
+| 22 | 0 | `CJ_TAR_SetUserName` | `src/stdx/compress/tar/native.cj:111:9` |
+| 23 | 0 | `CJ_TAR_SetGroupName` | `src/stdx/compress/tar/native.cj:113:9` |
+| 24 | 0 | `CJ_TAR_SetAccessTime` | `src/stdx/compress/tar/native.cj:116:9` |
+| 25 | 0 | `CJ_TAR_SetChangeTime` | `src/stdx/compress/tar/native.cj:119:9` |
+| 26 | 0 | `CJ_CreateZlibStream` | `src/stdx/compress/zlib/native.cj:70:9` |
+| 27 | 0 | `CJ_SetInput` | `src/stdx/compress/zlib/native.cj:73:9` |
+| 28 | 0 | `CJ_SetOutput` | `src/stdx/compress/zlib/native.cj:76:9` |
+| 29 | 0 | `CJ_FreeZlibStream` | `src/stdx/compress/zlib/native.cj:79:9` |
+| 30 | 0 | `CJ_ZlibStreamEncodeInit` | `src/stdx/compress/zlib/native.cj:82:9` |
+| 31 | 0 | `CJ_ZlibStreamEncode` | `src/stdx/compress/zlib/native.cj:85:9` |
+| 32 | 0 | `CJ_ZlibStreamEncodeFini` | `src/stdx/compress/zlib/native.cj:99:9` |
+| 33 | 0 | `CJ_ZlibStreamDecodeInit` | `src/stdx/compress/zlib/native.cj:102:9` |
+| 34 | 0 | `CJ_ZlibStreamDecode` | `src/stdx/compress/zlib/native.cj:104:9` |
+| 35 | 0 | `CJ_ZlibStreamDecodeFini` | `src/stdx/compress/zlib/native.cj:118:9` |
+| 36 | 0 | `CryptoKit.getRandomGen` | `src/stdx/crypto/common/crypto_kit.cj:12:5` |
+| 37 | 0 | `CryptoKit.publicKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:13:5` |
+| 38 | 0 | `CryptoKit.publicKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:14:5` |
+| 39 | 0 | `CryptoKit.privateKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:15:5` |
+| 40 | 0 | `CryptoKit.privateKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:16:5` |
+| 41 | 0 | `CryptoKit.privateKeyFromDer` | `src/stdx/crypto/common/crypto_kit.cj:17:5` |
+| 42 | 0 | `CryptoKit.privateKeyFromPem` | `src/stdx/crypto/common/crypto_kit.cj:18:5` |
+| 43 | 0 | `CryptoKit.dhParametersFromDer` | `src/stdx/crypto/common/crypto_kit.cj:19:5` |
+| 44 | 0 | `CryptoKit.dhParametersFromPem` | `src/stdx/crypto/common/crypto_kit.cj:20:5` |
+| 45 | 0 | `CryptoKit.certificateFromDer` | `src/stdx/crypto/common/crypto_kit.cj:21:5` |
+| 46 | 0 | `CryptoKit.certificateFromPem` | `src/stdx/crypto/common/crypto_kit.cj:22:5` |
+| 47 | 0 | `Key.encodeToDer` | `src/stdx/crypto/common/keys.cj:19:5` |
+| 48 | 0 | `Key.encodeToPem` | `src/stdx/crypto/common/keys.cj:25:5` |
+| 49 | 0 | `Key.decodeDer` | `src/stdx/crypto/common/keys.cj:31:12` |
+| 50 | 0 | `Key.decodeFromPem` | `src/stdx/crypto/common/keys.cj:37:12` |
 
 ## cjcj-tools · L0 决策点最多的 50 个符号
 

@@ -6,17 +6,15 @@ from pathlib import Path
 from functools import lru_cache
 
 HERE = Path(__file__).resolve().parent
-FORMAL = Path(__file__).resolve().parents[2]
+FORMAL = HERE.parents[1]
 sys.path[:0] = [str(FORMAL/'engines/symbol_coverage_engine'), str(FORMAL/'scripts')]
 import symbol_coverage as sc
 import check_source_anchors as check
 
 SUITE = 'concurrency_bmc_wave34'
 RT, STD, X = 'cjcj-runtime', 'cangjie-runtime', 'cangjie-stdx'
-ROOT = {
-    repo: Path(os.getenv(env, HERE.parents[2] / repo))
-    for repo, env in ((RT, "RT_ROOT"), (STD, "STDLIB_ROOT"), (X, "STDX_ROOT"))
-}
+ROOT = {r: Path(os.getenv(e+'_ROOT', FORMAL/r)) for r,e in (
+    (RT,'RT'),(STD,'STDLIB'),(X,'STDX'))}
 FILES = {}
 for repo,base,names in [
     (STD,'stdlib/libs/std/sync','mu=reentrant_mutex mon=monitor rw=reentrant_read_write_mutex lock=read_write_lock se=semaphore ba=barrier co=sync_counter at=atomic sl=sync_list mx=mutex_cjnative'),

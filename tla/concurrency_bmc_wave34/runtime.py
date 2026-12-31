@@ -22,8 +22,12 @@ def futex(c):
     m.step(1,1,'post CAS',go=pick(won,2,0),word=If(won,nxt,m.word))
     m.step(1,2,'wake sleeping carrier',asleep=pick(And(m.old==sleeping,post.has('sysFutexWakeAddr')),0,m.asleep))
     tokens=If(m.word==sleeping,zero,m.word)
-    m.check(tokens+z.ZeroExt(24,m.taken)==z.ZeroExt(24,bit(m.p1>=2)),
-            Implies(m.p1==3,m.asleep==0),Or(m.enabled(),m.taken==1))
+    m.prove(c,
+        parker_publish=Implies(And(m.p1>=2,m.taken==0),tokens==1),
+        parker_wake=Implies(m.p1==3,m.asleep==0),
+        parker_cas=tokens+z.ZeroExt(24,m.taken)==z.ZeroExt(24,bit(m.p1>=2)),
+        parker_compare=Or(m.enabled(),m.taken==1),
+        parker_consume=Implies(m.taken==1,tokens==0))
     return m
 add=group(futex)
 add('parker_publish','sh:futexSemPost','{ 1u32 }','{ 0u32 }','post replaces sleep marker with a credit')
@@ -42,7 +46,9 @@ def native_sem(c):
         m.step(t,1,'decrement',go=pick(Or(old==0,ok),2,1),
                takes=m.takes+bit(ok),word=If(And(old==m.word,old!=0),old-f.number(r'cur - (\d+)u32'),m.word),
                **{k:m.word if f.has('cur = prev') else old})
-    m.check(m.takes<=1,m.word+z.ZeroExt(24,m.takes)==1)
+    m.prove(c,
+        native_sem_cas=m.takes<=1,
+        native_sem_unit=m.word+z.ZeroExt(24,m.takes)==1)
     return m
 add=group(native_sem)
 add('native_sem_cas','sy:semTryDec','prev == cur','true','failed CAS grants no permit')
@@ -61,7 +67,11 @@ def sempark(c):
     m.step(0,3,'park callback',asleep=bit(Not(changed)),go=pick(changed,2,5))
     m.step(1,0,'release',count=m.count+r.number(r'atomicFetchAddU32\(semPtr, (\d+)u32'))
     m.step(1,1,'wake registered waiter',asleep=pick(And(m.registered>0,r.has('wakeSequence(')),0,m.asleep))
-    m.check(Implies(m.p1==2,m.asleep==0),m.count+m.taken==bit(m.p1>=1))
+    m.prove(c,
+        sem_park_registered=Implies(m.asleep==1,m.registered==1),
+        sem_park_release=Implies(m.p1==2,m.asleep==0),
+        sem_park_callback=Implies(And(m.asleep==1,m.p1==2),m.count==0),
+        sem_park_expected=Implies(And(m.p1==2,m.taken==0,m.p0==5),m.asleep==0))
     return m
 add=group(sempark)
 add('sem_park_registered','sy:semAcquireImpl','atomicFetchAddU32(wPtr,','skipRegistration(wPtr,','registered sleeper is counted by release')
@@ -83,7 +93,11 @@ def future_wait(c):
     m.step(1,1,'inspect queue and advance',go=pick(m.qinit==1,2,3),
            seq=m.seq+m.qinit*n.number(r'atomicFetchAddU32\(seqPtr, (\d+)u32'))
     m.step(1,2,'wake all',asleep=pick(And(m.registered!=0,n.has('wakeSequence(seqPtr, true)')),0,m.asleep))
-    m.check(Implies(m.p1==3,m.asleep==0))
+    m.prove(c,
+        future_queue_init=Implies(m.asleep==1,m.qinit==1),
+        future_recheck=Implies(And(m.ready==1,m.snap==1),m.asleep==0),
+        future_sequence=Implies(And(m.p1==3,m.asleep==1),m.seq!=m.snap),
+        future_unpark=Implies(m.p1==3,m.asleep==0))
     return m
 add=group(future_wait)
 add('future_queue_init','sy:syncFutureWait','CJ_FUTURE_OFF_WQ_INIT), 1u32','CJ_FUTURE_OFF_WQ_INIT), 0u32','queue published before waiting')
@@ -104,8 +118,11 @@ def condition(c):
     m.step(1,0,'take mutex',m.depth==0,depth=1)
     m.step(1,1,'increment sequence',seq=m.seq+n.number(r'atomicFetchAddU32\(seqPtr, (\d+)u32'))
     m.step(1,2,'notify and unlock',depth=0,asleep=pick(And(m.waiting>0,n.has('wakeSequence(seqPtr, false)')),0,m.asleep))
-    m.check(Implies(m.p1==3,m.asleep==0),Implies(m.p0==4,m.depth==2),
-            Or(m.enabled(),And(m.p0==4,m.p1==3)))
+    m.prove(c,
+        condition_reentrant=Implies(m.p0==4,m.depth==2),
+        condition_register=Implies(m.asleep==1,m.waiting==1),
+        condition_sequence=Implies(m.p1==3,m.seq!=m.snap),
+        condition_wake=Or(m.enabled(),And(m.p0==4,m.p1==3)))
     return m
 add=group(condition)
 add('condition_reentrant','sy:condWaitOnNode','syncMutexLockCount(mutexAddr, savedCount)','syncMutexLockCount(mutexAddr, 1u64)','reacquisition restores recursive depth')
@@ -125,7 +142,10 @@ def spin(c):
         m.step(t,2,'write under lock',data=t+1)
         m.step(t,3,'unlock',state=u.number(r'statePtr, (\d+)u32'),
                pub=m.data if u.has('MEMORY_ORDER_RELEASE') else m.pub,inside=m.inside-1)
-    m.check(m.inside<=1,m.stale==0,Or(m.enabled(),And(m.p0==4,m.p1==4)))
+    m.prove(c,
+        spin_exclusion=m.inside<=1,
+        spin_visibility=m.stale==0,
+        spin_progress=Or(m.enabled(),And(m.p0==4,m.p1==4)))
     return m
 add=group(spin)
 add('spin_exclusion','ap:rawMutexTryLock','memAtomicCasBoolU32','blindStore','poll does not substitute for CAS')
@@ -144,7 +164,11 @@ def nested(c):
     m.step(2,0,'leave safe',m.depth>0)
     allowed=Or(m.depth==0,not l.has('if (pauseVal == 0u32)'))
     m.step(2,1,'pause gate',m.sleep==0,sleep=bit(Not(allowed)),go=pick(allowed,2,1),resumed=bit(And(allowed,m.active>0)))
-    m.check(m.depth==m.active,m.resumed==0,Implies(m.active==0,m.sleep==0))
+    m.prove(c,
+        gc_pause_depth=Implies(And(m.p0==1,m.p1==1),m.depth==2),
+        gc_pause_end=Implies(And(m.p0==2,m.p1==2),m.depth==0),
+        gc_pause_wake=Implies(m.active==0,m.sleep==0),
+        gc_pause_gate=m.resumed==0)
     return m
 add=group(nested)
 add('gc_pause_depth','sr:syncGcPauseBegin','PAUSE), 1u32','PAUSE), 2u32','nested pause count tracks live collectors')

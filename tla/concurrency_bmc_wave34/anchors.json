@@ -51,36 +51,12 @@
       "pattern": "func checkMutexOwned(carrier: ReferenceMutex): Unit {"
     },
     {
-      "model": "monitor_checked_wait",
+      "model": "monitor_wait",
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/sync/monitor.cj",
       "line": 52,
       "symbol": "Monitor.wait",
       "pattern": "public func wait(timeout!: Duration = Duration.Max): Bool {"
-    },
-    {
-      "model": "condition_identity_wait",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/monitor.cj",
-      "line": 127,
-      "symbol": "MultiConditionMonitor.wait",
-      "pattern": "public func wait(condID: ConditionID, timeout!: Duration = Duration.Max): Bool {"
-    },
-    {
-      "model": "monitor_checked_notify",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/monitor.cj",
-      "line": 63,
-      "symbol": "Monitor.notify",
-      "pattern": "public func notify(): Unit {"
-    },
-    {
-      "model": "condition_identity_notify",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/monitor.cj",
-      "line": 141,
-      "symbol": "MultiConditionMonitor.notify",
-      "pattern": "public func notify(condID: ConditionID): Unit {"
     },
     {
       "model": "monitor_checked_notifyAll",
@@ -89,14 +65,6 @@
       "line": 73,
       "symbol": "Monitor.notifyAll",
       "pattern": "public func notifyAll(): Unit {"
-    },
-    {
-      "model": "condition_identity_notifyAll",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/monitor.cj",
-      "line": 156,
-      "symbol": "MultiConditionMonitor.notifyAll",
-      "pattern": "public func notifyAll(condID: ConditionID): Unit {"
     },
     {
       "model": "sem_no_overdraw",
@@ -283,36 +251,12 @@
       "pattern": "public func compareAndSwap(old: Bool, new: Bool): Bool {"
     },
     {
-      "model": "atomic_Int64_load",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/atomic.cj",
-      "line": 408,
-      "symbol": "AtomicInt64.load",
-      "pattern": "public func load(): Int64 {"
-    },
-    {
-      "model": "atomic_Int64_store",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/atomic.cj",
-      "line": 419,
-      "symbol": "AtomicInt64.store",
-      "pattern": "public func store(val: Int64): Unit {"
-    },
-    {
       "model": "atomic_Bool_load",
       "repo": "cangjie-runtime",
       "file": "stdlib/libs/std/sync/atomic.cj",
       "line": 947,
       "symbol": "AtomicBool.load",
       "pattern": "public func load(): Bool {"
-    },
-    {
-      "model": "atomic_Bool_store",
-      "repo": "cangjie-runtime",
-      "file": "stdlib/libs/std/sync/atomic.cj",
-      "line": 960,
-      "symbol": "AtomicBool.store",
-      "pattern": "public func store(val: Bool): Unit {"
     },
     {
       "model": "rw_shared_impl",
@@ -515,36 +459,12 @@
       "pattern": "private func releaseRemovedSlot(index: Int64, lockedState: UInt8): Unit {"
     },
     {
-      "model": "priority_min",
-      "repo": "cangjie-stdx",
-      "file": "src/stdx/actors/priority_queue.cj",
-      "line": 36,
-      "symbol": "ConcurrentPriorityQueue.add",
-      "pattern": "func add(item: T, priority: Int64): Unit {"
-    },
-    {
       "model": "priority_max",
       "repo": "cangjie-stdx",
       "file": "src/stdx/actors/priority_queue.cj",
       "line": 36,
       "symbol": "ConcurrentPriorityQueue.add",
       "pattern": "func add(item: T, priority: Int64): Unit {"
-    },
-    {
-      "model": "plain_min",
-      "repo": "cangjie-stdx",
-      "file": "src/stdx/actors/mailbox.cj",
-      "line": 37,
-      "symbol": "BoundedMailbox.add",
-      "pattern": "public func add(item: Item, priority: Int64): Unit {"
-    },
-    {
-      "model": "plain_max",
-      "repo": "cangjie-stdx",
-      "file": "src/stdx/actors/mailbox.cj",
-      "line": 37,
-      "symbol": "BoundedMailbox.add",
-      "pattern": "public func add(item: Item, priority: Int64): Unit {"
     },
     {
       "model": "priority_forward",
@@ -657,14 +577,6 @@
       "line": 35,
       "symbol": "ActorFuture.get",
       "pattern": "public func get(): T {"
-    },
-    {
-      "model": "future_read_get_1",
-      "repo": "cangjie-stdx",
-      "file": "src/stdx/actors/actor_future.cj",
-      "line": 48,
-      "symbol": "ActorFuture.get",
-      "pattern": "public func get(timeout: Duration): Option<T> {"
     },
     {
       "model": "future_read_tryGet",
@@ -921,6 +833,38 @@
       "line": 2987,
       "symbol": "closeAdmission",
       "pattern": "func closeAdmission(sch: UInt64): Unit {"
+    },
+    {
+      "model": "ui_stop_cas",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 6538,
+      "symbol": "schedLiveStopSubScheduler",
+      "pattern": "public func schedLiveStopSubScheduler(sch: UInt64): Int8 {"
+    },
+    {
+      "model": "ui_stop_exit",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 6538,
+      "symbol": "schedLiveStopSubScheduler",
+      "pattern": "public func schedLiveStopSubScheduler(sch: UInt64): Int8 {"
+    },
+    {
+      "model": "ui_stop_final",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 6538,
+      "symbol": "schedLiveStopSubScheduler",
+      "pattern": "public func schedLiveStopSubScheduler(sch: UInt64): Int8 {"
+    },
+    {
+      "model": "ui_start_stop",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 4141,
+      "symbol": "schedLiveScheduleStart",
+      "pattern": "public func schedLiveScheduleStart(): Int32 {"
     },
     {
       "model": "parker_publish",
@@ -1313,6 +1257,38 @@
       "line": 168,
       "symbol": "zClaimPage",
       "pattern": "func zClaimPage(h: UInt64): UInt64 {"
+    },
+    {
+      "model": "hs_reattach",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/handshake.cj",
+      "line": 240,
+      "symbol": "targetReattachNextIncarnation",
+      "pattern": "public func targetReattachNextIncarnation(m: CPointer<HandshakeTargetMutator>): UInt64 {"
+    },
+    {
+      "model": "hs_detached",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/handshake.cj",
+      "line": 229,
+      "symbol": "targetSetGCDetached",
+      "pattern": "public func targetSetGCDetached(m: CPointer<HandshakeTargetMutator>, detached: Bool): Unit {"
+    },
+    {
+      "model": "hs_target",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/handshake.cj",
+      "line": 409,
+      "symbol": "handshakeOpExecuteOn",
+      "pattern": "public func handshakeOpExecuteOn("
+    },
+    {
+      "model": "hs_incarnation",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/handshake.cj",
+      "line": 409,
+      "symbol": "handshakeOpExecuteOn",
+      "pattern": "public func handshakeOpExecuteOn("
     }
   ]
 }

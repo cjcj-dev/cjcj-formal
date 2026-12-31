@@ -20,8 +20,13 @@ def pause(c):
            run=0,frame=int(park.has('zSaveRegisters(')))
     m.step(1,1,'publish safe',safe=int(park.has('handshakeEnterSafe(')))
     m.step(1,2,'return to managed code',And(m.armed==0,m.carrier==0,resume.has('handshakeLeaveSafe(')),run=1,safe=0)
-    m.check(m.scanning*m.run==0,m.stale==0,Implies(m.p0==5,And(m.armed==0,m.carrier==0)),
-            Or(m.enabled(),And(m.p0==5,m.p1==3)))
+    m.prove(c,
+        gc_observe=m.scanning*m.run==0,
+        gc_flush=m.stale==0,
+        gc_frame=Implies(m.scanning==1,m.frame==1),
+        gc_enter=Or(m.enabled(),And(m.p0==5,m.p1==3)),
+        gc_disarm=Implies(m.p0==5,m.armed==0),
+        gc_carrier=Implies(m.p0==5,m.carrier==0))
     return m
 add=group(pause)
 add('gc_observe','zd:zStopMutators','while (!handshakeObservedSafe(s))','while (false)','collector never scans a running mutator')
@@ -46,7 +51,10 @@ def resume_race(c):
     m.step(1,2,'fence and recheck',go=pick(ok,3,0),safe=pick(ok,m.safe,1),managed=bit(ok),
            watermark=pick(And(ok,sync),m.epoch,m.watermark),
            stale=bit(And(ok,m.epoch!=m.watermark,Not(sync))))
-    m.check(m.scan*m.managed==0,m.stale==0,Implies(m.managed==1,m.safe==0))
+    m.prove(c,
+        gc_resume_recheck=m.scan*m.managed==0,
+        gc_resume_epoch=m.stale==0,
+        gc_leave_safe=Implies(m.managed==1,m.safe==0))
     return m
 add=group(resume_race)
 add('gc_resume_recheck','zm:zMutatorResume','ZH_PAUSE_ARMED) == 0u64 &&','ZH_PAUSE_ARMED) != 0u64 ||','pause arriving during exit excludes managed code')
@@ -73,8 +81,14 @@ def epoch(c,task):
         release=scan.has('zStRel(task + TASK_WATERMARK, epoch)') if task else scan.has('zStRel(m + ZM_STACK_WATERMARK, epoch)')
         m.step(t,3,'finish scanning',word=m.epoch if release else m.word,
                busy=m.busy-1,finished=m.finished+1)
-    m.check(m.busy<=1,m.claims<=1,Implies(m.finished==1,m.word==m.epoch),
-            Implies(m.busy==1,(m.word&1)==1),(m.epoch&1)==0)
+    m.prove(c,
+        epoch_cas=m.busy<=1,
+        epoch_busy=m.claims<=1,
+        epoch_once=m.finished<=1,
+        epoch_tag=Implies(m.busy==1,(m.word&1)==1),
+        epoch_even=Implies(m.epoch!=0,m.epoch==2),
+        epoch_carrier_done=Implies(m.finished==1,m.word==m.epoch),
+        epoch_task_done=Implies(m.finished>0,(m.word&1)==0))
     return m
 add=group(epoch,False)
 add('epoch_cas','zr:zClaimStack','atomicCasValU64(','blindStore(','stale snapshot cannot claim an occupied carrier')
@@ -98,7 +112,7 @@ def handshake(c):
     m.step(1,0,'publish unsafe',safe=0)
     wait=And(m.pending==1,leave.has('handshakeLeaveSafeSlow(s)'),slow.has('rawMutexLock(lock)'))
     m.step(1,1,'serialize with remote',Or(Not(wait),m.lock==0),managed=1)
-    m.check(m.managed*m.remote==0)
+    m.prove(c,handshake_leave=m.managed*m.remote==0,handshake_recheck=Implies(m.p1==2,m.remote==0))
     return m
 add=group(handshake)
 add('handshake_leave','hs:handshakeLeaveSafe','handshakeLeaveSafeSlow(s)','','pending handshaker delays managed entry')
@@ -119,8 +133,11 @@ def job(c):
     m.step(1,1,'finish marking',flushed=int(worker.has('zFlushMarkStacks(')))
     m.step(1,2,'acknowledge',word=0 if worker.has('zSignal(w + ZW_JOB, 0u32)') else 1,
            result=m.flushed if send.has('atomicStoreReleaseU32') else 0)
-    m.check(Implies(m.joined==1,And(m.flushed==1,m.view==1)),
-            Or(m.enabled(),And(m.p0==3,m.p1==3)))
+    m.prove(c,
+        gc_job_join=Implies(m.joined==1,m.p1==3),
+        gc_job_flush=Implies(m.joined==1,m.flushed==1),
+        gc_job_ack=Or(m.enabled(),And(m.p0==3,m.p1==3)),
+        gc_job_release=Implies(m.joined==1,m.view==1))
     return m
 add=group(job)
 add('gc_job_join','zd:zRunWorkers','zAwaitChange(','skipWait(','worker finishes before driver returns')
@@ -138,3 +155,25 @@ def pages(c):
     m.check(m.duplicate==0,Implies(And(m.p0==2,m.p1==2,m.p2==2),m.mask==7))
     return m
 group(pages)('gc_page_partition','zd:zClaimPage','ZH_CURSOR), 1u64','ZH_CURSOR), 0u64','driver and two helpers partition three pages')
+
+def lifecycle(c):
+    f=c['hs:handshakeOpExecuteOn']
+    d=c['hs:targetSetGCDetached']
+    r=c['hs:targetReattachNextIncarnation']
+    m=Machine(5,inc=1,detached=0,expected=0,invoked=0,bad=0)
+    m.step(0,0,'capture incarnation',expected=m.inc)
+    # A lifecycle lock excludes detach/reattach while validating and invoking.
+    valid=And(Or(m.detached==0,not f.has('!targetIsGCDetached(thread)')),
+              Or(m.inc==m.expected,not f.has('targetGetIncarnation(thread) == expectedIncarnation')))
+    m.step(0,1,'validate under lifecycle lock',invoked=bit(valid),bad=bit(And(valid,m.p1>0)))
+    m.step(1,0,'detach',m.p0>0,detached=d.number(r'if \(detached\) \{ (\d+)u32'))
+    m.step(1,1,'reattach',detached=0,inc=m.inc+r.number(r'RELAXED\) \+ (\d+)'))
+    m.prove(c,hs_reattach=Implies(m.p1==2,m.inc!=m.expected),
+            hs_detached=Implies(m.p1==1,m.detached==1),hs_target=m.bad==0,
+            hs_incarnation=Implies(And(m.p1==2,m.p0==2),m.bad==0))
+    return m
+add=group(lifecycle)
+add('hs_reattach','hs:targetReattachNextIncarnation','RELAXED) + 1','RELAXED) + 0','reattach invalidates saved generation')
+add('hs_detached','hs:targetSetGCDetached','{ 1u32 }','{ 0u32 }','detach visible to concurrent claim')
+add('hs_target','hs:handshakeOpExecuteOn','!targetIsGCDetached(thread)','true','detached carrier cannot execute old request')
+add('hs_incarnation','hs:handshakeOpExecuteOn','targetGetIncarnation(thread) == expectedIncarnation','true','recycled carrier cannot execute stale request')

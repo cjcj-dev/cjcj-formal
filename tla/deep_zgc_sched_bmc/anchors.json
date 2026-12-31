@@ -1,0 +1,1518 @@
+{
+  "suite": "deep_zgc_sched_bmc",
+  "repo": "cjcj-runtime",
+  "anchors": [
+    {
+      "model": "color_remap_onehot",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 449,
+      "symbol": "ZColorState.flipYoungRelocateStart",
+      "pattern": "public mut func flipYoungRelocateStart(): Unit {"
+    },
+    {
+      "model": "color_init_epoch",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 379,
+      "symbol": "ZColorState.initialize",
+      "pattern": "public mut func initialize(addrOffsetBits: UInt64, aarch64Mode: Bool): Unit {"
+    },
+    {
+      "model": "color_young_relocate_stales",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 449,
+      "symbol": "ZColorState.flipYoungRelocateStart",
+      "pattern": "public mut func flipYoungRelocateStart(): Unit {"
+    },
+    {
+      "model": "color_old_relocate_stales",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 468,
+      "symbol": "ZColorState.flipOldRelocateStart",
+      "pattern": "public mut func flipOldRelocateStart(): Unit {"
+    },
+    {
+      "model": "color_load_bad_test",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 624,
+      "symbol": "ZColorState.isLoadBad",
+      "pattern": "public func isLoadBad(ptr: ZPointer): Bool {"
+    },
+    {
+      "model": "color_young_mark_stales",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 439,
+      "symbol": "ZColorState.flipYoungMarkStart",
+      "pattern": "public mut func flipYoungMarkStart(): Unit {"
+    },
+    {
+      "model": "color_old_mark_stales",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 458,
+      "symbol": "ZColorState.flipOldMarkStart",
+      "pattern": "public mut func flipOldMarkStart(): Unit {"
+    },
+    {
+      "model": "color_mark_bad_test",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 664,
+      "symbol": "ZColorState.isMarkBad",
+      "pattern": "public func isMarkBad(ptr: ZPointer): Bool {"
+    },
+    {
+      "model": "color_load_partition",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 424,
+      "symbol": "ZColorState.setGoodMasks",
+      "pattern": "public mut func setGoodMasks(): Unit {"
+    },
+    {
+      "model": "color_mark_partition",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 424,
+      "symbol": "ZColorState.setGoodMasks",
+      "pattern": "public mut func setGoodMasks(): Unit {"
+    },
+    {
+      "model": "color_store_partition",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 424,
+      "symbol": "ZColorState.setGoodMasks",
+      "pattern": "public mut func setGoodMasks(): Unit {"
+    },
+    {
+      "model": "color_store_extends_mark",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 424,
+      "symbol": "ZColorState.setGoodMasks",
+      "pattern": "public mut func setGoodMasks(): Unit {"
+    },
+    {
+      "model": "color_mark_carries_old",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 424,
+      "symbol": "ZColorState.setGoodMasks",
+      "pattern": "public mut func setGoodMasks(): Unit {"
+    },
+    {
+      "model": "color_store_carries_remset",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 424,
+      "symbol": "ZColorState.setGoodMasks",
+      "pattern": "public mut func setGoodMasks(): Unit {"
+    },
+    {
+      "model": "color_remembered_onehot",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 439,
+      "symbol": "ZColorState.flipYoungMarkStart",
+      "pattern": "public mut func flipYoungMarkStart(): Unit {"
+    },
+    {
+      "model": "color_marked_young_onehot",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 439,
+      "symbol": "ZColorState.flipYoungMarkStart",
+      "pattern": "public mut func flipYoungMarkStart(): Unit {"
+    },
+    {
+      "model": "color_marked_old_onehot",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 458,
+      "symbol": "ZColorState.flipOldMarkStart",
+      "pattern": "public mut func flipOldMarkStart(): Unit {"
+    },
+    {
+      "model": "color_finalizable_onehot",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 458,
+      "symbol": "ZColorState.flipOldMarkStart",
+      "pattern": "public mut func flipOldMarkStart(): Unit {"
+    },
+    {
+      "model": "color_young_epoch_classify",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 656,
+      "symbol": "ZColorState.isOldLoadGood",
+      "pattern": "public func isOldLoadGood(ptr: ZPointer): Bool {"
+    },
+    {
+      "model": "color_old_epoch_classify",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 648,
+      "symbol": "ZColorState.isYoungLoadGood",
+      "pattern": "public func isYoungLoadGood(ptr: ZPointer): Bool {"
+    },
+    {
+      "model": "color_heal_accepted",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "line": 688,
+      "symbol": "ZColorState.isStoreBad",
+      "pattern": "public func isStoreBad(ptr: ZPointer): Bool {"
+    },
+    {
+      "model": "storebuf_push_floor",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 192,
+      "symbol": "zStoreBarrierBufferTryPush",
+      "pattern": "public func zStoreBarrierBufferTryPush("
+    },
+    {
+      "model": "storebuf_push_align",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 192,
+      "symbol": "zStoreBarrierBufferTryPush",
+      "pattern": "public func zStoreBarrierBufferTryPush("
+    },
+    {
+      "model": "storebuf_pop_ceiling",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 222,
+      "symbol": "zStoreBarrierBufferPop",
+      "pattern": "public func zStoreBarrierBufferPop(bufPtr: CPointer<ZStoreBarrierBuffer>): ZStoreBarrierPopR"
+    },
+    {
+      "model": "storebuf_conserve",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 222,
+      "symbol": "zStoreBarrierBufferPop",
+      "pattern": "public func zStoreBarrierBufferPop(bufPtr: CPointer<ZStoreBarrierBuffer>): ZStoreBarrierPopR"
+    },
+    {
+      "model": "storebuf_write_index",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 192,
+      "symbol": "zStoreBarrierBufferTryPush",
+      "pattern": "public func zStoreBarrierBufferTryPush("
+    },
+    {
+      "model": "storebuf_read_index",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 222,
+      "symbol": "zStoreBarrierBufferPop",
+      "pattern": "public func zStoreBarrierBufferPop(bufPtr: CPointer<ZStoreBarrierBuffer>): ZStoreBarrierPopR"
+    },
+    {
+      "model": "heal_LoadGood_keeps_store",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 495,
+      "symbol": "zBarrierSelfHealLoadGood",
+      "pattern": "public func zBarrierSelfHealLoadGood("
+    },
+    {
+      "model": "heal_LoadGood_leaves_no_stale",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 495,
+      "symbol": "zBarrierSelfHealLoadGood",
+      "pattern": "public func zBarrierSelfHealLoadGood("
+    },
+    {
+      "model": "heal_LoadGood_refuses_null",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 495,
+      "symbol": "zBarrierSelfHealLoadGood",
+      "pattern": "public func zBarrierSelfHealLoadGood("
+    },
+    {
+      "model": "heal_MarkGood_keeps_store",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 530,
+      "symbol": "zBarrierSelfHealMarkGood",
+      "pattern": "public func zBarrierSelfHealMarkGood("
+    },
+    {
+      "model": "heal_MarkGood_leaves_no_stale",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 530,
+      "symbol": "zBarrierSelfHealMarkGood",
+      "pattern": "public func zBarrierSelfHealMarkGood("
+    },
+    {
+      "model": "heal_MarkGood_refuses_null",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 530,
+      "symbol": "zBarrierSelfHealMarkGood",
+      "pattern": "public func zBarrierSelfHealMarkGood("
+    },
+    {
+      "model": "heal_StoreGood_keeps_store",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 562,
+      "symbol": "zBarrierSelfHealStoreGood",
+      "pattern": "public func zBarrierSelfHealStoreGood("
+    },
+    {
+      "model": "heal_StoreGood_leaves_no_stale",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_barrier.cj",
+      "line": 562,
+      "symbol": "zBarrierSelfHealStoreGood",
+      "pattern": "public func zBarrierSelfHealStoreGood("
+    },
+    {
+      "model": "fwd_single_winner",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 187,
+      "symbol": "zForwardingLiveInsert",
+      "pattern": "public func zForwardingLiveInsert(entries: CPointer<UInt64>, capacity: UInt64, fromIndex: UI"
+    },
+    {
+      "model": "fwd_probe_masked",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 187,
+      "symbol": "zForwardingLiveInsert",
+      "pattern": "public func zForwardingLiveInsert(entries: CPointer<UInt64>, capacity: UInt64, fromIndex: UI"
+    },
+    {
+      "model": "fwd_entry_populated",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 187,
+      "symbol": "zForwardingLiveInsert",
+      "pattern": "public func zForwardingLiveInsert(entries: CPointer<UInt64>, capacity: UInt64, fromIndex: UI"
+    },
+    {
+      "model": "fwd_from_roundtrip",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 187,
+      "symbol": "zForwardingLiveInsert",
+      "pattern": "public func zForwardingLiveInsert(entries: CPointer<UInt64>, capacity: UInt64, fromIndex: UI"
+    },
+    {
+      "model": "fwd_no_clobber",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 187,
+      "symbol": "zForwardingLiveInsert",
+      "pattern": "public func zForwardingLiveInsert(entries: CPointer<UInt64>, capacity: UInt64, fromIndex: UI"
+    },
+    {
+      "model": "fwd_loser_decodes",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 187,
+      "symbol": "zForwardingLiveInsert",
+      "pattern": "public func zForwardingLiveInsert(entries: CPointer<UInt64>, capacity: UInt64, fromIndex: UI"
+    },
+    {
+      "model": "page_retain_excluded",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 71,
+      "symbol": "zFwdRetainPage",
+      "pattern": "func zFwdRetainPage(fwd: UInt64): Int64 {"
+    },
+    {
+      "model": "page_claim_waits",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 113,
+      "symbol": "zFwdClaimPage",
+      "pattern": "func zFwdClaimPage(fwd: UInt64): Unit {"
+    },
+    {
+      "model": "page_claim_negates",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 113,
+      "symbol": "zFwdClaimPage",
+      "pattern": "func zFwdClaimPage(fwd: UInt64): Unit {"
+    },
+    {
+      "model": "page_release_negative",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 90,
+      "symbol": "zFwdReleasePage",
+      "pattern": "func zFwdReleasePage(fwd: UInt64): Unit {"
+    },
+    {
+      "model": "page_release_positive",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 90,
+      "symbol": "zFwdReleasePage",
+      "pattern": "func zFwdReleasePage(fwd: UInt64): Unit {"
+    },
+    {
+      "model": "page_last_wakes",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 90,
+      "symbol": "zFwdReleasePage",
+      "pattern": "func zFwdReleasePage(fwd: UInt64): Unit {"
+    },
+    {
+      "model": "page_epoch_no_lost_wake",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 58,
+      "symbol": "zFwdWakeWaiters",
+      "pattern": "func zFwdWakeWaiters(fwd: UInt64): Unit {"
+    },
+    {
+      "model": "fwd_claim_once",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 536,
+      "symbol": "zForwardingClaimAtomic",
+      "pattern": "public func zForwardingClaimAtomic(fwdPtr: CPointer<ZForwarding>): Bool {"
+    },
+    {
+      "model": "fwd_done_published",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "line": 566,
+      "symbol": "zForwardingMarkDoneAtomic",
+      "pattern": "public func zForwardingMarkDoneAtomic(fwdPtr: CPointer<ZForwarding>): Unit {"
+    },
+    {
+      "model": "deque_last_unique",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 335,
+      "symbol": "popBottom",
+      "pattern": "public func popBottom(dq: CPointer<WorkStealDeque>): DequePopResult {"
+    },
+    {
+      "model": "deque_steal_unique",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 378,
+      "symbol": "stealTop",
+      "pattern": "public func stealTop(dq: CPointer<WorkStealDeque>): DequeStealResult {"
+    },
+    {
+      "model": "deque_restore_bottom",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 335,
+      "symbol": "popBottom",
+      "pattern": "public func popBottom(dq: CPointer<WorkStealDeque>): DequePopResult {"
+    },
+    {
+      "model": "deque_reserve_first",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 335,
+      "symbol": "popBottom",
+      "pattern": "public func popBottom(dq: CPointer<WorkStealDeque>): DequePopResult {"
+    },
+    {
+      "model": "deque_pop_commits_top",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 335,
+      "symbol": "popBottom",
+      "pattern": "public func popBottom(dq: CPointer<WorkStealDeque>): DequePopResult {"
+    },
+    {
+      "model": "grab_unique",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 508,
+      "symbol": "runqGrab",
+      "pattern": "func runqGrab(dq: CPointer<WorkStealDeque>, dst: CPointer<UInt64>, limit: UInt64): UInt64 {"
+    },
+    {
+      "model": "grab_half",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 508,
+      "symbol": "runqGrab",
+      "pattern": "func runqGrab(dq: CPointer<WorkStealDeque>, dst: CPointer<UInt64>, limit: UInt64): UInt64 {"
+    },
+    {
+      "model": "grab_limit",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 508,
+      "symbol": "runqGrab",
+      "pattern": "func runqGrab(dq: CPointer<WorkStealDeque>, dst: CPointer<UInt64>, limit: UInt64): UInt64 {"
+    },
+    {
+      "model": "grab_advances",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 508,
+      "symbol": "runqGrab",
+      "pattern": "func runqGrab(dq: CPointer<WorkStealDeque>, dst: CPointer<UInt64>, limit: UInt64): UInt64 {"
+    },
+    {
+      "model": "push_capacity",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 309,
+      "symbol": "pushBottom",
+      "pattern": "public func pushBottom(dq: CPointer<WorkStealDeque>, item: UInt64): Bool {"
+    },
+    {
+      "model": "push_publishes_one",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/work_deque.cj",
+      "line": 309,
+      "symbol": "pushBottom",
+      "pattern": "public func pushBottom(dq: CPointer<WorkStealDeque>, item: UInt64): Bool {"
+    },
+    {
+      "model": "next_displaced_kept",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 732,
+      "symbol": "processorEnqueueLocal",
+      "pattern": "public func processorEnqueueLocal("
+    },
+    {
+      "model": "next_overflow_returned",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 732,
+      "symbol": "processorEnqueueLocal",
+      "pattern": "public func processorEnqueueLocal("
+    },
+    {
+      "model": "next_pop_once",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 754,
+      "symbol": "processorPopLocal",
+      "pattern": "public func processorPopLocal(rq: CPointer<ProcessorRunQueue>): UInt64 {"
+    },
+    {
+      "model": "latch_frozen_stable",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 253,
+      "symbol": "reservedLatchTrySet",
+      "pattern": "public func reservedLatchTrySet(latch: CPointer<ReservedSizeLatch>, newBytes: UInt64): Bool "
+    },
+    {
+      "model": "latch_return_decodes",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 276,
+      "symbol": "reservedLatchFreeze",
+      "pattern": "public func reservedLatchFreeze(latch: CPointer<ReservedSizeLatch>): UInt64 {"
+    },
+    {
+      "model": "latch_freeze_preserves",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 276,
+      "symbol": "reservedLatchFreeze",
+      "pattern": "public func reservedLatchFreeze(latch: CPointer<ReservedSizeLatch>): UInt64 {"
+    },
+    {
+      "model": "latch_only_freezer_freezes",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 253,
+      "symbol": "reservedLatchTrySet",
+      "pattern": "public func reservedLatchTrySet(latch: CPointer<ReservedSizeLatch>, newBytes: UInt64): Bool "
+    },
+    {
+      "model": "latch_no_truncate",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 253,
+      "symbol": "reservedLatchTrySet",
+      "pattern": "public func reservedLatchTrySet(latch: CPointer<ReservedSizeLatch>, newBytes: UInt64): Bool "
+    },
+    {
+      "model": "latch_minimum",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/cjthread.cj",
+      "line": 253,
+      "symbol": "reservedLatchTrySet",
+      "pattern": "public func reservedLatchTrySet(latch: CPointer<ReservedSizeLatch>, newBytes: UInt64): Bool "
+    },
+    {
+      "model": "globalq_buffer",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 1540,
+      "symbol": "procGlobalRead",
+      "pattern": "func procGlobalRead(sch: UInt64, proc: UInt64, batch: Bool): UInt64 {"
+    },
+    {
+      "model": "globalq_conserve",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 1540,
+      "symbol": "procGlobalRead",
+      "pattern": "func procGlobalRead(sch: UInt64, proc: UInt64, batch: Bool): UInt64 {"
+    },
+    {
+      "model": "globalq_fair_ceiling",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 1540,
+      "symbol": "procGlobalRead",
+      "pattern": "func procGlobalRead(sch: UInt64, proc: UInt64, batch: Bool): UInt64 {"
+    },
+    {
+      "model": "globalq_zero_procs",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 1540,
+      "symbol": "procGlobalRead",
+      "pattern": "func procGlobalRead(sch: UInt64, proc: UInt64, batch: Bool): UInt64 {"
+    },
+    {
+      "model": "ready_one_winner",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 2520,
+      "symbol": "schedLiveCJThreadReadyForBroadcast",
+      "pattern": "public func schedLiveCJThreadReadyForBroadcast(cjt: UInt64, deferWakeSch: UInt64): Bool {"
+    },
+    {
+      "model": "ready_winner_enqueues",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 2520,
+      "symbol": "schedLiveCJThreadReadyForBroadcast",
+      "pattern": "public func schedLiveCJThreadReadyForBroadcast(cjt: UInt64, deferWakeSch: UInt64): Bool {"
+    },
+    {
+      "model": "timer_no_wrap",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 81,
+      "symbol": "timerCalcDeadline",
+      "pattern": "func timerCalcDeadline(now: UInt64, dur: UInt64): UInt64 {"
+    },
+    {
+      "model": "timer_saturates",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 81,
+      "symbol": "timerCalcDeadline",
+      "pattern": "func timerCalcDeadline(now: UInt64, dur: UInt64): UInt64 {"
+    },
+    {
+      "model": "heap_parent_inverse",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 120,
+      "symbol": "timerSiftUp",
+      "pattern": "func timerSiftUp(heap: UInt64, idxInit: UInt64): Unit {"
+    },
+    {
+      "model": "heap_child_base",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 137,
+      "symbol": "timerSiftDown",
+      "pattern": "func timerSiftDown(heap: UInt64, idxInit: UInt64): Unit {"
+    },
+    {
+      "model": "heap_child_range",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 137,
+      "symbol": "timerSiftDown",
+      "pattern": "func timerSiftDown(heap: UInt64, idxInit: UInt64): Unit {"
+    },
+    {
+      "model": "timer_no_fire_after_stop",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 380,
+      "symbol": "schedLiveTimerTryStop",
+      "pattern": "public func schedLiveTimerTryStop(handle: UInt64): Int32 {"
+    },
+    {
+      "model": "timer_stop_running",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 380,
+      "symbol": "schedLiveTimerTryStop",
+      "pattern": "public func schedLiveTimerTryStop(handle: UInt64): Int32 {"
+    },
+    {
+      "model": "timer_stop_count",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 380,
+      "symbol": "schedLiveTimerTryStop",
+      "pattern": "public func schedLiveTimerTryStop(handle: UInt64): Int32 {"
+    },
+    {
+      "model": "timer_modifying_guard",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/timer_live.cj",
+      "line": 380,
+      "symbol": "schedLiveTimerTryStop",
+      "pattern": "public func schedLiveTimerTryStop(handle: UInt64): Int32 {"
+    },
+    {
+      "model": "lockdep_acyclic",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 365,
+      "symbol": "lockdepCheckLocked",
+      "pattern": "func lockdepCheckLocked(st: UInt64, slot: UInt64, tid: UInt64, targetId: UInt32, targetAddr:"
+    },
+    {
+      "model": "lockdep_detects_inversion",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 365,
+      "symbol": "lockdepCheckLocked",
+      "pattern": "func lockdepCheckLocked(st: UInt64, slot: UInt64, tid: UInt64, targetId: UInt32, targetAddr:"
+    },
+    {
+      "model": "lockdep_push_tracks",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 262,
+      "symbol": "lockdepStackPush",
+      "pattern": "func lockdepStackPush(st: UInt64, slot: UInt64, nodeId: UInt32): Unit {"
+    },
+    {
+      "model": "lockdep_pop_tracks",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 462,
+      "symbol": "syncLockdepOnRelease",
+      "pattern": "func syncLockdepOnRelease(tid: UInt64, lockAddr: UInt64): Unit {"
+    },
+    {
+      "model": "adj_injective",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 275,
+      "symbol": "lockdepAdjAdd",
+      "pattern": "func lockdepAdjAdd(st: UInt64, fromId: UInt32, toId: UInt32): Unit {"
+    },
+    {
+      "model": "adj_row_stride",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 275,
+      "symbol": "lockdepAdjAdd",
+      "pattern": "func lockdepAdjAdd(st: UInt64, fromId: UInt32, toId: UInt32): Unit {"
+    },
+    {
+      "model": "adj_bit_nonzero",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 275,
+      "symbol": "lockdepAdjAdd",
+      "pattern": "func lockdepAdjAdd(st: UInt64, fromId: UInt32, toId: UInt32): Unit {"
+    },
+    {
+      "model": "adj_in_bounds",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 275,
+      "symbol": "lockdepAdjAdd",
+      "pattern": "func lockdepAdjAdd(st: UInt64, fromId: UInt32, toId: UInt32): Unit {"
+    },
+    {
+      "model": "adj_no_self",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 275,
+      "symbol": "lockdepAdjAdd",
+      "pattern": "func lockdepAdjAdd(st: UInt64, fromId: UInt32, toId: UInt32): Unit {"
+    },
+    {
+      "model": "node_table_bound",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 208,
+      "symbol": "lockdepGetOrAllocNode",
+      "pattern": "func lockdepGetOrAllocNode(st: UInt64, lockAddr: UInt64): UInt32 {"
+    },
+    {
+      "model": "held_stack_bound",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 262,
+      "symbol": "lockdepStackPush",
+      "pattern": "func lockdepStackPush(st: UInt64, slot: UInt64, nodeId: UInt32): Unit {"
+    },
+    {
+      "model": "held_slot_offset",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 262,
+      "symbol": "lockdepStackPush",
+      "pattern": "func lockdepStackPush(st: UInt64, slot: UInt64, nodeId: UInt32): Unit {"
+    },
+    {
+      "model": "lockdep_mode_clamped",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sync/src/sync_lockdep.cj",
+      "line": 84,
+      "symbol": "syncLockdepSetMode",
+      "pattern": "public func syncLockdepSetMode(mode: UInt32): Unit {"
+    },
+    {
+      "model": "sq_capacity",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_cached_capacity",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_index_mask",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_sqe_stride",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_publish_order",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_publish_all",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_batch_defers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "sq_local_counts",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 603,
+      "symbol": "ringEnqueueEx",
+      "pattern": "func ringEnqueueEx(ring: UInt64, opcode: UInt8, fd: Int32, addr: UInt64, len: UInt32,"
+    },
+    {
+      "model": "batch_begin_defers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 659,
+      "symbol": "ioUringBatchBegin",
+      "pattern": "public func ioUringBatchBegin(ring: UInt64): Unit {"
+    },
+    {
+      "model": "batch_outer_flushes",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 687,
+      "symbol": "ioUringBatchCommit",
+      "pattern": "public func ioUringBatchCommit(ring: UInt64): UInt32 {"
+    },
+    {
+      "model": "batch_balanced",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 687,
+      "symbol": "ioUringBatchCommit",
+      "pattern": "public func ioUringBatchCommit(ring: UInt64): UInt32 {"
+    },
+    {
+      "model": "batch_flush_tail",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 671,
+      "symbol": "ioUringFlushSq",
+      "pattern": "public func ioUringFlushSq(ring: UInt64): UInt32 {"
+    },
+    {
+      "model": "batch_pending",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 671,
+      "symbol": "ioUringFlushSq",
+      "pattern": "public func ioUringFlushSq(ring: UInt64): UInt32 {"
+    },
+    {
+      "model": "batch_cached_head",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 671,
+      "symbol": "ioUringFlushSq",
+      "pattern": "public func ioUringFlushSq(ring: UInt64): UInt32 {"
+    },
+    {
+      "model": "cq_never_passes_tail",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "cq_index_mask",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "cq_output_bound",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "cq_consume_exact",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "cq_ack",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "cq_buffer_id",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "cq_stride",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1185,
+      "symbol": "ioUringDrainCqes",
+      "pattern": "public func ioUringDrainCqes(ring: UInt64, outUserData: UInt64, outRes: UInt64,"
+    },
+    {
+      "model": "provided_once",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 838,
+      "symbol": "ioUringRecycleBuf",
+      "pattern": "public func ioUringRecycleBuf(ring: UInt64, id: UInt16): Bool {"
+    },
+    {
+      "model": "provided_clears_owner",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 838,
+      "symbol": "ioUringRecycleBuf",
+      "pattern": "public func ioUringRecycleBuf(ring: UInt64, id: UInt16): Bool {"
+    },
+    {
+      "model": "provided_range",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 838,
+      "symbol": "ioUringRecycleBuf",
+      "pattern": "public func ioUringRecycleBuf(ring: UInt64, id: UInt16): Bool {"
+    },
+    {
+      "model": "pool_conserve_acquire",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1015,
+      "symbol": "ioUringFixedBufAcquire",
+      "pattern": "public func ioUringFixedBufAcquire(ring: UInt64): Int32 {"
+    },
+    {
+      "model": "pool_conserve_release",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1034,
+      "symbol": "ioUringFixedBufRelease",
+      "pattern": "public func ioUringFixedBufRelease(ring: UInt64, bufIdx: UInt16): Bool {"
+    },
+    {
+      "model": "pool_inuse_acquire",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1015,
+      "symbol": "ioUringFixedBufAcquire",
+      "pattern": "public func ioUringFixedBufAcquire(ring: UInt64): Int32 {"
+    },
+    {
+      "model": "pool_inuse_release",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1034,
+      "symbol": "ioUringFixedBufRelease",
+      "pattern": "public func ioUringFixedBufRelease(ring: UInt64, bufIdx: UInt16): Bool {"
+    },
+    {
+      "model": "pool_empty_refused",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1015,
+      "symbol": "ioUringFixedBufAcquire",
+      "pattern": "public func ioUringFixedBufAcquire(ring: UInt64): Int32 {"
+    },
+    {
+      "model": "pool_owner_flag",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1015,
+      "symbol": "ioUringFixedBufAcquire",
+      "pattern": "public func ioUringFixedBufAcquire(ring: UInt64): Int32 {"
+    },
+    {
+      "model": "pool_double_release",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1034,
+      "symbol": "ioUringFixedBufRelease",
+      "pattern": "public func ioUringFixedBufRelease(ring: UInt64, bufIdx: UInt16): Bool {"
+    },
+    {
+      "model": "pool_index_range",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1034,
+      "symbol": "ioUringFixedBufRelease",
+      "pattern": "public func ioUringFixedBufRelease(ring: UInt64, bufIdx: UInt16): Bool {"
+    },
+    {
+      "model": "pool_release_clears",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 1034,
+      "symbol": "ioUringFixedBufRelease",
+      "pattern": "public func ioUringFixedBufRelease(ring: UInt64, bufIdx: UInt16): Bool {"
+    },
+    {
+      "model": "fixed_len",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 865,
+      "symbol": "ringCheckFixedBounds",
+      "pattern": "func ringCheckFixedBounds(r: IoUringRing, bufIdx: UInt16, addr: UInt64, len: UInt32): Bool {"
+    },
+    {
+      "model": "fixed_high",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 865,
+      "symbol": "ringCheckFixedBounds",
+      "pattern": "func ringCheckFixedBounds(r: IoUringRing, bufIdx: UInt16, addr: UInt64, len: UInt32): Bool {"
+    },
+    {
+      "model": "fixed_index",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 865,
+      "symbol": "ringCheckFixedBounds",
+      "pattern": "func ringCheckFixedBounds(r: IoUringRing, bufIdx: UInt16, addr: UInt64, len: UInt32): Bool {"
+    },
+    {
+      "model": "ud_tag",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 56,
+      "symbol": "ioUringUnpackTag",
+      "pattern": "public func ioUringUnpackTag(ud: UInt64): UInt64 {"
+    },
+    {
+      "model": "ud_gen",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 61,
+      "symbol": "ioUringUnpackGen",
+      "pattern": "public func ioUringUnpackGen(ud: UInt64): UInt64 {"
+    },
+    {
+      "model": "ud_slot",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 66,
+      "symbol": "ioUringUnpackSlot",
+      "pattern": "public func ioUringUnpackSlot(ud: UInt64): UInt64 {"
+    },
+    {
+      "model": "ud_gen_isolated",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 49,
+      "symbol": "ioUringPackUserData",
+      "pattern": "public func ioUringPackUserData(tag: UInt64, gen: UInt64, slot: UInt64): UInt64 {"
+    },
+    {
+      "model": "ud_slot_isolated",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 49,
+      "symbol": "ioUringPackUserData",
+      "pattern": "public func ioUringPackUserData(tag: UInt64, gen: UInt64, slot: UInt64): UInt64 {"
+    },
+    {
+      "model": "gen_nonzero",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 72,
+      "symbol": "ioUringNextGen",
+      "pattern": "public func ioUringNextGen(cur: UInt64): UInt64 {"
+    },
+    {
+      "model": "gen_changes",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 72,
+      "symbol": "ioUringNextGen",
+      "pattern": "public func ioUringNextGen(cur: UInt64): UInt64 {"
+    },
+    {
+      "model": "stale_rejected",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 80,
+      "symbol": "ioUringCqeIsStale",
+      "pattern": "public func ioUringCqeIsStale(slotLive: Bool, slotGen: UInt64, expectedSlot: UInt64, cqeUd: "
+    },
+    {
+      "model": "live_accepted",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 80,
+      "symbol": "ioUringCqeIsStale",
+      "pattern": "public func ioUringCqeIsStale(slotLive: Bool, slotGen: UInt64, expectedSlot: UInt64, cqeUd: "
+    },
+    {
+      "model": "drain_arm_counts",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 114,
+      "symbol": "ioUringDrainArm",
+      "pattern": "public func ioUringDrainArm(d: CPointer<IoUringSlotDrain>, tag: UInt64): UInt64 {"
+    },
+    {
+      "model": "drain_cancel_counts",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 131,
+      "symbol": "ioUringDrainBeginClose",
+      "pattern": "public func ioUringDrainBeginClose(d: CPointer<IoUringSlotDrain>): (UInt64, UInt64) {"
+    },
+    {
+      "model": "drain_op_returns",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 151,
+      "symbol": "ioUringDrainOnOpCqe",
+      "pattern": "public func ioUringDrainOnOpCqe(d: CPointer<IoUringSlotDrain>, cqeUd: UInt64, more: Bool): B"
+    },
+    {
+      "model": "drain_cancel_returns",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 169,
+      "symbol": "ioUringDrainOnCancelCqe",
+      "pattern": "public func ioUringDrainOnCancelCqe(d: CPointer<IoUringSlotDrain>, cqeUd: UInt64): Bool {"
+    },
+    {
+      "model": "drain_recycle_quiescent",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 184,
+      "symbol": "ioUringDrainCanRecycle",
+      "pattern": "public func ioUringDrainCanRecycle(s: IoUringSlotDrain): Bool {"
+    },
+    {
+      "model": "drain_op_disarms",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 151,
+      "symbol": "ioUringDrainOnOpCqe",
+      "pattern": "public func ioUringDrainOnOpCqe(d: CPointer<IoUringSlotDrain>, cqeUd: UInt64, more: Bool): B"
+    },
+    {
+      "model": "drain_cancel_clears",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 169,
+      "symbol": "ioUringDrainOnCancelCqe",
+      "pattern": "public func ioUringDrainOnCancelCqe(d: CPointer<IoUringSlotDrain>, cqeUd: UInt64): Bool {"
+    },
+    {
+      "model": "drain_recycle_retires",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 190,
+      "symbol": "ioUringDrainRecycle",
+      "pattern": "public func ioUringDrainRecycle(d: CPointer<IoUringSlotDrain>): Bool {"
+    },
+    {
+      "model": "drain_progress",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "line": 184,
+      "symbol": "ioUringDrainCanRecycle",
+      "pattern": "public func ioUringDrainCanRecycle(s: IoUringSlotDrain): Bool {"
+    },
+    {
+      "model": "shard_one_accept",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 268,
+      "symbol": "ioUringShardArmAccept",
+      "pattern": "public func ioUringShardArmAccept(shard: UInt64): Bool {"
+    },
+    {
+      "model": "shard_rearm_guard",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 268,
+      "symbol": "ioUringShardArmAccept",
+      "pattern": "public func ioUringShardArmAccept(shard: UInt64): Bool {"
+    },
+    {
+      "model": "shard_arm_inflight",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 268,
+      "symbol": "ioUringShardArmAccept",
+      "pattern": "public func ioUringShardArmAccept(shard: UInt64): Bool {"
+    },
+    {
+      "model": "shard_final_disarms",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 363,
+      "symbol": "ioUringShardOnAcceptCqe",
+      "pattern": "public func ioUringShardOnAcceptCqe(shard: UInt64, ud: UInt64, res: Int32, flags: UInt32): I"
+    },
+    {
+      "model": "shard_conn_count",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 363,
+      "symbol": "ioUringShardOnAcceptCqe",
+      "pattern": "public func ioUringShardOnAcceptCqe(shard: UInt64, ud: UInt64, res: Int32, flags: UInt32): I"
+    },
+    {
+      "model": "shard_conn_floor",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 416,
+      "symbol": "ioUringShardNoteConnClosed",
+      "pattern": "public func ioUringShardNoteConnClosed(shard: UInt64): Unit {"
+    },
+    {
+      "model": "shard_route_range",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 167,
+      "symbol": "ioUringShardForProcessor",
+      "pattern": "public func ioUringShardForProcessor(group: UInt64, procIdx: UInt32): UInt64 {"
+    },
+    {
+      "model": "shard_ptr_range",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 158,
+      "symbol": "ioUringShardPtr",
+      "pattern": "public func ioUringShardPtr(group: UInt64, shardIdx: UInt32): UInt64 {"
+    },
+    {
+      "model": "shard_route_agrees",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/iouring_shard.cj",
+      "line": 158,
+      "symbol": "ioUringShardPtr",
+      "pattern": "public func ioUringShardPtr(group: UInt64, shardIdx: UInt32): UInt64 {"
+    },
+    {
+      "model": "xfer_total",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "xfer_slice",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "xfer_left",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "xfer_result",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "xfer_partial_success",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "xfer_zero_stops",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "xfer_short_read",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 76,
+      "symbol": "jsTransfer",
+      "pattern": "func jsTransfer(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32, reading: Bool): UIn"
+    },
+    {
+      "model": "iso_write_fds",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 105,
+      "symbol": "__wasi_fd_write",
+      "pattern": "public func __wasi_fd_write(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32): UInt32"
+    },
+    {
+      "model": "iso_read_fd",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 115,
+      "symbol": "__wasi_fd_read",
+      "pattern": "public func __wasi_fd_read(fd: UInt32, iovs: UInt32, count: UInt32, result: UInt32): UInt32 "
+    },
+    {
+      "model": "iso_fdstat",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 126,
+      "symbol": "__wasi_fd_fdstat_get",
+      "pattern": "public func __wasi_fd_fdstat_get(fd: UInt32, stat: UInt32): UInt32 {"
+    },
+    {
+      "model": "iso_filestat",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 142,
+      "symbol": "__wasi_fd_filestat_get",
+      "pattern": "public func __wasi_fd_filestat_get(fd: UInt32, stat: UInt32): UInt32 {"
+    },
+    {
+      "model": "iso_clock",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 159,
+      "symbol": "__wasi_clock_time_get",
+      "pattern": "public func __wasi_clock_time_get(clock: UInt32, _: UInt64, result: UInt32): UInt32 {"
+    },
+    {
+      "model": "args_size_covers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 202,
+      "symbol": "__wasi_args_sizes_get",
+      "pattern": "public func __wasi_args_sizes_get(countOut: UInt32, sizeOut: UInt32): UInt32 {"
+    },
+    {
+      "model": "args_no_overlap",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 223,
+      "symbol": "__wasi_args_get",
+      "pattern": "public func __wasi_args_get(pointers: UInt32, buf: UInt32): UInt32 {"
+    },
+    {
+      "model": "args_nul_at_end",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 223,
+      "symbol": "__wasi_args_get",
+      "pattern": "public func __wasi_args_get(pointers: UInt32, buf: UInt32): UInt32 {"
+    },
+    {
+      "model": "args_pointer_slots",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 223,
+      "symbol": "__wasi_args_get",
+      "pattern": "public func __wasi_args_get(pointers: UInt32, buf: UInt32): UInt32 {"
+    },
+    {
+      "model": "environ_size_covers",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 244,
+      "symbol": "__wasi_environ_sizes_get",
+      "pattern": "public func __wasi_environ_sizes_get(countOut: UInt32, sizeOut: UInt32): UInt32 {"
+    },
+    {
+      "model": "environ_no_overlap",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 265,
+      "symbol": "__wasi_environ_get",
+      "pattern": "public func __wasi_environ_get(pointers: UInt32, buf: UInt32): UInt32 {"
+    },
+    {
+      "model": "environ_nul_at_end",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 265,
+      "symbol": "__wasi_environ_get",
+      "pattern": "public func __wasi_environ_get(pointers: UInt32, buf: UInt32): UInt32 {"
+    },
+    {
+      "model": "environ_pointer_slots",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 265,
+      "symbol": "__wasi_environ_get",
+      "pattern": "public func __wasi_environ_get(pointers: UInt32, buf: UInt32): UInt32 {"
+    },
+    {
+      "model": "random_quota",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 184,
+      "symbol": "__wasi_random_get",
+      "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+    },
+    {
+      "model": "random_in_buffer",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 184,
+      "symbol": "__wasi_random_get",
+      "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+    },
+    {
+      "model": "random_exact",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 184,
+      "symbol": "__wasi_random_get",
+      "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+    },
+    {
+      "model": "random_contiguous",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 184,
+      "symbol": "__wasi_random_get",
+      "pattern": "public func __wasi_random_get(buf: UInt32, len: UInt32): UInt32 {"
+    },
+    {
+      "model": "sleep_not_early",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 67,
+      "symbol": "jsSleepNs",
+      "pattern": "func jsSleepNs(ns: UInt64): Int32 {"
+    },
+    {
+      "model": "sleep_ceiling",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 67,
+      "symbol": "jsSleepNs",
+      "pattern": "func jsSleepNs(ns: UInt64): Int32 {"
+    },
+    {
+      "model": "poll_no_underflow",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 286,
+      "symbol": "jsPollDelay",
+      "pattern": "func jsPollDelay(sub: UInt32): UInt64 {"
+    },
+    {
+      "model": "poll_relative",
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_js_host.cj",
+      "line": 286,
+      "symbol": "jsPollDelay",
+      "pattern": "func jsPollDelay(sub: UInt32): UInt64 {"
+    }
+  ]
+}

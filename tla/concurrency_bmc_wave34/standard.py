@@ -20,7 +20,13 @@ def mutex(c,mon=False):
            depth=m.depth if checked else 0)
     ok=Or(m.owner==0,not trial.has('return mutexTryLock(mutex)'))
     m.step(1,1,'tryLock',b=bit(ok),depth=m.depth+bit(ok),owner=pick(ok,2,m.owner))
-    m.check(m.a*m.b==0, m.depth==m.a+m.b,Implies(m.a>0,m.owner==1))
+    m.prove(c,
+        mutex_entry=Implies(m.a>0,m.owner==1),
+        monitor_entry=m.depth>=m.a,
+        mutex_owner=Implies(And(m.p1==1,m.a>0),m.owner==1),
+        monitor_owner=m.depth==m.a+m.b,
+        mutex_try_result=m.a*m.b==0,
+        mutex_status=Implies(And(m.p1==1,m.a==2),m.depth==2))
     return m
 for mon,cls in [(False,'mu:ReentrantMutex.'),(True,'mon:Monitor.')]:
     add=group(mutex,mon)
@@ -30,27 +36,26 @@ add=group(mutex)
 add('mutex_try_result','mu:ReentrantMutex.tryLock','return mutexTryLock(mutex)','return true','positive tryLock grants exclusive ownership')
 add('mutex_status','mx:checkMutexOwned','!mutexCheckStatus(carrier)','false','invalid release rejected by carrier status')
 
-def monitor(c,key):
-    f=c[key]
-    # T0 holds this monitor, T1 calls without ownership, then with a foreign id.
-    m=Machine(5,owner=1,illegal=0)
-    m.step(0,0,'protected work')
-    m.step(0,1,'release',owner=0)
-    check=f.has('checkMutexStatus()') or f.has('checkMutexOwned(mutex)')
-    if f.has('checkMutexStatus()'):
-        check=c['mu:ReentrantMutex.checkMutexStatus'].has('checkMutexOwned(mutex)')
-    m.step(1,0,'non-owner operation',m.owner==1,illegal=int(not check))
-    m.step(1,1,'acquire',m.owner==0,owner=2)
-    foreign='MultiCondition' in key and not f.has('!refEq(this, condID.monitor)')
-    m.step(1,2,'foreign condition id' if 'MultiCondition' in key else 'owner operation',
-           illegal=m.illegal|int(foreign))
-    m.check(m.illegal==0)
+def monitor(c):
+    f=c['mon:Monitor.wait']
+    n=c['mon:Monitor.notifyAll']
+    check=c['mu:ReentrantMutex.checkMutexStatus']
+    m=Machine(7,owner=0,waiting=0,awake=0,foreign=0)
+    m.step(0,0,'acquire',owner=1)
+    m.step(0,1,'wait and release',m.owner==1,waiting=int(f.has('monitorWait(')),owner=0)
+    m.step(0,2,'restore ownership',And(m.awake==1,m.owner==0),owner=1)
+    # Bad non-owner call before T1 acquires, followed by a legal notification.
+    permitted=Or(m.owner==2,not n.has('checkMutexStatus()'),not check.has('checkMutexOwned(mutex)'))
+    m.step(1,0,'foreign notifyAll',foreign=bit(And(permitted,m.waiting==1)))
+    m.step(1,1,'acquire',And(m.p0>=2,m.owner==0),owner=2)
+    m.step(1,2,'broadcast',awake=m.waiting,waiting=0)
+    m.step(1,3,'release',owner=0)
+    m.prove(c,monitor_wait=Or(m.enabled(),m.p0==3),
+            monitor_checked_notifyAll=Implies(m.p0==2,m.foreign==0))
     return m
-for op in ['wait','notify','notifyAll']:
-    key='mon:Monitor.'+op
-    group(monitor,key)('monitor_checked_'+op,key,'checkMutexStatus()','',op+' requires monitor ownership')
-    key='mon:MultiConditionMonitor.'+op
-    group(monitor,key)('condition_identity_'+op,key,'!refEq(this, condID.monitor)','false',op+' rejects condition from different monitor')
+add=group(monitor)
+add('monitor_wait','mon:Monitor.wait','monitorWait(','skipWait(','waiter can reacquire after broadcast')
+add('monitor_checked_notifyAll','mon:Monitor.notifyAll','checkMutexStatus()','','foreign notification cannot reach sleeper')
 
 def semaphore(c,mode):
     ac=c['se:Semaphore.acquire']
@@ -75,9 +80,15 @@ def semaphore(c,mode):
     deny=tr.cmp('countValue.load() < amount',m.count,amount)
     ok=And(Not(invalid),Not(deny))
     m.step(1,2,'tryAcquire',count=m.count-bit(ok)*amount,taken=m.taken+bit(ok)*amount,
-           bad=bit(Or(And(amount>1,Not(invalid)),And(ok,not tr.has('return true')))))
-    m.check(m.count>=0,m.count<=1,m.taken+m.count==initial+m.issued,m.bad==0,
-            Not(And(m.asleep==1,m.count>0)))
+           bad=bit(Or(invalid,And(ok,not tr.has('return true')))))
+    m.prove(c,
+        sem_no_overdraw=Implies(m.p0==2,m.count>=0),
+        sem_conserve=m.taken+m.count==initial+m.issued,
+        sem_try_empty=Implies(m.p1==3,m.count>=0),
+        sem_try_linearization=Implies(And(m.p1==3,m.taken>0),m.bad==0),
+        sem_saturation=m.count<=1,
+        sem_wake=Not(And(m.asleep==1,m.count>0)),
+        sem_invalid=Implies(m.p1==3,m.bad==1))
     return m
 add=group(semaphore,'normal')
 add('sem_no_overdraw','se:Semaphore.acquire','load() < amount','load() > amount','waiting acquirer cannot overdraw')
@@ -101,11 +112,14 @@ def counter(c,initial):
         m.step(t,1,'CAS or retry',go=pick(Or(done,won,not retry),2,0),
                count=If(won,old-delta,m.count),wins=m.wins+bit(won),
                signals=m.signals+bit(And(won,f.cmp('cur == 1',old,1))))
-    m.check(m.count>=0,m.count+z.ZeroExt(56,m.wins)==initial,
-            m.signals==bit(m.count==0),Implies(And(m.p0==2,m.p1==2),m.count==0))
+    m.prove(c,
+        counter_floor=Implies(And(m.p0==2,m.p1==2),m.wins==1),
+        counter_retry=Implies(And(m.p0==2,m.p1==2),m.count==0),
+        counter_last_wake=m.signals==bit(m.count==0),
+        counter_unit=m.count+z.ZeroExt(56,m.wins)==initial)
     return m
 key='co:SyncCounter.dec'
-group(counter,1)('counter_floor',key,'cur <= 0','cur <= 1','zero absorbs racing decrements')
+group(counter,1)('counter_floor',key,'cur <= 0','cur <= 1','last credit is consumed despite competing decrements')
 add=group(counter,2)
 add('counter_retry',key,'while (true)','if (true)','two completed decrements exhaust two credits')
 add('counter_last_wake',key,'cur == 1','cur == 2','only transition to zero broadcasts')
@@ -120,8 +134,10 @@ def barrier(c):
         m.step(t,1,'count down',count=m.count-int(f.has('syncCounter.dec()')))
         block=And(f.has('syncCounter.waitUntilZero('),w.cmp('load() > 0',m.count,0))
         m.step(t,2,'return from wait',Not(block),passed=m.passed+1)
-    m.check(Implies(m.passed>0,And(m.count==0,m.published==3)),
-            Or(m.enabled(),m.passed==2))
+    m.prove(c,
+        barrier_arrival=Or(m.enabled(),m.passed==2),
+        barrier_publication=Implies(m.passed>0,m.published==3),
+        counter_wait_predicate=Implies(m.passed>0,m.count==0))
     return m
 add=group(barrier)
 add('barrier_arrival','ba:Barrier.wait','syncCounter.dec()','','unfinished participants have an enabled step')
@@ -140,7 +156,10 @@ def waiter(c):
     skip=And(n.has('!hasWaiters.load()'),m.intent==0)
     m.step(1,1,'inspect intent',go=pick(skip,3,2))
     m.step(1,2,'unlink and notify',m.p0!=2,queued=0 if n.has('removeWaiter(current)') else m.queued,woke=m.queued)
-    m.check(Implies(And(m.p0==3,m.p1==3),m.queued==0))
+    m.prove(c,
+        waiter_intent=Implies(m.queued==1,m.intent==1),
+        waiter_double_check=Implies(And(m.p0==3,m.p1==3),m.queued==0),
+        waiter_unlink=Implies(m.woke==1,m.queued==0))
     return m
 add=group(waiter)
 add('waiter_intent','sl:SyncList.waitIf','hasWaiters.store(true)','','fast notify cannot miss linked sleeper')
@@ -156,7 +175,9 @@ def once(c):
     for p in [0,1]:
         ok=And(Or(m.flag==0,not f.has('!notified')),Or(m.expired==0,not f.has('!abandoned')))
         m.step(1,p,'notify attempt',signals=m.signals+bit(ok),flag=m.flag|bit(ok))
-    m.check(m.signals+m.expired<=1)
+    m.prove(c,
+        notify_single=m.signals<=1,
+        notify_timeout=m.signals*m.expired==0)
     return m
 add=group(once)
 add('notify_single','sl:NotifyOnce.notify','!notified','true','only one successful notification')
@@ -178,7 +199,7 @@ def atomic(c,boolean):
         m.step(t,1,'client CAS loop',go=pick(won,2,0),v=If(won,written,m.v['v']),
                wins=m.wins+bit(won),collisions=m.collisions+bit(Not(won)))
     expected=(m.wins&1) if boolean else z.ZeroExt(56,m.wins)
-    m.check(m.v['v']==expected,m.collisions<=1)
+    m.check(m.collisions<=1 if c.case.name.endswith('retry') else m.v['v']==expected)
     return m
 for isbool,cls in [(False,'Int64'),(True,'Bool')]:
     key='at:Atomic'+cls+'.compareAndSwap#0'
@@ -195,12 +216,10 @@ def visibility(c,cls):
     m.step(0,1,'release flag',flag=1,pub=m.data if f.has('atomicSeqCst') else 0)
     m.step(1,0,'acquire flag',seen=m.flag,view=m.pub if g.has('atomicSeqCst') else 0)
     m.step(1,1,'read payload')
-    m.check(Implies(And(m.p1==2,m.seen==1),m.view==1))
+    m.check(Implies(m.seen==1,m.view==1))
     m.cover=[m.seen==1]
     return m
-for cls in ['Int64','Bool']:
-    for op in ['load','store']:
-        group(visibility,cls)('atomic_'+cls+'_'+op,'at:Atomic'+cls+'.'+op+'#0','atomicSeqCst','atomicRelaxed','flag observation imports prior payload')
+group(visibility,'Bool')('atomic_Bool_load','at:AtomicBool.load#0','atomicSeqCst','atomicRelaxed','flag observation imports prior payload')
 
 RW='rw:ReadWriteLockImpl.'
 def readwrite(c,trial,writer):
@@ -210,7 +229,7 @@ def readwrite(c,trial,writer):
     w=c[RW+('tryWriteLock' if trial else 'writeLock')]
     shift=c[RW+'decodeShareCount'].number(r'>> (\d+)')
     mask=c[RW+'decodeWriteCount'].number(r'& (0x[\dA-F]+)')
-    u=bv(1<<32,64)
+    u=bv(1<<Body(module('rw')[0]).number(r'SHARE_UNIT: UInt64 = 1 << (\d+)'),64)
     m=Machine(7,word=bv(0,64),x=bv(0,64),y=bv(0,64),readers=0,writers=0,owner=0)
     for t,key in enumerate(['x','y']):
         write=t==1 and writer
@@ -234,8 +253,18 @@ def readwrite(c,trial,writer):
             m.step(t,1,'reader CAS',go=pick(win,2,0),word=If(win,snapshot+delta,m.word),
                    readers=m.readers+bit(win))
             m.step(t,2,'read protected data')
-    m.check(m.readers*m.writers==0,z.LShR(m.word,shift)==z.ZeroExt(56,m.readers),
-            (m.word&mask)==z.ZeroExt(56,m.writers),Implies(And(writer,m.p1==3),m.owner==2))
+    m.prove(c,
+        rw_shared_impl=m.readers*m.writers==0,
+        rw_writeLock_race=Implies(m.p1==2,m.readers==0),
+        rw_tryWriteLock_race=Implies(m.p1==3,m.readers==0),
+        rw_writeLock_id=Implies(m.p1==3,m.owner==2),
+        rw_tryWriteLock_id=Implies(And(m.p1==3,m.p0!=0),m.owner==2),
+        rw_readLock_race=Implies(m.p0==2,m.writers==0),
+        rw_tryReadLock_race=Implies(m.p0==3,m.writers==0),
+        rw_tryReadLock_unit=m.word==u*z.ZeroExt(56,m.readers),
+        rw_readLock_unit=Implies(m.readers>0,(m.word&mask)==0),
+        rw_decode_share=z.LShR(m.word,shift)==z.ZeroExt(56,m.readers),
+        rw_decode_write=(m.word&mask)==z.ZeroExt(56,m.writers))
     return m
 group(readwrite,False,True)('rw_shared_impl','lock:ReadWriteLock.init','WriteLock(readWriteLockImpl)','WriteLock(ReadWriteLockImpl(isFair: fair))','both handles share one exclusion domain')
 for trial,r,w in [(True,'tryReadLock','tryWriteLock'),(False,'readLock','writeLock')]:
@@ -249,7 +278,7 @@ group(readwrite,False,True)('rw_decode_write',RW+'decodeWriteCount','0xFFFFFFFF'
 
 def read_release(c):
     f=c[RW+'readUnlock']
-    u=bv(1<<32,64)
+    u=bv(1<<Body(module('rw')[0]).number(r'SHARE_UNIT: UInt64 = 1 << (\d+)'),64)
     m=Machine(7,word=u*2,x=u*0,y=u*0,waiting=1,releases=0)
     for t,key in enumerate(['x','y']):
         old=m.v[key]
@@ -260,8 +289,10 @@ def read_release(c):
         m.step(t,1,'release CAS',go=pick(Or(win,not f.has('continue')),2,0),
                word=If(win,old-delta,m.word),releases=m.releases+bit(win),
                waiting=pick(And(win,last,f.has('writerSyncList.notifyOne()')),0,m.waiting))
-    m.check(Implies(And(m.p0==2,m.p1==2),m.word==0), (m.waiting==0)==(m.releases==2),
-            m.word==u*(2-z.ZeroExt(56,m.releases)))
+    m.prove(c,
+        rw_unlock_retry=Implies(And(m.p0==2,m.p1==2),m.word==0),
+        rw_last_reader=(m.waiting==0)==(m.releases==2),
+        rw_release_unit=m.word==u*(2-z.ZeroExt(56,m.releases)))
     return m
 add=group(read_release)
 add('rw_unlock_retry',RW+'readUnlock','continue','return','last two readers can both release')

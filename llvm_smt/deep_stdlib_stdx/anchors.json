@@ -1,0 +1,494 @@
+{
+  "suite": "deep_stdlib_stdx",
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "std_fs_readlink",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/native/file_system_win.c",
+      "line": 1655,
+      "symbol": "CJ_FS_ReadLink",
+      "pattern": "extern FsError* CJ_FS_ReadLink(const char* path)"
+    },
+    {
+      "model": "std_core_split_spill",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 741,
+      "symbol": "StringLazySplitIterator.initPureSubstrMatchesLocal",
+      "pattern": "private func initPureSubstrMatchesLocal(patRaw: RawArray<UInt8> @local?, patBase: Int64, maxSplits:"
+    },
+    {
+      "model": "std_collection_hashset_probe",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_set.cj",
+      "line": 1015,
+      "symbol": "HashSet.probeLocal",
+      "pattern": "private func probeLocal(this @local?, key: T @local?, h: Int64, inserting: Bool): Int64 {"
+    },
+    {
+      "model": "std_collection_hashmap_remove",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 3164,
+      "symbol": "HashMap.remove",
+      "pattern": "public exclave func remove(this @local!, key: K @local?): Option<V> @local! {"
+    },
+    {
+      "model": "std_collection_hashmap_contains",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 3614,
+      "symbol": "HashMap.contains",
+      "pattern": "public func contains(this @local?, key: K @local?): Bool {"
+    },
+    {
+      "model": "std_collection_hashmap_replace",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 2877,
+      "symbol": "HashMap.replace",
+      "pattern": "public exclave func replace(this @local!, key: K @local!, value: V @local!): ?V @local! {"
+    },
+    {
+      "model": "std_collection_hashmap_get_refl",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 1305,
+      "symbol": "HashMap.get",
+      "pattern": "public exclave func get(this @local!, key: K @local?): ?V @local! {"
+    },
+    {
+      "model": "std_collection_hashmap_get_local",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 1377,
+      "symbol": "HashMap.get",
+      "pattern": "public exclave func get(this @local?, key: K @local?): Option<V> @local? {"
+    },
+    {
+      "model": "std_net_wasip3_readtcp",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip3.c",
+      "line": 479,
+      "symbol": "readTcp",
+      "pattern": "static int readTcp(Socket* s, void* buf, uint32_t len, uint64_t end)"
+    },
+    {
+      "model": "std_net_wasip3_writetcp",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip3.c",
+      "line": 511,
+      "symbol": "writeTcp",
+      "pattern": "static int writeTcp(Socket* s, const void* buf, uint32_t len, uint64_t end)"
+    },
+    {
+      "model": "std_net_wasip3_create",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip3.c",
+      "line": 593,
+      "symbol": "CJ_MRT_SockCreate",
+      "pattern": "int64_t CJ_MRT_SockCreate(int domain, int type, int protocol, const char* net)"
+    },
+    {
+      "model": "std_net_wasip3_connect",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip3.c",
+      "line": 679,
+      "symbol": "CJ_MRT_SockConnectTimeout",
+      "pattern": "int64_t CJ_MRT_SockConnectTimeout(int64_t sock, const SockAddr* local, const SockAddr* peer, uint64_"
+    },
+    {
+      "model": "std_net_wasip3_waitrecv",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip3.c",
+      "line": 771,
+      "symbol": "CJ_MRT_SockWaitRecvTimeout",
+      "pattern": "int CJ_MRT_SockWaitRecvTimeout(int64_t sock, uint64_t timeout)"
+    },
+    {
+      "model": "std_net_wasip3_receive",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip3.c",
+      "line": 900,
+      "symbol": "receiveUntil",
+      "pattern": "static int receiveUntil(int64_t sock, void* buf, unsigned len, int flags, SockAddr* src, uint64_t en"
+    },
+    {
+      "model": "std_time_zonerule_parse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/timezone.cj",
+      "line": 58,
+      "symbol": "ZoneRule.parse",
+      "pattern": "func parse(footer: String): String {"
+    },
+    {
+      "model": "std_time_parse_tzoffset",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/timezone.cj",
+      "line": 706,
+      "symbol": "parseTZOffset",
+      "pattern": "func parseTZOffset(footer: String): (Int64, String) {"
+    },
+    {
+      "model": "std_time_load_tzdata",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/timezone.cj",
+      "line": 331,
+      "symbol": "TimeZone.loadFromTZData",
+      "pattern": "public static func loadFromTZData(id: String, data: Array<UInt8>): TimeZone {"
+    },
+    {
+      "model": "std_core_ascii_lower",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1591,
+      "symbol": "String.toAsciiLower",
+      "pattern": "public func toAsciiLower(): String {"
+    },
+    {
+      "model": "std_core_ascii_upper",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1691,
+      "symbol": "String.toAsciiUpper",
+      "pattern": "public func toAsciiUpper(): String {"
+    },
+    {
+      "model": "std_core_scan_byte",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3790,
+      "symbol": "scanByteInRange",
+      "pattern": "func scanByteInRange(arr: RawArray<UInt8>, base: Int64, end: Int64, target: UInt8): Int64 {"
+    },
+    {
+      "model": "std_core_index_of_substr",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4330,
+      "symbol": "indexOfSubstrLocal",
+      "pattern": "func indexOfSubstrLocal("
+    },
+    {
+      "model": "std_time_month_of",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/i_enums.cj",
+      "line": 134,
+      "symbol": "Month.of",
+      "pattern": "public static func of(mon: Int64): Month {"
+    },
+    {
+      "model": "std_time_month_to_integer",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/i_enums.cj",
+      "line": 164,
+      "symbol": "Month.toInteger",
+      "pattern": "public func toInteger(): Int64 {"
+    },
+    {
+      "model": "std_collection_arraylist_remove",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 827,
+      "symbol": "ArrayList.remove",
+      "pattern": "public func remove(range: Range<Int64>): Unit {"
+    },
+    {
+      "model": "std_collection_arraylist_remove_local",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 862,
+      "symbol": "ArrayList.remove",
+      "pattern": "public exclave func remove(this @local!, range: Range<Int64>): Unit {"
+    },
+    {
+      "model": "std_core_simd_strstrn",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/string_SIMD.c",
+      "line": 253,
+      "symbol": "StrStrN",
+      "pattern": "int64_t StrStrN(const uint8_t* org, int64_t ol, const uint8_t* sub,"
+    },
+    {
+      "model": "std_core_count_of_byte",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4489,
+      "symbol": "countOfByte",
+      "pattern": "func countOfByte(arr: RawArray<UInt8>, start: Int64, length: Int64, target: Byte): Int64 {"
+    },
+    {
+      "model": "std_fs_fix_long_path",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 672,
+      "symbol": "fixLongPath",
+      "pattern": "func fixLongPath(path: String): String {"
+    },
+    {
+      "model": "std_net_sockaddr_init",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_ffi_sockaddr.cj",
+      "line": 85,
+      "symbol": "SockAddr.init",
+      "pattern": "init(sa: SocketAddress, buffer: CPointer<Unit>) {"
+    },
+    {
+      "model": "std_sync_timer_block_pop",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/timer.cj",
+      "line": 731,
+      "symbol": "TimerBlock.pop",
+      "pattern": "func pop(): PopResult {"
+    },
+    {
+      "model": "std_io_scan_bytes",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/string_reader.cj",
+      "line": 280,
+      "symbol": "scanBytes",
+      "pattern": "private func scanBytes(bytes: Array<Byte>, start: Int64, count: Int64, target: Byte, line: Bool): In"
+    },
+    {
+      "model": "stdx_json_tape_scan",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "stdx_json_scan_number",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 219,
+      "symbol": "ScanNumber",
+      "pattern": "static int64_t ScanNumber(const uint8_t* data, int64_t start, int64_t size, TapeNode* node)"
+    },
+    {
+      "model": "stdx_http_scan_head",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 830,
+      "symbol": "BufferedReader.scanBufferedHead",
+      "pattern": "private func scanBufferedHead(): Bool {"
+    },
+    {
+      "model": "stdx_http2_client_readbody",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 1275,
+      "symbol": "Http2ClientEngineConn.readBody",
+      "pattern": "func readBody(buf: Array<UInt8>): Int64 {"
+    },
+    {
+      "model": "stdx_http2_client_write_body",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 371,
+      "symbol": "ClientStream.writeRequestBody",
+      "pattern": "private func writeRequestBody(): Unit {"
+    },
+    {
+      "model": "stdx_pem_parse_header",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/common/pem_parser.cj",
+      "line": 132,
+      "symbol": "parseHeader",
+      "pattern": "func parseHeader(index: Int64, content: Array<Byte>, builder: ArrayBuilder<(String, String)>): (Int6"
+    },
+    {
+      "model": "stdx_json_escape",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 813,
+      "symbol": "handleEscape",
+      "pattern": "func handleEscape(parser: JsonParser): Unit {"
+    },
+    {
+      "model": "stdx_json_escape_local",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 1373,
+      "symbol": "handleEscape",
+      "pattern": "exclave func handleEscape(parser: JsonParser @local!): Unit {"
+    },
+    {
+      "model": "stdx_http2_error_code",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 173,
+      "symbol": "H2Error.code",
+      "pattern": "prop code: UInt32 {"
+    },
+    {
+      "model": "stdx_http2_error_from_code",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "line": 197,
+      "symbol": "H2Error.fromCode",
+      "pattern": "static func fromCode(code: UInt32): ?H2Error {"
+    },
+    {
+      "model": "stdx_http2_rst_description",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 343,
+      "symbol": "Stream.rstErrorDesciption",
+      "pattern": "private func rstErrorDesciption(errorCode: UInt32): (String, String) {"
+    },
+    {
+      "model": "stdx_tls_sigscheme_name",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/tls_signature.cj",
+      "line": 74,
+      "symbol": "SignatureSchemeType.toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "stdx_tls_encode_pss",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 330,
+      "symbol": "EncodePss",
+      "pattern": "static int EncodePss(unsigned char* em, size_t emLen, size_t em_bits, const unsigned char* mhash, si"
+    },
+    {
+      "model": "stdx_tls_sig_set_params",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 680,
+      "symbol": "KeylessSigSetCtxParams",
+      "pattern": "static int KeylessSigSetCtxParams(void* vctx, const OSSL_PARAM params[])"
+    },
+    {
+      "model": "stdx_tls_ecdsa_sign",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_signature.c",
+      "line": 1090,
+      "symbol": "KeylessEcdsaSign",
+      "pattern": "static int KeylessEcdsaSign(KeylessSignCtx* c, KeylessRemoteSignCb cb, unsigned char* sig, size_t* s"
+    },
+    {
+      "model": "stdx_tls_rsa_params",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_keymgt.c",
+      "line": 401,
+      "symbol": "KeylessGetRsaParams",
+      "pattern": "static int KeylessGetRsaParams(KeylessKey* keyData, OSSL_PARAM params[], OSSL_PARAM* p, DynMsg* dynM"
+    },
+    {
+      "model": "stdx_tls_ec_params",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_keymgt.c",
+      "line": 442,
+      "symbol": "KeylessGetEcParams",
+      "pattern": "static void KeylessGetEcParams(KeylessKey* keyData, OSSL_PARAM params[], OSSL_PARAM* p, DynMsg* dynM"
+    },
+    {
+      "model": "stdx_tls_key_match",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_keymgt.c",
+      "line": 327,
+      "symbol": "KeylessMatch",
+      "pattern": "static int KeylessMatch(const void* keyData1, const void* keyData2, int selection)"
+    },
+    {
+      "model": "stdx_tls_ac_decrypt_init",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 300,
+      "symbol": "KeylessAcDecryptInit",
+      "pattern": "static int KeylessAcDecryptInit(void* vctx, void* keydata, const OSSL_PARAM params[])"
+    },
+    {
+      "model": "stdx_tls_ac_encrypt_init",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "line": 570,
+      "symbol": "KeylessAcEncryptInit",
+      "pattern": "static int KeylessAcEncryptInit(void* vctx, void* keydata, const OSSL_PARAM params[])"
+    },
+    {
+      "model": "stdx_tls_decrypt_callback",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/tls/handshake.cj",
+      "line": 99,
+      "symbol": "TlsContext.decryptCallbackWrapper",
+      "pattern": "private func decryptCallbackWrapper(): CKeylessDecryptCallback {"
+    },
+    {
+      "model": "stdx_crypto_sm4_encrypt",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/crypto/crypto/sm4.cj",
+      "line": 507,
+      "symbol": "SM4.encrypt",
+      "pattern": "public func encrypt(input: InputStream, output: OutputStream): Unit {"
+    },
+    {
+      "model": "stdx_json_stream_segment",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 761,
+      "symbol": "JsonReader.consumeSegment",
+      "pattern": "private func consumeSegment(sb: ?StringBuffer, depth: Int64, end: Byte): Unit {"
+    },
+    {
+      "model": "stdx_tar_root_len",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/extension_func.cj",
+      "line": 155,
+      "symbol": "getRootLen",
+      "pattern": "func getRootLen(path: String): Int64 {"
+    },
+    {
+      "model": "stdx_json_number_system",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "line": 632,
+      "symbol": "checkNumberSystem",
+      "pattern": "func checkNumberSystem(numSystem: NumberSystem): (Byte) -> Bool {"
+    },
+    {
+      "model": "stdx_http2_write_frame",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server2_0.cj",
+      "line": 887,
+      "symbol": "HttpServer2.writeFrame",
+      "pattern": "private func writeFrame(frame: Frame, stream: Stream): Bool {"
+    },
+    {
+      "model": "stdx_zlib_decompress_read",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/zlib/zlib_stream.cj",
+      "line": 366,
+      "symbol": "DecompressInputStream.read",
+      "pattern": "public func read(outBuf: Array<Byte>): Int64 {"
+    },
+    {
+      "model": "stdx_tar_pax_dispatch",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/tar_header.cj",
+      "line": 74,
+      "symbol": "TarHeader.addPaxData",
+      "pattern": "func addPaxData(key: String, value: String): Unit {"
+    },
+    {
+      "model": "stdx_actors_macro_error",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/macros/macro_errors.cj",
+      "line": 39,
+      "symbol": "MacroError.toString",
+      "pattern": "public override func toString(): String {"
+    },
+    {
+      "model": "stdx_json_stream_skip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "line": 308,
+      "symbol": "JsonReader.skip",
+      "pattern": "public func skip(): Unit {"
+    }
+  ]
+}

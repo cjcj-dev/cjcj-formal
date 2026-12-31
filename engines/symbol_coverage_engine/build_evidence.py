@@ -4,6 +4,7 @@ Run after replay.py and native_profiles.py, on the same source snapshot.
 
 import json
 import re
+import sys
 from pathlib import Path
 
 from symbol_coverage import (
@@ -15,6 +16,9 @@ from symbol_coverage import (
     manifests,
     sources,
 )
+
+sys.path.insert(0, str(FORMAL / "scripts"))
+from check_source_anchors import PAIRED_SUITES  # noqa: E402
 
 POS = re.compile(
     r"\b(?:[1-9][\d,]* (?:distinct |reachable )?(?:states|nodes|edges|transitions)|unsat|proved|proofs?|invariants? hold|holds distinct|fixed protocol|BFS[^\n]*(?:PASS|states)|soundness[^\n]*pass)\b|\bdistinct=[1-9]|\bstates=[1-9]",
@@ -57,7 +61,7 @@ Z3_RESULT = re.compile(r"^\[PASS\] (\S+)/(fixed|neg): (z3 (?:UNSAT|SAT))(?:\s|$)
 
 
 def paired_z3_suite(suite):
-    return suite.startswith("vcgen/") or suite.endswith("_wave34") or suite == "llvm_smt/deep_tools_llvm"
+    return suite.startswith("vcgen/") or suite.endswith("_wave34") or suite.split("/")[-1] in PAIRED_SUITES
 
 
 def paired(suite, names, text):

@@ -177,7 +177,7 @@ class Wave34(unittest.TestCase):
 [PASS] partial/neg: z3 SATURDAY
 [PASS] a/neg: z3 SAT (mutant)
 PASS example: 5 proofs UNSAT, 5 negative controls caught"""
-        for suite in ("vcgen/test", "llvm_smt/example_wave34", "llvm_smt/deep_tools_llvm"):
+        for suite in ("vcgen/test", "llvm_smt/example_wave34", "llvm_smt/deep_tools_llvm", "tla/deep_zgc_sched_bmc"):
             self.assertEqual(
                 paired(suite, {"a", "ab", "wrong", "partial"}, log),
                 {"a": {"positive": "z3 UNSAT", "negative": "z3 SAT"}},

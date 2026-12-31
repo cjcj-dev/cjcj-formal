@@ -1,10 +1,10 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **222 个验证套件**（共 **226 个执行步骤**：141 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 55 组 LLVM/SMT + 12 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **226 个验证套件**（共 **230 个执行步骤**：142 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 57 组 LLVM/SMT + 13 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
-## 1. TLA+ 并发、状态机与语言规范套件（141 组 / `tla/` 下 154 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
-### `cjcj-runtime`（32 组 / 44 规约）
+### `cjcj-runtime`（33 组 / 44 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
@@ -38,7 +38,8 @@
 | `tla/rt_top_l0_wave31` | Wave 31 Top-L0：`cjcj-runtime` 次批 40 个高决策点核心函数分支级模型（40 正向定理 + 80 拒绝反例，覆盖 755 决策点） |
 | `tla/rt_top_l0_wave32` | Wave 32 Top-L0：`cjcj-runtime` 50 个高决策点函数（50 定理 + 65 反例，5 项见证） |
 | `tla/rt_top_l0_wave33` | Wave 33 运行时 Top-L0 符号模型 |
-| `tla/concurrency_bmc_wave34` | Wave 34 有界并发模型，覆盖调度器、GC、同步原语与 Actor（164 对） |
+| `tla/concurrency_bmc_wave34` | Wave 34 有界并发模型，覆盖调度器、GC、同步原语与 Actor（161 对） |
+| `tla/deep_zgc_sched_bmc` | Wave 35 有界并发模型，覆盖 ZGC、调度器、io_uring 与 wasm JS 宿主（189 对） |
 
 ### `cjcj` 编译器（24 组 / 26 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -196,7 +197,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（55 组 / 29 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（57 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -255,8 +256,10 @@
 | `llvm_smt/spec_conformance_wave34` | W34 | 语言规范与编译器语义（164 对） |
 | `llvm_smt/stdlib_algo_numeric_wave34` | W34 | 集合、排序、数值与编码（163 对） |
 | `llvm_smt/tools_deep_wave34` | W34 | cjpm、cjlint、cjfmt、LSP、HLE 与计数器（187 对） |
+| `llvm_smt/deep_stdlib_stdx` | W35 | 标准库与 stdx 核心函数（61 对） |
+| `llvm_smt/deep_cjcj_llvm_backend` | W35 | cjcj-llvm 栈图编码与后端下降（132 对） |
 
-### Wave 34 自动验证条件生成（12 组）
+### Wave 34–35 自动验证条件生成（13 组）
 
 `python3 scripts/verify_all.py --suite vcgen` 读取 `RT_ROOT`、`CJCJ_ROOT`、`STDLIB_ROOT`、`STDX_ROOT`、`TOOLS_ROOT`。也可使用统一入口的同名仓库参数。每组使用实时源码和清单，普通回放保留已审阅的契约。扩展组按声明位置扣除同仓基础组已选中的实现。
 
@@ -265,10 +268,10 @@
 | cjcj | `vcgen/vcgen_cjcj_frontend` 12,252、`vcgen/vcgen_cjcj_backend` 7,980、`vcgen/vcgen_cjcj_ext` 4,707 |
 | cjcj-runtime | `vcgen/vcgen_runtime` 1,962、`vcgen/vcgen_runtime_ext` 2,451 |
 | cangjie-runtime | `vcgen/vcgen_stdlib` 11,061、`vcgen/vcgen_stdlib_ext` 1,669 |
-| cangjie-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221 |
+| cangjie-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls`（W35）1,125 |
 | cjcj-tools | `vcgen/vcgen_tools` 2,495、`vcgen/vcgen_tools_ext` 637 |
 
-Wave 34 共 55,202 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
+Wave 34 共 55,199 对，Wave 35 新增 1,507 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
 
 ---
 

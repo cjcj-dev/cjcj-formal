@@ -23,6 +23,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_DIRS = ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix")
 
+# Source-driven suites without a wave suffix. Each prints a fixed/neg Z3 pair
+# per model, and reads its checkouts from the environment.
+PAIRED_SUITES = (
+    "deep_tools_llvm",
+    "deep_stdlib_stdx",
+    "deep_cjcj_llvm_backend",
+    "deep_zgc_sched_bmc",
+)
+
 REPO_ALIASES = {
     "cjcj-runtime": "rt",
     "cjcj_runtime": "rt",
@@ -167,7 +176,7 @@ def file_baseline(root: Path, skip=()):
     for family in ("tla", "cbmc", "llvm_smt", "abi_matrix"):
         for manifest in sorted((root / family).rglob("anchors.json")):
             suite = manifest.parent.name
-            if "top_l0" in suite or suite.endswith("_wave34") or suite == "deep_tools_llvm":
+            if "top_l0" in suite or suite.endswith("_wave34") or suite in PAIRED_SUITES:
                 continue
             if manifest.resolve() not in skip:
                 yield manifest
