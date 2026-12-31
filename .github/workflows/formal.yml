@@ -108,10 +108,17 @@ jobs:
           ref: ${{ steps.pins.outputs.llvm_sha }}
           path: repos/cjcj-llvm
           sparse-checkout: |
+            llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h
             llvm/lib/CodeGen/CJBarrierLowering.cpp
+            llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp
+            llvm/lib/CodeGen/CJMetadata.cpp
             llvm/lib/CodeGen/CJStackPointerInserter.cpp
             llvm/lib/CodeGen/StackMaps.cpp
             llvm/lib/IR/CJStructTypeGCInfo.cpp
+            llvm/lib/MC/MCObjectFileInfo.cpp
+            llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp
+            llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp
+            llvm/lib/Target/X86/CangjieX86MCInstLower.cpp
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
 
       - name: Install OpenJDK, CBMC 6.6.0, GCC, Clang, LLVM tools & Z3

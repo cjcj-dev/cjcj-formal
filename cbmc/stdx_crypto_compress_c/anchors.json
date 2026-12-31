@@ -1,0 +1,30 @@
+{
+  "suite": "cbmc/stdx_crypto_compress_c",
+  "anchors": [
+    {"harness": "harness_zlib.c", "repo": "stdx",
+     "file": "src/stdx/compress/zlib/native/zlib.c",
+     "symbols": ["CJ_CreateZlibStream", "CJ_SetInput", "CJ_SetOutput", "CJ_FreeZlibStream", "CJ_ZlibStreamEncodeInit", "CJ_ZlibStreamEncode",
+                 "CJ_ZlibStreamEncodeStep", "CJ_ZlibStreamEncodeFini", "CJ_ZlibStreamDecodeInit", "CJ_ZlibStreamDecode",
+                 "CJ_ZlibStreamDecodeStep", "CJ_ZlibStreamDecodeFini"]},
+    {"harness": "harness_tar.c", "repo": "stdx",
+     "file": "src/stdx/compress/tar/native/tar_native_unix.c",
+     "symbols": ["CJ_TAR_GetMode", "CJ_TAR_GetUid", "CJ_TAR_GetGid", "CJ_TAR_GetUserName", "CJ_TAR_GetGroupName", "CJ_TAR_GetDeviceMajor",
+                 "CJ_TAR_GetDeviceMinor", "CJ_TAR_SetMode", "CJ_TAR_SetUid", "CJ_TAR_SetGid", "CJ_TAR_SetUserName", "CJ_TAR_SetGroupName",
+                 "CJ_TAR_SetModificationTime", "CJ_TAR_SetAccessTime"]},
+    {"harness": "harness_der_cert.c", "repo": "stdx",
+     "file": "src/stdx/crypto/x509/native/der_cert.c",
+     "symbols": ["RawX509Cert", "RawX509CertArray", "X509CertInfo", "DataClone", "AddExt", "DYN_CJCreateCert", "DYN_CJCertFree", "DYN_CJKeyFree",
+                 "DYN_CJGetPubKeyPtr", "DYN_CJGetPriKeyPtr", "DYN_CJGetCertLen", "GetSizeInGeneralNamesByType", "StoreResultByType",
+                 "StoreIPResult", "GetX509ExtensionByNameType", "DYN_CJGetX509DnsNames", "DYN_CJGetX509EmailAddresses",
+                 "DYN_CJGetX509IpAddresses", "DYN_CJGetX509KeyUsage", "MapExtKeyUsageNid", "StoreExtKeyUsageResult",
+                 "DYN_CJGetX509ExtKeyUsage", "X509StoreRawCert", "DYN_CJVerifyX509Cert", "GetSubjectExtention",
+                 "GetX509ReqExtensionByNameType", "DYN_CJGetX509CsrDnsNames", "DYN_CJGetX509CsrEmailAddresses",
+                 "DYN_CJGetX509CsrIpAddresses", "DYN_CJNameStackNew", "DYN_CJNameStackFree", "DYN_CJAddName", "DYN_CJReqAddExtension",
+                 "DYN_CJNameNew", "DYN_CJNameFree", "DYN_CJX509NameAddEntry", "DYN_CJX509ReqNew", "DYN_CJX509ReqFree",
+                 "DYN_CJGetX509ReqDer", "DYN_CJX509ReqSetSubject", "DYN_CJX509ReqSetPubkey", "DYN_CJX509ReqSign", "DYN_CJGetNamePtr",
+                 "DYN_CJGetNameDer"]},
+    {"harness": "harness_der_cert.c", "repo": "stdx",
+     "file": "src/stdx/crypto/x509/native/api.h",
+     "symbols": ["ByteResult", "ByteArrayResult", "UInt16Result", "X509_RESULT_SIZE"]}
+  ]
+}

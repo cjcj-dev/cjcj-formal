@@ -1,0 +1,186 @@
+{
+  "suite": "llvm_smt/compiler_chir_closure_eh_cfg",
+  "anchors": [
+    {
+      "case": "closure.mutable_box_aliasing",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "let captures = rawCaptures.map({ capture => BoxMutableCapture(source, capture) })",
+        "substitutions[capture] = Insert(target, entry, ARENA_INVALID_ID, ExprKind.LOAD, [field], ty: ty)",
+        "Rewrite(body, user, ExprKind.STORE_ELEMENT_REF, [body.Operand(user, 0), box], [0u64])",
+        "ReplaceOperands(body, user, capture, field)"
+      ]
+    },
+    {
+      "case": "closure.immutable_snapshot",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "if (op != ExprKind.ALLOCATE && op != ExprKind.TRY_ALLOCATE) { return capture }"
+      ]
+    },
+    {
+      "case": "closure.box_per_iteration",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "let box = Insert(body, block, alloc, ExprKind.ALLOCATE, [], ty: Ref(classTy),"
+      ]
+    },
+    {
+      "case": "closure.return_slot_copy",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "Insert(body, parent, point, ExprKind.STORE, [current, slot], loc: loc)"
+      ]
+    },
+    {
+      "case": "eh.result_not_live_on_exception_edge",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorCall.cj",
+      "symbols": [
+        "let term = emit.CreateTryApply(resultTy, callee, callContext, successBlock, errorBlock,",
+        "currentBlock = successBlock"
+      ]
+    },
+    {
+      "case": "eh.edge_dominance_implies_defined",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDominators.cj",
+      "symbols": [
+        "if (IsEntry(to) || body.ReadBlock(to).flags != 0) { return false }",
+        "} else if (!Dominates(to, pred)) { return false }",
+        "return edges == 1"
+      ]
+    },
+    {
+      "case": "eh.block_split_preserves_dominance",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "symbols": [
+        "MoveInlineSuffix(dst, expr, success)",
+        "ArenaOptOperands(dst, expr).concat([dst.ReadBlock(success).value, handler])"
+      ]
+    },
+    {
+      "case": "eh.folded_terminator_keeps_dominance",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "if (fact.IsConstant()) { selected = body.FirstSuccessor(expr) }"
+      ]
+    },
+    {
+      "case": "eh.initialized_slot_edge_facts",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "initializedSlot = slot",
+        "if (initializedSlot != ARENA_INVALID_ID) {"
+      ]
+    },
+    {
+      "case": "fold.arithmetic",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "let checked = strategy != OverflowStrategy.WRAPPING && strategy != OverflowStrategy.SATURATING",
+        "if ((kind == ExprKind.DIV || kind == ExprKind.MOD) && y == 0) { return unknown }",
+        "if (checked && result.isOverflow) { return unknown }"
+      ]
+    },
+    {
+      "case": "fold.arithmetic",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "let overflow = (y > 0 && x > maxValue - y) || (y < 0 && x < minValue - y)",
+        "let overflow = (y < 0 && x > maxValue + y) || (y > 0 && x < minValue + y)",
+        "let overflow = SignedMulOverflows(x, y, minValue, maxValue)",
+        "let overflow = x > maxValue - y",
+        "let overflow = x < y",
+        "let overflow = y != 0u64 && x > maxValue / y"
+      ]
+    },
+    {
+      "case": "fold.shifts",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "if (y >= width) { return unknown }"
+      ]
+    },
+    {
+      "case": "fold.shortcuts",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "(kind == ExprKind.MOD && rhs.IsConstant() && rhs.value == 1))) { return ArenaConstCell(tag) }"
+      ]
+    },
+    {
+      "case": "trap_edge",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "ArenaStrategy(body, expr) != OverflowStrategy.NA)",
+        "else if (scalarOp != kind && KnownIntegerTrap(expr, scalarOp, row)) {",
+        "selected = body.FirstSuccessor(expr) + 1"
+      ]
+    },
+    {
+      "case": "note.checked_division",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "symbols": [
+        "return rhs.tag == dst && (rhs.value == 0 || (op != ExprKind.DIV && op != ExprKind.MOD) ||"
+      ]
+    },
+    {
+      "case": "note.checked_division",
+      "repo": "cjcj",
+      "file": "packages/utils/src/Utils.cj",
+      "symbols": [
+        "(\"checked\", OverflowStrategy.CHECKED),"
+      ]
+    },
+    {
+      "case": "note.checked_division",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "symbols": [
+        "private func EmitCheckedDivOrMod(ir: IRBuilder2, kind: ExprKind,"
+      ]
+    },
+    {
+      "case": "dce.dead_expression_is_unobservable",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "symbols": [
+        "if (body.IsDeleted(expr) || body.IsTerminator(expr)) { return false }",
+        "case ExprKind.DIV | ExprKind.MOD | ExprKind.LSHIFT | ExprKind.RSHIFT => false",
+        "body.WordAt(body.Payload(expr), 0) != 3u64",
+        "!ArenaOptKind(types, body.ReadValue(row.result).typeId, TypeKind.TYPE_RUNE)"
+      ]
+    },
+    {
+      "case": "refuted.native_width_on_32bit_targets",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRulesCleanup.cj",
+      "symbols": [
+        "if (!native64 && HasNativeIntegerValue(body)) { return }"
+      ]
+    },
+    {
+      "case": "note.verifier_has_no_dominance_check",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ChirArenaVerifier.cj",
+      "symbols": [
+        "catch list on an ordinary block",
+        "private func VerifyExpr(id: ExprId, block: BlockId, group: GroupId): Unit {"
+      ]
+    }
+  ]
+}

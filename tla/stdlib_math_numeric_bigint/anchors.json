@@ -1,0 +1,86 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "symbols": [
+        "BigInt", "sign", "negSign", "intArr", "packToLimbs", "unpackFromLimbs",
+        "mul", "KARATSUBA_ENTRY_THRESHOLD", "KARATSUBA_MUL_THRESHOLD",
+        "mulLimbsSchoolbook", "mulLimbsKaratsuba", "addLimbsTo", "subLimbsInPlace",
+        "addLimbsInPlace", "div", "divAndMod", "privateDivAndMod", "divByUInt32InSitu",
+        "euclideanDivAndMod", "modAddAbsOfDivisor", "modPow", "getAbsBit", "modOption",
+        "modPowMontgomery", "montReduce", "getAbsBits4", "shiftRightToUInt64",
+        "shiftLeftInSitu", "toBytes", "compToMag", "isAllZero", "fromU64ToBigBytes",
+        "fromSmallU32ArrayToBigBytes", "fromBigBytesToU64", "fromBigBytesToSmallU32Array",
+        "compareDouble", "isOdd", "toInt64", "toUInt64"
+      ],
+      "patterns": [
+        "KARATSUBA_ENTRY_THRESHOLD: Int64 = 72", "KARATSUBA_MUL_THRESHOLD: Int64 = 40",
+        "xLen >= \\(yLen << 1\\) - 1", "operator func >>\\(n: Int64\\)", "operator func <<\\(n: Int64\\)",
+        "init\\(bytes: Array<Byte>\\)", "intArr\\[\\.\\.intArr\\.size - 1\\]",
+        "this\\.intArr\\.isEmpty\\(\\) && !this\\.negSign\\)"
+      ]
+    },
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "symbols": [
+        "Decimal", "scale", "precision", "add", "sub", "mul", "ailgnBigValue",
+        "checkScaleOverFlow", "reScale", "tenPowerN", "divideAndRound", "needIncrement",
+        "needCarry", "HalfEven", "HalfUp", "Ceiling", "Floor", "Down", "handleScaleOverflow",
+        "toBigInt", "toInt64", "toUInt64"
+      ],
+      "patterns": ["this\\.scale <= -64", "RoundingMode\\.Down", "halfFlag == 0 && isOdd"]
+    },
+    {
+      "model": "check_math_numeric_smt",
+      "file": "stdlib/libs/std/math/numeric/decimal_context.cj",
+      "symbols": ["OverflowStrategy", "Throwing", "Wrapping", "Saturating"]
+    },
+    {
+      "model": "check_math_numeric_smt",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "symbols": ["MAXVAL_I64", "MAXABSVAL_I64", "MAXVAL_UI64", "decodeDigit", "radixDigitByte", "getMaxAbsVal", "getBaseInfosWithRadix"]
+    },
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "symbols": [
+        "Parsable", "RadixConvertible", "parseCompInt", "tryParseCompInt", "getDataAndFlagWithRadix",
+        "isValidParseRadix", "toRadixString", "toRadixStringCom", "parseFloat64Core",
+        "parseFloatFromCffiBytes", "eiselLemireFloat64", "eightDigits"
+      ],
+      "patterns": ["num > multmin", "maxAbsVal - num < digit", "radix >= 2 && radix <= 36", "digits > 19", "exp10 >= -22 && exp10 <= 22"]
+    },
+    {
+      "model": "check_math_numeric_smt",
+      "file": "stdlib/libs/std/convert/float_pow5_table.cj",
+      "symbols": ["FLOAT_POW5_MIN_EXP", "FLOAT_POW5_MAX_EXP", "FLOAT_POW10_EXACT", "FLOAT_POW5_HI", "FLOAT_POW5_LO"],
+      "patterns": ["FLOAT_POW5_MIN_EXP: Int64 = -342", "FLOAT_POW5_MAX_EXP: Int64 = 308"]
+    },
+    {
+      "model": "check_math_numeric_smt",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "symbols": ["Formattable", "MAX_FORMAT_WIDTH", "MAX_FLOAT_PRECISION", "formatIntFast", "formatFloat64Fast", "finishFloatFormatFromBytes", "formatFixedSmall"],
+      "patterns": ["MAX_FORMAT_WIDTH: Int64 = 100000", "MAX_FLOAT_PRECISION: Int64 = 350", "0u64 - arg"]
+    },
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/sort/sort.cj",
+      "symbols": ["sort", "comparator", "stableSortArray"],
+      "patterns": ["case GT => LT", "case LT => GT"]
+    },
+    {
+      "model": "BigIntDecimalOps",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": ["binaryInsertionSort", "binaryQueryGT", "insertPoint"],
+      "patterns": ["case LT => r = m", "case _ => l = m \\+ 1"]
+    },
+    {
+      "model": "bfs_stdlib_math_numeric_bigint",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "symbols": ["shortSort", "timSort", "mergeFromLeft", "mergeFromRight", "compareBy"]
+    }
+  ]
+}

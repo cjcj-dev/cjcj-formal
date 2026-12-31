@@ -1,0 +1,48 @@
+{
+  "suite": "llvm_smt/compiler_codegen_aarch64_win64",
+  "anchors": [
+    {"case": "aarch64_classify", "repo": "cjcj", "file": "packages/codegen/src/ArenaCGCFunctionType.cj", "symbols": [
+      "if (target.apple && !param && size < 8) { return ABIArgInfo.GetDirect(IntType(size)) }",
+      "let alignment = if (target.apple || !param) {",
+      "if (size > 8 && alignment < 16) {",
+      "return ABIArgInfo.GetDirect(IntType(AlignedUpTo(size, 8)))"
+    ]},
+    {"case": "homogeneous", "repo": "cjcj", "file": "packages/codegen/src/ArenaCGCFunctionType.cj", "symbols": [
+      "if (kind == 1 || kind == 2 || kind == 3) { return (raw, 1u32) }",
+      "if (size == 0) { continue }",
+      "if (count > 4) { return None }"
+    ]},
+    {"case": "win64_classify", "repo": "cjcj", "file": "packages/codegen/src/ArenaCGCFunctionType.cj", "symbols": [
+      "if (size != 1 && size != 2 && size != 4 && size != 8) { return ABIArgInfo.GetIndirect() }"
+    ]},
+    {"case": "target_selection_and_extension", "repo": "cjcj", "file": "packages/codegen/src/ArenaCGCFunctionType.cj", "symbols": [
+      "windows = target.arch == ArchType.X86_64 && target.os == OSType.WINDOWS",
+      "aarch64 = arm64 && target.os == OSType.LINUX",
+      "sysV = !windows && !wasm && !arm32 && !apple && !aarch64",
+      "if (apple || wasm) {",
+      "if (sysV || windows) {"
+    ]},
+    {"case": "variadic_promotion", "repo": "cjcj", "file": "packages/codegen/src/ApplyImpl.cj", "symbols": [
+      "private func HandleVarargTypePromotion(",
+      "if (index >= fixedCount || index >= llvmArgs.size) { break }",
+      "let funcType = calleeSig.LLVMType()"
+    ]},
+    {"case": "stack_grow_llc", "repo": "cjcj", "file": "packages/driver/src/ToolOptions.cj", "symbols": [
+      "driverOptions.target.os == OSType.DARWIN || driverOptions.target.os == OSType.IOS ||",
+      "driverOptions.target.env == EnvironmentType.OHOS || driverOptions.target.env == EnvironmentType.ANDROID,",
+      "\"--cj-stack-grow=false\")"
+    ]},
+    {"case": "stack_grow_in_process", "repo": "cjcj", "file": "packages/driver/src/FrontendBridge.cj", "symbols": [
+      "if (opts.target.os == OSType.DARWIN || opts.target.os == OSType.IOS ||",
+      "opts.target.env == EnvironmentType.OHOS || opts.target.env == EnvironmentType.ANDROID) {",
+      "args.add(\"--cj-stack-grow=false\")"
+    ]},
+    {"case": "stack_grow_lto", "repo": "cjcj", "file": "packages/driver/src/Linux_CJNATIVE.cj", "symbols": [
+      "tool.AppendArg(\"--mllvm\")",
+      "setCompositeOptionsPass.add(LLCSetOptions)"
+    ]},
+    {"case": "comdat", "repo": "cjcj", "file": "packages/codegen/src/EmitPackageIR.cj", "symbols": [
+      "if (target.os != OSType.LINUX && target.os != OSType.WINDOWS) {"
+    ]}
+  ]
+}

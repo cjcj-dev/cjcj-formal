@@ -1,0 +1,15 @@
+# Tool caches, local virtualenvs, downloaded jars, and TLC/Python artifacts
+.tools/
+.deps/
+states/
+.tlc-*/
+__pycache__/
+*.py[cod]
+*.jar
+*.o
+*.out
+
+# Local CI outputs and checked-out sibling repos
+repos/
+formal_run.log
+formal_coverage.md

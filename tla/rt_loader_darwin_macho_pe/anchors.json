@@ -1,0 +1,91 @@
+{
+  "repo": "rt",
+  "anchors": [
+    {
+      "file": "packages/rt_loader/src/dynamic_loader.cj",
+      "symbols": ["dynResolveMetadataHeaderSymbol", "dynMetadataHeader", "loaderLoadCJLibrary", "loaderInitCJLibrary", "loaderFindCJSymbol", "loaderUnloadCJLibrary", "loaderLibraryOnLoad", "loaderLibraryUnLoad", "loaderBindLibraryImage", "loaderBeginProcessExit", "DYN_L_SYM_READERS", "DYN_L_INIT_OWNER"],
+      "patterns": [
+        "if \\(cjHeaderIsValid\\(sym\\)\\) \\{ return sym \\}\\s+if \\(\\(sym & 7u64\\) != 0u64\\) \\{ return 0u64 \\}\\s+let target = rawReadU64\\(sym\\)",
+        "return dynResolveMetadataHeaderSymbol\\(loaderCallHook3\\(LOADER_HOOK_DLSYM",
+        "meta != 0u64 && loaderImageSlot\\(meta\\) == 0u64",
+        "while \\(atomicLoadAcquireU32\\(readersPtr\\) != 0u32\\)",
+        "let ok = loaderUnregisterImage\\(address\\)\\s+let r2 = loaderPurgeImageMetadata\\(address\\)",
+        "g_processExiting\\) \\}\\) != 0u32\\) \\{ return 0u64 \\}"
+      ]
+    },
+    {
+      "file": "packages/rt_loader/src/cj_file_header.cj",
+      "symbols": ["cjHeaderIsValid", "cjHeaderTable"],
+      "patterns": [
+        "CJ_METADATA_MAGIC: UInt32 = 0x12345678u32",
+        "CJ_METADATA_VERSION_V2: UInt32 = 0x80000001u32",
+        "CJ_TABLE_COUNT: Int64 = 19\\b",
+        "CJ_HDR_OFF_TABLES: UInt64 = 32u64",
+        "CJ_HDR_SIZE_V2: UInt64 = 336u64",
+        "hdr == 0u64 \\|\\| \\(hdr & 7u64\\) != 0u64"
+      ]
+    },
+    {
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": ["loaderPurgeImageMetadata", "loaderIndexImageMetadata", "timRetireGenerics", "TIM_OFF_ANY_TI", "TIM_OFF_OBJ_TI"],
+      "patterns": [
+        "rawReadU64\\(e \\+ CAT_OFF_HDR\\) == hdr",
+        "while \\(timAcquire\\(mgr \\+ TIM_OFF_READERS\\) != 0u64\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_loader/src/image_registry.cj",
+      "symbols": ["loaderRegisterImage", "loaderUnregisterImage", "loaderImageSlot", "SLOT_FLAG_RETAINED"]
+    },
+    {
+      "file": "packages/rt_loader/src/macho_image.cj",
+      "symbols": ["machoApplySlide", "machoIsValid64", "machoFindSectionWords", "machoContainsAddr", "machoFindCjMetadataHeader"],
+      "patterns": [
+        "MACHO_SEG64_BYTES: UInt64 = 72u64",
+        "MACHO_SECT64_BYTES: UInt64 = 80u64",
+        "cmdsize < MACHO_LC_MIN_BYTES \\|\\| cmdsize > cmdsEnd - off",
+        "last < hdr \\|\\| !machoContainsAddr\\(m, hdr\\) \\|\\| !machoContainsAddr\\(m, last\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_loader/src/pe_image.cj",
+      "symbols": ["peParseHeader", "peFindSection", "peLocateMetadataHeader", "peImageFromHModule"],
+      "patterns": [
+        "secTableOff \\+ secTableBytes > img\\.size",
+        "UInt64\\(vaddr\\) \\+ effSize <= img\\.size",
+        "PE_OPT_HEADER64_MIN_SIZE: UInt64 = 112u64",
+        "PE_SECTION_HEADER_SIZE: UInt64 = 40u64"
+      ]
+    },
+    {
+      "file": "packages/rt_loader/src/elf_image.cj",
+      "symbols": ["elfRangeValid", "elfFindSection", "elfMainLoadBias"],
+      "patterns": ["off <= total && len <= total - off"]
+    },
+    {
+      "file": "packages/rt_asm/src/asm/cjstart_aarch64_darwin.cj",
+      "symbols": ["__CJ_Init_Start", "__CJ_Fini_End"],
+      "patterns": ["\\.p2align\\s+4\\s+L_CJMetadataHeader:", "__CJMetadataStart:\\s+\\.quad L_CJMetadataHeader"]
+    },
+    {
+      "file": "packages/rt_asm/src/asm/cjstart_x86_64_darwin.cj",
+      "symbols": ["__CJ_Init_Start", "__CJ_Fini_End"],
+      "patterns": ["\\.p2align\\s+4\\s+L_CJMetadataHeader:", "__CJMetadataStart:\\s+\\.quad L_CJMetadataHeader"]
+    },
+    {
+      "file": "packages/rt_asm/src/asm/cjstart_aarch64.cj",
+      "symbols": ["__CJ_Init_Start", "__CJ_ImageRetainV1"],
+      "patterns": ["\\n_CJMetadataStart:\\s+__CJMetadataStart:\\s+\\.long\\s+0x12345678"]
+    },
+    {
+      "file": "packages/rt_asm/src/asm/cjstart_x86_64.cj",
+      "symbols": ["__CJ_ImageRetainV1"],
+      "patterns": ["\\n_CJMetadataStart:\\s+__CJMetadataStart:\\s+\\.long\\s+0x12345678"]
+    },
+    {
+      "file": "packages/rt_asm/src/asm/cjstart_x86_64_win.cj",
+      "symbols": ["__CJMetadataStart", "__CJ_NativeRegistrationV1"],
+      "patterns": ["\\.section\\s+\\.header,\"dw\"\\s+\\.p2align\\s+4", "__CJMetadataStart:\\s+\\.quad \\.L_CJMetadataHeader"]
+    }
+  ]
+}

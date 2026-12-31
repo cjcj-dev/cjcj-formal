@@ -1,0 +1,134 @@
+# 验证套件完整清单
+
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **87 个验证套件**（共 **91 个执行步骤**：52 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 12 组 CBMC + 23 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁）。
+
+## 1. TLA+ 并发与状态机套件（52 组 / `tla/` 下 86 规约）
+
+### `cjcj-runtime`（17 组 / 33 规约）
+| 套件目录 | 规约 / 验证重点 |
+|---|---|
+| `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
+| `tla/zgc` | `ZgcLocalRegion`、`ZgcSafepointHandshake`、`ZgcBarrierProtocol`（3 规约） |
+| `tla/zgc_alloc_mark` | `ZgcPageAllocator`、`ZgcMarkTermination`（2 规约） |
+| `tla/rt_zgc_remset` | 分代 ZGC 跨周期 remset 与堆转储锁协议（2 规约） |
+| `tla/rt_zgc_reloc_watermark` | `ZgcRelocWatermark`（搬迁/水印/TLAB 竞争，含 9 项反例与 Z3 颜色/转发算术） |
+| `tla/sched_loader` | `LoaderDlopenUnload`、调度工作窃取与停靠（3 规约） |
+| `tla/sync_timer` | `SyncPrimitives`、周期定时器取消协议（2 规约） |
+| `tla/rt_sched_mem` | `SchedWorkStealingPark`、`RtMemLocksArena`（2 规约） |
+| `tla/rt_stack_darwin_abi` | `MnStackLifecycle`（协程栈增长/池化/Darwin 16 KiB 页与保护页，含 Z3 布局证明） |
+| `tla/io_uring_net` | `IoUringSubmission`、`WindowsIocpClose`（2 规约） |
+| `tla/rt_net_all_backends` | `MnNetPollerBackends`（epoll/kqueue/io_uring/IOCP 统一就绪与定时器状态机 + Z3） |
+| `tla/eh_signal` | `ExceptionUnwindRoot`、`SignalStackGuard`（2 规约） |
+| `tla/rt_eh_signal_unwind_all` | `EhSignalUnwind`（全平台信号/异常展开、N2C 边界与 ULEB128/SLEB128/LSDA Z3 证明） |
+| `tla/rt_loader_api` | `RuntimeInitShutdownApi`、`TypeInfoCacheUnload`（2 规约） |
+| `tla/rt_loader_darwin_macho_pe` | `DynLibMetadataLifecycle`（ELF/Mach-O/PE 加载卸载并发、GOT 间接单元与格式边界 Z3） |
+| `tla/rt_wasm_gc` | Wasm 影子栈与 GC 协同（2 规约） |
+| `tla/rt_abi_sys` | `AsmTransitionAbi`、`DarwinKqueueClose`（2 规约） |
+
+### `cjcj` 编译器（5 组 / 9 规约）
+| 套件目录 | 规约 / 验证重点 |
+|---|---|
+| `tla/compiler_pipeline` | `IncrementalCacheSoundness`、`ParallelDriverPipeline`（2 规约） |
+| `tla/compiler_front_cjo` | `CjoFlatbuffersImport`、`LexParseProgress`（2 规约） |
+| `tla/compiler_tools` | `MacroLibLifecycle`、`LspFramingRecovery`（2 规约，跨 compiler/tools） |
+| `tla/compiler_lex_parse_macro_alg` | `LexParseRecovery`（词法/嵌套注释/插值/错误恢复/宏格式化与 Z3） |
+| `tla/compiler_driver_incr_graph` | `IncrDepInvalidation`、`PluginPhaseOrder`（增量依赖失效传播、插件阶段位掩码与 glob Z3） |
+
+### `cangjie-runtime` 标准库（13 组 / 21 规约）
+| 套件目录 | 规约 / 验证重点 |
+|---|---|
+| `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
+| `tla/stdlib_collections` | 核心容器结构与迭代器失效（2 规约） |
+| `tla/stdlib_swisstable_sync` | `SwissTableHashMap`、`StdSyncPrimitives`（探测链/扩容/同步原语 + Z3） |
+| `tla/stdlib_io_ref` | `ObjectPoolWeakRef`、`BufferedStreamCursor`（2 规约） |
+| `tla/stdlib_time_io_fs_alg` | `BufferedStreamSeek`（缓冲流 seek/unread、日历代数与 POSIX/Windows 路径归一化 Z3） |
+| `tla/stdlib_net_process_time` | `NetSocketLifecycle`、`ProcessLifecycle`（2 规约） |
+| `tla/stdlib_regex_sort` | `SortInvariant`、`RegexMatcher`（2 规约） |
+| `tla/stdlib_utf8_string_sort` | `SortTreeOrder`（TimSort 归并栈、Introsort、B-Tree/AVL 与 UTF-8 字符串切分/重复 Z3） |
+| `tla/stdlib_regex_pool_random` | `ObjectPoolHandoff`、`RegexMatcherProgress`（对象池交接、正则区段进展与 8 种整数范围采样 Z3） |
+| `tla/stdlib_binary_convert_math` | `BigIntDecimalOps` 基础模型（1 规约） |
+| `tla/stdlib_math_numeric_bigint` | `BigIntDecimalOps` 深度模型（大整数试商修正、浮点 10^k 幂表与数值边界 Z3） |
+| `tla/stdlib_overflow_argopt_db` | `SqlPoolTransaction`（连接池事务与溢出/参数解析，1 规约） |
+| `tla/stdlib_reflect_random_unittest` | `RandomRangeSampling`（反射、随机采样与单元测试钩子，1 规约） |
+
+### `cangjie-stdx`（13 组 / 19 规约）
+| 套件目录 | 规约 / 验证重点 |
+|---|---|
+| `tla/wasm_tls` | `TlsSessionWatchdog` 等 2 规约 |
+| `tla/http2_stdx` | `Http2StreamFlowControl`、`HttpCoroutinePool`（2 规约） |
+| `tla/stdx_http2_hpack_deep` | `Http2StreamFlowModel`（RFC 9113 流控、HPACK 动态表/整型/Huffman 与 Z3） |
+| `tla/stdx_protocols` | `HpackDynamicTable`、`WebSocketFrameState`（2 规约） |
+| `tla/stdx_http1` | `Http1KeepAliveChunked`（HTTP/1.1 分块与持久连接，1 规约） |
+| `tla/stdx_actors_encoding` | Actor 邮箱与编码状态（1 规约） |
+| `tla/stdx_actors_tls_state` | `ActorFutureMailbox`、`TlsSessionAlpn`（Actor Future 超时、TLS 会话缓存/ALPN/SAN 与日志写入栈 + Z3） |
+| `tla/stdx_encoding_compress` | `JsonParserState`、`TarArchiveState`（2 规约） |
+| `tla/stdx_json_url_ser` | `JsonStreamState`、`UrlNormalizeModel`（流式 JSON、URL 路径规范化与序列化模型 + Z3） |
+| `tla/stdx_compress_hex_base64` | `TarZlibStream`（Base64/Hex 双射编解码、Tar 八进制/PAX 与 Zlib 流进展 + Z3） |
+| `tla/stdx_log_serialization_effect` | `EffectHandlerStack`（效应处理器栈、日志与序列化，1 规约） |
+| `tla/stdx_syntax_intern_crypto` | `CryptoStreamState`（驻留池、语法注解与加密流，1 规约） |
+| `tla/stdx_fuzz_contract_loader` | `FuzzDataProviderState`（Fuzz 输入消费、契约与动态加载，1 规约） |
+
+### `cjcj-tools`（4 组 / 4 规约）
+| 套件目录 | 规约 / 验证重点 |
+|---|---|
+| `tla/cjpm_resolver` | `CjpmBuildGraph`（CJPM 依赖解析、环检测、锁文件与增量构建图） |
+| `tla/tools_lsp_lint_fmt` | `LspDocumentSync`（LSP 文档版本同步、取消与诊断发布） |
+| `tla/tools_cjlint_cjfmt` | `FormatterIdempotence`（代码格式化幂等性与静态检查过滤） |
+| `tla/tools_prof_trace_compat` | `TraceRecoverModel`（性能剖析追踪恢复与兼容性判定） |
+
+---
+
+## 2. CBMC 源码直连验证桩（12 组 / 42 桩）
+
+| 套件目录 | 桩数 | 验证目标 |
+|---|---:|---|
+| `cbmc/harnesses` (`cbmc:core`) | 5 | `tls_sessions`、`json_escape`、`sockbuf_refcnt`、`tls_provider`、`eh_leb128` |
+| `cbmc/ext` | 5 | `utf8_fix.c`、`json/stream/native/utils.c`、`array_blocking_queue_ffi.c`、`std/net/native/utils.c` |
+| `cbmc/ext_ffi` | 4 | `stdx/net/tls`（ALPN、Hostname、BIO）与 `stdx/compress/zlib` 原生包装 |
+| `cbmc/binary_parsers` | 4 | `elf_parser`、`macho_parser`、`pe_parser`、`stackmap_demangle` |
+| `cbmc/stdlib_io_fs` | 3 | `std/fs` Unix FFI、`stdx/compress/tar` Unix FFI、`stdx/crypto/x509` DER 解析 |
+| `cbmc/stdx_crypto` | 3 | `digest_wasm.c`、`keys.c`、`x509_keys_certs.c` |
+| `cbmc/stdlib_native_c` | 3 | `timezone.c`、`floatparse.c`、`string_utf8.c`/`string_strstr.c` |
+| `cbmc/stdx_fuzz_net_c` | 3 | `crypto_wasm.c`（SM4/随机）、`utf8_fix.c`、`ciphers.c`/`versions.c`/`utils.c` |
+| `cbmc/stdx_tls_impl_c` | 3 | `tls_keys_certs.c`、`dhparam.c`/`errors.c`、`provider_helper.c` |
+| `cbmc/stdx_tls_ciphers_bio_c` | 3 | 直连 `tls_bio.c`、`alpn.c`、`sessions.c`（BIO 映射、ALPN 清理与会话引用计数） |
+| `cbmc/stdlib_posix_net_proc_c` | 3 | 直连 `process_ffi_unix.c`、`process_impl_linux.c`、`std/net/native/utils.c`（FD 平衡、参数/环境解析） |
+| `cbmc/stdx_crypto_compress_c` | 3 | 直连 `zlib.c`、`tar_native_unix.c`、`der_cert.c`（流指针生命周期、符号链接与 X.509 SAN/EKU） |
+
+---
+
+## 3. LLVM IR 与编译器/标准库 SMT 套件（23 组 / 20 `.ll` 用例）
+
+| 套件目录 | 类别 | 验证目标 |
+|---|---|---|
+| `llvm_smt/cases` (`llvm_smt:core`) | IR / BitVec | `align_zext_vs_sext`、`zgc_read_barrier_mask`、`option_ref_niche`、`overflow_wrapping_hash`（4 `.ll`） |
+| `llvm_smt/ext` | IR / BitVec | `stateword_color_bitfield`、`bounds_check_ult_vs_slt`、`align_roundup_overflow`、`atomic_barrier_ordering`（4 `.ll`） |
+| `llvm_smt/llvm_passes` | `cjcj-llvm` | `cj_barrier_fastpath_refinement`、`cj_struct_gc_bitmap`、`cj_stackmap_location_encoding`、`cj_stack_pointer_live_roots`（4 `.ll`） |
+| `llvm_smt/llvm_cj_backend_passes` | `cjcj-llvm` | `CJBarrierLowering`、`CJStackPointerInserter`、`CJFrameSymmetryVerifier`、`CJMetadata`、`AArch64/X86/Wasm` 后端 Pass Z3 证明 + `llc` 探针 |
+| `llvm_smt/compiler_sema_chir` | Compiler | CHIR 拓扑排序、常量折叠/溢出、Sema 类型替换与 `@When`（2 `.ll` + 4 组证明） |
+| `llvm_smt/compiler_codegen_wasm` | Compiler | 泛型类型参数分发、Wasm32 访存宽度、符号修饰单射性与 `lltext` 转义（2 `.ll` + 4 组证明） |
+| `llvm_smt/compiler_chir_opt` | Compiler | CHIR 代数化简、范围分析与边界检查消去（2 `.ll` + 4 组证明） |
+| `llvm_smt/compiler_sema_deep` | Compiler | 作用域解析、重载决议、循环检测与泛型约束 |
+| `llvm_smt/compiler_codegen_deep` | Compiler | SysV/Win64/AArch64 C ABI、EH 支配性、闭包布局与扩展定义键唯一性（2 `.ll` + 4 组证明） |
+| `llvm_smt/compiler_chir_closure_devirt` | Compiler | CHIR 常量折叠、目标字长守卫、闭包环境与去虚化 |
+| `llvm_smt/compiler_sema_generics_types` | Compiler | 泛型子类型偏序、重写 Liskov 守卫、类型替换终止性/幂等性与单态化工作表 |
+| `llvm_smt/compiler_cjo_macro_meta` | Compiler | CJO FlatBuffers 线格式同构与校验、宏展开拼接/上下文/缓存与增量依赖 |
+| `llvm_smt/compiler_codegen_gc_eh` | Compiler | 托管引用分类、GC 写屏障完备性、AS1 基址传播、模态写守卫与 `TypeInfo`/vtable 偏移 |
+| `llvm_smt/compiler_frontend_lex_parse` | Compiler | UTF-8 扫描、嵌套注释、原始字符串/插值、Pratt 优先级与错误恢复 |
+| `llvm_smt/compiler_sema_modal_niche` | Compiler | Local Mode 逃逸与存储检查、`Option` niche 布局与模式匹配完备性 |
+| `llvm_smt/compiler_codegen_aarch64_win64` | Compiler | AAPCS64/Darwin/Win64 聚合分类（含 Clang 实时预言机交叉校验）、栈增长元数据与 11 平台配置 |
+| `llvm_smt/compiler_chir_bce_inline` | Compiler | CHIR 数组边界消去（BCE）区间不变量、内联替换与异常边保留 |
+| `llvm_smt/compiler_sema_generics_variance` | Compiler | 泛型型变、元组/Option 重写协变逆变守卫、多上界与类型别名环检测 |
+| `llvm_smt/compiler_wasm_eh_jspi` | Compiler / RT | Wasm EH 异常表、影子栈布局、线性内存守卫与 `WasmJspiRoots.tla` JSPI 纤程挂起/恢复模型 |
+| `llvm_smt/compiler_cjo_flatbuffers_abi` | Compiler | `.cjo` FlatBuffers 校验器边界、表深度/数量预算、位图/模式线编码与确定性排序 |
+| `llvm_smt/compiler_sema_overload_inference` | Compiler | 重载特化偏序、局部类型实参综合与参数个数/命名匹配 |
+| `llvm_smt/compiler_chir_closure_eh_cfg` | Compiler | CHIR 可变捕获装箱别名、异常边 SSA 支配性、常量折叠与无副作用 DCE |
+| `llvm_smt/stdlib_core_math` | Stdlib | UTF-8 扫描/切片、54 项溢出策略（`QF_BV` + `QF_LIA`）、`gcd`/`lcm`/`pow`/`sqrt`、日历与 `Duration` 算术 |
+
+---
+
+## 4. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
+
+- `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
+- `scripts/check_source_anchors.py`：扫描全部 86 份 `anchors.json`，验证 964 条文件锚点与 5,815 个符号未发生漂移。
+- `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14）与 `cjcj` 核心包（17/17）100% 形式化覆盖率门禁。

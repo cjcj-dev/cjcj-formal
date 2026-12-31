@@ -1,0 +1,29 @@
+{
+  "suite": "tla/stdx_http2_hpack_deep",
+  "anchors": [
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/constants.cj",
+     "symbols": ["MAX_WINDOW", "DEFAULT_WINDOW_SIZE", "MIN_FRAME_SIZE", "MAX_FRAME_SIZE", "DEFAULT_MAX_CONCURRENT_STREAMS"]},
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/utils2_0.cj",
+     "symbols": ["Status", "Idle", "ReservedLocal", "ReservedRemote", "Open", "HalfClosedLocal", "HalfClosedRemote", "Closed", "H2Setting", "SettingsHeaderTableSize", "SettingsInitialWindowSize", "SettingsMaxFrameSize", "SettingsMaxConcurrentStreams", "getSettingByCode", "validSetting", "initializeSettings", "readUInt32", "convertUInt32"]},
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/frame.cj",
+     "symbols": ["SettingsFrame", "orderedSettings", "parseSettings", "WindowUpdateFrame", "increment", "DataFrame", "FieldsFrame", "streamEnd"]},
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/http_client2_0.cj",
+     "symbols": ["HttpClientEngine2", "receiveResponse", "parseFrame", "createPushStream", "onConnDataConsumed", "onWindowUpdateRead", "onSettingsRead", "setActiveStreamWindow", "remoteSettings", "remoteWindow", "localWindow"]},
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/stream_client.cj",
+     "symbols": ["ClientStream", "onFieldsWrite", "onHeadersRead", "onDataRead", "onDataWrite", "onRstRead", "onWindowUpdateRead", "onDataConsumed", "writeBody", "remoteWindow", "localWindow"]},
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/http_server2_0.cj",
+     "symbols": ["HttpServer2", "processDataFlow", "pendingConnWindowUpdate", "sendWindowUpdate", "writeFrame", "onWindowUpdateRead", "onSettingsRead", "setActiveStreamWindow", "createPushStream", "remoteWindow", "localWindow"]},
+    {"model": "Http2StreamFlowModel", "repo": "stdx", "file": "src/stdx/net/http/stream_server2_0.cj",
+     "symbols": ["Stream", "onFieldsRead", "onHeadersFieldsWrite", "onDataRead", "onDataWrite", "onRSTRead", "onWindowUpdateRead", "writeHeader", "writeBody", "remoteWindow", "localWindow"]},
+    {"model": "check_http2_hpack_smt", "repo": "stdx", "file": "src/stdx/net/http/hpack_utils.cj",
+     "symbols": ["HeaderField", "fieldSize"]},
+    {"model": "check_http2_hpack_smt", "repo": "stdx", "file": "src/stdx/net/http/hpack_header_table.cj",
+     "symbols": ["HeaderTable", "insert", "reduceSizeTo", "headerTableSize", "evictedCnt", "insertedCnt", "size", "maxSize"]},
+    {"model": "check_http2_hpack_smt", "repo": "stdx", "file": "src/stdx/net/http/hpack_encoder.cj",
+     "symbols": ["Encoder", "receiveSettingsHeaderTableSize", "pendingMinTableSize", "pendingTargetTableSize", "encodeTo", "writeInt"]},
+    {"model": "check_http2_hpack_smt", "repo": "stdx", "file": "src/stdx/net/http/hpack_decoder.cj",
+     "symbols": ["Decoder", "decode", "decodeIntAt", "parseLiteralAt", "decodeStringAt", "decodeHuffmanRange", "isHuffmanPadding", "setPendingHeaderTableSizeLimit", "ackHeaderTableSizeLimit", "updateDynamicTableSize"]},
+    {"model": "check_hpack", "repo": "stdx", "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+     "symbols": ["QuickHuffman", "NodeHuffman", "buildTrie", "addChar", "addEOS", "addLeaf", "decode", "isEOS", "EOS_LEN", "EOS_LSB"]}
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "repo": "stdx",
+  "models": {
+    "TarZlibStream": [
+      {
+        "file": "src/stdx/compress/tar/tar_header.cj",
+        "symbols": ["TarHeader", "tryReadHeader", "tryReadCommonFields", "readUstarFields", "readMagic", "readVersion", "addPaxData"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_reader.cj",
+        "symbols": ["TarReader", "tryGetNextEntry", "validateDataBlockSize", "generateEntry", "readDataBlock", "readDataStream", "TarDataInputStream", "drainPreviousEntryData", "discardRemaining", "finishAndSkipPadding", "skipExactly", "PaxDataState", "readPaxData", "applyPaxData", "mergePaxGlobalData", "calculateDataBlockPadding"],
+        "patterns": ["paxData\\.clear\\(\\)", "remainingDataSize -= readSize"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_writer.cj",
+        "symbols": ["TarWriter", "write", "flush", "finish", "finished", "zeroBlock"],
+        "patterns": ["stream\\.write\\(zeroBlock\\)\\s+this\\.stream\\.write\\(zeroBlock\\)"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_entry.cj",
+        "symbols": ["TarEntry", "writeDataTo", "writeCommonFieldsWithoutNameChecksumLinkName", "PADDING"],
+        "patterns": ["PADDING = 512"]
+      },
+      {
+        "file": "src/stdx/compress/tar/ustar_tar_entry.cj",
+        "symbols": ["UstarTarEntry", "writeNameUsePrefix", "writeTo"]
+      },
+      {
+        "file": "src/stdx/compress/zlib/zlib_stream.cj",
+        "symbols": ["CompressInputStream", "CompressOutputStream", "DecompressInputStream", "DecompressOutputStream", "getInput", "read", "write", "drain", "flush", "flushOutBuf", "close", "finishDeflate", "finishInflate", "MAX_BUFFER_LENGTH_IN", "MAX_BUFFER_LENGTH_OUT", "singleInLen", "singleOutLen", "outBufCursor"],
+        "patterns": ["MAX_BUFFER_LENGTH_IN: Int64 = 0xFFFF_FFFF", "MAX_BUFFER_LENGTH_OUT: Int64 = 0xFFFF_FFFF"]
+      },
+      {
+        "file": "src/stdx/compress/zlib/zutil.cj",
+        "symbols": ["FlushType", "getFlushValue", "NoFlush", "Finish", "getBufByLen"],
+        "patterns": ["NoFlush => 0", "Finish => 4"]
+      }
+    ],
+    "check_encoding_tar_smt": [
+      {
+        "file": "src/stdx/encoding/base64/base64_string.cj",
+        "symbols": ["BASE64_ENCODE_CHARS", "BASE64_DECODE_TABLE", "buildBase64DecodeTable", "fromBase64", "toBase64", "fromBase64String", "toBase64String"],
+        "patterns": ["t1 & 0x0Fu8", "t2 & 0xC3u8", "groups \\* 4", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\\+/="]
+      },
+      {
+        "file": "src/stdx/encoding/hex/hex_string.cj",
+        "symbols": ["HEX_ENCODE_CHARS_LOW", "HEX_DECODE_TABLE", "HEX_WHITESPACE", "HEX_INVALID", "buildHexDecodeTable", "decodeHexBytes", "encode", "haveHigh", "fromHexString", "toHexString"],
+        "patterns": ["0123456789abcdef", "chrLen \\* 2", "haveHigh \\|\\| outIdx == 0"]
+      },
+      {
+        "file": "src/stdx/compress/tar/tar_header_buffer.cj",
+        "symbols": ["FieldLocation", "SIZE", "M_TIME", "CHECKSUM", "TarHeaderBuffer", "calaulateChecksum", "readChecksumAndValidate", "writeTo", "TAR_BLOCK_SIZE"],
+        "patterns": ["TAR_BLOCK_SIZE = 512", "CHECKSUM\\s*= FieldLocation\\(M_TIME, 8\\)"]
+      },
+      {
+        "file": "src/stdx/compress/tar/encode.cj",
+        "symbols": ["OCTAL", "encodeOcatalTo", "encodeChecksumTo", "CHECKSUM_REAL_MAX"]
+      },
+      {
+        "file": "src/stdx/compress/tar/parse.cj",
+        "symbols": ["parseOctal", "parseNumeric", "parseDecimal", "parsePaxTimestamp"],
+        "patterns": ["OCTAL = 8"]
+      },
+      {
+        "file": "src/stdx/compress/tar/pax_tar_entry.cj",
+        "symbols": ["PaxExtensionTarEntry", "decimalDigitsCount", "addPaxItem", "addPaxData", "suffixLength", "currentLength", "realLength", "writeTo"]
+      },
+      {
+        "file": "src/stdx/compress/zlib/deflate.cj",
+        "symbols": ["Deflate", "addInputBytes", "deflate", "availIn", "nextAvailIn", "nextAvailOut", "inBufOffset", "needsInput", "isFinished", "deflateEnd"],
+        "patterns": ["inBufOffset \\+= availIn - remainingIn", "outLen - Int64\\(nextAvailOut\\)"]
+      },
+      {
+        "file": "src/stdx/compress/zlib/inflate.cj",
+        "symbols": ["Inflate", "addInputBytes", "inflate", "availIn", "nextAvailIn", "nextAvailOut", "lastInputConsumed", "needsInput", "isFinished", "inflateEnd", "ZLIB_BUFFER_ERROR"],
+        "patterns": ["consumed = availIn - remainingIn", "outLen - Int64\\(nextAvailOut\\)"]
+      },
+      {
+        "file": "src/stdx/compress/zlib/native/zlib.c",
+        "symbols": ["CJ_ZlibStreamEncodeStep", "CJ_ZlibStreamDecodeStep", "avail_in", "avail_out", "outAvailIn", "outAvailOut"]
+      }
+    ]
+  }
+}

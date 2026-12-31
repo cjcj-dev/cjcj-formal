@@ -438,7 +438,10 @@ def main():
     args = parser.parse_args()
     inputs = list(cases())
     validate_model(inputs)
-    validate_anchors(args.tools)
+    if args.tools.is_dir():
+        validate_anchors(args.tools)
+    else:
+        print(f"SKIP source anchors ({args.tools} not present)")
     seen, outcomes, actions = set(), Counter(), set()
     distinct = generated = 0
     for case in inputs:

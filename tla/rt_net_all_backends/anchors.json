@@ -1,0 +1,136 @@
+{
+  "suite": "tla/rt_net_all_backends",
+  "repo": "rt",
+  "anchors": [
+    {
+      "file": "packages/rt_sched/netpoll_live.cj",
+      "symbols": [
+        "schedSocketPollWait",
+        "schedTrampPollWaitPark",
+        "pollUnblock",
+        "schedSocketPollCancel",
+        "schedSocketPollConsume",
+        "pinSocketEvent",
+        "schedLiveSchdpollDel",
+        "schedLiveSchdpollNotifyDel"
+      ],
+      "patterns": [
+        "const POLL_EVENTS = 256i32",
+        "const POLL_READY_MAX = 512u32",
+        "NP_META_SIZE: UInt64 = NP_EVENTS \\+ 256u64 \\* POLL_EVENT_SIZE"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/netpoll_darwin.cj",
+      "symbols": [
+        "EV_CLEAR"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/netpoll_windows.cj",
+      "symbols": [
+        "schedWinAwait",
+        "winCancelIo",
+        "schedWinOverlapped",
+        "WIN_SKIP_SUCCESS"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/timer_live.cj",
+      "symbols": [
+        "timerDelayMs",
+        "schedArmDeadlineAt"
+      ],
+      "patterns": [
+        "const TIMER_FORKS: UInt64 = 4u64",
+        "\\(earliest - now - 1u64\\) / 1000000u64 \\+ 1u64"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/standalone.cj",
+      "symbols": [
+        "schedCanBrieflyPoll"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/schdfd.cj",
+      "symbols": [
+        "schdfdWaitUntil",
+        "schdfdPin",
+        "schdfdDropRef",
+        "closeEntry",
+        "netSchdfdDeregister",
+        "netTrampReadTimeout",
+        "netTrampWriteTimeout",
+        "fdDeadline",
+        "fdRemaining",
+        "winComplete",
+        "schedDrainDeadline",
+        "SCHDFD_CLOSING_BIT"
+      ],
+      "patterns": [
+        "SCHDFD_MAX_FD: Int32 = 2_097_151i32",
+        "ns >= !0u64 - now"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/iouring_worker.cj",
+      "symbols": [
+        "OP_REFS",
+        "OP_REASON",
+        "IO_RESCAN",
+        "ST_ARMED",
+        "ST_CANCEL",
+        "ST_RETIRE",
+        "flushWithSend"
+      ],
+      "patterns": [
+        "const IO_ENTRIES = 1024u64",
+        "IO_COUNT\\) >= IO_ENTRIES"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/iouring_ring.cj",
+      "symbols": [
+        "ringEnqueue",
+        "ringSetup"
+      ],
+      "patterns": [
+        "tail - ringLoad\\(r\\.sqHead\\) > r\\.sqMask",
+        "UInt64\\(tail & r\\.sqMask\\) \\* 64u64"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/net_pal.cj",
+      "symbols": [
+        "netPalWritev"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/net_pal_darwin.cj",
+      "symbols": [
+        "netPalWritev"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/sock_buffer.cj",
+      "symbols": [
+        "netSocketClampWindowSize",
+        "sbIncRef",
+        "sbDecRef",
+        "netTcpRecvNonBlock"
+      ]
+    },
+    {
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        "netSockHandleMake",
+        "recvNow",
+        "netSockWritevNonBlock",
+        "netSockSendNonBlock",
+        "netSockWaitSendTimeout",
+        "netSockWaitRecvTimeout"
+      ]
+    }
+  ]
+}

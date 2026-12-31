@@ -1,0 +1,195 @@
+{
+  "suite": "tla/compiler_lex_parse_macro_alg",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "LexParseRecovery",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "ScanMultiLineComment",
+        "ScanComment",
+        "ScanMultiLineRawString",
+        "ConsumeNChar",
+        "ScanStringOrJString",
+        "ScanInterpolationString",
+        "ScanInterpolationStringLiteralHoleBalancedText",
+        "ScanInterpolationStringLiteralHoleBalancedTextString",
+        "ScanInterpolationStringLiteralHoleComment",
+        "ProcessStringInterpolation",
+        "ScanNumberIntegerPart",
+        "ProcessDigits",
+        "ProcessXdigit",
+        "IsIllegalStartDecimalPart",
+        "ScanNumber",
+        "ScanSymbol",
+        "isMacroEscape",
+        "SetResetPoint",
+        "Reset"
+      ],
+      "patterns": [
+        "while \\(currentChar != -1 && level > 0\\)",
+        "count--\\s+tmp\\+\\+",
+        "if \\(count == 0u32\\) \\{\\s+ConsumeNChar\\(delimiterNum\\)",
+        "prefix != b'd' && currentChar == Int64\\(b'_'\\)",
+        "else if \\(currentChar == Int64\\(b'_'\\)\\) \\{\\s*\\}",
+        "if \\(!ScanInterpolationStringLiteralHoleBalancedText\\(b'}', allowNewline\\)\\)"
+      ]
+    },
+    {
+      "model": "Pratt and escapes",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Tokens.cj",
+      "symbols": [
+        "TokenKindIndex",
+        "TOKEN_TO_OPERATOR_PRECEDENCE",
+        "INVALID_PRECEDENCE",
+        "TokenPrecedence",
+        "GetEscapeTokenKinds",
+        "Len"
+      ]
+    },
+    {
+      "model": "Pratt and generic arguments",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "ParseExpr",
+        "Precedence",
+        "GetExprOperator",
+        "SeeingExprOperator",
+        "SkipExprOperator",
+        "IsAssignment",
+        "CheckLeftExpression",
+        "MakeOperatorExpr",
+        "ParseExprWithRightExprOrType",
+        "TypeArgsMaybeConfusedWithExprWithComma",
+        "TypesMaybeConfusedWithExprWithComma",
+        "IsLegFollowForGenArgInExprWithComma"
+      ],
+      "patterns": [
+        "let rightExpr = ParseExpr\\(tok, ek: ek\\)",
+        "return Precedence\\(PeekView\\(\\).kind\\) != INVALID_PRECEDENCE"
+      ]
+    },
+    {
+      "model": "Pratt",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserDiag.cj",
+      "symbols": [
+        "IsNoneAssociative",
+        "DiagNoneAssociativeOp",
+        "DiagChainedAsExpr"
+      ]
+    },
+    {
+      "model": "Generic speculation",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseAtom.cj",
+      "symbols": [
+        "ParseRefExpr",
+        "ParseTypeArguments"
+      ],
+      "patterns": [
+        "diag.ClearTransaction\\(\\)\\s+scope.ResetParserScope\\(\\)",
+        "TypeArgsMaybeConfusedWithExprWithComma\\(out\\) &&\\s+!IsLegFollowForGenArgInExprWithComma\\(ek\\)"
+      ]
+    },
+    {
+      "model": "Generic speculation",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseType.cj",
+      "symbols": [
+        "ParseType",
+        "ParseRefType",
+        "ParseQualifiedType",
+        "SeeingPrimitiveType"
+      ]
+    },
+    {
+      "model": "Generic speculation and recovery",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "ParserScope",
+        "ResetParserScope",
+        "Next",
+        "PeekView"
+      ]
+    },
+    {
+      "model": "LexParseRecovery",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParserUtils.cj",
+      "symbols": [
+        "LookupExprsFollowedCommas",
+        "ParseOneOrMoreSepTrailing",
+        "CombinedKind",
+        "SeeingCombinator",
+        "ConsumeUntilAny",
+        "ConsumeUntil",
+        "ConsumeCommon",
+        "SkipPairedBrackets",
+        "TargetTokenConsumedControl"
+      ],
+      "patterns": [
+        "SkipPairedBrackets\\(\\)\\s+skipNL = false\\s+Next\\(\\)",
+        "ConsumeUntil\\(TokenKind.RPAREN, targetTokenConsumed: false\\)"
+      ]
+    },
+    {
+      "model": "LexParseRecovery",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseQuote.cj",
+      "symbols": [
+        "ParseQuoteExpr",
+        "ParseQuoteTokens",
+        "GenerateTokenPart",
+        "ParseQuoteEscapeToken",
+        "ParseQuoteDollarInterpolation",
+        "ParseQuoteDollarInterpolationWithParen"
+      ],
+      "patterns": [
+        "GenerateTokenPart\\(qe, tokens\\)\\s+ParseQuoteDollarInterpolationWithParen\\(qe\\)",
+        "GenerateTokenPart\\(qe, tokens\\)\\s+ParseQuoteDollarInterpolation\\(qe\\)"
+      ]
+    },
+    {
+      "model": "Quote interpolation",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "symbols": [
+        "ProcessTokensInQuoteExpr",
+        "CreateChildMacroCall",
+        "preprocessTokens",
+        "isEscapedAt"
+      ],
+      "patterns": [
+        "input\\[curIndex.value\\].Begin\\(\\) \\+ input\\[curIndex.value\\].Value\\(\\).size \\+ 1 != input\\[curIndex.value\\].End\\(\\)"
+      ]
+    },
+    {
+      "model": "Formatter roundtrip",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCommon.cj",
+      "symbols": [
+        "MacroFormatter",
+        "Produce",
+        "PushIntoLines",
+        "LinesToString",
+        "LineToString",
+        "CheckAddSpace",
+        "addSpace",
+        "GetTokenLenth",
+        "GetEscapeTokenKinds",
+        "ProcessQuotaMarksForSingle",
+        "getMultiRawStringValue",
+        "GetTokensFromString"
+      ],
+      "patterns": [
+        "PushIntoLines\\(\\)\\s+LinesToString\\(\\)",
+        "builder.append\\(getMultiRawStringValue\\(token\\) \\+ blank\\)"
+      ]
+    }
+  ]
+}

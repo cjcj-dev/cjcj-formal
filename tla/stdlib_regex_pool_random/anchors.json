@@ -1,0 +1,55 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "ObjectPoolHandoff",
+      "file": "stdlib/libs/std/objectpool/objectpool.cj",
+      "symbols": ["PoolShard", "ObjectPool", "POOL_COUNT", "SLOT_EMPTY", "SLOT_WRITING", "SLOT_FULL", "SLOT_READING", "slotState", "slotItem", "secondState", "secondItem", "overflow", "takeSlow", "putSlow", "shardIndex", "getSlow", "get", "put", "newFunc", "resetFunc"],
+      "patterns": [
+        "POOL_COUNT: Int64 = 64", "Thread[.]currentThread[.]id & 63",
+        "state[.]compareAndSwap[(]0, 1[)]", "state[.]compareAndSwap[(]2, 3[)]",
+        "secondItem = None\\s+state[.]store[(]SLOT_EMPTY[)]",
+        "secondItem = Some[(]item[)]\\s+state[.]store[(]SLOT_FULL[)]",
+        "shard[.]slotItem = None\\s+state[.]store[(]0[)]",
+        "shard[.]slotItem = Some[(]item[)]\\s+state[.]store[(]2[)]",
+        "overflow[.]compareAndSwap[(]None, Some[(]created[)][)]", "return resetFn[(]object[)]"
+      ]
+    },
+    {
+      "model": "check_regex_random_smt",
+      "file": "stdlib/libs/std/random/random.cj",
+      "symbols": ["Random", "N", "M", "MATRIX", "UPPER_MASK", "LOWER_MASK", "TEMPERING_MASK_A", "TEMPERING_MASK_B", "TEMPERING_MASK_C", "initialMtArray", "mt", "mti", "twist", "nextUInt8", "nextUInt16", "nextUInt32", "nextUInt64", "nextInt8", "nextInt16", "nextInt32", "nextInt64", "nextFloat16", "nextFloat32", "nextFloat64"],
+      "patterns": [
+        "N: Int64 = 0x138", "M: Int64 = 0x9C", "MATRIX: UInt64 = 0xB5026F5AA96619E9",
+        "mt[.]getUnchecked[(]N \\+ M - 1[)]", "mti = idx \\+ 1",
+        "while [(]r > threshold[)]", "while [(]next < 0 [|][|] next > threshold[)]",
+        "0x7FFu64[)] / Float64[(]1 << 11[)]", "0xFFFFFFu64[)] / Float64[(]1 << 24[)]",
+        "0x1F_FFFF_FFFF_FFFFu64[)] / Float64[(]1 << 53[)]"
+      ]
+    },
+    {
+      "model": "RegexMatcherProgress",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "symbols": ["Regex", "BytePattern", "next", "count", "FindIterator", "findFrom", "findGroups", "nextMatchOffset", "nextCodePoint", "findAll", "allCount", "nameToIndex"],
+      "patterns": ["while [(]cursor <= end[)]", "if [(]rc <= 64[)]", "let next = end \\+ 1", "input\\[next\\] & 0xC0"]
+    },
+    {
+      "model": "RegexMatcherProgress",
+      "file": "stdlib/libs/std/regex/matcher.cj",
+      "symbols": ["Matcher", "iteratorOffset", "find", "setRegion", "resetRegion", "checkBounds", "allCount", "replace", "replacedAtEnd", "replaceOffset", "region"],
+      "patterns": ["pos[.]start < begin [|][|] pos[.]end > end", "replacedAtEnd = next > input[.]size"]
+    },
+    {
+      "model": "RegexMatcherProgress",
+      "file": "stdlib/libs/std/regex/match_data.cj",
+      "symbols": ["MatchData", "Position", "matchPosition", "groupCount", "matchString", "positions", "UNCAPTURED_GROUP_INDEX"],
+      "patterns": ["group < 0 [|][|] group >= rc", "return rc - 1", "return groups\\[index\\]"]
+    },
+    {
+      "model": "RegexMatcherProgress",
+      "file": "stdlib/libs/std/regex/native/regex_match.c",
+      "symbols": ["RegexHandle", "CacheEntry", "compileCache", "HashPattern", "GlobalCacheIndex", "LockCompileCache", "GetCachedCode", "StoreTlsCompileCache", "CJ_REGEX_TryCompileCached", "CJ_REGEX_Compile", "CJ_REGEX_FreeCode", "FreeMatchContext", "NextMatchOffset", "CJ_REGEX_Count", "CJ_REGEX_MatchBatch", "CJ_REGEX_MatchGroups", "PCRE2_UNSET"],
+      "patterns": ["CJ_REGEX_CACHE_SLOTS [(]64[)]", "CJ_REGEX_CACHE_STRIPES [(]8[)]", "CJ_REGEX_FreeCode[(]release[)]", "CJ_REGEX_FreeCode[(]old[)]", "startOffset <= end", "return PCRE2_UNSET"]
+    }
+  ]
+}

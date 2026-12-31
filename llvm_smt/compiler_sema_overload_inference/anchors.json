@@ -1,0 +1,135 @@
+{
+  "suite": "llvm_smt/compiler_sema_overload_inference",
+  "anchors": [
+    {
+      "case": "overload_specificity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "symbols": [
+        "func CompareFuncCandidates(",
+        "func CompareParamTys(",
+        "func HasWorseParameterMode(",
+        "func HasWorseReceiverMode(",
+        "func MoreSpecificModes(",
+        "return b == created"
+      ]
+    },
+    {
+      "case": "pair_loop_F1",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "symbols": [
+        "func ResolveOverload(",
+        "func IsInterfaceFuncWithSameSignature(",
+        "if (leftToRight && !rightToLeft) {",
+        "targetMark[otherIdx] = false",
+        "if (IsInterfaceFuncWithSameSignature(typeManager, candidates[idx], candidates[otherIdx])) {"
+      ]
+    },
+    {
+      "case": "numeric_ranking",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CheckTypeCompatible.cj",
+      "symbols": [
+        "func CompareIntAndFloat("
+      ]
+    },
+    {
+      "case": "mode_order",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTModalInfo.cj",
+      "symbols": [
+        "func IsSubMode(",
+        "this == other || other == ASTMode.HALF",
+        "func SameModalInputs("
+      ]
+    },
+    {
+      "case": "argument_matching",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "symbols": [
+        "func CheckNameArgInParams(",
+        "func CheckArgsWithParamName(",
+        "func HasSamePositionalArgsSize(",
+        "func GetPositionalParamSize(",
+        "func GetPositionalArgSize(",
+        "func SortCallArgumentByParamOrder(",
+        "func ReorderCallArgument(",
+        "func IsFuncDeclPossibleVariadic("
+      ]
+    },
+    {
+      "case": "unification",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LocalTypeArgumentSynthesis.cj",
+      "symbols": [
+        "func UnifyOne(",
+        "func UnifyTyVar(",
+        "func UnifyTyVarCollectConstraints(",
+        "func UnifyContextTyVar(",
+        "func UnifyAndTrim(",
+        "class MemoForUnifiedTys"
+      ]
+    },
+    {
+      "case": "occurs_check",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LocalTypeArgumentSynthesis.cj",
+      "symbols": [
+        "func HasUnsolvedTyVars(",
+        "func CountUnsolvedTyVars(",
+        "func SolveCurrentConstraints("
+      ]
+    },
+    {
+      "case": "tuple_branches_F3",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LocalTypeArgumentSynthesis.cj",
+      "symbols": [
+        "if (cms.Size() != 1) {",
+        "func UnifyTupleTy(",
+        "func UnifyFuncTy("
+      ]
+    },
+    {
+      "case": "best_solution_F2",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LocalTypeArgumentSynthesis.cj",
+      "symbols": [
+        "func GetBestSolution(",
+        "func CompareCandidates(",
+        "} else if (!tyMgr.IsSubtype(tyI, tyJ)) {",
+        "func FindSolution(",
+        "func MeetUpperBounds("
+      ]
+    },
+    {
+      "case": "constraint_graph",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TyVarConstraintGraph.cj",
+      "symbols": [
+        "func TopoOnce(",
+        "func HasLoop("
+      ]
+    },
+    {
+      "case": "instantiation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "getInstantiatedGenericTy(",
+        "visited"
+      ]
+    },
+    {
+      "case": "smallest_type",
+      "repo": "cjcj",
+      "file": "packages/sema/src/JoinAndMeet.cj",
+      "symbols": [
+        "func FindSmallestTy(",
+        "func IsIgnoredTyVar("
+      ]
+    }
+  ]
+}

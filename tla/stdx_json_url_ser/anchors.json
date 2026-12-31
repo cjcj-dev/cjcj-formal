@@ -1,0 +1,83 @@
+{
+  "suite": "tla/stdx_json_url_ser",
+  "repo": "stdx",
+  "anchors": [
+    {
+      "model": "JsonStreamState", "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/json_token.cj",
+      "symbols": ["JsonToken", "PEEKSTATE2TOKEN", "PEEK_STATE_NAME", "PEEK_STATE_VALUE", "PEEK_STATE_NONE", "JsonStateStack", "JSON_UNDEFINE", "JSON_ARRAY", "JSON_OBJECT", "put", "pop", "depth"],
+      "patterns": ["const MAX_JSON_STREAM_DEPTH = 100\\b", "var stacksize = 1\\b", "stacksize >= MAX_JSON_STREAM_DEPTH"]
+    },
+    {
+      "model": "JsonStreamState", "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/json_reader.cj",
+      "symbols": ["JsonReader", "peeked", "peek", "readName", "readValue", "beforeRead", "afterRead", "startArray", "endArray", "startObject", "endObject", "readStringQuoted", "readUInt", "readFloatToken", "readNextHexNum", "handleEscape", "isHighSurrogate", "isLowSurrogate"],
+      "patterns": ["case 1 where peeked == PEEK_STATE_NAME \\|\\| peeked == PEEK_STATE_NONE", "num1 << 10\\) \\| num2\\) \\+ 0x10000"]
+    },
+    {
+      "model": "JsonStreamState", "repo": "stdx",
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "symbols": ["JsonWriter", "JsonWriterState", "EmptyText", "NoEmptyText", "EmptyObject", "NoEmptyObject", "EmptyArray", "NoEmptyArray", "haveName", "beforeValue", "beforeName", "writeName", "writeNullValue", "startArray", "endArray", "startObject", "endObject", "put", "pop"],
+      "patterns": ["stack.size >= MAX_JSON_STREAM_DEPTH", "case EmptyObject => stack\\[stack.size - 1\\] = NoEmptyObject"]
+    },
+    {
+      "model": "JsonStreamState", "repo": "stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "symbols": ["JsonParser", "parseString", "parseJson", "parseNestedJsonKind", "parseJsonObject", "parseJsonArray", "parseJsonNull", "parseJsonTrue", "parseJsonFalse", "parseJsonRawString", "skipWhiteSpace", "tryParseJsonIntFast", "parseJsonNumberSlow", "parseNumberSystem", "parseInteger", "parseDecimal", "parseExponent", "parseDigit", "isJsonFloatInfinite"],
+      "patterns": ["const MAX_JSON_PARSE_DEPTH = 100\\b"]
+    },
+    {
+      "model": "JsonStreamState", "repo": "stdx",
+      "file": "src/stdx/encoding/json/write_buffer.cj",
+      "symbols": ["WriteBuffer", "append", "isJsonFloatInfinite", "checkJsonWriteDepth", "jsonWriteWithoutFormat"],
+      "patterns": ["const MAX_JSON_WRITE_DEPTH = 100\\b"]
+    },
+    {
+      "model": "JsonStreamState", "repo": "stdx",
+      "file": "src/stdx/encoding/json/native/json_string_escape.c",
+      "symbols": ["CJ_JSON_WriteBufferAppendFloat", "CJ_JSON_WriteBufferAppendInt", "CJ_JSON_WriteBufferAppendUint", "CJ_JSON_ParseFloat64"],
+      "patterns": ["%\\.15g", "%\\.17g", "unum % 10"]
+    },
+    {
+      "model": "UrlNormalizeModel", "repo": "stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "symbols": ["removeDotSegments", "UNRESERVED", "SCHEME", "PCHAR", "PATH", "QUERY", "FRAGMENT"],
+      "patterns": ["output.remove\\(at: output.size - 1\\)", "output.add\\(\"/\"\\)"]
+    },
+    {
+      "model": "UrlNormalizeModel", "repo": "stdx",
+      "file": "src/stdx/encoding/url/url.cj",
+      "symbols": ["URL", "parse", "parseURL", "parseScheme", "tryParseFromAuthority", "parseFromHost", "parseRegHost", "parseFromIpv6Host", "parsePort", "parsePath", "normalizePath", "parseQuery", "parseFragment", "checkAndDecode", "mergePaths", "toAbsolutePath", "resolveURL", "hasRawUserInfo", "writeUserHostPath", "toString"],
+      "patterns": ["return removeDotSegments\\(absPath\\)", "ref.rawPath.isEmpty\\(\\) && ref._rawQuery.isNone\\(\\)", "case None => refPath"]
+    },
+    {
+      "model": "check_json_url_smt", "repo": "stdx",
+      "file": "src/stdx/encoding/json/native.cj",
+      "symbols": ["getNextHexNum", "handleEscape", "isHighSurrogate", "isLowSurrogate"],
+      "patterns": ["0xD800u32", "0xDBFFu32", "0xDC00u32", "0xDFFFu32", "rawNum1 & 0b0000001111111111", "UInt32\\(num1\\)\\) << 10"]
+    },
+    {
+      "model": "check_json_url_smt", "repo": "stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "symbols": ["HEX_BYTE_ARR", "buildUrlHexDecodeTable", "URL_HEX_DECODE_TABLE", "SPECIAL_CHAR", "COMPONENT_CHAR", "ENCODE_URL_COMPONENT_CHAR", "ENCODE_URL_CHAR", "URL_SAFE", "COMPONENT_SAFE", "RESERVED_COMPONENT", "removeDotSegments"],
+      "patterns": ["0123456789ABCDEF", "repeat: 0xFFu8"]
+    },
+    {
+      "model": "check_json_url_smt", "repo": "stdx",
+      "file": "src/stdx/encoding/url/url.cj",
+      "symbols": ["encode", "encodeComponent", "encodeByTuple", "decode", "decodeComponent", "decodeByTuple"],
+      "patterns": ["byte >> 4", "byte & 0xF", "\\(h1 << 4\\) \\| h2"]
+    },
+    {
+      "model": "check_json_url_smt", "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/data_model.cj",
+      "symbols": ["DataModel", "DataModelNull", "DataModelBool", "DataModelInt", "DataModelFloat", "DataModelString", "DataModelSeq", "DataModelStruct", "Field", "field", "getValue", "getItems", "getFields", "createDataModelSeq"]
+    },
+    {
+      "model": "data_model_contracts", "repo": "stdx",
+      "file": "src/stdx/serialization/serialization/serializable.cj",
+      "symbols": ["Serializable", "serialize", "deserialize", "Int64", "Float64", "Bool", "String", "Option", "Array", "HashMap", "checkSafeIntRange", "FLOAT64_MAX_SAFE_INT", "DataModelException"],
+      "patterns": ["case Some\\(x\\) => x.serialize\\(\\)", "case None => DataModelNull\\(\\)", "case dmn: DataModelNull => Option<T>.None", "case k: String => dms.add", "FLOAT64_MAX_SAFE_INT: Int64 = 9007199254740991"]
+    }
+  ]
+}

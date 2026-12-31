@@ -1,0 +1,71 @@
+{
+  "repo": "rt",
+  "anchors": [
+    {
+      "model": "EhSignalUnwind.tla",
+      "file": "packages/rt_eh/src/eh_api.cj",
+      "symbols": ["ehPrepareTransfer", "ehReArmStackGuard", "ehMccPostThrowException", "ehCallInitializer", "ehLeaveApplyBoundary", "ehThrowStackOverflowStandalone", "ehImplicitObject", "ehTakeStackOverflowObject", "ehArmRethrowC2R", "EH_TLD_PROTECT_ADDR", "EH_TLD_SAVED_GUARD"],
+      "patterns": [
+        "if \\(savedGuard != 0u64 && asmReadSp\\(\\) > savedGuard\\)",
+        "if \\(savedGuard != 0u64 && rawReadU64\\(context \\+ 8u64\\) > savedGuard\\)",
+        "if \\(pc == rawReadU64\\(wrapper \\+ EH_SLOT_OFF_INIT_RETURN\\)\\)",
+        "if \\(desc == 0u64\\) \\{ return 0u64 \\}",
+        "rawWriteU64\\(wrapper \\+ EH_SLOT_OFF_SOF_PENDING, 0u64\\)",
+        "rawWriteU64\\(wrapper \\+ EH_SLOT_OFF_EX_REF, prevEx\\)"
+      ]
+    },
+    {
+      "model": "check_eh_lsda_smt.py",
+      "file": "packages/rt_eh/src/eh_api.cj",
+      "symbols": ["EH_SLOT_FACTOR", "ehFrameAnchor"],
+      "patterns": [
+        "const EH_SLOT_FACTOR: Int64 = 8i64",
+        "const EH_SLOT_FACTOR: Int64 = -8i64",
+        "aarch64CalleeSavedByteOffset\\(reg, off, EH_SLOT_FACTOR\\)"
+      ]
+    },
+    {
+      "model": "check_eh_lsda_smt.py",
+      "file": "packages/rt_obj/stackmap.cj",
+      "symbols": ["aarch64CalleeSavedByteOffset", "aarch64ManagedCallerSP"]
+    },
+    {
+      "model": "check_eh_lsda_smt.py",
+      "file": "packages/rt_obj/eh_lsda.cj",
+      "symbols": ["readUleb128", "readSleb128", "lsdaDecode", "lsdaReadCatchTypeInfo", "scanEhTable", "TTYPE_ENC_PCREL_SDATA4", "TTYPE_ENC_PCREL_SDATA8", "TTYPE_ENC_INDIR_PCREL_SDATA4"],
+      "patterns": [
+        "if \\(shift == 63u32 && low7 > 1u64\\)",
+        "if \\(shift < 64u32 && \\(lastByte & 0x40u8\\) != 0u8\\)",
+        "UIntNative\\(Int64\\(slotAddr\\) \\+ Int64\\(rel\\)\\)"
+      ]
+    },
+    {
+      "model": "check_eh_lsda_smt.py",
+      "file": "packages/rt_eh/src/stack_unwind.cj",
+      "symbols": ["ehLookupLandingPad", "unwindCapturePcs", "UNWIND_MAX_FRAME_STRIDE"],
+      "patterns": ["UIntNative\\(callSitePc \\+ 1u64\\)"]
+    },
+    {
+      "model": "EhSignalUnwind.tla",
+      "file": "packages/rt_eh/src/signal_safepoint.cj",
+      "symbols": ["classifySegvFault", "FAULT_NULL_DEREF"]
+    },
+    {
+      "model": "EhSignalUnwind.tla",
+      "file": "packages/rt_api/src/rt_transition.cj",
+      "symbols": ["rtStackGrow", "ehRaiseStackOverflowObject"],
+      "patterns": ["rawWriteU64\\(tls \\+ 40u64, 0u64\\)"]
+    },
+    {
+      "model": "EhSignalUnwind.tla",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+      "symbols": ["zVisitEhTableRoots"]
+    },
+    {
+      "model": "EhSignalUnwind.tla",
+      "file": "src/cjcj_abi_bridge.S",
+      "symbols": ["cjcj_throw"],
+      "patterns": ["bl _CN5rt_eh17ehPrepareTransferHmm", "callq _CN5rt_eh17ehPrepareTransferHmm"]
+    }
+  ]
+}

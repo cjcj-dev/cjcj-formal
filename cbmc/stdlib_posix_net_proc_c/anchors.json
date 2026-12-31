@@ -1,0 +1,29 @@
+{
+  "suite": "cbmc/stdlib_posix_net_proc_c",
+  "anchors": [
+    {"harness": "harness_process_ffi_unix.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/process/native/process_ffi_unix.c",
+     "symbols": ["CJ_OS_CreateProcessStartInfo", "CJ_OS_FreeProcessStartInfo", "CJ_OS_StartProcess", "CJ_OS_FileRead",
+                 "CJ_OS_FileWrite", "CJ_OS_WaitSubProcessExit", "CJ_OS_WaitSubProcessExitNonBlocking",
+                 "CJ_OS_Terminate", "CJ_OS_GetCurrentPid", "CJ_OS_FreeProcessRtnData", "CJ_OS_HomeDir",
+                 "GetCurrentProcessEnvironment", "CopyTwoDimensionalArray", "FreeTwoDimensionalArray", "GetErrMessage",
+                 "CreatePipeCloexec", "SetFdCloexec", "HandleFileDescriptor", "DupAboveStdioCloexec", "Redirect",
+                 "InitFiledes", "CloseFiledes", "HandleFd", "CloseParentPipes", "ChildProcess", "ReadError",
+                 "WriteError", "Execvpe", "ChangeDir", "UnBlockSignals", "ResolveFdCeiling", "CollectInheritedFds",
+                 "CloseInheritedFds", "FdCleanupPlan", "CJ_FD_LIST_CAP", "CJ_MRT_EnterBlockingSyscall",
+                 "CJ_MRT_ExitBlockingSyscall"]},
+    {"harness": "harness_process_impl_linux.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/process/native/process_impl_linux.c",
+     "symbols": ["ReadUntil", "ExpandStr", "FreeList", "GetEnvironmentSnapshot", "GetEnvironment",
+                 "GetWorkingDirectory", "GetProcessCmdline", "GetCommand", "GetArguments", "GetCommandLine",
+                 "GetBootTime", "GetProcessTime", "CJ_OS_GetStartTimeFromBoot", "CJ_OS_GetStartTimeFromUnixEpoch",
+                 "CJ_OS_GetSystemTime", "CJ_OS_GetUserTime", "CJ_OS_GetProcessAliveStatus", "CJ_OS_FreeProcessInfo",
+                 "CJ_OS_GetProcessInfoByPid", "EnvListNode", "BUF_LEN", "MAX_PATH_LEN"]},
+    {"harness": "harness_process_impl_linux.c", "repo": "stdlib", "file": "stdlib/libs/std/checked_buffer.h",
+     "symbols": ["CJStdCopy", "CJStdFormat"]},
+    {"harness": "harness_net_utils.c", "repo": "stdlib",
+     "file": "stdlib/libs/std/net/native/utils.c",
+     "symbols": ["CJ_SOCKET_GetErrMessage", "CJ_SOCKET_GetAddrFromAddrinfo", "CJ_SOCKET_WritevNonBlock",
+                 "netSockWritevNonBlock", "BUF_SIZE"]}
+  ]
+}

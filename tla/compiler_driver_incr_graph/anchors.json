@@ -1,0 +1,457 @@
+{
+  "suite": "tla/compiler_driver_incr_graph",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTCacheCalculator.cj",
+      "symbols": [
+        "ASTCacheCalculator",
+        "PackageInputHash",
+        "HashLocalBody",
+        "FileRevisionFingerprint",
+        "HashDeclForRevision",
+        "Walk",
+        "WalkFileWithMemo"
+      ],
+      "patterns": [
+        "fileQueries\\.BeginRevision\\(\\)",
+        "fileQueries\\.CanReuse\\(queryKey\\)",
+        "fileQueries\\.Publish\\(miss\\[1\\]",
+        "ASTHasher\\.SigHash\\(decl\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/ASTDiff.cj",
+      "symbols": [
+        "ASTDiff",
+        "CompareCurPkgASTCache",
+        "CompareImportedASTCache",
+        "CompareTopLevelDecl",
+        "CommonCompare"
+      ],
+      "patterns": [
+        "left\\.sigHash != right\\.sigHash",
+        "left\\.bodyHash != right\\.bodyHash"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PollutionAnalyzer.cj",
+      "symbols": [
+        "PollutionAnalyzer",
+        "PollutionForChangedNonTypeDecl",
+        "PollutionForBodyChangedDecl",
+        "PollutionForSigChangedDecl",
+        "PolluteBodyOfDecl",
+        "PolluteAPIOfDecl",
+        "PollutePreciseUsages",
+        "PolluteCHIROptAffectDecl"
+      ],
+      "patterns": [
+        "visitedAPIPollutedDecls\\.add\\(decl\\)",
+        "visitedBodyPollutedDecls\\.add\\(decl\\)",
+        "if \\(IsUntyped\\(decl\\)\\) \\{\\s+PolluteAPIOfDecl\\(decl\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/PollutionMapGen.cj",
+      "symbols": [
+        "PollutionMapGen",
+        "Get"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+      "symbols": [
+        "IncrementalScopeAnalysis",
+        "LoadCacheInfo",
+        "TerminateAnalysisAndRollback"
+      ],
+      "patterns": [
+        "PackageInputHash\\(args.srcPackage\\) != previousCache.specs",
+        "if \\(compilationArgsChange\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/RevisionTable.cj",
+      "symbols": [
+        "RevisionQueryEngine",
+        "RevisionQueryReader",
+        "BeginRevision",
+        "SetInput",
+        "Define",
+        "Query",
+        "CanReuse",
+        "Publish",
+        "Evaluate",
+        "ChangedAt"
+      ],
+      "patterns": [
+        "depChangedAt > memo\\.verifiedAt",
+        "memo\\.verifiedAt == 0u64 \\|\\| memo\\.value != value",
+        "memo\\.reads = reader\\.ReadLog\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CompilationCache.cj",
+      "symbols": [
+        "CACHED_AST_EXTENSION",
+        "CompilationCache"
+      ],
+      "patterns": [
+        "CACHED_AST_EXTENSION: String = \"\\.cachedast\""
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CachedDataSerialization.cj",
+      "symbols": [
+        "WriteCachedAST",
+        "WriteCache"
+      ],
+      "patterns": [
+        "FileUtil\\.WriteBufferToASTFile\\(path,"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/incremental_compilation/src/CGUObjectCache.cj",
+      "symbols": [
+        "AtomicWriteBytes",
+        "AtomicCopyFileToCache"
+      ],
+      "patterns": [
+        "AtomicReplaceFile\\(tmpPath, path\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/IncrementalCompilerInstance.cj",
+      "symbols": [
+        "PerformIncrementalScopeAnalysis",
+        "PerformCodeGen"
+      ],
+      "patterns": [
+        "if \\(!core\\.InvalidateCachedInfoOnDisk\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/frontend_tool/src/FrontendTool.cj",
+      "symbols": [
+        "ExecuteFrontendByDriver",
+        "ConfigureIncrementalCompilation"
+      ],
+      "patterns": [
+        "instance\\.StageCachedInfoToDisk\\(\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "ShouldWriteCacheFile",
+        "InvalidateCachedInfoOnDisk",
+        "StageCachedInfoToDisk",
+        "WriteCachedInfoToPath"
+      ],
+      "patterns": [
+        "finalPath \\+ \"\\.pending\"",
+        "if \\(!WriteCachedInfoToPath\\(stagedPath\\)\\)"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/driver/src/FrontendBridge.cj",
+      "symbols": [
+        "ExecuteFrontendPhase"
+      ],
+      "patterns": [
+        "driver\\.pendingCachedAstStagePath = frontendOptions\\.pendingCachedAstStagePath"
+      ]
+    },
+    {
+      "model": "IncrDepInvalidation",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Driver.cj",
+      "symbols": [
+        "ExecuteCompilation",
+        "CommitPendingCachedAst",
+        "DiscardPendingCachedAst",
+        "InvokeCompileToolchain"
+      ],
+      "patterns": [
+        "AtomicCopyFileToCache\\(staged, target\\)",
+        "return CommitPendingCachedAst\\(\\)\\s+\\} finally \\{\\s+DiscardPendingCachedAst\\(\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Job.cj",
+      "symbols": [
+        "Job",
+        "Execute",
+        "ExecuteBatch",
+        "CheckExecuteResult",
+        "RecordFinishedTool"
+      ],
+      "patterns": [
+        "for \\(completed in succeeded\\)",
+        "pending\\.add\\(successor, at: next\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/driver/src/CJNATIVEBackend.cj",
+      "symbols": [
+        "PlanObjects",
+        "ChainCompileAfterPreprocess",
+        "GenerateObjectCacheCopies"
+      ],
+      "patterns": [
+        "preprocessBatch\\[idx\\]\\.successors\\.add\\(compileBatch\\[idx\\]\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/modules/src/PackageManager.cj",
+      "symbols": [
+        "PackageManager",
+        "ResolveDependence",
+        "GetBuildOrders",
+        "CollectDepsInFile",
+        "TarjanForSCC",
+        "AddUniqueInfo"
+      ],
+      "patterns": [
+        "component\\.size == 1",
+        "orderedPackageInfos\\.add\\(infos\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerInstance.cj",
+      "symbols": [
+        "PerformMacroExpand",
+        "PerformSema",
+        "PerformCHIRCompilation",
+        "GenerateCHIRForPkg"
+      ],
+      "patterns": [
+        "plugins\\.parse\\(this\\)",
+        "plugins\\.sema\\(this\\)",
+        "GetBuildOrders\\(\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompileStages.cj",
+      "symbols": [
+        "RunCompileStages",
+        "RunPipeline",
+        "PerformStage",
+        "CompileStageIndex"
+      ],
+      "patterns": [
+        "PerformCHIRCompilation\\(\\) && stages\\.PerformCjoSaving\\(\\)",
+        "core\\.plugins\\.close\\(\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "symbols": [
+        "CompilerPlugins",
+        "load",
+        "add",
+        "run",
+        "runAst",
+        "parse",
+        "sema",
+        "chir",
+        "close"
+      ],
+      "patterns": [
+        "ordered\\[pos - 1\\]\\.descriptor\\.priority > item\\.descriptor\\.priority",
+        "ordered where \\(item\\.descriptor\\.stages & stage\\) != 0"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CodeGenBridge.cj",
+      "symbols": [
+        "PerformPlugin",
+        "RunLoweredArenaPipeline"
+      ],
+      "patterns": [
+        "plugins\\.chir\\(instance, arena, PLUGIN_STAGE_CHIR_PRE_OPT\\)",
+        "plugins\\.chir\\(instance, arena, PLUGIN_STAGE_CHIR_POST_OPT\\)"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Hooks.cj",
+      "symbols": [
+        "CompilerPlugin",
+        "registerGenerators",
+        "registerCheckers",
+        "registerLowering",
+        "DeclarationGeneratorRegistry",
+        "SemaCheckerRegistry",
+        "IrLoweringRegistry",
+        "onPackage",
+        "onPreOpt",
+        "onPostOpt"
+      ]
+    },
+    {
+      "model": "PluginPhaseOrder",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "symbols": [
+        "PluginRuntime",
+        "dispatch",
+        "dispatchNative"
+      ],
+      "patterns": [
+        "plugin\\.registerGenerators\\(gen\\)\\s+plugin\\.registerCheckers\\(checks\\)\\s+plugin\\.registerLowering\\(ir\\)",
+        "for \\(hook in hooks\\)"
+      ]
+    },
+    {
+      "model": "Option normalization",
+      "repo": "cjcj",
+      "file": "packages/driver/src/DriverOptions.cj",
+      "symbols": [
+        "DriverOptions",
+        "ParseOption",
+        "ReprocessObfuseOption",
+        "IsObfuscationEnabled"
+      ],
+      "patterns": [
+        "if \\(let None <- enableStringObfuscation\\)"
+      ]
+    },
+    {
+      "model": "Option normalization",
+      "repo": "cjcj",
+      "file": "packages/option/src/Option.cj",
+      "symbols": [
+        "RefactAggressiveParallelCompileOption",
+        "INCREMENTAL_MICRO_CGU_LIMIT"
+      ],
+      "patterns": [
+        "INCREMENTAL_MICRO_CGU_LIMIT: UInt64 = 24",
+        "IsObfuscationEnabled\\(\\) \\|\\| IsLTOEnabled\\(\\) \\|\\| enableCoverage"
+      ]
+    },
+    {
+      "model": "Target bijection",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "symbols": [
+        "ParseTargetTriple",
+        "ParseWasmTargetTriple",
+        "parseAppleTargetTriple"
+      ],
+      "patterns": [
+        "SplitString\\(triple, \"-\"\\)",
+        "parts\\[0\\] == \"aarch64\" \\|\\| parts\\[0\\] == \"arm64\"",
+        "case \"wasip3\" => OSType.WASIP3"
+      ]
+    },
+    {
+      "model": "Target bijection",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "TripleInfo",
+        "ArchToString",
+        "OSToString",
+        "EnvironmentToString",
+        "ToTripleString",
+        "GetEffectiveTripleString"
+      ],
+      "patterns": [
+        "ArchToString\\(\\) \\+ \"-\" \\+ OSToString\\(\\) \\+ \"-\" \\+ EnvironmentToString\\(\\)"
+      ]
+    },
+    {
+      "model": "Target bijection",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionSupport.cj",
+      "symbols": [
+        "SplitString",
+        "MIN_ANDROID_API",
+        "Errorln"
+      ]
+    },
+    {
+      "model": "Target bijection",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Utils.cj",
+      "symbols": [
+        "SplitString"
+      ]
+    },
+    {
+      "model": "Target diagnostics",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Print.cj",
+      "symbols": [
+        "Errorln"
+      ],
+      "patterns": [
+        "eprintln\\(RED_ERROR_MARK \\+ value\\)"
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "PluginPhaseOrder",
+      "file": "packages/meta_transformation/src/CompilerPlugin.cj",
+      "symbols": [
+        "PluginDescriptor",
+        "PLUGIN_STAGE_PARSE",
+        "PLUGIN_STAGE_SEMA",
+        "PLUGIN_STAGE_CHIR_PRE_OPT",
+        "PLUGIN_STAGE_CHIR_POST_OPT"
+      ]
+    },
+    {
+      "repo": "cjcj",
+      "model": "PluginPhaseOrder",
+      "file": "packages/plugin/src/plugin/Model.cj",
+      "symbols": [
+        "PluginMeta",
+        "IncrementalMode"
+      ]
+    }
+  ]
+}

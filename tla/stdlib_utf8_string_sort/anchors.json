@@ -1,0 +1,65 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "check_utf8_sort_smt",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "symbols": ["Rune", "utf8Size", "utf8SizeUnchecked", "fromUtf8", "intoUtf8Array", "writeUtf8Unchecked", "checkIndexValid"]
+    },
+    {
+      "model": "check_utf8_sort_smt",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "symbols": ["UTF8_1_MAX", "UTF8_2_MAX", "UTF8_3_MAX", "UTF8_4_MAX", "checkInvalid", "checkUtf8Of2Bytes", "checkUtf8Of3Bytes", "checkUtf8Of4Bytes", "checkUtf8Of2BytesWithoutException", "checkUtf8Of3BytesWithoutException", "checkUtf8Of4BytesWithoutException"],
+      "patterns": ["UTF8_4_MAX: UInt32 = 0x10FFFF"]
+    },
+    {
+      "model": "run_stdlib_utf8_string_sort",
+      "file": "stdlib/libs/std/core/string.cj",
+      "symbols": ["String", "fromUtf8", "checkUtf8Encoding", "repeatUtf8Prefix", "sliceUnchecked", "split", "splitOfString", "splitOfByte", "splitOfStringForOneRune", "lazySplit", "indexOf", "indexOfString", "indexOfSubstr"],
+      "patterns": ["operator const func \\*\\(count: Int64\\)", "operator const func \\[\\]\\(range: Range<Int64>\\)"]
+    },
+    {
+      "model": "run_stdlib_utf8_string_sort",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "symbols": ["StringLazySplitIterator", "initPureSubstrMatches", "next", "getString"]
+    },
+    {
+      "model": "SortTreeOrder",
+      "file": "stdlib/libs/std/sort/sort.cj",
+      "symbols": ["sort", "stableSortArray", "unstableSortArray"]
+    },
+    {
+      "model": "SortTreeOrder",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "symbols": ["stableSortArray", "timSort", "shortSort", "maybeMerge", "mergeAll", "merge", "mergeFromLeft", "mergeFromRight", "timSortLog2Ceil"]
+    },
+    {
+      "model": "SortTreeOrder",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "symbols": ["unstableSortArray", "introSort", "getPartition", "selectPartitionPivot", "selectPartitionPivotByComparator"]
+    },
+    {
+      "model": "check_utf8_sort_smt",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": ["binaryQueryGT", "binaryQueryLT"],
+      "patterns": ["let m = l \\+ \\(\\(r - l\\) >> 1\\)"]
+    },
+    {
+      "model": "run_stdlib_utf8_string_sort",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "symbols": ["binaryInsertionSort", "insertPoint", "recordMergedLeftRunAndKeepRightRun", "compareSwap3", "heapify", "heapSort", "insertionSort", "depth"]
+    },
+    {
+      "model": "SortTreeOrder",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "symbols": ["TreeMap", "Node", "DEGREE", "MIN_ENTRY_SIZE", "MAX_ENTRY_SIZE", "searchEntry", "rebalanceAfterDeleteStep", "borrowFromLeftSibling", "borrowFromRightSibling", "mergeUnderflowNode", "mergeWithLeftSibling", "mergeWithRightSibling"],
+      "patterns": ["const DEGREE: Int64 = 6\\b"]
+    },
+    {
+      "model": "check_utf8_sort_smt",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "symbols": ["readEndian", "writeEndian", "readBigEndian", "readLittleEndian", "writeBigEndian", "writeLittleEndian"],
+      "patterns": ["if \\(little\\) \\{ i \\} else \\{ width - 1 - i \\}"]
+    }
+  ]
+}

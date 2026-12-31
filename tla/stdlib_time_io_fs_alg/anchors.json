@@ -1,0 +1,68 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "Gregorian and ISO week-year",
+      "file": "stdlib/libs/std/time/date_time.cj",
+      "symbols": ["DateTime", "isoWeek", "dayOfYear", "addYears", "addMonths", "toYearAndSecond", "toSecondInYear", "getDate", "getDayOfWeek", "daysSinceAD1", "daysAD1ToYear", "adjustYearAndSecond", "isLeapYear", "daysIn"],
+      "patterns": ["df = -3", "Int64\\(sec_\\) / SECS_PER_WEEK \\+ 1", "year % 100 != 0 \\|\\| year % 400 == 0"]
+    },
+    {
+      "model": "Gregorian cycle and month lengths",
+      "file": "stdlib/libs/std/time/constants.cj",
+      "symbols": ["MIN_YEAR", "MAX_YEAR", "DAYS_PER_400YEARS", "DAYS_PER_100YEARS", "DAYS_PER_4YEARS", "DAYS_BEFORE", "DAYS_OF_MONTH", "DAYS_OF_JAN_TO_MARCH_LEAP", "SECS_PER_DAY", "SECS_PER_WEEK", "SECS_OF_MIN_TO_AD1"]
+    },
+    {
+      "model": "Duration normalization and overflow",
+      "file": "stdlib/libs/std/core/duration.cj",
+      "symbols": ["Duration", "of", "sec", "ns", "NS_PER_SEC", "MAX_NANOSECOND", "Max", "Min", "SECS_MAX", "toSameSign", "getResult", "toNanoseconds", "toMicroseconds", "toMilliseconds", "abs", "isSumOverflow", "checkSub", "tryU64Mul", "tryU64Add", "u32MulU64", "durMul"],
+      "patterns": ["isSumOverflow\\(this.sec, other.sec, carry\\)", "checkSub\\(this.sec, other.sec, borrow\\)", "Int64\\.Max - nanosecond", "Int64\\.Min - nanosecond", "second \\* div \\+ nanosecond \\* div / NS_PER_SEC"]
+    },
+    {
+      "model": "MonoTime arithmetic and order",
+      "file": "stdlib/libs/std/time/mono_time.cj",
+      "symbols": ["MonoTime", "Duration", "d", "compare"],
+      "patterns": ["r > Duration\\.Max - d \\|\\| r < Duration\\.Zero - d", "d - Duration\\.Max > r \\|\\| d < r", "this\\.d - r\\.d"]
+    },
+    {
+      "model": "BufferedStreamSeek",
+      "file": "stdlib/libs/std/io/stream.cj",
+      "symbols": ["Seekable", "SeekPosition", "seek", "position", "length", "remainLength", "Begin", "Current", "End"]
+    },
+    {
+      "model": "BufferedStreamSeek",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "symbols": ["BufferedInputStream", "inputStream", "inBuf", "curPos", "availLen", "read", "fillInBuf", "seek", "unreadLength", "position", "length", "remainLength"],
+      "patterns": ["Current\\(offset - unreadLength\\(\\)\\)", "availLen = -1"]
+    },
+    {
+      "model": "BufferedStreamSeek",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "symbols": ["BufferedOutputStream", "outBuf", "curPos", "_closed", "write", "flushOutBuf", "flush", "close", "seek", "position", "length", "remainLength"],
+      "patterns": ["this\\.flush\\(\\)\\s+outputStream\\.seek\\(sp\\)"]
+    },
+    {
+      "model": "BufferedStreamSeek",
+      "file": "stdlib/libs/std/io/byte_buffer.cj",
+      "symbols": ["ByteBuffer", "start", "_length", "myData", "read", "write", "writeRange", "seek", "setLength", "Begin", "Current", "End"],
+      "patterns": ["this\\._length \\+= this\\.start - pos", "let pos = start \\+ length"]
+    },
+    {
+      "model": "BufferedStreamSeek",
+      "file": "stdlib/libs/std/io/chained_input_stream.cj",
+      "symbols": ["ChainedInputStream", "inputArr", "curIndex", "read", "readNum"],
+      "patterns": ["curIndex\\+\\+", "if \\(readNum > 0\\)"]
+    },
+    {
+      "model": "Path component algebra",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "symbols": ["Path", "normalize", "normalizePart", "processDotDot", "normalizedPath", "checkWindowsLeadingVolumeName", "checkWindowsMiddleVolumeName", "checkWindowsSpecialPrefix", "join", "parent", "fileName", "extensionName", "fileNameWithoutExtension", "isAbsolute", "isRelative", "PATH_SEPARATOR_BYTE"],
+      "patterns": ["indexOfColon == 1", "prev \\+ 3 == newIdx", "name\\.lastIndexOf\\(b'\\.'\\)", "return !isAbsolutePath\\(_rawPath\\)"]
+    },
+    {
+      "model": "Path component algebra",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "symbols": ["getRootLen", "countSeparator", "isSlash", "getParent", "getFileName", "isAbsolutePath", "joinPathStrings", "SLASH_STRING"]
+    }
+  ]
+}

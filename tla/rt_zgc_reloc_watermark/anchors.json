@@ -1,0 +1,148 @@
+{
+  "repo": "rt",
+  "anchors": [
+    {
+      "file": "packages/rt_zgc_cycle/src/z_driver.cj",
+      "symbols": [
+        "zPauseRelocateStart",
+        "zStopMutators",
+        "zResumeMutators",
+        "zPauseBegin",
+        "zPauseEnd",
+        "zRetireEdens",
+        "zVisitCarriers",
+        "zRemapRoots"
+      ],
+      "patterns": [
+        "let concurrent = selected && zHasTaskStacks\\(h\\)",
+        "zPauseEnd\\(h, started\\)\\s+zSweepStacks\\(h\\)\\s+started = zPauseBegin\\(h\\)",
+        "while \\(!handshakeObservedSafe\\(s\\)\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc_cycle/src/z_roots_live.cj",
+      "symbols": [
+        "zStartStackEpoch",
+        "zProcessCarrier",
+        "zProcessTask",
+        "zClaimStack",
+        "zStackWorker",
+        "zSweepStacks",
+        "zConstructTask",
+        "zTaskHead"
+      ],
+      "patterns": [
+        "zStRel\\(task \\+ TASK_WATERMARK, epoch\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "symbols": [
+        "zFwdRetainPage",
+        "zFwdReleasePage",
+        "zFwdClaimPage",
+        "zFwdWaitDone",
+        "zFwdWakeWaiters",
+        "zMakeLoadGood",
+        "zForwardObject",
+        "zRelocateObject",
+        "zUndoAllocTarget",
+        "zRelocatePage",
+        "zCompactInPlace",
+        "zPruneForwardings"
+      ],
+      "patterns": [
+        "atomicCasValU64\\(rcPtr, 1u64, 0u64\\) != 1u64",
+        "let neg = UInt64\\(0 - rc\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+      "symbols": [
+        "zMutatorPark",
+        "zMutatorResume",
+        "zMutatorPoll",
+        "zWaitDisarmed",
+        "zSwitchStack",
+        "zRetireTLAB",
+        "zReserveSharedTLAB",
+        "zRefillShared",
+        "zRefillTLAB",
+        "zFillSlice",
+        "zSliceEndSlot",
+        "zBumpPage",
+        "zAllocRawSlow"
+      ],
+      "patterns": [
+        "Z_SHARED_SLICE = 16384u64",
+        "count \\* 4u64 \\* granule > maxCap",
+        "zStRel\\(d \\+ ZP_TOP, top \\+ Z_SHARED_SLICE\\)",
+        "\\(maxCap >> 4u64\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+      "symbols": [
+        "zRuntimeHeapBind",
+        "zRuntimeHeapInit",
+        "zRuntimeDetach",
+        "zRegistryLock"
+      ],
+      "patterns": [
+        "maxCapacity <= 512u64 \\* 1024u64 \\* 1024u64\\) \\{ 16u64 \\} else \\{ 18u64 \\}"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc/src/z_forwarding.cj",
+      "symbols": [
+        "zHashUInt32",
+        "zForwardingNEntries",
+        "insertIndex",
+        "insertAddress",
+        "indexOf",
+        "zForwardingMarkDoneAtomic",
+        "Z_FWD_TO_OFFSET_BITS",
+        "Z_FWD_FROM_INDEX_BITS"
+      ],
+      "patterns": [
+        "Z_FWD_TO_OFFSET_BITS: UInt64 = 45u64",
+        "Z_FWD_FROM_INDEX_BITS: UInt64 = 18u64",
+        "Z_FWD_FROM_INDEX_SHIFT: UInt64 = 46u64",
+        "key = key \\* 2057u32"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc/src/z_address.cj",
+      "symbols": [
+        "flipYoungMarkStart",
+        "flipYoungRelocateStart",
+        "flipOldMarkStart",
+        "flipOldRelocateStart",
+        "setGoodMasks"
+      ],
+      "patterns": [
+        "remapped = remappedOldMask & remappedYoungMask",
+        "remappedYoungMask = Z_POINTER_REMAPPED_10 \\| Z_POINTER_REMAPPED_00",
+        "remappedOldMask = Z_POINTER_REMAPPED_01 \\| Z_POINTER_REMAPPED_00"
+      ]
+    },
+    {
+      "file": "packages/rt_zgc/src/z_page.cj",
+      "symbols": [
+        "zPageAllocObjectAtomic"
+      ],
+      "patterns": [
+        "curTop > limit \\|\\| aligned > limit - curTop"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/handshake.cj",
+      "symbols": [
+        "executeHandshakeAll",
+        "handshakeObservedSafe",
+        "handshakeEnterSafe",
+        "handshakeLeaveSafe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "suite": "llvm_smt/compiler_cjo_flatbuffers_abi",
+  "anchors": [
+    {
+      "case": "A1",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "elemLen < size_ && elem <= size_ - elemLen"
+      ]
+    },
+    {
+      "case": "A2",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "if (vtSize < 4) { return false }",
+        "slot < vtSize"
+      ]
+    },
+    {
+      "case": "A2",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "Check((vtableSize & 1u16) == 0u16) && Verify(vtable, Int64(vtableSize))"
+      ]
+    },
+    {
+      "case": "A3",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "if (size < 4 || !verifier.Verify(pos, size)) { return false }",
+        "if (offset < 4 || !verifyField(pos + offset, size - offset, fields[i], previous))",
+        "return width <= available && verifier.VerifyAlignment(pos, alignment)"
+      ]
+    },
+    {
+      "case": "A4",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "let maxElems = opts.maxSize / elemSize",
+        "Int64(vectorSize) < maxElems",
+        "let byteSize = 4 + elemSize * Int64(vectorSize)"
+      ]
+    },
+    {
+      "case": "A5",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "offset != 0u32",
+        "Int32(offset) >= 0",
+        "Verify(start + Int64(offset), 1)"
+      ]
+    },
+    {
+      "case": "A6",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "let target = pos + offset",
+        "let pos = vec + 4 + i * 4"
+      ]
+    },
+    {
+      "case": "A7",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "depth < opts.maxDepth && numTables < opts.maxTables"
+      ]
+    },
+    {
+      "case": "A7",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "options.maxDepth = 128u32"
+      ]
+    },
+    {
+      "case": "A8",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "data.size >= Int64(MAX_CJO_MAX_TABLES / 4u32)",
+        "UInt32(data.size) * 4u32"
+      ]
+    },
+    {
+      "case": "A9",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "IsInBounds(pos, 1)",
+        "pos <= data.size - width"
+      ]
+    },
+    {
+      "case": "A10",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "slot > vtableSize - 2"
+      ]
+    },
+    {
+      "case": "A11",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoPackageIndex.cj",
+      "symbols": [
+        "Int64(typeIndex) > typeCount",
+        "wire == 0 || Int64(wire) > rows.size"
+      ]
+    },
+    {
+      "case": "B2",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTModalInfo.cj",
+      "symbols": [
+        "func WireValue(): UInt8",
+        "func FromWire(value: UInt8): ASTMode"
+      ]
+    },
+    {
+      "case": "B3",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "symbols": [
+        "targets & 0xff80u16"
+      ]
+    },
+    {
+      "case": "B3",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "symbols": [
+        "(UInt16(anno2) << 7) | UInt16(anno1)"
+      ]
+    },
+    {
+      "case": "B4",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "words[wordIndex] | (1u64 << bitIndex)"
+      ]
+    },
+    {
+      "case": "B4",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoPackageIndex.cj",
+      "symbols": [
+        "UInt64(AttributeIndex(attr) % 64)"
+      ]
+    },
+    {
+      "case": "B7",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "AppendU32(out, UInt32(Int32(value)))"
+      ]
+    },
+    {
+      "case": "C1",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "values[index].String() <= valueText"
+      ]
+    },
+    {
+      "case": "C2",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWriter.cj",
+      "symbols": [
+        "sort(pending, by:"
+      ]
+    },
+    {
+      "case": "FIND 1",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "Record(funcBody), byteField, byteField, Record(autoDiff)"
+      ]
+    },
+    {
+      "case": "FIND 1",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatWriteBindings.cj",
+      "symbols": [
+        "builder.StartTable(22)",
+        "builder.StartTable(6)",
+        "builder.StartTable(2)",
+        "builder.StartTable(if (hasHandlers) { 5 } else { 2 })"
+      ]
+    },
+    {
+      "case": "FIND 1",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "symbols": [
+        "builder.AddU8(8, runtimeAnnoBits)"
+      ]
+    },
+    {
+      "case": "FIND 1",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "symbols": [
+        "reader.U8Field(infoTable, 20, 0u8)",
+        "for (i in 0..reader.VectorLength(entries))"
+      ]
+    },
+    {
+      "case": "FIND 1",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprLoader.cj",
+      "symbols": [
+        "while (handlerIdx < handlerCount)",
+        "MF_BINARY_INFO_VT_HASSIDEEFFECT",
+        "MF_REFERENCE_INFO_VT_ISRAW"
+      ]
+    },
+    {
+      "case": "FIND 2",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "VectorOffsetElement(flatAllExprs, Int64(exprIndex) - 1)"
+      ]
+    },
+    {
+      "case": "FIND 2",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoReader.cj",
+      "symbols": [
+        "let pos = vector + 4 + index * 4"
+      ]
+    },
+    {
+      "case": "FIND 3",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeLoader.cj",
+      "symbols": [
+        "LoadType(args.GetUInt32(0u32))",
+        "CacheType(tyIndex, ty)"
+      ]
+    },
+    {
+      "case": "FIND 4",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "allFileIds[Int64(fileIndex - 1u32)]"
+      ]
+    },
+    {
+      "case": "FIND 5",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWireMapping.cj",
+      "symbols": [
+        "AccessLevel.INTERNAL => 2u8",
+        "AccessLevel.PRIVATE => 2u8"
+      ]
+    },
+    {
+      "case": "FIND 6",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "symbols": [
+        "UInt8((anno2 >> 7) & 0xffu16)"
+      ]
+    },
+    {
+      "case": "FIND 7",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWriter.cj",
+      "symbols": [
+        "for (dependentFileNode in dependentFiles)",
+        "for (implicitAddedPkgName in importedDeclPkgNames)"
+      ]
+    },
+    {
+      "case": "FIND 7",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Node.cj",
+      "symbols": [
+        "return objectId.hashCode()"
+      ]
+    },
+    {
+      "case": "FIND 8",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeWriter.cj",
+      "symbols": [
+        "values[index].String() <= valueText"
+      ]
+    },
+    {
+      "case": "FIND 9",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWriter.cj",
+      "symbols": [
+        "importSpec.withImplicitExport = false"
+      ]
+    },
+    {
+      "case": "FIND 10",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "case Texts => verifier.VerifyString(Some(target))"
+      ]
+    },
+    {
+      "case": "FIND 10",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/FlatBufferRuntime.cj",
+      "symbols": [
+        "numTables++"
+      ]
+    },
+    {
+      "case": "B1",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoWireMapping.cj",
+      "symbols": [
+        "func DeclKindToFlat(",
+        "func TypeKindToFlat(",
+        "func PackageAccess("
+      ]
+    },
+    {
+      "case": "B4",
+      "repo": "cjcj",
+      "file": "packages/ast/src/AttributePack.cj",
+      "symbols": [
+        "case Attribute.JS_ASYNC => 108"
+      ]
+    },
+    {
+      "case": "B5",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclLoader.cj",
+      "symbols": [
+        "(0x10u8, AstAnnotationKind.SYSTEM_STACK, \"SystemStack\")"
+      ]
+    },
+    {
+      "case": "B6",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoPackageIndex.cj",
+      "symbols": [
+        "const CJO_PRIVATE: UInt16 = 2048"
+      ]
+    },
+    {
+      "case": "B8",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+      "symbols": [
+        "reader.U8Field(importTable, 20, 1u8)"
+      ]
+    },
+    {
+      "case": "D1",
+      "repo": "cjcj",
+      "file": "packages/flatbuffers/src/CjoVerifier.cj",
+      "symbols": [
+        "private let decl = [",
+        "private let exprInfo = TableUnion(["
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "suite": "tla/stdlib_swisstable_sync",
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "SwissTableHashMap.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "symbols": ["HashMap", "HashMapTable", "HashMapSlot", "ctrl", "free", "mixHash", "shiftForCap", "maxLoadForCap", "tableSizeForCapacity", "HASHMAP_MIN_CAPACITY", "HASHMAP_MAX_CAPACITY", "HASHMAP_MAX_LOAD_LIMIT", "HASHMAP_NARROW_LIMIT", "HASHMAP_LONG_PROBE", "packedBucket", "position", "bucketFor", "writeIndex", "insert", "erase", "get", "add", "tryHomeSwapInsert", "addGrowAndInsert", "insertAbsentFresh", "removeAtSlot", "reserve", "rehash"],
+      "patterns": ["return cap - \\(cap >> 2\\)", "idx = \\(idx \\+ 1\\) & mask", "distance >= gap", "ctrl.setUnchecked\\(hole, 0\\)"]
+    },
+    {
+      "model": "SwissTableHashMap.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "symbols": ["ArrayList", "DEFAULT_CAPACITY", "myData", "mySize", "capacity", "add", "reserve", "grow"],
+      "patterns": ["grow\\(mySize \\+ additional\\)", "oldCapacity \\+ \\(oldCapacity >> 1\\)"]
+    },
+    {
+      "model": "SwissTableHashMap.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/collection/concurrent/concurrent_hash_map.cj",
+      "symbols": ["ConcurrentHashMap", "ConcurrentHashMapEntryView", "KVList", "Bucket", "HNode", "MutexLockGroup", "MAX_SIZE", "COUNT_SIZE", "tableSizeFor", "migratingIndex", "migratedIndex", "tryResizeWithTable", "freezePrevious", "freezeFlags", "migrate", "getFromPrevious", "tryGetBucketWithEntries", "copyRemoveWith", "entryView", "entryViewInternal", "entriesForView", "rebaseView", "visited", "countInc"],
+      "patterns": ["migratedIndex.store\\(Int64.Min\\)", "curHNodeVersion.compareAndSwap", "counts\\[hash & \\(counts.size - 1\\)\\].fetchAdd\\(delta\\)"]
+    },
+    {
+      "model": "StdSyncPrimitives.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/sync/reentrant_mutex.cj",
+      "symbols": ["ReentrantMutex", "lock", "tryLock", "unlock", "checkMutexStatus", "checkMutexOwned", "mutexTryLock"]
+    },
+    {
+      "model": "StdSyncPrimitives.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/sync/mutex_cjnative.cj",
+      "symbols": ["checkMutexOwned", "throwMutexNotOwned", "syncTimeoutNanos", "newMutexCarrier"]
+    },
+    {
+      "model": "StdSyncPrimitives.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/sync/monitor.cj",
+      "symbols": ["Monitor", "newMonitorCarrier", "lock", "unlock", "wait", "notify", "notifyAll", "checkMutexStatus", "monitorWait"]
+    },
+    {
+      "model": "StdSyncPrimitives.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/sync/read_write_lock.cj",
+      "symbols": ["ReadWriteLock", "ReadLock", "WriteLock", "ReadWriteLockImpl", "readLock", "writeLock", "tryLock", "isFair"]
+    },
+    {
+      "model": "StdSyncPrimitives.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/sync/reentrant_read_write_mutex.cj",
+      "symbols": ["ReadWriteLockImpl", "SHARE_UNIT", "WRITE_UNIT", "decodeWriteCount", "decodeShareCount", "incWriteCount", "writeOwner", "threadReadCount", "waitingWriters", "readerSyncList", "writerSyncList", "readLock", "tryReadLock", "readUnlock", "writeLock", "tryWriteLock", "writeUnlock"]
+    },
+    {
+      "model": "StdSyncPrimitives.tla",
+      "repo": "stdlib",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "symbols": ["Semaphore", "countValue", "initValue", "waiters", "acquire", "tryAcquire", "release"],
+      "patterns": ["amount > initValue - oldValue", "countValue.fetchSub\\(amount\\)", "monitor.notifyAll\\(\\)"]
+    }
+  ]
+}

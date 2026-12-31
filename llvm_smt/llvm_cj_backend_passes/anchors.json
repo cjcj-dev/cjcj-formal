@@ -1,0 +1,75 @@
+{
+  "suite": "llvm_smt/llvm_cj_backend_passes",
+  "anchors": [
+    {"case": "barrier", "repo": "llvm", "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp", "symbols": [
+      "constexpr uint64_t ZPointerFixedAddressShift = 16;",
+      "constexpr unsigned kCjHeapRangeCap = 100;",
+      "Value *Bad = Builder.CreateAnd(TagPtr, Mask);",
+      "Value *CmpEQ = Builder.CreateICmpEQ(Bad, ConstantInt::get(I64, (uint64_t)0));",
+      "Value *Address = Builder.CreateLShr(PtrToInt, Shift, \"cj.load.address\");",
+      "Value *Prev = B.CreateZExt(B.CreateLoad(B.getInt16Ty(), LowPtr), MaskTy,",
+      "Value *Bad = B.CreateAnd(Prev, Mask, \"cj.store.bad\");",
+      "Value *Colored = B.CreateOr(B.CreateShl(NewBits, Shift), Good, \"cj.store.colored\");",
+      "FirstHit = Builder.CreateICmpULT(Offset, Range.Size, Name + \".first.hit\");",
+      "B.CreateCondBr(B.CreateICmpUGT(Count, B.getInt64(1)), Loop, Miss);",
+      "B.CreateCondBr(B.CreateICmpULT(NextIndex, Count), Loop, Miss);",
+      "B.CreateCondBr(B.CreateICmpEQ(Current, B.getInt64(0)), Slow, Append);",
+      "Length->getValue().ugt((UINT64_MAX - HeaderBytes) / ElementBytes))"
+    ]},
+    {"case": "stack_pointer", "repo": "llvm", "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp", "symbols": [
+      "if (SlotByteOff >= StoreByteOff + MemBytes ||",
+      "SlotByteOff + 8 <= StoreByteOff)",
+      "StoreByteOff + MemBytes < SlotByteOff + 8)",
+      "return SlotByteOff < AccessByteOff + static_cast<int64_t>(MemBytes) &&",
+      "LiveTmp.set_subtract(KillSet[MBB]);",
+      "LiveTmp.set_union(LiveSet[MBB]);",
+      "return (MFI.getObjectOffset(FI) + ByteOffset) % 8 == 0;"
+    ]},
+    {"case": "stack_pointer: slot bitmap", "repo": "llvm", "file": "llvm/lib/CodeGen/StackMaps.cpp", "symbols": [
+      "uint32_t BitIdx = (MaxOffset - Offset) / SlotSize;",
+      "report_fatal_error(\"Offset should be aligned!\");"
+    ]},
+    {"case": "frame", "repo": "llvm", "file": "llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp", "symbols": [
+      "return *Base + (Index + (&MO == &MI.getOperand(N - 3))) * Scale;",
+      "return *S.SP - 8;",
+      ".Cases({\"X\", \"D\"}, 8)",
+      "Merged.merge(S);",
+      "if (S.SP && *S.SP != 0)"
+    ]},
+    {"case": "metadata", "repo": "llvm", "file": "llvm/lib/CodeGen/CJMetadata.cpp", "symbols": [
+      "unsigned StrSize = 4; // string offset size, 4 bytes",
+      "OS.emitValue(MethodStackMapOffset, 4);",
+      "OS.emitIntValue(0, 4); // Keep the next descriptor's ehTable 8-byte aligned.",
+      "(SplitedMangledStr.Items.size() - 1) / StrPoolDictSplitSize + 1;"
+    ]},
+    {"case": "FIND verbatim names", "repo": "llvm", "file": "llvm/lib/CodeGen/CJMetadata.cpp", "symbols": [
+      "Func = M->getFunction(FuncSym->getName().substr(1));",
+      "F = M->getFunction((\"\\1\" + Name).str());",
+      "F = M->getFunction(Name);",
+      "if (F && needsCJReturnPoll(*F, TT))"
+    ]},
+    {"case": "metadata: layout", "repo": "llvm", "file": "llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h", "symbols": [
+      "constexpr unsigned FuncDescReturnPollOffsetMachO = 32;",
+      "constexpr unsigned FuncDescReturnPollOffsetELF = 28;"
+    ]},
+    {"case": "aarch64", "repo": "llvm", "file": "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp", "symbols": [
+      "unsigned LargeNum = AddSize / (4096 * 4096);",
+      "MCInstBuilder(MOVZXi).addReg(X9).addImm(LargeNum << 8).addImm(16));",
+      "unsigned LeftSize = FrameSize - AddSize;",
+      "MCInstBuilder(Bcc).addImm(AArch64CC::GT).addExpr(SlowExpr);"
+    ]},
+    {"case": "x86", "repo": "llvm", "file": "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp", "symbols": [
+      "int64_t AllocaSize = FrameSize - NumBytes;",
+      "AllocaSize += 8; // 8: sp address align(16)",
+      "NumBytes = FrameSize - AllocaSize; // will unwind stack size",
+      "AddSize = alignDown(AddSize - Saved, 16u);"
+    ]},
+    {"case": "wasm", "repo": "llvm", "file": "llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp", "symbols": [
+      "CallInst *CI = CallInst::Create(Rethrow, \"\", R);",
+      "DemotePHIToStack(PN);",
+      "LP->replaceAllUsesWith(UndefValue::get(LP->getType()));",
+      "auto *CS = CatchSwitchInst::Create(ConstantTokenNone::get(C), nullptr, 1,",
+      "CatchReturnInst::Create(CP, Body, Catch);"
+    ]}
+  ]
+}

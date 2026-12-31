@@ -71,6 +71,22 @@ BFS_SCRIPTS = [
     ("tla:tools_prof_trace_compat", ROOT / "tla/tools_prof_trace_compat/bfs_tools_prof_trace_compat.py"),
     ("tla:stdlib_reflect_random_unittest", ROOT / "tla/stdlib_reflect_random_unittest/bfs_stdlib_reflect_random_unittest.py"),
     ("tla:stdx_fuzz_contract_loader", ROOT / "tla/stdx_fuzz_contract_loader/bfs_stdx_fuzz_contract_loader.py"),
+    ("tla:rt_stack_darwin_abi", ROOT / "tla/rt_stack_darwin_abi/run_rt_stack_darwin_abi.py"),
+    ("tla:rt_net_all_backends", ROOT / "tla/rt_net_all_backends/run_rt_net_all_backends.py"),
+    ("tla:rt_zgc_reloc_watermark", ROOT / "tla/rt_zgc_reloc_watermark/run_rt_zgc_reloc_watermark.py"),
+    ("tla:rt_loader_darwin_macho_pe", ROOT / "tla/rt_loader_darwin_macho_pe/run_rt_loader_darwin_macho_pe.py"),
+    ("tla:rt_eh_signal_unwind_all", ROOT / "tla/rt_eh_signal_unwind_all/run_rt_eh_signal_unwind_all.py"),
+    ("tla:stdlib_swisstable_sync", ROOT / "tla/stdlib_swisstable_sync/run_stdlib_swisstable_sync.py"),
+    ("tla:stdlib_math_numeric_bigint", ROOT / "tla/stdlib_math_numeric_bigint/run_stdlib_math_numeric_bigint.py"),
+    ("tla:stdlib_time_io_fs_alg", ROOT / "tla/stdlib_time_io_fs_alg/run_stdlib_time_io_fs_alg.py"),
+    ("tla:stdlib_utf8_string_sort", ROOT / "tla/stdlib_utf8_string_sort/run_stdlib_utf8_string_sort.py"),
+    ("tla:stdlib_regex_pool_random", ROOT / "tla/stdlib_regex_pool_random/run_stdlib_regex_pool_random.py"),
+    ("tla:stdx_http2_hpack_deep", ROOT / "tla/stdx_http2_hpack_deep/run_stdx_http2_hpack_deep.py"),
+    ("tla:stdx_json_url_ser", ROOT / "tla/stdx_json_url_ser/run_stdx_json_url_ser.py"),
+    ("tla:stdx_compress_hex_base64", ROOT / "tla/stdx_compress_hex_base64/run_stdx_compress_hex_base64.py"),
+    ("tla:stdx_actors_tls_state", ROOT / "tla/stdx_actors_tls_state/run_stdx_actors_tls_state.py"),
+    ("tla:compiler_lex_parse_macro_alg", ROOT / "tla/compiler_lex_parse_macro_alg/run_compiler_lex_parse_macro_alg.py"),
+    ("tla:compiler_driver_incr_graph", ROOT / "tla/compiler_driver_incr_graph/run_compiler_driver_incr_graph.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -83,6 +99,9 @@ CBMC_SCRIPTS = [
     ("cbmc:stdlib_native_c", ROOT / "cbmc/stdlib_native_c/run_cbmc_stdlib_native_c.py"),
     ("cbmc:stdx_fuzz_net_c", ROOT / "cbmc/stdx_fuzz_net_c/run_cbmc_stdx_fuzz_net_c.py"),
     ("cbmc:stdx_tls_impl_c", ROOT / "cbmc/stdx_tls_impl_c/run_cbmc_stdx_tls_impl_c.py"),
+    ("cbmc:stdx_tls_ciphers_bio_c", ROOT / "cbmc/stdx_tls_ciphers_bio_c/run_cbmc_stdx_tls_ciphers_bio_c.py"),
+    ("cbmc:stdlib_posix_net_proc_c", ROOT / "cbmc/stdlib_posix_net_proc_c/run_cbmc_stdlib_posix_net_proc_c.py"),
+    ("cbmc:stdx_crypto_compress_c", ROOT / "cbmc/stdx_crypto_compress_c/run_cbmc_stdx_crypto_compress_c.py"),
 ]
 
 SMT_SCRIPTS = [
@@ -100,6 +119,15 @@ SMT_SCRIPTS = [
     ("llvm_smt:compiler_cjo_macro_meta", ROOT / "llvm_smt/compiler_cjo_macro_meta/run_compiler_cjo_macro_meta.py"),
     ("llvm_smt:compiler_codegen_gc_eh", ROOT / "llvm_smt/compiler_codegen_gc_eh/run_compiler_codegen_gc_eh.py"),
     ("llvm_smt:compiler_frontend_lex_parse", ROOT / "llvm_smt/compiler_frontend_lex_parse/run_compiler_frontend_lex_parse.py"),
+    ("llvm_smt:llvm_cj_backend_passes", ROOT / "llvm_smt/llvm_cj_backend_passes/run_llvm_cj_backend_passes.py"),
+    ("llvm_smt:compiler_sema_modal_niche", ROOT / "llvm_smt/compiler_sema_modal_niche/run_compiler_sema_modal_niche.py"),
+    ("llvm_smt:compiler_codegen_aarch64_win64", ROOT / "llvm_smt/compiler_codegen_aarch64_win64/run_compiler_codegen_aarch64_win64.py"),
+    ("llvm_smt:compiler_chir_bce_inline", ROOT / "llvm_smt/compiler_chir_bce_inline/run_compiler_chir_bce_inline.py"),
+    ("llvm_smt:compiler_sema_generics_variance", ROOT / "llvm_smt/compiler_sema_generics_variance/run_compiler_sema_generics_variance.py"),
+    ("llvm_smt:compiler_wasm_eh_jspi", ROOT / "llvm_smt/compiler_wasm_eh_jspi/run_compiler_wasm_eh_jspi.py"),
+    ("llvm_smt:compiler_cjo_flatbuffers_abi", ROOT / "llvm_smt/compiler_cjo_flatbuffers_abi/run_compiler_cjo_flatbuffers_abi.py"),
+    ("llvm_smt:compiler_sema_overload_inference", ROOT / "llvm_smt/compiler_sema_overload_inference/run_compiler_sema_overload_inference.py"),
+    ("llvm_smt:compiler_chir_closure_eh_cfg", ROOT / "llvm_smt/compiler_chir_closure_eh_cfg/run_compiler_chir_closure_eh_cfg.py"),
 ]
 
 SIBLING_PROBES = {
@@ -298,7 +326,7 @@ def main() -> int:
             cmd = [sys.executable, str(script)]
             if args.verbose and ("-v" in flags or "--verbose" in flags):
                 cmd.append("-v" if "-v" in flags else "--verbose")
-            if name == "tla:existing" and args.require_tlc:
+            if args.require_tlc and "--require-tlc" in flags:
                 cmd.append("--require-tlc")
             cmd.extend(forward_repo_flags(script))
             st, dt = run_step(name, cmd)

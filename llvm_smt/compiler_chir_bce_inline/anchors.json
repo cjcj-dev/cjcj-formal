@@ -1,0 +1,218 @@
+{
+  "suite": "llvm_smt/compiler_chir_bce_inline",
+  "anchors": [
+    {
+      "case": "rank_order",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "func Rank(bits: UInt64): UInt64 { (bits & mask) ^ sign }"
+      ]
+    },
+    {
+      "case": "index_target",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "if (r.hi < sign || (r.lo >= sign && Bits(r.lo) >= length)) { return 1 }",
+        "if (r.lo >= sign && Bits(r.hi) < length) { return 0 }"
+      ]
+    },
+    {
+      "case": "possible_bits",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "return ((range.lo ^ sign) | varying) & range.possibleBits"
+      ]
+    },
+    {
+      "case": "bitand_transfer",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "return if ((allowed & sign) == 0) { ArenaInterval(sign, Rank(allowed), allowed) }",
+        "return num.FromPossibleBits(num.PossibleBits(x) & num.PossibleBits(y))"
+      ]
+    },
+    {
+      "case": "join_fact",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "if (rhs.lo >= old.lo && rhs.hi <= old.hi && possibleBits == oldBits) { return (old, false) }",
+        "let lo = if (widen && rhs.lo < old.lo) { 0u64 } else { min(old.lo, rhs.lo) }"
+      ]
+    },
+    {
+      "case": "add_sub_endpoints",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "let low = ArenaArithmeticPoint(num, op, x.lo, if (op == ExprKind.SUB) { y.hi } else { y.lo }, strategy)",
+        "if ((low.isOverflow || high.isOverflow) && (!point ||"
+      ]
+    },
+    {
+      "case": "product_corners",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "if (product.isOverflow) { return num.Top() }"
+      ]
+    },
+    {
+      "case": "division_guard",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangePropagation.cj",
+      "symbols": [
+        "if (y.lo <= num.sign && y.hi >= num.sign) { return false }",
+        "return num.sign == 0 || x.lo != 0 || y.lo > num.sign - 1 || y.hi < num.sign - 1"
+      ]
+    },
+    {
+      "case": "gap_compare",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "let diff = Int64(fwd) + roff - loff"
+      ]
+    },
+    {
+      "case": "step_less",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "symbols": [
+        "if (below != ARENA_ORDER_LT || x == r) { continue }"
+      ]
+    },
+    {
+      "case": "inline_fuel",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaInlineFuel.cj",
+      "symbols": [
+        "public func CanAfford(cost: Int64): Bool { cost <= Remaining() }"
+      ]
+    },
+    {
+      "case": "inline_fuel",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "if (!controller.CanAfford(inlineCost)) {",
+        "if (let Some(controller) <- fuel) { controller.Spend(inlineCost) }"
+      ]
+    },
+    {
+      "case": "inline_eligibility",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "if (target == body.FunctionId() || graph.IsDirectRecursive(target)) {",
+        "if (waveBodies.isNone() && HasThrowBoundary(target, source)) {",
+        "if (row.signature == ARENA_INVALID_ID || Blacklisted(types, row)) { return (false, false) }",
+        "if (group.paramLen + 1 != body.FirstSuccessor(expr)) { return (false, false) }"
+      ]
+    },
+    {
+      "case": "inline_threshold",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "symbols": [
+        "threshold = max(threshold, min(boosted, 96i64))",
+        "threshold = 40",
+        "if (numeric) { threshold = if (singleCaller) { 40 } else { 32 } }"
+      ]
+    },
+    {
+      "case": "escape_join",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "symbols": [
+        "if (IsGlobalEscape() || other.IsGlobalEscape()) { return GlobalEscape }"
+      ]
+    },
+    {
+      "case": "escape_propagation",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "symbols": [
+        "PropagateContents(location, contents)",
+        "if (let Some(reason) <- location.heap) { Heap(child, reason) }",
+        "HeapValue(source, ArenaEscapeReason.GlobalStorage)"
+      ]
+    },
+    {
+      "case": "escape_projection",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "symbols": [
+        "let precise = field < ESCAPE_FIELD_LIMIT && field < LayoutFields(baseTy) && rootTy == baseTy"
+      ]
+    },
+    {
+      "case": "zero_init_elision",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "symbols": [
+        "if (zero == ARENA_INVALID_ID || !OptIntrinsic(body, zero, IntrinsicKind.OBJECT_ZERO_VALUE) ||",
+        "if (!ArenaIsFreshArrayFill(body, expr, body.Operand(expr, 0), body.Operand(expr, 1))) { return false }"
+      ]
+    },
+    {
+      "case": "zero_init_elision",
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaLocalEdits.cj",
+      "symbols": [
+        "if (expr != constantLambda && body.OwnedGroups(expr).len != 0) { return false }",
+        "if (body.Operand(expr, i) == array) { return false }"
+      ]
+    },
+    {
+      "case": "mono_members",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaMonoFunctions.cj",
+      "symbols": [
+        "while (i < right.size && (used[i] || !SameMonoType(ty, right[i]))) { i++ }"
+      ]
+    },
+    {
+      "case": "mono_find_item",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaMonoFunctions.cj",
+      "symbols": [
+        "previous.mangledName != item.mangledName"
+      ]
+    },
+    {
+      "case": "mono_can_use",
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaMonoFunctions.cj",
+      "symbols": [
+        "let fn = arena.typeArena.ReadFunction(caller ?? return false)",
+        "return item.isConst && ArenaHasAttr((fn.attrBits, fn.attrHigh), Attribute.CONST) &&"
+      ]
+    },
+    {
+      "case": "devirt_resolve",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "if (!IsClosed(base, closedWorld, packageName)) {",
+        "if (!ArenaOptFinal(types, def.typeId) && !IsClosed(def, closedWorld, packageName)) {",
+        "(method != target || self != thisType))) { return (ARENA_INVALID_ID, ARENA_INVALID_ID) }",
+        "def.packageName == packageName &&"
+      ]
+    },
+    {
+      "case": "devirt_exhaustive",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "symbols": [
+        "if (targets.size == limit || def.packageName != packageName || def.extendedType != ARENA_INVALID_ID ||",
+        "let exhaustive = closedWorld && targets.size >= 2 && IsPlainClass(root) &&",
+        "ArenaOptAttr(root.attrBits, root.attrHigh, Attribute.ABSTRACT) &&"
+      ]
+    }
+  ]
+}

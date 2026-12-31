@@ -1,0 +1,23 @@
+{
+  "suite": "cbmc/stdx_tls_ciphers_bio_c",
+  "anchors": [
+    {"harness": "harness_tls_bio.c", "repo": "stdx",
+     "file": "src/stdx/net/tls/native/tls_bio.c",
+     "symbols": ["BioData", "g_mutex", "g_methodPtr", "BioCreate", "BioDestroy", "BioCtl", "BioRead", "BioWrite", "BioPuts",
+                 "CreateMethod", "GetMethodSlowpath", "CJ_TLS_BIO_GetMethod", "CJ_TLS_BIO_Map", "CJ_TLS_BIO_Unmap"]},
+    {"harness": "harness_tls_bio.c", "repo": "stdx",
+     "file": "src/stdx/net/tls/native/api.h",
+     "symbols": ["CJTLS_FAIL", "CJTLS_OK", "NOT_NULL_OR_FAIL", "CHECK_OR_FAIL"]},
+    {"harness": "harness_alpn.c", "repo": "stdx",
+     "file": "src/stdx/net/tls/native/alpn.c",
+     "symbols": ["AlpnArg", "CJTLS_PROTOS_LEN_MAX", "CJ_TLS_DYN_SetClientAlpnProtocols", "AlpnFreeCallback", "AlpnGetIndex",
+                 "ServerAlpnProtosDataInit", "AlpnSelectCallback", "AlpnClear", "CJ_TLS_DYN_SetServerAlpnProtos",
+                 "CJ_TLS_DYN_GetAlpnSelected"]},
+    {"harness": "harness_sessions.c", "repo": "stdx",
+     "file": "src/stdx/net/tls/native/sessions.c",
+     "symbols": ["MAX_SESSION_ID_LENGTH", "CJ_TLS_DYN_DeleteSession", "CopySession", "CJ_TLS_DYN_SetSession",
+                 "CJ_TLS_DYN_AddSession", "CJ_TLS_DYN_SetSessionCallback", "CJ_TLS_DYN_IncrementUse", "NewSessionCallback",
+                 "SessionReusedCallback", "RemoveSessionCallback", "GetSessionCallback", "CJ_TLS_DYN_SetSessionIdOnly",
+                 "CJ_TLS_DYN_SetSessionIdContext", "CJ_TLS_DYN_GetSessionId"]}
+  ]
+}

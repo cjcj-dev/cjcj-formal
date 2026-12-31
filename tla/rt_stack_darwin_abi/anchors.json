@@ -1,0 +1,51 @@
+{
+  "repo": "rt",
+  "anchors": [
+    {
+      "file": "packages/rt_api/src/rt_mn.cj",
+      "symbols": ["RT_DEFAULT_STACK_GROW", "imgStackGrow", "schedLiveScheduleAttrInitWithParams", "schedLiveStackReversedSet"],
+      "patterns": [
+        "kb == 0u64 \\|\\| kb > 1048576u64",
+        "if \\(imgStackGrow\\) \\{ 16u64 \\} else \\{ 8192u64 \\}",
+        "schedLiveStackReversedSet\\(64u64 \\* 1024u64\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_api/src/rt_base_os.cj",
+      "symbols": ["parseUnsignedDec", "rtApiParsePosNumFromEnv", "rtApiParseSizeFromEnv"],
+      "patterns": [
+        "\\(0xffff_ffff_ffff_ffffu64 - digit\\) / 10u64",
+        "1u64 << 54u64",
+        "1u64 << 44u64"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": ["allocSlabTask", "allocCJThreadStack", "resetCachedStack", "schedLiveStackGuardExpand", "schedLiveStackGuardRecoverFor", "schedLiveStackGuardGet", "SLAB_SLOTS", "SLOT_BYTES", "SLAB_BYTES"],
+      "patterns": [
+        "SLOT_LIMIT(: UInt64)? = 8u64 \\* 1024u64 \\* 1024u64",
+        "SLOT_MARGIN(: UInt64)? = 65536u64",
+        "SLAB_HEADER(: UInt64)? = 65536u64",
+        "STACK_SLOT_STRIDE.*SLOT_LIMIT \\+ SLOT_MARGIN",
+        "alignUpU64\\(coStk, g_pageSize\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/cjthread.cj",
+      "symbols": ["alignUpU64", "alignDownU64", "stableStackRetainTarget", "STABLE_STACK_RETAIN_LIMIT", "STACK_DEFAULT_RESERVED"],
+      "patterns": ["CJTHREAD_MAX_STACK_SIZE(: UInt64)? = 1073741824\\b"]
+    },
+    {
+      "file": "packages/rt_sched/standalone.cj",
+      "symbols": ["cjtEffectiveGuard", "dispatchSlot"]
+    },
+    {
+      "file": "packages/rt_api/src/rt_transition.cj",
+      "symbols": ["rtExtendStack", "rtC2nTryGrowStack", "rtStackGrow"]
+    },
+    {
+      "file": "packages/rt_eh/src/eh_api.cj",
+      "symbols": ["EH_TLD_PROTECT_ADDR", "EH_TLD_SAVED_GUARD", "EH_SLOT_OFF_INIT_RETURN", "ehReArmStackGuard", "ehThrowStackOverflowStandalone", "ehPrepareTransfer"]
+    }
+  ]
+}
