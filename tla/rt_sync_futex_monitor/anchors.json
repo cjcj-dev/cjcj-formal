@@ -1,0 +1,202 @@
+{
+  "suite": "tla/rt_sync_futex_monitor",
+  "repo": "rt",
+  "anchors": [
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sync/src/sync_primitives.cj",
+      "symbols": [
+        "MUTEX_STATE_SPINNING",
+        "MUTEX_STATE_STARVING",
+        "MUTEX_STATE_LOCKED",
+        "MUTEX_STATE_WAITER_UNIT",
+        "semTryDec",
+        "semAcquireImpl",
+        "semRelease",
+        "futexWaitMaybeTimed",
+        "syncSleepNanos",
+        "syncMutexInit",
+        "syncMutexTryLock",
+        "syncMutexLockCount",
+        "mutexLockContended",
+        "syncMutexUnlockCount",
+        "syncFutureWait",
+        "syncFutureNotifyAll",
+        "syncFutureWaitSafe",
+        "condWaitOnNode",
+        "condNotifyNode",
+        "condWaitResolved",
+        "syncMonitorWait",
+        "syncMonitorNotify",
+        "syncMonitorNotifyAll",
+        "syncMultiConditionMonitorWait",
+        "parkOnSequence",
+        "wakeSequence"
+      ],
+      "patterns": [
+        "MUTEX_STATE_LOCKED: UInt64 = 0x4u64",
+        "MUTEX_STATE_WAITER_UNIT: UInt64 = 0x8u64",
+        "var decrement = MUTEX_STATE_WAITER_UNIT - MUTEX_STATE_LOCKED"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sync/src/sync_saferegion.cj",
+      "symbols": [
+        "SYNC_SAFEREGION_FALSE",
+        "SYNC_SAFEREGION_TRUE",
+        "SR_MAX_THREADS",
+        "srHashTid",
+        "srFindThreadSlot",
+        "srGetOrClaimThreadSlot",
+        "srEnter",
+        "syncEnterSaferegion",
+        "syncLeaveSaferegion",
+        "syncIsThreadInSaferegion",
+        "syncSaferegionActiveCount",
+        "syncGcPauseBegin",
+        "syncGcPauseEnd",
+        "syncSetSaferegionHooks",
+        "syncResolveObjHandle",
+        "syncReleaseCarrier",
+        "syncSuspendSafe"
+      ],
+      "patterns": [
+        "SYNC_SAFEREGION_FALSE: UInt32 = 0x03020100u32",
+        "SYNC_SAFEREGION_TRUE: UInt32 = 0x17161514u32"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sync/src/sync_live.cj",
+      "symbols": [
+        "LIVE_SPINNING",
+        "LIVE_STARVING",
+        "LIVE_LOCKED",
+        "LIVE_WAITER_UNIT",
+        "syncLiveMutexInit",
+        "liveMutexLockSlow",
+        "liveMutexUnlock",
+        "syncLiveFutureWait",
+        "syncLiveFutureNotifyAll",
+        "syncLiveMonitorPark",
+        "syncLiveMonitorWait",
+        "syncLiveMonitorNotify",
+        "syncLiveMonitorNotifyAll",
+        "syncLiveMultiMonitorWait",
+        "syncLiveSleep"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sync/src/sync_pool.cj",
+      "symbols": [
+        "SYNC_NODE_BYTES",
+        "SYNC_NODE_OFF_FUTEX",
+        "SYNC_NODE_OFF_WAITERS",
+        "SYNC_NODE_OFF_TS",
+        "SYNC_NODE_OFF_BUSY",
+        "SYNC_NODE_OFF_FLAGS",
+        "syncPoolGet",
+        "syncNodeAlloc",
+        "syncNodeFree",
+        "syncGetOrAllocNode"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sync/src/sync_store.cj",
+      "symbols": [
+        "STORE_SHARDS",
+        "SHARD_SHIFT",
+        "SHARD_MASK",
+        "liveMutexWaitNode",
+        "liveNodeBorrow",
+        "liveNodeReturn",
+        "livePinMutex",
+        "liveUnpinMutex",
+        "syncLiveRetireDead"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sync/src/sync_thread.cj",
+      "symbols": [
+        "syncLiveCurrentThread",
+        "syncLiveSuspendWithTimeout",
+        "syncLiveResumeOne",
+        "syncLiveResumeAll",
+        "syncLiveSemAcquire",
+        "syncLiveSemRelease"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_mem/src/locks.cj",
+      "symbols": [
+        "FUTEX_MUTEX_UNLOCKED",
+        "FUTEX_MUTEX_LOCKED",
+        "FUTEX_MUTEX_CONTENDED",
+        "FutexMutex",
+        "futexMutexInit",
+        "futexMutexLock",
+        "futexMutexUnlock",
+        "TicketLock",
+        "ticketLockTryLock"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sys/src/futex.cj",
+      "symbols": [
+        "KernelTimespec",
+        "FUTEX_WAIT_PRIVATE",
+        "FUTEX_WAKE_PRIVATE",
+        "osAddrWait32",
+        "osAddrWaitTimed32",
+        "osAddrWakeOne32",
+        "osAddrWakeAll32"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sys/src/platform_darwin.cj",
+      "symbols": [
+        "__ulock_wait2",
+        "__ulock_wake",
+        "DARWIN_ETIMEDOUT",
+        "osAddrWait32",
+        "osAddrWaitTimed32",
+        "osAddrWakeOne32",
+        "osAddrWakeAll32",
+        "sysMachAbsoluteNanos"
+      ]
+    },
+    {
+      "model": "RtSyncPrimitives.tla",
+      "repo": "rt",
+      "file": "packages/rt_sys/src/platform_windows.cj",
+      "symbols": [
+        "WaitOnAddress",
+        "WakeByAddressSingle",
+        "WakeByAddressAll",
+        "WIN_INFINITE",
+        "WIN_ERROR_TIMEOUT",
+        "sysNanosleep",
+        "osAddrWait32",
+        "osAddrWaitTimed32",
+        "osAddrWakeOne32",
+        "osAddrWakeAll32"
+      ]
+    }
+  ]
+}

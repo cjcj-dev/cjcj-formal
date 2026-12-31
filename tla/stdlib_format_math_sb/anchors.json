@@ -1,0 +1,57 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "format scanner and integer layout",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "symbols": ["Formattable", "Flags", "Verify", "verifyNumFormatArg", "verifyIntFormatArg", "verifyFloatFormatArg", "parseFormat", "MAX_FORMAT_WIDTH", "MAX_FLOAT_PRECISION", "formatIntFast", "fmtClz64", "decDigitCount", "writeDecDigitsBackwards"],
+      "patterns": ["MAX_FORMAT_WIDTH: Int64 = 100000\\b", "MAX_FLOAT_PRECISION: Int64 = 350\\b", "w > \\(Int64.Max - d\\) / 10", "p > \\(Int64.Max - d\\) / 10", "flagByte == b'0' && precision == -1", "0u64 - arg", "width - extra", "size - body"]
+    },
+    {
+      "model": "Float64 rounding and special values",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "symbols": ["formatFloat64Fast", "formatFloat64CFallback", "formatFloat64Slow", "finishFloatFormatFromBytes", "formatFixedSmall", "tryFormatFixedFast", "tryFormatSciOrGenFast", "formatScientificFromDigits", "formatGeneralFixedFromDigits"],
+      "patterns": ["\\(bits >> 63\\) != 0u64\\) && !isNaN", "negative \\|\\| hasLeadingMinus", "rest == half && \\(rounded & 1u64\\) != 0u64"]
+    },
+    {
+      "model": "bounded magnitude and digit alphabet",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "symbols": ["MAXVAL_I64", "MAXABSVAL_I64", "MAXVAL_UI64", "getMaxAbsVal", "getBaseInfosFromPrefix", "getBaseInfosWithRadix", "decodeDigit", "radixDigitByte"],
+      "patterns": ["MAXABSVAL_I64: UInt64 = MAXVAL_I64 \\+ 1", "maxAbsVa / radixUint64"]
+    },
+    {
+      "model": "radix inversion and float parse dispatch",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "symbols": ["RadixConvertible", "parseCompInt", "tryParseCompInt", "fastParseSignedCore", "fastParseUnsignedCore", "parseSignedSlow", "isValidParseRadix", "getDataAndFlagCore", "getDataAndFlagWithRadix", "toRadixString", "toRadixStringCom", "clz64", "parseFloat64Core", "parseFloat64", "tryParseFloat64", "parseFloatFromCffiBytes"],
+      "patterns": ["radix >= 2 && radix <= 36", "num > multmin", "maxAbsVal - num < digit", "digitCount == 0 \\|\\| lastWasUnderscore", "UInt64\\(-this\\)", "radixDigitByte\\(v & mask\\)", "radixDigitByte\\(v - q \\* r\\)", "Array<Byte>\\(44, repeat: 0\\)", "if \\(digits > 19\\)", "if \\(mantissa == 0u64\\)"]
+    },
+    {
+      "model": "StringBuilderFormat",
+      "file": "stdlib/libs/std/core/string_builder.cj",
+      "symbols": ["StringBuilder", "defaultCapacity", "data", "endIndex", "size", "capacity", "append", "appendMultibyte", "appendGrowing", "appendFromUtf8", "appendFromUtf8Unchecked", "grow", "expand", "growLocal", "appendRune", "reserve", "reset", "toString", "toStringLocal", "writeFloat64Fixed6"],
+      "patterns": ["defaultCapacity: Int64 = 32", "endIndex > Int64\\(UInt32.Max\\)", "String\\(data.rawptr, 0u32, UInt32\\(endIndex\\)\\)", "if \\(v <= 0\\)", "this.endIndex = 0", "checkInvalid\\(arr.rawptr, arr.start, arr.start \\+ arr.size\\)", "oldCapacity \\+ \\(oldCapacity >> 1\\)", "this.endIndex \\+ minCapacity \\+ \\(oldCapacity >> 1\\)", "this.endIndex \\+ additional", "data.size \\* 2", "oldCapacity \\* 2"]
+    },
+    {
+      "model": "Rune encoding",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "symbols": ["utf8Size", "writeUtf8Unchecked", "intoUtf8Array", "UTF8_1_MAX", "UTF8_2_MAX", "UTF8_3_MAX", "UTF8_4_MAX"]
+    },
+    {
+      "model": "validated UTF-8 append",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "symbols": ["checkInvalid", "checkUtf8Of2Bytes", "checkUtf8Of3Bytes", "checkUtf8Of4Bytes"]
+    },
+    {
+      "model": "Stein, lcm guards, IEEE clamp and bit operations",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "symbols": ["gcd", "lcm", "abs", "clamp", "isEqual", "leadingZeros", "trailingZeros", "countOnes", "uint8len", "poptab", "rotate"],
+      "patterns": ["right = \\(left - right\\) >> 1", "left -= right", "left << commonPower", "xDivGcd == Int64.Min \\|\\| y == Int64.Min", "yAbs > Int64.Max / xDivGcdAbs", "UInt64.Max / a", "!isEqual\\(min, min\\) \\|\\| !isEqual\\(max, max\\) \\|\\| min > max", "x & \\(!x \\+ 1\\)", "num << rotateMid \\| num >> \\(numberWidth - rotateMid\\)"]
+    },
+    {
+      "model": "Float64 integer exponentiation",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "symbols": ["pow", "intrinsicPow", "intrinsicPowi", "absExp", "mask", "isOdd"],
+      "patterns": ["pow\\(base: Float64, exponent: Int64\\)", "0u64 - UInt64\\(exponent\\)", "acc \\*= acc", "acc /= base"]
+    }
+  ]
+}

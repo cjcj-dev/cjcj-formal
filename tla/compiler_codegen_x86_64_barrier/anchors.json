@@ -1,0 +1,240 @@
+{
+  "suite": "llvm_smt/compiler_codegen_x86_64_barrier",
+  "anchors": [
+    {
+      "case": "inline_zgc_read_barrier_and_provenance",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderGC.cj",
+      "symbols": [
+        "IsPlainLocalReferenceAddress",
+        "StripSameAddrSpacePointerOffsets",
+        "IsProvenGlobalStaticSlot",
+        "IsManagedAS1RefLoadInst",
+        "KeepsIntrinsicPointerRec",
+        "KeepsIntrinsicBaseObj",
+        "IsProvenGlobalEscapedHeapBaseRec",
+        "IsProvenManagedHeapBase",
+        "IsProvenManagedHeapBaseRec",
+        "SetHeapSlotMetadata",
+        "CallGCReadRef",
+        "CallGCReadStaticRef",
+        "CallGCReadWeakRef",
+        "CreateRefStore"
+      ]
+    },
+    {
+      "case": "reference_load_and_managed_view",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilder.cj",
+      "symbols": [
+        "CreateLoad",
+        "CreateStaticReferenceLoad",
+        "CreateAggregateLoad",
+        "TryLoadManagedView",
+        "CreateReferenceLoad",
+        "TryAttachClassFieldDerefMetadata",
+        "TryAttachClassFinalFieldMetadata"
+      ]
+    },
+    {
+      "case": "x86_64_sysv_win64_abi_and_float16_packed",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGCFunctionType.cj",
+      "symbols": [
+        "CTargetABI",
+        "ArenaCGCFunctionType",
+        "ReturnType",
+        "AddParam",
+        "ProcessParam",
+        "ProcessInvocation",
+        "ProcessRetValue",
+        "ProcessCallRet",
+        "StoreCoercion",
+        "LoadCoercion",
+        "Classify",
+        "CollectLeaves",
+        "RegisterType",
+        "SetAttributes"
+      ]
+    },
+    {
+      "case": "packed_struct_layout_and_padding",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "symbols": [
+        "FinishRecord",
+        "AppendStructAlignmentPadding",
+        "AlignedStructFieldType",
+        "PrimitiveLLVMLayout",
+        "GetLandingPadType"
+      ]
+    },
+    {
+      "case": "packed_gep_alignment_and_proven_heap_slot",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderMemory.cj",
+      "symbols": [
+        "AlignmentAtOffset",
+        "GetAddressAlignment",
+        "CreateStructGEP",
+        "CreateGEP",
+        "GetPayloadFromObject"
+      ]
+    },
+    {
+      "case": "variadic_promotion_and_cfunc_wrappers",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ApplyImpl.cj",
+      "symbols": [
+        "AddSubWordIntParamAttrsForWrapper",
+        "AddAttributeForWrapper",
+        "GenerateWrapperFuncBody",
+        "GetIndirectCFuncCallWrapper",
+        "CreateCFuncCallOrInvoke",
+        "HandleVarargTypePromotion",
+        "HandleApplyCFunc"
+      ]
+    },
+    {
+      "case": "datalayout_and_personality",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CGModule.cj",
+      "symbols": [
+        "GetDataLayoutString",
+        "GetTargetTripleString",
+        "SetExceptionIntrinsicPersonality",
+        "MaybeAttachExceptionPersonality"
+      ]
+    },
+    {
+      "case": "carrier_tls_r15_preservation_and_parks_caller_frame",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/CangjieRuntimeABI.cj",
+      "symbols": [
+        "HasLiveRuntimeABI",
+        "LiveSyncEntry",
+        "ParksCallerFrame",
+        "TryCallCangjieRuntime",
+        "CallLiveSync",
+        "RuntimeAddress",
+        "CallCangjieSleep"
+      ]
+    },
+    {
+      "case": "record_mut_bp_and_foreign_attrs",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGModuleDeclarations.cj",
+      "symbols": [
+        "AddParam",
+        "SetAttributes",
+        "STRUCT_MUT_FUNC_ATTR",
+        "THIS_PARAM_HAS_BP",
+        "FAST_NATIVE_ATTR",
+        "CJ2C_ATTR"
+      ]
+    },
+    {
+      "case": "foreign_fnptr_store_cj2c_attr",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArrayImpl.cj",
+      "symbols": [
+        "CreateTypedStoreForAddress",
+        "CJ2C_ATTR"
+      ]
+    },
+    {
+      "case": "eh_landingpad_clauses_and_invoke",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaEmitFunctionIR.cj",
+      "symbols": [
+        "EmitArenaBasicBlocks",
+        "EmitLandingPad"
+      ]
+    },
+    {
+      "case": "eh_terminators_and_unwind_scopes",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TerminatorExprDispatcher.cj",
+      "symbols": [
+        "HandleTerminatorExpression",
+        "HandleRaiseException",
+        "HandleWithExceptionTerminator"
+      ]
+    },
+    {
+      "case": "eh_landingpad_builders_and_cold_helper",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderControlFlow.cj",
+      "symbols": [
+        "GetLandingPadType",
+        "CreateLandingPad",
+        "AddLandingPadClause",
+        "AddLandingPadCatchAllClause",
+        "SetLandingPadCleanup",
+        "CreateResume",
+        "CreateOverflowOrArithmeticException",
+        "CallExceptionIntrinsicThrow",
+        "CallExceptionIntrinsicGetExceptionValue",
+        "CallPostThrowExceptionIntrinsic"
+      ]
+    },
+    {
+      "case": "eh_call_or_invoke_split",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderCall.cj",
+      "symbols": [
+        "CreateCall",
+        "CreateInvoke",
+        "CreateCallOrInvoke"
+      ]
+    },
+    {
+      "case": "eh_cleanup_resume_string_cache",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitCjStringLiteralIR.cj",
+      "symbols": [
+        "InitializeCjStringLiteral",
+        "SetLandingPadCleanup",
+        "CreateResume"
+      ]
+    },
+    {
+      "case": "eh_try_catch_wrapper_and_reset_pads",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/EmitPackageIR.cj",
+      "symbols": [
+        "CreateUnwindBlockForTryCatchWrapper",
+        "AddLandingPadCatchAllClause",
+        "CallPostThrowExceptionIntrinsic",
+        "CreateExecAtExitCallbacksCall"
+      ]
+    },
+    {
+      "case": "eh_cold_raise_outliner_livein",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ColdRaiseOutliner.cj",
+      "symbols": [
+        "IsRecordMutThisParam",
+        "IsTransferableLiveIn"
+      ]
+    },
+    {
+      "case": "inline_asm_gc_leaf",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/InlineAsmImpl.cj",
+      "symbols": [
+        "GenerateInlineAsm",
+        "FAST_NATIVE_ATTR"
+      ]
+    },
+    {
+      "case": "colored_reference_driver_contract",
+      "repo": "cjcj",
+      "file": "packages/driver/src/ToolOptions.cj",
+      "symbols": [
+        "g_cjLoadBadMask",
+        "--cj-stack-grow=false"
+      ]
+    }
+  ]
+}

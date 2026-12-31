@@ -28,15 +28,19 @@ env:
   TLA2TOOLS_JAR: /usr/local/lib/tla2tools.jar
 
 jobs:
-  verify:
-    name: All 4 Formal Suites (TLA+ / CBMC / LLVM-SMT / 6-Repo ABI)
+  pins:
+    name: Read Pinned SHAs
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-
+    outputs:
+      cjcj_sha: ${{ steps.pins.outputs.cjcj_sha }}
+      rt_sha: ${{ steps.pins.outputs.rt_sha }}
+      stdlib_sha: ${{ steps.pins.outputs.stdlib_sha }}
+      stdx_sha: ${{ steps.pins.outputs.stdx_sha }}
+      tools_sha: ${{ steps.pins.outputs.tools_sha }}
+      llvm_sha: ${{ steps.pins.outputs.llvm_sha }}
     steps:
       - name: Checkout cjcj-formal
         uses: actions/checkout@v4
-
       - name: Read pinned SHAs from pins.json
         id: pins
         run: |
@@ -61,51 +65,193 @@ jobs:
                   print(f"{k}={v}")
           PY
 
-      - name: Checkout pinned cjcj-dev/cjcj
-        uses: actions/checkout@v4
+  verify-tla:
+    name: Suite 1 — TLA+ BFS, Z3 & TLC
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: cjcj-dev/cjcj
-          ref: ${{ steps.pins.outputs.cjcj_sha }}
+          ref: ${{ needs.pins.outputs.cjcj_sha }}
           path: repos/cjcj
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-
-      - name: Checkout pinned cjcj-dev/cjcj-runtime
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: cjcj-dev/cjcj-runtime
-          ref: ${{ steps.pins.outputs.rt_sha }}
+          ref: ${{ needs.pins.outputs.rt_sha }}
           path: repos/cjcj-runtime
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-
-      - name: Checkout pinned cjcj-dev/cangjie-runtime
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: cjcj-dev/cangjie-runtime
-          ref: ${{ steps.pins.outputs.stdlib_sha }}
+          ref: ${{ needs.pins.outputs.stdlib_sha }}
           path: repos/cangjie-runtime
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-
-      - name: Checkout pinned cjcj-dev/cangjie-stdx
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: cjcj-dev/cangjie-stdx
-          ref: ${{ steps.pins.outputs.stdx_sha }}
+          ref: ${{ needs.pins.outputs.stdx_sha }}
           path: repos/cangjie-stdx
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-
-      - name: Checkout pinned cjcj-dev/cjcj-tools
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: cjcj-dev/cjcj-tools
-          ref: ${{ steps.pins.outputs.tools_sha }}
+          ref: ${{ needs.pins.outputs.tools_sha }}
           path: repos/cjcj-tools
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - name: Install OpenJDK 17, Clang, Z3 & TLA+ TLC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            openjdk-17-jre-headless \
+            clang \
+            curl \
+            python3-z3
+          sudo curl -fsSL \
+            "https://github.com/tlaplus/tlaplus/releases/download/${TLA2TOOLS_VERSION}/tla2tools.jar" \
+            -o "${TLA2TOOLS_JAR}"
+          java -version
+          python3 -c "import z3; print('z3', z3.get_version_string())"
+      - name: Run TLA+ suites (BFS + Z3 + TLC)
+        run: |
+          set -o pipefail
+          python3 scripts/verify_all.py \
+            --suite tla \
+            --no-siblings \
+            --require-tlc \
+            --rt repos/cjcj-runtime \
+            --cjcj repos/cjcj \
+            --stdlib repos/cangjie-runtime \
+            --stdx repos/cangjie-stdx \
+            --tools repos/cjcj-tools \
+            | tee formal_tla.log
+      - name: Publish TLA+ Summary
+        if: always()
+        run: |
+          {
+            echo "## TLA+ Verification Summary"
+            echo '```text'
+            tail -n 80 formal_tla.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload TLA+ log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-tla-log
+          path: formal_tla.log
+          retention-days: 14
 
-      - name: Checkout pinned cjcj-dev/cjcj-llvm (sparse for ABI & anchors)
-        uses: actions/checkout@v4
+  verify-cbmc:
+    name: Suite 2 — CBMC 6.6.0 & ASan/UBSan
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-runtime
+          ref: ${{ needs.pins.outputs.rt_sha }}
+          path: repos/cjcj-runtime
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cangjie-runtime
+          ref: ${{ needs.pins.outputs.stdlib_sha }}
+          path: repos/cangjie-runtime
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cangjie-stdx
+          ref: ${{ needs.pins.outputs.stdx_sha }}
+          path: repos/cangjie-stdx
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - name: Install GCC, Clang & CBMC 6.6.0
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc clang curl
+          if curl -fsSL \
+            "https://github.com/diffblue/cbmc/releases/download/cbmc-6.6.0/ubuntu-24.04-cbmc-6.6.0-Linux.deb" \
+            -o /tmp/cbmc-6.6.0.deb; then
+            sudo dpkg -i /tmp/cbmc-6.6.0.deb || sudo apt-get install -f -y --no-install-recommends
+            rm -f /tmp/cbmc-6.6.0.deb
+          else
+            sudo apt-get install -y --no-install-recommends cbmc
+          fi
+          cbmc --version
+      - name: Run all CBMC suites
+        run: |
+          set -o pipefail
+          python3 scripts/verify_all.py \
+            --suite cbmc \
+            --no-siblings \
+            --require-cbmc \
+            --rt repos/cjcj-runtime \
+            --stdlib repos/cangjie-runtime \
+            --stdx repos/cangjie-stdx \
+            | tee formal_cbmc.log
+      - name: Publish CBMC Summary
+        if: always()
+        run: |
+          {
+            echo "## CBMC Verification Summary"
+            echo '```text'
+            tail -n 30 formal_cbmc.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload CBMC log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-cbmc-log
+          path: formal_cbmc.log
+          retention-days: 14
+
+  verify-llvm-abi:
+    name: Suites 3 & 4 — LLVM/SMT, 6-Repo ABI, Anchors & 100% Coverage
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj
+          ref: ${{ needs.pins.outputs.cjcj_sha }}
+          path: repos/cjcj
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-runtime
+          ref: ${{ needs.pins.outputs.rt_sha }}
+          path: repos/cjcj-runtime
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cangjie-runtime
+          ref: ${{ needs.pins.outputs.stdlib_sha }}
+          path: repos/cangjie-runtime
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cangjie-stdx
+          ref: ${{ needs.pins.outputs.stdx_sha }}
+          path: repos/cangjie-stdx
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-tools
+          ref: ${{ needs.pins.outputs.tools_sha }}
+          path: repos/cjcj-tools
+          token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
+      - uses: actions/checkout@v4
         with:
           repository: cjcj-dev/cjcj-llvm
-          ref: ${{ steps.pins.outputs.llvm_sha }}
+          ref: ${{ needs.pins.outputs.llvm_sha }}
           path: repos/cjcj-llvm
           sparse-checkout: |
             llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h
@@ -120,38 +266,13 @@ jobs:
             llvm/lib/Target/WebAssembly/WebAssemblyCJLowerLandingPads.cpp
             llvm/lib/Target/X86/CangjieX86MCInstLower.cpp
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
-
-      - name: Install OpenJDK, CBMC 6.6.0, GCC, Clang, LLVM tools & Z3
+      - name: Install GCC, Clang, LLVM tools & Z3
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            openjdk-17-jre-headless \
-            gcc \
-            clang \
-            llvm \
-            curl \
-            python3-z3
-          if curl -fsSL \
-            "https://github.com/diffblue/cbmc/releases/download/cbmc-6.6.0/ubuntu-24.04-cbmc-6.6.0-Linux.deb" \
-            -o /tmp/cbmc-6.6.0.deb; then
-            sudo dpkg -i /tmp/cbmc-6.6.0.deb || sudo apt-get install -f -y --no-install-recommends
-            rm -f /tmp/cbmc-6.6.0.deb
-          else
-            sudo apt-get install -y --no-install-recommends cbmc
-          fi
-
-      - name: Install TLA+ TLC (tla2tools.jar)
-        run: |
-          sudo curl -fsSL \
-            "https://github.com/tlaplus/tlaplus/releases/download/${TLA2TOOLS_VERSION}/tla2tools.jar" \
-            -o "${TLA2TOOLS_JAR}"
-          java -version
-          cbmc --version
+          sudo apt-get install -y --no-install-recommends gcc clang llvm python3-z3
           llvm-as --version || true
           python3 -c "import z3; print('z3', z3.get_version_string())"
-
-      - name: Run all 4 formal verification suites
-        id: run_formal
+      - name: Run LLVM/SMT, ABI, Anchors & Coverage Gate
         run: |
           set -o pipefail
           EXTRA_FLAGS=""
@@ -159,8 +280,20 @@ jobs:
             EXTRA_FLAGS="--require-alive2"
           fi
           python3 scripts/verify_all.py \
-            --require-tlc \
-            --require-cbmc \
+            --suite llvm \
+            --no-siblings \
+            --require-all-repos \
+            --rt repos/cjcj-runtime \
+            --cjcj repos/cjcj \
+            --stdlib repos/cangjie-runtime \
+            --stdx repos/cangjie-stdx \
+            --tools repos/cjcj-tools \
+            --llvm repos/cjcj-llvm \
+            ${EXTRA_FLAGS} \
+            | tee formal_llvm_abi.log
+          python3 scripts/verify_all.py \
+            --suite abi \
+            --no-siblings \
             --require-all-repos \
             --min-rt-pkg-pct 100 \
             --min-compiler-pkg-pct 100 \
@@ -171,37 +304,34 @@ jobs:
             --stdx repos/cangjie-stdx \
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
-            ${EXTRA_FLAGS} \
-            | tee formal_run.log
-
-      - name: Publish Step Summary
+            | tee -a formal_llvm_abi.log
+      - name: Publish LLVM/ABI/Coverage Summary
         if: always()
         run: |
           {
-            echo "## cjcj-formal Verification Summary"
+            echo "## LLVM/SMT, 6-Repo ABI & Coverage Summary"
             echo ""
             echo "| Repo | Pinned Ref |"
             echo "|---|---|"
-            echo "| cjcj | \`${{ steps.pins.outputs.cjcj_sha }}\` |"
-            echo "| cjcj-runtime | \`${{ steps.pins.outputs.rt_sha }}\` |"
-            echo "| cangjie-runtime | \`${{ steps.pins.outputs.stdlib_sha }}\` |"
-            echo "| cangjie-stdx | \`${{ steps.pins.outputs.stdx_sha }}\` |"
-            echo "| cjcj-tools | \`${{ steps.pins.outputs.tools_sha }}\` |"
-            echo "| cjcj-llvm | \`${{ steps.pins.outputs.llvm_sha }}\` |"
+            echo "| cjcj | \`${{ needs.pins.outputs.cjcj_sha }}\` |"
+            echo "| cjcj-runtime | \`${{ needs.pins.outputs.rt_sha }}\` |"
+            echo "| cangjie-runtime | \`${{ needs.pins.outputs.stdlib_sha }}\` |"
+            echo "| cangjie-stdx | \`${{ needs.pins.outputs.stdx_sha }}\` |"
+            echo "| cjcj-tools | \`${{ needs.pins.outputs.tools_sha }}\` |"
+            echo "| cjcj-llvm | \`${{ needs.pins.outputs.llvm_sha }}\` |"
             echo ""
             echo '```text'
-            tail -n 45 formal_run.log || true
+            tail -n 45 formal_llvm_abi.log || true
             echo '```'
             if [ -f formal_coverage.md ]; then
               echo ""
               cat formal_coverage.md
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload verification log
+      - name: Upload LLVM/ABI log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: formal-verification-log
-          path: formal_run.log
+          name: formal-llvm-abi-log
+          path: formal_llvm_abi.log
           retention-days: 14

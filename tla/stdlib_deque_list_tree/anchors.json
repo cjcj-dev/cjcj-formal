@@ -1,0 +1,47 @@
+{
+  "repo": "stdlib",
+  "anchors": [
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "symbols": ["ArrayDeque", "_data", "_head", "_tail", "size", "capacity", "first", "last", "addFirst", "addLast", "removeFirst", "removeLast", "grow", "clear", "reserve", "toArray", "incModCount", "ArrayDequeIterator", "next", "lockVersion"],
+      "patterns": ["DEFAULT_CAPACITY: Int64 = 8", "oldCapacity \\+ \\(oldCapacity >> 1\\)", "_data.copyTo\\(newArr, _head, 0, _tail - _head\\)", "_data.copyTo\\(newArr, 0, count, _tail\\)", "myData\\._version != lockVersion"]
+    },
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/array_queue.cj",
+      "symbols": ["ArrayQueue", "ArrayDeque", "peek", "add", "remove", "capacity", "reserve", "iterator", "toArray"],
+      "patterns": ["_data\\.addLast\\(element\\)", "_data\\.removeFirst\\(\\)", "_data\\.first"]
+    },
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/array_stack.cj",
+      "symbols": ["ArrayStack", "_size", "peek", "add", "remove", "grow", "reserve", "toArray", "clear", "incModCount", "ArrayStackIterator", "_position", "next"],
+      "patterns": ["DEFAULT_CAPACITY: Int64 = 8", "oldCapacity \\+ \\(oldCapacity >> 1\\)", "arr\\.reverse\\(\\)", "_stack\\._version != _lockVersion"]
+    },
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "symbols": ["LinkedListNode", "LinkedList", "_head", "_tail", "_prev", "_next", "_list", "_version", "insertBefore", "insertAfter", "addFirst", "addLast", "remove", "removeIf", "removeFirst", "removeLast", "reverse", "splitOff", "checkNode", "checkNodeState", "nodeAt", "forward", "backward", "LinkedListIterator", "_lockVersion", "next"],
+      "patterns": ["_lockVersion != _data.version", "n\\._list = subList", "this\\._tail = node\\.prev", "node\\._prev = None"]
+    },
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "symbols": ["TreeMap", "DEGREE", "MIN_ENTRY_SIZE", "MAX_ENTRY_SIZE", "MAX_CHILD_SIZE", "Node", "SearchResult", "add", "remove", "insertEntry", "splitNode", "findDeletionEntry", "deleteEntry", "rebalanceAfterDelete", "rebalanceAfterDeleteStep", "borrowFromLeftSibling", "borrowFromRightSibling", "mergeUnderflowNode", "mergeWithLeftSibling", "mergeWithRightSibling", "parentOf", "searchEntry", "searchNearestEntryView", "successor", "predecessor", "forward", "backward", "TreeMapIterator", "entryView", "TreeMapEntryView", "ForwardIterator", "BackwardIterator", "checkVersion", "modCount"],
+      "patterns": ["DEGREE: Int64 = 6", "MIN_ENTRY_SIZE: Int64 = DEGREE - 1", "MAX_ENTRY_SIZE: Int64 = 2 \\* DEGREE - 1", "lockVersion != source\\.version\\(\\)"]
+    },
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/tree_set.cj",
+      "symbols": ["TreeSet", "TreeMap", "myMap", "add", "remove", "removeFirst", "removeLast", "IteratorForSet", "backward", "forward", "contains", "subsetOf", "operator func &", "operator func |", "operator func -"],
+      "patterns": ["this\\.myMap\\.add\\(element, \\(\\)\\)\\.isNone\\(\\)", "myMap\\.remove\\(element\\)\\.isSome\\(\\)"]
+    },
+    {
+      "model": "DequeListTreeOps.tla",
+      "file": "stdlib/libs/std/collection/hash_set.cj",
+      "symbols": ["HashSet", "HashMap", "myMap", "add", "remove", "contains", "subsetOf", "clone", "operator func &", "operator func |", "operator func -"],
+      "patterns": ["where other\\.contains\\(key\\)", "where !other\\.contains\\(key\\)", "result\\.add\\(all: other\\)"]
+    }
+  ]
+}

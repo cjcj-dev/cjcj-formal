@@ -1,0 +1,91 @@
+{
+  "repo": "stdx",
+  "models": {
+    "DigestStreamState": [
+      {
+        "file": "src/stdx/crypto/digest/native/digest_wasm.c",
+        "symbols": ["Buffer64", "Buffer128", "Append64", "Pad64", "FinishBig64", "Md5Append", "Md5Finish", "Sha1Append", "Sha224Finish", "Sha256Append", "Sha384Finish", "Sha512Append", "Sha512FinishWith", "Sm3Append", "Sm3Finish", "SetHmacKey", "DYN_HMAC_Init_ex", "DYN_HMAC_Update", "DYN_HMAC_Final"],
+        "patterns": ["hmac->inner = hmac->keyedInner", "hmac->inner = hmac->keyedOuter", "hmac->active = false", "algorithm->append\\(&hmac->inner, digest, algorithm->digestSize\\)"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/native.cj",
+        "symbols": ["MD5_BLOCK_SIZE", "SHA1_BLOCK_SIZE", "SHA224_BLOCK_SIZE", "SHA256_BLOCK_SIZE", "SHA384_BLOCK_SIZE", "SHA512_BLOCK_SIZE", "SM3_BLOCK_SIZE", "MD5_DIGEST_LENGTH", "SHA1_DIGEST_LENGTH", "SHA224_DIGEST_LENGTH", "SHA256_DIGEST_LENGTH", "SHA384_DIGEST_LENGTH", "SHA512_DIGEST_LENGTH", "SM3_DIGEST_LENGTH", "digestInitEx"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/md5.cj",
+        "symbols": ["MD5", "write", "finish", "reset", "hasFinished", "md5Update", "md5Final", "md5Init"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/sha1.cj",
+        "symbols": ["SHA1", "write", "finish", "reset", "hasFinished", "sha1Update", "sha1Final", "sha1Init"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/sha224.cj",
+        "symbols": ["SHA224", "write", "finish", "reset", "hasFinished", "sha224Update", "sha224Final", "sha224Init"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/sha256.cj",
+        "symbols": ["SHA256", "write", "finish", "reset", "hasFinished", "sha256Update", "sha256Final", "sha256Init"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/sha384.cj",
+        "symbols": ["SHA384", "write", "finish", "reset", "hasFinished", "sha384Update", "sha384Final", "sha384Init"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/sha512.cj",
+        "symbols": ["SHA512", "write", "finish", "reset", "hasFinished", "sha512Update", "sha512Final", "sha512Init"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/sm3.cj",
+        "symbols": ["SM3", "write", "finish", "reset", "hasFinished", "sm3Update", "sm3Final", "digestInitEx"]
+      },
+      {
+        "file": "src/stdx/crypto/digest/hmac.cj",
+        "symbols": ["HMAC", "HashType", "HashMeta", "getHashMeta", "hasFinished", "write", "finish", "reset", "hmacInitC", "hmacUpdateC", "hmacFinalC", "hmacResetC"],
+        "patterns": ["key.size <= 0", "this.key = key.clone\\(\\)", "DYN_HMAC_Init_ex\\(ctx, CPointer<UInt8>\\(\\), 0"]
+      }
+    ],
+    "check_digest_json_smt": [
+      {
+        "file": "src/stdx/crypto/digest/native/digest_wasm.c",
+        "symbols": ["Append64", "Sha512Append", "LENGTH_OFFSET_64", "LENGTH_OFFSET_128", "lengthLow", "lengthHigh", "SetHmacKey", "HMAC_INNER_PAD", "HMAC_OUTER_PAD"],
+        "patterns": ["BLOCK_SIZE_64 64", "BLOCK_SIZE_128 128", "LENGTH_OFFSET_64 56", "LENGTH_OFFSET_128 112", "len < BLOCK_SIZE_64 - used", "len < BLOCK_SIZE_128 - used", "len > algorithm->blockSize", "HMAC_INNER_PAD 0x36", "HMAC_OUTER_PAD 0x5c", "HMAC_INNER_PAD \\^ HMAC_OUTER_PAD", "if \\(used > LENGTH_OFFSET_64\\)", "if \\(used > LENGTH_OFFSET_128\\)", "while \\(len >= BLOCK_SIZE_64\\)", "while \\(len >= BLOCK_SIZE_128\\)", "pad\\[i\\] \\^= HMAC_INNER_PAD;", "uint8_t pad\\[MAX_BLOCK_SIZE\\] = \\{0\\}"]
+      },
+      {
+        "file": "src/stdx/crypto/crypto/sm4.cj",
+        "symbols": ["SM4", "OperationMode", "PaddingMode", "SM4_KEY_SIZE", "SM4_BLOCK_SIZE", "SM4_IV_SIZE", "SM4_GCM_DEFAULT_IV_SIZE", "SM4_GCM_TAG_MIN_SIZE", "PKCS7Padding", "encryptOutputCapacity", "encryptArrayDirect", "decryptArrayDirect", "encryptInit", "decryptInit", "tailLen", "emitFromTail", "keepInTail"],
+        "patterns": ["SM4_BLOCK_SIZE: Int64 = 16", "SM4_KEY_SIZE: Int64 = 16", "SM4_IV_SIZE: Int64 = SM4_BLOCK_SIZE", "SM4_GCM_DEFAULT_IV_SIZE: Int64 = 12", "SM4_GCM_TAG_MIN_SIZE: Int64 = 12", "SM4_DIRECT_MAX_INPUT: Int64 = 0x3FFF_0000", "inSize / SM4_BLOCK_SIZE \\+ 1", "input.size - tagSize", "tailLen \\+ n - tagSize", "iv\\.size != SM4_IV_SIZE", "tagSize < SM4_GCM_TAG_MIN_SIZE \\|\\| tagSize > SM4_BLOCK_SIZE", "if \\(input\\.size > SM4_DIRECT_MAX_INPUT\\)", "SM4_BUFFER_SIZE: Int64 = 4096"]
+      },
+      {
+        "file": "src/stdx/crypto/crypto/native/crypto_wasm.c",
+        "symbols": ["UpdateBlocks", "FinishBlocks", "CheckPadding", "ControlGcm", "GCM_TAG_SIZE", "GCM_MAX_NONCE_SIZE", "GCM_DEFAULT_NONCE_SIZE"],
+        "patterns": ["SM4_BLOCK_SIZE 16", "GCM_TAG_SIZE 16", "GCM_MAX_NONCE_SIZE 128", "GCM_DEFAULT_NONCE_SIZE 12", "paddingSize = SM4_BLOCK_SIZE - ctx->pendingSize", "bad \\|= inPadding", "size -= paddingSize", "\\(SM4_BLOCK_SIZE - size\\) >> 31", "\\(i - size\\) >> 31", "\\(bad - 1U\\) >> 31"]
+      },
+      {
+        "file": "src/stdx/encoding/json/json_value.cj",
+        "symbols": ["JsonKind", "JsonValue", "JsNull", "JsBool", "JsInt", "JsFloat", "JsString", "JsArray", "JsObject", "fromStr", "asNull", "asBool", "asInt", "asFloat", "asString", "asArray", "asObject"],
+        "patterns": ["case jsonInt: JsonInt => JsonFloat\\(jsonInt.getValue\\(\\)\\)"]
+      },
+      {
+        "file": "src/stdx/encoding/json/json_object.cj",
+        "symbols": ["JsonNull", "JsonBool", "JsonInt", "JsonFloat", "JsonString", "JsonArray", "JsonObject", "kind", "getValue", "getItems", "getFields", "add", "put", "toString", "toJsonString", "toStringWithoutEscaping", "jsonValueToCompactString", "jsonFloatToString"],
+        "patterns": ["items.add\\(jv\\)", "fields.add\\(key, v\\)", "this.value = Float64\\(v\\)"]
+      },
+      {
+        "file": "src/stdx/encoding/json/native.cj",
+        "symbols": ["JsonParser", "MAX_JSON_PARSE_DEPTH", "parseString", "parseJson", "parseNestedJsonKind", "parseJsonObject", "parseJsonArray", "parseJsonRawString", "handleEscape", "tryParseJsonIntFast", "parseJsonNumberSlow", "parseNumberSystem", "parseJsonNumber", "isJsonFloatInfinite", "MAXABSVAL_I64", "MAXVAL_I64", "MINVAL_I64"],
+        "patterns": ["MAXVAL_I64: UInt64 = 0x7FFF_FFFF_FFFF_FFFF", "MAXABSVAL_I64: UInt64 = MAXVAL_I64 \\+ 1", "result > MAXABSVAL_I64 / 10", "negative && result == MAXABSVAL_I64", "value.isNaN\\(\\) \\|\\| value.isInf\\(\\)", "arr.add\\(item\\)", "obj.put\\(key, value\\)", "parser\\.depth\\+\\+\\s+if \\(parser\\.depth > MAX_JSON_PARSE_DEPTH\\)", "JsonInt\\(Int64\\.parse\\(numStr\\)\\)", "MINVAL_I64: Int64 = -0x8000_0000_0000_0000"]
+      },
+      {
+        "file": "src/stdx/encoding/json/write_buffer.cj",
+        "symbols": ["WriteBuffer", "MAX_JSON_WRITE_DEPTH", "checkJsonWriteDepth", "escapeLengths", "countJsonEscapeBytes", "quotedJsonString", "appendEscape", "jsonWriteWithoutFormat", "jsonWriteObject", "jsonWriteArray"],
+        "patterns": ["isJsonFloatInfinite\\(fl\\)", "jsonWriteWithoutFormat\\(json, buff, 0", "appendEscape\\(js.getValue\\(\\), htmlSafe:", "if \\(depth > MAX_JSON_WRITE_DEPTH\\)", "lengths\\[127\\] = 5"]
+      },
+      {
+        "file": "src/stdx/encoding/json/native/json_string_escape.c",
+        "symbols": ["ESCAPE_CODES", "CJ_JSON_ReplaceEscapeChar", "CJ_JSON_WriteBufferAppendInt", "CJ_JSON_WriteBufferAppendUint", "CJ_JSON_WriteBufferAppendFloat", "CJ_JSON_ParseFloat64"],
+        "patterns": ["%\\.15g", "%\\.17g", "strtod\\(temp, &endptr\\)", "unum % 10"]
+      }
+    ]
+  }
+}

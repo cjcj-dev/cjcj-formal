@@ -1,0 +1,257 @@
+{
+  "suite": "tla/tools_cjpm_lsp_deep",
+  "repo": "tools",
+  "pinned_commit": "3ae7f9fddb918f5ca9e46c512bd18443931cb1c8",
+  "anchors": [
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/config/compiler_plugins.cj",
+      "symbols": [
+        "checkPluginLiterals",
+        "validPluginTarget",
+        "parsePluginPackage",
+        "CompilerPluginConfig",
+        "matches",
+        "arguments",
+        "parseOptions",
+        "parse",
+        "parseCompilerPlugins"
+      ],
+      "patterns": [
+        "pattern\\.endsWith\\(\"\\.\\*\"\\) && packageName\\.startsWith\\(pattern\\.removeSuffix\\(\"\\*\"\\)\\)",
+        "sources != 1",
+        "refs > 1 \\|\\| \\(refs > 0 && source\\.git\\.isNone\\(\\)\\)",
+        "target\\.isSome\\(\\) && artifact\\.isSome\\(\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/compiler_plugins.cj",
+      "symbols": [
+        "pluginDigest",
+        "pluginSdkFlags",
+        "configurePluginTarget",
+        "writePluginManifests",
+        "PluginArtifact",
+        "readPluginArtifact",
+        "collectPluginSources",
+        "buildSourcePlugin",
+        "effectivePlugins",
+        "resolveCompilerPlugins"
+      ],
+      "patterns": [
+        "CJPM_PLUGIN_STACK",
+        "data\\.get\\(\"sha256\"\\)\\?\\.asString\\(\\)\\.getValue\\(\\) == Some\\(hash\\)",
+        "for \\(\\(name, plugin\\) in root\\.compilerPlugins where !plugins\\.contains\\(name\\)\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "symbols": [
+        "parallelBuild",
+        "registerCompileTasks",
+        "createArtifactGroup",
+        "registerReadCompilerOptionsTask",
+        "pluginCacheKey",
+        "hashArtifactFile",
+        "Artifact",
+        "ArtifactGroup",
+        "TaskId",
+        "linkConsumesTransitiveArchives",
+        "isTransitiveArchiveProducer",
+        "persistentDependencies",
+        "IncrementalEngine",
+        "processAskedTasks",
+        "executeSubgraph",
+        "Rebuilder",
+        "rebuild",
+        "cancelBuild",
+        "startTask",
+        "completeTask",
+        "isFailedOrIncomplete",
+        "withSemaphore",
+        "depsToWaitFor",
+        "executeTask",
+        "canCutoffEarly",
+        "IncrementalCache",
+        "computeDependenciesHash",
+        "forceComputeDepHash"
+      ],
+      "patterns": [
+        "cjpm-plugins:\\$\\{pluginCacheKey\\(pkg\\)\\}",
+        "let checkKind = if \\(compileTask\\.isPluginOutput\\) \\{ CheckContents \\} else \\{ CheckExists \\}",
+        "if \\(let Some\\(computedHash\\) <- task\\.tryComputedHash\\(\\)\\)",
+        "for \\(id in dirtyGraph\\.toposort where rebuilder\\.isFailedOrIncomplete\\(id\\)\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "symbols": [
+        "findJobserverAuth",
+        "JobserverPermit",
+        "Jobserver",
+        "tryAcquire",
+        "acquire",
+        "release",
+        "finishBuild",
+        "seedTokens",
+        "createJobserver",
+        "configureJobserverEnvironment",
+        "finishJobserver"
+      ],
+      "patterns": [
+        "let tokenCount = if \\(maxJobs > 1\\) \\{ maxJobs - 1 \\} else \\{ 0 \\}",
+        "if \\(!implicitHeld\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "symbols": [
+        "constructCjcInvocation",
+        "fingerprintLinkInputFile",
+        "externalDependencyCacheOptions",
+        "compilerInputCacheOptions"
+      ],
+      "patterns": [
+        "res\\.add\\(all: pkg\\.pluginArgs\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/command/compiler_flags.cj",
+      "symbols": [
+        "handlePluginTarget",
+        "handlePluginFlags"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "symbols": [
+        "DAGBuilder",
+        "DAG",
+        "filterGraph",
+        "traverseReverse",
+        "incomingClosure"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/lsp/protocol/src/Documents.cj",
+      "symbols": [
+        "ProtocolPosition",
+        "TextChange",
+        "ProtocolOffset",
+        "DocumentSnapshot",
+        "DocumentStore",
+        "Open",
+        "Change",
+        "Close",
+        "ProtocolPositionAt"
+      ],
+      "patterns": [
+        "units \\+ width > position\\.character",
+        "version <= previous\\.version",
+        "begin > end",
+        "Byte offset splits CRLF",
+        "Byte offset splits UTF-8 character"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "symbols": [
+        "AnalysisWorker",
+        "submit",
+        "selectedFiles",
+        "databaseChanged",
+        "request",
+        "cancelled",
+        "failStrandedDeferred",
+        "run",
+        "process",
+        "commit",
+        "respond",
+        "stop",
+        "join"
+      ],
+      "patterns": [
+        "invalidated = invalidated \\|\\| invalidate",
+        "current\\.openedUris\\.contains\\(closed\\)",
+        "if \\(invalidate\\) \\{ ClearMacroExpansionCache\\(\\) \\}",
+        "if \\(next\\.opened\\.isEmpty\\(\\)\\) \\{ ClearMacroExpansionCache\\(\\) \\}",
+        "if \\(stopping \\|\\| ticket != generation\\) \\{ break \\}"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/lsp/server/src/Analysis.cj",
+      "symbols": [
+        "PackageAnalysis",
+        "canonicalArtifactPath",
+        "retainedReloadWarning",
+        "AnalysisLibraries",
+        "refreshMacro",
+        "AnalysisInputs"
+      ],
+      "patterns": [
+        "if \\(handle\\.retain\\)",
+        "CloseSymbolTable\\(handle\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "symbols": [
+        "Server",
+        "schedule",
+        "receive",
+        "diagnosticsMessage",
+        "SemanticSnapshot",
+        "analyze",
+        "retire",
+        "refresh",
+        "analyzePackage",
+        "publishAnalysis",
+        "query"
+      ],
+      "patterns": [
+        "method == \"\\$/cancelRequest\"\\) \\{ return \\}",
+        "schedule\\(invalidate: true, closed: path\\)",
+        "send\\(diagnosticsMessage\\(uri, old\\.version, \\[\\]\\)\\)"
+      ]
+    },
+    {
+      "model": "CjpmLspConcurrency.tla",
+      "repo": "tools",
+      "file": "packages/lsp/src/Semantics.cj",
+      "symbols": [
+        "SemanticLocation",
+        "SemanticDocument",
+        "HasErrorAt",
+        "FailedBody",
+        "CanRecover",
+        "PluginLocation",
+        "protocolPoint"
+      ],
+      "patterns": [
+        "error\\.line == point\\.line \\+ 1",
+        "index\\.indexedLines\\.add\\(id\\)"
+      ]
+    }
+  ]
+}

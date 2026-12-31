@@ -1,0 +1,511 @@
+{
+  "suite": "tla/compiler_mangle_when_ast",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/MangleUtils.cj",
+      "symbols": [
+        "MangleName",
+        "PrimitiveTypeMangle",
+        "DecimalToManglingNumber",
+        "MANGLE_COMPRESSED_PREFIX",
+        "FILE_HASH_LEN"
+      ],
+      "patterns": [
+        "return \"\\$\\{str\\.size\\}\\$\\{str\\}\"",
+        "var num = parsed \\- 1",
+        "num /= base62Chars\\.size",
+        "FILE_HASH_LEN: Int64 = 13"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/BaseMangler.cj",
+      "symbols": [
+        "BaseMangler",
+        "DeclName",
+        "ManglePrefix",
+        "MangleFullPackageName",
+        "MangleSemaType",
+        "GetPrefixOfType",
+        "MangleUserDefinedType",
+        "MangleGenericArgumentsHelper",
+        "MangleGenericType",
+        "MangleFuncType",
+        "MangleFunctionDecl",
+        "MangleFuncParams",
+        "MangleLambda",
+        "MangleExtendEntity",
+        "MangleVArrayType",
+        "MangleTupleType",
+        "fileIdFor",
+        "IsHashable"
+      ],
+      "patterns": [
+        "orgName = packageName\\[0\\.\\.pos \\+ 1\\]",
+        "return MangleName\\(orgName \\+ newPkgName\\)",
+        "mangledName\\.append\\(MangleName\\(decl\\.identifier\\.Val\\(\\)\\)\\)",
+        "mangledName\\.append\\(MANGLE_GENERIC_PREFIX\\)",
+        "mangledName\\.append\\(MANGLE_SUFFIX\\)",
+        "MANGLE_EXTEND_PREFIX \\+ MangleSemaType\\(extTy",
+        "MANGLE_COUNT_PREFIX \\+ DecimalToManglingNumber\\(\"\\$\\{extendIndex\\}\"\\)",
+        "MANGLE_LAMBDA_PREFIX \\+ DecimalToManglingNumber\\(\"\\$\\{index\\}\"\\) \\+ MANGLE_SUFFIX",
+        "if \\(fileName\\.size > 12\\)",
+        "mangled \\+= MANGLE_FUNC_PARAM_TYPE_PREFIX \\+ MangleReceiverMode\\(funcDecl\\)",
+        "mangled \\+= MangleFuncParams\\(funcDecl, genericsTypeStack, false\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/ManglerContext.cj",
+      "symbols": [
+        "GetIndexOfExtend",
+        "FindExtendIndex",
+        "CountExtendsInLaterSameNamedFiles",
+        "GetIndexOfLambda"
+      ],
+      "patterns": [
+        "i \\+ CountExtendsInLaterSameNamedFiles\\(file, extendedTy\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/StdPkg.cj",
+      "symbols": [
+        "StdPackageMangle",
+        "IsStdPackageMangleCode",
+        "IsStdPackageMangleCodeBytes"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/DemangleUtils.cj",
+      "symbols": [
+        "MANGLE_STDPKG_MAP"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/Compression.cj",
+      "symbols": [
+        "CJMangledCompression",
+        "ForwardName",
+        "ForwardNumber",
+        "ForwardTypeInternal",
+        "tryExtendPath",
+        "CompressedTreeIdSuffix",
+        "RecursionHelper",
+        "RecursionType"
+      ],
+      "patterns": [
+        "IsDigit\\(mangled\\[idx \\+ numberLen\\]\\)",
+        "return idx \\+ numberLen \\+ number",
+        "digits\\[pos\\] = COMPRESSION_BASE62_CHARS\\[num % 62\\]",
+        "if \\(name\\.size > cid\\.size\\)",
+        "treeIdMap\\[name\\] = midRef\\.value"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/DeCompression.cj",
+      "symbols": [
+        "ForwardFileNameNumber",
+        "GetNumber",
+        "UpdateCompressedName",
+        "TreeIdMapPushBack"
+      ],
+      "patterns": [
+        "decimal \\+= baseIndex \\* power",
+        "if \\(curIdx \\- idx == FILE_HASH_LEN\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/mangle/src/Demangler.cj",
+      "symbols": [
+        "DemangleLength",
+        "DemangleStringName",
+        "DemanglePackageName",
+        "DemangleManglingNumber",
+        "DemangleVArray"
+      ],
+      "patterns": [
+        "num = num \\* 10 \\+ Int64\\(ch \\- b'0'\\)",
+        "value \\+= i \\* power",
+        "return value \\+ 1"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilation.cj",
+      "symbols": [
+        "ConditionalCompilation",
+        "InitBuiltinConditionCache",
+        "GetOSType",
+        "GetRelatedInfo",
+        "EvalConditionExpr",
+        "EvalLogicBinaryExpr",
+        "EvalJudgeBinaryExpr",
+        "ResolveJudgeCondition",
+        "GetBooleanCondition",
+        "CheckAndGetUnaryCondition",
+        "EvalUnaryExpr",
+        "EvalRefExpr",
+        "ConditionCheck",
+        "EvalVersion",
+        "CompareVersion"
+      ],
+      "patterns": [
+        "if \\(let Some\\(value\\) <\\- builtinConditionCache\\.get\\(target\\)\\)",
+        "return passedCondition\\.get\\(target\\)",
+        "triple\\.os == OSType\\.WASI \\|\\| p2 \\|\\| p3",
+        "triple\\.os == OSType\\.JS",
+        "let p2 = triple\\.os == OSType\\.WASIP2",
+        "let p3 = triple\\.os == OSType\\.WASIP3",
+        "if \\(config\\.wasmStackSwitching\\)",
+        "if \\(config\\.debug\\)",
+        "if \\(config\\.test\\)",
+        "if \\(triple\\.IsWasm\\(\\)\\)",
+        "rightValue == \"Android\" \\|\\| rightValue == \"OHOS\"",
+        "JudgeConditionInfo\\(ENV_STR, rightValue\\.toAsciiLower\\(\\), GetRelatedInfo\\(ENV_STR\\)\\)",
+        "return value != CONDITION_TRUE",
+        "return relatedInfo == CONDITION_TRUE",
+        "ue\\.expr\\.getOrThrow\\(\\)\\.astKind != ASTKind\\.REF_EXPR",
+        "case TokenKind\\.EQUAL => return left == right",
+        "case TokenKind\\.NOTEQ => return left != right",
+        "EvalConditionExpr\\(be\\.leftExpr\\.getOrThrow\\(\\)\\) \\&\\& EvalConditionExpr\\(be\\.rightExpr\\.getOrThrow\\(\\)\\)",
+        "EvalConditionExpr\\(be\\.leftExpr\\.getOrThrow\\(\\)\\) \\|\\| EvalConditionExpr\\(be\\.rightExpr\\.getOrThrow\\(\\)\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilationConfig.cj",
+      "symbols": [
+        "ConditionalCompilationConfig",
+        "LoadFromOptions",
+        "CopyTripleInfo"
+      ],
+      "patterns": [
+        "passedCondition\\.add\\(key, value\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/conditional_compilation/src/ConditionalCompilationTables.cj",
+      "symbols": [
+        "TARGET_CONDITION",
+        "CONDITION_OP",
+        "CONDITION_VALUES",
+        "IsTargetCondition",
+        "ConditionSupportsOp",
+        "ConditionSupportsValue",
+        "NormalizeConditionValue"
+      ],
+      "patterns": [
+        "conditionStr == BACKEND_STR \\&\\& value == \"cjcj\"",
+        "return \"cjnative\""
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/option/src/Triple.cj",
+      "symbols": [
+        "TripleInfo",
+        "ArchToString",
+        "EnvironmentToSimpleString",
+        "IsWasm",
+        "BackendToString"
+      ],
+      "patterns": [
+        "return arch == ArchType\\.WASM32"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/option/src/OptionAction.cj",
+      "symbols": [
+        "ParseTargetTriple",
+        "ParseWasmTargetTriple",
+        "parseAppleTargetTriple"
+      ],
+      "patterns": [
+        "opts\\.target\\.arch = ArchType\\.WASM32",
+        "case \"wasip3\" => OSType\\.WASIP3",
+        "envStr == \"gnu\" \\|\\| envStr == \"mingw32\""
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "build/lib/platforms.mjs",
+      "symbols": [
+        "hosts",
+        "crossTuples",
+        "WASM_TARGETS"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Position.cj",
+      "symbols": [
+        "Position",
+        "WideCoordinates",
+        "setCoordinates",
+        "CompareFileLineCol",
+        "compareFileLineColWide",
+        "POSITION_LINE_COL_MASK",
+        "POSITION_FILE_LINE_COL_MASK"
+      ],
+      "patterns": [
+        "\\(file << 42\\) \\| \\(UInt64\\(row\\) << 20\\) \\| UInt64\\(col\\)",
+        "return \\(bits \\& POSITION_LINE_COL_MASK\\) < \\(rhs\\.bits \\& POSITION_LINE_COL_MASK\\)",
+        "return line < rhs\\.line \\|\\| \\(line == rhs\\.line \\&\\& column < rhs\\.column\\)",
+        "return line == rhs\\.line \\&\\& column == rhs\\.column",
+        "return this < rhs \\|\\| this == rhs",
+        "return !\\(this < rhs\\)",
+        "if \\(lf != rf\\) \\{ return if \\(lf < rf\\) \\{ \\-1 \\} else \\{ 1 \\} \\}"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/basic/src/DiagnosticEngine.cj",
+      "symbols": [
+        "Range",
+        "MakeRange",
+        "Hash",
+        "EqualForHash",
+        "hashCode"
+      ],
+      "patterns": [
+        "if \\(begin\\.fileID != end\\.fileID\\)",
+        "fixedEnd = begin \\+ 1"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Common.cj",
+      "symbols": [
+        "TokenKindText"
+      ],
+      "patterns": [
+        "public import cjcj::basic\\.\\{",
+        "public import cjcj::lex\\.\\{"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Searcher.cj",
+      "symbols": [
+        "Sort",
+        "PosAsc",
+        "PosDesc"
+      ],
+      "patterns": [
+        "return rightNode\\.end < leftNode\\.end",
+        "return Sort\\.PosAsc\\(right, left\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner",
+        "Clone",
+        "CloneWithRearrange",
+        "CloneNode",
+        "CopyNodeField",
+        "CloneExpr",
+        "CloneBinaryExpr",
+        "CloneRangeExpr",
+        "CloneUnaryExpr",
+        "CloneParenExpr",
+        "CloneRefExpr",
+        "CloneArrayLit",
+        "CloneTupleLit",
+        "CloneLambdaExpr",
+        "CloneIfAvailableExpr",
+        "CloneInvalidExpr"
+      ],
+      "patterns": [
+        "source2cloned\\.get\\(source\\)",
+        "source2cloned\\[sourceExpr\\] = targetExpr",
+        "CopyNodeField\\(source, clonedExpr\\)",
+        "target\\.begin = source\\.begin",
+        "target\\.end = source\\.end",
+        "RefExpr\\(cloneSrcIdentifier\\(source\\.ref\\.identifier\\)\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ExprNodes.cj",
+      "symbols": [
+        "BinaryExpr",
+        "RangeExpr",
+        "UnaryExpr",
+        "ParenExpr",
+        "RefExpr",
+        "ArrayLit",
+        "TupleLit",
+        "InvalidExpr",
+        "LambdaExpr",
+        "Children"
+      ],
+      "patterns": [
+        "if \\(let Some\\(left\\) <\\- leftExpr\\) \\{ out\\.add\\(left\\) \\}"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/NodeX.cj",
+      "symbols": [
+        "IfAvailableExpr",
+        "GetLambda1",
+        "GetLambda2"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Identifier.cj",
+      "symbols": [
+        "Identifier",
+        "IdentifierPosition",
+        "SrcIdentifier",
+        "Valid",
+        "Empty",
+        "GetRawText",
+        "GetRawPos",
+        "GetRawEndPos"
+      ],
+      "patterns": [
+        "strId = source\\.strId",
+        "beginPos = source\\.beginPos",
+        "endPos = source\\.endPos",
+        "raw = source\\.raw",
+        "return strId\\.raw == right\\.strId\\.raw"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/StringInterner.cj",
+      "symbols": [
+        "StringInterner",
+        "StringShard",
+        "StrId",
+        "Intern",
+        "InternHashed",
+        "Matches",
+        "Materialize"
+      ],
+      "patterns": [
+        "if \\(stored\\[i\\] != bytes\\[off \\+ i\\]\\)",
+        "\\(shard << 26\\)",
+        "local = block\\.spans\\[offset\\]\\.next"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Tokens.cj",
+      "symbols": [
+        "TOKENS",
+        "ALL_TOKEN_KINDS",
+        "TokenKindIndex",
+        "TokenKindLiteral",
+        "GetContextualKeyword",
+        "IsContextualKeyword",
+        "IsExperimental"
+      ],
+      "patterns": [
+        "return TOKENS\\[TokenKindIndex\\(kind\\)\\]"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/lex/src/Lexer.cj",
+      "symbols": [
+        "LookupKeyword",
+        "ScanIdentifierOrKeyword"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseAtom.cj",
+      "symbols": [
+        "GetInvalidExprInAtom"
+      ],
+      "patterns": [
+        "ret\\.end = PeekView\\(\\)\\.End\\(\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/utils/src/StdUtils.cj",
+      "symbols": [
+        "Stoi"
+      ],
+      "patterns": [
+        "if \\(value > Int64\\(Int32\\.Max\\)\\)"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/TypeNodes.cj",
+      "symbols": [
+        "Type",
+        "PrimitiveType"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseType.cj",
+      "symbols": [
+        "ParseTypeWithSuffix",
+        "ReadLocalModeSuffix"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Types.cj",
+      "symbols": [
+        "VArrayTy"
+      ]
+    },
+    {
+      "model": "MangleWhenModel",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheck.cj",
+      "symbols": [
+        "GetTyFromASTVArrayType"
+      ]
+    }
+  ]
+}

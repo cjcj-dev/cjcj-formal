@@ -136,14 +136,16 @@ lemma("Mach-O: `last < hdr` rejects a wrapping header range",
       And(ULE(hdr, hdr + (HDR_SIZE - 1)), ULE(hdr, BitVecVal(-HDR_SIZE, 64))))
 
 # --- PE32+ -------------------------------------------------------------------
-lfanew, opt, nsec, sec = bv("lfanew", 32), bv("opt", 16), bv("nsec", 16), bv("sec", 16)
-opt_off = lfanew + 24
-table = opt_off + opt
+opt = bv("opt", 16)
+p_lfa, p_opt, p_nsec, p_sec, p_sz = (Int(n) for n in ("p_lfa", "p_opt", "p_nsec", "p_sec", "p_sz"))
+p_table = p_lfa + 24 + p_opt
 lemma("PE: every section header read is inside the image",
-      [UGE(lfanew, 64), ULE(lfanew + 24, size), UGE(opt, 112), ULE(opt_off + opt, size),
-       ULT(sec, nsec)],
-      ULE(table + nsec * 40, size),
-      And(ULE(table + sec * 40 + 40, size), UGE(table + sec * 40, 176)))
+      [p_lfa >= 64, p_lfa < 2**32, p_opt >= 112, p_opt < 2**16,
+       p_nsec >= 0, p_nsec < 2**16, p_sec >= 0, p_sec < p_nsec,
+       p_sz >= 0, p_sz < 2**64, p_lfa + 24 <= p_sz, p_table <= p_sz],
+      p_table + p_nsec * 40 <= p_sz,
+      And(p_table + p_sec * 40 + 40 <= p_sz, p_table + p_sec * 40 >= 176,
+          p_table + p_nsec * 40 < 2**64))
 lemma("PE: data directory cap stays inside the optional header",
       [], UGE(opt, 112), And(ULE(opt - 112, opt), ULE(112 + z3.LShR(opt - 112, 3) * 8, opt)))
 base, vaddr, eff = bv("base"), bv("vaddr", 32), bv("eff", 32)

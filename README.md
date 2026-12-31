@@ -6,17 +6,17 @@
 
 | 验证维度 | 规模 | 工具链 | 覆盖摘要 |
 |---|---|---|---|
-| **TLA+ 并发与状态机** | 52 组 / 86 规约（另含 Wasm JSPI 规约 1 份，共 87 份） | Python 穷举 BFS + TLA+ TLC + Z3 | 覆盖 Runtime 全子系统、编译器管线/前端/增量、stdlib、stdx 与 tools |
-| **CBMC 有界模型检验** | 12 组 / 42 个源码直连验证桩 | GCC/Clang ASan+UBSan + CBMC 6.6.0 | 直接 `#include` 生产 C 源码及二进制解析器，验证边界/所有权/清零/生命周期 |
+| **TLA+ 并发与状态机** | 67 组 / 98 规约（另含 Wasm JSPI 规约 1 份，共 99 份） | Python 穷举 BFS + TLA+ TLC + Z3 | 覆盖 Runtime 全子系统、编译器管线/前端/增量/ABI、stdlib、stdx 与 tools |
+| **CBMC 有界模型检验** | 13 组 / 45 个源码直连验证桩 | GCC/Clang ASan+UBSan + CBMC 6.6.0 | 直接 `#include` 生产 C 源码及二进制解析器，验证边界/所有权/清零/生命周期 |
 | **LLVM IR & 编译器 SMT** | 23 组 / 20 个 `.ll` 用例 + Z3 定理 | Z3 + `llvm-as` + Clang 预言机 + 可选 `alive-tv` | 覆盖 `cjcj-llvm` Pass、Sema/CHIR/CodeGen/CJO/Wasm/ABI 与标准库数值算术 |
-| **6 仓 ABI、锚点与门禁** | 86 份 `anchors.json` / 964 文件锚点 / 5,815 符号 | `verify_all.py` + `coverage_report.py` | **`cjcj-runtime` 14/14（100%，93/139 文件）**、**`cjcj` 核心 17/17（100%，155/741 文件）** |
+| **6 仓 ABI、锚点与门禁** | 102 份 `anchors.json` / 1,172 文件锚点 / 7,601 符号 | `verify_all.py` + `coverage_report.py` | **`cjcj-runtime` 14/14（100%，101/139 文件）**、**`cjcj` 核心 17/17（100%，180/741 文件）** |
 
-> 其余 4 仓直接锚定：`cangjie-runtime (stdlib)` 103 文件 / 1,066 符号、`cangjie-stdx` 143 文件 / 1,156 符号、`cjcj-tools` 44 文件 / 257 符号、`cjcj-llvm` 10 文件 / 83 符号。
+> 其余 4 仓直接锚定：`cangjie-runtime (stdlib)` 113 文件 / 1,273 符号、`cangjie-stdx` 145 文件 / 1,406 符号、`cjcj-tools` 49 文件 / 343 符号、`cjcj-llvm` 10 文件 / 83 符号。
 
 ## 快速运行
 
 ```bash
-# 运行全部 91 步验证（87 套件 + TLC 全量 + 6 仓 ABI + 源码锚点 + 100% 覆盖率门禁）
+# 运行全部 107 步验证（103 套件 + TLC 全量 + 6 仓 ABI + 源码锚点 + 100% 覆盖率门禁）
 python3 scripts/verify_all.py \
   --require-tlc --require-cbmc --require-all-repos \
   --min-rt-pkg-pct 100 --min-compiler-pkg-pct 100 \
@@ -31,17 +31,17 @@ python3 scripts/coverage_report.py --rt ... --cjcj ... --stdlib ... --stdx ... -
 
 ## 目录结构
 
-- `tla/` — 52 组 TLA+ 规约、独立 Python BFS 验证器、Z3 辅助证明与反例对照
-- `cbmc/` — 12 组（42 个）直连生产 C 源码的 CBMC + ASan/UBSan 验证桩
+- `tla/` — 67 组 TLA+ 规约、独立 Python BFS 验证器、Z3 辅助证明与反例对照
+- `cbmc/` — 13 组（45 个）直连生产 C 源码的 CBMC + ASan/UBSan 验证桩
 - `llvm_smt/` — 23 组 LLVM IR 精化、编译器前端/Sema/CHIR/CodeGen/CJO/Wasm 与后端 Pass SMT 套件
 - `abi_matrix/`、`scripts/` — 6 仓 ABI 守卫、源码锚点校验、统一入口与覆盖率门禁
 - `docs/` — 完整套件目录与缺陷跟踪清单
 
 ## CI 流水线
 
-`.github/workflows/formal.yml` 在 `ubuntu-latest` 自动检出 `pins.json` 指定的 6 仓固定提交，安装 OpenJDK 17、TLA+ TLC `v1.8.0`、CBMC `6.6.0`、GCC、Clang、LLVM 与 `python3-z3`，执行全量门禁并将汇总报表输出至 GitHub Actions Step Summary。
+`.github/workflows/formal.yml` 在 `ubuntu-latest` 上并行调度 3 个作业（`verify-tla`、`verify-cbmc`、`verify-llvm-abi`），自动检出 `pins.json` 指定的 6 仓固定提交，安装 OpenJDK 17、TLA+ TLC `v1.8.0`、CBMC `6.6.0`、GCC、Clang、LLVM 与 `python3-z3`，执行全量门禁并将汇总报表输出至 GitHub Actions Step Summary。
 
 ## 延伸文档
 
-- [docs/SUITES.md](docs/SUITES.md) — 全部 87 个验证套件按仓库与类别的完整清单
+- [docs/SUITES.md](docs/SUITES.md) — 全部 103 个验证套件按仓库与类别的完整清单
 - [docs/FINDINGS.md](docs/FINDINGS.md) — 形式化验证发现的缺陷台账（已合入 `v0.0.9` 修复 vs `v0.0.10` 待修观察项）

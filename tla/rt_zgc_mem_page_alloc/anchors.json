@@ -1,0 +1,108 @@
+{
+  "repo": "rt",
+  "anchors": [
+    {
+      "model": "ZgcPageAllocator.tla",
+      "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+      "symbols": [
+        "zExtentInsert",
+        "zExtentRemove",
+        "zUncommitLocked",
+        "zReserveNewLocked",
+        "zAllocatePage",
+        "zFreePage"
+      ],
+      "patterns": [
+        "if \\(wanted - max > zLd\\(h \\+ ZH_CACHED\\)\\)",
+        "if \\(needsCommit && !vmemCommitReserved\\("
+      ]
+    },
+    {
+      "model": "page_alloc_bfs.py",
+      "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+      "symbols": [
+        "zExtentBinFor",
+        "zExtentBinPush",
+        "zExtentBinRemove",
+        "zExtentMapSet",
+        "zExtentUnlink",
+        "zDescAlloc",
+        "zDescFree"
+      ],
+      "patterns": [
+        "let exactFloor = req <= 9u64 \\|\\| \\(b < 31u64"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc_cycle/src/z_page_allocator.cj",
+      "symbols": [
+        "zPageSizeFor",
+        "zPageTypeFor",
+        "zUncommit",
+        "evict"
+      ],
+      "patterns": [
+        "let want = zAlign\\(bytes - done, Z_GRANULE_SIZE\\)"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc_cycle/src/z_heap.cj",
+      "symbols": [
+        "zAlign",
+        "zMajorLimit",
+        "zCreateWithGranules",
+        "zTlabLiveExtendedEnd"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_alloc.cj",
+      "symbols": [
+        "zTryPinnedPage",
+        "zMccNewPinnedObject",
+        "zAllocPinnedBytes"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc_cycle/src/z_mutator.cj",
+      "symbols": [
+        "zMutatorAlloc"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_runtime.cj",
+      "symbols": [
+        "zRuntimeHeapInit",
+        "zRuntimeConfigureHeap",
+        "zRuntimeEnsureHeap",
+        "zRuntimeCurrentMutator"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc/src/z_granule_map.cj",
+      "symbols": [
+        "Z_GRANULE_SIZE_SHIFT",
+        "putRange"
+      ]
+    },
+    {
+      "model": "check_page_alloc_smt.py",
+      "file": "packages/rt_zgc/src/z_page_table.cj",
+      "symbols": [
+        "getUnsafe"
+      ]
+    },
+    {
+      "model": "page_alloc_bfs.py",
+      "file": "packages/rt_mem/src/intrusive_list.cj",
+      "symbols": [
+        "intrusiveListLast"
+      ]
+    }
+  ]
+}

@@ -87,6 +87,21 @@ BFS_SCRIPTS = [
     ("tla:stdx_actors_tls_state", ROOT / "tla/stdx_actors_tls_state/run_stdx_actors_tls_state.py"),
     ("tla:compiler_lex_parse_macro_alg", ROOT / "tla/compiler_lex_parse_macro_alg/run_compiler_lex_parse_macro_alg.py"),
     ("tla:compiler_driver_incr_graph", ROOT / "tla/compiler_driver_incr_graph/run_compiler_driver_incr_graph.py"),
+    ("tla:rt_sync_futex_monitor", ROOT / "tla/rt_sync_futex_monitor/run_rt_sync_futex_monitor.py"),
+    ("tla:rt_sched_worksteal_timer", ROOT / "tla/rt_sched_worksteal_timer/run_rt_sched_worksteal_timer.py"),
+    ("tla:compiler_codegen_x86_64_barrier", ROOT / "tla/compiler_codegen_x86_64_barrier/run_compiler_codegen_x86_64_barrier.py"),
+    ("tla:compiler_sema_init_vis_extend", ROOT / "tla/compiler_sema_init_vis_extend/run_compiler_sema_init_vis_extend.py"),
+    ("tla:stdx_http1_ws_deep", ROOT / "tla/stdx_http1_ws_deep/run_stdx_http1_ws_deep.py"),
+    ("tla:tools_cjpm_lsp_deep", ROOT / "tla/tools_cjpm_lsp_deep/run_tools_cjpm_lsp_deep.py"),
+    ("tla:rt_zgc_mem_page_alloc", ROOT / "tla/rt_zgc_mem_page_alloc/run_rt_zgc_mem_page_alloc.py"),
+    ("tla:compiler_runtime_vtable_apply", ROOT / "tla/compiler_runtime_vtable_apply/run_compiler_runtime_vtable_apply.py"),
+    ("tla:stdlib_sql_argopt_unittest", ROOT / "tla/stdlib_sql_argopt_unittest/run_stdlib_sql_argopt_unittest.py"),
+    ("tla:stdx_crypto_digest_mac", ROOT / "tla/stdx_crypto_digest_mac/run_stdx_crypto_digest_mac.py"),
+    ("tla:stdx_http_cookie_header", ROOT / "tla/stdx_http_cookie_header/run_stdx_http_cookie_header.py"),
+    ("tla:stdlib_deque_list_tree", ROOT / "tla/stdlib_deque_list_tree/run_stdlib_deque_list_tree.py"),
+    ("tla:stdlib_format_math_sb", ROOT / "tla/stdlib_format_math_sb/run_stdlib_format_math_sb.py"),
+    ("tla:tools_fmt_lint_cov_prof", ROOT / "tla/tools_fmt_lint_cov_prof/run_tools_fmt_lint_cov_prof.py"),
+    ("tla:compiler_mangle_when_ast", ROOT / "tla/compiler_mangle_when_ast/run_compiler_mangle_when_ast.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -102,6 +117,7 @@ CBMC_SCRIPTS = [
     ("cbmc:stdx_tls_ciphers_bio_c", ROOT / "cbmc/stdx_tls_ciphers_bio_c/run_cbmc_stdx_tls_ciphers_bio_c.py"),
     ("cbmc:stdlib_posix_net_proc_c", ROOT / "cbmc/stdlib_posix_net_proc_c/run_cbmc_stdlib_posix_net_proc_c.py"),
     ("cbmc:stdx_crypto_compress_c", ROOT / "cbmc/stdx_crypto_compress_c/run_cbmc_stdx_crypto_compress_c.py"),
+    ("cbmc:stdlib_remaining_c", ROOT / "cbmc/stdlib_remaining_c/run_cbmc_stdlib_remaining_c.py"),
 ]
 
 SMT_SCRIPTS = [

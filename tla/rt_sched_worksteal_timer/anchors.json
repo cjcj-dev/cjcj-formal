@@ -1,0 +1,163 @@
+{
+  "suite": "tla/rt_sched_worksteal_timer",
+  "repo": "rt",
+  "anchors": [
+    {
+      "file": "packages/rt_sched/work_deque.cj",
+      "symbols": [
+        "WorkStealDeque",
+        "DequeRingDesc",
+        "DEQUE_RING_PTR_BYTE_OFFSET",
+        "DEQUE_INLINE_RING_BYTE_OFFSET",
+        "DEQUE_TOP_BYTE_OFFSET",
+        "DEQUE_BOTTOM_BYTE_OFFSET",
+        "DEQUE_STRUCT_BYTE_SIZE",
+        "dequeInit",
+        "pushBottom",
+        "popBottom",
+        "stealTop",
+        "stealHalfBatch",
+        "dequeGrowWithDesc",
+        "runqGrab",
+        "runqPutBatch",
+        "localWork"
+      ],
+      "patterns": [
+        "let half = \\(UInt64\\(t - h\\) \\+ 1u64\\) >> 1u64",
+        "if \\(UInt64\\(t - h\\) > ring\\.capacity\\) \\{ continue \\}"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/timer_live.cj",
+      "symbols": [
+        "TIMER_FORKS",
+        "TIMER_WAITING",
+        "TIMER_RUNNING",
+        "TIMER_STOPPED",
+        "TIMER_REMOVED",
+        "TIMER_MODIFYING",
+        "TIMER_MODIFIED_AHEAD",
+        "TIMER_MODIFIED_DELAYED",
+        "TIMER_RUNNING_STOPPED",
+        "timerCalcDeadline",
+        "timerBuffer",
+        "timerSiftUp",
+        "timerSiftDown",
+        "timerHeapDoAdd",
+        "timerPop",
+        "timerRemoved",
+        "timerWakeTime",
+        "timerHeapAdjust",
+        "timerHeapTopAdjust",
+        "schedLiveTimerNew",
+        "schedLiveTimerTryStop",
+        "timerResetAt",
+        "schedLiveTimerRelease",
+        "timerTriggerProc",
+        "timerSchmonCheckProc",
+        "schedLiveTimerSleep",
+        "timerEarliest",
+        "timerDelayMs"
+      ],
+      "patterns": [
+        "var parent = \\(kept \\+ 2u64\\) / TIMER_FORKS",
+        "let \\(aligned, base\\) = schedCallocAligned\\(cap \\* TW_SIZE \\+ 48u64, 64u64\\)",
+        "atomicFence\\(MEMORY_ORDER_SEQ_CST\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        "CJT_FLAG_AWAITING_FIRST",
+        "PROC_RUNQ_CAP",
+        "PROC_TOTAL_SIZE",
+        "SLAB_SLOTS",
+        "SLAB_HEADER",
+        "SLOT_BYTES",
+        "SLOT_LIMIT",
+        "SLOT_MARGIN",
+        "STACK_SLOT_STRIDE",
+        "SLAB_BYTES",
+        "SCH_MASKS",
+        "IDLE_MASK",
+        "TIMER_MASK",
+        "SCH_NEED_SPINNING",
+        "SCH_RETRY",
+        "allocSlabTask",
+        "freeSlabTask",
+        "procGlobalRead",
+        "procEnqueue",
+        "procStealFrom",
+        "schedTrampMpark",
+        "schedTrampMresched",
+        "schedTrampMraw",
+        "schedLiveCJThreadParkInForeign",
+        "schedLiveCJThreadReadyForBroadcast",
+        "injectRuns",
+        "wakeProcessors",
+        "elect",
+        "startBurst",
+        "tryRetire",
+        "probeDemand",
+        "procStopWithLastCheck",
+        "bindReserved",
+        "threadStop",
+        "nextRunnable",
+        "processorScheduleLoop",
+        "schmonCheckProcPreempt",
+        "allocScheduleStorage",
+        "scheduleProcessorsExitFrom",
+        "schedLiveSyscallEnter",
+        "schedTrampSyscallExit0",
+        "schedLiveSyscallExit",
+        "scheduleTimerExitProc",
+        "schedLiveScheduleExitMode",
+        "schedLiveBindOSThread",
+        "unbindWorker",
+        "schedLiveExclusiveExecutor",
+        "schedAttachCarrier",
+        "schedDetachCarrier"
+      ],
+      "patterns": [
+        "let bytes = SCH_MASKS \\+ \\(\\(UInt64\\(n\\) \\+ 31u64\\) / 32u64\\) \\* 8u64",
+        "let index = \\(cjt - slab - SLAB_HEADER\\) / SLOT_BYTES"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/standalone.cj",
+      "symbols": [
+        "CJT_TLS",
+        "TASK_TLS_BYTES",
+        "dispatchSlot",
+        "returnFromTask",
+        "schedCanBrieflyPoll"
+      ],
+      "patterns": [
+        "let thr = rawReadU64\\(cjt \\+ CJT_OFF_THREAD\\)"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/netpoll_live.cj",
+      "symbols": [
+        "wakeTimerPoller",
+        "firstPollWaiter",
+        "pollIdle",
+        "schedLiveNetpollBreak"
+      ]
+    },
+    {
+      "file": "packages/rt_sched/cjthread.cj",
+      "symbols": [
+        "CJTHREAD_STATE_IDLE",
+        "CJTHREAD_STATE_READY",
+        "CJTHREAD_STATE_RUNNING",
+        "CJTHREAD_STATE_PENDING",
+        "CJTHREAD_STATE_SYSCALL",
+        "CJTHREAD_FLAG_AWAITING_FIRST_DISPATCH",
+        "ProcessorRunQueue",
+        "processorEnqueueLocal",
+        "processorPopLocal"
+      ]
+    }
+  ]
+}

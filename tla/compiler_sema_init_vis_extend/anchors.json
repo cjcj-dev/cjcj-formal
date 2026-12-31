@@ -1,0 +1,173 @@
+{
+  "suite": "llvm_smt/compiler_sema_init_vis_extend",
+  "anchors": [
+    {
+      "case": "init_dataflow_lattice_and_cfg",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "symbols": [
+        "private func MergeFlow(",
+        "private func CheckInitInIfExpr(",
+        "private func CheckInitInWhileExpr(",
+        "private func CheckInitInDoWhileExpr(",
+        "private func CheckInitInForInExpr(",
+        "private func CheckInitInTryExpr(",
+        "private func ApplyFinallyState(",
+        "private func NotAssignableVariable(",
+        "private func IsAllMembersInitialized(",
+        "let invalidThis = refExpr.isThis && refExpr.isAlone"
+      ]
+    },
+    {
+      "case": "init_findings_superclass_lambda_other_init",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "symbols": [
+        "if (superClasses.contains(superClass)) {",
+        "(left.astKind == ASTKind.REF_EXPR && !target.TestAttr(Attribute.INITIALIZED))",
+        "private func CheckInitInConstructors(",
+        "if (!IsOtherInit(fd.constructorCall)) {"
+      ]
+    },
+    {
+      "case": "vis_access_control_and_findings",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckAccess.cj",
+      "symbols": [
+        "private func AccessIsVisible(",
+        "public func SearchTargetDeclForProtectMember(",
+        "public func IsLegalAccess(",
+        "(let None <- (target as ClassLikeDecl))) {",
+        "public func IsTargetMemberVisibleToNode(",
+        "if (IsSameFile(node, target)) {"
+      ]
+    },
+    {
+      "case": "vis_sealed_open_abstract_decl_attrs",
+      "repo": "cjcj",
+      "file": "packages/sema/src/DeclAttributeChecker.cj",
+      "symbols": [
+        "private func CheckClassAttribute(",
+        "sema_non_abstract_class_cannot_be_sealed",
+        "private func CheckAttributesForPropAndFuncDeclInClass(",
+        "sema_invalid_member_visibility_in_class"
+      ]
+    },
+    {
+      "case": "vis_sealed_inheritance_and_subclassing",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "symbols": [
+        "public func TypeCheckClassLikeCheckSealedInheritance(",
+        "if (target.TestAttr(Attribute.IMPORTED) && !child.TestAttr(Attribute.IMPORTED)) {",
+        "public func TypeCheckClassLikeCheckAndAddSubDecls(",
+        "TypeCheckClassLikeIsDeclOpenToMock(superClass)"
+      ]
+    },
+    {
+      "case": "vis_finding_qualified_type_sealed_bypass",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/DeclCheck.cj",
+      "symbols": [
+        "if ((inheritedType as RefType).isSome() && inheritedType.GetTarget().isSome()) {",
+        "TypeCheckClassLikeCheckSealedInheritance(diagValue, classDecl, inheritedType)"
+      ]
+    },
+    {
+      "case": "vis_internal_type_use_and_extend_skip",
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/CheckInternalTypeUse.cj",
+      "symbols": [
+        "public func IsCompatibleAccessLevel(",
+        "private func IsAccessible(tyValue: Ty",
+        "public func CheckNominalDeclAccessLevelValidity(",
+        "if (id.astKind == ASTKind.EXTEND_DECL) {"
+      ]
+    },
+    {
+      "case": "extend_orphan_vis_specialization_and_findings",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "symbols": [
+        "public func CheckExtendGenerics(",
+        "public func CheckExtendOrphanRule(",
+        "public func SetExtendExternalAttr(",
+        "if (!TypeCheckClassLikeCheckSealedInheritance(diag, decl, inheritedType)) {",
+        "func CheckExtendInterfaces(",
+        "func CheckSpecializationExtendDupImstantation(",
+        "if (compareSuperInterfaceTy.HasGeneric() || compareSuperInterfaceTy.typeArgs.isEmpty()) {"
+      ]
+    },
+    {
+      "case": "extend_diamond_sequence_and_override_vis",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "symbols": [
+        "private func MergeModalDefaults(",
+        "private func DeterminingSkipExtendByInheritanceRelationship(",
+        "private func CheckExtendExportDependence(",
+        "public func UpdateInheritedMemberIfNeeded(",
+        "private func CheckAccessVisibility("
+      ]
+    },
+    {
+      "case": "extend_finding_asymmetric_inherit_relation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "symbols": [
+        "public func IsExtendInheritRelation(r: ExtendDecl, l: ExtendDecl): (Bool, Bool) {",
+        "let mapping = GenerateTypeMappingByTy(r.GetTy(), l.GetTy())"
+      ]
+    },
+    {
+      "case": "const_eval_overflow_checker",
+      "repo": "cjcj",
+      "file": "packages/chir/src/OverflowChecking.cj",
+      "symbols": [
+        "public static func IsIntOverflow(",
+        "public static func IsUIntOverflow(",
+        "public static func IsExpOverflow(",
+        "public static func IsTypecastOverflowForInt(",
+        "private func IsSignedAddOverflow(",
+        "private func IsSignedSubOverflow(",
+        "private func IsSignedMulOverflow(",
+        "private func IsSignedDivOverflow(",
+        "private func IsSignedModOverflow(",
+        "private func IsUnsignedAddOverflow(",
+        "private func IsUnsignedSubOverflow(",
+        "private func IsUnsignedMulOverflow(",
+        "let width = if (targetIsSigned) { SignedWidth(targetKind) } else { UnsignedWidth(targetKind) }",
+        "case _ => throw IllegalArgumentException(\"expected unsigned integer type kind\")"
+      ]
+    },
+    {
+      "case": "const_eval_bchir_interpreter_and_findings",
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+      "symbols": [
+        "private static let MAX_CALL_DEPTH: Int64 = 1024",
+        "private static let MAX_STEPS: Int64 = 1_000_000",
+        "private func EnterCall(",
+        "private func CastOrRaiseExceptionForInt(",
+        "private func CastOrRaiseExceptionForFloat(",
+        "private func InterpretTypeCastForFloat(",
+        "private func BinRegOpInt(",
+        "private func PushIfNotOverflow(",
+        "private func BinShiftOpIntCase(",
+        "if (shiftValue < 0 || shiftValue >= IValUtils.SizeOf(left.kind, is32BitPointer: is32BitPointer)) {",
+        "private func IsTypecastOverflowForFloat(",
+        "case TypeKind.TYPE_INT64 => (Float64(Int64.Min), Float64(Int64.Max))",
+        "case TypeKind.TYPE_UINT64 => (0.0, Float64(UInt64.Max))"
+      ]
+    },
+    {
+      "case": "const_eval_sema_checker",
+      "repo": "cjcj",
+      "file": "packages/sema/src/ConstEvaluationChecker.cj",
+      "symbols": [
+        "private func ChkExpr(expr: Expr, isWeak: Bool): Bool {",
+        "private func ChkAssignExpr(assign: AssignExpr, isWeak: Bool): Bool {"
+      ]
+    }
+  ]
+}

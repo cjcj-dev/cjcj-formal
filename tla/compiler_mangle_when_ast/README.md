@@ -1,0 +1,23 @@
+# Compiler mangling, @When and AST verification
+
+Run the full suite from this directory with Python 3.
+
+```sh
+python3 run_compiler_mangle_when_ast.py
+python3 run_compiler_mangle_when_ast.py --cjcj /tmp/wt_cjcj_integrated
+CJCJ_ROOT=/tmp/wt_cjcj_integrated python3 check_mangle_when_smt.py
+```
+
+Both entry points prefer `--cjcj`, then `CJCJ_ROOT`, then `/tmp/wt_cjcj_integrated`. They read source text without building or running the compiler. Z3 is required through the CLI, Python bindings or shared library. Each solver query has a 15,000 ms timeout. A proof requires a satisfiable premise and an unsatisfiable counterexample query. Unknown results, missing anchors, unexpected model failures and surviving mutants fail the run. Source discrepancies print as non-blocking `[FIND]` lines with locations resolved from that checkout.
+
+TLC runs when Java and a tools jar or a `tlc` launcher are available. Set `JAVA` and `TLA2TOOLS_JAR` to select a specific installation. The runner uses disposable directories here for TLC, including its negative traces. The default model and independent Python BFS each explore 1,358 states, including 900 ordered symbol pairs, 121 compression histories through depth four, 240 configurations, 64 position triples, 32 clone states and one root. Five TLC mutants must violate Safety. Python also mutates De Morgan evaluation and clone behavior.
+
+## Proof boundaries
+
+* **Names and symbols.** The SMT scan unrolls all ten possible decimal digits of a positive Int32 byte length. Two parses of the same stream must consume identical digits, payload bytes and end offsets. This requires a nonempty name whose first byte is not an ASCII digit. The guard-removal mutant admits ambiguity. Package keys use the standard codebook or a canonical package spelling with at most one organization separator and no literal single colon.
+* **Composition.** The string lemma cancels comparable prefix-free heads. The constructor queries instantiate its equal-tail conclusion at each cut and recover field equality by cancellation. Disjoint leading codes and list stops give the induction cases for recursively encoded children. A generic list ends at E or H according to its context. Complete top-level function signatures use external EOF. For example, `_CN1p1aHi` is a proper prefix of `_CN1p1aHil`. The TLA+ marker represents this boundary and adds no byte to compiler output.
+* **Identity.** The model compares normalized ABI keys. Class and interface share C, generic parameters use assigned ordinals, and file IDs are already assigned short names with a dollar terminator or 13-byte hash spellings. No hash collision freedom is assumed for distinct filenames. The ordinary ordinal domain is 0 through Int32.Max. The executable inverse reads the compiler's low-digit-first ordinals and high-digit-first Y references separately. This isolates the actual demangler discrepancy. Compression checks cover dictionary operations at leaf boundaries, including strict shortening and backward lookup. Other compiler-specific paths such as special entry points, modal signatures, arbitrary private paths and full tree traversal are outside the proof.
+* **Conditions.** The 15 targets are the union of hosts and cross tuples in `build/lib/platforms.mjs`. Source tables and triple spellings are checked against an independent release matrix. Mobile OS aliases also satisfy Linux. WASI P2 and P3 satisfy the common WASI predicate. Both backend spellings normalize to cjnative. A feature is a supplied string comparison, with missing keys rejected. De Morgan laws apply to truth values. The compiler restricts unary ! to Boolean builtin references. The version check covers numeric triples with components from 0 through 99.
+* **Positions and AST.** Position equality and ordering use line and column. CompareFileLineCol includes file ID. Z3 checks both compact bit masks and lexicographic laws on mathematical integers. Range ordering models the within-file PosAsc branch with descending ends. MakeRange repairs cross-file endpoints where adding one column is representable. Clone checks exercise ordered children, fresh identities, preserved sharing and spans for bounded expression DAGs. They extract child mappings from Clone.cj and compare them with ExprNodes.cj. Semantic links, cyclic graphs and arbitrary visitors are outside that model. Identifier checks include raw delimiters, interning under forced collisions and lexical tables.
+
+The models are source-anchored abstractions. The runner reports separate counterexamples for source algorithms that violate stronger properties. These witnesses come from source inspection and executable models, without invoking a compiler binary.

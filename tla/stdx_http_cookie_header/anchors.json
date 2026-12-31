@@ -1,0 +1,62 @@
+{
+  "suite": "tla/stdx_http_cookie_header",
+  "repo": "stdx",
+  "anchors": [
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/cookie.cj",
+      "symbols": ["Cookie", "toSetCookieString", "ISTOKENTABLE", "isCookieNameValid", "isCookieValueValid", "isCookieValueCharValid", "isCookieDomainValid", "isCookiePathValid", "isCookieExpiresValid"],
+      "patterns": ["0x21 <= byte && byte < 0x7f", "byte != 0x22 && byte != 0x2c && byte != 0x3b && byte != 0x5c"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/cookie_jar.cj",
+      "symbols": ["CookieJar", "CookieJarImpl", "CookieEntry", "toCookieString", "parseSetCookieHeader", "getAttributeNameAndValue", "parseAttributes", "parseExpires", "getCookiePath", "computeDefaultPath", "cononicalizeHostName", "storeCookies", "doStoreCookie", "storeCookieEntry", "hasSecureCookieGuard", "cookieEntries", "cookieCount", "getCookies", "cookies", "computeCookieEntryAttributes", "removeCookies", "removeExpiredCookiesInner", "removeExcessCookies", "removeCookieComparator", "getCookieComparator", "MAXCOOKIECOUNT", "MAXDOMAINCOOKIECOUNT", "MAX_COUNT_AFTER_REMOVE"],
+      "patterns": ["nameAndValue.split\\(\"=\", 2\\)", "cookieCount >= MAXCOOKIECOUNT", "domainCookieEntryArray\\[\\.\\.MAXDOMAINCOOKIECOUNT\\]", "t1.lastAccessTime > t2.lastAccessTime => LT"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/http_header.cj",
+      "symbols": ["HttpHeaders", "headerNames", "present", "overflow", "slot", "store", "lookup", "put", "remove", "reset", "add", "set", "get", "del", "getFirst", "getInternal", "checkFieldValue", "HeaderValue", "HeaderValueIterator", "writeTo", "SET_COOKIE_STR"],
+      "patterns": ["present \\|= 1 << id", "present &= !\\(1 << id\\)", "hv.add\\(value\\)", "put\\(key, id, HeaderValue\\(trimmed\\)\\)"]
+    },
+    {
+      "model": "check_cookie_header_smt", "repo": "stdx", "file": "src/stdx/net/http/str.cj",
+      "symbols": ["Str", "fieldBytes", "isHttpTokenByte", "isValidToken", "isValidHeaderValue", "headerCandidate", "headerId", "equals", "toLower", "hashCode"],
+      "patterns": ["toLower\\(a\\) != toLower\\(b\\)", "122 - 90", "h = \\(h << 5\\) \\+ h \\+ UInt32\\(toLower\\(raw\\[i\\]\\)\\)"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/message_utils.cj",
+      "symbols": ["toLowerCaseStr", "isTokenString", "checkValueBytes"]
+    },
+    {
+      "model": "check_cookie_header_smt", "repo": "stdx", "file": "src/stdx/net/http/cookie_jar.cj",
+      "symbols": ["domainMatch", "isIPAddress", "pathMatch", "END_TIME", "resolveExpiryTime", "parseExpire", "isCookieDateDelimiter", "splitCookieDateTokens", "parseCookieTimeToken", "parseCookieDayToken", "parseCookieMonthToken", "parseCookieYearToken", "CookieDateFields", "matchToken", "toDateTime", "parseCookieDate"],
+      "patterns": ["hostLower.endsWith\\(\"\\.\" \\+ domainLower\\) && !isIPAddress\\(hostLower\\)", "requestPath.startsWith\\(cookiePath\\)", "requestPath\\[cookiePath.size\\] == b'/'", "cookiePath\\[cookiePath.size - 1\\] == b'/'", "case \\(Some\\(deltaSeconds\\), _\\)", "100 \\* 365 \\* 24 \\* 60 \\* 60", "year: 9999, month: 1, dayOfMonth: 1", "adjustedYear >= 70 && adjustedYear <= 99"]
+    },
+    {
+      "model": "check_cookie_header_smt", "repo": "stdx", "file": "src/stdx/net/http/utils.cj",
+      "symbols": ["shortMonthForm", "shortDayOfWeekForm", "CachedHttpDate", "getRFC1123String", "writeTwoNum", "writeYear", "parseHeaderField", "checkBoundary"],
+      "patterns": ["Duration.second - Duration.nanosecond \\* now.nanosecond", "writeTwoNum\\(dateArr, t.second, 41\\)", "var i = 33"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/http_handler.cj",
+      "symbols": ["FileHandler", "handlerUpLoad", "MultipartReader", "MultipartParser", "readLine", "readUntilLF", "readPayload", "copyAndRead", "checkBoundaryEnd", "parseSection", "parseHeaderLine", "parseContentDisposition"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/net/http/constants.cj",
+      "symbols": ["MAX_LINE_SIZE"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/encoding/url/form.cj",
+      "symbols": ["Form", "MAX_URL_FORM_ITEMS", "ensureCanAddItem", "ensureData", "get", "getAll", "add", "set", "remove", "clone", "toEncodeString", "writeFormPart"],
+      "patterns": ["count = count - old.size \\+ 1", "isQuery: true", "buf\\[pos\\] = b'\\+'", "pos \\+= 2"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/encoding/url/url_util.cj",
+      "symbols": ["FORM_SAFE", "UNRESERVED", "HEX_BYTE_ARR", "decode", "validateEscapeUtf8Span"],
+      "patterns": ["FORM_SAFE = urlByteTable\\(UNRESERVED\\)"]
+    },
+    {
+      "model": "CookieJarHeaders", "repo": "stdx", "file": "src/stdx/encoding/url/url.cj",
+      "symbols": ["URL", "path", "rawPath", "parsePath", "checkAndDecode"]
+    }
+  ]
+}
