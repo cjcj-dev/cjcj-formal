@@ -1,0 +1,424 @@
+{
+  "anchors": [
+    {
+      "model": "TryEmitMathBitIntrinsic",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ApplyImpl.cj",
+      "symbols": [
+        "TryEmitMathBitIntrinsic"
+      ],
+      "line": 48,
+      "end_line": 148,
+      "decisions": 73,
+      "sha256": "15fc33117d5c3c3c1e2a0f53ed8a9e8c24f2438862d11b7468d89a63c563fcfd"
+    },
+    {
+      "model": "GenerateIntrinsic",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IntrinsicsDispatcher.cj",
+      "symbols": [
+        "GenerateIntrinsic"
+      ],
+      "line": 40,
+      "end_line": 228,
+      "decisions": 66,
+      "sha256": "378b776c1fdcc65f01a37182a18038b16fac196023251ab1a454fb52aa1a7a62"
+    },
+    {
+      "model": "IRBuilder2_CreateGEP",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IRBuilderMemory.cj",
+      "symbols": [
+        "IRBuilder2.CreateGEP"
+      ],
+      "line": 715,
+      "end_line": 831,
+      "decisions": 51,
+      "sha256": "95fee020e4da9b848101395de15036ec689626bd9f50e99891a7172dda27e867"
+    },
+    {
+      "model": "IsPureBitcodeOrArchive",
+      "repo": "cjcj",
+      "path": "packages/driver/src/DriverLLVM.cj",
+      "symbols": [
+        "IsPureBitcodeOrArchive"
+      ],
+      "line": 150,
+      "end_line": 213,
+      "decisions": 51,
+      "sha256": "eb1144ffc5a4f3f922de7b4e12cd7d2e181127016d19b331794b558eafb7602c"
+    },
+    {
+      "model": "readWasmImportedMemoryLimits",
+      "repo": "cjcj",
+      "path": "packages/driver/src/WasmJsProviderPackager.cj",
+      "symbols": [
+        "readWasmImportedMemoryLimits"
+      ],
+      "line": 65,
+      "end_line": 140,
+      "decisions": 50,
+      "sha256": "047145f69e4de9bfbf66712c08c942b3bad7e263a93ceb3fde7554cf9eb65a78"
+    },
+    {
+      "model": "SplitCallGraph_Assign",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CHIRSplitter.cj",
+      "symbols": [
+        "SplitCallGraph.Assign"
+      ],
+      "line": 1555,
+      "end_line": 1652,
+      "decisions": 49,
+      "sha256": "085f8756752bf57e70889e06f8a4c2e48c30f67c4f91da39fb38b0b14a29bef6"
+    },
+    {
+      "model": "IRBuilder2_TransformFuncArgs",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IRBuilderCall.cj",
+      "symbols": [
+        "IRBuilder2.TransformFuncArgs"
+      ],
+      "line": 248,
+      "end_line": 381,
+      "decisions": 49,
+      "sha256": "a422bfead0ae0f4e6c8f05f09055fa6b9f28d70507d138248fa6a95a11246786"
+    },
+    {
+      "model": "CjdSemanticType",
+      "repo": "cjcj",
+      "path": "packages/frontend/src/MergeAnnoFromCjd.cj",
+      "symbols": [
+        "CjdSemanticType"
+      ],
+      "line": 182,
+      "end_line": 284,
+      "decisions": 49,
+      "sha256": "114763633924a027692892152e78c7703afce14cbd6d8449da6a090f00877c3c"
+    },
+    {
+      "model": "ArenaCGTypeInfos_DefineConcrete",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ArenaCGTypeInfos.cj",
+      "symbols": [
+        "ArenaCGTypeInfos.DefineConcrete"
+      ],
+      "line": 187,
+      "end_line": 304,
+      "decisions": 48,
+      "sha256": "a7bfbf412a9e5b7370bec7d80ce0bb9b031f3c157e2d947d9133830b331194b8"
+    },
+    {
+      "model": "P3ComponentEncoder_SocketsBuiltin",
+      "repo": "cjcj",
+      "path": "packages/driver/src/WasmP3Component.cj",
+      "symbols": [
+        "P3ComponentEncoder.SocketsBuiltin"
+      ],
+      "line": 1623,
+      "end_line": 1686,
+      "decisions": 48,
+      "sha256": "36107e86f0f984d1a6b5475f1a7ecd58e0a8304a6208a9948632ff46da12a4a9"
+    },
+    {
+      "model": "ArenaCGModuleDeclarations_DeclareFunction",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ArenaCGModuleDeclarations.cj",
+      "symbols": [
+        "ArenaCGModuleDeclarations.DeclareFunction"
+      ],
+      "line": 451,
+      "end_line": 516,
+      "decisions": 40,
+      "sha256": "e48d874f338083d82bfb8da5f9d300f960a65517ceac250dab81f07390ab18e3"
+    },
+    {
+      "model": "CHIRSplitter_ComputeAdaptiveSplitNumFromStats",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CHIRSplitter.cj",
+      "symbols": [
+        "CHIRSplitter.ComputeAdaptiveSplitNumFromStats"
+      ],
+      "line": 539,
+      "end_line": 612,
+      "decisions": 39,
+      "sha256": "8c1f6b3b687e8dc18914d6a2bd28fe17d26a6e9a46d161a0b4b7e8a8a3c2ca64"
+    },
+    {
+      "model": "GenerateTypeCast",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/TypeCastImpl.cj",
+      "symbols": [
+        "GenerateTypeCast"
+      ],
+      "line": 516,
+      "end_line": 592,
+      "decisions": 39,
+      "sha256": "0672ea99c696c92e61e69b9f70e3d04df6f07238513ae03a009f6f1a3837eded"
+    },
+    {
+      "model": "RunArenaOptimization",
+      "repo": "cjcj",
+      "path": "packages/frontend/src/CodeGenBridge.cj",
+      "symbols": [
+        "RunArenaOptimization"
+      ],
+      "line": 376,
+      "end_line": 472,
+      "decisions": 39,
+      "sha256": "80166ee8df3522fb53e5ef3ac446432d2112aeefac99297d8b49e29b8d592402"
+    },
+    {
+      "model": "IsSameType",
+      "repo": "cjcj",
+      "path": "packages/frontend/src/MergeAnnoFromCjd.cj",
+      "symbols": [
+        "IsSameType"
+      ],
+      "line": 322,
+      "end_line": 426,
+      "decisions": 39,
+      "sha256": "92441601e9cfef46566018e6c49f8cbadfa7f5912b58c5b03f64b3da74113df9"
+    },
+    {
+      "model": "TryOutlineColdRaiseBlock",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ColdRaiseOutliner.cj",
+      "symbols": [
+        "TryOutlineColdRaiseBlock"
+      ],
+      "line": 921,
+      "end_line": 1130,
+      "decisions": 38,
+      "sha256": "7ef3822a637e653aadfa67b4cbd4f43710188c9f4c6e0e8effed253345868323"
+    },
+    {
+      "model": "ArenaCGTypeLayouts_Build",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "symbols": [
+        "ArenaCGTypeLayouts.Build"
+      ],
+      "line": 122,
+      "end_line": 189,
+      "decisions": 36,
+      "sha256": "524b3b6557cb22aabd6a009834e166cb879ab86a19ed0d9c41302b6649615e9f"
+    },
+    {
+      "model": "IRBuilder2_CreateBinaryTyped",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "symbols": [
+        "IRBuilder2.CreateBinaryTyped"
+      ],
+      "line": 71,
+      "end_line": 126,
+      "decisions": 36,
+      "sha256": "30a178dc4ba366e66c3bcbce910505cfb952e233e07c97d58cdea94ac966a00b"
+    },
+    {
+      "model": "GetOverflowIntrinsicInfo",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/OverflowDispatcher.cj",
+      "symbols": [
+        "GetOverflowIntrinsicInfo"
+      ],
+      "line": 851,
+      "end_line": 889,
+      "decisions": 36,
+      "sha256": "5f9e24c404ee20be3ecd5f7930e6ed4d67b50042e05a40f0b5dc3c2377addba0"
+    },
+    {
+      "model": "InlineCandidate",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CHIRSplitter.cj",
+      "symbols": [
+        "InlineCandidate"
+      ],
+      "line": 1116,
+      "end_line": 1144,
+      "decisions": 35,
+      "sha256": "9f883082d55dc16987fa6832e3706ab0aa16fc108528808d683da3b7a7ed15a4"
+    },
+    {
+      "model": "Linux_CJNATIVE_HasClosedWPDInputs",
+      "repo": "cjcj",
+      "path": "packages/driver/src/Linux_CJNATIVE.cj",
+      "symbols": [
+        "Linux_CJNATIVE.HasClosedWPDInputs"
+      ],
+      "line": 197,
+      "end_line": 250,
+      "decisions": 34,
+      "sha256": "710890d97afcb865d589ab21dca596e40bb45c00f4f976cc2f30fc6d0d88d44f"
+    },
+    {
+      "model": "Wasm_CJNATIVE_GenerateLinking",
+      "repo": "cjcj",
+      "path": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "symbols": [
+        "Wasm_CJNATIVE.GenerateLinking"
+      ],
+      "line": 248,
+      "end_line": 380,
+      "decisions": 33,
+      "sha256": "03311ed12e1077b2586587e11ebfdb7d4837d90117fb51ac4845b3620ec7951e"
+    },
+    {
+      "model": "GetLinkageTypeOfGlobalObject",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CGCommonDef.cj",
+      "symbols": [
+        "GetLinkageTypeOfGlobalObject"
+      ],
+      "line": 130,
+      "end_line": 187,
+      "decisions": 32,
+      "sha256": "9ce350e2e4da3d87fbd11e8e6640feaa47159ca56385548048d714811ea04443"
+    },
+    {
+      "model": "CGFunction_AddZeroInitForStructWithRefField",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CGFunction.cj",
+      "symbols": [
+        "CGFunction.AddZeroInitForStructWithRefField"
+      ],
+      "line": 323,
+      "end_line": 437,
+      "decisions": 32,
+      "sha256": "fcbdf4cd11879a1e6a34f47d56bf896c468d1af5542c095479bfd2a2c0aa624c"
+    },
+    {
+      "model": "CGPkgContext_IsRegisterABICandidate",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CGPkgContext.cj",
+      "symbols": [
+        "CGPkgContext.IsRegisterABICandidate"
+      ],
+      "line": 173,
+      "end_line": 205,
+      "decisions": 32,
+      "sha256": "07628159db53b7799f76f1d84feb9d5a8f9f54fea5430c9751c33c51b521e28c"
+    },
+    {
+      "model": "WaitForAnyToolFuture_Linux",
+      "repo": "cjcj",
+      "path": "packages/driver/src/ToolFuture.cj",
+      "symbols": [
+        "WaitForAnyToolFuture"
+      ],
+      "line": 543,
+      "end_line": 650,
+      "decisions": 32,
+      "sha256": "017d9e58fb73f2d6d5097b6b20839382d61dd0b48aa2cc677857691f145e4715"
+    },
+    {
+      "model": "ArenaCGFunctionSignature_Build",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ArenaCGModuleDeclarations.cj",
+      "symbols": [
+        "ArenaCGFunctionSignature.Build"
+      ],
+      "line": 52,
+      "end_line": 102,
+      "decisions": 31,
+      "sha256": "293a9bc717ddef42dbd2af77b9e2ad371041d7dfc94ff3342afc95ef88ee78a5"
+    },
+    {
+      "model": "MarkColdExitAccessorInlineHint",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ColdRaiseOutliner.cj",
+      "symbols": [
+        "MarkColdExitAccessorInlineHint"
+      ],
+      "line": 188,
+      "end_line": 261,
+      "decisions": 31,
+      "sha256": "618a2a71ab606140e0867ed95ebe0505b407c0c26177f71536210da5904b94cd"
+    },
+    {
+      "model": "IRBuilder2_TryCopySmallScalarSubaggregate",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IRBuilderAggregate.cj",
+      "symbols": [
+        "IRBuilder2.TryCopySmallScalarSubaggregate"
+      ],
+      "line": 356,
+      "end_line": 402,
+      "decisions": 30,
+      "sha256": "366d6bef318a7ca23d786664186e4ce6293792da715dab56c986f9b11bb791f9"
+    },
+    {
+      "model": "WaitForAnyToolFuture_macOS",
+      "repo": "cjcj",
+      "path": "packages/driver/src/ToolFuture.cj",
+      "symbols": [
+        "WaitForAnyToolFuture"
+      ],
+      "line": 688,
+      "end_line": 793,
+      "decisions": 30,
+      "sha256": "a537318720c7b6021ead10a557e2b65bf0c24fee5218aa8e22de0ae5b42a4d5a"
+    },
+    {
+      "model": "P3ComponentEncoder_AsyncBuiltin",
+      "repo": "cjcj",
+      "path": "packages/driver/src/WasmP3Component.cj",
+      "symbols": [
+        "P3ComponentEncoder.AsyncBuiltin"
+      ],
+      "line": 1525,
+      "end_line": 1557,
+      "decisions": 30,
+      "sha256": "f8965f7bafad1a729794ba90992382d847b2d169ee7078849873101e07d37ce1"
+    },
+    {
+      "model": "SplitCallGraph_Coalesce",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/CHIRSplitter.cj",
+      "symbols": [
+        "SplitCallGraph.Coalesce"
+      ],
+      "line": 1474,
+      "end_line": 1535,
+      "decisions": 28,
+      "sha256": "3d9e8ad1957eeb9777fe7260c6183816ef2858b93f40e62797c6814028a4e024"
+    },
+    {
+      "model": "DIBuilder_CreateParameter",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/DIBuilder.cj",
+      "symbols": [
+        "DIBuilder.CreateParameter"
+      ],
+      "line": 425,
+      "end_line": 488,
+      "decisions": 28,
+      "sha256": "cd5d4c64c4de06a1ec006cfb04e33ab534c3a273f64d49c3ad28bb39feee27ad"
+    },
+    {
+      "model": "TryResolveConstantInt",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/OverflowDispatcher.cj",
+      "symbols": [
+        "TryResolveConstantInt"
+      ],
+      "line": 443,
+      "end_line": 497,
+      "decisions": 28,
+      "sha256": "7c88423d3e91296e032135cbd1ef6afafa7b961b0e25c7bba7aea320337b763b"
+    },
+    {
+      "model": "CastValueToType",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/TypeCastImpl.cj",
+      "symbols": [
+        "CastValueToType"
+      ],
+      "line": 594,
+      "end_line": 648,
+      "decisions": 28,
+      "sha256": "adc0e533755c46b29152d67ce8015280a869f78620177164ea068e154c1d05d5"
+    }
+  ]
+}

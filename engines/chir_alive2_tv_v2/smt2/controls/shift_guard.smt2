@@ -1,0 +1,66 @@
+; Wave 31 llvm @_CN4wave9rightMaskHms shift_guard
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_BV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg1 () (_ BitVec 16))
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun arg0 () (_ BitVec 64))
+(declare-fun src.value () (_ BitVec 64))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 64))
+(declare-fun dst.invalid () Bool)
+(assert
+ (let (($x680 (and true (not (bvuge arg1 (_ bv64 16))))))
+ (let ((?x436 (ite $x680 (_ bv0 2) (ite (and true (bvuge arg1 (_ bv64 16))) (_ bv1 2) (_ bv3 2)))))
+ (= src.class ?x436))))
+(assert
+ (let ((?x674 (bvand (bvlshr arg0 ((_ zero_extend 48) arg1)) (_ bv65535 64))))
+ (let (($x680 (and true (not (bvuge arg1 (_ bv64 16))))))
+ (let ((?x280 (ite $x680 ?x674 (_ bv0 64))))
+ (= src.value ?x280)))))
+(assert
+ (= src.invalid (or (= src.class (_ bv3 2)))))
+(assert
+ (let ((?x682 ((_ extract 6 0) arg1)))
+ (let (($x273 (bvule ?x682 (_ bv64 7))))
+ (let (($x357 (= ((_ extract 15 7) arg1) (_ bv0 9))))
+ (let (($x353 (and $x357 $x273)))
+ (let ((?x485 (ite $x353 (_ bv0 2) (_ bv3 2))))
+ (let (($x407 (bvsle (_ bv0 16) arg1)))
+ (let (($x586 (not $x353)))
+ (let (($x39 (and $x586 $x407)))
+ (let (($x742 (not $x407)))
+ (let (($x261 (and $x586 $x742)))
+ (let ((?x27 (ite $x261 (_ bv1 2) (ite $x39 (_ bv1 2) ?x485))))
+ (= dst.class ?x27)))))))))))))
+(assert
+ (let ((?x674 (bvand (bvlshr arg0 ((_ zero_extend 48) arg1)) (_ bv65535 64))))
+ (let ((?x682 ((_ extract 6 0) arg1)))
+ (let (($x273 (bvule ?x682 (_ bv64 7))))
+ (let (($x357 (= ((_ extract 15 7) arg1) (_ bv0 9))))
+ (let (($x353 (and $x357 $x273)))
+ (let ((?x492 (ite $x353 ?x674 (_ bv0 64))))
+ (= dst.value ?x492))))))))
+(assert
+ (let ((?x682 ((_ extract 6 0) arg1)))
+ (let (($x273 (bvule ?x682 (_ bv64 7))))
+ (let (($x357 (= ((_ extract 15 7) arg1) (_ bv0 9))))
+ (let (($x353 (and $x357 $x273)))
+ (let (($x468 (and $x353 false)))
+ (let ((?x318 ((_ zero_extend 48) arg1)))
+ (let (($x650 (bvuge ?x318 (_ bv64 64))))
+ (let (($x497 (and $x353 $x650)))
+ (let (($x556 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x556 $x497 $x468 $x468))))))))))))
+(assert
+ (let (($x505 (= dst.class (_ bv0 2))))
+ (let (($x681 (= src.class (_ bv0 2))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x681 $x505 (and (distinct src.value dst.value) true))))))
+(assert
+ (not src.invalid))
+(assert
+ (and (distinct dst.class (_ bv3 2)) true))
+(check-sat)
+(get-model)

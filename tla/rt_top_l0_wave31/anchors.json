@@ -1,0 +1,789 @@
+{
+  "suite": "rt_top_l0_wave31",
+  "wave": 31,
+  "repo": "cjcj-runtime",
+  "ranking": "SYMBOL_COVERAGE_REPORT.md cjcj-runtime ranks 1..40 (descending decisions, 32..16)",
+  "excluded": "rt_top50_l0_symbols",
+  "anchors": [
+    {
+      "model": "W31_01_rtResolveGenericType",
+      "rank": 1,
+      "decisions": 32,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_apply.cj",
+      "symbols": [
+        {
+          "name": "rtResolveGenericType",
+          "line": 181
+        }
+      ],
+      "patterns": [
+        "if (gti == 0u64 || depth > 16u32) { return 0u64 }",
+        "tLimit = if (dCnt > 1u64) { 1u64 } else { dCnt }",
+        "loaderGetOrCreateTypeInfo(tt, UInt32(cnt), resolvedPtr)"
+      ]
+    },
+    {
+      "model": "W31_02_loaderGetOrCreateTypeInfoForReflect",
+      "rank": 2,
+      "decisions": 25,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": [
+        {
+          "name": "loaderGetOrCreateTypeInfoForReflect",
+          "line": 1556
+        }
+      ],
+      "patterns": [
+        "if (rawPtr == 0u64 || len == 0u64 || len > 255u64 ||",
+        "if (len != 1u64) { return 0u64 }",
+        "if (!timSatisfiesConstraint(actualTi, cTi)) { return 0u64 }"
+      ]
+    },
+    {
+      "model": "W31_03_isTupleTypeOfImpl",
+      "rank": 3,
+      "decisions": 24,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_typeinfo.cj",
+      "symbols": [
+        {
+          "name": "isTupleTypeOfImpl",
+          "line": 1136
+        }
+      ],
+      "patterns": [
+        "base = CJW_OBJECT_HEADER_SIZE",
+        "if (fieldNum > 0u16 && (tiFields == 0u32 || tgtFields == 0u32 || tiOffs == 0u32))",
+        "if (isTupleTypeOfImpl(obj + offset, fTi, fTgt) == 0u8) { return 0u8 }"
+      ]
+    },
+    {
+      "model": "W31_04_dcType",
+      "rank": 4,
+      "decisions": 23,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangle_decompress.cj",
+      "symbols": [
+        {
+          "name": "dcType",
+          "line": 487
+        }
+      ],
+      "patterns": [
+        "if (idx >= dmLen(s) || hg(cx, DM_OVF) != 0u64)",
+        "return if (dmAt(cx, s, idx + 1u64) == b'h') { idx + 2u64 } else { idx }",
+        "dcPop(cx, cp, saved)"
+      ]
+    },
+    {
+      "model": "W31_05_dmNested",
+      "rank": 5,
+      "decisions": 23,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "symbols": [
+        {
+          "name": "dmNested",
+          "line": 672
+        }
+      ],
+      "patterns": [
+        "let slot = slots + (i % DM_MAX_ARGS) * 8u64",
+        "if (i != 0u64 && i % DM_MAX_ARGS == 0u64)",
+        "let remaining = if (i == 0u64) { 0u64 } else { (i - 1u64) % DM_MAX_ARGS + 1u64 }"
+      ]
+    },
+    {
+      "model": "W31_06_matchActionChain",
+      "rank": 6,
+      "decisions": 23,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/eh_lsda.cj",
+      "symbols": [
+        {
+          "name": "LsdaHeaderView.matchActionChain",
+          "line": 256
+        }
+      ],
+      "patterns": [
+        "while (guardSteps < 4096u32)",
+        "if (curAddr < startAddr || curAddr >= endAddr)",
+        "actionPtr = offsetBasePtr + nextOffDec.value"
+      ]
+    },
+    {
+      "model": "W31_07_dmOperator",
+      "rank": 7,
+      "decisions": 22,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangle_text.cj",
+      "symbols": [
+        {
+          "name": "dmOperator",
+          "line": 353
+        }
+      ],
+      "patterns": [
+        "return match (dmPairKey(cx, s, idx))",
+        "case 279u64 => dmLit8(cx, 0x5d5bu64, 2u64)",
+        "case 75u64 => dmLit8(cx, 0x2928u64, 2u64)"
+      ]
+    },
+    {
+      "model": "W31_08_rtEnumWord",
+      "rank": 8,
+      "decisions": 21,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_apply.cj",
+      "symbols": [
+        {
+          "name": "rtEnumWord",
+          "line": 293
+        }
+      ],
+      "patterns": [
+        "let flags = if (isTempEnum) { 0x4000u32 } else { rawReadU32(info + EI_OFF_MODIFIER) }",
+        "if ((flags & 0x2000u32) != 0u32)",
+        "if (receiver && (flags & 0x4000u32) != 0u32) { return obj }"
+      ]
+    },
+    {
+      "model": "W31_09_loaderIsTupleTypeOf",
+      "rank": 9,
+      "decisions": 21,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": [
+        {
+          "name": "loaderIsTupleTypeOf",
+          "line": 2054
+        }
+      ],
+      "patterns": [
+        "if (u1 != 0u32 && u1 == u2)",
+        "let off = UInt64(rawReadU32(offsets + idx * 4u64)) + base",
+        "if (!loaderIsTupleTypeOf(obj + off, fieldTi, targetFieldTi))"
+      ]
+    },
+    {
+      "model": "W31_10_loaderRegisterImagePrepared",
+      "rank": 10,
+      "decisions": 20,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/image_registry.cj",
+      "symbols": [
+        {
+          "name": "loaderRegisterImagePrepared",
+          "line": 698
+        }
+      ],
+      "patterns": [
+        "if (!cjHeaderIsValid(hdr))",
+        "if (!buildFunctionRanges(slot, hdr))",
+        "publishPcList(reg)"
+      ]
+    },
+    {
+      "model": "W31_11_timRecordTiLocked",
+      "rank": 11,
+      "decisions": 20,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": [
+        {
+          "name": "timRecordTiLocked",
+          "line": 393
+        }
+      ],
+      "patterns": [
+        "if (p == 0u64 && freeIdx == TIM_MAX_STATIC_TIS)",
+        "if (count >= TIM_MAX_STATIC_TIS)",
+        "if (idx == count) { atomicStoreReleaseU64(timU64Ptr(mgr + TIM_OFF_TI_COUNT), count + 1u64) }"
+      ]
+    },
+    {
+      "model": "W31_12_typeInfoIsClassSubTypeEh",
+      "rank": 12,
+      "decisions": 20,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_obj/object_header.cj",
+      "symbols": [
+        {
+          "name": "typeInfoIsClassSubTypeEh",
+          "line": 1165
+        }
+      ],
+      "patterns": [
+        "if (subVal.typeKind == TYPE_KIND_NOTHING)",
+        "if (targetUuid != 0u32 && subUuid != 0u32 && subUuid == targetUuid)",
+        "if (!curSuper.isNull() && curSuper.read(0).typeKind == TYPE_KIND_FUNC)"
+      ]
+    },
+    {
+      "model": "W31_13_pollOwned",
+      "rank": 13,
+      "decisions": 20,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/netpoll_live.cj",
+      "symbols": [
+        {
+          "name": "pollOwned",
+          "line": 513
+        }
+      ],
+      "patterns": [
+        "var maxEv = Int32(bufLen >> 1u32)",
+        "if (maxEv > POLL_EVENTS) { maxEv = POLL_EVENTS }",
+        "if (pd == PD_NETPOLL_BREAK)"
+      ]
+    },
+    {
+      "model": "W31_14_getMethodOuterTiLocked",
+      "rank": 14,
+      "decisions": 20,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_typeinfo.cj",
+      "symbols": [
+        {
+          "name": "getMethodOuterTiLocked",
+          "line": 1051
+        }
+      ],
+      "patterns": [
+        "if (index >= ftSize)",
+        "let outerSlot = wasmReadU32(ft + (UInt32(ftSize) + UInt32(index)) * 4u32)",
+        "if (index < sFtSize && wasmReadU32(sFt + UInt32(index) * 4u32) == fnPtr)"
+      ]
+    },
+    {
+      "model": "W31_15_dmPrimitive",
+      "rank": 15,
+      "decisions": 19,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangle_text.cj",
+      "symbols": [
+        {
+          "name": "dmPrimitive",
+          "line": 463
+        }
+      ],
+      "patterns": [
+        "case 117u64 => dmLit8(cx, 0x74696e55u64, 4u64)",
+        "case 68u64 => dmLit8(cx, 0x363174616f6c46u64, 7u64)",
+        "case 114u64 => dmLit16(cx, 0x6974614e746e4955u64, 0x6576u64, 10u64)"
+      ]
+    },
+    {
+      "model": "W31_16_rtApiLiveGetTaskRetWithTimeout",
+      "rank": 16,
+      "decisions": 18,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_live_api.cj",
+      "symbols": [
+        {
+          "name": "rtApiLiveGetTaskRetWithTimeout",
+          "line": 907
+        }
+      ],
+      "patterns": [
+        "let deadline = startNs + UInt64(timeoutNs)",
+        "if (nowNs >= deadline)",
+        "let w = osAddrWaitTimed32(statePtr, TASK_STATE_WAITING, liveTsPtr(tsBuf))"
+      ]
+    },
+    {
+      "model": "W31_17_loaderGetTypeInfoAnnotations",
+      "rank": 17,
+      "decisions": 18,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/reflect_runtime.cj",
+      "symbols": [
+        {
+          "name": "loaderGetTypeInfoAnnotations",
+          "line": 159
+        }
+      ],
+      "patterns": [
+        "if (ei == 0u64 || omEnumGetReflectVersion(ei) < 2u32)",
+        "if (ctorTi == ti || (ctorTi != 0u64 && selfUuid != 0u32 && rawReadU32(ctorTi + TI_OFF_UUID) == selfUuid))",
+        "return loaderBuildAnnotations(fnAddr, arrayTi)"
+      ]
+    },
+    {
+      "model": "W31_18_timFindExtensionDataAny",
+      "rank": 18,
+      "decisions": 18,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "symbols": [
+        {
+          "name": "timFindExtensionDataAny",
+          "line": 1695
+        }
+      ],
+      "patterns": [
+        "if (direct != 0u64 || tiIsGeneric(ti))",
+        "if (rawReadU64(ed + ED_OFF_WHERE_COND_FN) != 0u64) { unsafe { unstable.write(1u64) } }",
+        "while (cur != 0u64 && hops < 65536u64)"
+      ]
+    },
+    {
+      "model": "W31_19_netSockBind",
+      "rank": 19,
+      "decisions": 18,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        {
+          "name": "netSockBind",
+          "line": 280
+        }
+      ],
+      "patterns": [
+        "if (netType == NET_TYPE_TCP)",
+        "if (soType == NET_SOCK_STREAM)",
+        "return netSockHandleMake(UInt32(rawFd), netType, handleType)"
+      ]
+    },
+    {
+      "model": "W31_20___muloti4",
+      "rank": 20,
+      "decisions": 18,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_eh_reactor_jspi.cj",
+      "symbols": [
+        {
+          "name": "__muloti4",
+          "line": 1577
+        }
+      ],
+      "patterns": [
+        "var ov = (ah != 0u64) && (bh != 0u64)",
+        "if (magHi < lowProd.hi) { ov = true }",
+        "if (magHi > 0x8000000000000000u64 || (magHi == 0x8000000000000000u64 && lowProd.lo != 0u64))"
+      ]
+    },
+    {
+      "model": "W31_21_typeSize",
+      "rank": 21,
+      "decisions": 18,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_typeinfo.cj",
+      "symbols": [
+        {
+          "name": "typeSize",
+          "line": 160
+        }
+      ],
+      "patterns": [
+        "let fa = if (fk < 0i8) { 4u32 } else { UInt32(wasmReadU8(f + CJW_TI_ALIGN_OFFSET)) }",
+        "return alignUpU32(total, UInt32(wasmReadU8(ti + CJW_TI_ALIGN_OFFSET)))",
+        "let a = UInt32(wasmReadU8(comp + CJW_TI_ALIGN_OFFSET))"
+      ]
+    },
+    {
+      "model": "W31_22_rtSigCodeNameId",
+      "rank": 22,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_api/src/rt_signal_mutator.cj",
+      "symbols": [
+        {
+          "name": "rtSigCodeNameId",
+          "line": 238
+        }
+      ],
+      "patterns": [
+        "if (code < 0i32 && code >= -6i32)",
+        "return if (code >= 1i32 && code <= 4i32) { 7i32 + code } else { 12i32 }",
+        "return if (signal == RT_SIGABRT) { 37i32 } else { 38i32 }"
+      ]
+    },
+    {
+      "model": "W31_23_dcIsPrimitiveType",
+      "rank": 23,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangle_decompress.cj",
+      "symbols": [
+        {
+          "name": "dcIsPrimitiveType",
+          "line": 475
+        }
+      ],
+      "patterns": [
+        "ch == b'n' || ch == b'u' || ch == b'c'",
+        "ch == b'm' || ch == b'r' || ch == b'D' || ch == b'v'"
+      ]
+    },
+    {
+      "model": "W31_24_dmByPrefix",
+      "rank": 24,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "symbols": [
+        {
+          "name": "dmByPrefix",
+          "line": 930
+        }
+      ],
+      "patterns": [
+        "if (dmIsPrimitive(ch))",
+        "if (dmIsOperatorName(cx))",
+        "return if (k == b'0' || k == b'C') { dmFunctionType(cx) } else { dmReject(cx) }"
+      ]
+    },
+    {
+      "model": "W31_25_tiIsObject",
+      "rank": 25,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info.cj",
+      "symbols": [
+        {
+          "name": "tiIsObject",
+          "line": 290
+        }
+      ],
+      "patterns": [
+        "if (ti == 0u64 || rawReadU64(ti + TI_OFF_NAME) == 0u64)",
+        "rawReadU8(name + 9u64) == 79u8",
+        "rawReadU8(name + 14u64) == 116u8 && rawReadU8(name + 15u64) == 0u8"
+      ]
+    },
+    {
+      "model": "W31_26_winWaitReady",
+      "rank": 26,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/schdfd.cj",
+      "symbols": [
+        {
+          "name": "winWaitReady",
+          "line": 728
+        }
+      ],
+      "patterns": [
+        "if (ns == 0u64 || !schedOnWorker()) { return IO_FALLBACK }",
+        "if ((atomicLoadAcquireU64(netU64Ptr(entry + FD_OFF_REF)) & SCHDFD_CLOSING_BIT) != 0u64)",
+        "let _ = schedLiveTimerSleep(if (left < 1000000u64) { Int64(left) } else { 1000000i64 })"
+      ]
+    },
+    {
+      "model": "W31_27_netSockRecvfromTimeout",
+      "rank": 27,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        {
+          "name": "netSockRecvfromTimeout",
+          "line": 1228
+        }
+      ],
+      "patterns": [
+        "let saLenPtr = if (saPtr != 0u64)",
+        "if (timeoutNs != SOCK_NO_TIMEOUT && rem == 0u64)",
+        "let _ = netSockErrnoSet(mapWaitErr(wErr))"
+      ]
+    },
+    {
+      "model": "W31_28_schedLiveSetCJCommandLineArgs",
+      "rank": 28,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/sched_live.cj",
+      "symbols": [
+        {
+          "name": "schedLiveSetCJCommandLineArgs",
+          "line": 6125
+        }
+      ],
+      "patterns": [
+        "let ptrTableBytes = (n + 1u64) * 8u64",
+        "let allocBytes = (rawTotal + 4095u64) & (!4095u64)",
+        "let _ = vmemRelease(oldAddr, oldBytes)"
+      ]
+    },
+    {
+      "model": "W31_29_cjw_finalizer_register",
+      "rank": 29,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_wasm/wasm_gc.cj",
+      "symbols": [
+        {
+          "name": "cjw_finalizer_register",
+          "line": 584
+        }
+      ],
+      "patterns": [
+        "let need = g_npending + g_nfinalizers + 1u32",
+        "while (cap < need) { cap *= 2u32 }",
+        "g_nfinalizers += 1u32"
+      ]
+    },
+    {
+      "model": "W31_30_zCopySlotStream",
+      "rank": 30,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_mcc_barriers.cj",
+      "symbols": [
+        {
+          "name": "zCopySlotStream",
+          "line": 779
+        }
+      ],
+      "patterns": [
+        "if (dst > src && dst - src < copyLen)",
+        "if (off + 8u64 < cursor)",
+        "if (cursor < copyLen)"
+      ]
+    },
+    {
+      "model": "W31_31_zUpdateDynamicTenuring",
+      "rank": 31,
+      "decisions": 17,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "symbols": [
+        {
+          "name": "zUpdateDynamicTenuring",
+          "line": 516
+        }
+      ],
+      "patterns": [
+        "while (logRes < 8u64 && probe <= halfCap)",
+        "if (prevSum >= (currSum << 2u64))",
+        "let chosen = zCycleMax(lower, zCycleMin(raw, upper))"
+      ]
+    },
+    {
+      "model": "W31_32_elfVdsoClockGettime",
+      "rank": 32,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/elf_image.cj",
+      "symbols": [
+        {
+          "name": "elfVdsoClockGettime",
+          "line": 485
+        }
+      ],
+      "patterns": [
+        "if (page < 4096u64 || (page & (page - 1u64)) != 0u64) { return 0u64 }",
+        "if (stride != 56u64 || ph >= page || count * stride > page - ph) { return 0u64 }",
+        "if (sym > m.base && sym - m.base < size) { return sym }"
+      ]
+    },
+    {
+      "model": "W31_33_loaderSlotContainsAddr",
+      "rank": 33,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/image_registry.cj",
+      "symbols": [
+        {
+          "name": "loaderSlotContainsAddr",
+          "line": 403
+        }
+      ],
+      "patterns": [
+        "if (addr >= hdr && addr < hdr + CJ_HDR_SIZE_V2)",
+        "if (cb != 0u64 && cb <= addr && addr < ce)",
+        "if (cjHeaderTable(hdr, i).contains(addr))"
+      ]
+    },
+    {
+      "model": "W31_34_machoContainsRange",
+      "rank": 34,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/macho_image.cj",
+      "symbols": [
+        {
+          "name": "machoContainsRange",
+          "line": 458
+        }
+      ],
+      "patterns": [
+        "if (size - 1u64 > !0u64 - addr) { return false }",
+        "if (initprot != 0i32 && vmsize != 0u64)",
+        "if (delta < vmsize && size <= vmsize - delta)"
+      ]
+    },
+    {
+      "model": "W31_35_findDirectExtensionData",
+      "rank": 35,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_loader/src/type_info.cj",
+      "symbols": [
+        {
+          "name": "findDirectExtensionData",
+          "line": 172
+        }
+      ],
+      "patterns": [
+        "while ((generic && i < 65536u64) || (!generic && i < count && i < 65536u64))",
+        "if (extensionInterfaceType(ed) == itf && rawReadU64(ed + ED_OFF_WHERE_COND_FN) == 0u64)"
+      ]
+    },
+    {
+      "model": "W31_36_netSockStrToNetType",
+      "rank": 36,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        {
+          "name": "netSockStrToNetType",
+          "line": 138
+        }
+      ],
+      "patterns": [
+        "if (b0 == 116u8 && b1 == 99u8 && b2 == 112u8) { return NET_TYPE_TCP }",
+        "if (b0 == 100u8 && b1 == 111u8 && b2 == 109u8 &&",
+        "return NET_TYPE_BUTT"
+      ]
+    },
+    {
+      "model": "W31_37_netSockSendTimeout",
+      "rank": 37,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        {
+          "name": "netSockSendTimeout",
+          "line": 731
+        }
+      ],
+      "patterns": [
+        "let result = socketCompletion(rawFd, IO_WRITE, buf, UInt64(len), flags, rem)",
+        "if (result != IO_FALLBACK)",
+        "let _ = netSockErrnoSet(mapWaitErr(-result))"
+      ]
+    },
+    {
+      "model": "W31_38_netSockSendtoTimeout",
+      "rank": 38,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "symbols": [
+        {
+          "name": "netSockSendtoTimeout",
+          "line": 1104
+        }
+      ],
+      "patterns": [
+        "if (netType == NET_TYPE_TCP)",
+        "let _ = netSockErrnoSet(ERRNO_SOCK_NOT_REGISTERED)",
+        "netSchdfdWaitInlockTimeout(rawFd, SCHDFD_EV_WRITE, rem)"
+      ]
+    },
+    {
+      "model": "W31_39_widthSampleHost",
+      "rank": 39,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sched/width_ctl.cj",
+      "symbols": [
+        {
+          "name": "widthSampleHost",
+          "line": 844
+        }
+      ],
+      "patterns": [
+        "snap.logicalCpus = if (logicalCpus == 0u32) { 1u32 } else { logicalCpus }",
+        "let dirLen = widthResolveCgroupDir(dirPtr, 320u64, scratchPtr, 1024u64)",
+        "snap.memPressureHigh = snap.psiMemSomeAvg10Bp >= CTL_MEM_PRESSURE_BP_HIGH"
+      ]
+    },
+    {
+      "model": "W31_40_darwinEpollCtlCompat",
+      "rank": 40,
+      "decisions": 16,
+      "repo": "cjcj-runtime",
+      "file": "packages/rt_sys/src/platform_darwin.cj",
+      "symbols": [
+        {
+          "name": "darwinEpollCtlCompat",
+          "line": 1603
+        }
+      ],
+      "patterns": [
+        "return if (r1.isOk() || r2.isOk()) { SysResult.make(0i64) } else { r1 }",
+        "if (del.isErr() && del.errno() != SYS_ENOENT) { return del }",
+        "res = sysDarwinKqueueAdd(kq, fd, DARWIN_EVFILT_WRITE, kflags, udata)"
+      ]
+    }
+  ],
+  "finding_lines": [
+    {
+      "id": "F1",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "line": 966,
+      "text": "if (dmIsPrimitive(ch))"
+    },
+    {
+      "id": "F2",
+      "file": "packages/rt_eh/src/demangler.cj",
+      "line": 687,
+      "text": "if (ch == b'L')"
+    },
+    {
+      "id": "F3",
+      "file": "packages/rt_api/src/rt_live_api.cj",
+      "line": 954,
+      "text": "let deadline = startNs + UInt64(timeoutNs)"
+    },
+    {
+      "id": "F4",
+      "file": "packages/rt_sched/sched_live.cj",
+      "line": 6190,
+      "text": "let _ = vmemRelease(oldAddr, oldBytes)"
+    },
+    {
+      "id": "F5",
+      "file": "packages/rt_net/src/sock_core.cj",
+      "line": 143,
+      "text": "let b0 = rawReadU8(netStr)"
+    },
+    {
+      "id": "F6",
+      "file": "packages/rt_sys/src/platform_darwin.cj",
+      "line": 1635,
+      "text": "res = sysDarwinKqueueAdd(kq, fd, DARWIN_EVFILT_READ, kflags, udata)"
+    },
+    {
+      "id": "F7",
+      "file": "packages/rt_wasm/wasm_typeinfo.cj",
+      "line": 196,
+      "text": "let a = UInt32(wasmReadU8(comp + CJW_TI_ALIGN_OFFSET))"
+    },
+    {
+      "id": "F8",
+      "file": "packages/rt_wasm/wasm_gc.cj",
+      "line": 616,
+      "text": "while (cap < need) { cap *= 2u32 }"
+    },
+    {
+      "id": "F9",
+      "file": "packages/rt_loader/src/type_info_manager.cj",
+      "line": 2076,
+      "text": "let offsets = rawReadU64(ti + TI_OFF_FIELD_OFFSETS)"
+    },
+    {
+      "id": "F10",
+      "file": "packages/rt_zgc_cycle/src/z_relocate.cj",
+      "line": 557,
+      "text": "if (prevSum >= (currSum << 2u64))"
+    }
+  ]
+}

@@ -70,6 +70,8 @@ def paired(suite, names, text):
         "stdx_remaining_100pct", "stdx_final_100pct", "tools_final_100pct",
         "rt_top50_l0_symbols", "chir_top_l0_symbols", "sema_wasm_top_l0_symbols",
         "stdlib_stdx_tools_top_l0_symbols",
+        "rt_top_l0_wave31", "stdlib_stdx_tools_top_l0_wave31",
+        "cjcj_codegen_driver_top_l0", "cjcj_parse_macro_meta_top_l0",
     }
 
     if suite.startswith("wave") or base_name in WAVE_SUITES:
@@ -116,6 +118,10 @@ def paired(suite, names, text):
                     block.append(line)
         if base_name == "spec_ch13_to_ch17_conformance" and len(names) == 1:
             add(next(iter(names)), *proof_lines(lines))
+        if base_name == "stdlib_stdx_tools_top_l0_wave31":
+            for l in lines:
+                if m := re.match(r"^PASS \d+ (\w+) .* UNSAT \| KILLED .* SAT\b", l):
+                    add(m[1], l, l)
     elif suite.startswith("tla/"):
         if len(names) == 1:
             add(next(iter(names)), *proof_lines(lines))

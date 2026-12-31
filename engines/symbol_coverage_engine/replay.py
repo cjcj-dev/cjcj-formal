@@ -61,8 +61,14 @@ def execute(task):
             JAVA="/tmp/npt_tlc_dl/jre/bin/java",
             TLA2TOOLS_JAR="/tmp/npt_tlc_dl/tla2tools.jar",
             CJCJ_ROOT=str(ROOTS["cjcj"]),
+            CJCJ=str(ROOTS["cjcj"]),
             RT_ROOT=str(ROOTS["rt"]),
             RUNTIME_ROOT=str(ROOTS["rt"]),
+            CJCJ_RUNTIME=str(ROOTS["rt"]),
+            STDLIB_ROOT=str(ROOTS["stdlib"]),
+            STDX_ROOT=str(ROOTS["stdx"]),
+            TOOLS_ROOT=str(ROOTS["tools"]),
+            CJCJ_TOOLS_ROOT=str(ROOTS["tools"]),
         )
         try:
             p = subprocess.run(

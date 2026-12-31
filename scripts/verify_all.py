@@ -169,6 +169,8 @@ BFS_SCRIPTS = [
     ("tla:tools_final_100pct", ROOT / "tla/tools_final_100pct/run.py"),
     ("tla:rt_top50_l0_symbols", ROOT / "tla/rt_top50_l0_symbols/run.py"),
     ("tla:stdlib_stdx_tools_top_l0_symbols", ROOT / "tla/stdlib_stdx_tools_top_l0_symbols/run.py"),
+    ("tla:rt_top_l0_wave31", ROOT / "tla/rt_top_l0_wave31/run.py"),
+    ("tla:stdlib_stdx_tools_top_l0_wave31", ROOT / "tla/stdlib_stdx_tools_top_l0_wave31/run.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -225,6 +227,8 @@ SMT_SCRIPTS = [
     ("llvm_smt:sema_remaining_100pct", ROOT / "llvm_smt/sema_remaining_100pct/run.py"),
     ("llvm_smt:chir_top_l0_symbols", ROOT / "llvm_smt/chir_top_l0_symbols/run.py"),
     ("llvm_smt:sema_wasm_top_l0_symbols", ROOT / "llvm_smt/sema_wasm_top_l0_symbols/run.py"),
+    ("llvm_smt:cjcj_codegen_driver_top_l0", ROOT / "llvm_smt/cjcj_codegen_driver_top_l0/run.py"),
+    ("llvm_smt:cjcj_parse_macro_meta_top_l0", ROOT / "llvm_smt/cjcj_parse_macro_meta_top_l0/run.py"),
 ]
 
 SIBLING_PROBES = {

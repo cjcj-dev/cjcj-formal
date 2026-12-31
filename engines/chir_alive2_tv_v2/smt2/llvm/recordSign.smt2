@@ -1,0 +1,71 @@
+; Wave 31 llvm @_CN4wave10recordSignHRNY_6RecordE recordSign
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_BV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0.base () (_ BitVec 64))
+(declare-fun arg0.image () (_ BitVec 192))
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun src.value () (_ BitVec 1))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 1))
+(declare-fun dst.invalid () Bool)
+(assert
+ (and (distinct arg0.base (_ bv0 64)) true))
+(assert
+ (= (bvand arg0.base (_ bv7 64)) (_ bv0 64)))
+(assert
+ (bvule arg0.base (_ bv18446744073709551591 64)))
+(assert
+ (let ((?x252 ((_ extract 7 0) arg0.image)))
+ (let (($x185 (bvsle (_ bv0 8) ?x252)))
+ (let ((?x164 (ite $x185 (_ bv0 2) (_ bv3 2))))
+ (let (($x54 (not $x185)))
+ (let ((?x496 (ite $x54 (_ bv0 2) ?x164)))
+ (= src.class ?x496)))))))
+(assert
+ (let ((?x517 ((_ extract 143 128) arg0.image)))
+ (let (($x82 (bvsle (_ bv0 16) ?x517)))
+ (let ((?x161 (ite $x82 (_ bv1 1) (_ bv0 1))))
+ (let ((?x252 ((_ extract 7 0) arg0.image)))
+ (let (($x185 (bvsle (_ bv0 8) ?x252)))
+ (let (($x54 (not $x185)))
+ (let ((?x223 (ite $x54 ?x161 (ite $x185 (_ bv0 1) (_ bv0 1)))))
+ (= src.value ?x223)))))))))
+(assert
+ (= src.invalid (or (= src.class (_ bv3 2)))))
+(assert
+ (let ((?x252 ((_ extract 7 0) arg0.image)))
+ (let (($x185 (bvsle (_ bv0 8) ?x252)))
+ (let ((?x164 (ite $x185 (_ bv0 2) (_ bv3 2))))
+ (let (($x54 (not $x185)))
+ (let ((?x496 (ite $x54 (_ bv0 2) ?x164)))
+ (= dst.class ?x496)))))))
+(assert
+ (let ((?x517 ((_ extract 143 128) arg0.image)))
+ (let (($x82 (bvsle (_ bv0 16) ?x517)))
+ (let ((?x161 (ite $x82 (_ bv1 1) (_ bv0 1))))
+ (let ((?x252 ((_ extract 7 0) arg0.image)))
+ (let (($x185 (bvsle (_ bv0 8) ?x252)))
+ (let (($x54 (not $x185)))
+ (let ((?x223 (ite $x54 ?x161 (ite $x185 (_ bv0 1) (_ bv0 1)))))
+ (= dst.value ?x223)))))))))
+(assert
+ (let ((?x252 ((_ extract 7 0) arg0.image)))
+ (let (($x185 (bvsle (_ bv0 8) ?x252)))
+ (let (($x54 (not $x185)))
+ (let (($x200 (and $x54 false)))
+ (let (($x273 (and $x54 (and (distinct (bvand (bvadd arg0.base (_ bv16 64)) (_ bv0 64)) (_ bv0 64)) true))))
+ (let (($x250 (and $x185 false)))
+ (let (($x151 (and (distinct (bvand (bvadd arg0.base (_ bv0 64)) (_ bv0 64)) (_ bv0 64)) true)))
+ (let (($x153 (and true $x151)))
+ (let (($x290 (and true false)))
+ (let (($x115 (= dst.class (_ bv3 2))))
+ (let (($x264 (or $x115 $x290 $x153 $x250 $x250 $x250 $x250 $x200 $x273 $x200 $x200 $x200 $x200)))
+ (= dst.invalid $x264)))))))))))))
+(assert
+ (let (($x228 (= dst.class (_ bv0 2))))
+(let (($x172 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x172 $x228 (and (distinct src.value dst.value) true))))))
+(check-sat)

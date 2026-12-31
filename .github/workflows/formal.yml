@@ -553,8 +553,9 @@ jobs:
       - name: Install GCC, Clang, LLVM tools & Z3
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc clang llvm python3-z3
+          sudo apt-get install -y --no-install-recommends gcc clang llvm python3-z3 z3
           llvm-as --version || true
+          z3 -version || true
           python3 -c "import z3; print('z3', z3.get_version_string())"
       - name: Run LLVM/SMT, ABI, Anchors & Coverage Gate
         run: |
@@ -608,6 +609,7 @@ jobs:
           print(f"[PASS] chir_alive2_tv offline smt2 replay: total={len(files)} unsat={unsat} sat={sat} other={other}")
           assert len(files) == 75 and unsat == 59 and sat == 16 and other == 0
           EOF
+          python3 engines/chir_alive2_tv_v2/run.py --offline
       - name: Publish LLVM/ABI/Coverage Summary
         if: always()
         run: |

@@ -1,10 +1,10 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **184 个验证套件**（共 **188 个执行步骤**：134 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 36 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **7 套 Step A/B/C 零侵入分析与翻译验证引擎**。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **188 个验证套件**（共 **192 个执行步骤**：136 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 38 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **8 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
-## 1. TLA+ 并发、状态机与语言规范套件（134 组 / `tla/` 下 154 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（136 组 / `tla/` 下 154 规约）
 
-### `cjcj-runtime`（28 组 / 44 规约）
+### `cjcj-runtime`（29 组 / 44 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
@@ -35,6 +35,7 @@
 | `tla/spec_rt_zgc_barriers_stackmap` | `SpecRtZgcBarriers`（Wave 21 规范双向：ZGC 染色指针屏障、StateWord 位域、并发挂起栈扫描/StackMap 根与无锁转发 CAS + Z3） |
 | `tla/rt_remaining_100pct` | `Coordinator`、`Pending`（Wave 24：补齐 `cjcj-runtime` 剩余 22 份生产文件至 **138/138 = 100%** + 96 Z3 证明 + 6 TLC 运行） |
 | `tla/rt_top50_l0_symbols` | Wave 30 Top-L0：`cjcj-runtime` 33 个高决策点核心函数的分支级模型（36 正向证明 + 88 拒绝反例） |
+| `tla/rt_top_l0_wave31` | Wave 31 Top-L0：`cjcj-runtime` 次批 40 个高决策点核心函数分支级模型（40 正向定理 + 80 拒绝反例，覆盖 755 决策点） |
 
 ### `cjcj` 编译器（25 组 / 26 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -119,6 +120,7 @@
 | `tla/stdlib_remaining_100pct` | Wave 26：`stdlib` 剩余 94 份文件（48 Z3 证明 + 23 闭图 + 23 反例） |
 | `tla/stdlib_final_100pct` | Wave 28：`stdlib` 最终 108 份文件封顶 **100%**（55 Z3 证明 + 86 FSM + 31 反例） |
 | `tla/stdlib_stdx_tools_top_l0_symbols` | Wave 30 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓 29 个最高决策点符号（90 Z3 证明 + 72 反例，覆盖 2,113 决策点） |
+| `tla/stdlib_stdx_tools_top_l0_wave31` | Wave 31 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓次批 40 个高决策点符号（40 Z3 定理 + 40 反例，覆盖 1,327 决策点） |
 
 ### `cangjie-stdx`（26 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -189,7 +191,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（36 组 / 20 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（38 组 / 20 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -229,18 +231,21 @@
 | `llvm_smt/llvm_cangjie_upstream_passes` | `cjcj-llvm` W25 | `cjcj-llvm` 98 份上游仓颉定制 Pass/IR/CodeGen 文件（25 Z3 证明 + 27 反例，与既有 48 文件合计覆盖 118 份 `cjcj-llvm` 源码） |
 | `llvm_smt/chir_top_l0_symbols` | Compiler W30 | CHIR 12 个最高决策点 Top-L0 符号分支级模型（覆盖 2,083 静态决策点，全部升格至 L2） |
 | `llvm_smt/sema_wasm_top_l0_symbols` | Compiler W30 | Sema/Parse/AST/Wasm 14 个 Top-L0 符号分支级模型（539 Z3 证明 + 16,712 状态 + 32 反例） |
+| `llvm_smt/cjcj_codegen_driver_top_l0` | Compiler W31 | CodeGen/Driver/Frontend 35 个 Top-L0 符号分支级模型（43 Z3 定理 + 76 反例，覆盖 1,370 决策点） |
+| `llvm_smt/cjcj_parse_macro_meta_top_l0` | Compiler W31 | Parse/Macro/AST/Modules 35 个 Top-L0 符号分支级模型（35 Z3 定理 + 35 反例） |
 
 ---
 
-## 4. Step A/B/C 零侵入覆盖率、变异与翻译验证引擎（`engines/`，7 套）
+## 4. Step A/B/C 零侵入覆盖率、变异与翻译验证引擎（`engines/`，8 套）
 
 | 引擎目录 | 定位 | 核心成果与运行方式 |
 |---|---|---|
-| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,096 文件 / 55,893 符号 / 164,972 决策点；L2+L3 12.30%，`cjcj-runtime` 22.85%） |
+| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,096 文件 / 55,893 符号 / 164,972 决策点；L2+L3 **12.56%**，`cjcj-runtime` **23.67%**） |
 | `engines/cbmc_branch_mcdc` | Step A2 | 46 个 CBMC 桩真实 C 分支（**90.74%**）与 LLVM MC/DC（**79.11%**）覆盖率采集与门禁，含 30 个原生扩展驱动与单测 |
 | `engines/rt_branch_mutation` | Step B1 | `cjcj-runtime` 真实源码分支变异引擎与存活变异体分类台账（本地需预编译 `cjc` SDK 运行实时活动） |
 | `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
-| `engines/chir_alive2_tv` | Step C1 | 外部零侵入 CHIR Alive2 风格翻译验证（59/59 函数证明 + 16/16 反例；75 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
+| `engines/chir_alive2_tv` | Step C1 (v1) | 外部零侵入 CHIR Alive2 风格翻译验证（59/59 函数证明 + 16/16 反例；75 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
+| `engines/chir_alive2_tv_v2` | Step C1 (v2) | Wave 31 外部 CHIR/LLVM/SSA 翻译验证（新增 77 复杂函数，与 v1 合计 136 函数；165/165 UNSAT 精化含 11 项 LLVM mem2reg SSA + 33/33 变异反例；198 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
 | `engines/chir_to_llvm_tv` | Step C2 | 外部零侵入 CHIR→LLVM 降级翻译验证（56 函数 / 583 UNSAT 义务 + 25/25 合法 LLVM 变异反例） |
 | `engines/chir_smt_corpus` | Step C3 | 真实生产包 CHIR SMT 语料提取与校验引擎（覆盖 `rt_*`、`stdlib`、`sema`/`chir` 语料） |
 
@@ -249,5 +254,5 @@
 ## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 183 份 `anchors.json`，验证 3,896 条文件锚点与 18,678 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 187 份 `anchors.json`，验证 4,046 条文件锚点与 18,828 个符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，138/138 文件 100%）与 `cjcj` 核心包（17/17，710/710 文件 100%）覆盖率门禁。

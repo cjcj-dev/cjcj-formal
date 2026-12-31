@@ -1,0 +1,56 @@
+; Wave 31 ssa @_CN4wave8byteFoldHj byteFold
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_BV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun arg0 () (_ BitVec 32))
+(declare-fun src.value () (_ BitVec 32))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 32))
+(declare-fun dst.invalid () Bool)
+(assert
+ (let ((?x440 (bvadd (_ bv0 64) (_ bv8 64))))
+ (let (($x351 (bvuge ?x440 (_ bv32 64))))
+ (let (($x462 (and true $x351)))
+ (let ((?x319 (bvadd ?x440 (_ bv8 64))))
+ (let (($x362 (bvuge ?x319 (_ bv32 64))))
+ (let (($x368 (and true $x362)))
+ (let ((?x51 (ite $x368 (_ bv1 2) (ite $x462 (_ bv1 2) (ite (and true (bvuge (_ bv0 64) (_ bv32 64))) (_ bv1 2) (_ bv3 2))))))
+ (let ((?x384 (bvadd ?x319 (_ bv8 64))))
+ (let (($x459 (bvuge ?x384 (_ bv32 64))))
+ (let (($x461 (and true $x459)))
+ (let ((?x36 (ite true (_ bv0 2) (ite $x461 (_ bv1 2) ?x51))))
+ (= src.class ?x36)))))))))))))
+(assert
+ (let ((?x280 (bvand (bvlshr arg0 ((_ extract 31 0) (bvadd (bvadd (bvadd (_ bv0 64) (_ bv8 64)) (_ bv8 64)) (_ bv8 64)))) (_ bv255 32))))
+ (let ((?x310 (bvadd (bvadd (_ bv0 32) (bvand (bvlshr arg0 ((_ extract 31 0) (_ bv0 64))) (_ bv255 32))) (bvand (bvlshr arg0 ((_ extract 31 0) (bvadd (_ bv0 64) (_ bv8 64)))) (_ bv255 32)))))
+ (let ((?x377 (bvadd ?x310 (bvand (bvlshr arg0 ((_ extract 31 0) (bvadd (bvadd (_ bv0 64) (_ bv8 64)) (_ bv8 64)))) (_ bv255 32)))))
+ (let ((?x364 (bvadd ?x377 ?x280)))
+ (let ((?x467 (ite true ?x364 (_ bv0 32))))
+ (= src.value ?x467)))))))
+(assert
+ (= src.invalid (or (= src.class (_ bv3 2)))))
+(assert
+ (let ((?x339 (ite true (_ bv0 2) (_ bv3 2))))
+ (= dst.class ?x339)))
+(assert
+ (let ((?x280 (bvand (bvlshr arg0 ((_ extract 31 0) (bvadd (bvadd (bvadd (_ bv0 64) (_ bv8 64)) (_ bv8 64)) (_ bv8 64)))) (_ bv255 32))))
+ (let ((?x310 (bvadd (bvadd (_ bv0 32) (bvand (bvlshr arg0 ((_ extract 31 0) (_ bv0 64))) (_ bv255 32))) (bvand (bvlshr arg0 ((_ extract 31 0) (bvadd (_ bv0 64) (_ bv8 64)))) (_ bv255 32)))))
+ (let ((?x377 (bvadd ?x310 (bvand (bvlshr arg0 ((_ extract 31 0) (bvadd (bvadd (_ bv0 64) (_ bv8 64)) (_ bv8 64)))) (_ bv255 32)))))
+ (let ((?x364 (bvadd ?x377 ?x280)))
+ (let ((?x467 (ite true ?x364 (_ bv0 32))))
+ (= dst.value ?x467)))))))
+(assert
+ (let (($x373 (and true (bvuge ((_ extract 31 0) (bvadd (bvadd (bvadd (_ bv0 64) (_ bv8 64)) (_ bv8 64)) (_ bv8 64))) (_ bv32 32)))))
+ (let (($x378 (and true (bvuge ((_ extract 31 0) (bvadd (bvadd (_ bv0 64) (_ bv8 64)) (_ bv8 64))) (_ bv32 32)))))
+ (let (($x22 (and true (bvuge ((_ extract 31 0) (bvadd (_ bv0 64) (_ bv8 64))) (_ bv32 32)))))
+ (let (($x323 (and true (bvuge ((_ extract 31 0) (_ bv0 64)) (_ bv32 32)))))
+ (let (($x400 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x400 $x323 $x22 $x378 $x373))))))))
+(assert
+ (let (($x28 (= dst.class (_ bv0 2))))
+(let (($x379 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x379 $x28 (and (distinct src.value dst.value) true))))))
+(check-sat)

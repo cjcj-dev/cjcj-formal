@@ -1,0 +1,6534 @@
+{
+  "compiler": "Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
+  "compiler_sha256": "d18946181daf87af1ff1e6cf5d0383ecd5a2e189c45e518b5fe872777d14b45e",
+  "sdk": "/tmp/final_stack_v5/sdk/cangjie",
+  "commands": {
+    "raw": [
+      "/tmp/final_stack_v5/sdk/cangjie/bin/cjc",
+      "wave.cj",
+      "-j",
+      "2",
+      "--output-type=staticlib",
+      "--int-overflow",
+      "wrapping",
+      "-O0",
+      "--emit-chir=raw",
+      "-o",
+      "wave.chir"
+    ],
+    "opt": [
+      "/tmp/final_stack_v5/sdk/cangjie/bin/cjc",
+      "wave.cj",
+      "-j",
+      "2",
+      "--output-type=staticlib",
+      "--int-overflow",
+      "wrapping",
+      "-O2",
+      "--emit-chir=opt",
+      "-o",
+      "wave.chir"
+    ],
+    "llvm": [
+      "/tmp/final_stack_v5/sdk/cangjie/bin/cjc",
+      "wave.cj",
+      "-j",
+      "2",
+      "--output-type=staticlib",
+      "--int-overflow",
+      "wrapping",
+      "-O2",
+      "--dump-ir",
+      "--apc-split-num",
+      "1"
+    ]
+  },
+  "promotion": [
+    "/tmp/final_stack_v5/sdk/cangjie/third_party/llvm/bin/opt",
+    "-passes=mem2reg",
+    "-S",
+    "final.ll",
+    "-o",
+    "ssa.ll"
+  ],
+  "z3_python": "5.5.0",
+  "assembler": "LLVM (http://llvm.org/):\n  LLVM version 23.1.8\n  Optimized build.",
+  "functions": {
+    "blendBits": {
+      "line": 179,
+      "symbol": "@_CN4wave9blendBitsHjjj",
+      "signature": [
+        "UInt32",
+        "UInt32",
+        "UInt32",
+        "UInt32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "Goto": 1,
+        "BitAnd": 2,
+        "BitNot": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "BitAnd": 2,
+        "BitNot": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "bundleSum": {
+      "line": 200,
+      "symbol": "@_CN4wave9bundleSumHRNY_6BundleE",
+      "signature": [
+        "@_CN4wave6BundleE",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "bundleTag": {
+      "line": 202,
+      "symbol": "@_CN4wave9bundleTagHRNY_6BundleE",
+      "signature": [
+        "@_CN4wave6BundleE",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "bundleTail": {
+      "line": 201,
+      "symbol": "@_CN4wave10bundleTailHRNY_6BundleE",
+      "signature": [
+        "@_CN4wave6BundleE",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "byteFold": {
+      "line": 66,
+      "symbol": "@_CN4wave8byteFoldHj",
+      "signature": [
+        "UInt32",
+        "UInt32"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 1,
+        "max_visits": 5
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Goto": 3,
+        "Constant": 5,
+        "Store": 5,
+        "Load": 5,
+        "LT": 1,
+        "Branch": 1,
+        "Exit": 2,
+        "RShift": 1,
+        "BitAnd": 1,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Constant": 5,
+        "Store": 5,
+        "Goto": 2,
+        "Load": 3,
+        "LT": 1,
+        "Branch": 1,
+        "Exit": 1,
+        "RShift": 1,
+        "BitAnd": 1,
+        "Add": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 6,
+        "paths": 1,
+        "max_visits": 5
+      },
+      "phi_count": 2
+    },
+    "cellClamp": {
+      "line": 122,
+      "symbol": "@_CN4wave9cellClampHCNY_4CellIsEs",
+      "signature": [
+        "Ref<@_CN4wave4CellIG_E<Int16>>",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 2,
+        "LT": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "GetElementRef": 2,
+        "Load": 3,
+        "LT": 1,
+        "Branch": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave4CellIG_E4readHv",
+        "@_CN4wave4CellIG_E6chooseHbG_"
+      ]
+    },
+    "cellGuard": {
+      "line": 123,
+      "symbol": "@_CN4wave9cellGuardHCNY_4CellIaEa",
+      "signature": [
+        "Ref<@_CN4wave4CellIG_E<Int8>>",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "GetElementRef": 1,
+        "Load": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave4CellIG_E4readHv"
+      ]
+    },
+    "cellPair": {
+      "line": 124,
+      "symbol": "@_CN4wave8cellPairHCNY_4CellIlEY2_b",
+      "signature": [
+        "Ref<@_CN4wave4CellIG_E<Int64>>",
+        "Ref<@_CN4wave4CellIG_E<Int64>>",
+        "Bool",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 3,
+        "Sub": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "GetElementRef": 3,
+        "Load": 4,
+        "Branch": 1,
+        "Sub": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave4CellIG_E4readHv",
+        "@_CN4wave4CellIG_E6chooseHbG_",
+        "@_CN4wave4CellIG_E4readHv"
+      ]
+    },
+    "cellRead": {
+      "line": 31,
+      "symbol": "@_CN4wave8cellReadHCNY_4CellIlE",
+      "signature": [
+        "Ref<@_CN4wave4CellIG_E<Int64>>",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 1,
+        "Constant": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "GetElementRef": 1,
+        "Load": 1,
+        "Constant": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave4CellIG_E4readHv"
+      ]
+    },
+    "cellSelect": {
+      "line": 32,
+      "symbol": "@_CN4wave10cellSelectHCNY_4CellIiEbi",
+      "signature": [
+        "Ref<@_CN4wave4CellIG_E<Int32>>",
+        "Bool",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Branch": 1,
+        "Load": 2,
+        "Store": 3,
+        "Exit": 1,
+        "GetElementRef": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave4CellIG_E6chooseHbG_"
+      ]
+    },
+    "cellXor": {
+      "line": 121,
+      "symbol": "@_CN4wave7cellXorHCNY_4CellIjEj",
+      "signature": [
+        "Ref<@_CN4wave4CellIG_E<UInt32>>",
+        "UInt32",
+        "UInt32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "GetElementRef": 1,
+        "Load": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave4CellIG_E4readHv"
+      ]
+    },
+    "checkedDelta": {
+      "line": 187,
+      "symbol": "@_CN4wave12checkedDeltaHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Add": 1,
+        "Sub": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Add": 1,
+        "Sub": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "checkedMix": {
+      "line": 189,
+      "symbol": "@_CN4wave10checkedMixHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "Add": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Constant": 1,
+        "Add": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "checkedQuot": {
+      "line": 185,
+      "symbol": "@_CN4wave11checkedQuotHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "clearBit": {
+      "line": 182,
+      "symbol": "@_CN4wave8clearBitHml",
+      "signature": [
+        "UInt64",
+        "Int64",
+        "UInt64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "LShift": 1,
+        "BitNot": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Constant": 1,
+        "LShift": 1,
+        "BitNot": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "coupled": {
+      "line": 71,
+      "symbol": "@_CN4wave7coupledHll",
+      "signature": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 6
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 1,
+        "max_visits": 6
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 6
+      },
+      "raw_ops": {
+        "Debug": 6,
+        "Allocate": 4,
+        "Goto": 3,
+        "Store": 7,
+        "Constant": 3,
+        "Load": 7,
+        "LT": 1,
+        "Branch": 1,
+        "BitXor": 1,
+        "Exit": 2,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 6,
+        "Allocate": 4,
+        "Store": 7,
+        "Constant": 3,
+        "Goto": 2,
+        "Load": 5,
+        "LT": 1,
+        "Branch": 1,
+        "BitXor": 1,
+        "Exit": 1,
+        "Add": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 6
+      },
+      "phi_count": 3
+    },
+    "crossShift": {
+      "line": 178,
+      "symbol": "@_CN4wave10crossShiftHjji",
+      "signature": [
+        "UInt32",
+        "UInt32",
+        "Int32",
+        "UInt32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "Goto": 1,
+        "LShift": 1,
+        "Constant": 1,
+        "Sub": 1,
+        "RShift": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "LShift": 1,
+        "Constant": 1,
+        "Sub": 1,
+        "RShift": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "divBias": {
+      "line": 170,
+      "symbol": "@_CN4wave7divBiasHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "Sub": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Constant": 1,
+        "Sub": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "divLoop": {
+      "line": 86,
+      "symbol": "@_CN4wave7divLoopHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 3,
+        "max_visits": 3
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 3,
+        "max_visits": 3
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 6,
+        "max_visits": 3
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 3,
+        "Goto": 3,
+        "Store": 5,
+        "Constant": 3,
+        "Load": 4,
+        "LT": 1,
+        "Branch": 1,
+        "Exit": 2,
+        "Div": 1,
+        "Add": 1
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 3,
+        "Store": 5,
+        "Constant": 3,
+        "Goto": 2,
+        "Load": 3,
+        "LT": 1,
+        "Branch": 1,
+        "Exit": 1,
+        "Div": 1,
+        "Add": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 10,
+        "paths": 6,
+        "max_visits": 3
+      },
+      "phi_count": 3
+    },
+    "divMask": {
+      "line": 172,
+      "symbol": "@_CN4wave7divMaskHtt",
+      "signature": [
+        "UInt16",
+        "UInt16",
+        "UInt16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 3,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 2,
+        "BitOr": 1,
+        "Div": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Constant": 2,
+        "BitOr": 1,
+        "Div": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "divTest": {
+      "line": 43,
+      "symbol": "@_CN4wave7divTestHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "downTo": {
+      "line": 61,
+      "symbol": "@_CN4wave6downToHll",
+      "signature": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Goto": 5,
+        "Constant": 4,
+        "Store": 7,
+        "Load": 7,
+        "GT": 2,
+        "Branch": 2,
+        "Exit": 2,
+        "Mul": 1,
+        "Sub": 1
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Constant": 4,
+        "Store": 7,
+        "Goto": 4,
+        "Load": 4,
+        "GT": 2,
+        "Branch": 2,
+        "Exit": 1,
+        "Mul": 1,
+        "Sub": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "phi_count": 3
+    },
+    "duoCell": {
+      "line": 125,
+      "symbol": "@_CN4wave7duoCellHRNY_3DuoIiECNY_4CellIiEb",
+      "signature": [
+        "@_CN4wave3DuoIG_E<Int32>",
+        "Ref<@_CN4wave4CellIG_E<Int32>>",
+        "Bool",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 1,
+        "Goto": 1,
+        "Not": 1,
+        "Apply": 2,
+        "Field": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Not": 1,
+        "Branch": 2,
+        "Load": 3,
+        "Field": 3,
+        "Store": 5,
+        "Goto": 4,
+        "Add": 1,
+        "Exit": 1,
+        "GetElementRef": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave3DuoIG_E4pickHb",
+        "@_CN4wave4CellIG_E6chooseHbG_"
+      ]
+    },
+    "duoDelta": {
+      "line": 117,
+      "symbol": "@_CN4wave8duoDeltaHRNY_3DuoIlEb",
+      "signature": [
+        "@_CN4wave3DuoIG_E<Int64>",
+        "Bool",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 2,
+        "Not": 1,
+        "Sub": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Branch": 2,
+        "Load": 2,
+        "Not": 1,
+        "Field": 4,
+        "Store": 5,
+        "Goto": 4,
+        "Sub": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave3DuoIG_E4pickHb",
+        "@_CN4wave3DuoIG_E4pickHb"
+      ]
+    },
+    "duoMask": {
+      "line": 118,
+      "symbol": "@_CN4wave7duoMaskHRNY_3DuoItEb",
+      "signature": [
+        "@_CN4wave3DuoIG_E<UInt16>",
+        "Bool",
+        "UInt16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Branch": 1,
+        "Load": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Field": 2,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave3DuoIG_E4pickHb"
+      ]
+    },
+    "duoMin": {
+      "line": 119,
+      "symbol": "@_CN4wave6duoMinHRNY_3DuoIiE",
+      "signature": [
+        "@_CN4wave3DuoIG_E<Int32>",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "LT": 1,
+        "Apply": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Field": 4,
+        "LT": 1,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave3DuoIG_E4pickHb"
+      ]
+    },
+    "duoNarrow": {
+      "line": 120,
+      "symbol": "@_CN4wave9duoNarrowHRNY_3DuoIlE",
+      "signature": [
+        "@_CN4wave3DuoIG_E<Int64>",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 1,
+        "Constant": 1,
+        "RShift": 1,
+        "NumericCast": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 1,
+        "Constant": 1,
+        "RShift": 1,
+        "NumericCast": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave3DuoIG_E3getHv"
+      ]
+    },
+    "duoPick": {
+      "line": 30,
+      "symbol": "@_CN4wave7duoPickHRNY_3DuoIiEb",
+      "signature": [
+        "@_CN4wave3DuoIG_E<Int32>",
+        "Bool",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Apply": 2,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Branch": 1,
+        "Load": 1,
+        "Field": 3,
+        "Add": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [
+        "@_CN4wave3DuoIG_E4pickHb",
+        "@_CN4wave3DuoIG_E3getHv"
+      ]
+    },
+    "floorBits": {
+      "line": 175,
+      "symbol": "@_CN4wave9floorBitsHsl",
+      "signature": [
+        "Int16",
+        "Int64",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "RShift": 2,
+        "Constant": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "RShift": 2,
+        "Constant": 1,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "guardedQuot": {
+      "line": 174,
+      "symbol": "@_CN4wave11guardedQuotHaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 3,
+        "Constant": 1,
+        "Equal": 1,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "Neg": 1,
+        "Div": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Constant": 1,
+        "Equal": 1,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Neg": 1,
+        "Goto": 2,
+        "Div": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "highByte": {
+      "line": 180,
+      "symbol": "@_CN4wave8highByteHj",
+      "signature": [
+        "UInt32",
+        "UInt8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "RShift": 1,
+        "BitXor": 1,
+        "NumericCast": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Constant": 1,
+        "RShift": 1,
+        "BitXor": 1,
+        "NumericCast": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "innerCount": {
+      "line": 81,
+      "symbol": "@_CN4wave10innerCountHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 8,
+        "paths": 1,
+        "max_visits": 9
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 1,
+        "max_visits": 9
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 1,
+        "max_visits": 9
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Goto": 5,
+        "Store": 7,
+        "Constant": 5,
+        "Load": 9,
+        "LT": 1,
+        "Branch": 2,
+        "Exit": 2,
+        "LE": 1,
+        "Add": 3,
+        "BitXor": 1
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Store": 7,
+        "Constant": 5,
+        "Goto": 4,
+        "Load": 4,
+        "LT": 1,
+        "Branch": 2,
+        "Exit": 1,
+        "LE": 1,
+        "Add": 3,
+        "BitXor": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 8,
+        "paths": 1,
+        "max_visits": 9
+      },
+      "phi_count": 4
+    },
+    "leftMask": {
+      "line": 176,
+      "symbol": "@_CN4wave8leftMaskHhj",
+      "signature": [
+        "UInt8",
+        "UInt32",
+        "UInt8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "LShift": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "LShift": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "lowBit": {
+      "line": 181,
+      "symbol": "@_CN4wave6lowBitHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Neg": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Neg": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "niche": {
+      "line": 39,
+      "symbol": "@_CN4wave5nicheHNNat6OptionICNat6ObjectEEi",
+      "signature": [
+        "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 2,
+        "Constant": 3,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Field": 2,
+        "Constant": 3,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "nicheFlip": {
+      "line": 110,
+      "symbol": "@_CN4wave9nicheFlipHNNat6OptionICNat6ObjectEEb",
+      "signature": [
+        "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
+        "Bool",
+        "Bool"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 2,
+        "Constant": 2,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1,
+        "Not": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Field": 2,
+        "Constant": 2,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2,
+        "Not": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "nicheGuard": {
+      "line": 114,
+      "symbol": "@_CN4wave10nicheGuardHNNat6OptionICNat6ObjectEEss",
+      "signature": [
+        "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 11,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 2,
+        "Constant": 2,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1,
+        "Div": 1
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Field": 2,
+        "Constant": 2,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2,
+        "Div": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "nicheTwo": {
+      "line": 111,
+      "symbol": "@_CN4wave8nicheTwoHNNat6OptionICNat6ObjectEEY2_",
+      "signature": [
+        "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
+        "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 18,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 9,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Goto": 13,
+        "Field": 4,
+        "Constant": 7,
+        "Equal": 4,
+        "Branch": 4,
+        "Load": 2,
+        "Store": 5,
+        "Exit": 2,
+        "StaticCast": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Field": 4,
+        "Constant": 7,
+        "Equal": 4,
+        "Branch": 4,
+        "Load": 2,
+        "Store": 5,
+        "Exit": 1,
+        "Goto": 4
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "optDiv": {
+      "line": 105,
+      "symbol": "@_CN4wave6optDivHNNat6OptionIaEa",
+      "signature": [
+        "@_CNat6OptionIG_E<Int8>",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 11,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 3,
+        "Constant": 2,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1,
+        "Div": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Field": 3,
+        "Constant": 2,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "StaticCast": 1,
+        "Div": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "optMask": {
+      "line": 104,
+      "symbol": "@_CN4wave7optMaskHNNat6OptionIjEj",
+      "signature": [
+        "@_CNat6OptionIG_E<UInt32>",
+        "UInt32",
+        "UInt32"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 3,
+        "Constant": 3,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1,
+        "BitXor": 1,
+        "BitAnd": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Field": 3,
+        "Constant": 3,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2,
+        "StaticCast": 1,
+        "BitXor": 1,
+        "BitAnd": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "optPair": {
+      "line": 107,
+      "symbol": "@_CN4wave7optPairHNNat6OptionIiEY2_",
+      "signature": [
+        "@_CNat6OptionIG_E<Int32>",
+        "@_CNat6OptionIG_E<Int32>",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 18,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 9,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Goto": 13,
+        "Field": 6,
+        "Constant": 5,
+        "Equal": 4,
+        "Branch": 4,
+        "Load": 2,
+        "Store": 5,
+        "Exit": 2,
+        "StaticCast": 2,
+        "Sub": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Field": 6,
+        "Constant": 5,
+        "Equal": 4,
+        "Branch": 4,
+        "Load": 2,
+        "Store": 5,
+        "Exit": 1,
+        "StaticCast": 2,
+        "Goto": 4,
+        "Sub": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "optPositive": {
+      "line": 106,
+      "symbol": "@_CN4wave11optPositiveHNNat6OptionIlE",
+      "signature": [
+        "@_CNat6OptionIG_E<Int64>",
+        "Bool"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 3,
+        "Constant": 4,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1,
+        "GT": 1
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Field": 3,
+        "Constant": 4,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Goto": 2,
+        "StaticCast": 1,
+        "GT": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "optTest": {
+      "line": 40,
+      "symbol": "@_CN4wave7optTestHNNat6OptionIsE",
+      "signature": [
+        "@_CNat6OptionIG_E<Int16>",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 7,
+        "Field": 3,
+        "Constant": 4,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "StaticCast": 1,
+        "Add": 1
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Field": 3,
+        "Constant": 4,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "StaticCast": 1,
+        "Add": 1,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "phaseIsOpen": {
+      "line": 101,
+      "symbol": "@_CN4wave11phaseIsOpenHNNY_5PhaseE",
+      "signature": [
+        "@_CN4wave5PhaseE",
+        "Bool"
+      ],
+      "raw": {
+        "blocks_visited": 11,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 9,
+        "StaticCast": 2,
+        "Constant": 5,
+        "Equal": 2,
+        "Branch": 2,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "StaticCast": 1,
+        "MultiBranch": 1,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 1,
+        "Constant": 3,
+        "Goto": 3
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "phaseMask": {
+      "line": 100,
+      "symbol": "@_CN4wave9phaseMaskHNNY_5PhaseEi",
+      "signature": [
+        "@_CN4wave5PhaseE",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 15,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 10,
+        "StaticCast": 4,
+        "Constant": 6,
+        "Equal": 4,
+        "Branch": 4,
+        "Load": 1,
+        "Store": 5,
+        "Exit": 2,
+        "BitAnd": 1,
+        "RShift": 1,
+        "Neg": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "StaticCast": 1,
+        "MultiBranch": 1,
+        "Load": 1,
+        "Store": 5,
+        "Exit": 2,
+        "Constant": 2,
+        "BitAnd": 1,
+        "Goto": 4,
+        "RShift": 1,
+        "Neg": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "phaseScore": {
+      "line": 99,
+      "symbol": "@_CN4wave10phaseScoreHNNY_5PhaseE",
+      "signature": [
+        "@_CN4wave5PhaseE",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 15,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 10,
+        "StaticCast": 4,
+        "Constant": 8,
+        "Equal": 4,
+        "Branch": 4,
+        "Load": 1,
+        "Store": 5,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "StaticCast": 1,
+        "MultiBranch": 1,
+        "Load": 1,
+        "Store": 5,
+        "Exit": 2,
+        "Constant": 4,
+        "Goto": 4
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "recordAdd": {
+      "line": 41,
+      "symbol": "@_CN4wave9recordAddHRNY_6RecordE",
+      "signature": [
+        "@_CN4wave6RecordE",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "recordChoose": {
+      "line": 199,
+      "symbol": "@_CN4wave12recordChooseHRNY_6RecordEb",
+      "signature": [
+        "@_CN4wave6RecordE",
+        "Bool",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 3,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "Field": 2,
+        "NumericCast": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Field": 2,
+        "Goto": 2,
+        "NumericCast": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "recordPack": {
+      "line": 198,
+      "symbol": "@_CN4wave10recordPackHRNY_6RecordE",
+      "signature": [
+        "@_CN4wave6RecordE",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "NumericCast": 2,
+        "Constant": 1,
+        "LShift": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "NumericCast": 2,
+        "Constant": 1,
+        "LShift": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "recordSign": {
+      "line": 197,
+      "symbol": "@_CN4wave10recordSignHRNY_6RecordE",
+      "signature": [
+        "@_CN4wave6RecordE",
+        "Bool"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 3,
+        "Field": 2,
+        "Constant": 3,
+        "LT": 1,
+        "Branch": 1,
+        "GE": 1,
+        "Store": 3,
+        "Load": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Field": 2,
+        "Constant": 3,
+        "LT": 1,
+        "Branch": 1,
+        "GE": 1,
+        "Store": 3,
+        "Goto": 2,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "remBias": {
+      "line": 171,
+      "symbol": "@_CN4wave7remBiasHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "Add": 1,
+        "Mod": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Constant": 1,
+        "Add": 1,
+        "Mod": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "remByte": {
+      "line": 173,
+      "symbol": "@_CN4wave7remByteHhh",
+      "signature": [
+        "UInt8",
+        "UInt8",
+        "UInt8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "Mod": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Mod": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "reverseSum": {
+      "line": 46,
+      "symbol": "@_CN4wave10reverseSumHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 7
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 1,
+        "max_visits": 7
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 7
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Goto": 3,
+        "Constant": 3,
+        "Store": 5,
+        "Load": 5,
+        "GT": 1,
+        "Branch": 1,
+        "Exit": 2,
+        "BitXor": 1,
+        "Add": 1,
+        "Sub": 1
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Constant": 3,
+        "Store": 5,
+        "Goto": 2,
+        "Load": 3,
+        "GT": 1,
+        "Branch": 1,
+        "Exit": 1,
+        "BitXor": 1,
+        "Add": 1,
+        "Sub": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 7
+      },
+      "phi_count": 2
+    },
+    "rightMask": {
+      "line": 177,
+      "symbol": "@_CN4wave9rightMaskHms",
+      "signature": [
+        "UInt64",
+        "Int16",
+        "UInt64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "Goto": 1,
+        "RShift": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "RShift": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "sigOk": {
+      "line": 103,
+      "symbol": "@_CN4wave5sigOkHNNY_6SignalE",
+      "signature": [
+        "@_CN4wave6SignalE",
+        "Bool"
+      ],
+      "raw": {
+        "blocks_visited": 14,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 10,
+        "Field": 4,
+        "Constant": 6,
+        "Equal": 3,
+        "Branch": 3,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 2,
+        "StaticCast": 2,
+        "GE": 1
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Field": 4,
+        "Constant": 6,
+        "Equal": 3,
+        "Branch": 3,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 1,
+        "StaticCast": 1,
+        "GE": 1,
+        "Goto": 3
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "sigScale": {
+      "line": 102,
+      "symbol": "@_CN4wave8sigScaleHNNY_6SignalEi",
+      "signature": [
+        "@_CN4wave6SignalE",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 14,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 10,
+        "Field": 5,
+        "Constant": 3,
+        "Equal": 3,
+        "Branch": 3,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 2,
+        "StaticCast": 2,
+        "NumericCast": 1,
+        "Sub": 1,
+        "Mul": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Field": 5,
+        "Constant": 3,
+        "Equal": 3,
+        "Branch": 3,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 1,
+        "StaticCast": 2,
+        "NumericCast": 1,
+        "Sub": 1,
+        "Goto": 3,
+        "Mul": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "sigValue": {
+      "line": 38,
+      "symbol": "@_CN4wave8sigValueHNNY_6SignalE",
+      "signature": [
+        "@_CN4wave6SignalE",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 14,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Goto": 10,
+        "Field": 5,
+        "Constant": 4,
+        "Equal": 3,
+        "Branch": 3,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 2,
+        "StaticCast": 2,
+        "NumericCast": 1
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 2,
+        "Field": 5,
+        "Constant": 4,
+        "Equal": 3,
+        "Branch": 3,
+        "Load": 1,
+        "Store": 4,
+        "Exit": 1,
+        "Goto": 3,
+        "StaticCast": 2,
+        "NumericCast": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "signExtend": {
+      "line": 183,
+      "symbol": "@_CN4wave10signExtendHj",
+      "signature": [
+        "UInt32",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "NumericCast": 2,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Constant": 1,
+        "BitAnd": 1,
+        "NumericCast": 2,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "steps": {
+      "line": 24,
+      "symbol": "@_CN4wave5stepsHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 8,
+        "paths": 7,
+        "max_visits": 6
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 7,
+        "max_visits": 6
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 7,
+        "max_visits": 6
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Goto": 5,
+        "Constant": 5,
+        "Store": 7,
+        "Load": 7,
+        "LT": 2,
+        "Branch": 2,
+        "Exit": 2,
+        "Mul": 1,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Constant": 5,
+        "Store": 7,
+        "Goto": 4,
+        "Load": 4,
+        "LT": 2,
+        "Branch": 2,
+        "Exit": 1,
+        "Mul": 1,
+        "Add": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 8,
+        "paths": 7,
+        "max_visits": 6
+      },
+      "phi_count": 3
+    },
+    "stopBit": {
+      "line": 76,
+      "symbol": "@_CN4wave7stopBitHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 8,
+        "paths": 13,
+        "max_visits": 7
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 13,
+        "max_visits": 7
+      },
+      "llvm": {
+        "blocks_visited": 9,
+        "paths": 7,
+        "max_visits": 7
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Goto": 5,
+        "Constant": 6,
+        "Store": 5,
+        "Load": 5,
+        "LT": 1,
+        "Branch": 2,
+        "Exit": 2,
+        "LShift": 1,
+        "BitAnd": 1,
+        "Equal": 1,
+        "Add": 1
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 3,
+        "Constant": 6,
+        "Store": 5,
+        "Goto": 4,
+        "Load": 2,
+        "LT": 1,
+        "Branch": 2,
+        "Exit": 1,
+        "LShift": 1,
+        "BitAnd": 1,
+        "Equal": 1,
+        "Add": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 9,
+        "paths": 7,
+        "max_visits": 7
+      },
+      "phi_count": 2
+    },
+    "strideMix": {
+      "line": 51,
+      "symbol": "@_CN4wave9strideMixHi",
+      "signature": [
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 6,
+        "max_visits": 6
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 6,
+        "max_visits": 6
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 6
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Goto": 3,
+        "Constant": 4,
+        "Store": 5,
+        "Load": 5,
+        "LE": 1,
+        "Branch": 1,
+        "Exit": 2,
+        "LShift": 1,
+        "BitXor": 1,
+        "Add": 1
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 3,
+        "Constant": 4,
+        "Store": 5,
+        "Goto": 2,
+        "Load": 3,
+        "LE": 1,
+        "Branch": 1,
+        "Exit": 1,
+        "LShift": 1,
+        "BitXor": 1,
+        "Add": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 5,
+        "paths": 1,
+        "max_visits": 6
+      },
+      "phi_count": 2
+    },
+    "triangular": {
+      "line": 56,
+      "symbol": "@_CN4wave10triangularHl",
+      "signature": [
+        "Int64",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 8,
+        "paths": 7,
+        "max_visits": 7
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 7,
+        "max_visits": 7
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 7,
+        "max_visits": 7
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 4,
+        "Goto": 5,
+        "Constant": 5,
+        "Store": 7,
+        "Load": 7,
+        "LE": 2,
+        "Branch": 2,
+        "Exit": 2,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 4,
+        "Constant": 5,
+        "Store": 7,
+        "Goto": 4,
+        "Load": 4,
+        "LE": 2,
+        "Branch": 2,
+        "Exit": 1,
+        "Add": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 8,
+        "paths": 7,
+        "max_visits": 7
+      },
+      "phi_count": 3
+    },
+    "tryEscape": {
+      "line": 158,
+      "symbol": "@_CN4wave9tryEscapeHsss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 15,
+        "paths": 9,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 2,
+        "Goto": 9,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryDiv": 1,
+        "Constant": 2,
+        "RaiseException": 2,
+        "RShift": 2
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 2,
+        "Store": 6,
+        "TryDiv": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "RShift": 2,
+        "RaiseException": 2,
+        "Constant": 1,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 2,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryLeft": {
+      "line": 133,
+      "symbol": "@_CN4wave7tryLeftHil",
+      "signature": [
+        "Int32",
+        "Int64",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 9,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryLShift": 1,
+        "Constant": 4,
+        "RaiseException": 2,
+        "Sub": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Store": 6,
+        "TryLShift": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "Constant": 3,
+        "Sub": 2,
+        "RaiseException": 2,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 3,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryMod": {
+      "line": 128,
+      "symbol": "@_CN4wave6tryModHss",
+      "signature": [
+        "Int16",
+        "Int16",
+        "Int16"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 11,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 9,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryMod": 1,
+        "Constant": 4,
+        "RaiseException": 2,
+        "BitXor": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Store": 6,
+        "TryMod": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "Constant": 3,
+        "BitXor": 2,
+        "RaiseException": 2,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 2,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryPath": {
+      "line": 148,
+      "symbol": "@_CN4wave7tryPathHaab",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Bool",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 12,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 12,
+        "paths": 4,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 2,
+        "Goto": 10,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 2,
+        "Constant": 3,
+        "TryDiv": 1,
+        "RaiseException": 2,
+        "BitXor": 2
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 2,
+        "Store": 6,
+        "Branch": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "TryDiv": 1,
+        "Goto": 2,
+        "Constant": 2,
+        "BitXor": 2,
+        "RaiseException": 2,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 2,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryQuot": {
+      "line": 33,
+      "symbol": "@_CN4wave7tryQuotHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 11,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 9,
+        "Constant": 5,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryDiv": 1,
+        "RaiseException": 2,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Constant": 6,
+        "Store": 6,
+        "TryDiv": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "RaiseException": 2,
+        "Load": 1,
+        "Add": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 2,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryReturn": {
+      "line": 163,
+      "symbol": "@_CN4wave9tryReturnHii",
+      "signature": [
+        "Int32",
+        "Int32",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 12,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 11,
+        "Store": 7,
+        "Load": 4,
+        "Exit": 3,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryDiv": 1,
+        "Constant": 5,
+        "RaiseException": 2,
+        "Add": 3
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 1,
+        "TryDiv": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Store": 2,
+        "Constant": 7,
+        "Add": 2,
+        "Exit": 2,
+        "RaiseException": 2
+      },
+      "llvm_invokes": 2,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryRight": {
+      "line": 138,
+      "symbol": "@_CN4wave8tryRightHta",
+      "signature": [
+        "UInt16",
+        "Int8",
+        "UInt16"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 10,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 9,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryRShift": 1,
+        "Constant": 4,
+        "RaiseException": 2,
+        "Add": 1,
+        "BitAnd": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Store": 6,
+        "TryRShift": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "Constant": 3,
+        "BitAnd": 2,
+        "RaiseException": 2,
+        "Add": 1,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 3,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryTwice": {
+      "line": 153,
+      "symbol": "@_CN4wave8tryTwiceHaaa",
+      "signature": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 11,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 6,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 17,
+        "paths": 7,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 2,
+        "Goto": 9,
+        "Store": 7,
+        "Load": 5,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryDiv": 2,
+        "Constant": 4,
+        "RaiseException": 2,
+        "Add": 3
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 2,
+        "Store": 7,
+        "TryDiv": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "Load": 3,
+        "Constant": 3,
+        "Add": 3,
+        "RaiseException": 2,
+        "Exit": 1
+      },
+      "llvm_invokes": 3,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tryUnsigned": {
+      "line": 143,
+      "symbol": "@_CN4wave11tryUnsignedHjj",
+      "signature": [
+        "UInt32",
+        "UInt32",
+        "UInt32"
+      ],
+      "raw": {
+        "blocks_visited": 10,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Goto": 9,
+        "Store": 6,
+        "Load": 3,
+        "Exit": 2,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "TryDiv": 1,
+        "Constant": 2,
+        "RaiseException": 2,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 3,
+        "Allocate": 2,
+        "Store": 6,
+        "TryDiv": 1,
+        "GetException": 2,
+        "Intrinsic": 2,
+        "InstanceOf": 1,
+        "Branch": 1,
+        "Goto": 2,
+        "Add": 2,
+        "RaiseException": 2,
+        "Constant": 1,
+        "Load": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 2,
+      "llvm_landingpads": 2,
+      "calls": []
+    },
+    "tupleDeep": {
+      "line": 205,
+      "symbol": "@_CN4wave9tupleDeepHT1_T1_alET1_siEE",
+      "signature": [
+        "Tuple<Tuple<Int8,Int64>,Tuple<Int16,Int32>>",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "NumericCast": 1,
+        "Add": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "tupleMix": {
+      "line": 42,
+      "symbol": "@_CN4wave8tupleMixHT1_iT1_siEE",
+      "signature": [
+        "Tuple<Int32,Tuple<Int16,Int32>>",
+        "Int32"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "BitXor": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "tupleQuot": {
+      "line": 204,
+      "symbol": "@_CN4wave9tupleQuotHT2_aaaE",
+      "signature": [
+        "Tuple<Int8,Int8,Int8>",
+        "Int8"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 7,
+        "paths": 3,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 3,
+        "Add": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 3,
+        "Add": 1,
+        "Div": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "tupleSwap": {
+      "line": 203,
+      "symbol": "@_CN4wave9tupleSwapHT1_llEb",
+      "signature": [
+        "Tuple<Int64,Int64>",
+        "Bool",
+        "Int64"
+      ],
+      "raw": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 4,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 5,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Goto": 3,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 2,
+        "Field": 4,
+        "Sub": 2
+      },
+      "opt_ops": {
+        "Debug": 2,
+        "Allocate": 2,
+        "Branch": 1,
+        "Load": 1,
+        "Store": 3,
+        "Exit": 1,
+        "Field": 4,
+        "Sub": 2,
+        "Goto": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "tupleWide": {
+      "line": 206,
+      "symbol": "@_CN4wave9tupleWideHT2_htjE",
+      "signature": [
+        "Tuple<UInt8,UInt16,UInt32>",
+        "UInt64"
+      ],
+      "raw": {
+        "blocks_visited": 2,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "opt": {
+        "blocks_visited": 1,
+        "paths": 2,
+        "max_visits": 1
+      },
+      "llvm": {
+        "blocks_visited": 2,
+        "paths": 1,
+        "max_visits": 1
+      },
+      "raw_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Goto": 1,
+        "Field": 2,
+        "NumericCast": 2,
+        "Constant": 1,
+        "LShift": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 2
+      },
+      "opt_ops": {
+        "Debug": 1,
+        "Allocate": 1,
+        "Field": 2,
+        "NumericCast": 2,
+        "Constant": 1,
+        "LShift": 1,
+        "BitOr": 1,
+        "Store": 1,
+        "Exit": 1
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": []
+    },
+    "unsignedSteps": {
+      "line": 91,
+      "symbol": "@_CN4wave13unsignedStepsHhh",
+      "signature": [
+        "UInt8",
+        "UInt8",
+        "UInt8"
+      ],
+      "raw": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "opt": {
+        "blocks_visited": 7,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "llvm": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "raw_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Goto": 5,
+        "Store": 7,
+        "Constant": 5,
+        "Load": 7,
+        "LT": 2,
+        "Branch": 2,
+        "Exit": 2,
+        "BitXor": 1,
+        "Add": 2
+      },
+      "opt_ops": {
+        "Debug": 4,
+        "Allocate": 4,
+        "Store": 7,
+        "Constant": 5,
+        "Goto": 4,
+        "Load": 4,
+        "LT": 2,
+        "Branch": 2,
+        "Exit": 1,
+        "BitXor": 1,
+        "Add": 2
+      },
+      "llvm_invokes": 0,
+      "llvm_landingpads": 0,
+      "calls": [],
+      "ssa": {
+        "blocks_visited": 8,
+        "paths": 5,
+        "max_visits": 5
+      },
+      "phi_count": 3
+    }
+  },
+  "layouts": {
+    "record.wave:Record": {
+      "bytes": 24,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        },
+        {
+          "offset": 8,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        },
+        {
+          "offset": 16,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        }
+      ]
+    },
+    "record.wave:Bundle": {
+      "bytes": 32,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        },
+        {
+          "offset": 8,
+          "bytes": 24,
+          "alignment": 8,
+          "bits": 0,
+          "fields": [
+            {
+              "offset": 0,
+              "bytes": 1,
+              "alignment": 1,
+              "bits": 8,
+              "fields": []
+            },
+            {
+              "offset": 8,
+              "bytes": 8,
+              "alignment": 8,
+              "bits": 64,
+              "fields": []
+            },
+            {
+              "offset": 16,
+              "bytes": 2,
+              "alignment": 2,
+              "bits": 16,
+              "fields": []
+            }
+          ]
+        }
+      ]
+    },
+    "ObjLayout.wave:Cell<Int16>": {
+      "bytes": 2,
+      "alignment": 2,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        }
+      ]
+    },
+    "ObjLayout.wave:Cell<Int8>": {
+      "bytes": 1,
+      "alignment": 1,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        }
+      ]
+    },
+    "ObjLayout.wave:Cell<Int64>": {
+      "bytes": 8,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        }
+      ]
+    },
+    "ObjLayout.wave:Cell<Int32>": {
+      "bytes": 4,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    },
+    "ObjLayout.wave:Cell<UInt32>": {
+      "bytes": 4,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    },
+    "record.wave:Duo<Int32>": {
+      "bytes": 8,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        },
+        {
+          "offset": 4,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    },
+    "record.wave:Duo<Int64>": {
+      "bytes": 16,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        },
+        {
+          "offset": 8,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        }
+      ]
+    },
+    "record.wave:Duo<UInt16>": {
+      "bytes": 4,
+      "alignment": 2,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        },
+        {
+          "offset": 2,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        }
+      ]
+    },
+    "enum.std.core:Option<Int8>": {
+      "bytes": 2,
+      "alignment": 1,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 1,
+          "fields": []
+        },
+        {
+          "offset": 1,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        }
+      ]
+    },
+    "enum.std.core:Option<UInt32>": {
+      "bytes": 8,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 1,
+          "fields": []
+        },
+        {
+          "offset": 4,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    },
+    "enum.std.core:Option<Int32>": {
+      "bytes": 8,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 1,
+          "fields": []
+        },
+        {
+          "offset": 4,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    },
+    "enum.std.core:Option<Int64>": {
+      "bytes": 16,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 1,
+          "fields": []
+        },
+        {
+          "offset": 8,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        }
+      ]
+    },
+    "enum.std.core:Option<Int16>": {
+      "bytes": 4,
+      "alignment": 2,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 1,
+          "fields": []
+        },
+        {
+          "offset": 2,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        }
+      ]
+    },
+    "enum.wave:Signal": {
+      "bytes": 8,
+      "alignment": 1,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 8,
+          "alignment": 1,
+          "bits": 0,
+          "fields": []
+        }
+      ]
+    },
+    "Tuple<Int8,Int64>": {
+      "bytes": 16,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        },
+        {
+          "offset": 8,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        }
+      ]
+    },
+    "Tuple<Int16,Int32>": {
+      "bytes": 8,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        },
+        {
+          "offset": 4,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    },
+    "Tuple<Tuple<Int8,Int64>,Tuple<Int16,Int32>>": {
+      "bytes": 24,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 16,
+          "alignment": 8,
+          "bits": 0,
+          "fields": [
+            {
+              "offset": 0,
+              "bytes": 1,
+              "alignment": 1,
+              "bits": 8,
+              "fields": []
+            },
+            {
+              "offset": 8,
+              "bytes": 8,
+              "alignment": 8,
+              "bits": 64,
+              "fields": []
+            }
+          ]
+        },
+        {
+          "offset": 16,
+          "bytes": 8,
+          "alignment": 4,
+          "bits": 0,
+          "fields": [
+            {
+              "offset": 0,
+              "bytes": 2,
+              "alignment": 2,
+              "bits": 16,
+              "fields": []
+            },
+            {
+              "offset": 4,
+              "bytes": 4,
+              "alignment": 4,
+              "bits": 32,
+              "fields": []
+            }
+          ]
+        }
+      ]
+    },
+    "Tuple<Int32,Tuple<Int16,Int32>>": {
+      "bytes": 12,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        },
+        {
+          "offset": 4,
+          "bytes": 8,
+          "alignment": 4,
+          "bits": 0,
+          "fields": [
+            {
+              "offset": 0,
+              "bytes": 2,
+              "alignment": 2,
+              "bits": 16,
+              "fields": []
+            },
+            {
+              "offset": 4,
+              "bytes": 4,
+              "alignment": 4,
+              "bits": 32,
+              "fields": []
+            }
+          ]
+        }
+      ]
+    },
+    "Tuple<Int8,Int8,Int8>": {
+      "bytes": 3,
+      "alignment": 1,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        },
+        {
+          "offset": 1,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        },
+        {
+          "offset": 2,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        }
+      ]
+    },
+    "Tuple<Int64,Int64>": {
+      "bytes": 16,
+      "alignment": 8,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        },
+        {
+          "offset": 8,
+          "bytes": 8,
+          "alignment": 8,
+          "bits": 64,
+          "fields": []
+        }
+      ]
+    },
+    "Tuple<UInt8,UInt16,UInt32>": {
+      "bytes": 8,
+      "alignment": 4,
+      "bits": 0,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "alignment": 1,
+          "bits": 8,
+          "fields": []
+        },
+        {
+          "offset": 2,
+          "bytes": 2,
+          "alignment": 2,
+          "bits": 16,
+          "fields": []
+        },
+        {
+          "offset": 4,
+          "bytes": 4,
+          "alignment": 4,
+          "bits": 32,
+          "fields": []
+        }
+      ]
+    }
+  },
+  "dumps": {
+    "raw.chir": "0df91b392ad3f931aaf871ed9f46b5ee32a2afa128613ab4799c2c5b6473ce6d",
+    "opt.chir": "24d6c4f038ab739679a48da92c3b7703d3e79d81565a61f70b044a91daef6f19",
+    "final.ll": "b51aab5b9c70fd728ffee1c992116664c9c31a3db6996afa6152ee6e94eb48bb",
+    "ssa.ll": "0136c44323f8d1bae4adff833efded3c937a1d00e9aa7701a81400c19e46e1cb"
+  },
+  "queries": {
+    "smt2/chir/blendBits.smt2": {
+      "function": "blendBits",
+      "stage": "chir",
+      "sha256": "9aa1a7194950b8eec76374c9008cef8c2d35727b9ded399e7d46963bd12eb1f8",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/blendBits.smt2": {
+      "function": "blendBits",
+      "stage": "llvm",
+      "sha256": "80d2e8ca24b9b9738cbde667a19c8f8341a0e98cecec3fbd0a1b8656c4eaf365",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/bundleSum.smt2": {
+      "function": "bundleSum",
+      "stage": "chir",
+      "sha256": "7635baec6819e972f88a70f60bc7a45b6f3a6325347898f78f2a71caeab181e4",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/bundleSum.smt2": {
+      "function": "bundleSum",
+      "stage": "llvm",
+      "sha256": "1dc7d39a26fd2547eebd44f59f1c7a24a2b25556012d6d921f28bad7f31cf862",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/struct_offset.smt2": {
+      "function": "bundleSum",
+      "stage": "llvm",
+      "sha256": "d8cac85d9592f573e5a03b96fcaf5f73d2dd32d023f280d47ccb482bcee8e516",
+      "expected": "sat",
+      "mutation": {
+        "before": "ptr %field, i32 0, i32 1",
+        "after": "ptr %field, i32 0, i32 0",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.image () (_ BitVec 256)\n    #x0000000000000000ffffffffffffffff00000000000000000000000000000000)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 64)\n    #x0000000000000000)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 64)\n    #xffffffffffffffff)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/bundleTag.smt2": {
+      "function": "bundleTag",
+      "stage": "chir",
+      "sha256": "a685694b626f63548303144184cbd5dc699c48b2a777bfe0ed35b14725c09efb",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/bundleTag.smt2": {
+      "function": "bundleTag",
+      "stage": "llvm",
+      "sha256": "c615872243724e41b46ebb436717a6f710adcc234f4130f656d9d382aba68c08",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/bundleTail.smt2": {
+      "function": "bundleTail",
+      "stage": "chir",
+      "sha256": "655670a63e1ff361aadc9001b1290b82e6001aa82b4561b10f786a502b13c213",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/bundleTail.smt2": {
+      "function": "bundleTail",
+      "stage": "llvm",
+      "sha256": "183748eb7c1b9f77d6579705d704c00dbdbe99cbe337f6cb46f3156883636245",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/byteFold.smt2": {
+      "function": "byteFold",
+      "stage": "chir",
+      "sha256": "404498af87547da5b09614fd15bc97f53fbb22f2dd083bf2b1b99ad8db1a4084",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/byteFold.smt2": {
+      "function": "byteFold",
+      "stage": "llvm",
+      "sha256": "3a68714a52a6867646f090a8e5803b5986f4c08ec87b6848cd778267d0bc521a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/byteFold.smt2": {
+      "function": "byteFold",
+      "stage": "ssa",
+      "sha256": "3534c8f06454b518abab10a616e08703f84fced8454132d5f97f4f040fce4e9c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/cellClamp.smt2": {
+      "function": "cellClamp",
+      "stage": "chir",
+      "sha256": "6072934e4ee716dcb871f7017854e1328aeecfa840030a9646864d72d382f615",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/cellClamp.smt2": {
+      "function": "cellClamp",
+      "stage": "llvm",
+      "sha256": "5f45e1f6fee124ccb59db29be0f1b01304f4daa9debe8f2c7825ee079964f931",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/cellGuard.smt2": {
+      "function": "cellGuard",
+      "stage": "chir",
+      "sha256": "92827806014c806e05dad3532abf674cf62d1fdcba1a6123dfb73da901c5203d",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/cellGuard.smt2": {
+      "function": "cellGuard",
+      "stage": "llvm",
+      "sha256": "794666ad7f9c90a409f0c589d1cae7a5759e9bd5b9b1d153cdf7f8aebeba6bea",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/cellPair.smt2": {
+      "function": "cellPair",
+      "stage": "chir",
+      "sha256": "bf316078e13ff65071900097f008eb21853fb74c3419a310bb746c2f9d0fedc6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/cellPair.smt2": {
+      "function": "cellPair",
+      "stage": "llvm",
+      "sha256": "3bab97c38313a081e298cea727872dc9b703b1831d9c74e5a82c0cc85f9bab2c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/cellRead.smt2": {
+      "function": "cellRead",
+      "stage": "chir",
+      "sha256": "ac05301aa003c050d937744c5d365b3ca7a245dcfa3fb21d7cc1e5ba34807a32",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/cellRead.smt2": {
+      "function": "cellRead",
+      "stage": "llvm",
+      "sha256": "f0ad8f898d90b4eeb6ff03939766587cf89967a81ca66d2805afbba7b420ff6f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/object_header.smt2": {
+      "function": "cellRead",
+      "stage": "llvm",
+      "sha256": "0b23b48a0807fa3b9cc2c00f02e26913f3e5b76230fc6c459cf1d073c24a4144",
+      "expected": "sat",
+      "mutation": {
+        "before": "ptr addrspace(1) %x, i32 1",
+        "after": "ptr addrspace(1) %x, i32 0",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun arg0.image () (_ BitVec 128)\n    #xffffffffffffffff0000000000000000)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 64)\n    #x0000000000000002)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 64)\n    #x0000000000000001)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/cellSelect.smt2": {
+      "function": "cellSelect",
+      "stage": "chir",
+      "sha256": "d1e4bded7b67d240c2b7fc0141b512ac7df98cabe4901f8a26b9ed164ee782b0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/cellSelect.smt2": {
+      "function": "cellSelect",
+      "stage": "llvm",
+      "sha256": "bd91010438997c299149ad242c0245268fe9efe689605e60e2ebeb1413a2ae03",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/inline_choice.smt2": {
+      "function": "cellSelect",
+      "stage": "chir",
+      "sha256": "10fe4c5a224ea7fa624124705219c5616b9f84f07ff7a31b965afe3bd9bf384c",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 207,
+          "op": "Branch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            4769,
+            4778,
+            4779
+          ],
+          "mode": 0,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:32:68"
+        },
+        "after": {
+          "eid": 207,
+          "op": "Branch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            4769,
+            4779,
+            4778
+          ],
+          "mode": 0,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:32:68"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg2 () (_ BitVec 32)\n    #x00000000)\n  (define-fun arg0.image () (_ BitVec 96)\n    #xffffffff0000000000000000)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun arg1 () (_ BitVec 1)\n    #b0)\n  (define-fun src.value () (_ BitVec 32)\n    #x00000000)\n  (define-fun dst.value () (_ BitVec 32)\n    #xffffffff)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/cellXor.smt2": {
+      "function": "cellXor",
+      "stage": "chir",
+      "sha256": "b43e7247dab6800c7bf208d0ab09726b49e54a5bb20216d3a723290a0c8be8a1",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/cellXor.smt2": {
+      "function": "cellXor",
+      "stage": "llvm",
+      "sha256": "f3b54d623bdf5ea45cbda393a4a2bb91249de9cff7a31c1512c408f4535e3261",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/checkedDelta.smt2": {
+      "function": "checkedDelta",
+      "stage": "chir",
+      "sha256": "02f581e4ecdf430932e4e6fadce6aec1af850e200b50fb5b251e67b7ac1960a7",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/checkedDelta.smt2": {
+      "function": "checkedDelta",
+      "stage": "llvm",
+      "sha256": "edc57bc876e9b50cab6a9b836b4d7a42e7ae829a0810cccfda70f9370d925cae",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/checkedMix.smt2": {
+      "function": "checkedMix",
+      "stage": "chir",
+      "sha256": "a51e6a5038888618e307442e620ae7e468cbb380b7ac10c1f474744b290cba10",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/checkedMix.smt2": {
+      "function": "checkedMix",
+      "stage": "llvm",
+      "sha256": "d18e24d828263e7f032b9b56ff39576595937d5c01a1b073d93d6063fca34d4c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/lost_check.smt2": {
+      "function": "checkedMix",
+      "stage": "chir",
+      "sha256": "6c0d5c553006ec67d434c909e60c8ac4763599fadcdefbef66372d3bc390f0fa",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 1476,
+          "op": "Add",
+          "out": 6377,
+          "ty": "Int8",
+          "args": [
+            6369,
+            6376
+          ],
+          "mode": 2,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:189:51"
+        },
+        "after": {
+          "eid": 1476,
+          "op": "Add",
+          "out": 6377,
+          "ty": "Int8",
+          "args": [
+            6369,
+            6376
+          ],
+          "mode": 1,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:189:51"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b10)\n  (define-fun arg0 () (_ BitVec 8)\n    #x7f)\n  (define-fun arg1 () (_ BitVec 8)\n    #x7e)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 8)\n    #x00)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 8)\n    #xfe)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/checkedQuot.smt2": {
+      "function": "checkedQuot",
+      "stage": "chir",
+      "sha256": "63c600224ebf03e9e3a9bfc0f3401417f028db586b5b55876b7abad1d184b7be",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/checkedQuot.smt2": {
+      "function": "checkedQuot",
+      "stage": "llvm",
+      "sha256": "395dd48ca17d8914b6cffe8c52bb221143ba64768ee398ae51e29efa8ba049d9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/div_overflow.smt2": {
+      "function": "checkedQuot",
+      "stage": "chir",
+      "sha256": "03cc3a02884a370be381a516e56e8842271f43151ff1f213c7945c1f82bae6c7",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 1462,
+          "op": "Div",
+          "out": 6356,
+          "ty": "Int16",
+          "args": [
+            6350,
+            6351
+          ],
+          "mode": 2,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:185:54"
+        },
+        "after": {
+          "eid": 1462,
+          "op": "Div",
+          "out": 6356,
+          "ty": "Int16",
+          "args": [
+            6350,
+            6351
+          ],
+          "mode": 1,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:185:54"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b10)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 16)\n    #xffff)\n  (define-fun arg0 () (_ BitVec 16)\n    #x8000)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 16)\n    #x8000)\n  (define-fun src.value () (_ BitVec 16)\n    #x0000)\n)"
+    },
+    "smt2/chir/clearBit.smt2": {
+      "function": "clearBit",
+      "stage": "chir",
+      "sha256": "f0a74be12b733a16ae049e4571e85e9dddd88b8a4f10ddeb075a75b654340311",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/clearBit.smt2": {
+      "function": "clearBit",
+      "stage": "llvm",
+      "sha256": "6b5547c9a72b6733ea4e67e349578cf52ac78e32d34bdc258b902cf9b2c97f1f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/coupled.smt2": {
+      "function": "coupled",
+      "stage": "chir",
+      "sha256": "6cf67adb53a6f8349a59223c492b55f9786a026484b8f3fc8d8a33533f20c1ae",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/coupled.smt2": {
+      "function": "coupled",
+      "stage": "llvm",
+      "sha256": "1966ee7ecf7cbceb388f1a73a7b21722cad7418c3043c50c7841b4ccc1e0661b",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/coupled.smt2": {
+      "function": "coupled",
+      "stage": "ssa",
+      "sha256": "d928d50e9fd03c64b2c5b8063d3fa24914a77c6e2d1b0d8ce6b560774c1acbca",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/phi_backedge.smt2": {
+      "function": "coupled",
+      "stage": "ssa",
+      "sha256": "e37f7db1a470f3b1b9f99e9f3a2fdbe5efde130a9e968e864e497d1206956e36",
+      "expected": "sat",
+      "mutation": {
+        "before": "[ %b.0, %bb4 ]",
+        "after": "[ %a.0, %bb4 ]",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg1 () (_ BitVec 64)\n    #x0000000000000014)\n  (define-fun arg0 () (_ BitVec 64)\n    #x0000000005555564)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 64)\n    #x000000001ffffe6c)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 64)\n    #x000000000aaaab04)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/crossShift.smt2": {
+      "function": "crossShift",
+      "stage": "chir",
+      "sha256": "b6073f81a59bc8d02b8530ebbb1aee862c249b11ec52f2846fac4537be00f336",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/crossShift.smt2": {
+      "function": "crossShift",
+      "stage": "llvm",
+      "sha256": "a9fa0922d378a5cd9a514a9a66a75d863d2305a84443845c179599418cf27dad",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/divBias.smt2": {
+      "function": "divBias",
+      "stage": "chir",
+      "sha256": "3c4416b0ef1926f011c112ed2dc99c19f198490bd70294d03cdce22e350972e1",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/divBias.smt2": {
+      "function": "divBias",
+      "stage": "llvm",
+      "sha256": "123db20edf2f0e74deba0aa3b5609e78eea25951cca944cf6287a9af4a876715",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/div_signedness.smt2": {
+      "function": "divBias",
+      "stage": "llvm",
+      "sha256": "e26ce0c7eaa58885b6fb80c469382bcbf508e147bff2d5693ebff123b6875068",
+      "expected": "sat",
+      "mutation": {
+        "before": "sdiv i16",
+        "after": "udiv i16",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 16)\n    #xffff)\n  (define-fun arg0 () (_ BitVec 16)\n    #xc001)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 16)\n    #x0000)\n  (define-fun src.value () (_ BitVec 16)\n    #x4000)\n)"
+    },
+    "smt2/chir/divLoop.smt2": {
+      "function": "divLoop",
+      "stage": "chir",
+      "sha256": "faf1d57bb93a21e8b20731e9d6d2654084dc2f70c0f98f32e58ac988f5fa1ad9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/divLoop.smt2": {
+      "function": "divLoop",
+      "stage": "llvm",
+      "sha256": "0c0466f6c2523d2b54726c0080b12a59d7b26839774852a4d423a08cfd46d364",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/divLoop.smt2": {
+      "function": "divLoop",
+      "stage": "ssa",
+      "sha256": "bb54b263968879f1ce615517f8bab5de34a7707197ce3306386c5f63e9f4481e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/divMask.smt2": {
+      "function": "divMask",
+      "stage": "chir",
+      "sha256": "dd24499c736ae4c325921728a9df1cc13492f9fdaa12d5954eaa155cda9d3c3d",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/divMask.smt2": {
+      "function": "divMask",
+      "stage": "llvm",
+      "sha256": "07f80a9894f8b09329f8a33ada9b78dd73d3fb4cfd33913c3fad082ec6b4b9da",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/divTest.smt2": {
+      "function": "divTest",
+      "stage": "chir",
+      "sha256": "356e859d4d4cfde5c5344fea7415fbe6fd68839762f5748b7fbe681953d714f9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/divTest.smt2": {
+      "function": "divTest",
+      "stage": "llvm",
+      "sha256": "62a977bc637111748f858f774d297250d0b5f001160727fc83183be624f298d6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/min_divisor.smt2": {
+      "function": "divTest",
+      "stage": "llvm",
+      "sha256": "dcfcabc1585c14d79677c58c47cef134100a9887fe56553bbab36cd6e60ea0d1",
+      "expected": "sat",
+      "mutation": {
+        "before": "store i8 -128,",
+        "after": "store i8 127,",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 8)\n    #x80)\n  (define-fun arg1 () (_ BitVec 8)\n    #xff)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 8)\n    #x80)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 8)\n    #x7f)\n)"
+    },
+    "smt2/chir/downTo.smt2": {
+      "function": "downTo",
+      "stage": "chir",
+      "sha256": "ecd8cb6664a0167e070a39d8829bc38bd5a78a4e6634c98b8ad60fa80b210498",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/downTo.smt2": {
+      "function": "downTo",
+      "stage": "llvm",
+      "sha256": "c5593d2974fd948e130ae0e14b7258d4c973f7c68b90c4ba24fee004a20298b0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/downTo.smt2": {
+      "function": "downTo",
+      "stage": "ssa",
+      "sha256": "feeddb2aae1ec2a38a36b63a3c4ce0809eed9deebbe95593128c0fa50bd03475",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/duoCell.smt2": {
+      "function": "duoCell",
+      "stage": "chir",
+      "sha256": "410f05f4cfabdacf7583f990bcfbe059122bb56131d2db0d73975650ef12e3ae",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/duoCell.smt2": {
+      "function": "duoCell",
+      "stage": "llvm",
+      "sha256": "f48e7940c72389442136a9a39f9d0e8e1b8b0af9556a69db84a00a78a0bfe287",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/duoDelta.smt2": {
+      "function": "duoDelta",
+      "stage": "chir",
+      "sha256": "f045f1c23d014aeba653a453d886c3838255c48b81b41c8897d817f612fd9409",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/duoDelta.smt2": {
+      "function": "duoDelta",
+      "stage": "llvm",
+      "sha256": "998a459b66c0a2be761fb65e8cd9c15307416afd46d21caddeb08f8cc643493e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/duoMask.smt2": {
+      "function": "duoMask",
+      "stage": "chir",
+      "sha256": "d639eaab4c6a790317f55d7d43bac0aa6637d5200a0d7f59ccc1561df92151fd",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/duoMask.smt2": {
+      "function": "duoMask",
+      "stage": "llvm",
+      "sha256": "08c16a3adf7467892de49300b0425183f0cd038e6f97f4c9850be2d2d4ba150f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/generic_field.smt2": {
+      "function": "duoMask",
+      "stage": "llvm",
+      "sha256": "14dd3beafbe905670e0ef59f586f12416927b13c6e18e87c42dca8347489dc1f",
+      "expected": "sat",
+      "mutation": {
+        "before": "ptr %x, i32 0, i32 1",
+        "after": "ptr %x, i32 0, i32 0",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg1 () (_ BitVec 1)\n    #b0)\n  (define-fun arg0.image () (_ BitVec 32)\n    #x000000ff)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 16)\n    #x00ff)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 16)\n    #x0000)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/duoMin.smt2": {
+      "function": "duoMin",
+      "stage": "chir",
+      "sha256": "a852c9f14b88d55d80a4d885cff7290dfa92515a2fe398298474546034ac6691",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/duoMin.smt2": {
+      "function": "duoMin",
+      "stage": "llvm",
+      "sha256": "257f9242268356652d42969c69a8f19006ad00b98b4db6c27c648cb1dd65f27a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/inline_min.smt2": {
+      "function": "duoMin",
+      "stage": "chir",
+      "sha256": "5d0a9fedc41f84143da16c69fe361bf8c1436c56725f5b29ee4662685a724556",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 999,
+          "op": "LT",
+          "out": 5758,
+          "ty": "Bool",
+          "args": [
+            5760,
+            5761
+          ],
+          "mode": 1,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:119:51"
+        },
+        "after": {
+          "eid": 999,
+          "op": "GT",
+          "out": 5758,
+          "ty": "Bool",
+          "args": [
+            5760,
+            5761
+          ],
+          "mode": 1,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:119:51"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.image () (_ BitVec 64)\n    #x00000000ffffffff)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun src.value () (_ BitVec 32)\n    #xffffffff)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/duoNarrow.smt2": {
+      "function": "duoNarrow",
+      "stage": "chir",
+      "sha256": "e46951b43189d6bb208f874790988247325829ec9b85434a02687f1a1fc2a54c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/duoNarrow.smt2": {
+      "function": "duoNarrow",
+      "stage": "llvm",
+      "sha256": "d0f92d3850a6b6e6fde768a9d9ccfc0d7802d1bcf53bc9a17e20bf2f0e9134bd",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/duoPick.smt2": {
+      "function": "duoPick",
+      "stage": "chir",
+      "sha256": "7d973a298dc4a2ac9ce5bbdaea5982dc6394d92e42d78b5b6f81c479d81e68e0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/duoPick.smt2": {
+      "function": "duoPick",
+      "stage": "llvm",
+      "sha256": "c22dd58791f535f103a7b6643e645012f8098df022d0f968a2d35e75bfbd679b",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/floorBits.smt2": {
+      "function": "floorBits",
+      "stage": "chir",
+      "sha256": "5259a083fa9f55b9a79236e9b170285790587c917248b73256450e9751acf9a8",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/floorBits.smt2": {
+      "function": "floorBits",
+      "stage": "llvm",
+      "sha256": "f90d8de59140cf9b4f14d77890c195cc0670f14bcabbd6fed908b44a732b0613",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/sign_shift.smt2": {
+      "function": "floorBits",
+      "stage": "llvm",
+      "sha256": "18ea6d767f81d1e731e3e3809090d78aba2ad15996a36de0833b0d14e2fe6a3e",
+      "expected": "sat",
+      "mutation": {
+        "before": "ashr i16 %x, %trunc",
+        "after": "lshr i16 %x, %trunc",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 64)\n    #x0000000000000008)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 16)\n    #xbf00)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 16)\n    #xff40)\n  (define-fun src.value () (_ BitVec 16)\n    #x0040)\n)"
+    },
+    "smt2/chir/guardedQuot.smt2": {
+      "function": "guardedQuot",
+      "stage": "chir",
+      "sha256": "2bf7521ab1d3568b95190ca5cf74362de643dfd4efea4bb459063e97bc3bddc1",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/guardedQuot.smt2": {
+      "function": "guardedQuot",
+      "stage": "llvm",
+      "sha256": "c5b763dd96483d73096cd94e28ead207e38ac52b7fdede58bdd020c9fed94f6f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/highByte.smt2": {
+      "function": "highByte",
+      "stage": "chir",
+      "sha256": "cce480b96d03addad5ef5c27bc8077549a9f7e9a9f150c430ff5f4b8f1f82920",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/highByte.smt2": {
+      "function": "highByte",
+      "stage": "llvm",
+      "sha256": "1da3e0551a1728fbfbcde0c4e307e31146223387699b3eec7a195749505e7fea",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/innerCount.smt2": {
+      "function": "innerCount",
+      "stage": "chir",
+      "sha256": "9cce4b777c8bc48904e9d88796b65186655d479422322fa83aac6ccdf3e1eeec",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/innerCount.smt2": {
+      "function": "innerCount",
+      "stage": "llvm",
+      "sha256": "1ba7bde72d7018668c6dfb16f1c5915fa9706939ac384b3a362020e5e1da55b3",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/innerCount.smt2": {
+      "function": "innerCount",
+      "stage": "ssa",
+      "sha256": "d44671917e7d7d24ca6e1bf0667530e7804300618d5f85d5d84236910d9042dd",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/leftMask.smt2": {
+      "function": "leftMask",
+      "stage": "chir",
+      "sha256": "955e607efe25720e4a84f99a23ccfc3ac3e322f47348d3e069c8b3d8232af239",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/leftMask.smt2": {
+      "function": "leftMask",
+      "stage": "llvm",
+      "sha256": "fb6504ca8e0a1125352e2ff1dda6cd238d598f54f704710c32382d3a8fdb340b",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/mask_fold.smt2": {
+      "function": "leftMask",
+      "stage": "chir",
+      "sha256": "1b9cd7dd5b7f8b1ed59978b4aa07738491442438e87b583c73bf8218f10bd5fb",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 1394,
+          "op": "Constant",
+          "out": 6260,
+          "ty": "UInt32",
+          "args": [
+            6259
+          ],
+          "mode": 0,
+          "extra": 7,
+          "annotations": {},
+          "loc": "wave.cj:176:62"
+        },
+        "after": {
+          "eid": 1394,
+          "op": "Constant",
+          "out": 6260,
+          "ty": "UInt32",
+          "args": [
+            6259
+          ],
+          "mode": 0,
+          "extra": 15,
+          "annotations": {},
+          "loc": "wave.cj:176:62"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun dst.class () (_ BitVec 2)\n    #b01)\n  (define-fun arg0 () (_ BitVec 8)\n    #x0f)\n  (define-fun arg1 () (_ BitVec 32)\n    #x0000000c)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 8)\n    #xf0)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 8)\n    #x00)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/lowBit.smt2": {
+      "function": "lowBit",
+      "stage": "chir",
+      "sha256": "bc0aff53711347043c7b8eb8bcc0eccccea311b2c0015085cf997f1a568bcae5",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/lowBit.smt2": {
+      "function": "lowBit",
+      "stage": "llvm",
+      "sha256": "4efb57328ffbb7c73fde85695780e8d6eb03b01f96d6d2f772886f4ca64fd7e0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/niche.smt2": {
+      "function": "niche",
+      "stage": "chir",
+      "sha256": "267d930e66016e9746ae981e18ba0ef980d237e14d09f53497832054cae536ab",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/niche.smt2": {
+      "function": "niche",
+      "stage": "llvm",
+      "sha256": "69733f3c088d9501e62a46326f6f59f96cb7d16349dd517a0323fd3370a75f94",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/nicheFlip.smt2": {
+      "function": "nicheFlip",
+      "stage": "chir",
+      "sha256": "9209c4b6e968f72a5f799c9366e9a4179a8e10e01f0e9332f21b8c5e7803aa6f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/nicheFlip.smt2": {
+      "function": "nicheFlip",
+      "stage": "llvm",
+      "sha256": "391a500631928f65b2aba8890c4b1cbacb01320499a323497149e52a5a590a5e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/niche_null.smt2": {
+      "function": "nicheFlip",
+      "stage": "llvm",
+      "sha256": "e381191231f6e4b5cf6fac3992faa648a74651e3d2c4ec565b56ab6500348c46",
+      "expected": "sat",
+      "mutation": {
+        "before": "%0 = icmp eq ptr addrspace(1)",
+        "after": "%0 = icmp ne ptr addrspace(1)",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.ref () (_ BitVec 64)\n    #xffffffffffffffff)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 1)\n    #b0)\n  (define-fun arg0.none () (_ BitVec 1)\n    #b0)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 1)\n    #b0)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 1)\n    #b1)\n)"
+    },
+    "smt2/chir/nicheGuard.smt2": {
+      "function": "nicheGuard",
+      "stage": "chir",
+      "sha256": "a17ad130df9f5a6a9576427488338db8cffa2b71630ea3685c6abe1aac359d9c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/nicheGuard.smt2": {
+      "function": "nicheGuard",
+      "stage": "llvm",
+      "sha256": "19c7eb89789b51022bc553be50341a8536ebd40e822690da6323add87e69baae",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/nicheTwo.smt2": {
+      "function": "nicheTwo",
+      "stage": "chir",
+      "sha256": "c329c6912378dfcca4d0a0cccf8827c3000a86c66ccd5e42dd6ac4f7a0b0c158",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/nicheTwo.smt2": {
+      "function": "nicheTwo",
+      "stage": "llvm",
+      "sha256": "16bd40e63c1724ae7f04a835b357cd4586e7400b0bbe8f9df6c0fe278a83a4ff",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/optDiv.smt2": {
+      "function": "optDiv",
+      "stage": "chir",
+      "sha256": "875af8d0394c6bb3c2cdfa8c668b9b1bdcddc51b15cd1156e26303c37b946850",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/optDiv.smt2": {
+      "function": "optDiv",
+      "stage": "llvm",
+      "sha256": "4322eee9d6803b95b032bc832f3d94da931db87118655ced8abb2a6a56a13e3b",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/optMask.smt2": {
+      "function": "optMask",
+      "stage": "chir",
+      "sha256": "a2298e77184b7430439432d4214be76f5428eaae8d452f7eef4ef022a5a672ce",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/optMask.smt2": {
+      "function": "optMask",
+      "stage": "llvm",
+      "sha256": "638dcaf5a034f13b8d1a5b7b4b58c7627f98832ef4c1298a4c8d1fe96d35efb0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/option_offset.smt2": {
+      "function": "optMask",
+      "stage": "llvm",
+      "sha256": "615517536848c7a39dd7111a4bcd1ae7ef856a110ead3165e4acf29d2f989642",
+      "expected": "sat",
+      "mutation": {
+        "before": "ptr %x, i32 0, i32 1",
+        "after": "ptr %x, i32 0, i32 0",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.image () (_ BitVec 64)\n    #x0000008000000000)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun arg1 () (_ BitVec 32)\n    #x0000007f)\n  (define-fun src.value () (_ BitVec 32)\n    #x000000ff)\n  (define-fun dst.value () (_ BitVec 32)\n    #x0000007f)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n)"
+    },
+    "smt2/chir/optPair.smt2": {
+      "function": "optPair",
+      "stage": "chir",
+      "sha256": "f9c7fec8d1892f16347852e500b13ae69bc8853ed127860e31de831ff8fd99e6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/optPair.smt2": {
+      "function": "optPair",
+      "stage": "llvm",
+      "sha256": "f183ccbc028c26bec7152cc3c7e634dd6ff2cecb5858ae2913b9e3ddaaeb25e9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/optPositive.smt2": {
+      "function": "optPositive",
+      "stage": "chir",
+      "sha256": "28e21e8ac48175cdc158ea5bcc32da9a55234e731c1430913bbfd1c80ab0ccf0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/optPositive.smt2": {
+      "function": "optPositive",
+      "stage": "llvm",
+      "sha256": "c19b94b1bfb3106ba93e0a571404689c41451f40452d26fc5e19719642ca33c4",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/optTest.smt2": {
+      "function": "optTest",
+      "stage": "chir",
+      "sha256": "f5265aa6aea933aa760db62fe6d50c8e761506d37fec1e4292dd2072630b89e5",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/optTest.smt2": {
+      "function": "optTest",
+      "stage": "llvm",
+      "sha256": "c0e15ea4c1f973b2a546e8975951a4fed21e6f727937879ee6f50454b339444e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/option_arithmetic.smt2": {
+      "function": "optTest",
+      "stage": "chir",
+      "sha256": "46b869915e1ff7a7d59b5e1d5d2378d4b656345388865be7bfadb67a2405d4c9",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 306,
+          "op": "Add",
+          "out": 4906,
+          "ty": "Int16",
+          "args": [
+            4903,
+            4905
+          ],
+          "mode": 1,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:40:75"
+        },
+        "after": {
+          "eid": 306,
+          "op": "Sub",
+          "out": 4906,
+          "ty": "Int16",
+          "args": [
+            4903,
+            4905
+          ],
+          "mode": 1,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:40:75"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0.image () (_ BitVec 32)\n    #x00000000)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x7ffffffffffffffc)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 16)\n    #xfffe)\n  (define-fun src.value () (_ BitVec 16)\n    #x0002)\n)"
+    },
+    "smt2/chir/phaseIsOpen.smt2": {
+      "function": "phaseIsOpen",
+      "stage": "chir",
+      "sha256": "84fd3e508183190fd8b04cc3d7f5549e9c85fc6b5d5809ca0765deadf20304f7",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/phaseIsOpen.smt2": {
+      "function": "phaseIsOpen",
+      "stage": "llvm",
+      "sha256": "8cd40aeb621c088bb74dabd72fe3bdc0c104c2c046d90f7ebb395affcb9991b9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/phaseMask.smt2": {
+      "function": "phaseMask",
+      "stage": "chir",
+      "sha256": "dc6a5e54412744f52a7d5d6dcd0b1db6940f30c7e27327047d9f03f24fdfafbe",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/phaseMask.smt2": {
+      "function": "phaseMask",
+      "stage": "llvm",
+      "sha256": "d89b053c1ef0a4d85f2a162345cf327f6f8a4c4b71ffbb36105e2a8c10fa3eed",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/phaseScore.smt2": {
+      "function": "phaseScore",
+      "stage": "chir",
+      "sha256": "28921be91e41d8c156f4026afc44ace7b3951a248137a530090aa250aeaa01dd",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/phaseScore.smt2": {
+      "function": "phaseScore",
+      "stage": "llvm",
+      "sha256": "d556da606d472d369291b2c6d97f470561a9799c61e57c1e59b1d08ef9cf954c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/switch_map.smt2": {
+      "function": "phaseScore",
+      "stage": "chir",
+      "sha256": "ac43569402b50f79af438f02bbfd0e5b4efa0d09d4d8419bc7b8f38c4ad700d3",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 665,
+          "op": "MultiBranch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            5327,
+            5345,
+            5329,
+            5333,
+            5337,
+            5341
+          ],
+          "mode": 0,
+          "extra": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "annotations": {},
+          "loc": "wave.cj:99:43"
+        },
+        "after": {
+          "eid": 665,
+          "op": "MultiBranch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            5327,
+            5345,
+            5329,
+            5333,
+            5337,
+            5341
+          ],
+          "mode": 0,
+          "extra": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "annotations": {},
+          "loc": "wave.cj:99:43"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 32)\n    #x00000001)\n  (define-fun src.value () (_ BitVec 32)\n    #x00000002)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n)"
+    },
+    "smt2/chir/recordAdd.smt2": {
+      "function": "recordAdd",
+      "stage": "chir",
+      "sha256": "5214a250e04ecabbbeb581b53b5c3bd1e20c43238accba00e88d6a3186ac3da4",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/recordAdd.smt2": {
+      "function": "recordAdd",
+      "stage": "llvm",
+      "sha256": "690b78c4768ae72b771517eb2655d1fcca1f45480bec147c975d11f296270ca0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/recordChoose.smt2": {
+      "function": "recordChoose",
+      "stage": "chir",
+      "sha256": "7aa3021ed8177333f3df6c955cd0b056adb70e67ff44ae61d14f02436d4dac9a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/recordChoose.smt2": {
+      "function": "recordChoose",
+      "stage": "llvm",
+      "sha256": "a3b045bed9aaa7d27a5856fc4b3addb5f681de748639b21f3ae4bcdeb8ffe891",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/recordPack.smt2": {
+      "function": "recordPack",
+      "stage": "chir",
+      "sha256": "1594d4d827c4ca89aba99a997890d7ba08de1a1f945db3de48d3bccb0cd0c157",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/recordPack.smt2": {
+      "function": "recordPack",
+      "stage": "llvm",
+      "sha256": "a62845272b0e1853889b89966703119b958b5e6dc687d3aacfcac0fbfb308827",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/recordSign.smt2": {
+      "function": "recordSign",
+      "stage": "chir",
+      "sha256": "39c99655064789aaba43022d0a274da69a9fff6a386b2f6d4ff42a69ef7ff01c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/recordSign.smt2": {
+      "function": "recordSign",
+      "stage": "llvm",
+      "sha256": "a4f318415f853a801ddc83b3660fca9c6a12a6e6a6eb63eac33e33eb42d1c39b",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/remBias.smt2": {
+      "function": "remBias",
+      "stage": "chir",
+      "sha256": "019790dc7230eeb02bb767676934ceacd28d8247906b7f7826d1eb0245253d3f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/remBias.smt2": {
+      "function": "remBias",
+      "stage": "llvm",
+      "sha256": "63c9a6ef5a306a95cb7c6f9619555e715f581dad97b5d46acbf9b053e3c96b47",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/remainder_sign.smt2": {
+      "function": "remBias",
+      "stage": "llvm",
+      "sha256": "a2b2a8a45ce90094bca1b0d4004351bd7c1a52860795fe3f1bb80bf3ddef377f",
+      "expected": "sat",
+      "mutation": {
+        "before": "srem i32",
+        "after": "urem i32",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 32)\n    #x995e5ffa)\n  (define-fun arg0 () (_ BitVec 32)\n    #x80000003)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 32)\n    #xe6a1a00c)\n  (define-fun dst.value () (_ BitVec 32)\n    #x80000006)\n  (define-fun src.invalid () Bool\n    false)\n)"
+    },
+    "smt2/chir/remByte.smt2": {
+      "function": "remByte",
+      "stage": "chir",
+      "sha256": "b28479ca2773d53f2b7083a84fe29d9ce7a7b28f2b6945d8a8cde00af3a03293",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/remByte.smt2": {
+      "function": "remByte",
+      "stage": "llvm",
+      "sha256": "af46bb2ee0455b9ee036b2646deb58cf95e3084c02c93592e4112fd39f1d69cf",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/reverseSum.smt2": {
+      "function": "reverseSum",
+      "stage": "chir",
+      "sha256": "7f113fe25d0366356784557e51a28b6684bf850e8791b933068afce48247d678",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/reverseSum.smt2": {
+      "function": "reverseSum",
+      "stage": "llvm",
+      "sha256": "2f043a3b5f8ce71e13d0ac113018d2a756ff422a570886161121f80a991fec9f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/reverseSum.smt2": {
+      "function": "reverseSum",
+      "stage": "ssa",
+      "sha256": "d08bd3d553afc34585e0aa9f237f403d9f199e049f75db149d6e6a227a674bdc",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/reverse_init.smt2": {
+      "function": "reverseSum",
+      "stage": "chir",
+      "sha256": "ac14393825d883295042d6ec8a9495c1f80e4f4ce70555569cf3710b71df1257",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 344,
+          "op": "Constant",
+          "out": 4954,
+          "ty": "Int64",
+          "args": [
+            4953
+          ],
+          "mode": 0,
+          "extra": 6,
+          "annotations": {},
+          "loc": "wave.cj:47:13"
+        },
+        "after": {
+          "eid": 344,
+          "op": "Constant",
+          "out": 4954,
+          "ty": "Int64",
+          "args": [
+            4953
+          ],
+          "mode": 0,
+          "extra": 5,
+          "annotations": {},
+          "loc": "wave.cj:47:13"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0 () (_ BitVec 64)\n    #x0000000000000000)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 64)\n    #x000000000000000f)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 64)\n    #x0000000000000015)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/rightMask.smt2": {
+      "function": "rightMask",
+      "stage": "chir",
+      "sha256": "6a5eec4a492c2d7516b6dda58e93ea2988bf215ea65d163d509bef76d413436e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/rightMask.smt2": {
+      "function": "rightMask",
+      "stage": "llvm",
+      "sha256": "13ee11874d0e739fd38b0a4ad3b6051ae2542b1d9dd7cdf775e6253a33d492a6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/shift_guard.smt2": {
+      "function": "rightMask",
+      "stage": "llvm",
+      "sha256": "08da2a138fa1ac93284116d2be231e059882edfe66d99e2408e37ce6cf33869a",
+      "expected": "sat",
+      "mutation": {
+        "before": "icmp uge i16 %n, 64",
+        "after": "icmp ugt i16 %n, 64",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun dst.invalid () Bool\n    true)\n  (define-fun src.class () (_ BitVec 2)\n    #b01)\n  (define-fun arg0 () (_ BitVec 64)\n    #xff00000000000000)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 16)\n    #x0040)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 64)\n    #x0000000000000000)\n  (define-fun src.value () (_ BitVec 64)\n    #x0000000000000000)\n)"
+    },
+    "smt2/chir/sigOk.smt2": {
+      "function": "sigOk",
+      "stage": "chir",
+      "sha256": "c4ab4bbf1f3df09f743599d535257a86f5fe5ded7a0a75a8f9500d834b9fd85e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/sigOk.smt2": {
+      "function": "sigOk",
+      "stage": "llvm",
+      "sha256": "632ddfa77c9f1c222c6c459f4b54239d14e76f87d726dc1179e5c050684ebcff",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/sigScale.smt2": {
+      "function": "sigScale",
+      "stage": "chir",
+      "sha256": "4822444494e48fcd7dffaa5b5ba382d391154c702ce58a9693ec941d63613b2f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/sigScale.smt2": {
+      "function": "sigScale",
+      "stage": "llvm",
+      "sha256": "e68b00639a7d427037c828cc7a607d75786e49bb89969bec32cecc8d7af42c44",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/sigValue.smt2": {
+      "function": "sigValue",
+      "stage": "chir",
+      "sha256": "22a459ccda9a42db1df21c128fa0bf58fd9bf6a65c76634c7ab963998f85bd20",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/sigValue.smt2": {
+      "function": "sigValue",
+      "stage": "llvm",
+      "sha256": "06745e25deb191de2508489bfbdeae4177f8e5046c36118ecae1d40e8eb9d978",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/union_offset.smt2": {
+      "function": "sigValue",
+      "stage": "llvm",
+      "sha256": "39f970040baad423f07d83e2ba69eb605186ac16162a09372940eddc30ba103f",
+      "expected": "sat",
+      "mutation": {
+        "before": "%enum.field.ptr = getelementptr inbounds i8, ptr %x, i32 4",
+        "after": "%enum.field.ptr = getelementptr inbounds i8, ptr %x, i32 3",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.image () (_ BitVec 64)\n    #x0000000200000001)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0.base () (_ BitVec 64)\n    #x0000000000000002)\n  (define-fun src.value () (_ BitVec 32)\n    #x00000002)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000200)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n)"
+    },
+    "smt2/chir/signExtend.smt2": {
+      "function": "signExtend",
+      "stage": "chir",
+      "sha256": "760a344597fb26fc9419a8948b7ba5909fcec81df8567ff46e5a4e1aced2980a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/signExtend.smt2": {
+      "function": "signExtend",
+      "stage": "llvm",
+      "sha256": "e348a1375df7a10067e82e5320583e9fc0617a5f17a190f9d644f378cdfa9ec0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/steps.smt2": {
+      "function": "steps",
+      "stage": "chir",
+      "sha256": "ea15f7478a9890475829eff3d503e9f5d3d41e1eca7ae0bb2f1fd374775da068",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/steps.smt2": {
+      "function": "steps",
+      "stage": "llvm",
+      "sha256": "8b7dd7e3171420cdf041cfec1e698dd3901b0f7e19399d63f57b6a494c3c6c79",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/steps.smt2": {
+      "function": "steps",
+      "stage": "ssa",
+      "sha256": "43faecdb75d0315a6b92fcb572ad9fc9c2a80021253353ae0329ea7b9e32f5d6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/loop_limit.smt2": {
+      "function": "steps",
+      "stage": "chir",
+      "sha256": "1e805f48aa3174a4bf90710bc90da2c4ade2de91078ef8718f4ff80cbf8a57ef",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 155,
+          "op": "Constant",
+          "out": 4717,
+          "ty": "Int32",
+          "args": [
+            4716
+          ],
+          "mode": 0,
+          "extra": 5,
+          "annotations": {},
+          "loc": "wave.cj:27:25"
+        },
+        "after": {
+          "eid": 155,
+          "op": "Constant",
+          "out": 4717,
+          "ty": "Int32",
+          "args": [
+            4716
+          ],
+          "mode": 0,
+          "extra": 4,
+          "annotations": {},
+          "loc": "wave.cj:27:25"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000006)\n  (define-fun arg0 () (_ BitVec 32)\n    #xac71c95d)\n  (define-fun src.value () (_ BitVec 32)\n    #xb0022381)\n  (define-fun dst.value () (_ BitVec 32)\n    #x9000b67f)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n)"
+    },
+    "smt2/controls/accumulate.smt2": {
+      "function": "steps",
+      "stage": "llvm",
+      "sha256": "ea1bcd7e694e1dfaa9c83af00ba90c75f03e75ecfb5e1c0d950055f86299eb26",
+      "expected": "sat",
+      "mutation": {
+        "before": "mul i32 %2, 3",
+        "after": "mul i32 %2, 2",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000001)\n  (define-fun arg0 () (_ BitVec 32)\n    #xd79435e5)\n  (define-fun src.value () (_ BitVec 32)\n    #x86bca1af)\n  (define-fun dst.value () (_ BitVec 32)\n    #xaf286bca)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n)"
+    },
+    "smt2/controls/phi_start.smt2": {
+      "function": "steps",
+      "stage": "ssa",
+      "sha256": "dad383e483262c3235d51e863412f0539b7e396f6598f27dcb597bc3f37af5f3",
+      "expected": "sat",
+      "mutation": {
+        "before": "phi i32 [ 0, %bb0 ]",
+        "after": "phi i32 [ 1, %bb0 ]",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000002)\n  (define-fun arg0 () (_ BitVec 32)\n    #x00000071)\n  (define-fun src.value () (_ BitVec 32)\n    #x000003fa)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000154)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n)"
+    },
+    "smt2/chir/stopBit.smt2": {
+      "function": "stopBit",
+      "stage": "chir",
+      "sha256": "ecc45039e530f6eb2fa48cfd4a3140c2c8029b630b2de37d0842769e40453a73",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/stopBit.smt2": {
+      "function": "stopBit",
+      "stage": "llvm",
+      "sha256": "3196944e1e8e081e1831c0b91d092152deffab9f43ebe881fe237d367fe21ee6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/stopBit.smt2": {
+      "function": "stopBit",
+      "stage": "ssa",
+      "sha256": "54d7212a3cb23a49dd70b62c27407367dae8b16b512e65ff1ee0730bd98ee81e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/strideMix.smt2": {
+      "function": "strideMix",
+      "stage": "chir",
+      "sha256": "2bcc836a360d0c539f3dd14e5537621aefa5cbefb1f1e8073015a195012abafc",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/strideMix.smt2": {
+      "function": "strideMix",
+      "stage": "llvm",
+      "sha256": "153fa52b53a2cc0d94b05c6a879f77680124f80d7cae7cfe7c56b1348422bb50",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/strideMix.smt2": {
+      "function": "strideMix",
+      "stage": "ssa",
+      "sha256": "5eac6eaa93b58feff244b3a6b254bb4c000613d01ac6cc31f8436eac9c603329",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/loop_stride.smt2": {
+      "function": "strideMix",
+      "stage": "chir",
+      "sha256": "d7a4c10a5efc388f4af4b25081d9a39cffcd0ede33ea726b329143429d9cb169",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 383,
+          "op": "Constant",
+          "out": 5003,
+          "ty": "Int32",
+          "args": [
+            5002
+          ],
+          "mode": 0,
+          "extra": 2,
+          "annotations": {},
+          "loc": "wave.cj:53:45"
+        },
+        "after": {
+          "eid": 383,
+          "op": "Constant",
+          "out": 5003,
+          "ty": "Int32",
+          "args": [
+            5002
+          ],
+          "mode": 0,
+          "extra": 3,
+          "annotations": {},
+          "loc": "wave.cj:53:45"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0 () (_ BitVec 32)\n    #x06d93399)\n  (define-fun src.value () (_ BitVec 32)\n    #xdb26733b)\n  (define-fun dst.value () (_ BitVec 32)\n    #x36c99cc3)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/controls/iv_inclusive.smt2": {
+      "function": "strideMix",
+      "stage": "llvm",
+      "sha256": "d6a98e3522e267562d6648aeadec2a5ab9df80df9435e50179e956412e6fb9ae",
+      "expected": "sat",
+      "mutation": {
+        "before": "icmp sle i32",
+        "after": "icmp slt i32",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0 () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.value () (_ BitVec 32)\n    #x0000001b)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000009)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/triangular.smt2": {
+      "function": "triangular",
+      "stage": "chir",
+      "sha256": "325ec9bd05271a2a5f018cf1dcbb0121224fe4c1039514f359e15c702bd62a79",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/triangular.smt2": {
+      "function": "triangular",
+      "stage": "llvm",
+      "sha256": "8568ac3dcc7d4ba0ca020edd8d47819a9ada079bac8ab645d84ee1119abce360",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/triangular.smt2": {
+      "function": "triangular",
+      "stage": "ssa",
+      "sha256": "b36f4ef7f941ec94d19b6047431af9b944bc5545e590d731d5ef9c1e7035802a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tryEscape.smt2": {
+      "function": "tryEscape",
+      "stage": "chir",
+      "sha256": "f886053df42fc2c2ece414e4d6596df401bb57a74e1746ac06cb382a28b6960a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryEscape.smt2": {
+      "function": "tryEscape",
+      "stage": "llvm",
+      "sha256": "9ed8a2cbdc298b721e611b26f6d5eba0ebe642dc91933481901e88d73648c474",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tryLeft.smt2": {
+      "function": "tryLeft",
+      "stage": "chir",
+      "sha256": "3c179a320fc6c84ae28cb67521c77a4891a0744a41f837b0732e81a3c3f314c7",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryLeft.smt2": {
+      "function": "tryLeft",
+      "stage": "llvm",
+      "sha256": "12aa48cdf487be80822fe4b01322e36a690e86169f00046faea82ffe9b7096ca",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/catch_value.smt2": {
+      "function": "tryLeft",
+      "stage": "llvm",
+      "sha256": "c98d64cf084cbdebc488f3e2a1a999c12c07d4d977e82bab4bcfd2ad0815caa4",
+      "expected": "sat",
+      "mutation": {
+        "before": "store i32 -8,",
+        "after": "store i32 -9,",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun arg1 () (_ BitVec 64)\n    #x0000000000000020)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.value () (_ BitVec 32)\n    #xfffffff6)\n  (define-fun dst.value () (_ BitVec 32)\n    #xfffffff5)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/tryMod.smt2": {
+      "function": "tryMod",
+      "stage": "chir",
+      "sha256": "e8118c5a2bcbb912b89570e92f32ff03987e4cc445b73ae81b046d81b74c721c",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryMod.smt2": {
+      "function": "tryMod",
+      "stage": "llvm",
+      "sha256": "a1e4b05a111e17ab0b8ecaeedee07edfb6c6b8e7f1393eb97143f6637242b574",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tryPath.smt2": {
+      "function": "tryPath",
+      "stage": "chir",
+      "sha256": "3e2576e59773a75f378f49ee4fd3dda1b52b2c92a6c8dadb6194372eb40f1ec9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryPath.smt2": {
+      "function": "tryPath",
+      "stage": "llvm",
+      "sha256": "7093fe5a9ad1fbd7a4859feb859ca6c61025c2da36d65c0a348551733a5b6660",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tryQuot.smt2": {
+      "function": "tryQuot",
+      "stage": "chir",
+      "sha256": "81791818f54a54850285c1aa917a23f7a328329cae752afbfd425a808e7748e3",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryQuot.smt2": {
+      "function": "tryQuot",
+      "stage": "llvm",
+      "sha256": "7443bf470ac39d466a9cd11593dc50dc642d94d4d04f79e533e0cfc5620d70db",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/catch_fallback.smt2": {
+      "function": "tryQuot",
+      "stage": "chir",
+      "sha256": "168e7aff8adf778ced96111afd78c6bc23726557f09eefbc30079a7bad98e301",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 229,
+          "op": "Constant",
+          "out": 4809,
+          "ty": "Int32",
+          "args": [
+            4808
+          ],
+          "mode": 0,
+          "extra": 5,
+          "annotations": {},
+          "loc": "wave.cj:35:60"
+        },
+        "after": {
+          "eid": 229,
+          "op": "Constant",
+          "out": 4809,
+          "ty": "Int32",
+          "args": [
+            4808
+          ],
+          "mode": 0,
+          "extra": 6,
+          "annotations": {},
+          "loc": "wave.cj:35:60"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000000)\n  (define-fun arg0 () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.value () (_ BitVec 32)\n    #x0000000c)\n  (define-fun dst.value () (_ BitVec 32)\n    #x0000000d)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/controls/handler_branch.smt2": {
+      "function": "tryQuot",
+      "stage": "llvm",
+      "sha256": "983dc19a53f13e3546bf68b526b31920c307b8ecbf1c16a30cb71c8e3695b2b1",
+      "expected": "sat",
+      "mutation": {
+        "before": "label %bb10, label %bb9",
+        "after": "label %bb9, label %bb10",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun dst.class () (_ BitVec 2)\n    #b01)\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000000)\n  (define-fun arg0 () (_ BitVec 32)\n    #xb4d6c1de)\n  (define-fun src.value () (_ BitVec 32)\n    #x0000000c)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/tryReturn.smt2": {
+      "function": "tryReturn",
+      "stage": "chir",
+      "sha256": "84d10365860e5a8575bef2b026a00d92d59125b28c3f3d7fcf1e824b9e3434ab",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryReturn.smt2": {
+      "function": "tryReturn",
+      "stage": "llvm",
+      "sha256": "0653f4e4c11070ab7a7ee580e51b46ce20a2db17403184137155743f74821ec6",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/finally_fold.smt2": {
+      "function": "tryReturn",
+      "stage": "chir",
+      "sha256": "f501ab97d8b384558459a778bc15f74bb32218233c732b91c58aae95517e071f",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 1333,
+          "op": "Constant",
+          "out": 6166,
+          "ty": "Int32",
+          "args": [
+            6170
+          ],
+          "mode": 0,
+          "extra": 5,
+          "annotations": {},
+          "loc": "wave.cj:166:5"
+        },
+        "after": {
+          "eid": 1333,
+          "op": "Constant",
+          "out": 6166,
+          "ty": "Int32",
+          "args": [
+            6170
+          ],
+          "mode": 0,
+          "extra": 4,
+          "annotations": {},
+          "loc": "wave.cj:166:5"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000000)\n  (define-fun arg0 () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.value () (_ BitVec 32)\n    #x00000005)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000004)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/tryRight.smt2": {
+      "function": "tryRight",
+      "stage": "chir",
+      "sha256": "83220f452083dce7c2e908f7b01a46b4a2cb9b7a75a2fcf39e7734041817ac8f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryRight.smt2": {
+      "function": "tryRight",
+      "stage": "llvm",
+      "sha256": "ccbfba7201efde9fe702cb8a453aec26ef05a15e4bdcb4f3a233654df3b8e1f3",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tryTwice.smt2": {
+      "function": "tryTwice",
+      "stage": "chir",
+      "sha256": "5f75a2d9cd9aace226b05216a837408c2cb5a102bd15ae9e200cbc560d0446c9",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryTwice.smt2": {
+      "function": "tryTwice",
+      "stage": "llvm",
+      "sha256": "3783459da9fc34ed64012d4866f4634999ea3b66963b798ca1fb2a7022f9989e",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/finally_update.smt2": {
+      "function": "tryTwice",
+      "stage": "llvm",
+      "sha256": "7efee9429cac251d746efc2a762c1f8210d9c6f27b643117e7c4b37c009df4a1",
+      "expected": "sat",
+      "mutation": {
+        "before": "add i8 %8, 3",
+        "after": "add i8 %8, 0",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 8)\n    #x99)\n  (define-fun arg2 () (_ BitVec 8)\n    #xe8)\n  (define-fun arg1 () (_ BitVec 8)\n    #x01)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 8)\n    #x07)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 8)\n    #x04)\n)"
+    },
+    "smt2/chir/tryUnsigned.smt2": {
+      "function": "tryUnsigned",
+      "stage": "chir",
+      "sha256": "0aa97869bc82969efd98d6c540f77df222909a01e7a9ddc211b85dab544c3612",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tryUnsigned.smt2": {
+      "function": "tryUnsigned",
+      "stage": "llvm",
+      "sha256": "0468bba1b2a5b61f8cd237c712f04708cc561b4da2d3244d5bec9f94bfd16b65",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/skip_handler.smt2": {
+      "function": "tryUnsigned",
+      "stage": "chir",
+      "sha256": "dde2056d3f8f8d3d2f6ca47ce4e4a1d21948185119f316289f25772522b07771",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 1201,
+          "op": "Branch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            6006,
+            6007,
+            6005
+          ],
+          "mode": 0,
+          "extra": null,
+          "annotations": {},
+          "loc": ":0:0"
+        },
+        "after": {
+          "eid": 1201,
+          "op": "Branch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            6006,
+            6005,
+            6007
+          ],
+          "mode": 0,
+          "extra": null,
+          "annotations": {},
+          "loc": ":0:0"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun dst.class () (_ BitVec 2)\n    #b01)\n  (define-fun arg1 () (_ BitVec 32)\n    #x00000000)\n  (define-fun arg0 () (_ BitVec 32)\n    #xfddf3780)\n  (define-fun src.value () (_ BitVec 32)\n    #xfddf3780)\n  (define-fun dst.value () (_ BitVec 32)\n    #x00000000)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/tupleDeep.smt2": {
+      "function": "tupleDeep",
+      "stage": "chir",
+      "sha256": "a6576599e062070cc64bb45b610f8624a2b399775f361da4d28fcc2609228c1a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tupleDeep.smt2": {
+      "function": "tupleDeep",
+      "stage": "llvm",
+      "sha256": "caabf30d7af401f312f6f167941350768fc386babaa45d2ee1b543ed0e7e28c0",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tupleMix.smt2": {
+      "function": "tupleMix",
+      "stage": "chir",
+      "sha256": "093b7842e3593f9055d2188c147f0357b92fb6424afa87be0453287a63cbbf00",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tupleMix.smt2": {
+      "function": "tupleMix",
+      "stage": "llvm",
+      "sha256": "25df8b7e18e4ebdbecb67fe9be50ad507c2ddc10f26c892c1037e94c972a1854",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/tuple_offset.smt2": {
+      "function": "tupleMix",
+      "stage": "llvm",
+      "sha256": "c2fc0ab65a0c49a79d69e9b9f0065c5d164ed631ec80310f37b38a6d198fd8da",
+      "expected": "sat",
+      "mutation": {
+        "before": "ptr %field1, i32 0, i32 1",
+        "after": "ptr %field1, i32 0, i32 0",
+        "llvm_as": "valid"
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun arg0.image () (_ BitVec 96)\n    #xffffffff00000000ffffffff)\n  (define-fun src.value () (_ BitVec 32)\n    #x00000000)\n  (define-fun dst.value () (_ BitVec 32)\n    #xffffffff)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/tupleQuot.smt2": {
+      "function": "tupleQuot",
+      "stage": "chir",
+      "sha256": "ab5871912f955b0c569cf26785248059eaa16f99fcc9cbe20a0aed85ae145394",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tupleQuot.smt2": {
+      "function": "tupleQuot",
+      "stage": "llvm",
+      "sha256": "ac5566ac1e49c18097728f76143f9c049e800fbd464a44c9ec20f544809d35eb",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/tupleSwap.smt2": {
+      "function": "tupleSwap",
+      "stage": "chir",
+      "sha256": "638af56e6d31935f174cade761b90b7b161e170419a03c5b030fefbcafdb9953",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tupleSwap.smt2": {
+      "function": "tupleSwap",
+      "stage": "llvm",
+      "sha256": "7b7140ad95b7c68b9015e5bdb77640fcf8a3527b0afe0cc8c3e08739842a3b99",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/controls/tuple_choice.smt2": {
+      "function": "tupleSwap",
+      "stage": "chir",
+      "sha256": "ac00e37219c74652acb928fc9ceeca38aab080c3c885dba35836bfe4c9c99595",
+      "expected": "sat",
+      "mutation": {
+        "before": {
+          "eid": 1566,
+          "op": "Branch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            6476,
+            6483,
+            6488
+          ],
+          "mode": 0,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:203:60"
+        },
+        "after": {
+          "eid": 1566,
+          "op": "Branch",
+          "out": 0,
+          "ty": "",
+          "args": [
+            6476,
+            6488,
+            6483
+          ],
+          "mode": 0,
+          "extra": null,
+          "annotations": {},
+          "loc": "wave.cj:203:60"
+        }
+      },
+      "status": "sat",
+      "model": "(\n  (define-fun arg0.base () (_ BitVec 64)\n    #x8000000000000000)\n  (define-fun arg0.image () (_ BitVec 128)\n    #x7fffffffffffffff0000000000000000)\n  (define-fun arg1 () (_ BitVec 1)\n    #b0)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 64)\n    #x7fffffffffffffff)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun src.value () (_ BitVec 64)\n    #x8000000000000001)\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n)"
+    },
+    "smt2/chir/tupleWide.smt2": {
+      "function": "tupleWide",
+      "stage": "chir",
+      "sha256": "202b5a8b5e4b4afef6277ee408d03def7b0321fe00e54bb779ce1676a94a3a73",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/tupleWide.smt2": {
+      "function": "tupleWide",
+      "stage": "llvm",
+      "sha256": "96d45b0051b634967793089343676b21f6ec241e219faf25c0e8dd1ac0d9df8f",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/chir/unsignedSteps.smt2": {
+      "function": "unsignedSteps",
+      "stage": "chir",
+      "sha256": "b3e5c5d85814f84818d81ad35cd4e8cae07d23bb5232898d396b5dd6cbf4f4b7",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/llvm/unsignedSteps.smt2": {
+      "function": "unsignedSteps",
+      "stage": "llvm",
+      "sha256": "dd4dd07d78309fede581c00b09061c252636b4f4a8918ec7dafc3f4736c24e4a",
+      "expected": "unsat",
+      "status": "unsat"
+    },
+    "smt2/ssa/unsignedSteps.smt2": {
+      "function": "unsignedSteps",
+      "stage": "ssa",
+      "sha256": "3b37821b72f85c2cc37971b4317c90912958c690128e3133e5003ee8e3921636",
+      "expected": "unsat",
+      "status": "unsat"
+    }
+  },
+  "inputs": {
+    "wave.cj": "d4451c2e5002b3c7b992350225824b836acb2aca1511f8d57e950680ca39f6cc",
+    "controls.py": "4c817abc22d4a632e265767c1e3effaea75ad4feaf7dab39aaf2f048de7127c9"
+  },
+  "functions_validated": 77,
+  "refinements_proved": 165,
+  "negative_controls_rejected": 33,
+  "negative_controls_total": 33,
+  "smt2_queries_replayed": 198,
+  "failures": [],
+  "passed": true,
+  "z3_cli": "Z3 version 5.5.0 - 64 bit"
+}

@@ -1,0 +1,61 @@
+; Wave 31 chir @_CN4wave11phaseIsOpenHNNY_5PhaseE phaseIsOpen
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_BV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0 () (_ BitVec 32))
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun src.value () (_ BitVec 1))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 1))
+(declare-fun dst.invalid () Bool)
+(assert
+ (bvult arg0 (_ bv4 32)))
+(assert
+ (let (($x130 (= arg0 (_ bv3 32))))
+ (let (($x74 (not $x130)))
+ (let (($x144 (= arg0 (_ bv0 32))))
+ (let (($x136 (not $x144)))
+ (let (($x95 (and $x136 $x74)))
+ (let ((?x917 (ite $x95 (_ bv0 2) (_ bv3 2))))
+ (let (($x111 (and $x136 $x130)))
+ (let ((?x189 (ite $x144 (_ bv0 2) (ite $x111 (_ bv0 2) ?x917))))
+ (= src.class ?x189))))))))))
+(assert
+ (let (($x130 (= arg0 (_ bv3 32))))
+ (let (($x74 (not $x130)))
+ (let (($x144 (= arg0 (_ bv0 32))))
+ (let (($x136 (not $x144)))
+ (let (($x95 (and $x136 $x74)))
+ (let ((?x274 (ite $x95 (_ bv1 1) (_ bv0 1))))
+ (let (($x111 (and $x136 $x130)))
+ (let ((?x208 (ite $x144 (_ bv0 1) (ite $x111 (_ bv0 1) ?x274))))
+ (= src.value ?x208))))))))))
+(assert
+ (= src.invalid (or (= src.class (_ bv3 2)))))
+(assert
+ (let (($x130 (= arg0 (_ bv3 32))))
+ (let (($x74 (not $x130)))
+ (let (($x144 (= arg0 (_ bv0 32))))
+ (let (($x136 (not $x144)))
+ (let (($x95 (and $x136 $x74)))
+ (let ((?x917 (ite $x95 (_ bv0 2) (_ bv3 2))))
+ (let ((?x357 (ite $x144 (_ bv0 2) (ite $x130 (_ bv0 2) ?x917))))
+ (= dst.class ?x357)))))))))
+(assert
+ (let (($x130 (= arg0 (_ bv3 32))))
+ (let (($x74 (not $x130)))
+ (let (($x144 (= arg0 (_ bv0 32))))
+ (let (($x136 (not $x144)))
+ (let (($x95 (and $x136 $x74)))
+ (let ((?x274 (ite $x95 (_ bv1 1) (_ bv0 1))))
+ (let ((?x581 (ite $x144 (_ bv0 1) (ite $x130 (_ bv0 1) ?x274))))
+ (= dst.value ?x581)))))))))
+(assert
+ (= dst.invalid (or (= dst.class (_ bv3 2)))))
+(assert
+ (let (($x107 (= dst.class (_ bv0 2))))
+(let (($x98 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x98 $x107 (and (distinct src.value dst.value) true))))))
+(check-sat)

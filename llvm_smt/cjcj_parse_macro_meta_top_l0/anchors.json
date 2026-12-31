@@ -1,0 +1,598 @@
+{
+  "repo": "cjcj",
+  "wave": 31,
+  "anchors": [
+    {
+      "model": "ASTKindName",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTKind.cj",
+      "symbols": [
+        "ASTKindName"
+      ],
+      "line": 375,
+      "column": 8,
+      "end_line": 495,
+      "patterns": [
+        "public func ASTKindName(kind: ASTKind): String {"
+      ],
+      "rank": 1,
+      "decisions": 118
+    },
+    {
+      "model": "PrintState_PrintAstNode",
+      "repo": "cjcj",
+      "file": "packages/ast/src/PrintNode.cj",
+      "symbols": [
+        "PrintState.PrintAstNode"
+      ],
+      "line": 21,
+      "column": 12,
+      "end_line": 170,
+      "patterns": [
+        "public func PrintAstNode(node: Node, indent: UInt64, addition: String): Unit {"
+      ],
+      "rank": 2,
+      "decisions": 109
+    },
+    {
+      "model": "Walker_WalkChildrenByKind",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Walker.cj",
+      "symbols": [
+        "Walker.WalkChildrenByKind"
+      ],
+      "line": 343,
+      "column": 13,
+      "end_line": 442,
+      "patterns": [
+        "private func WalkChildrenByKind(curNode: Node, hasWalkedDesugar: Bool): Bool {"
+      ],
+      "rank": 3,
+      "decisions": 97
+    },
+    {
+      "model": "AssignExprReplacement",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroUpdateInfo.cj",
+      "symbols": [
+        "AssignExprReplacement"
+      ],
+      "line": 97,
+      "column": 8,
+      "end_line": 281,
+      "patterns": [
+        "public func AssignExprReplacement(target: ReplaceTarget, expr: Expr): Bool {"
+      ],
+      "rank": 4,
+      "decisions": 72
+    },
+    {
+      "model": "ASTCloner_copyReferenceExpr",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.copyReferenceExpr"
+      ],
+      "line": 2595,
+      "column": 13,
+      "end_line": 2663,
+      "patterns": [
+        "private func copyReferenceExpr(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
+      ],
+      "rank": 5,
+      "decisions": 62
+    },
+    {
+      "model": "Parser_ParseDecl",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "Parser.ParseDecl"
+      ],
+      "line": 370,
+      "column": 5,
+      "end_line": 569,
+      "patterns": [
+        "func ParseDecl(scopeKind: ScopeKind, modifiers: ArrayList<Modifier>, annos: ArrayList<Annotation>): Decl {"
+      ],
+      "rank": 6,
+      "decisions": 60
+    },
+    {
+      "model": "ASTCloner_copyImportAndPackage",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.copyImportAndPackage"
+      ],
+      "line": 1858,
+      "column": 13,
+      "end_line": 1965,
+      "patterns": [
+        "private func copyImportAndPackage(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
+      ],
+      "rank": 7,
+      "decisions": 57
+    },
+    {
+      "model": "ASTCloner_CloneExpr",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.CloneExpr"
+      ],
+      "line": 1569,
+      "column": 13,
+      "end_line": 1651,
+      "patterns": [
+        "private func CloneExpr(source: Expr, visitFunc: (Node, Node) -> Unit): Expr {"
+      ],
+      "rank": 8,
+      "decisions": 56
+    },
+    {
+      "model": "PackageSemaTable_FlushNode",
+      "repo": "cjcj",
+      "file": "packages/ast/src/PackageSemaTable.cj",
+      "symbols": [
+        "PackageSemaTable.FlushNode"
+      ],
+      "line": 863,
+      "column": 13,
+      "end_line": 960,
+      "patterns": [
+        "private func FlushNode(node: Node, i: Int64): Unit {"
+      ],
+      "rank": 9,
+      "decisions": 51
+    },
+    {
+      "model": "WalkExtraBodyChildren",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ASTContext.cj",
+      "symbols": [
+        "WalkExtraBodyChildren"
+      ],
+      "line": 1468,
+      "column": 9,
+      "end_line": 1554,
+      "patterns": [
+        "private func WalkExtraBodyChildren(walker: Walker, node: Node): VisitAction {"
+      ],
+      "rank": 10,
+      "decisions": 50
+    },
+    {
+      "model": "CjoSignatureMaterializer_FlatOperatorKind",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprLoader.cj",
+      "symbols": [
+        "CjoSignatureMaterializer.FlatOperatorKind"
+      ],
+      "line": 1308,
+      "column": 5,
+      "end_line": 1354,
+      "patterns": [
+        "func FlatOperatorKind(kind: UInt8): TokenKind {"
+      ],
+      "rank": 11,
+      "decisions": 44
+    },
+    {
+      "model": "ASTCloner_copyType",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.copyType"
+      ],
+      "line": 2235,
+      "column": 13,
+      "end_line": 2337,
+      "patterns": [
+        "private func copyType(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
+      ],
+      "rank": 12,
+      "decisions": 43
+    },
+    {
+      "model": "LitConstExpr_GetNumLitTypeKind",
+      "repo": "cjcj",
+      "file": "packages/ast/src/ExprNodes.cj",
+      "symbols": [
+        "LitConstExpr.GetNumLitTypeKind"
+      ],
+      "line": 1153,
+      "column": 12,
+      "end_line": 1251,
+      "patterns": [
+        "public func GetNumLitTypeKind(): TypeKind {"
+      ],
+      "rank": 13,
+      "decisions": 42
+    },
+    {
+      "model": "AnnotationKindIndex",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Node.cj",
+      "symbols": [
+        "AnnotationKindIndex"
+      ],
+      "line": 755,
+      "column": 8,
+      "end_line": 798,
+      "patterns": [
+        "public func AnnotationKindIndex(kind: AnnotationKind): Int64 {"
+      ],
+      "rank": 14,
+      "decisions": 41
+    },
+    {
+      "model": "NodeWriter_SerializeExpr",
+      "repo": "cjcj",
+      "file": "packages/macro/src/NodeSerialization.cj",
+      "symbols": [
+        "NodeWriter.SerializeExpr"
+      ],
+      "line": 1718,
+      "column": 12,
+      "end_line": 1804,
+      "patterns": [
+        "public func SerializeExpr(expr: Expr): FlatBufferOffset {"
+      ],
+      "rank": 15,
+      "decisions": 41
+    },
+    {
+      "model": "PackageFormat_Package_Verify",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatReadBindings.cj",
+      "symbols": [
+        "PackageFormat_Package.Verify"
+      ],
+      "line": 1291,
+      "column": 5,
+      "end_line": 1341,
+      "patterns": [
+        "func Verify(verifier: VerifierTemplate): Bool {"
+      ],
+      "rank": 16,
+      "decisions": 41
+    },
+    {
+      "model": "AnnotationKindToString",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "AnnotationKindToString"
+      ],
+      "line": 633,
+      "column": 8,
+      "end_line": 676,
+      "patterns": [
+        "public func AnnotationKindToString(kind: AnnotationKind): String {"
+      ],
+      "rank": 17,
+      "decisions": 41
+    },
+    {
+      "model": "NameToAnnotationKind",
+      "repo": "cjcj",
+      "file": "packages/parse/src/Parser.cj",
+      "symbols": [
+        "NameToAnnotationKind"
+      ],
+      "line": 678,
+      "column": 8,
+      "end_line": 720,
+      "patterns": [
+        "public func NameToAnnotationKind(name: String): AnnotationKind {"
+      ],
+      "rank": 18,
+      "decisions": 40
+    },
+    {
+      "model": "populateMissingFreestandingCoreDecls",
+      "repo": "cjcj",
+      "file": "packages/modules/src/FreestandingCore.cj",
+      "symbols": [
+        "populateMissingFreestandingCoreDecls"
+      ],
+      "line": 204,
+      "column": 9,
+      "end_line": 498,
+      "patterns": [
+        "private func populateMissingFreestandingCoreDecls(typeManager: CjoTypeManager, pkg: Package,"
+      ],
+      "rank": 19,
+      "decisions": 39
+    },
+    {
+      "model": "PackageFormat_Decl_Verify",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ModuleFormatReadBindings.cj",
+      "symbols": [
+        "PackageFormat_Decl.Verify"
+      ],
+      "line": 533,
+      "column": 5,
+      "end_line": 580,
+      "patterns": [
+        "func Verify(verifier: VerifierTemplate): Bool {"
+      ],
+      "rank": 20,
+      "decisions": 39
+    },
+    {
+      "model": "ASTCloner_copyControlExpr",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.copyControlExpr"
+      ],
+      "line": 2427,
+      "column": 13,
+      "end_line": 2484,
+      "patterns": [
+        "private func copyControlExpr(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
+      ],
+      "rank": 21,
+      "decisions": 37
+    },
+    {
+      "model": "ExprFieldKindIndex",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCall.cj",
+      "symbols": [
+        "ExprFieldKindIndex"
+      ],
+      "line": 214,
+      "column": 9,
+      "end_line": 253,
+      "patterns": [
+        "private func ExprFieldKindIndex(kind: ExprFieldKind): Int64 {"
+      ],
+      "rank": 22,
+      "decisions": 37
+    },
+    {
+      "model": "ASTWriter_SaveExprByKind",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprWriter.cj",
+      "symbols": [
+        "ASTWriter.SaveExprByKind"
+      ],
+      "line": 76,
+      "column": 13,
+      "end_line": 189,
+      "patterns": [
+        "private func SaveExprByKind(realExpr: Expr, overflowStrategy: OverflowStrategy): FlatBufferOffset {"
+      ],
+      "rank": 23,
+      "decisions": 35
+    },
+    {
+      "model": "Parser_CheckClassLikeFuncBodyAbstractness",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseDecl.cj",
+      "symbols": [
+        "Parser.CheckClassLikeFuncBodyAbstractness"
+      ],
+      "line": 2890,
+      "column": 13,
+      "end_line": 2988,
+      "patterns": [
+        "private func CheckClassLikeFuncBodyAbstractness(decl: FuncDecl): Unit {"
+      ],
+      "rank": 24,
+      "decisions": 35
+    },
+    {
+      "model": "ImportManager_ResolveImportedPackageForFile",
+      "repo": "cjcj",
+      "file": "packages/modules/src/ImportResolution.cj",
+      "symbols": [
+        "ImportManager.ResolveImportedPackageForFile"
+      ],
+      "line": 325,
+      "column": 13,
+      "end_line": 390,
+      "patterns": [
+        "private func ResolveImportedPackageForFile(file: File, window: ImportedCjoPrefetchWindow,"
+      ],
+      "rank": 25,
+      "decisions": 33
+    },
+    {
+      "model": "ASTWriter_SaveAnnotations",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoDeclWriter.cj",
+      "symbols": [
+        "ASTWriter.SaveAnnotations"
+      ],
+      "line": 893,
+      "column": 13,
+      "end_line": 968,
+      "patterns": [
+        "private func SaveAnnotations(decl: Decl): FlatBufferOffset {"
+      ],
+      "rank": 26,
+      "decisions": 32
+    },
+    {
+      "model": "Parser_CheckWasmJsAnnotations",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseWasmJsAnnotations.cj",
+      "symbols": [
+        "Parser.CheckWasmJsAnnotations"
+      ],
+      "line": 261,
+      "column": 5,
+      "end_line": 308,
+      "patterns": [
+        "func CheckWasmJsAnnotations(annos: ArrayList<Annotation>, scope: ScopeKind,"
+      ],
+      "rank": 27,
+      "decisions": 32
+    },
+    {
+      "model": "ASTCloner_copyPattern",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.copyPattern"
+      ],
+      "line": 2168,
+      "column": 13,
+      "end_line": 2233,
+      "patterns": [
+        "private func copyPattern(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
+      ],
+      "rank": 28,
+      "decisions": 31
+    },
+    {
+      "model": "ASTCloner_copyExpr",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Clone.cj",
+      "symbols": [
+        "ASTCloner.copyExpr"
+      ],
+      "line": 2349,
+      "column": 13,
+      "end_line": 2425,
+      "patterns": [
+        "private func copyExpr(source: Node, target: Node, visitFunc: (Node, Node) -> Unit): Unit {"
+      ],
+      "rank": 29,
+      "decisions": 30
+    },
+    {
+      "model": "Parser_ParseExpr",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseExpr.cj",
+      "symbols": [
+        "Parser.ParseExpr"
+      ],
+      "line": 154,
+      "column": 5,
+      "end_line": 204,
+      "patterns": [
+        "func ParseExpr(ek: ExprKind): Expr {"
+      ],
+      "rank": 30,
+      "decisions": 30
+    },
+    {
+      "model": "Parser_ParseNodesImpl",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ParseMacro.cj",
+      "symbols": [
+        "Parser.ParseNodesImpl"
+      ],
+      "line": 580,
+      "column": 13,
+      "end_line": 673,
+      "patterns": [
+        "private func ParseNodesImpl("
+      ],
+      "rank": 31,
+      "decisions": 30
+    },
+    {
+      "model": "QueryParser_tokenize",
+      "repo": "cjcj",
+      "file": "packages/ast/src/Query.cj",
+      "symbols": [
+        "QueryParser.tokenize"
+      ],
+      "line": 581,
+      "column": 13,
+      "end_line": 638,
+      "patterns": [
+        "private func tokenize(input: String): Unit {"
+      ],
+      "rank": 32,
+      "decisions": 29
+    },
+    {
+      "model": "CjoSignatureMaterializer_LoadFlatTryExpr",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoExprLoader.cj",
+      "symbols": [
+        "CjoSignatureMaterializer.LoadFlatTryExpr"
+      ],
+      "line": 501,
+      "column": 13,
+      "end_line": 595,
+      "patterns": [
+        "private func LoadFlatTryExpr(reader: CjoFlatBuffer, exprTable: Int64, exprIndex: UInt32): TryExpr {"
+      ],
+      "rank": 33,
+      "decisions": 29
+    },
+    {
+      "model": "CjoSignatureMaterializer_LoadDeclRefs",
+      "repo": "cjcj",
+      "file": "packages/modules/src/CjoTypeLoader.cj",
+      "symbols": [
+        "CjoSignatureMaterializer.LoadDeclRefs"
+      ],
+      "line": 499,
+      "column": 5,
+      "end_line": 544,
+      "patterns": [
+        "func LoadDeclRefs(declObj: PackageFormat_Decl, astDecl: Decl): Unit {"
+      ],
+      "rank": 34,
+      "decisions": 29
+    },
+    {
+      "model": "ArkTSParserImpl_CheckRestParamPlacement",
+      "repo": "cjcj",
+      "file": "packages/parse/src/ArkTSParserImpl.cj",
+      "symbols": [
+        "ArkTSParserImpl.CheckRestParamPlacement"
+      ],
+      "line": 36,
+      "column": 5,
+      "end_line": 87,
+      "patterns": [
+        "func CheckRestParamPlacement(decl: Decl, body: Option<FuncBody>, annos: ArrayList<Annotation>,"
+      ],
+      "rank": 35,
+      "decisions": 29
+    }
+  ],
+  "sha256": {
+    "packages/ast/src/ASTContext.cj": "7fe14d4632e02fed8001d1f6c9b5f54aaa4525276f63109ea77b5eb7dafb1b0a",
+    "packages/ast/src/ASTKind.cj": "dbffc7cd3f9e4d0e18d1df034e706ca8994d236d5d2301186683ac221459e415",
+    "packages/ast/src/Clone.cj": "489521b5eeb353d066d54d384ebf134132a8e9ba058c1a6635485c1ced26c8b2",
+    "packages/ast/src/DeclNodes.cj": "948cdcace52df35cf9813c6b589252a0ace0395a8d1a2fd1f36a2cb56196f383",
+    "packages/ast/src/ExprNodes.cj": "b74b4167c22b13887f99f43bbdc1feee99453627b7a49383edc58417e202911f",
+    "packages/ast/src/MacroNodes.cj": "75c05a21efca4c40e02a522b6c1dec15d7cb3c9e459c9eb09e9ca7010659566d",
+    "packages/ast/src/Node.cj": "9124ec6494e62841bc4b9c15ff207974be9abf5c999e007673244c34a568aee4",
+    "packages/ast/src/PackageSemaTable.cj": "40490af10d7f6e9b8c0b10a9c38ea4d354db2ff3a34b83e3a6251493413bf7db",
+    "packages/ast/src/PrintNode.cj": "ec1118ff0906e9d94aad6d31cc553d1e999ae9ffa2a7d26a837ed6a1ff3401fa",
+    "packages/ast/src/Query.cj": "a714a793ec0a75dfd7925f461d316b473b994b5fe857c69494360fda002c219d",
+    "packages/ast/src/TypeKind.cj": "7df387a572acd7fd4df26ea69216c768ded153e2d5101c2688de3cc249e05019",
+    "packages/ast/src/Walker.cj": "2717b326a6950c3dacdd727fddfafbaa309d3aefc3d05277bceecde6de57bbc1",
+    "packages/macro/src/MacroCall.cj": "29d8a91c6162669c6344ba106423256a68bb32c6c67970aee3e930b6c9c67ea3",
+    "packages/macro/src/MacroUpdateInfo.cj": "d5801b1cc2efd7a4f8282c0621d27a39f43c5337b510fe511ca21ff950795c76",
+    "packages/macro/src/NodeSerialization.cj": "9db4bc4a4bc42791463a411ff70f85039de6fc2efea4dd5b673009f675e8d52f",
+    "packages/modules/src/CjoDeclWriter.cj": "a7003e4921fc0d1d615f2787765cdfa956ca4a49315602f1cc9af6fcc2f260d6",
+    "packages/modules/src/CjoExprLoader.cj": "98657919fc537b287a8a3ac71e0ef6416d4a56138be1d8afaff7cd070b514db3",
+    "packages/modules/src/CjoExprWriter.cj": "830d46e5295c564ca3f0232a832f55bc3955d25507e089d939139576bb2adab5",
+    "packages/modules/src/CjoTypeLoader.cj": "03e20837bc38f4edcdcd5a05b3042c98a6d91a1c5e0bc729c38328488767e49f",
+    "packages/modules/src/CjoWireMapping.cj": "b955099d220d2cebba2ad473fb4222aaeafd2cd9123dc00eee5b9af2dc228854",
+    "packages/modules/src/FreestandingCore.cj": "2e579e875fdd6a62547893d34e0cf9b9c1e4f7e9b4186975385e750c28a430f9",
+    "packages/modules/src/ImportResolution.cj": "e2e50a133cec3479aed2ab0a8b725627ba80b648f970e6a3ad4bd8904cca3ef0",
+    "packages/modules/src/ModuleFormatReadBindings.cj": "b529f221f3e43725daed08046a7340154adc1626521e356ed4beda39b1dfbe7a",
+    "packages/modules/src/ModuleFormatSchema.cj": "1ce3da68f0f272dc0770ec7c922d1c8fe6bc3f9853d146785fd35f447ec0bced",
+    "packages/parse/src/ArkTSParserImpl.cj": "01227330e904cc7fbfe634fc0b8fcabf4365ac35f7d6ae08896ea2af2272dc57",
+    "packages/parse/src/ParseDecl.cj": "5edfe615f285526b14bc6dd776d351e66caed2d48a86bb98599f902dca961fd0",
+    "packages/parse/src/ParseExpr.cj": "e1be2d2b819906853b44548f676e1b94a9aade3f38dc7d8c446d7204a57bde8f",
+    "packages/parse/src/ParseMacro.cj": "8ad6f760903aa9d9514eda464456e56e4b55bf76f81b9f8aa6b461b03fb01c91",
+    "packages/parse/src/ParseWasmJsAnnotations.cj": "5df9d1667542f6b81b58ae30b0e0cb15256dc6edb0be6380619c685a70f0dc4c",
+    "packages/parse/src/Parser.cj": "9d5fb68225c2eeb5bd2f941cb2d74c017e51537c94b81d93d5ab54793274037b"
+  }
+}

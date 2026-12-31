@@ -1,0 +1,63 @@
+; Wave 31 llvm @_CN4wave9nicheFlipHNNat6OptionICNat6ObjectEEb nicheFlip
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_BV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0.ref () (_ BitVec 64))
+(declare-fun arg0.none () (_ BitVec 1))
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun arg1 () (_ BitVec 1))
+(declare-fun src.value () (_ BitVec 1))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 1))
+(declare-fun dst.invalid () Bool)
+(assert
+ (and (distinct arg0.ref (_ bv0 64)) true))
+(assert
+ (let (($x664 (= arg0.none (_ bv1 1))))
+ (let ((?x626 (ite $x664 (_ bv0 2) (ite (and (not $x664) (= arg0.none (_ bv0 1))) (_ bv0 2) (_ bv3 2)))))
+ (= src.class ?x626))))
+(assert
+ (let ((?x281 (bvnot arg1)))
+ (let (($x155 (= arg0.none (_ bv0 1))))
+ (let (($x664 (= arg0.none (_ bv1 1))))
+ (let (($x163 (not $x664)))
+ (let (($x197 (and $x163 $x155)))
+ (let ((?x528 (ite $x664 arg1 (ite $x197 ?x281 (_ bv0 1)))))
+ (= src.value ?x528))))))))
+(assert
+ (let (($x664 (= arg0.none (_ bv1 1))))
+ (let (($x163 (not $x664)))
+ (let (($x492 (and $x163 (not (= arg0.none (_ bv0 1))))))
+ (let (($x189 (and $x492 true)))
+ (let (($x371 (= src.class (_ bv3 2))))
+ (= src.invalid (or $x371 $x189))))))))
+(assert
+ (let (($x664 (= arg0.none (_ bv1 1))))
+ (let (($x139 (= arg0.ref (_ bv0 64))))
+ (let (($x179 (or $x139 $x664)))
+ (let ((?x193 (ite $x179 (_ bv0 2) (ite (not $x179) (_ bv0 2) (_ bv3 2)))))
+ (= dst.class ?x193))))))
+(assert
+ (let ((?x199 (bvxor arg1 (_ bv1 1))))
+ (let (($x664 (= arg0.none (_ bv1 1))))
+ (let (($x139 (= arg0.ref (_ bv0 64))))
+ (let (($x179 (or $x139 $x664)))
+ (let (($x187 (not $x179)))
+ (let ((?x194 (ite $x179 arg1 (ite $x187 ?x199 (_ bv0 1)))))
+ (= dst.value ?x194))))))))
+(assert
+ (let (($x664 (= arg0.none (_ bv1 1))))
+ (let (($x139 (= arg0.ref (_ bv0 64))))
+ (let (($x179 (or $x139 $x664)))
+ (let (($x184 (and $x179 false)))
+ (let (($x187 (not $x179)))
+ (let (($x188 (and $x187 false)))
+ (let (($x55 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x55 $x188 $x188 $x188 $x188 $x184 $x184 $x184 $x184))))))))))
+(assert
+ (let (($x175 (= dst.class (_ bv0 2))))
+(let (($x305 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x305 $x175 (and (distinct src.value dst.value) true))))))
+(check-sat)

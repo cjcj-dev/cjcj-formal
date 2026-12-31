@@ -165,6 +165,13 @@ def symbol_present(text: str, symbol: str) -> bool:
             re.search(r"\b" + re.escape(part) + r"\b", text) is not None
             for part in symbol.split(".")
         )
+    if "." in symbol:
+        parts = symbol.split(".")
+        return all(
+            (re.search(r"\b" + re.escape(p) + r"\b", text) is not None
+             if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", p) else p in text)
+            for p in parts if p
+        )
     return symbol in text
 
 

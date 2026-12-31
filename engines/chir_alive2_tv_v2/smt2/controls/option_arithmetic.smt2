@@ -1,0 +1,87 @@
+; Wave 31 chir @_CN4wave7optTestHNNat6OptionIsE option_arithmetic
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_BV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0.base () (_ BitVec 64))
+(declare-fun arg0.image () (_ BitVec 32))
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun src.value () (_ BitVec 16))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 16))
+(declare-fun dst.invalid () Bool)
+(assert
+ (and (distinct arg0.base (_ bv0 64)) true))
+(assert
+ (= (bvand arg0.base (_ bv1 64)) (_ bv0 64)))
+(assert
+ (bvule arg0.base (_ bv18446744073709551611 64)))
+(assert
+ (bvule ((_ extract 7 0) arg0.image) (_ bv1 8)))
+(assert
+ (let ((?x936 ((_ extract 0 0) arg0.image)))
+ (let (($x681 (= ?x936 (_ bv1 1))))
+ (let (($x189 (= ?x936 (_ bv0 1))))
+ (let (($x208 (not $x189)))
+ (let (($x329 (and $x208 $x681)))
+ (let ((?x622 (ite $x189 (_ bv0 2) (ite $x329 (_ bv0 2) (_ bv3 2)))))
+ (= src.class ?x622))))))))
+(assert
+ (let ((?x936 ((_ extract 0 0) arg0.image)))
+ (let (($x681 (= ?x936 (_ bv1 1))))
+ (let (($x189 (= ?x936 (_ bv0 1))))
+ (let (($x208 (not $x189)))
+ (let (($x329 (and $x208 $x681)))
+ (let ((?x18 (ite $x329 (_ bv65535 16) (_ bv0 16))))
+ (let ((?x674 ((_ extract 31 16) arg0.image)))
+ (let ((?x547 (bvadd ?x674 (_ bv2 16))))
+ (let ((?x461 (ite $x189 ?x547 ?x18)))
+ (= src.value ?x461)))))))))))
+(assert
+ (let ((?x936 ((_ extract 0 0) arg0.image)))
+ (let (($x189 (= ?x936 (_ bv0 1))))
+ (let (($x195 (and $x189 (and (distinct ?x936 (_ bv0 1)) true))))
+ (let (($x208 (not $x189)))
+ (let (($x490 (and $x208 (not (= ?x936 (_ bv1 1))))))
+ (let (($x167 (and $x490 true)))
+ (let (($x624 (= src.class (_ bv3 2))))
+ (= src.invalid (or $x624 $x167 $x195))))))))))
+(assert
+ (let ((?x936 ((_ extract 0 0) arg0.image)))
+ (let (($x681 (= ?x936 (_ bv1 1))))
+ (let (($x189 (= ?x936 (_ bv0 1))))
+ (let (($x208 (not $x189)))
+ (let (($x329 (and $x208 $x681)))
+ (let ((?x622 (ite $x189 (_ bv0 2) (ite $x329 (_ bv0 2) (_ bv3 2)))))
+ (= dst.class ?x622))))))))
+(assert
+ (let ((?x936 ((_ extract 0 0) arg0.image)))
+ (let (($x681 (= ?x936 (_ bv1 1))))
+ (let (($x189 (= ?x936 (_ bv0 1))))
+ (let (($x208 (not $x189)))
+ (let (($x329 (and $x208 $x681)))
+ (let ((?x18 (ite $x329 (_ bv65535 16) (_ bv0 16))))
+ (let ((?x674 ((_ extract 31 16) arg0.image)))
+ (let ((?x207 (bvsub ?x674 (_ bv2 16))))
+ (let ((?x317 (ite $x189 ?x207 ?x18)))
+ (= dst.value ?x317)))))))))))
+(assert
+ (let ((?x936 ((_ extract 0 0) arg0.image)))
+ (let (($x189 (= ?x936 (_ bv0 1))))
+ (let (($x195 (and $x189 (and (distinct ?x936 (_ bv0 1)) true))))
+ (let (($x208 (not $x189)))
+ (let (($x490 (and $x208 (not (= ?x936 (_ bv1 1))))))
+ (let (($x167 (and $x490 true)))
+ (let (($x70 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x70 $x167 $x195))))))))))
+(assert
+ (let (($x868 (= dst.class (_ bv0 2))))
+ (let (($x185 (= src.class (_ bv0 2))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x185 $x868 (and (distinct src.value dst.value) true))))))
+(assert
+ (not src.invalid))
+(assert
+ (and (distinct dst.class (_ bv3 2)) true))
+(check-sat)
+(get-model)
