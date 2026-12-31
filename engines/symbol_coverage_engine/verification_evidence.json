@@ -5858,6 +5858,13 @@
    "script": "/root/cj_build/cjcj-formal/llvm_smt/run_alive2.py",
    "suite_hash": "08a7c2336b52216d8a3da03565043220584f6af91745f19ed46e521d369162f5"
   },
+  "llvm_smt/browser_reentrancy_and_index_refinement": {
+   "args": [],
+   "exit_code": 0,
+   "models": {},
+   "script": "/root/cj_build/cjcj-formal/llvm_smt/browser_reentrancy_and_index_refinement/run.py",
+   "suite_hash": "579e43cf2ab380ccde90a86464fd74f2469a51ab9da96e95ac46f3ae9899d04d"
+  },
   "llvm_smt/chir_lowering_closure_vtable": {
    "args": [],
    "exit_code": 0,
@@ -5908,6 +5915,214 @@
    },
    "script": "/root/cj_build/cjcj-formal/llvm_smt/chir_remaining_100pct/run.py",
    "suite_hash": "bdc8d4d11994fb9d689e80dd750a98876c9f9e7917d56cf59df27f3fb84f7e20"
+  },
+  "llvm_smt/chir_sema_top_l0_wave32": {
+   "args": [],
+   "exit_code": 0,
+   "models": {
+    "s01": {
+     "negative": "[NEG] s01 core_intrinsics.every_arm_reachable/0 rejected (SAT)",
+     "positive": "[PASS] s01 core_intrinsics.every_arm_reachable UNSAT"
+    },
+    "s02": {
+     "negative": "[NEG] s02 short_circuit/0 rejected (SAT)",
+     "positive": "[PASS] s02 short_circuit UNSAT"
+    },
+    "s03": {
+     "negative": "[NEG] s03 special_exprs_keep_their_children/0 rejected (SAT)",
+     "positive": "[PASS] s03 special_exprs_keep_their_children UNSAT"
+    },
+    "s04": {
+     "negative": "[NEG] s04 failed_cast_is_unhandled/0 rejected (SAT)",
+     "positive": "[PASS] s04 failed_cast_is_unhandled UNSAT"
+    },
+    "s05": {
+     "negative": "[NEG] s05 std_mangle.every_arm_reachable/0 rejected (SAT)",
+     "positive": "[PASS] s05 std_mangle.every_arm_reachable UNSAT"
+    },
+    "s06": {
+     "negative": "[NEG] s06 containers_are_revisited/0 rejected (SAT)",
+     "positive": "[PASS] s06 containers_are_revisited UNSAT"
+    },
+    "s07": {
+     "negative": "[NEG] s07 formal_index_in_bounds/0 rejected (SAT)",
+     "positive": "[PASS] s07 formal_index_in_bounds UNSAT"
+    },
+    "s08": {
+     "negative": "[NEG] s08 literal_count_nonnegative/0 rejected (SAT)",
+     "positive": "[PASS] s08 literal_count_nonnegative UNSAT"
+    },
+    "s09": {
+     "negative": "[NEG] s09 scan_covers_exactly_data_operands/0 rejected (SAT)",
+     "positive": "[PASS] s09 scan_covers_exactly_data_operands UNSAT"
+    },
+    "s10": {
+     "negative": "[NEG] s10 work_lists_disjoint/0 rejected (SAT)",
+     "positive": "[PASS] s10 work_lists_disjoint UNSAT"
+    },
+    "s11": {
+     "negative": "[NEG] s11 location_order_antisymmetric/0 rejected (SAT)",
+     "positive": "[PASS] s11 location_order_antisymmetric UNSAT"
+    },
+    "s12": {
+     "negative": "[NEG] s12 reflection_excludes_sentinels/0 rejected (SAT)",
+     "positive": "[PASS] s12 reflection_excludes_sentinels UNSAT"
+    },
+    "s13": {
+     "negative": "[NEG] s13 attribute_index.every_arm_reachable/0 rejected (SAT)",
+     "positive": "[PASS] s13 attribute_index.every_arm_reachable UNSAT"
+    },
+    "s14": {
+     "negative": "[NEG] s14 attribute_name.every_arm_reachable/0 rejected (SAT)",
+     "positive": "[PASS] s14 attribute_name.every_arm_reachable UNSAT"
+    },
+    "s15": {
+     "negative": "[NEG] s15 cache_hit_is_in_bounds_and_valid/0 rejected (SAT)",
+     "positive": "[PASS] s15 cache_hit_is_in_bounds_and_valid UNSAT"
+    },
+    "s16": {
+     "negative": "[NEG] s16 interpolation_needs_correct_type/0 rejected (SAT)",
+     "positive": "[PASS] s16 interpolation_needs_correct_type UNSAT"
+    },
+    "s17": {
+     "negative": "[NEG] s17 box_only_entering_closure_world/0 rejected (SAT)",
+     "positive": "[PASS] s17 box_only_entering_closure_world UNSAT"
+    },
+    "s18": {
+     "negative": "[NEG] s18 converted_index_in_bounds/0 rejected (SAT)",
+     "positive": "[PASS] s18 converted_index_in_bounds UNSAT"
+    },
+    "s19": {
+     "negative": "[NEG] s19 known_edge_joins_once/0 rejected (SAT)",
+     "positive": "[PASS] s19 known_edge_joins_once UNSAT"
+    },
+    "s20": {
+     "negative": "[NEG] s20 arity_matches/0 rejected (SAT)",
+     "positive": "[PASS] s20 arity_matches UNSAT"
+    },
+    "s21": {
+     "negative": "[NEG] s21 shift_finding_exact/0 rejected (SAT)",
+     "positive": "[PASS] s21 shift_finding_exact UNSAT"
+    },
+    "s22": {
+     "negative": "[NEG] s22 signed_mod_below_divisor/0 rejected (SAT)",
+     "positive": "[PASS] s22 signed_mod_below_divisor UNSAT"
+    },
+    "s23": {
+     "negative": "[NEG] s23 memory_fits_wasm32/0 rejected (SAT)",
+     "positive": "[PASS] s23 memory_fits_wasm32 UNSAT"
+    },
+    "s24": {
+     "negative": "[NEG] s24 argument_index_in_bounds/0 rejected (SAT)",
+     "positive": "[PASS] s24 argument_index_in_bounds UNSAT"
+    },
+    "s25": {
+     "negative": "[NEG] s25 at_most_four_types/0 rejected (SAT)",
+     "positive": "[PASS] s25 at_most_four_types UNSAT"
+    },
+    "s26": {
+     "negative": "[NEG] s26 readonly_is_sticky/0 rejected (SAT)",
+     "positive": "[PASS] s26 readonly_is_sticky UNSAT"
+    },
+    "s27": {
+     "negative": "[NEG] s27 extended_gpr_number_exists/0 rejected (SAT)",
+     "positive": "[PASS] s27 extended_gpr_number_exists UNSAT"
+    },
+    "s28": {
+     "negative": "[NEG] s28 existing_asm_not_overwritten/0 rejected (SAT)",
+     "positive": "[PASS] s28 existing_asm_not_overwritten UNSAT"
+    },
+    "s29": {
+     "negative": "[NEG] s29 member_offset_narrowing_exact/0 rejected (SAT)",
+     "positive": "[PASS] s29 member_offset_narrowing_exact UNSAT"
+    },
+    "s30": {
+     "negative": "[NEG] s30 only_constructors_are_exempt/0 rejected (SAT)",
+     "positive": "[PASS] s30 only_constructors_are_exempt UNSAT"
+    },
+    "s31": {
+     "negative": "[NEG] s31 wrapped_negation/0 rejected (SAT)",
+     "positive": "[PASS] s31 wrapped_negation UNSAT"
+    },
+    "s32": {
+     "negative": "[NEG] s32 spellings_distinct/0 rejected (SAT)",
+     "positive": "[PASS] s32 spellings_distinct UNSAT"
+    },
+    "s33": {
+     "negative": "[NEG] s33 saturating_add_is_min/0 rejected (SAT)",
+     "positive": "[PASS] s33 saturating_add_is_min UNSAT"
+    },
+    "s34": {
+     "negative": "[NEG] s34 optional_params_refused/0 rejected (SAT)",
+     "positive": "[PASS] s34 optional_params_refused UNSAT"
+    },
+    "s35": {
+     "negative": "[NEG] s35 early_return_loses_no_work/0 rejected (SAT)",
+     "positive": "[PASS] s35 early_return_loses_no_work UNSAT"
+    },
+    "s36": {
+     "negative": "[NEG] s36 remapped_or_unsafe_blocks/0 rejected (SAT)",
+     "positive": "[PASS] s36 remapped_or_unsafe_blocks UNSAT"
+    },
+    "s37": {
+     "negative": "[NEG] s37 budget_choice/0 rejected (SAT)",
+     "positive": "[PASS] s37 budget_choice UNSAT"
+    },
+    "s38": {
+     "negative": "[NEG] s38 only_member_access_continues/0 rejected (SAT)",
+     "positive": "[PASS] s38 only_member_access_continues UNSAT"
+    },
+    "s39": {
+     "negative": "[NEG] s39 scanner_progress/0 rejected (SAT)",
+     "positive": "[PASS] s39 scanner_progress UNSAT"
+    },
+    "s40": {
+     "negative": "[NEG] s40 annotation_name.every_arm_reachable/0 rejected (SAT)",
+     "positive": "[PASS] s40 annotation_name.every_arm_reachable UNSAT"
+    },
+    "s41": {
+     "negative": "[NEG] s41 dispose_name_fresh/0 rejected (SAT)",
+     "positive": "[PASS] s41 dispose_name_fresh UNSAT"
+    },
+    "s42": {
+     "negative": "[NEG] s42 records_have_no_receiver/0 rejected (SAT)",
+     "positive": "[PASS] s42 records_have_no_receiver UNSAT"
+    },
+    "s43": {
+     "negative": "[NEG] s43 only_fallbacks_are_dropped/0 rejected (SAT)",
+     "positive": "[PASS] s43 only_fallbacks_are_dropped UNSAT"
+    },
+    "s44": {
+     "negative": "[NEG] s44 receiver_length_is_current/0 rejected (SAT)",
+     "positive": "[PASS] s44 receiver_length_is_current UNSAT"
+    },
+    "s45": {
+     "negative": "[NEG] s45 block_key_injective/0 rejected (SAT)",
+     "positive": "[PASS] s45 block_key_injective UNSAT"
+    },
+    "s46": {
+     "negative": "[NEG] s46 global_root_not_local/0 rejected (SAT)",
+     "positive": "[PASS] s46 global_root_not_local UNSAT"
+    },
+    "s47": {
+     "negative": "[NEG] s47 is_null_polarity/0 rejected (SAT)",
+     "positive": "[PASS] s47 is_null_polarity UNSAT"
+    },
+    "s48": {
+     "negative": "[NEG] s48 ill_typed_argument_is_sticky/0 rejected (SAT)",
+     "positive": "[PASS] s48 ill_typed_argument_is_sticky UNSAT"
+    },
+    "s49": {
+     "negative": "[NEG] s49 overflow_intrinsics.every_arm_reachable/0 rejected (SAT)",
+     "positive": "[PASS] s49 overflow_intrinsics.every_arm_reachable UNSAT"
+    },
+    "s50": {
+     "negative": "[NEG] s50 arity_matches/0 rejected (SAT)",
+     "positive": "[PASS] s50 arity_matches UNSAT"
+    }
+   },
+   "script": "/root/cj_build/cjcj-formal/llvm_smt/chir_sema_top_l0_wave32/run.py",
+   "suite_hash": "cfe4a8df6b75b052e01a619b2e8078a3300857ec517e66ba86d50db73b4cc5ee"
   },
   "llvm_smt/chir_top_l0_symbols": {
    "args": [],
@@ -6380,6 +6595,206 @@
    },
    "script": "/root/cj_build/cjcj-formal/llvm_smt/codegen_driver_remaining_100pct/run.py",
    "suite_hash": "8ee5d89068526177fcac729c28b1f14d8e93ca06e14a6205cbca4a765edcd136"
+  },
+  "llvm_smt/codegen_wasm_top_l0_wave32": {
+   "args": [],
+   "exit_code": 0,
+   "models": {
+    "AddCpuGateFeature": {
+     "negative": "[NEG]  replace accumulated features",
+     "positive": "[PASS] adding a feature only adds its own bit"
+    },
+    "ApplySymbolLinkage": {
+     "negative": "[NEG]  leave discardable definition",
+     "positive": "[PASS] cross-shard linkonce_odr is retained; other linkage unchanged"
+    },
+    "ArenaCGFunctionSignature_SetManagedObjectAttributes": {
+     "negative": "[NEG]  ignore generic instances",
+     "positive": "[PASS] non-receiver nonnull needs a concrete payload outside mock builds"
+    },
+    "ArenaCGModuleDeclarations_GlobalStorage": {
+     "negative": "[NEG]  pass sized VArray by value",
+     "positive": "[PASS] aggregate or unsized concrete returns use reference storage"
+    },
+    "ArenaCGTypeInfos_Kind": {
+     "negative": "[NEG]  test weak reference first",
+     "positive": "[PASS] runtime reference kinds take precedence over plain classes"
+    },
+    "ArenaCGTypeLayouts_CanReorderStructFields": {
+     "negative": "[NEG]  reorder foreign layout",
+     "positive": "[PASS] field order changes only when layout is unobservable"
+    },
+    "ArenaCGTypeUse_Name": {
+     "negative": "[NEG]  also list result as a parameter",
+     "positive": "[PASS] function type prints every argument once and the result last"
+    },
+    "ArenaInstParentType": {
+     "negative": "[NEG]  typed definition ignores identifier",
+     "positive": "[PASS] parent definition equivalence is id, type or identifier equality"
+    },
+    "CGUObjectCacheSession_Commit": {
+     "negative": "[NEG]  count reused and compiled twice",
+     "positive": "[PASS] cache hits plus misses never exceed shard count (4 shards)"
+    },
+    "CHIRSplitter_CalcSplitsNum": {
+     "negative": "[NEG]  skip body clamp",
+     "positive": "[PASS] split count never exceeds bodies; forced-single stays single"
+    },
+    "CHIRSplitter_ComputeAdaptiveSplitNumFromStats": {
+     "negative": "[NEG]  skip job clamp",
+     "positive": "[PASS] adaptive shard count stays in 1..min(32, jobs)"
+    },
+    "ChirWasmEmitter_emitExternalCall": {
+     "negative": "[NEG]  signed-only check",
+     "positive": "[PASS] unsigned bounds check equals signed 0 <= idx < len"
+    },
+    "ChirWasmEmitter_emitInvoke": {
+     "negative": "[NEG]  shift type id by 16",
+     "positive": "[PASS] (type id, function id) dispatch key is injective"
+    },
+    "ChirWasmEmitter_emitNumericCast": {
+     "negative": "[NEG]  wrong signedness or missing check",
+     "positive": "[PASS] i64 -> i8 traps exactly when out of range"
+    },
+    "ColdRaiseStructuralKey": {
+     "negative": "[NEG]  never increment block number",
+     "positive": "[PASS] structural block numbers are distinct"
+    },
+    "DIBuilder_CreateDIType": {
+     "negative": "[NEG]  IntNative described as unsigned",
+     "positive": "[PASS] DWARF signed encoding is used for signed integers only"
+    },
+    "DIBuilder_SetSubprogram": {
+     "negative": "[NEG]  drop line-only mode",
+     "positive": "[PASS] subprogram emission covers full and line-only debug modes"
+    },
+    "FindForwardableSRetDestination": {
+     "negative": "[NEG]  store may target another slot",
+     "positive": "[PASS] sret forwarding needs the unique safe store into the return slot"
+    },
+    "GenerateApply": {
+     "negative": "[NEG]  omit CFunc early return",
+     "positive": "[PASS] C ABI calls never reach static type-info setup"
+    },
+    "GenerateGetElementRef": {
+     "negative": "[NEG]  omit empty-path return",
+     "positive": "[PASS] element path is dereferenced only when nonempty"
+    },
+    "GenerateOverflowDivOrMod": {
+     "negative": "[NEG]  allow constant zero",
+     "positive": "[PASS] plain constant division cannot trap"
+    },
+    "GetCpuGateRequirements": {
+     "negative": "[NEG]  v3 without v2",
+     "positive": "[PASS] x86-64 levels are cumulative"
+    },
+    "IRBuilder2_CheckProvenNoRefAS0Root": {
+     "negative": "[NEG]  ignore array alloca count",
+     "positive": "[PASS] exact alloca copy covers count * size bytes"
+    },
+    "IRBuilder2_CountPureScalarStructLeaves": {
+     "negative": "[NEG]  compare before adding leaf",
+     "positive": "[PASS] accepted scalar copy has at most eight leaves"
+    },
+    "IRBuilder2_CreateResetFailureReportCall": {
+     "negative": "[NEG]  accept duplicate declaration",
+     "positive": "[PASS] reset helper is unique with the four-argument i32 ABI"
+    },
+    "IRBuilder2_CreateTypeInfo": {
+     "negative": "[NEG]  ignore raw attribute",
+     "positive": "[PASS] this parameter follows the sret slot when either source reports one"
+    },
+    "IRBuilder2_GetFreshZeroedHeapAllocHeaderSize": {
+     "negative": "[NEG]  array uses object header only",
+     "positive": "[PASS] payload boundary excludes object header and array length"
+    },
+    "IRBuilder2_IsFreshHeapAllocPayloadPointer": {
+     "negative": "[NEG]  compare wrapped sum",
+     "positive": "[PASS] checked GEP accumulation never wraps (8-bit scaled model)"
+    },
+    "IRBuilder2_StoreValueToObjectPayload": {
+     "negative": "[NEG]  elide on reused object",
+     "positive": "[PASS] a store is elided only when zero is written to zero"
+    },
+    "IRBuilder2_StripAS0PointerOffsets": {
+     "negative": "[NEG]  last GEP overwrites flag",
+     "positive": "[PASS] zero-offset flag is sticky across GEPs"
+    },
+    "IRBuilder2_TryCopyNativeResultAggregate": {
+     "negative": "[NEG]  default to space zero",
+     "positive": "[PASS] unknown address space is never treated as native"
+    },
+    "InlineCandidate": {
+     "negative": "[NEG]  copy wrapped function",
+     "positive": "[PASS] ownerless inline copies satisfy visibility and constructor rules"
+    },
+    "IsNonThrowingWithoutRetAccess": {
+     "negative": "[NEG]  only exclude THROWING",
+     "positive": "[PASS] arithmetic crossed by forwarding neither traps nor reads the return slot"
+    },
+    "IsRedundantColdCheckTrampoline": {
+     "negative": "[NEG]  choose cold successor",
+     "positive": "[PASS] accepted trampoline continues on its only hot successor"
+    },
+    "IsSyncIntrinsic": {
+     "negative": "[NEG]  drop MUTEX_TRY_LOCK",
+     "positive": "[PASS] sync dispatch covers the 23 listed intrinsics"
+    },
+    "JsonCursor_readString": {
+     "negative": "[NEG]  widen two-byte range to 0x1000",
+     "positive": "[PASS] non-surrogate \\uXXXX round-trips through UTF-8"
+    },
+    "JspiOwnerThreader_init": {
+     "negative": "[NEG]  ignore unknown callees",
+     "positive": "[PASS] every indirect call later rewritten with an owner seeds suspending analysis"
+    },
+    "JspiOwnerThreader_rewrite": {
+     "negative": "[NEG]  ignore cast signature mismatch",
+     "positive": "[PASS] direct owned call passes exactly the clone's parameter count"
+    },
+    "JspiOwnerThreader_rewriteIndirect": {
+     "negative": "[NEG]  prepend owner",
+     "positive": "[PASS] owned call keeps arguments and appends one owner (-1)"
+    },
+    "LLContext_FoldBinary": {
+     "negative": "[NEG]  wrong add extension or operation",
+     "positive": "[PASS] i8 add folded in a wider container and masked is exact"
+    },
+    "LLPrinter_EscapeMDName": {
+     "negative": "[NEG]  copy backslash",
+     "positive": "[PASS] bytes copied verbatim never include the escape introducer"
+    },
+    "ReplaceFunction": {
+     "negative": "[NEG]  remove receiver instead",
+     "positive": "[PASS] removing the base pointer keeps receiver and argument order"
+    },
+    "SplitCallGraph_Assign": {
+     "negative": "[NEG]  double the slack",
+     "positive": "[PASS] affinity candidate stays within slack of the lightest shard"
+    },
+    "SplitCallGraph_Coalesce": {
+     "negative": "[NEG]  lower threshold to one half",
+     "positive": "[PASS] a helper has at most one dominant caller"
+    },
+    "SplitCallGraph_ScanArena": {
+     "negative": "[NEG]  swap loop and base weights",
+     "positive": "[PASS] one loop call outweighs up to seven straight calls"
+    },
+    "SplitCallGraph_ScanArenaDetached": {
+     "negative": "[NEG]  swap loop and base weights",
+     "positive": "[PASS] one loop call outweighs up to seven straight calls"
+    },
+    "TryEmitStringComparison": {
+     "negative": "[NEG]  scan both operands for prefix and suffix",
+     "positive": "[PASS] only equality may take its literal from the receiver"
+    },
+    "parseCompileRequest": {
+     "negative": "[NEG]  drop trailing eat(',')",
+     "positive": "[PASS] object loop consumes input at every byte except ']'"
+    }
+   },
+   "script": "/root/cj_build/cjcj-formal/llvm_smt/codegen_wasm_top_l0_wave32/run.py",
+   "suite_hash": "994fddb5cb339c34bf56f6da13eb4a4aa714331b274ca879f5efc2b76f8cd7af"
   },
   "llvm_smt/compiler_chir_bce_inline": {
    "args": [
@@ -7193,6 +7608,13 @@
    "models": {},
    "script": "/root/cj_build/cjcj-formal/llvm_smt/stdlib_core_math/run_stdlib_core_math.py",
    "suite_hash": "797c7002cb144940c5dcff66565d61a873a94d09f475d9013d5b955fa3e611fe"
+  },
+  "llvm_smt/wasm_host_import_abi_contract": {
+   "args": [],
+   "exit_code": 0,
+   "models": {},
+   "script": "/root/cj_build/cjcj-formal/llvm_smt/wasm_host_import_abi_contract/run.py",
+   "suite_hash": "a2640a5c7015762523c0434852689554981920ed75b66a104c0260f488f43c4c"
   },
   "tla/cjpm_resolver": {
    "args": [
@@ -8150,6 +8572,214 @@
    },
    "script": "/root/cj_build/cjcj-formal/tla/rt_top_l0_wave31/run.py",
    "suite_hash": "067278bc30dea84ba907d3bc7dfa8e0097b30f540de9283c3d8cf0d67048d09e"
+  },
+  "tla/rt_top_l0_wave32": {
+   "args": [],
+   "exit_code": 0,
+   "models": {
+    "W32_01_dcParsePath": {
+     "negative": "[PASS] W32_01_dcParsePath/neg:keep_failed_number: z3 SAT - change=0, idx=8195, len=82432, num=8196",
+     "positive": "[PASS] W32_01_dcParsePath/fixed: z3 UNSAT - accepted entity strictly advances within the name; a failed number is never consumed"
+    },
+    "W32_02_dmDemangle": {
+     "negative": "[PASS] W32_02_dmDemangle/neg:no_dmsub_clamp: z3 SAT - end=18446744073709551615, len=4294967292",
+     "positive": "[PASS] W32_02_dmDemangle/fixed: z3 UNSAT - _CV slice stays inside the name, including when '$' is absent (NPOS)"
+    },
+    "W32_03_omTypeIsOptionLikeUnassociatedCtor": {
+     "negative": "[PASS] W32_03_omTypeIsOptionLikeUnassociatedCtor/neg:ignore_prefixed_sibling: z3 SAT - ndo0=False, ndo1=True, ndo3=False, none0=True, none1=False, none2=False, none3=True, same0=False, same1=False, same2=False, same3=True",
+     "positive": "[PASS] W32_03_omTypeIsOptionLikeUnassociatedCtor/fixed: z3 UNSAT - fold over ctors equals: self is prefixed, or self is bare None with no prefixed sibling"
+    },
+    "W32_04_loaderGetAssociatedValues": {
+     "negative": "[PASS] W32_04_loaderGetAssociatedValues/neg:no_tag_bound: z3 SAT - ctorCnt=0, fieldNum=3453750014, idx=576880856152806911, tag=0",
+     "positive": "[PASS] W32_04_loaderGetAssociatedValues/fixed: z3 UNSAT - ctor tag and boxed-slot index both stay in bounds"
+    },
+    "W32_05_timEnumInterfacesImpl": {
+     "negative": "[PASS] W32_05_timEnumInterfacesImpl/neg:count_non_interfaces: z3 SAT - isItf0=False, isItf1=True, isItf2=True, isItf3=False, isItf4=True, want=1",
+     "positive": "[PASS] W32_05_timEnumInterfacesImpl/fixed: z3 UNSAT - generic branch returns exactly the wantIdx-th interface constraint"
+    },
+    "W32_06_widthMulDiv": {
+     "negative": "[PASS] W32_06_widthMulDiv/neg:strict_double_compare: z3 SAT - accR=9223372036854775807, c=18446744073709551614, r=1",
+     "positive": "[PASS] W32_06_widthMulDiv/fixed: z3 UNSAT - each long-multiplication step keeps the remainder < c, conserves value and never wraps UInt64"
+    },
+    "W32_07_rtApiInitRunTypeMap": {
+     "negative": "[PASS] W32_07_rtApiInitRunTypeMap/neg:no_idx_zero_guard: z3 SAT - curSize=2197815302, i=4294967294, idx=0, maxTypes=4294967295, nextSize=2197815302, numTypes=138551777",
+     "positive": "[PASS] W32_07_rtApiInitRunTypeMap/fixed: z3 UNSAT - every stored type index is < numTypes and every slot is < maxTypes"
+    },
+    "W32_08_rtApiFormatPrettyOrderInfo": {
+     "negative": "[PASS] W32_08_rtApiFormatPrettyOrderInfo/neg:prefix_without_cap_check: z3 SAT - cap=472158661669, pos=472158661667, scaled=True",
+     "positive": "[PASS] W32_08_rtApiFormatPrettyOrderInfo/fixed: z3 UNSAT - prefix, unit step and NUL terminator stay inside outCap"
+    },
+    "W32_09_dmDecompress": {
+     "negative": "[PASS] W32_09_dmDecompress/neg:unchecked_dmat: z3 SAT - a=80, b=73, isCV=True, len=0",
+     "positive": "[PASS] W32_09_dmDecompress/fixed: z3 UNSAT - a matched N / PI marker proves the retained prefix lies inside the name"
+    },
+    "W32_10_tiIsAny": {
+     "negative": "[PASS] W32_10_tiIsAny/neg:eager_reads: z3 SAT - b0=0, b10=0, b11=0, b12=255, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0, b7=0, b8=0, b9=0, nul=0",
+     "positive": "[PASS] W32_10_tiIsAny/fixed: z3 UNSAT - no byte past the NUL is read, and only the exact name matches"
+    },
+    "W32_11_timParseStaticEnumCtor": {
+     "negative": "[PASS] W32_11_timParseStaticEnumCtor/neg:no_parsed_check: z3 SAT - mod=8388608",
+     "positive": "[PASS] W32_11_timParseStaticEnumCtor/fixed: z3 UNSAT - ctor callbacks run only from an unparsed state; publish sets PARSED, clears PARSING, keeps other bits"
+    },
+    "W32_12_timMarkDependents": {
+     "negative": "[PASS] W32_12_timMarkDependents/neg:skip_field_scan: z3 SAT - arg0=False, arg1=False, arg2=True, fieldsNull=False, fld0=True, fld1=True, fld2=True, n=1, size=1, status=2, superHit=False, template=False, ttHit=True",
+     "positive": "[PASS] W32_12_timMarkDependents/fixed: z3 UNSAT - mark equals: live, and super / argument / field (or template) refers to the removed type"
+    },
+    "W32_13_netDarwinSockOptFromLinux": {
+     "negative": "[PASS] W32_13_netDarwinSockOptFromLinux/neg:type_aliases_error: z3 SAT - optA=4, optB=3",
+     "positive": "[PASS] W32_13_netDarwinSockOptFromLinux/fixed: z3 UNSAT - the eight translated SOL_SOCKET options map to distinct Darwin options"
+    },
+    "W32_14_cjthreadFree": {
+     "negative": "[PASS] W32_14_cjthreadFree/neg:drop_poll_owner_check: z3 SAT - idle=True, pollOwned=True, reuse=True, sch=18446744073709551615, schRunning=True, sizeEq=True, slab=0, thread0=False",
+     "positive": "[PASS] W32_14_cjthreadFree/fixed: z3 UNSAT - a recycled thread is idle, unpinned and has no processor-less slab stack"
+    },
+    "W32_15_schedLiveMccGetAllThreadSnapshot": {
+     "negative": "[PASS] W32_15_schedLiveMccGetAllThreadSnapshot/neg:inner_loop_unbounded: z3 SAT - count=181891426322, maxSnaps=181891426322",
+     "positive": "[PASS] W32_15_schedLiveMccGetAllThreadSnapshot/fixed: z3 UNSAT - each 48-byte record lies inside outBuf and count never exceeds maxSnaps"
+    },
+    "W32_16_parseStatField": {
+     "negative": "[PASS] W32_16_parseStatField/neg:no_newline_skip: z3 SAT - at=140771848093761, end=140771848093761, len=12687836436133576720",
+     "positive": "[PASS] W32_16_parseStatField/fixed: z3 UNSAT - line cursor makes progress on every iteration and stays <= len"
+    },
+    "W32_17_zCopyRefs": {
+     "negative": "[PASS] W32_17_zCopyRefs/neg:no_length_mask: z3 SAT - gctib=5764888998011011072, k=16, len=120",
+     "positive": "[PASS] W32_17_zCopyRefs/fixed: z3 UNSAT - every inline GCTIB bit kept after masking names a slot wholly inside len"
+    },
+    "W32_18_rtApiHasCommandInjection": {
+     "negative": "[PASS] W32_18_rtApiHasCommandInjection/neg:drop_backslash: z3 SAT - b0=92, b1=92, b2=214, b3=92, b4=0",
+     "positive": "[PASS] W32_18_rtApiHasCommandInjection/fixed: z3 UNSAT - true exactly when a listed metacharacter precedes the NUL"
+    },
+    "W32_19_dcSpanFunc": {
+     "negative": "[PASS] W32_19_dcSpanFunc/neg:no_start_guard: z3 SAT - idx=9223372041477601391, len=3833875386, start=5192100404",
+     "positive": "[PASS] W32_19_dcSpanFunc/fixed: z3 UNSAT - both pushed spans start in the name and end at or before its length"
+    },
+    "W32_20_ehDumpTrace": {
+     "negative": "[PASS] W32_20_ehDumpTrace/neg:no_length_guards: z3 SAT - element=64, end=78, len=14",
+     "positive": "[PASS] W32_20_ehDumpTrace/fixed: z3 UNSAT - every dumped 80-byte frame lies inside [begin, end)"
+    },
+    "W32_21_dynIndexImagePackages": {
+     "negative": "[PASS] W32_21_dynIndexImagePackages/neg:no_record_upper_bound: z3 SAT - cnt=4096, hasHole=False, hole=3964, recSize=805306368, rem=479198590",
+     "positive": "[PASS] W32_21_dynIndexImagePackages/fixed: z3 UNSAT - record cursor never passes the table end and catalog writes stay below 8192"
+    },
+    "W32_22_loaderGetSubPackages": {
+     "negative": "[PASS] W32_22_loaderGetSubPackages/neg:no_second_pass_clamp: z3 SAT - subCnt=385023999, written=385024000",
+     "positive": "[PASS] W32_22_loaderGetSubPackages/fixed: z3 UNSAT - copy length fits the 128-slot stack buffer or the mapped buffer even if the catalog grows between passes"
+    },
+    "W32_23_findExtensionDataInHierarchy": {
+     "negative": "[PASS] W32_23_findExtensionDataInHierarchy/neg:ignore_generic_instance: z3 SAT - genInst0=False, genInst1=True, genInst2=False, hit0=False, hit1=False, hit2=False, hit3=True, unknown0=False, unknown1=False, unknown2=False",
+     "positive": "[PASS] W32_23_findExtensionDataInHierarchy/fixed: z3 UNSAT - a parent's data is returned only when no unresolved level precedes it"
+    },
+    "W32_24_loaderTypeInfoGetMethodOuterTI": {
+     "negative": "[PASS] W32_24_loaderTypeInfoGetMethodOuterTI/neg:index_le_size: z3 SAT - hi=122, index=31402, lo=170",
+     "positive": "[PASS] W32_24_loaderTypeInfoGetMethodOuterTI/fixed: z3 UNSAT - outer-TI read lands in the second half of the 2*size function table"
+    },
+    "W32_25_timCopyReflectInfo": {
+     "negative": "[PASS] W32_25_timCopyReflectInfo/neg:omit_static_methods: z3 SAT - instF=50366, instM=4294962658, slot=8589942782, statF=52183, statM=4294880785",
+     "positive": "[PASS] W32_25_timCopyReflectInfo/fixed: z3 UNSAT - every copied member slot lies inside the arena allocation; the size cannot wrap"
+    },
+    "W32_26_timSatisfiesConstraint": {
+     "negative": "[PASS] W32_26_timSatisfiesConstraint/neg:accept_early_break: z3 SAT - bad0=True, bad1=True, bad2=True, bad3=True, count=4, failed=False",
+     "positive": "[PASS] W32_26_timSatisfiesConstraint/fixed: z3 UNSAT - true only if every collected bound was scanned, reflectable and free of static methods"
+    },
+    "W32_27_netSockCreate": {
+     "negative": "[PASS] W32_27_netSockCreate/neg:net_type_shift_31: z3 SAT - handleType=0, netType=1, rawFd=0",
+     "positive": "[PASS] W32_27_netSockCreate/fixed: z3 UNSAT - handle fields round-trip and a failed registration never leaks the fd"
+    },
+    "W32_28_stableStackCommitGrow": {
+     "negative": "[PASS] W32_28_stableStackCommitGrow/neg:ignore_protect_page: z3 SAT - newSize=1, page=1, protect=True, resv=1, resvSize=1",
+     "positive": "[PASS] W32_28_stableStackCommitGrow/fixed: z3 UNSAT - the grown stack and its protect page stay inside the reservation"
+    },
+    "W32_29_isStdCoreAnyName": {
+     "negative": "[PASS] W32_29_isStdCoreAnyName/neg:eager_reads: z3 SAT - b0=24, b10=237, b11=0, b12=255, b1=4, b2=211, b3=73, b4=171, b5=149, b6=49, b7=5, b8=47, b9=69, nul=11",
+     "positive": "[PASS] W32_29_isStdCoreAnyName/fixed: z3 UNSAT - address 0 is rejected before any load; reads stop at the NUL"
+    },
+    "W32_30_zMccAssignGeneric": {
+     "negative": "[PASS] W32_30_zMccAssignGeneric/neg:drop_source_local_check: z3 SAT - dstHeap=False, dstLocal=False, srcHeap=False, srcLocal=True",
+     "positive": "[PASS] W32_30_zMccAssignGeneric/fixed: z3 UNSAT - zCopyRefs is reached only when neither non-heap side is thread-local"
+    },
+    "W32_31_zRuntimeHeapShutdown": {
+     "negative": "[PASS] W32_31_zRuntimeHeapShutdown/neg:state_not_cleared: z3 SAT - heap=18446744073709551615, state=18446744073709551615",
+     "positive": "[PASS] W32_31_zRuntimeHeapShutdown/fixed: z3 UNSAT - two sequential shutdowns release state once and destroy the heap at most once, only if owned"
+    },
+    "W32_32_rtSnapshot": {
+     "negative": "[PASS] W32_32_rtSnapshot/neg:eight_byte_pairs: z3 SAT - n=65278, size=524288, width=4294442980",
+     "positive": "[PASS] W32_32_rtSnapshot/fixed: z3 UNSAT - payload and every 16-byte root pair lie inside the committed block"
+    },
+    "W32_33_rtApiParseLogLevel": {
+     "negative": "[PASS] W32_33_rtApiParseLogLevel/neg:skip_count_check: z3 SAT - b0=166, b1=150, b2=32, b3=105, rawLen=4",
+     "positive": "[PASS] W32_33_rtApiParseLogLevel/fixed: z3 UNSAT - a level is returned only for exactly one non-space character from vdiwefs"
+    },
+    "W32_34_timNormalizeQualifiedName": {
+     "negative": "[PASS] W32_34_timNormalizeQualifiedName/neg:copy_until_cap: z3 SAT - cap=262145, n=262144, p2=4398046511101",
+     "positive": "[PASS] W32_34_timNormalizeQualifiedName/fixed: z3 UNSAT - terminator and look-ahead read stay inside dst[cap]"
+    },
+    "W32_35_timFindTypeInfoByExactName": {
+     "negative": "[PASS] W32_35_timFindTypeInfoByExactName/neg:no_retired_slot_check: z3 SAT - eq0=False, eq1=True, eq2=True, eq3=True, ti0=0, ti1=18442240474082181117, ti2=18446744073709551615, ti3=0",
+     "positive": "[PASS] W32_35_timFindTypeInfoByExactName/fixed: z3 UNSAT - retired (zero) catalog slots are never dereferenced or returned"
+    },
+    "W32_36_timFindTypeTemplateByExactName": {
+     "negative": "[PASS] W32_36_timFindTypeTemplateByExactName/neg:unconditional_reader_exit: z3 SAT - mgr=0",
+     "positive": "[PASS] W32_36_timFindTypeTemplateByExactName/fixed: z3 UNSAT - the reader count is balanced with and without a manager"
+    },
+    "W32_37_streamRead": {
+     "negative": "[PASS] W32_37_streamRead/neg:ignore_start_failure: z3 SAT - armed=False, isRead=False, owner=0, state=18446744073709551615",
+     "positive": "[PASS] W32_37_streamRead/fixed: z3 UNSAT - takeStream runs only on an owned stream; the slot lock is released on every path"
+    },
+    "W32_38_LsdaHeaderView.readCatchTypeInfo": {
+     "negative": "[PASS] W32_38_LsdaHeaderView.readCatchTypeInfo/neg:no_zero_index_guard: z3 SAT - base=140737488355328, typeIndex=0, wide=False",
+     "positive": "[PASS] W32_38_LsdaHeaderView.readCatchTypeInfo/fixed: z3 UNSAT - each 4- or 8-byte type slot ends at or below the type-table base"
+    },
+    "W32_39_stableStackInit": {
+     "negative": "[PASS] W32_39_stableStackInit/neg:drop_reserved_check: z3 SAT - init=1, page=1, protect=False, reserved=1, resvBase=1, resvLen=1",
+     "positive": "[PASS] W32_39_stableStackInit/fixed: z3 UNSAT - top, protect page and guard stay inside the reservation, guard strictly below the base"
+    },
+    "W32_40_schedApplyConfigV1": {
+     "negative": "[PASS] W32_40_schedApplyConfigV1/neg:no_processor_upper_bound: z3 SAT - count=0, i=9223372036854775806, n=1536",
+     "positive": "[PASS] W32_40_schedApplyConfigV1/fixed: z3 UNSAT - stored processor count is lossless in 1..1024 and at most 256 entries are read"
+    },
+    "W32_41_schedLiveInitCJRuntime": {
+     "negative": "[PASS] W32_41_schedLiveInitCJRuntime/neg:no_zero_default: z3 SAT - co=1572864, gCo=876800, gProc=0, hasParam=False, pn=4276193968",
+     "positive": "[PASS] W32_41_schedLiveInitCJRuntime/fixed: z3 UNSAT - success publishes procNum >= 1 and a coroutine stack within 64..1048576 KB"
+    },
+    "W32_42_schedLiveCaptureThreadSnapshot": {
+     "negative": "[PASS] W32_42_schedLiveCaptureThreadSnapshot/neg:no_maxpcs_guard: z3 SAT - PENDING=0, READY=0, maxPcs=0, pcsBuf=18446744073709551615, savedFp=18446744073709551615, savedPc=18446744073709551615, state=0",
+     "positive": "[PASS] W32_42_schedLiveCaptureThreadSnapshot/fixed: z3 UNSAT - for another thread, a saved PC is written only with capacity and only when it is switched out"
+    },
+    "W32_43_zClearWeakReferences": {
+     "negative": "[PASS] W32_43_zClearWeakReferences/neg:kept_off_by_one: z3 SAT - count=0, kept=0, size=0",
+     "positive": "[PASS] W32_43_zClearWeakReferences/fixed: z3 UNSAT - compaction writes never pass the start of an unread stripe; final count <= original"
+    },
+    "W32_44_zStressTriggerRefill": {
+     "negative": "[PASS] W32_44_zStressTriggerRefill/neg:no_headroom_guard: z3 SAT - cycles=0, granule=0, max=140737488355328, n=0, used=0",
+     "positive": "[PASS] W32_44_zStressTriggerRefill/fixed: z3 UNSAT - a stress cycle is requested only with the relocation reserve still free"
+    },
+    "W32_45_zVerifiedRoot": {
+     "negative": "[PASS] W32_45_zVerifiedRoot/neg:no_checkpoint_floor: z3 SAT - checkpoint=45902298597872, k=3, off=56839437022793, size=313835511489, start=52778719772673",
+     "positive": "[PASS] W32_45_zVerifiedRoot/fixed: z3 UNSAT - the walk starts in [start, off] and strictly advances for a non-empty object"
+    },
+    "W32_46_rtApiOsPathBaseName": {
+     "negative": "[PASS] W32_46_rtApiOsPathBaseName/neg:cap_without_nul: z3 SAT - cap=1646654630655, end=2099081488488, len=3448784944655, start=452426857833",
+     "positive": "[PASS] W32_46_rtApiOsPathBaseName/fixed: z3 UNSAT - copied basename and its NUL fit outCap; the source range is inside the path"
+    },
+    "W32_47_rtApiCStrFindSubstr": {
+     "negative": "[PASS] W32_47_rtApiCStrFindSubstr/neg:limit_is_hay_length: z3 SAT - begin=0, hayLen=105442094255924, i=39582418599935, j=87967775328448, nLen=95657511749881",
+     "positive": "[PASS] W32_47_rtApiCStrFindSubstr/fixed: z3 UNSAT - every haystack read index is below hayLen"
+    },
+    "W32_48_rtApiParseFlagFromEnv": {
+     "negative": "[PASS] W32_48_rtApiParseFlagFromEnv/neg:ignore_last_byte: z3 SAT - b0=116, b1=114, b2=117, b3=186, len=4",
+     "positive": "[PASS] W32_48_rtApiParseFlagFromEnv/fixed: z3 UNSAT - accepts exactly 1, true and TRUE"
+    },
+    "W32_49_rtApiFormatPrettyOrderMathNano": {
+     "negative": "[PASS] W32_49_rtApiFormatPrettyOrderMathNano/neg:prefix_for_seconds: z3 SAT - cap=549755813890, order=3, pos=549755813886",
+     "positive": "[PASS] W32_49_rtApiFormatPrettyOrderMathNano/fixed: z3 UNSAT - n/u/m is emitted only below seconds; all writes stay inside outCap"
+    },
+    "W32_50_dcNamePath": {
+     "negative": "[PASS] W32_50_dcNamePath/neg:file_number_before_flag: z3 SAT - fileNext=1342177330, idx=1073741820, len=1342177334, nameIdx=1342177331",
+     "positive": "[PASS] W32_50_dcNamePath/fixed: z3 UNSAT - without a K<num>_ suffix, both pushed span lengths are non-negative (F5 covers the suffix case)"
+    }
+   },
+   "script": "/root/cj_build/cjcj-formal/tla/rt_top_l0_wave32/run.py",
+   "suite_hash": "7bb4ade809ffc2e553061f6f0e77a445252f9055ee556e9a99c88b76e04a715b"
   },
   "tla/rt_wasm_gc": {
    "args": [
@@ -9785,6 +10415,214 @@
    "script": "/root/cj_build/cjcj-formal/tla/stdlib_time_io_fs_alg/run_stdlib_time_io_fs_alg.py",
    "suite_hash": "bf5bdbc89546f7ae61dc2c7b32a0d834fff96d0510dab9dca345be087cba37ca"
   },
+  "tla/stdlib_top_l0_wave32": {
+   "args": [],
+   "exit_code": 0,
+   "models": {
+    "builder_round_even": {
+     "negative": "theorem UNSAT. Mutant SAT: round all midpoint ties up [half=4 quotient=0 remainder=4]",
+     "positive": "PASS 02 builder_round_even (StringBuilder.append, stdlib/libs/std/core/string_builder.cj:559) / theorem UNSAT. Mutant SAT: round all midpoint ties up [half=4 quotient=0 remainder=4]"
+    },
+    "byte_suffix": {
+     "negative": "theorem UNSAT. Mutant SAT: allow dot past input end [cursor=0 dot=True matched=1 next_is_lf=False prefix_length=1 size=1 start=0]",
+     "positive": "PASS 40 byte_suffix (BytePattern.next, stdlib/libs/std/regex/regex.cj:123) / theorem UNSAT. Mutant SAT: allow dot past input end [cursor=0 dot=True matched=1 next_is_lf=False prefix_length=1 size=1 start=0]"
+    },
+    "comparator_probe": {
+     "negative": "theorem UNSAT. Mutant SAT: suppress the type probe on equal samples [cast_succeeds=True large=0 observed=0 probe=1 small=0]",
+     "positive": "PASS 10 comparator_probe (floatComparatorIsDescending, stdlib/libs/std/collection/array_list.cj:2413) / theorem UNSAT. Mutant SAT: suppress the type probe on equal samples [cast_succeeds=True large=0 observed=0 probe=1 small=0]"
+    },
+    "contains_restart": {
+     "negative": "theorem UNSAT. Mutant SAT: stop at an empty lane before restarting [empty_lane=True equal=False modified=True]",
+     "positive": "PASS 26 contains_restart (HashMap.containsReentrant, stdlib/libs/std/collection/hash_map.cj:3529) / theorem UNSAT. Mutant SAT: stop at an empty lane before restarting [empty_lane=True equal=False modified=True]"
+    },
+    "counter_description": {
+     "negative": "theorem UNSAT. Mutant SAT: describe backend stalls as frontend stalls [counter_i=7 counter_j=8]",
+     "positive": "PASS 47 counter_description (PerfCounter.description, stdlib/libs/std/unittest/measurements.cj:435) / theorem UNSAT. Mutant SAT: describe backend stalls as frontend stalls [counter_i=7 counter_j=8]"
+    },
+    "counter_id": {
+     "negative": "theorem UNSAT. Mutant SAT: read a hardware event for SW_CPU_CLOCK [counter_i=10]",
+     "positive": "PASS 44 counter_id (PerfCounter.asRaw, stdlib/libs/std/unittest/measurements.cj:366) / theorem UNSAT. Mutant SAT: read a hardware event for SW_CPU_CLOCK [counter_i=10]"
+    },
+    "counter_name": {
+     "negative": "theorem UNSAT. Mutant SAT: print a software counter as hardware [counter_i=10 counter_j=0]",
+     "positive": "PASS 46 counter_name (PerfCounter.toString, stdlib/libs/std/unittest/measurements.cj:412) / theorem UNSAT. Mutant SAT: print a software counter as hardware [counter_i=10 counter_j=0]"
+    },
+    "counter_unit": {
+     "negative": "theorem UNSAT. Mutant SAT: label minor faults as all page faults [counter_i=12 counter_j=15]",
+     "positive": "PASS 45 counter_unit (PerfCounter.unit, stdlib/libs/std/unittest/measurements.cj:389) / theorem UNSAT. Mutant SAT: label minor faults as all page faults [counter_i=12 counter_j=15]"
+    },
+    "ctor_dispatch": {
+     "negative": "theorem UNSAT. Mutant SAT: skip parameter list check [bare=False base=True body=True decl=True func=True macro=False node=True params=False]",
+     "positive": "PASS 13 ctor_dispatch (createConstructor, stdlib/libs/std/ast/parse_node.cj:700) / theorem UNSAT. Mutant SAT: skip parameter list check [bare=False base=True body=True decl=True func=True macro=False node=True params=False]"
+    },
+    "double_power_step": {
+     "negative": "theorem UNSAT. Mutant SAT: multiply on negative odd exponent [exponent=-1]",
+     "positive": "PASS 17 double_power_step (CJ_CORE_FastPowerDoubleInt64, stdlib/libs/std/core/native/math.c:13) / theorem UNSAT. Mutant SAT: multiply on negative odd exponent [exponent=-1]"
+    },
+    "duplicate_handles": {
+     "negative": "theorem UNSAT. Mutant SAT: skip stdout when deduplicating stderr [stderr=2 stdin=1 stdout=2]",
+     "positive": "PASS 32 duplicate_handles (InitHandle, stdlib/libs/std/process/native/process_ffi_win.c:306) / theorem UNSAT. Mutant SAT: skip stdout when deduplicating stderr [stderr=2 stdin=1 stdout=2]"
+    },
+    "fixed_point_layout": {
+     "negative": "theorem UNSAT. Mutant SAT: omit the leading zero before the point [digits=1 flag=2 negative=False precision=2 width=5]",
+     "positive": "PASS 37 fixed_point_layout (formatFixedFromUInt64, stdlib/libs/std/convert/formattable.cj:1399) / theorem UNSAT. Mutant SAT: omit the leading zero before the point [digits=1 flag=2 negative=False precision=2 width=5]"
+    },
+    "float_power_step": {
+     "negative": "theorem UNSAT. Mutant SAT: floor signed division [exponent=-1]",
+     "positive": "PASS 18 float_power_step (CJ_CORE_FastPowerFloatInt32, stdlib/libs/std/core/native/math.c:50) / theorem UNSAT. Mutant SAT: floor signed division [exponent=-1]"
+    },
+    "float_sign": {
+     "negative": "theorem UNSAT. Mutant SAT: request a second minus [first_byte=45 negative=True precision=-1 size=1]",
+     "positive": "PASS 31 float_sign (FormatSpecifier.fmtFloat, stdlib/libs/std/convert/formattable.cj:755) / theorem UNSAT. Mutant SAT: request a second minus [first_byte=45 negative=True precision=-1 size=1]"
+    },
+    "generic_prefix": {
+     "negative": "theorem UNSAT. Mutant SAT: qualify Tuple as a std.core identifier [arrow=False dots=0 kind=0 primitive=False tuple=True]",
+     "positive": "PASS 39 generic_prefix (TypeInfo.parseGeneric, stdlib/libs/std/reflect/type_info_cjnative.cj:379) / theorem UNSAT. Mutant SAT: qualify Tuple as a std.core identifier [arrow=False dots=0 kind=0 primitive=False tuple=True]"
+    },
+    "hole_step": {
+     "negative": "theorem UNSAT. Mutant SAT: close every nesting level at once [allow_newline=False depth=2 helper_end=2 index=0 kind=2 length=2]",
+     "positive": "PASS 15 hole_step (skipInterpolationHole, stdlib/libs/std/ast/common.cj:210) / theorem UNSAT. Mutant SAT: close every nesting level at once [allow_newline=False depth=2 helper_end=2 index=0 kind=2 length=2]"
+    },
+    "integer_field": {
+     "negative": "theorem UNSAT. Mutant SAT: include sign twice in zero padding [digits=1 flag=2 has_radix=True negative=True precision=-1 width=3]",
+     "positive": "PASS 06 integer_field (FormatSpecifier.fmtInteger, stdlib/libs/std/convert/formattable.cj:694) / theorem UNSAT. Mutant SAT: include sign twice in zero padding [digits=1 flag=2 has_radix=True negative=True precision=-1 width=3]"
+    },
+    "literal_bounds": {
+     "negative": "theorem UNSAT. Mutant SAT: make the exclusive upper bound inclusive [delimiter=2 payload_bytes=1 payload_runes=1]",
+     "positive": "PASS 50 literal_bounds (String.toTokens, stdlib/libs/std/ast/totokens.cj:171) / theorem UNSAT. Mutant SAT: make the exclusive upper bound inclusive [delimiter=2 payload_bytes=1 payload_runes=1]"
+    },
+    "lookup_snapshot": {
+     "negative": "theorem UNSAT. Mutant SAT: reload a structurally invalidated slot [equal=True fresh=1 modified=True snapshot=0]",
+     "positive": "PASS 01 lookup_snapshot (HashMap.[], stdlib/libs/std/collection/hash_map.cj:4108) / theorem UNSAT. Mutant SAT: reload a structurally invalidated slot [equal=True fresh=1 modified=True snapshot=0]"
+    },
+    "lower_gallop": {
+     "negative": "theorem UNSAT. Mutant SAT: include equality in lower bound [candidate=0 cut=32 from_right=False probe=33 sample=0 span=65]",
+     "positive": "PASS 36 lower_gallop (Array.queryLT, stdlib/libs/std/collection/array_list.cj:3642) / theorem UNSAT. Mutant SAT: include equality in lower bound [candidate=0 cut=32 from_right=False probe=33 sample=0 span=65]"
+    },
+    "macro_dispatch": {
+     "negative": "theorem UNSAT. Mutant SAT: let parameter override declaration [decl=True param=True visible=True]",
+     "positive": "PASS 34 macro_dispatch (createMacroExpand, stdlib/libs/std/ast/parse_node.cj:386) / theorem UNSAT. Mutant SAT: let parameter override declaration [decl=True param=True visible=True]"
+    },
+    "map_add": {
+     "negative": "theorem UNSAT. Mutant SAT: ignore first tombstone [count=0 found=False free=0 threshold=1 tomb=1]",
+     "positive": "PASS 04 map_add (HashMap.add, stdlib/libs/std/collection/hash_map.cj:1828) / theorem UNSAT. Mutant SAT: ignore first tombstone [count=0 found=False free=0 threshold=1 tomb=1]"
+    },
+    "map_add_absent": {
+     "negative": "theorem UNSAT. Mutant SAT: overwrite an existing value [count=1 found=True free=0 new=-1 snapshot=0 threshold=2 tomb=-1]",
+     "positive": "PASS 05 map_add_absent (HashMap.addIfAbsent, stdlib/libs/std/collection/hash_map.cj:2739) / theorem UNSAT. Mutant SAT: overwrite an existing value [count=1 found=True free=0 new=-1 snapshot=0 threshold=2 tomb=-1]"
+    },
+    "merge_left": {
+     "negative": "theorem UNSAT. Mutant SAT: reverse stable tie priority [buffered=2 cursor=2 dest=0 left=0 right=0]",
+     "positive": "PASS 41 merge_left (Array.mergeFromLeft, stdlib/libs/std/sort/stable_sort.cj:916) / theorem UNSAT. Mutant SAT: reverse stable tie priority [buffered=2 cursor=2 dest=0 left=0 right=0]"
+    },
+    "merge_right": {
+     "negative": "theorem UNSAT. Mutant SAT: reverse stable tie priority [buffered=2 cursor=-2 dest=0 left=0 right=0]",
+     "positive": "PASS 42 merge_right (Array.mergeFromRight, stdlib/libs/std/sort/stable_sort.cj:1029) / theorem UNSAT. Mutant SAT: reverse stable tie priority [buffered=2 cursor=-2 dest=0 left=0 right=0]"
+    },
+    "operator_tokens": {
+     "negative": "theorem UNSAT. Mutant SAT: give both delimiters the same column [operator=19]",
+     "positive": "PASS 14 operator_tokens (getOperaterKindOrIdentTokens, stdlib/libs/std/ast/common.cj:40) / theorem UNSAT. Mutant SAT: give both delimiters the same column [operator=19]"
+    },
+    "ordered_overlap": {
+     "negative": "theorem UNSAT. Mutant SAT: test current count twice [count=0 maximum=0 minimum=0]",
+     "positive": "PASS 25 ordered_overlap (verifyExhaustiveOrderedIteration, stdlib/libs/std/unittest/mock/verify_ordered.cj:71) / theorem UNSAT. Mutant SAT: test current count twice [count=0 maximum=0 minimum=0]"
+    },
+    "param_tokens": {
+     "negative": "theorem UNSAT. Mutant SAT: append a comma to the last ordinary parameter [has_keyword=False index=0 length=1 var=False]",
+     "positive": "PASS 07 param_tokens (createFuncParam, stdlib/libs/std/ast/parse_decl.cj:402) / theorem UNSAT. Mutant SAT: append a comma to the last ordinary parameter [has_keyword=False index=0 length=1 var=False]"
+    },
+    "partition_exchange": {
+     "negative": "theorem UNSAT. Mutant SAT: overwrite both ends with the right value [b=0 e=1 left_value=1 pivot=0 right_value=0]",
+     "positive": "PASS 09 partition_exchange (Array.getPartition, stdlib/libs/std/sort/unstable_sort.cj:150) / theorem UNSAT. Mutant SAT: overwrite both ends with the right value [b=0 e=1 left_value=1 pivot=0 right_value=0]"
+    },
+    "power_mask": {
+     "negative": "theorem UNSAT. Mutant SAT: omit the last leading-bit refinement [abs_exp=130]",
+     "positive": "PASS 12 power_mask (pow, stdlib/libs/std/math/math_funcs_cjnative.cj:744) / theorem UNSAT. Mutant SAT: omit the last leading-bit refinement [abs_exp=130]"
+    },
+    "precedence": {
+     "negative": "theorem UNSAT. Mutant SAT: swap '^' and '|' precedence [operator_a=6 operator_b=7]",
+     "positive": "PASS 30 precedence (TokenKind.opPrecedence, stdlib/libs/std/ast/token_kind.cj:1041) / theorem UNSAT. Mutant SAT: swap '^' and '|' precedence [operator_a=6 operator_b=7]"
+    },
+    "receiver_tokens": {
+     "negative": "theorem UNSAT. Mutant SAT: accept a changed token spelling [comma=False index=0 length=1 same_kind=True same_value=False trivia=False]",
+     "positive": "PASS 16 receiver_tokens (ThisParam.init, stdlib/libs/std/ast/decls.cj:1835) / theorem UNSAT. Mutant SAT: accept a changed token spelling [comma=False index=0 length=1 same_kind=True same_value=False trivia=False]"
+    },
+    "replace_restart": {
+     "negative": "theorem UNSAT. Mutant SAT: return pre-callback value [equal=True fresh=0 modified=False snapshot=1]",
+     "positive": "PASS 11 replace_restart (HashMap.replaceReentrant, stdlib/libs/std/collection/hash_map.cj:2352) / theorem UNSAT. Mutant SAT: return pre-callback value [equal=True fresh=0 modified=False snapshot=1]"
+    },
+    "resolver_passes": {
+     "negative": "theorem UNSAT. Mutant SAT: revisit ordinary static methods in pass three [after_first=True after_second=True identifier=True init_token=False spelled_init=False static=True]",
+     "positive": "PASS 20 resolver_passes (bodyDecl, stdlib/libs/std/deriving/resolve/blocks.cj:81) / theorem UNSAT. Mutant SAT: revisit ordinary static methods in pass three [after_first=True after_second=True identifier=True init_token=False spelled_init=False static=True]"
+    },
+    "root_local": {
+     "negative": "theorem UNSAT. Mutant SAT: include a nonexistent slash in a drive-relative path [capacity=2 drive_slash=False family=1 helper_result=2 pure_forward_run=False]",
+     "positive": "PASS 27 root_local (getRootLen, stdlib/libs/std/fs/utils.cj:449) / theorem UNSAT. Mutant SAT: include a nonexistent slash in a drive-relative path [capacity=2 drive_slash=False family=1 helper_result=2 pure_forward_run=False]"
+    },
+    "root_owned": {
+     "negative": "theorem UNSAT. Mutant SAT: collapse mixed UNC separators to a single slash [capacity=3 drive_slash=False family=4 helper_result=3 pure_forward_run=False]",
+     "positive": "PASS 28 root_owned (getRootLen, stdlib/libs/std/fs/utils.cj:506) / theorem UNSAT. Mutant SAT: collapse mixed UNC separators to a single slash [capacity=3 drive_slash=False family=4 helper_result=3 pure_forward_run=False]"
+    },
+    "search_extent": {
+     "negative": "theorem UNSAT. Mutant SAT: reject a match at the last offset [candidate=0 ol=2 sl=2]",
+     "positive": "PASS 19 search_extent (FastStrstr, stdlib/libs/std/core/native/string_SIMD.c:287) / theorem UNSAT. Mutant SAT: reject a match at the last offset [candidate=0 ol=2 sl=2]"
+    },
+    "slash_quoting": {
+     "negative": "theorem UNSAT. Mutant SAT: leave trailing slashes undoubled [following=2 slashes=1]",
+     "positive": "PASS 33 slash_quoting (escapeArgument, stdlib/libs/std/process/process.cj:752) / theorem UNSAT. Mutant SAT: leave trailing slashes undoubled [following=2 slashes=1]"
+    },
+    "socket_levels": {
+     "negative": "theorem UNSAT. Mutant SAT: pass the Linux SOL_SOCKET number to wasi-libc [level=1 option=4]",
+     "positive": "PASS 29 socket_levels (optionLevel, stdlib/libs/std/net/native/net_wasip2.c:478) / theorem UNSAT. Mutant SAT: pass the Linux SOL_SOCKET number to wasi-libc [level=1 option=4]"
+    },
+    "stub_arity": {
+     "negative": "theorem UNSAT. Mutant SAT: drop subscript assignment RHS [args=0 indices=1 kind=5]",
+     "positive": "PASS 48 stub_arity (parseStubCall, stdlib/libs/std/unittest/mock/mockmacro/parse_stub.cj:32) / theorem UNSAT. Mutant SAT: drop subscript assignment RHS [args=0 indices=1 kind=5]"
+    },
+    "time_limits": {
+     "negative": "theorem UNSAT. Mutant SAT: reject a run of exactly the maximum length [format_token=13 length=1]",
+     "positive": "PASS 43 time_limits (FormatType.checkLength, stdlib/libs/std/time/format.cj:75) / theorem UNSAT. Mutant SAT: reject a run of exactly the maximum length [format_token=13 length=1]"
+    },
+    "tree_dispatch": {
+     "negative": "theorem UNSAT. Mutant SAT: treat all reparse directories as name surrogates [directory=True dot_entry=False reparse=True surrogate=False]",
+     "positive": "PASS 38 tree_dispatch (DeleteTree, stdlib/libs/std/fs/native/file_system_win.c:825) / theorem UNSAT. Mutant SAT: treat all reparse directories as name surrogates [directory=True dot_entry=False reparse=True surrogate=False]"
+    },
+    "trim_step": {
+     "negative": "theorem UNSAT. Mutant SAT: advance one byte for a multibyte whitespace rune [byte=128 end=2 left=True rune_width=2 size=2 start=0 unicode_white=True]",
+     "positive": "PASS 23 trim_step (String.trimInternal, stdlib/libs/std/unicode/unicode_extension.cj:3916) / theorem UNSAT. Mutant SAT: advance one byte for a multibyte whitespace rune [byte=128 end=2 left=True rune_width=2 size=2 start=0 unicode_white=True]"
+    },
+    "unc_local": {
+     "negative": "theorem UNSAT. Mutant SAT: omit trailing separator [capacity=3 device_prefix=True offset=2 segments=1 unc_marker=False]",
+     "positive": "PASS 21 unc_local (countUncRootSegments, stdlib/libs/std/fs/utils.cj:357) / theorem UNSAT. Mutant SAT: omit trailing separator [capacity=3 device_prefix=True offset=2 segments=1 unc_marker=False]"
+    },
+    "unc_owned": {
+     "negative": "theorem UNSAT. Mutant SAT: require two segments for a device path [capacity=4 device_prefix=True offset=2 segments=1 unc_marker=False]",
+     "positive": "PASS 22 unc_owned (countUncRootSegments, stdlib/libs/std/fs/utils.cj:403) / theorem UNSAT. Mutant SAT: require two segments for a device path [capacity=4 device_prefix=True offset=2 segments=1 unc_marker=False]"
+    },
+    "unordered_checks": {
+     "negative": "theorem UNSAT. Mutant SAT: skip unmatched invocations in exhaustive mode [ambiguous=False count=0 count2=2 exhaustive=True maximum=1 maximum2=1 minimum=1 minimum2=1 two=True unmatched=True]",
+     "positive": "PASS 49 unordered_checks (verifyUnordered, stdlib/libs/std/unittest/mock/verify_unordered.cj:12) / theorem UNSAT. Mutant SAT: skip unmatched invocations in exhaustive mode [ambiguous=False count=0 count2=2 exhaustive=True maximum=1 maximum2=1 minimum=1 minimum2=1 two=True unmatch"
+    },
+    "upper_gallop": {
+     "negative": "theorem UNSAT. Mutant SAT: exclude equality from upper bound [candidate=0 cut=65 from_right=False probe=64 sample=0 span=65]",
+     "positive": "PASS 35 upper_gallop (Array.queryGT, stdlib/libs/std/collection/array_list.cj:3588) / theorem UNSAT. Mutant SAT: exclude equality from upper bound [candidate=0 cut=65 from_right=False probe=64 sample=0 span=65]"
+    },
+    "wasi_append": {
+     "negative": "theorem UNSAT. Mutant SAT: forget space for the terminator [capacity=3 length=1 out=1]",
+     "positive": "PASS 03 wasi_append (CJ_WasiRealPath, stdlib/libs/std/fs/native/wasi_realpath.h:26) / theorem UNSAT. Mutant SAT: forget space for the terminator [capacity=3 length=1 out=1]"
+    },
+    "wide_ranges": {
+     "negative": "theorem UNSAT. Mutant SAT: fill the U+303F exception [rune=12351]",
+     "positive": "PASS 24 wide_ranges (isFullWidth, stdlib/libs/std/unittest/common/unicode.cj:16) / theorem UNSAT. Mutant SAT: fill the U+303F exception [rune=12351]"
+    },
+    "writer_sticky": {
+     "negative": "theorem UNSAT. Mutant SAT: discard sticky low word [half=2 low_word=1 quotient=0 remainder=2]",
+     "positive": "PASS 08 writer_sticky (StringWriter.write, stdlib/libs/std/io/string_writer.cj:291) / theorem UNSAT. Mutant SAT: discard sticky low word [half=2 low_word=1 quotient=0 remainder=2]"
+    }
+   },
+   "script": "/root/cj_build/cjcj-formal/tla/stdlib_top_l0_wave32/run.py",
+   "suite_hash": "375acb0ccf5e31c6de73e0925dccf2cc5a3beac7e57b32ddba9166cd32665040"
+  },
   "tla/stdlib_utf8_string_sort": {
    "args": [
     "--stdlib",
@@ -10187,6 +11025,214 @@
    },
    "script": "/root/cj_build/cjcj-formal/tla/stdx_syntax_intern_crypto/bfs_stdx_syntax_intern_crypto.py",
    "suite_hash": "55047840c9282321287eeefe43aae777a5d299775e8730c8937b2fa3e904e244"
+  },
+  "tla/stdx_tools_top_l0_wave32": {
+   "args": [],
+   "exit_code": 0,
+   "models": {
+    "S01_value_passes": {
+     "negative": "SAT mutant S01_value_passes zero-based ID treated as slot [count=1, id=1, kind=0]",
+     "positive": "UNSAT S01_value_passes CHIRDeserializerImpl.run (src/stdx/chir/deserialize.cj:61)"
+    },
+    "S02_integer_limit": {
+     "negative": "SAT mutant S02_integer_limit reject quotient boundary [digit=7, negative=True, prefix=922337203685477580]",
+     "positive": "UNSAT S02_integer_limit tryParseJsonIntFast (src/stdx/encoding/json/native.cj:487)"
+    },
+    "S03_copy_window": {
+     "negative": "SAT mutant S03_copy_window copy prefix on truncation [buffer_bytes=1, input_bytes=2]",
+     "positive": "UNSAT S03_copy_window KeylessAcDecrypt (src/stdx/net/tls/native/provider_asymcipher.c:381)"
+    },
+    "S04_binary_token": {
+     "negative": "SAT mutant S04_binary_token translate Add as Sub [tag=0]",
+     "positive": "UNSAT S04_binary_token SyntaxNodeImplTranslator.transBinaryOpKind (src/stdx/syntax/syntax_node_impl_translator.cj:2237)"
+    },
+    "S05_raise_operands": {
+     "negative": "SAT mutant S05_raise_operands read second operand at arity one [expr_kind=18, operand_count=1]",
+     "positive": "UNSAT S05_raise_operands CHIRDeserializerImpl.deserializeExpression (src/stdx/chir/deserialize.cj:1459)"
+    },
+    "S06_table_checks": {
+     "negative": "SAT mutant S06_table_checks allow zero value kind [def_kinds=1, def_tables=1, def_zero_offset=False, expr_kinds=1, expr_tables=1, expr_zero_offset=False, type_kinds=1, type_tables=1, type_zero_offset=False, value_kinds=1, value_tables=1, value_zero_offset=False, zero_value_kind=T",
+     "positive": "UNSAT S06_table_checks CHIRSerializerImpl.convertToMemoryData (src/stdx/chir/serialize.cj:1486)"
+    },
+    "S07_operator_span": {
+     "negative": "SAT mutant S07_operator_span inclusive end for Add [Add_size=1, And_size=1, BitAnd_size=1, BitOr_size=1, BitXor_size=1, Coalescing_size=1, Composition_size=1, Div_size=1, Equal_size=1, Exp_size=1, Ge_size=1, Gt_size=1, LShift_size=1, Le_size=1, Lt_size=1, Mod_size=1, Mul_size=1, ",
+     "positive": "UNSAT S07_operator_span BinaryExpr.getOperatorPos (src/stdx/syntax/expr.cj:471)"
+    },
+    "S08_sibling_choice": {
+     "negative": "SAT mutant S08_sibling_choice inherit exclusions across decisions [a=0, b=2, blocked=3, decision=0, exclude_a=True, exclude_b=False, excluded_at=1, from_actor=1, self_grantable=False]",
+     "positive": "UNSAT S08_sibling_choice DporPopDriver.pushSibling (src/stdx/unittest/concurrent/dpor_pop.cj:1083)"
+    },
+    "S09_case_binding": {
+     "negative": "SAT mutant S09_case_binding publish before arrow [depth=0, next=0, prev=0, top_level_arrow_before_abort=False]",
+     "positive": "UNSAT S09_case_binding collectCaseBindings (src/stdx/contract/macros/tokens/tokens.cj:696)"
+    },
+    "S10_type_cache": {
+     "negative": "SAT mutant S10_type_cache use one-based slot [cached=False, id=1, type_count=1]",
+     "positive": "UNSAT S10_type_cache CHIRDeserializerImpl.getType (src/stdx/chir/deserialize.cj:248)"
+    },
+    "S11_format_cursor": {
+     "negative": "SAT mutant S11_format_cursor advance on exact truncation [capacity=2, offset=0, ret=2]",
+     "positive": "UNSAT S11_format_cursor fake_info_formatter (src/stdx/fuzz/native/fake_stacktrace_printer.c:15)"
+    },
+    "S12_basic_builder": {
+     "negative": "SAT mutant S12_basic_builder Boolean decoded as Int8 [tag=0]",
+     "positive": "UNSAT S12_basic_builder CHIRDeserializerImpl.getBasicTypeFromBuilder (src/stdx/chir/deserialize.cj:182)"
+    },
+    "S13_tar_equality": {
+     "negative": "SAT mutant S13_tar_equality ignore Unknown payload [left_byte=1, left_tag=18, right_byte=0, right_tag=18]",
+     "positive": "UNSAT S13_tar_equality TarEntryType.== (src/stdx/compress/tar/tar_entry_type.cj:36)"
+    },
+    "S14_request_fields": {
+     "negative": "SAT mutant S14_request_fields exempt extended CONNECT [method=1, path=True, scheme=False, upgrade=True]",
+     "positive": "UNSAT S14_request_fields HttpEngineConn2.checkAndSetPseudoHeaders (src/stdx/net/http/stream_server2_0.cj:815)"
+    },
+    "S15_child_marks": {
+     "negative": "SAT mutant S15_child_marks mark first suffix entry as head [j=0, old_head=True, old_mark=True, old_size=1, prefix=0, sigma_size=2]",
+     "positive": "UNSAT S15_child_marks DporPopDriver.pushChild (src/stdx/unittest/concurrent/dpor_pop.cj:904)"
+    },
+    "S16_builtin_type": {
+     "negative": "SAT mutant S16_builtin_type classify This as builtin [kind=18]",
+     "positive": "UNSAT S16_builtin_type Type.isBuiltinType (src/stdx/chir/type.cj:388)"
+    },
+    "S17_link_hops": {
+     "negative": "SAT mutant S17_link_hops reject fortieth expansion [hops=39, link_1=True, link_2=False]",
+     "positive": "UNSAT S17_link_hops Tar.checkSymbolicLinkTarget (src/stdx/compress/tar/tar.cj:188)"
+    },
+    "S18_tar_display": {
+     "negative": "SAT mutant S18_tar_display omit Unknown byte [left_byte=1, left_tag=18]",
+     "positive": "UNSAT S18_tar_display TarEntryType.toString (src/stdx/compress/tar/tar_entry_type.cj:61)"
+    },
+    "S19_tar_flag": {
+     "negative": "SAT mutant S19_tar_flag collapse unknown to NUL [left_byte=1, left_tag=18]",
+     "positive": "UNSAT S19_tar_flag TarEntryType.flag (src/stdx/compress/tar/tar_entry_type.cj:85)"
+    },
+    "S20_optional_tags": {
+     "negative": "SAT mutant S20_optional_tags permit extensions in v2 [context_specific=True, last_tag=2, primitive=False, tag=3, version=1]",
+     "positive": "UNSAT S20_optional_tags X509Blob.init (src/stdx/crypto/x509/der_cert.cj:80)"
+    },
+    "S21_multipart": {
+     "negative": "SAT mutant S21_multipart last boundary wins [param0=1, param1=1]",
+     "positive": "UNSAT S21_multipart multipartBoundary (src/stdx/net/http/http_handler.cj:421)"
+    },
+    "S22_path_segments": {
+     "negative": "SAT mutant S22_path_segments discard parent without popping [depth=1, dot_count=2, trailing_slash=True]",
+     "positive": "UNSAT S22_path_segments canonicalPath (src/stdx/net/http/utils.cj:94)"
+    },
+    "S23_atomic_create": {
+     "negative": "SAT mutant S23_atomic_create build Float16 token for Bool [tag=0]",
+     "positive": "UNSAT S23_atomic_create SyntaxNodeImplCreator.createAtomicTypeImpl (src/stdx/syntax/syntax_node_impl_creator.cj:2551)"
+    },
+    "S24_atomic_read": {
+     "negative": "SAT mutant S24_atomic_read decode Boolean as Unit [tag=0]",
+     "positive": "UNSAT S24_atomic_read SyntaxNodeImplTranslator.transAtomicType (src/stdx/syntax/syntax_node_impl_translator.cj:3493)"
+    },
+    "S25_ipv6_expand": {
+     "negative": "SAT mutant S25_ipv6_expand shorten zero run [dst=9, gap_start=0, used=6]",
+     "positive": "UNSAT S25_ipv6_expand parseIPv6 (src/stdx/encoding/url/url_util.cj:559)"
+    },
+    "T01_ip_ranges": {
+     "negative": "SAT mutant T01_ip_ranges omit 172.31 [a=172, b=31, c=254, d=254]",
+     "positive": "UNSAT T01_ip_ranges publicHardcodedIp (packages/cjlint/src/AddressRules.cj:9)"
+    },
+    "T02_elf_extent": {
+     "negative": "SAT mutant T02_elf_extent use exclusive end [address=1, prior_max=0, size=1]",
+     "positive": "UNSAT T02_elf_extent ElfImage.init (packages/cjprof/src/elf.cj:42)"
+    },
+    "T03_union_option": {
+     "negative": "SAT mutant T03_union_option count undefined as concrete [member0=-1, member1=-2, member2=0]",
+     "positive": "UNSAT T03_union_option toCJType (packages/hle/src/tool/type_conversion.cj:66)"
+    },
+    "T04_target_choice": {
+     "negative": "SAT mutant T04_target_choice last target wins tie [a_files=2, b_files=2, default_files=1]",
+     "positive": "UNSAT T04_target_choice ProjectGraph.init (packages/lsp/server/src/Project.cj:164)"
+    },
+    "T05_wasm_flags": {
+     "negative": "SAT mutant T05_wasm_flags allow world without wit [pgo_generate=False, target=2, wasm_async=False, wit=False, world=True]",
+     "positive": "UNSAT T05_wasm_flags handleCompilerFlags (packages/cjpm/src/command/compiler_flags.cj:35)"
+    },
+    "T06_package_fields": {
+     "negative": "SAT mutant T06_package_fields read exclude rules from include [BUNDLE_EXCLUDE_is_seq=True, BUNDLE_EXCLUDE_length=1, BUNDLE_INCLUDE_is_seq=True, BUNDLE_INCLUDE_length=0, META_AUTHORS_length=0, META_CATEGORY_length=0, META_LICENSE_length=0, META_TAG_length=0, field=1]",
+     "positive": "UNSAT T06_package_fields deserializePackage (packages/cjpm/src/config/package.cj:102)"
+    },
+    "T07_decimal_zeros": {
+     "negative": "SAT mutant T07_decimal_zeros empty all-zero integer [hundreds=0, tens=0, thousands=0, units=0]",
+     "positive": "UNSAT T07_decimal_zeros stripDecimalLeadingZeros (packages/hle/src/tool/common.cj:326)"
+    },
+    "T08_store_tracking": {
+     "negative": "SAT mutant T08_store_tracking record bound local [bindings=True, element=False, environment=False, local=True, root_known=True]",
+     "positive": "UNSAT T08_store_tracking ImmutableCheck.scan (packages/cjlint/src/ImmutableRules.cj:196)"
+    },
+    "T09_lock_inversion": {
+     "negative": "SAT mutant T09_lock_inversion match parallel edges [line1=1, line2=1, same_function=False, u=-1, v=0, x=-1, y=0]",
+     "positive": "UNSAT T09_lock_inversion LockOrderCheck.finish (packages/cjlint/src/LockOrderRules.cj:139)"
+    },
+    "T10_guest_flags": {
+     "negative": "SAT mutant T10_guest_flags consume following switch [bare_flag=True, next_is_option=True, tokens_left=2]",
+     "positive": "UNSAT T10_guest_flags compilerFlagsForTarget (packages/cjpm/src/implement/build.cj:1046)"
+    },
+    "T11_item_label": {
+     "negative": "SAT mutant T11_item_label render Error as EOF [tag=0]",
+     "positive": "UNSAT T11_item_label ITEMTYPE.toString (packages/cjpm/src/toml/lex_item.cj:64)"
+    },
+    "T12_binding_status": {
+     "negative": "SAT mutant T12_binding_status last future overwrites failure [exit0=2, exit1=1, exit2=1, throws0=False, throws2=True]",
+     "positive": "UNSAT T12_binding_status main (packages/hle/src/main.cj:100)"
+    },
+    "T13_ark_input": {
+     "negative": "SAT mutant T13_ark_input drop d.ets suffix [d_ets=True, d_ts=False, exists=True, generated=False]",
+     "positive": "UNSAT T13_ark_input parseFile (packages/hle/src/main.cj:421)"
+    },
+    "T14_lsp_start": {
+     "negative": "SAT mutant T14_lsp_start start without SDK [cli_error=False, help=False, sdk_nonempty=False, version=False]",
+     "positive": "UNSAT T14_lsp_start main (packages/lsp/server/src/main.cj:860)"
+    },
+    "T15_log_reference": {
+     "negative": "SAT mutant T15_log_reference record later taint [already_active=False, external_function=False, log_position=0, taint_match=True, variable_position=1]",
+     "positive": "UNSAT T15_log_reference LogInputCheck.payload (packages/cjlint/src/LogInputRules.cj:73)"
+    },
+    "T16_assignment_effect": {
+     "negative": "SAT mutant T16_assignment_effect emit on pure callee [desugared_call=True, effect=False, resolved=True]",
+     "positive": "UNSAT T16_assignment_effect ShortCircuitCheck.operand (packages/cjlint/src/ShortCircuitRules.cj:58)"
+    },
+    "T17_anonymous_type": {
+     "negative": "SAT mutant T17_anonymous_type drop second type argument [second_is_owner_param=True]",
+     "positive": "UNSAT T17_anonymous_type GlobalConfig.scanTypeForAnonymousInterface (packages/hle/src/tool/global_config.cj:382)"
+    },
+    "T18_log_update": {
+     "negative": "SAT mutant T18_log_update purify on same line [assignment_line=1, external=False, log_line=1, name_match=True, purified=False, same_file=True, same_scope=True]",
+     "positive": "UNSAT T18_log_update LogInputCheck.run (packages/cjlint/src/LogInputRules.cj:163)"
+    },
+    "T19_syntax_label": {
+     "negative": "SAT mutant T19_syntax_label label Import as Let [tag=0]",
+     "positive": "UNSAT T19_syntax_label restrictedSyntaxName (packages/cjlint/src/RestrictedSyntaxRules.cj:8)"
+    },
+    "T20_field_warning": {
+     "negative": "SAT mutant T20_field_warning also track directly flagged field [ctor_deserialize=True, declared_field=True, rhs_deserialize=True, same_name=True]",
+     "positive": "UNSAT T20_field_warning checkDeserialization (packages/cjlint/src/SerializationRules.cj:152)"
+    },
+    "T21_effect_summary": {
+     "negative": "SAT mutant T21_effect_summary treat any operation as effect [active=False, cached=False, external=False, operation=True, recursive_effect=False]",
+     "positive": "UNSAT T21_effect_summary ShortCircuitCheck.functionEffect (packages/cjlint/src/ShortCircuitRules.cj:10)"
+    },
+    "T22_quote_escape": {
+     "negative": "SAT mutant T22_quote_escape drop backslash for unknown escape [rune=63]",
+     "positive": "UNSAT T22_quote_escape splitOptionTokens (packages/cjpm/src/implement/build.cj:624)"
+    },
+    "T23_report_args": {
+     "negative": "SAT mutant T23_report_args omit benchmark default path [bench=True, explicit_path=False, format=False]",
+     "positive": "UNSAT T23_report_args mkUnittestArgs (packages/cjpm/src/implement/test.cj:804)"
+    },
+    "T24_float_prefix": {
+     "negative": "SAT mutant T24_float_prefix remove nan suffix [initial=105, second=97, third=110]",
+     "positive": "UNSAT T24_float_prefix LexStateMachine.lexValue (packages/cjpm/src/toml/lex_state.cj:358)"
+    },
+    "T25_long_option": {
+     "negative": "SAT mutant T25_long_option accept ambiguous prefix [arity=2, exact=False, inline=False, next_available=False, prefix_matches=2]",
+     "positive": "UNSAT T25_long_option parseCli (packages/cjprof/src/cli.cj:26)"
+    }
+   },
+   "script": "/root/cj_build/cjcj-formal/tla/stdx_tools_top_l0_wave32/run.py",
+   "suite_hash": "78466367fddbc643371a73235cc8d0ad45ebd1d2aaee5b045ab1708532b15ae8"
   },
   "tla/sync_timer": {
    "args": [

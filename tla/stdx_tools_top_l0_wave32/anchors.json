@@ -1,0 +1,1137 @@
+{
+  "wave": 32,
+  "ranking": "SYMBOL_COVERAGE_REPORT.md, L0 by descending decisions, then file, line, column",
+  "report_sha256": "d88ca1e7c4bb1bb69e5822cb2a4412896550e24c7a5c613d6971528aeebaa873",
+  "anchors": [
+    {
+      "model": "S01_value_passes",
+      "repo": "stdx",
+      "repo_rank": 1,
+      "decisions": 27,
+      "level": "L0",
+      "file": "src/stdx/chir/deserialize.cj",
+      "qualified": "CHIRDeserializerImpl.run",
+      "symbols": [
+        "CHIRDeserializerImpl.run"
+      ],
+      "report_line": 61,
+      "report_column": 5,
+      "line": 61,
+      "column": 5,
+      "end": 150,
+      "signature": "func run() : Unit",
+      "sha256": "70708415f8487a597066d4bd19d1d33f6ad973acd12d5236c30f973244063fad",
+      "patterns": [
+        "func run() : Unit {"
+      ]
+    },
+    {
+      "model": "S02_integer_limit",
+      "repo": "stdx",
+      "repo_rank": 2,
+      "decisions": 27,
+      "level": "L0",
+      "file": "src/stdx/encoding/json/native.cj",
+      "qualified": "tryParseJsonIntFast",
+      "symbols": [
+        "tryParseJsonIntFast"
+      ],
+      "report_line": 487,
+      "report_column": 1,
+      "line": 487,
+      "column": 1,
+      "end": 558,
+      "signature": "func tryParseJsonIntFast(parser: JsonParser): (Bool, Int64)",
+      "sha256": "84d2c7a666dfef94e0c3b49a1d1e5740a2d8a00a2760c0642a06b5ca94452515",
+      "patterns": [
+        "func tryParseJsonIntFast(parser: JsonParser): (Bool, Int64) {"
+      ],
+      "declaration_lines": {
+        "tryParseJsonIntFast": [
+          492,
+          487
+        ]
+      }
+    },
+    {
+      "model": "S03_copy_window",
+      "repo": "stdx",
+      "repo_rank": 3,
+      "decisions": 27,
+      "level": "L0",
+      "file": "src/stdx/net/tls/native/provider_asymcipher.c",
+      "qualified": "KeylessAcDecrypt",
+      "symbols": [
+        "KeylessAcDecrypt"
+      ],
+      "report_line": 381,
+      "report_column": 12,
+      "line": 381,
+      "column": 12,
+      "end": 503,
+      "signature": "KeylessAcDecrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const unsigned char* in, size_t inlen)",
+      "sha256": "2761c849238f7ecd0da3b8496407d888108930375567eb0873f4383b6630c191",
+      "patterns": [
+        "static int KeylessAcDecrypt(void* vctx, unsigned char* out, size_t* outlen, size_t outsize, const unsigned char* in, size_t inlen)"
+      ]
+    },
+    {
+      "model": "S04_binary_token",
+      "repo": "stdx",
+      "repo_rank": 4,
+      "decisions": 27,
+      "level": "L0",
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "qualified": "SyntaxNodeImplTranslator.transBinaryOpKind",
+      "symbols": [
+        "SyntaxNodeImplTranslator.transBinaryOpKind"
+      ],
+      "report_line": 2237,
+      "report_column": 13,
+      "line": 2237,
+      "column": 13,
+      "end": 2266,
+      "signature": "func transBinaryOpKind(node: SyntaxNodeImpl): BinaryOpKind",
+      "sha256": "35973ad3902e7840cb7ede3dfae0cc5084a0b177fa663967fb1f6682f8464b34",
+      "patterns": [
+        "private func transBinaryOpKind(node: SyntaxNodeImpl): BinaryOpKind {"
+      ]
+    },
+    {
+      "model": "S05_raise_operands",
+      "repo": "stdx",
+      "repo_rank": 5,
+      "decisions": 25,
+      "level": "L0",
+      "file": "src/stdx/chir/deserialize.cj",
+      "qualified": "CHIRDeserializerImpl.deserializeExpression",
+      "symbols": [
+        "CHIRDeserializerImpl.deserializeExpression"
+      ],
+      "report_line": 1459,
+      "report_column": 13,
+      "line": 1459,
+      "column": 13,
+      "end": 1516,
+      "signature": "func deserializeExpression(exprFormat: CHIRFormat_Expression): Expression",
+      "sha256": "ad40e5243ef31af4e60b16e7d738516bc3c7cb3bb8ac64f8e02bf825d1bdc348",
+      "patterns": [
+        "private func deserializeExpression(exprFormat: CHIRFormat_Expression): Expression {"
+      ]
+    },
+    {
+      "model": "S06_table_checks",
+      "repo": "stdx",
+      "repo_rank": 6,
+      "decisions": 25,
+      "level": "L0",
+      "file": "src/stdx/chir/serialize.cj",
+      "qualified": "CHIRSerializerImpl.convertToMemoryData",
+      "symbols": [
+        "CHIRSerializerImpl.convertToMemoryData"
+      ],
+      "report_line": 1486,
+      "report_column": 5,
+      "line": 1486,
+      "column": 5,
+      "end": 1586,
+      "signature": "func convertToMemoryData(): (CPointer<UInt8>, Int64)",
+      "sha256": "f14490895c4404e76136d3edbf5c7230ed8c4b0fbcafc579a0abf0d0cb06ea97",
+      "patterns": [
+        "func convertToMemoryData(): (CPointer<UInt8>, Int64) {"
+      ],
+      "declaration_lines": {
+        "CHIRSerializerImpl.convertToMemoryData": [
+          1483,
+          1486
+        ]
+      }
+    },
+    {
+      "model": "S07_operator_span",
+      "repo": "stdx",
+      "repo_rank": 7,
+      "decisions": 24,
+      "level": "L0",
+      "file": "src/stdx/syntax/expr.cj",
+      "qualified": "BinaryExpr.getOperatorPos",
+      "symbols": [
+        "BinaryExpr.getOperatorPos"
+      ],
+      "report_line": 471,
+      "report_column": 12,
+      "line": 471,
+      "column": 12,
+      "end": 498,
+      "signature": "func getOperatorPos(): CodePositionRange",
+      "sha256": "427a4cbc341aa8a9ea4fdf388d7c417588972f3a406000ae74dc05259f73f424",
+      "patterns": [
+        "public func getOperatorPos(): CodePositionRange {"
+      ]
+    },
+    {
+      "model": "S08_sibling_choice",
+      "repo": "stdx",
+      "repo_rank": 8,
+      "decisions": 24,
+      "level": "L0",
+      "file": "src/stdx/unittest/concurrent/dpor_pop.cj",
+      "qualified": "DporPopDriver.pushSibling",
+      "symbols": [
+        "DporPopDriver.pushSibling"
+      ],
+      "report_line": 1083,
+      "report_column": 13,
+      "line": 1083,
+      "column": 13,
+      "end": 1167,
+      "signature": "func pushSibling(task: DporPopTask, data: DporRunData, blockPos: Int64, // cjlint-ignore !G.FUN.01 single cohesive algorithm block; splitting it would scatter the invariant across helpers without simplifying any step dedup: Bool): Unit",
+      "sha256": "3b7995398d8440e8f4426d78b9164d500235cc8ac6e0963ab42739eadef053f7",
+      "patterns": [
+        "private func pushSibling(task: DporPopTask, data: DporRunData, blockPos: Int64,"
+      ]
+    },
+    {
+      "model": "S09_case_binding",
+      "repo": "stdx",
+      "repo_rank": 9,
+      "decisions": 23,
+      "level": "L0",
+      "file": "src/stdx/contract/macros/tokens/tokens.cj",
+      "qualified": "collectCaseBindings",
+      "symbols": [
+        "collectCaseBindings"
+      ],
+      "report_line": 696,
+      "report_column": 1,
+      "line": 696,
+      "column": 1,
+      "end": 736,
+      "signature": "func collectCaseBindings(tokens: Tokens, casePos: Int64, end: Int64, found: ArrayList<(Int64, Token)>): Unit",
+      "sha256": "9b22b8d6519859ab53c3a48bdd874f2f441250adf78d4a9ccf8095e5cdefbe9a",
+      "patterns": [
+        "func collectCaseBindings(tokens: Tokens, casePos: Int64, end: Int64, found: ArrayList<(Int64, Token)>): Unit {"
+      ]
+    },
+    {
+      "model": "S10_type_cache",
+      "repo": "stdx",
+      "repo_rank": 10,
+      "decisions": 22,
+      "level": "L0",
+      "file": "src/stdx/chir/deserialize.cj",
+      "qualified": "CHIRDeserializerImpl.getType",
+      "symbols": [
+        "CHIRDeserializerImpl.getType"
+      ],
+      "report_line": 248,
+      "report_column": 13,
+      "line": 248,
+      "column": 13,
+      "end": 336,
+      "signature": "func getType(id: UInt32): Type",
+      "sha256": "1c8f111674aa527b21186ebaf1590778f7e00083daf7c73a5a612fb6c1d0aa58",
+      "patterns": [
+        "private func getType(id: UInt32): Type {"
+      ]
+    },
+    {
+      "model": "S11_format_cursor",
+      "repo": "stdx",
+      "repo_rank": 11,
+      "decisions": 22,
+      "level": "L0",
+      "file": "src/stdx/fuzz/native/fake_stacktrace_printer.c",
+      "qualified": "fake_info_formatter",
+      "symbols": [
+        "fake_info_formatter"
+      ],
+      "report_line": 15,
+      "report_column": 6,
+      "line": 15,
+      "column": 6,
+      "end": 73,
+      "signature": "fake_info_formatter(const struct FakeInfo* info, const char* fmt, char* out_buf, uintptr_t out_buf_size)",
+      "sha256": "faafa9f34a5f3540f0fa244b517674b38874fa565e7aee34a1f45fd327ff928c",
+      "patterns": [
+        "void fake_info_formatter(const struct FakeInfo* info, const char* fmt, char* out_buf, uintptr_t out_buf_size)"
+      ]
+    },
+    {
+      "model": "S12_basic_builder",
+      "repo": "stdx",
+      "repo_rank": 12,
+      "decisions": 21,
+      "level": "L0",
+      "file": "src/stdx/chir/deserialize.cj",
+      "qualified": "CHIRDeserializerImpl.getBasicTypeFromBuilder",
+      "symbols": [
+        "CHIRDeserializerImpl.getBasicTypeFromBuilder"
+      ],
+      "report_line": 182,
+      "report_column": 13,
+      "line": 182,
+      "column": 13,
+      "end": 205,
+      "signature": "func getBasicTypeFromBuilder(typeFormat: CHIRFormat_CHIRTypeKind, modal: ModalInfo): Option<Type>",
+      "sha256": "ddeadab107e75a3d349005217e766d6bf9452a92f9c03861bd046aae2eb96cd5",
+      "patterns": [
+        "private func getBasicTypeFromBuilder(typeFormat: CHIRFormat_CHIRTypeKind, modal: ModalInfo): Option<Type> {"
+      ]
+    },
+    {
+      "model": "S13_tar_equality",
+      "repo": "stdx",
+      "repo_rank": 13,
+      "decisions": 21,
+      "level": "L0",
+      "file": "src/stdx/compress/tar/tar_entry_type.cj",
+      "qualified": "TarEntryType.==",
+      "symbols": [
+        "operator func =="
+      ],
+      "report_line": 36,
+      "report_column": 12,
+      "line": 36,
+      "column": 12,
+      "end": 59,
+      "signature": "operator func ==(other: TarEntryType): Bool",
+      "sha256": "2cf330c53f939eeb595921c3651c71630d3bc63267bc8c110444733cbf0ac66e",
+      "patterns": [
+        "public operator func ==(other: TarEntryType): Bool {"
+      ]
+    },
+    {
+      "model": "S14_request_fields",
+      "repo": "stdx",
+      "repo_rank": 14,
+      "decisions": 21,
+      "level": "L0",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "qualified": "HttpEngineConn2.checkAndSetPseudoHeaders",
+      "symbols": [
+        "HttpEngineConn2.checkAndSetPseudoHeaders"
+      ],
+      "report_line": 815,
+      "report_column": 13,
+      "line": 815,
+      "column": 13,
+      "end": 892,
+      "signature": "func checkAndSetPseudoHeaders(pseudoHeaders: ArrayList<(String, String)>): Unit",
+      "sha256": "f237e29b50f133d812093ab18dd0bafc6928cd9340da479c83db9a75b0e1ffa8",
+      "patterns": [
+        "private func checkAndSetPseudoHeaders(pseudoHeaders: ArrayList<(String, String)>): Unit {"
+      ]
+    },
+    {
+      "model": "S15_child_marks",
+      "repo": "stdx",
+      "repo_rank": 15,
+      "decisions": 21,
+      "level": "L0",
+      "file": "src/stdx/unittest/concurrent/dpor_pop.cj",
+      "qualified": "DporPopDriver.pushChild",
+      "symbols": [
+        "DporPopDriver.pushChild"
+      ],
+      "report_line": 904,
+      "report_column": 13,
+      "line": 904,
+      "column": 13,
+      "end": 1022,
+      "signature": "func pushChild(task: DporPopTask, ctx: DporPopHb, data: DporRunData, // cjlint-ignore !G.FUN.01 single cohesive algorithm block; splitting it would scatter the invariant across helpers without simplifying any step p: Int64, q: Int64, snaps: HashMap<Int64, ArrayList<DporSsExpr>>, dedup: Bool, histFps!: ?Array<UInt64> = None, // cjlint-ignore !G.FUN.01 config-carrier signature: the named parameters are the structured configuration/context of this framework step; bundling them into a struct would only move the count ssCtx!: ?DporSsCtx = None): Unit",
+      "sha256": "f69679aa2035c80c236eb031ff06adaca266ebbe4320f5424a9ab161fddd0fb3",
+      "patterns": [
+        "private func pushChild(task: DporPopTask, ctx: DporPopHb, data: DporRunData,"
+      ]
+    },
+    {
+      "model": "S16_builtin_type",
+      "repo": "stdx",
+      "repo_rank": 16,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/chir/type.cj",
+      "qualified": "Type.isBuiltinType",
+      "symbols": [
+        "Type.isBuiltinType"
+      ],
+      "report_line": 388,
+      "report_column": 12,
+      "line": 388,
+      "column": 12,
+      "end": 395,
+      "signature": "func isBuiltinType(): Bool",
+      "sha256": "98ac7da9762c2ca822b964642f4009fbef06aec7f165abb96b2efa9eb5227bca",
+      "patterns": [
+        "public func isBuiltinType(): Bool {"
+      ]
+    },
+    {
+      "model": "S17_link_hops",
+      "repo": "stdx",
+      "repo_rank": 17,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/compress/tar/tar.cj",
+      "qualified": "Tar.checkSymbolicLinkTarget",
+      "symbols": [
+        "Tar.checkSymbolicLinkTarget"
+      ],
+      "report_line": 188,
+      "report_column": 20,
+      "line": 188,
+      "column": 20,
+      "end": 262,
+      "signature": "func checkSymbolicLinkTarget(linkName: String, linkPath: Path, destDir: Path)",
+      "sha256": "675e509076afe1895071d80cd69040258941e5f4ece8391ea90fb683ca56b4b1",
+      "patterns": [
+        "private static func checkSymbolicLinkTarget(linkName: String, linkPath: Path, destDir: Path) {"
+      ]
+    },
+    {
+      "model": "S18_tar_display",
+      "repo": "stdx",
+      "repo_rank": 18,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/compress/tar/tar_entry_type.cj",
+      "qualified": "TarEntryType.toString",
+      "symbols": [
+        "TarEntryType.toString"
+      ],
+      "report_line": 61,
+      "report_column": 12,
+      "line": 61,
+      "column": 12,
+      "end": 83,
+      "signature": "func toString(): String",
+      "sha256": "37cc8d40fa6dd05b52e458ff7f25a07403a63ff06e357dd4fed47d5b8f7784bf",
+      "patterns": [
+        "public func toString(): String {"
+      ]
+    },
+    {
+      "model": "S19_tar_flag",
+      "repo": "stdx",
+      "repo_rank": 19,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/compress/tar/tar_entry_type.cj",
+      "qualified": "TarEntryType.flag",
+      "symbols": [
+        "TarEntryType.flag"
+      ],
+      "report_line": 85,
+      "report_column": 12,
+      "line": 85,
+      "column": 12,
+      "end": 118,
+      "signature": "prop flag: UInt8",
+      "sha256": "42729ec89ad62cf9202d12ebe4a3feec5873577868291b9f6048a67caa6a8d61",
+      "patterns": [
+        "public prop flag: UInt8 {"
+      ]
+    },
+    {
+      "model": "S20_optional_tags",
+      "repo": "stdx",
+      "repo_rank": 20,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/crypto/x509/der_cert.cj",
+      "qualified": "X509Blob.init",
+      "symbols": [
+        "X509Blob.init"
+      ],
+      "report_line": 80,
+      "report_column": 5,
+      "line": 80,
+      "column": 5,
+      "end": 159,
+      "signature": "init(content: DerBlob)",
+      "sha256": "21c6ab069af0135f02711cb7e4cda08031e55eabbf0ccd3d66c9d1227336c67b",
+      "patterns": [
+        "init(content: DerBlob) {"
+      ]
+    },
+    {
+      "model": "S21_multipart",
+      "repo": "stdx",
+      "repo_rank": 21,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/net/http/http_handler.cj",
+      "qualified": "multipartBoundary",
+      "symbols": [
+        "multipartBoundary"
+      ],
+      "report_line": 421,
+      "report_column": 1,
+      "line": 421,
+      "column": 1,
+      "end": 462,
+      "signature": "func multipartBoundary(contentType: String): ?String",
+      "sha256": "b4384d4311e62b79b610948da64b565587e765b652c9867782b223f4d24c9458",
+      "patterns": [
+        "func multipartBoundary(contentType: String): ?String {"
+      ]
+    },
+    {
+      "model": "S22_path_segments",
+      "repo": "stdx",
+      "repo_rank": 22,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/net/http/utils.cj",
+      "qualified": "canonicalPath",
+      "symbols": [
+        "canonicalPath"
+      ],
+      "report_line": 94,
+      "report_column": 1,
+      "line": 94,
+      "column": 1,
+      "end": 141,
+      "signature": "func canonicalPath(path: String): String",
+      "sha256": "10ab2fe6cbb6b2a1aa9238eb8340a5ef05ee15b311667464ad3b106c01b650c7",
+      "patterns": [
+        "func canonicalPath(path: String): String {"
+      ],
+      "declaration_lines": {
+        "canonicalPath": [
+          100,
+          94
+        ]
+      }
+    },
+    {
+      "model": "S23_atomic_create",
+      "repo": "stdx",
+      "repo_rank": 23,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/syntax/syntax_node_impl_creator.cj",
+      "qualified": "SyntaxNodeImplCreator.createAtomicTypeImpl",
+      "symbols": [
+        "SyntaxNodeImplCreator.createAtomicTypeImpl"
+      ],
+      "report_line": 2551,
+      "report_column": 12,
+      "line": 2551,
+      "column": 12,
+      "end": 2578,
+      "signature": "func createAtomicTypeImpl(kind: AtomicTypeKind, comments!: Array<Comment> = [])",
+      "sha256": "7dc803b15338d7a62aefe76a29d34cbffa7cfb5ec6725329c1e721cf9bde12c8",
+      "patterns": [
+        "static func createAtomicTypeImpl(kind: AtomicTypeKind, comments!: Array<Comment> = []) {"
+      ]
+    },
+    {
+      "model": "S24_atomic_read",
+      "repo": "stdx",
+      "repo_rank": 24,
+      "decisions": 20,
+      "level": "L0",
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "qualified": "SyntaxNodeImplTranslator.transAtomicType",
+      "symbols": [
+        "SyntaxNodeImplTranslator.transAtomicType"
+      ],
+      "report_line": 3493,
+      "report_column": 13,
+      "line": 3493,
+      "column": 13,
+      "end": 3521,
+      "signature": "func transAtomicType(node: NonTerminal, startPos: CodePosition, parent: ?SyntaxTreeNode): AtomicType",
+      "sha256": "c307c26ff817e5aabd0364663ad465170cf69457d75b5fbdb1661f40dbf2735f",
+      "patterns": [
+        "private func transAtomicType(node: NonTerminal, startPos: CodePosition, parent: ?SyntaxTreeNode): AtomicType {"
+      ]
+    },
+    {
+      "model": "S25_ipv6_expand",
+      "repo": "stdx",
+      "repo_rank": 25,
+      "decisions": 19,
+      "level": "L0",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "qualified": "parseIPv6",
+      "symbols": [
+        "parseIPv6"
+      ],
+      "report_line": 559,
+      "report_column": 1,
+      "line": 559,
+      "column": 1,
+      "end": 619,
+      "signature": "func parseIPv6(src: String): (Array<UInt8>, String, Bool)",
+      "sha256": "b668da87947209c32308f4878de26a0be2dc27d67ec03e870b13cae87cb5c73c",
+      "patterns": [
+        "func parseIPv6(src: String): (Array<UInt8>, String, Bool) {"
+      ]
+    },
+    {
+      "model": "T01_ip_ranges",
+      "repo": "tools",
+      "repo_rank": 1,
+      "decisions": 28,
+      "level": "L0",
+      "file": "packages/cjlint/src/AddressRules.cj",
+      "qualified": "publicHardcodedIp",
+      "symbols": [
+        "publicHardcodedIp"
+      ],
+      "report_line": 9,
+      "report_column": 1,
+      "line": 9,
+      "column": 1,
+      "end": 25,
+      "signature": "func publicHardcodedIp(text: String): Bool",
+      "sha256": "9672eba4530bd0fd925d89ac2f1b16cdc42287f5a16e72f488af5c350c6c9ccb",
+      "patterns": [
+        "func publicHardcodedIp(text: String): Bool {"
+      ]
+    },
+    {
+      "model": "T02_elf_extent",
+      "repo": "tools",
+      "repo_rank": 2,
+      "decisions": 27,
+      "level": "L0",
+      "file": "packages/cjprof/src/elf.cj",
+      "qualified": "ElfImage.init",
+      "symbols": [
+        "ElfImage.init"
+      ],
+      "report_line": 42,
+      "report_column": 5,
+      "line": 42,
+      "column": 5,
+      "end": 73,
+      "signature": "init(file: String)",
+      "sha256": "c99ae4659e5abc3243b4309e75a9250c0d7f5159565982a10a4cc5dc6652b096",
+      "patterns": [
+        "init(file: String) {"
+      ]
+    },
+    {
+      "model": "T03_union_option",
+      "repo": "tools",
+      "repo_rank": 3,
+      "decisions": 27,
+      "level": "L0",
+      "file": "packages/hle/src/tool/type_conversion.cj",
+      "qualified": "toCJType",
+      "symbols": [
+        "toCJType"
+      ],
+      "report_line": 66,
+      "report_column": 9,
+      "line": 66,
+      "column": 9,
+      "end": 128,
+      "signature": "func toCJType(ty: TsType): String",
+      "sha256": "7555b69c1a3836675035b56e2c817ef2cd421aa627527af672a2e247aafedbe9",
+      "patterns": [
+        "private func toCJType(ty: TsType): String {"
+      ]
+    },
+    {
+      "model": "T04_target_choice",
+      "repo": "tools",
+      "repo_rank": 4,
+      "decisions": 27,
+      "level": "L0",
+      "file": "packages/lsp/server/src/Project.cj",
+      "qualified": "ProjectGraph.init",
+      "symbols": [
+        "ProjectGraph.init"
+      ],
+      "report_line": 164,
+      "report_column": 5,
+      "line": 164,
+      "column": 5,
+      "end": 239,
+      "signature": "init(database: String, contents: String, overlays: HashSet<String>, removed: HashSet<String>)",
+      "sha256": "99e1716bb70bc8b75902dfc8d38f77448f848e7cdaa4d4259aa090773726c79f",
+      "patterns": [
+        "init(database: String, contents: String, overlays: HashSet<String>, removed: HashSet<String>) {"
+      ]
+    },
+    {
+      "model": "T05_wasm_flags",
+      "repo": "tools",
+      "repo_rank": 5,
+      "decisions": 26,
+      "level": "L0",
+      "file": "packages/cjpm/src/command/compiler_flags.cj",
+      "qualified": "handleCompilerFlags",
+      "symbols": [
+        "handleCompilerFlags"
+      ],
+      "report_line": 35,
+      "report_column": 1,
+      "line": 35,
+      "column": 1,
+      "end": 108,
+      "signature": "func handleCompilerFlags(argMap: HashMap<String, String>, isCrossCompile: Bool): ?ArrayList<String>",
+      "sha256": "2d86a3559abcdeb57993823bfcb3806b8c0dc4d781fe9ee77ab0c3a158af1363",
+      "patterns": [
+        "func handleCompilerFlags(argMap: HashMap<String, String>, isCrossCompile: Bool): ?ArrayList<String> {"
+      ]
+    },
+    {
+      "model": "T06_package_fields",
+      "repo": "tools",
+      "repo_rank": 6,
+      "decisions": 26,
+      "level": "L0",
+      "file": "packages/cjpm/src/config/package.cj",
+      "qualified": "deserializePackage",
+      "symbols": [
+        "deserializePackage"
+      ],
+      "report_line": 102,
+      "report_column": 1,
+      "line": 102,
+      "column": 1,
+      "end": 136,
+      "signature": "func deserializePackage(dm: DataModel): Package",
+      "sha256": "e1a1a5cf243a632438b901194b09722c61d93fa96e5a0c3b7f7a64974fd7aa43",
+      "patterns": [
+        "func deserializePackage(dm: DataModel): Package {"
+      ]
+    },
+    {
+      "model": "T07_decimal_zeros",
+      "repo": "tools",
+      "repo_rank": 7,
+      "decisions": 26,
+      "level": "L0",
+      "file": "packages/hle/src/tool/common.cj",
+      "qualified": "stripDecimalLeadingZeros",
+      "symbols": [
+        "stripDecimalLeadingZeros"
+      ],
+      "report_line": 326,
+      "report_column": 9,
+      "line": 326,
+      "column": 9,
+      "end": 361,
+      "signature": "func stripDecimalLeadingZeros(bytes: Array<UInt8>): ?Array<UInt8>",
+      "sha256": "d84dd65aa44de3197aac16daa1bd5fe134762a90a795dc0dd7a76aecda2bc6d2",
+      "patterns": [
+        "private func stripDecimalLeadingZeros(bytes: Array<UInt8>): ?Array<UInt8> {"
+      ]
+    },
+    {
+      "model": "T08_store_tracking",
+      "repo": "tools",
+      "repo_rank": 8,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/cjlint/src/ImmutableRules.cj",
+      "qualified": "ImmutableCheck.scan",
+      "symbols": [
+        "ImmutableCheck.scan"
+      ],
+      "report_line": 196,
+      "report_column": 5,
+      "line": 196,
+      "column": 5,
+      "end": 250,
+      "signature": "func scan(pkg: ChirArenaPackage, body: ChirFuncArena, active: HashSet<FuncId>, bindings!: Bool = false): Unit",
+      "sha256": "d6996b9c864d50debd6ab842169303bbca79f1061128149feaa820030e6ab5dc",
+      "patterns": [
+        "func scan(pkg: ChirArenaPackage, body: ChirFuncArena, active: HashSet<FuncId>, bindings!: Bool = false): Unit {"
+      ]
+    },
+    {
+      "model": "T09_lock_inversion",
+      "repo": "tools",
+      "repo_rank": 9,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/cjlint/src/LockOrderRules.cj",
+      "qualified": "LockOrderCheck.finish",
+      "symbols": [
+        "LockOrderCheck.finish"
+      ],
+      "report_line": 139,
+      "report_column": 5,
+      "line": 139,
+      "column": 5,
+      "end": 203,
+      "signature": "func finish(): Unit",
+      "sha256": "a87901bc6229255bf3f013ed434b2f3e27eaeea286372f2305bc39db0e73db03",
+      "patterns": [
+        "func finish(): Unit {"
+      ]
+    },
+    {
+      "model": "T10_guest_flags",
+      "repo": "tools",
+      "repo_rank": 10,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "qualified": "compilerFlagsForTarget",
+      "symbols": [
+        "compilerFlagsForTarget"
+      ],
+      "report_line": 1046,
+      "report_column": 1,
+      "line": 1046,
+      "column": 1,
+      "end": 1080,
+      "signature": "func compilerFlagsForTarget(flags: Collection<String>, target: String, secondaryGuest!: Bool = false): ArrayList<String>",
+      "sha256": "61be45085d00b619a603871d928c9ae49a88c8ca7852000a1f0299de6cd58522",
+      "patterns": [
+        "func compilerFlagsForTarget(flags: Collection<String>, target: String, secondaryGuest!: Bool = false): ArrayList<String> {"
+      ]
+    },
+    {
+      "model": "T11_item_label",
+      "repo": "tools",
+      "repo_rank": 11,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/cjpm/src/toml/lex_item.cj",
+      "qualified": "ITEMTYPE.toString",
+      "symbols": [
+        "ITEMTYPE.toString"
+      ],
+      "report_line": 64,
+      "report_column": 12,
+      "line": 64,
+      "column": 12,
+      "end": 91,
+      "signature": "func toString(): String",
+      "sha256": "c889fcb647aacf360aaf3d77c56254eac3bab7cd53908ac42903b8a984c922c1",
+      "patterns": [
+        "public func toString(): String {"
+      ]
+    },
+    {
+      "model": "T12_binding_status",
+      "repo": "tools",
+      "repo_rank": 12,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/hle/src/main.cj",
+      "qualified": "main",
+      "symbols": [
+        "main"
+      ],
+      "report_line": 100,
+      "report_column": 1,
+      "line": 100,
+      "column": 1,
+      "end": 220,
+      "signature": "main(arguments: Array<String>): Int64",
+      "sha256": "8891ea18d16b8b0317da6e22b660036051215383df1bfaf70695b38b60aa08a6",
+      "patterns": [
+        "main(arguments: Array<String>): Int64 {"
+      ]
+    },
+    {
+      "model": "T13_ark_input",
+      "repo": "tools",
+      "repo_rank": 13,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/hle/src/main.cj",
+      "qualified": "parseFile",
+      "symbols": [
+        "parseFile"
+      ],
+      "report_line": 421,
+      "report_column": 1,
+      "line": 421,
+      "column": 1,
+      "end": 526,
+      "signature": "func parseFile(arkpath: String, outDir: String, jsASTPath: String, gconfig: GlobalConfig, moduleNameTemp!: String = \"\", thirdpartyName!: ?String = None, relativePathName!: String = \"\", tsPath!: String = \"\")",
+      "sha256": "8c2a99d9e7f792e62751958bb793c42c6cfcb5c69f5c56003b4dd96ef222ddef",
+      "patterns": [
+        "func parseFile(arkpath: String, outDir: String, jsASTPath: String, gconfig: GlobalConfig,"
+      ],
+      "declaration_lines": {
+        "parseFile": [
+          442,
+          421
+        ]
+      }
+    },
+    {
+      "model": "T14_lsp_start",
+      "repo": "tools",
+      "repo_rank": 14,
+      "decisions": 25,
+      "level": "L0",
+      "file": "packages/lsp/server/src/main.cj",
+      "qualified": "main",
+      "symbols": [
+        "main"
+      ],
+      "report_line": 860,
+      "report_column": 1,
+      "line": 860,
+      "column": 1,
+      "end": 931,
+      "signature": "main(args: Array<String>): Int64",
+      "sha256": "cf46e2ab422860408b0f13cf7b4beb4bd69d31f5fcd0368bfc23d1bd8043e460",
+      "patterns": [
+        "main(args: Array<String>): Int64 {"
+      ]
+    },
+    {
+      "model": "T15_log_reference",
+      "repo": "tools",
+      "repo_rank": 15,
+      "decisions": 24,
+      "level": "L0",
+      "file": "packages/cjlint/src/LogInputRules.cj",
+      "qualified": "LogInputCheck.payload",
+      "symbols": [
+        "LogInputCheck.payload"
+      ],
+      "report_line": 73,
+      "report_column": 5,
+      "line": 73,
+      "column": 5,
+      "end": 116,
+      "signature": "func payload(input: Option<Expr>, log: MemberAccess, name!: String = \"\"): Unit",
+      "sha256": "313d043f883b6843ecaac071ddb1d2acdc7f8c6df380fa0132d32bc94a627510",
+      "patterns": [
+        "func payload(input: Option<Expr>, log: MemberAccess, name!: String = \"\"): Unit {"
+      ]
+    },
+    {
+      "model": "T16_assignment_effect",
+      "repo": "tools",
+      "repo_rank": 16,
+      "decisions": 24,
+      "level": "L0",
+      "file": "packages/cjlint/src/ShortCircuitRules.cj",
+      "qualified": "ShortCircuitCheck.operand",
+      "symbols": [
+        "ShortCircuitCheck.operand"
+      ],
+      "report_line": 58,
+      "report_column": 5,
+      "line": 58,
+      "column": 5,
+      "end": 104,
+      "signature": "func operand(root: Expr): Unit",
+      "sha256": "ec60daf987253123d2c721ed421a71dfa1fe5a674131f51aa6272966bc424ff5",
+      "patterns": [
+        "func operand(root: Expr): Unit {"
+      ]
+    },
+    {
+      "model": "T17_anonymous_type",
+      "repo": "tools",
+      "repo_rank": 17,
+      "decisions": 24,
+      "level": "L0",
+      "file": "packages/hle/src/tool/global_config.cj",
+      "qualified": "GlobalConfig.scanTypeForAnonymousInterface",
+      "symbols": [
+        "GlobalConfig.scanTypeForAnonymousInterface"
+      ],
+      "report_line": 382,
+      "report_column": 13,
+      "line": 382,
+      "column": 13,
+      "end": 488,
+      "signature": "func scanTypeForAnonymousInterface(ty: TsType, genericParameters!: HashSet<String> = HashSet<String>()): Option<TsType>",
+      "sha256": "109abf12b4e7d0d3f940b24ca36132f7350df61b1d1649e215024c637d4c4633",
+      "patterns": [
+        "private func scanTypeForAnonymousInterface(ty: TsType, genericParameters!: HashSet<String> = HashSet<String>()): Option<TsType> {"
+      ],
+      "declaration_lines": {
+        "GlobalConfig.scanTypeForAnonymousInterface": [
+          338,
+          382
+        ]
+      }
+    },
+    {
+      "model": "T18_log_update",
+      "repo": "tools",
+      "repo_rank": 18,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjlint/src/LogInputRules.cj",
+      "qualified": "LogInputCheck.run",
+      "symbols": [
+        "LogInputCheck.run"
+      ],
+      "report_line": 163,
+      "report_column": 5,
+      "line": 163,
+      "column": 5,
+      "end": 208,
+      "signature": "func run(root: Node): Unit",
+      "sha256": "b48701ec6323bde0c95e9d75191dc68783ecdf72218d62f3888ed27883ba5252",
+      "patterns": [
+        "func run(root: Node): Unit {"
+      ]
+    },
+    {
+      "model": "T19_syntax_label",
+      "repo": "tools",
+      "repo_rank": 19,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjlint/src/RestrictedSyntaxRules.cj",
+      "qualified": "restrictedSyntaxName",
+      "symbols": [
+        "restrictedSyntaxName"
+      ],
+      "report_line": 8,
+      "report_column": 1,
+      "line": 8,
+      "column": 1,
+      "end": 33,
+      "signature": "func restrictedSyntaxName(key: String): String",
+      "sha256": "06a56f39622eebe8c23e402ad4501089168f85b8cd7823c9e9cf74d0857d91dd",
+      "patterns": [
+        "func restrictedSyntaxName(key: String): String {"
+      ]
+    },
+    {
+      "model": "T20_field_warning",
+      "repo": "tools",
+      "repo_rank": 20,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjlint/src/SerializationRules.cj",
+      "qualified": "checkDeserialization",
+      "symbols": [
+        "checkDeserialization"
+      ],
+      "report_line": 152,
+      "report_column": 1,
+      "line": 152,
+      "column": 1,
+      "end": 215,
+      "signature": "func checkDeserialization(engine: RuleEngine, declaration: InheritableDecl): Unit",
+      "sha256": "df3763067ec21d280156a006d7fa79920995b13eafd5708ada2a8d77e6dd2c32",
+      "patterns": [
+        "func checkDeserialization(engine: RuleEngine, declaration: InheritableDecl): Unit {"
+      ]
+    },
+    {
+      "model": "T21_effect_summary",
+      "repo": "tools",
+      "repo_rank": 21,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjlint/src/ShortCircuitRules.cj",
+      "qualified": "ShortCircuitCheck.functionEffect",
+      "symbols": [
+        "ShortCircuitCheck.functionEffect"
+      ],
+      "report_line": 10,
+      "report_column": 5,
+      "line": 10,
+      "column": 5,
+      "end": 47,
+      "signature": "func functionEffect(function: FuncDecl, member: Bool, active: HashSet<Decl>): Bool",
+      "sha256": "3d3a8f1f6659991e31edda58f883f7fe4d23bc760aa468b311cb507278fb8c43",
+      "patterns": [
+        "func functionEffect(function: FuncDecl, member: Bool, active: HashSet<Decl>): Bool {"
+      ]
+    },
+    {
+      "model": "T22_quote_escape",
+      "repo": "tools",
+      "repo_rank": 22,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "qualified": "splitOptionTokens",
+      "symbols": [
+        "splitOptionTokens"
+      ],
+      "report_line": 624,
+      "report_column": 9,
+      "line": 624,
+      "column": 9,
+      "end": 680,
+      "signature": "func splitOptionTokens(raw: String, shellComments!: Bool = false): ArrayList<String>",
+      "sha256": "79d4da197feafe740aec8248df8538a27156323ae78067a4c5380eed98578e56",
+      "patterns": [
+        "private func splitOptionTokens(raw: String, shellComments!: Bool = false): ArrayList<String> {"
+      ]
+    },
+    {
+      "model": "T23_report_args",
+      "repo": "tools",
+      "repo_rank": 23,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "qualified": "mkUnittestArgs",
+      "symbols": [
+        "mkUnittestArgs"
+      ],
+      "report_line": 804,
+      "report_column": 1,
+      "line": 804,
+      "column": 1,
+      "end": 872,
+      "signature": "func mkUnittestArgs(testConfig: TestConfig, includeJson!: Bool): Array<String>",
+      "sha256": "cff0c23d03be76447daa48dab454f512471802f1d3f9da7ed425200e346364e9",
+      "patterns": [
+        "func mkUnittestArgs(testConfig: TestConfig, includeJson!: Bool): Array<String> {"
+      ]
+    },
+    {
+      "model": "T24_float_prefix",
+      "repo": "tools",
+      "repo_rank": 24,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "qualified": "LexStateMachine.lexValue",
+      "symbols": [
+        "LexStateMachine.lexValue"
+      ],
+      "report_line": 358,
+      "report_column": 12,
+      "line": 358,
+      "column": 12,
+      "end": 411,
+      "signature": "func lexValue(lex: Lexer): LEXSTATE",
+      "sha256": "efea2e34e1002aa2a638b4172b1e31081083f6337396e9a9b87aaa973f9cad26",
+      "patterns": [
+        "static func lexValue(lex: Lexer): LEXSTATE {"
+      ]
+    },
+    {
+      "model": "T25_long_option",
+      "repo": "tools",
+      "repo_rank": 25,
+      "decisions": 23,
+      "level": "L0",
+      "file": "packages/cjprof/src/cli.cj",
+      "qualified": "parseCli",
+      "symbols": [
+        "parseCli"
+      ],
+      "report_line": 26,
+      "report_column": 1,
+      "line": 26,
+      "column": 1,
+      "end": 81,
+      "signature": "func parseCli(args: Array<String>, specs: Array<CliSpec>): CliArgs",
+      "sha256": "e35e479f237eddadd35eede1e3603e7d673af0df3143768f5be642490e886203",
+      "patterns": [
+        "func parseCli(args: Array<String>, specs: Array<CliSpec>): CliArgs {"
+      ]
+    }
+  ]
+}

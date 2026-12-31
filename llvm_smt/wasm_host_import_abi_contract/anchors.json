@@ -1,0 +1,25 @@
+{
+  "model": "Wave 32 wasm_host_import_abi_contract",
+  "anchors": [
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_atomics.cj","symbols":["clock_nanosleep","clock_gettime","getenv","write","exit","cjw_monotonic_clock_id"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_eh_reactor_jspi.cj","symbols":["CJ_MRT_Sleep","clock_nanosleep","cjw_jspi_entry","cjw_reactor_call","cjw_call_main"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_heap.cj","symbols":["calloc","realloc","free","_exit"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_roots.cj","symbols":["cjw_static_root_table_register","cjw_handle_acquire","cjw_handle_deref","cjw_handle_release"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_alloc_test.cj","symbols":["putchar"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_threads.cj","symbols":["__imported_wasi_thread_spawn","cjw_default_spawn","pthread_create","pthread_detach"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/wasm_wasip3.cj","symbols":["CjwP3HostOps","cjw_wasip3_set_host_ops"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/asm/wasm_worker.cj","symbols":["cjw_host_spawn","cjw_thread_spawn","thread-spawn","cjw_default_spawn","cjw_worker_base"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/asm/wasm_eh_jspi.cj","symbols":["cjw_call_with_cleanup","cjw_call_catching","cjw_fiber_import"]},
+    {"repo":"cjcj-runtime","file":"packages/rt_wasm/asm/wasm_start.cj","symbols":["cjw_call_main","cjw_linked_metadata"]},
+    {"repo":"cjcj","file":"packages/wasmemit/src/WasmRuntimeHelpers.cj","symbols":["WasmRuntime","addImportFunc","print","panic","WASM_I32"]},
+    {"repo":"cjcj","file":"packages/wasmemit/src/WasmBinary.cj","symbols":["WasmImportEntry","addImportFunc","moduleName","fieldName","typeIdx"]},
+    {"repo":"cjcj","file":"packages/codegen/src/WasmJsInteropCodeGen.cj","symbols":["EmitWasmJsBindings","PrepareWasmJsImportsAndHandles","wasm-import-module","wasm-import-name","cangjie_js","env-import","WasmJsHandleCall"]},
+    {"repo":"cjcj","file":"packages/codegen/src/WasmJspiCodeGen.cj","symbols":["WasmJspiLowering","cjw_jspi_entry","cjw_reactor_state"]},
+    {"repo":"cjcj","file":"packages/codegen/src/WasmRoots.cj","symbols":["EmitWasmStaticRoots","cjw_static_root_table_register"]},
+    {"repo":"cjcj","file":"packages/sema/src/NativeFFI/WasmJS/InteropSurface.cj","symbols":["PendingBinding","env-import","cjw_import_release","cangjie_js"]},
+    {"repo":"cjcj","file":"packages/sema/src/NativeFFI/WasmJS/ForeignMembers.cj","symbols":["handleImports","__cj_wasm_host_retain","__cj_wasm_host_release"]},
+    {"repo":"cjcj","file":"packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj","symbols":["WasmJsAdapterGenerator","invocationImports","importsFor","wasi_snapshot_preview1","poll_oneoff","cjw_thread_spawn","hostBinding"]},
+    {"repo":"cjcj","file":"packages/frontend/src/WasmPluginHost.cj","symbols":["NODE_RUNNER","allowed","wasiImport","wasi_snapshot_preview1","poll_oneoff"]},
+    {"repo":"cjcj","file":"sdk/browser-wasm/js/cjc-browser-sdk.mjs","symbols":["makeStdio","standaloneWasi","wasi","makeCjHost","cjHost","runWasmProgramNow","wasi_snapshot_preview1","print","panic","fd_write","fd_read"]}
+  ]
+}

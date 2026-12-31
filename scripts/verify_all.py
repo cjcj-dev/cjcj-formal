@@ -171,6 +171,9 @@ BFS_SCRIPTS = [
     ("tla:stdlib_stdx_tools_top_l0_symbols", ROOT / "tla/stdlib_stdx_tools_top_l0_symbols/run.py"),
     ("tla:rt_top_l0_wave31", ROOT / "tla/rt_top_l0_wave31/run.py"),
     ("tla:stdlib_stdx_tools_top_l0_wave31", ROOT / "tla/stdlib_stdx_tools_top_l0_wave31/run.py"),
+    ("tla:rt_top_l0_wave32", ROOT / "tla/rt_top_l0_wave32/run.py"),
+    ("tla:stdlib_top_l0_wave32", ROOT / "tla/stdlib_top_l0_wave32/run.py"),
+    ("tla:stdx_tools_top_l0_wave32", ROOT / "tla/stdx_tools_top_l0_wave32/run.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -229,6 +232,10 @@ SMT_SCRIPTS = [
     ("llvm_smt:sema_wasm_top_l0_symbols", ROOT / "llvm_smt/sema_wasm_top_l0_symbols/run.py"),
     ("llvm_smt:cjcj_codegen_driver_top_l0", ROOT / "llvm_smt/cjcj_codegen_driver_top_l0/run.py"),
     ("llvm_smt:cjcj_parse_macro_meta_top_l0", ROOT / "llvm_smt/cjcj_parse_macro_meta_top_l0/run.py"),
+    ("llvm_smt:chir_sema_top_l0_wave32", ROOT / "llvm_smt/chir_sema_top_l0_wave32/run.py"),
+    ("llvm_smt:codegen_wasm_top_l0_wave32", ROOT / "llvm_smt/codegen_wasm_top_l0_wave32/run.py"),
+    ("llvm_smt:wasm_host_import_abi_contract", ROOT / "llvm_smt/wasm_host_import_abi_contract/run.py"),
+    ("llvm_smt:browser_reentrancy_and_index_refinement", ROOT / "llvm_smt/browser_reentrancy_and_index_refinement/run.py"),
 ]
 
 SIBLING_PROBES = {

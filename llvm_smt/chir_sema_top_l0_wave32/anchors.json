@@ -1,0 +1,765 @@
+{
+  "wave": 32,
+  "repo": "cjcj",
+  "commit": "224797475024658c3b0921d0011720694ea41111",
+  "ranking": "L0 symbols of packages/chir and packages/sema from symbol_coverage.py run on the commit, descending decisions, then file and line",
+  "excluded_already_anchored": [
+    "CHIRIntrinsicKindFromName (chir_top_l0_symbols)",
+    "ArenaRangeAnalysis.Evaluate (chir_top_l0_symbols)",
+    "TypeChecker.SynthesizeInlineAsmExpr (sema_wasm_top_l0_symbols)",
+    "ArenaDevirtualization.RunOnPackageWithCandidates (chir_top_l0_symbols)",
+    "ToExprKind (spec_cjcj_wasm_js_codegen)"
+  ],
+  "anchors": [
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/IntrinsicKind.cj",
+      "line": 527,
+      "column": 8,
+      "end": 610,
+      "symbols": [
+        "LookupCoreIntrinsicKind"
+      ],
+      "decisions": 81,
+      "rank": 1,
+      "model": "s01",
+      "signature": "func LookupCoreIntrinsicKind(name: String): Option<IntrinsicKind>",
+      "sha256": "3df608598a6220d7eed6260a9308d7de79ca00c1b01ee9dea557c775350c3b19"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 486,
+      "column": 13,
+      "end": 563,
+      "symbols": [
+        "ArenaConstAnalysis.Evaluate"
+      ],
+      "decisions": 74,
+      "rank": 2,
+      "model": "s02",
+      "signature": "func Evaluate(expr: ExprId, kind: ExprKind, row: ExprSlot): ArenaConstCell",
+      "sha256": "879372add2adeedea6b09e973fdb3eb7b777adc6f82c92643df96c2de378d908"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/Collector.cj",
+      "line": 39,
+      "column": 12,
+      "end": 249,
+      "symbols": [
+        "Collector.BuildSymbolTable"
+      ],
+      "decisions": 71,
+      "rank": 3,
+      "model": "s03",
+      "signature": "func BuildSymbolTable(ctx: ASTContext, node: Node, diag: Option<BasicDiagnosticEngine>, buildTrie!: Bool = true): Unit",
+      "sha256": "8c2b21c65dd9a327278011e80bb584e5e8b11fdbd5208db0b921086c2b8db680"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/Collector.cj",
+      "line": 1018,
+      "column": 13,
+      "end": 1173,
+      "symbols": [
+        "Collector.AssignDispatchedNode"
+      ],
+      "decisions": 69,
+      "rank": 4,
+      "model": "s04",
+      "signature": "func AssignDispatchedNode(ctx: ASTContext, node: Node): Bool",
+      "sha256": "8c2b21c65dd9a327278011e80bb584e5e8b11fdbd5208db0b921086c2b8db680"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIR.cj",
+      "line": 4252,
+      "column": 13,
+      "end": 4322,
+      "symbols": [
+        "ArenaAST2CHIR.FaithfulStdPackageMangle"
+      ],
+      "decisions": 68,
+      "rank": 5,
+      "model": "s05",
+      "signature": "func FaithfulStdPackageMangle(pkgName: String): Option<String>",
+      "sha256": "6cbe913234a14a531f2ba92ceddc3129ee932f8fb38acf32fbc29b87e4755136"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/LegalityOfUsage/InitializationChecker.cj",
+      "line": 608,
+      "column": 13,
+      "end": 765,
+      "symbols": [
+        "InitializationChecker.CheckInitialization"
+      ],
+      "decisions": 67,
+      "rank": 6,
+      "model": "s06",
+      "signature": "func CheckInitialization(node: Node): Unit",
+      "sha256": "5ed212b681723ef2c1ecd5cc9cbb5f6eb733311b13be950573178bdce21a2957"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "line": 1007,
+      "column": 13,
+      "end": 1116,
+      "symbols": [
+        "ArenaClosureConversionPass.TryInlineLambda"
+      ],
+      "decisions": 63,
+      "rank": 7,
+      "model": "s07",
+      "signature": "func TryInlineLambda(body: ChirFuncArena, lambda: ExprId, defaults: HashMap<ValId, ArrayList<ValId>>): Bool",
+      "sha256": "76b805158e3391817b72f8904634b6662c5c5077ba21bc70c62a87eeb60d9526"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/bchir/ChirArena2BCHIR.cj",
+      "line": 422,
+      "column": 13,
+      "end": 510,
+      "symbols": [
+        "ArenaBytecodeBody.Instruction"
+      ],
+      "decisions": 59,
+      "rank": 8,
+      "model": "s08",
+      "signature": "func Instruction(id: ExprId, kind: ExprKind): Unit",
+      "sha256": "f78ecaef695bc6447f4a6ea48d396353632175301db49539f0985590441be2ae"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "line": 3554,
+      "column": 13,
+      "end": 3675,
+      "symbols": [
+        "ArenaClosureConversionPass.ReconcileABIAll"
+      ],
+      "decisions": 59,
+      "rank": 9,
+      "model": "s09",
+      "signature": "func ReconcileABIAll(count: UInt32, bodies: Array<Option<ChirFuncArena>>, skip: Array<Bool>): Unit",
+      "sha256": "76b805158e3391817b72f8904634b6662c5c5077ba21bc70c62a87eeb60d9526"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeBodyTypeCheck/LowerClasses.cj",
+      "line": 227,
+      "column": 8,
+      "end": 315,
+      "symbols": [
+        "LowerArkTSClasses"
+      ],
+      "decisions": 58,
+      "rank": 10,
+      "model": "s10",
+      "signature": "func LowerArkTSClasses(lower: ArkTSLoweringContext, desugarDefaults: (FuncDecl) -> Unit, makeNone: (Ty) -> Expr, functionTy: (Array<Ty>, Ty) -> Ty): Unit",
+      "sha256": "d21674530638651d2d5e394e0c35c38618fb7989469fb1dac8e18cf636b3dd82"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIR.cj",
+      "line": 952,
+      "column": 12,
+      "end": 1099,
+      "symbols": [
+        "ArenaAST2CHIR.BuildArenaPackageWithStats"
+      ],
+      "decisions": 55,
+      "rank": 11,
+      "model": "s11",
+      "signature": "func BuildArenaPackageWithStats(node: AstPackage, workers!: Int64 = 1): ArenaAST2CHIRBuildResult",
+      "sha256": "6cbe913234a14a531f2ba92ceddc3129ee932f8fb38acf32fbc29b87e4755136"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaEscapeAnalysis.cj",
+      "line": 778,
+      "column": 13,
+      "end": 905,
+      "symbols": [
+        "ArenaEscapeGraph.Visit"
+      ],
+      "decisions": 53,
+      "rank": 12,
+      "model": "s12",
+      "signature": "func Visit(expr: ExprId): Unit",
+      "sha256": "b4a005d50e5e7d28785ae43ae77164d5aed79118be07700f53959329aeca0483"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/Enums.cj",
+      "line": 166,
+      "column": 8,
+      "end": 220,
+      "symbols": [
+        "AttributeIndex"
+      ],
+      "decisions": 52,
+      "rank": 13,
+      "model": "s13",
+      "signature": "func AttributeIndex(attr: Attribute): Int64",
+      "sha256": "3e9f53c5cd7657d4c108e5e2bd37191d193f527220b9a364083e8a7cc20aa7db"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/Enums.cj",
+      "line": 222,
+      "column": 8,
+      "end": 276,
+      "symbols": [
+        "AttributeName"
+      ],
+      "decisions": 52,
+      "rank": 14,
+      "model": "s14",
+      "signature": "func AttributeName(attr: Attribute): String",
+      "sha256": "3e9f53c5cd7657d4c108e5e2bd37191d193f527220b9a364083e8a7cc20aa7db"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "line": 2837,
+      "column": 13,
+      "end": 2992,
+      "symbols": [
+        "ArenaClosureConversionPass.ConvertBodyTypesParallel"
+      ],
+      "decisions": 52,
+      "rank": 15,
+      "model": "s15",
+      "signature": "func ConvertBodyTypesParallel(): Unit",
+      "sha256": "76b805158e3391817b72f8904634b6662c5c5077ba21bc70c62a87eeb60d9526"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck.cj",
+      "line": 57,
+      "column": 8,
+      "end": 197,
+      "symbols": [
+        "PerformDesugarAfterTypeCheck"
+      ],
+      "decisions": 51,
+      "rank": 16,
+      "model": "s16",
+      "signature": "func PerformDesugarAfterTypeCheck(typeManager: TypeManager, importManager: SemaImportManager, mangler: BaseMangler, pkg: Package, context!: Option<ASTContext> = None, options!: GlobalOptions = GlobalOptions(), synthesizer!: Option<(ASTContext, SynPos, Node) -> Ty> = None, callChecker!: Option<(ASTContext, Ty, CallExpr) -> Bool> = None, diag!: Option<BasicDiagnosticEngine> = None): Unit",
+      "sha256": "a7c4c8bfc018f66a73583805ee60c1022d9117397ca99ce0e5c5d597443c8db0"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "line": 2535,
+      "column": 13,
+      "end": 2660,
+      "symbols": [
+        "ArenaClosureConversionPass.ConvertInstructionsParallel"
+      ],
+      "decisions": 49,
+      "rank": 17,
+      "model": "s17",
+      "signature": "func ConvertInstructionsParallel(count: UInt32, bodies: Array<Option<ChirFuncArena>>, skip: Array<Bool>): Unit",
+      "sha256": "76b805158e3391817b72f8904634b6662c5c5077ba21bc70c62a87eeb60d9526"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaClosureConversion.cj",
+      "line": 2994,
+      "column": 13,
+      "end": 3084,
+      "symbols": [
+        "ArenaClosureConversionPass.ConvertBodyTypesFast"
+      ],
+      "decisions": 49,
+      "rank": 18,
+      "model": "s18",
+      "signature": "func ConvertBodyTypesFast(body: ChirFuncArena, cjFuncFlags: Array<UInt8>, specArr: Array<ChirTypeId>, convArr: Array<ChirTypeId>, sigNormArr: Array<ChirTypeId>, sigGenArr: Array<ChirTypeId>): Unit",
+      "sha256": "76b805158e3391817b72f8904634b6662c5c5077ba21bc70c62a87eeb60d9526"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstAnalysis.cj",
+      "line": 610,
+      "column": 13,
+      "end": 700,
+      "symbols": [
+        "ArenaConstAnalysis.Visit"
+      ],
+      "decisions": 49,
+      "rank": 19,
+      "model": "s19",
+      "signature": "func Visit(block: BlockId): Unit",
+      "sha256": "879372add2adeedea6b09e973fdb3eb7b777adc6f82c92643df96c2de378d908"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "line": 392,
+      "column": 13,
+      "end": 469,
+      "symbols": [
+        "ArenaFunctionInline.TryInlineInternal"
+      ],
+      "decisions": 49,
+      "rank": 20,
+      "model": "s20",
+      "signature": "func TryInlineInternal(body: ChirFuncArena, expr: ExprId, count: Int64, force: Bool, hot!: Bool = false, localEffects!: Option<ArenaOptEffectMap> = None, waveBodies!: Option<Array<Option<ChirFuncArena>>> = None, fuel!: Option<ArenaInlineFuelController> = None, fallbacks!: Option<ArrayList<ArenaInlineFallback>> = None): (Bool, Bool)",
+      "sha256": "834a3e5111351f7f134541d8c45beae42a5612c47a4c3c05e8138419c4c47d72"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRulesChecking.cj",
+      "line": 581,
+      "column": 13,
+      "end": 653,
+      "symbols": [
+        "ArenaRulesChecking.CheckExpression"
+      ],
+      "decisions": 49,
+      "rank": 21,
+      "model": "s21",
+      "signature": "func CheckExpression(body: ChirFuncArena, flow: ArenaRangeAnalysis, e: ExprId, kind: ExprKind, expr: ExprSlot, out: ArrayList<ArenaFinding>): Unit",
+      "sha256": "9f442c73faa446d16063696f5c1d8c38a9bb4a414c949734c28f7b82fce8f9ff"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 1610,
+      "column": 13,
+      "end": 1696,
+      "symbols": [
+        "ArenaRangeAnalysis.Walk"
+      ],
+      "decisions": 48,
+      "rank": 22,
+      "model": "s22",
+      "signature": "func Walk(block: BlockId, visit: Option<(ExprId, ExprKind, ExprSlot) -> Unit>): Unit",
+      "sha256": "dc768a8b4be62f59940fe008fb002941660dff67a073c19ae5b8d8e24d683e50"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 193,
+      "column": 13,
+      "end": 275,
+      "symbols": [
+        "WasmJsExportRecord.init"
+      ],
+      "decisions": 47,
+      "rank": 23,
+      "model": "s23",
+      "signature": "init(rows: Array<Array<String>>)",
+      "sha256": "823138e6c1b24b07575d01448efd54dda0c2674d42acc67f357009857afd1b32"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 2832,
+      "column": 9,
+      "end": 2978,
+      "symbols": [
+        "PrepareTyArgsSynthesis"
+      ],
+      "decisions": 47,
+      "rank": 24,
+      "model": "s24",
+      "signature": "func PrepareTyArgsSynthesis(typeManager: TypeManager, diag: Option<BasicDiagnosticEngine>, ctx: ASTContext, fd: FuncDecl, ce: CallExpr, combination: ArrayList<Ty>, retTyUB: Option<Ty>, argChecker: Option<CallArgChecker>, argSynthesizer: Option<(FuncArg) -> Ty>, declSynthesizer: Option<CallDeclSynthesizer>, hasInvalidArg: BoolRef, hasArgSynthError: BoolRef): ErrOrSubst",
+      "sha256": "f3a60fab4f0aa5d11140b7d62433347f2c4fe71383f7362ddba6fda470c551f6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaTypeAnalysis.cj",
+      "line": 1157,
+      "column": 13,
+      "end": 1233,
+      "symbols": [
+        "ArenaLocalArrayElementTypes.CollectExactTypes"
+      ],
+      "decisions": 46,
+      "rank": 25,
+      "model": "s25",
+      "signature": "func CollectExactTypes(v: ValId, out: ArrayList<ChirTypeId>, elemClass: ChirTypeId, fuel: Int64): Bool",
+      "sha256": "cd23e565b6a93fd05623cbc21269bd8c53bd10d8aa4c1bbd109e161929c1677c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorAssignment.cj",
+      "line": 526,
+      "column": 14,
+      "end": 660,
+      "symbols": [
+        "Translator.TranslateMemberAccessAsLeftValue"
+      ],
+      "decisions": 46,
+      "rank": 26,
+      "model": "s26",
+      "signature": "func TranslateMemberAccessAsLeftValue(member: AstMemberAccess): ArenaLeftValueInfo",
+      "sha256": "111b029938635e9abca7a91da134c7f54d11a564a0ba3af7a76ec2f73a8ce132"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/InlineAsmExpr.cj",
+      "line": 60,
+      "column": 9,
+      "end": 116,
+      "symbols": [
+        "ResolveX86RegSpec"
+      ],
+      "decisions": 45,
+      "rank": 27,
+      "model": "s27",
+      "signature": "func ResolveX86RegSpec(spec: String): ResolvedRegSpec",
+      "sha256": "c8db00af89ce6aa854d33f0df825ffda5159df8f52ec5d864c45b2317880ea0a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "line": 1136,
+      "column": 8,
+      "end": 1240,
+      "symbols": [
+        "RebindArenaPipelineMetadata"
+      ],
+      "decisions": 44,
+      "rank": 28,
+      "model": "s28",
+      "signature": "func RebindArenaPipelineMetadata(before: ChirArenaPackage, after: ChirArenaPackage): Unit",
+      "sha256": "3a28a58e8a520d1b44cb4ff2039c63e17a3706d2f9c50f979491ddb86555122f"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 271,
+      "column": 5,
+      "end": 338,
+      "symbols": [
+        "ArenaArrayNames.ArrayMethod"
+      ],
+      "decisions": 44,
+      "rank": 29,
+      "model": "s29",
+      "signature": "func ArrayMethod(body: ChirFuncArena, e: ExprId, kind: ExprKind): ArenaArrayMethod",
+      "sha256": "dc768a8b4be62f59940fe008fb002941660dff67a073c19ae5b8d8e24d683e50"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/ExternDesugaring.cj",
+      "line": 141,
+      "column": 13,
+      "end": 181,
+      "symbols": [
+        "ExternDesugaring.ConvertOperands"
+      ],
+      "decisions": 44,
+      "rank": 30,
+      "model": "s30",
+      "signature": "func ConvertOperands(node: Node): Unit",
+      "sha256": "ef2ceeca5b7ff8fa3e762a676636798ce4a1f15b580fbcd5aac4b8861ead3546"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/InlineAsmExpr.cj",
+      "line": 479,
+      "column": 9,
+      "end": 559,
+      "symbols": [
+        "EvaluateAsmConstExprImpl"
+      ],
+      "decisions": 44,
+      "rank": 31,
+      "model": "s31",
+      "signature": "func EvaluateAsmConstExprImpl(expr: Expr, ptrBits: Int64, visited: ArrayList<Decl>): Option<AsmConstVal>",
+      "sha256": "c8db00af89ce6aa854d33f0df825ffda5159df8f52ec5d864c45b2317880ea0a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckUtil.cj",
+      "line": 517,
+      "column": 8,
+      "end": 527,
+      "symbols": [
+        "IsFieldOperator"
+      ],
+      "decisions": 44,
+      "rank": 32,
+      "model": "s32",
+      "signature": "func IsFieldOperator(field: String): Bool",
+      "sha256": "ccb552621995870359206fd286b1b0bc656fdb0fabae5eaec552e69c24414044"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/Utils.cj",
+      "line": 317,
+      "column": 13,
+      "end": 435,
+      "symbols": [
+        "TypeCheckerImpl.EstimateLayoutLowerBound"
+      ],
+      "decisions": 44,
+      "rank": 33,
+      "model": "s33",
+      "signature": "func EstimateLayoutLowerBound(ty: Ty, visited: ArrayList<Ty>): Option<Int64>",
+      "sha256": "32f404a699b8024d23604cb9e7cef6e18ec6185865fe979641d96177d808f59c"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/BeforeBodyTypeCheck/LowerClasses.cj",
+      "line": 96,
+      "column": 9,
+      "end": 150,
+      "symbols": [
+        "LowerMethod"
+      ],
+      "decisions": 43,
+      "rank": 34,
+      "model": "s34",
+      "signature": "func LowerMethod(lower: ArkTSLoweringContext, owner: ClassLikeDecl, fd: FuncDecl, loc: ArkTSLocator, reported: HashSet<Decl>): Unit",
+      "sha256": "d21674530638651d2d5e394e0c35c38618fb7989469fb1dac8e18cf636b3dd82"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/StructMembers.cj",
+      "line": 46,
+      "column": 5,
+      "end": 135,
+      "symbols": [
+        "JsStructBridges.prepare"
+      ],
+      "decisions": 43,
+      "rank": 35,
+      "model": "s35",
+      "signature": "func prepare(pkg: Package, bridges: HashSet<Int64>): Unit",
+      "sha256": "92d645525df40d0f2c494be1bd5760c6ddbe7c4706baa0f2049dcd65f1047366"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorCore.cj",
+      "line": 573,
+      "column": 19,
+      "end": 630,
+      "symbols": [
+        "Translator.TranslateASTNode"
+      ],
+      "decisions": 42,
+      "rank": 36,
+      "model": "s36",
+      "signature": "func TranslateASTNode(node: AstNode, trans: Translator): Option<IrVal>",
+      "sha256": "fe93743bdad916a4bbb8d1a1b24b215d5496a92df39bce532a38e8b164aa211b"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/CheckFuncInline.cj",
+      "line": 185,
+      "column": 9,
+      "end": 253,
+      "symbols": [
+        "CheckInlineBody"
+      ],
+      "decisions": 42,
+      "rank": 37,
+      "model": "s37",
+      "signature": "func CheckInlineBody(fd: FuncDecl, automatic: Bool, checked: HashMap<FuncDecl, Bool>): Bool",
+      "sha256": "494fc595082bab0a498089a2f54fb96611fb3cdd6cb37b01fd7f0511502b5d70"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 2220,
+      "column": 9,
+      "end": 2303,
+      "symbols": [
+        "GenerateExtendGenericTypeMapping"
+      ],
+      "decisions": 42,
+      "rank": 38,
+      "model": "s38",
+      "signature": "func GenerateExtendGenericTypeMapping(typeManager: TypeManager, diag: Option<BasicDiagnosticEngine>, ctx: ASTContext, fd: FuncDecl, ce: CallExpr, typeMapping: SubstPack): Bool",
+      "sha256": "f3a60fab4f0aa5d11140b7d62433347f2c4fe71383f7362ddba6fda470c551f6"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/InlineAsmExpr.cj",
+      "line": 724,
+      "column": 9,
+      "end": 890,
+      "symbols": [
+        "ValidateAndLowerTemplate"
+      ],
+      "decisions": 42,
+      "rank": 39,
+      "model": "s39",
+      "signature": "func ValidateAndLowerTemplate( joined: String, isGlobalAsm: Bool, arch: ArchType, operands: ArrayList<AsmOperand>, opToLlvmIdx: Array<Int64>, diag: Option<BasicDiagnosticEngine>, diagNode: Node, label: String ): (Bool, String)",
+      "sha256": "c8db00af89ce6aa854d33f0df825ffda5159df8f52ec5d864c45b2317880ea0a"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/CJMP/CheckCJMPAnnotations.cj",
+      "line": 9,
+      "column": 9,
+      "end": 52,
+      "symbols": [
+        "AnnotationKindName"
+      ],
+      "decisions": 41,
+      "rank": 40,
+      "model": "s40",
+      "signature": "func AnnotationKindName(kind: AstAnnotationKind): String",
+      "sha256": "eb0c95ca545020b9b09011f21382f8920d5e9db0f89124ce6707094b661b4915"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ForeignMembers.cj",
+      "line": 55,
+      "column": 5,
+      "end": 185,
+      "symbols": [
+        "JsForeignBridges.prepare"
+      ],
+      "decisions": 41,
+      "rank": 41,
+      "model": "s41",
+      "signature": "func prepare(pkg: Package): Unit",
+      "sha256": "e685503d85ba21bfe584b7e2f621788cae00516a48147d67f0512493bf875323"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/ManagedValues.cj",
+      "line": 77,
+      "column": 5,
+      "end": 226,
+      "symbols": [
+        "JsValueBridges.prepare"
+      ],
+      "decisions": 41,
+      "rank": 42,
+      "model": "s42",
+      "signature": "func prepare(pkg: Package, bridges: HashSet<Int64>): Unit",
+      "sha256": "e3f25c757d93bbb1d6ed26669e4d6144d18412d0ee441a8e03eecdb6bf5faea1"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/ArenaRuntimeChecks.cj",
+      "line": 247,
+      "column": 5,
+      "end": 317,
+      "symbols": [
+        "ArenaStaticCallConstraints.FlushDeferredReports"
+      ],
+      "decisions": 40,
+      "rank": 43,
+      "model": "s43",
+      "signature": "func FlushDeferredReports(): Unit",
+      "sha256": "a0fdcd5bf673a517c6107c040e9bbb7c4e89673bae777e9a203634591ca55f53"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 1034,
+      "column": 13,
+      "end": 1088,
+      "symbols": [
+        "ArenaRangeAnalysis.SnapshotIndex"
+      ],
+      "decisions": 39,
+      "rank": 44,
+      "model": "s44",
+      "signature": "func SnapshotIndex(value: ValId, block: BlockId, until: ExprId): Int64",
+      "sha256": "dc768a8b4be62f59940fe008fb002941660dff67a073c19ae5b8d8e24d683e50"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRulesChecking.cj",
+      "line": 655,
+      "column": 13,
+      "end": 725,
+      "symbols": [
+        "ArenaRulesChecking.CollectDead"
+      ],
+      "decisions": 39,
+      "rank": 45,
+      "model": "s45",
+      "signature": "func CollectDead(pkg: ChirArenaPackage, body: ChirFuncArena, order: ArenaBlockOrder, out: ArrayList<ArenaFinding>): Unit",
+      "sha256": "9f442c73faa446d16063696f5c1d8c38a9bb4a414c949734c28f7b82fce8f9ff"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/ArenaAST2CHIR.cj",
+      "line": 2657,
+      "column": 13,
+      "end": 2773,
+      "symbols": [
+        "ArenaAST2CHIR.CollectLocalConstDecl"
+      ],
+      "decisions": 39,
+      "rank": 46,
+      "model": "s46",
+      "signature": "func CollectLocalConstDecl(decls: ArrayList<AstDecl>, rootIsGlobalDecl: Bool, workers: Int64): Unit",
+      "sha256": "6cbe913234a14a531f2ba92ceddc3129ee932f8fb38acf32fbc29b87e4755136"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/translate/TranslatorCall.cj",
+      "line": 421,
+      "column": 13,
+      "end": 567,
+      "symbols": [
+        "Translator.TranslateIntrinsicCall"
+      ],
+      "decisions": 39,
+      "rank": 47,
+      "model": "s47",
+      "signature": "func TranslateIntrinsicCall(expr: AstCallExpr): Option<IrVal>",
+      "sha256": "2842f0da1d1a1c5e5fd7b93bbf524d3ca7d99e56aa53d83a05d8fd80d7f8dd4b"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/NameReferenceExpr.cj",
+      "line": 863,
+      "column": 5,
+      "end": 952,
+      "symbols": [
+        "TypeChecker.InferRefExpr"
+      ],
+      "decisions": 39,
+      "rank": 48,
+      "model": "s48",
+      "signature": "func InferRefExpr(ctx: ASTContext, re: RefExpr): Unit",
+      "sha256": "bc87785fa16bc094678a57e655276f938d6b81151e33821e862ac2aa08905b99"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/IntrinsicKind.cj",
+      "line": 612,
+      "column": 8,
+      "end": 652,
+      "symbols": [
+        "LookupOverflowIntrinsicKind"
+      ],
+      "decisions": 38,
+      "rank": 49,
+      "model": "s49",
+      "signature": "func LookupOverflowIntrinsicKind(name: String): Option<IntrinsicKind>",
+      "sha256": "3df608598a6220d7eed6260a9308d7de79ca00c1b01ee9dea557c775350c3b19"
+    },
+    {
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "line": 1340,
+      "column": 20,
+      "end": 1437,
+      "symbols": [
+        "ArenaDevirtualization.Rewrite"
+      ],
+      "decisions": 38,
+      "rank": 50,
+      "model": "s50",
+      "signature": "func Rewrite(body: ChirFuncArena, expr: ExprId, target: FuncId, receiver: ChirTypeId, thisType: ChirTypeId, staticCall: Bool, subtypes: HashMap<UInt64, Bool>, boxedInput!: Option<ValId> = None, readBox!: Bool = false): Option<ExprId>",
+      "sha256": "37b9787f1d6e5ebfeebf632e85affea92fc70ee28a7a4e360d6986f2a1ffd2f1"
+    }
+  ]
+}

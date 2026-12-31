@@ -72,6 +72,9 @@ def paired(suite, names, text):
         "stdlib_stdx_tools_top_l0_symbols",
         "rt_top_l0_wave31", "stdlib_stdx_tools_top_l0_wave31",
         "cjcj_codegen_driver_top_l0", "cjcj_parse_macro_meta_top_l0",
+        "rt_top_l0_wave32", "stdlib_top_l0_wave32", "stdx_tools_top_l0_wave32",
+        "chir_sema_top_l0_wave32", "codegen_wasm_top_l0_wave32",
+        "wasm_host_import_abi_contract", "browser_reentrancy_and_index_refinement",
     }
 
     if suite.startswith("wave") or base_name in WAVE_SUITES:
@@ -122,6 +125,25 @@ def paired(suite, names, text):
             for l in lines:
                 if m := re.match(r"^PASS \d+ (\w+) .* UNSAT \| KILLED .* SAT\b", l):
                     add(m[1], l, l)
+        if base_name == "rt_top_l0_wave32":
+            for name in names:
+                mark = "[PASS] " + name
+                pos = next((l for l in lines if l.startswith(mark + "/fixed: z3 UNSAT")), None)
+                add(name, pos, next((l for l in lines if l.startswith(mark + "/neg:") and "z3 SAT" in l), None))
+        if base_name == "stdlib_top_l0_wave32":
+            for head, l in zip(lines, lines[1:]):
+                m = re.match(r"PASS \d+ (\w+) \(", head)
+                if m and re.match(r"\s+theorem UNSAT\. Mutant SAT: ", l):
+                    add(m[1], head + " / " + l.strip(), l.strip())
+        if base_name == "codegen_wasm_top_l0_wave32":
+            name, pos = None, None
+            for l in lines:
+                if m := re.match(r"MODEL (\S+) \(", l):
+                    name, pos = m[1], None
+                elif l.startswith("  [PASS] "):
+                    pos = pos or l.strip()
+                elif l.startswith("  [NEG] ") and name:
+                    add(name, pos, l.strip())
     elif suite.startswith("tla/"):
         if len(names) == 1:
             add(next(iter(names)), *proof_lines(lines))

@@ -610,6 +610,7 @@ jobs:
           assert len(files) == 75 and unsat == 59 and sat == 16 and other == 0
           EOF
           python3 engines/chir_alive2_tv_v2/run.py --offline
+          python3 engines/wasm32_chir_to_llvm_tv/run.py --offline
       - name: Publish LLVM/ABI/Coverage Summary
         if: always()
         run: |

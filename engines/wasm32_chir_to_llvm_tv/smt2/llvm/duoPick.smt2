@@ -1,0 +1,70 @@
+; Wave 32 wasm32-js llvm @_CN4wave7duoPickHRNY_3DuoIiEb duoPick
+; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
+(set-logic QF_UFBV)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun arg0.base () (_ BitVec 32))
+(declare-fun arg1 () (_ BitVec 1))
+(declare-fun src.class () (_ BitVec 2))
+(declare-fun arg0.image () (_ BitVec 64))
+(declare-fun src.value () (_ BitVec 32))
+(declare-fun src.invalid () Bool)
+(declare-fun dst.class () (_ BitVec 2))
+(declare-fun dst.value () (_ BitVec 32))
+(declare-fun dst.invalid () Bool)
+(assert
+ (and (distinct arg0.base (_ bv0 32)) true))
+(assert
+ (= (bvand arg0.base (_ bv3 32)) (_ bv0 32)))
+(assert
+ (bvule arg0.base (_ bv4294967288 32)))
+(assert
+ (let (($x273 (= arg1 (_ bv1 1))))
+ (let ((?x135 (ite $x273 (_ bv0 2) (ite (not $x273) (_ bv0 2) (_ bv3 2)))))
+ (= src.class ?x135))))
+(assert
+ (let ((?x326 ((_ extract 31 0) arg0.image)))
+ (let ((?x323 ((_ extract 63 32) arg0.image)))
+ (let ((?x29 (bvadd ?x323 ?x326)))
+ (let (($x273 (= arg1 (_ bv1 1))))
+ (let (($x36 (not $x273)))
+ (let ((?x83 (bvadd ?x326 ?x326)))
+ (let ((?x43 (ite $x273 ?x83 (ite $x36 ?x29 (_ bv0 32)))))
+ (= src.value ?x43)))))))))
+(assert
+ (= src.invalid (or (= src.class (_ bv3 2)))))
+(assert
+ (let (($x273 (= arg1 (_ bv1 1))))
+ (let ((?x135 (ite $x273 (_ bv0 2) (ite (not $x273) (_ bv0 2) (_ bv3 2)))))
+ (= dst.class ?x135))))
+(assert
+ (let ((?x326 ((_ extract 31 0) arg0.image)))
+ (let ((?x323 ((_ extract 63 32) arg0.image)))
+ (let ((?x29 (bvadd ?x323 ?x326)))
+ (let (($x273 (= arg1 (_ bv1 1))))
+ (let (($x36 (not $x273)))
+ (let ((?x83 (bvadd ?x326 ?x326)))
+ (let ((?x43 (ite $x273 ?x83 (ite $x36 ?x29 (_ bv0 32)))))
+ (= dst.value ?x43)))))))))
+(assert
+ (let (($x273 (= arg1 (_ bv1 1))))
+ (let (($x207 (and $x273 false)))
+ (let (($x334 (and (distinct (bvand (bvadd arg0.base (_ bv0 32)) (_ bv0 32)) (_ bv0 32)) true)))
+ (let (($x363 (and $x273 $x334)))
+ (let ((?x342 (bvadd arg0.base (_ bv0 32))))
+ (let (($x50 (bvult ?x342 arg0.base)))
+ (let (($x338 (and $x273 $x50)))
+ (let (($x36 (not $x273)))
+ (let (($x211 (and $x36 false)))
+ (let (($x313 (and $x36 $x334)))
+ (let (($x354 (and $x36 $x50)))
+ (let (($x279 (and $x36 (and (distinct (bvand (bvadd arg0.base (_ bv4 32)) (_ bv0 32)) (_ bv0 32)) true))))
+ (let (($x111 (and $x36 (bvult (bvadd arg0.base (_ bv4 32)) arg0.base))))
+ (let (($x89 (= dst.class (_ bv3 2))))
+ (let (($x61 (or $x89 $x211 $x211 $x211 $x111 $x279 $x211 $x211 $x211 $x211 $x211 $x211 $x211 $x354 $x313 $x211 $x211 $x211 $x211 $x207 $x207 $x207 $x338 $x363 $x207 $x207 $x207 $x207 $x207 $x207 $x207 $x338 $x363 $x207 $x207 $x207 $x207)))
+ (= dst.invalid $x61)))))))))))))))))
+(assert
+ (let (($x298 (= dst.class (_ bv0 2))))
+(let (($x274 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x274 $x298 (and (distinct src.value dst.value) true))))))
+(check-sat)

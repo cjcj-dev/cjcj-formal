@@ -1,8 +1,8 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **188 个验证套件**（共 **192 个执行步骤**：136 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 38 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **8 套 Step A/B/C 零侵入分析与翻译验证引擎**。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **195 个验证套件**（共 **199 个执行步骤**：139 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 42 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **8 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
-## 1. TLA+ 并发、状态机与语言规范套件（136 组 / `tla/` 下 154 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（139 组 / `tla/` 下 154 规约）
 
 ### `cjcj-runtime`（29 组 / 44 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -121,6 +121,9 @@
 | `tla/stdlib_final_100pct` | Wave 28：`stdlib` 最终 108 份文件封顶 **100%**（55 Z3 证明 + 86 FSM + 31 反例） |
 | `tla/stdlib_stdx_tools_top_l0_symbols` | Wave 30 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓 29 个最高决策点符号（90 Z3 证明 + 72 反例，覆盖 2,113 决策点） |
 | `tla/stdlib_stdx_tools_top_l0_wave31` | Wave 31 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓次批 40 个高决策点符号（40 Z3 定理 + 40 反例，覆盖 1,327 决策点） |
+| `tla/rt_top_l0_wave32` | Wave 32 Top-L0：`cjcj-runtime` 50 个高决策点函数（50 定理 + 65 反例，5 项见证） |
+| `tla/stdlib_top_l0_wave32` | Wave 32 Top-L0：`stdlib` 50 个高决策点符号（50 定理 + 50 反例，6 项见证） |
+| `tla/stdx_tools_top_l0_wave32` | Wave 32 Top-L0：`stdx`/`tools` 50 个高决策点符号（50 定理 + 50 反例，5 项见证） |
 
 ### `cangjie-stdx`（26 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -191,7 +194,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（38 组 / 20 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（42 组 / 20 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -233,6 +236,10 @@
 | `llvm_smt/sema_wasm_top_l0_symbols` | Compiler W30 | Sema/Parse/AST/Wasm 14 个 Top-L0 符号分支级模型（539 Z3 证明 + 16,712 状态 + 32 反例） |
 | `llvm_smt/cjcj_codegen_driver_top_l0` | Compiler W31 | CodeGen/Driver/Frontend 35 个 Top-L0 符号分支级模型（43 Z3 定理 + 76 反例，覆盖 1,370 决策点） |
 | `llvm_smt/cjcj_parse_macro_meta_top_l0` | Compiler W31 | Parse/Macro/AST/Modules 35 个 Top-L0 符号分支级模型（35 Z3 定理 + 35 反例） |
+| `llvm_smt/chir_sema_top_l0_wave32` | Wave 32 Top-L0：CHIR/Sema 50 个符号（69 定理 + 83 反例，6 项见证） |
+| `llvm_smt/codegen_wasm_top_l0_wave32` | Wave 32 Top-L0：CodeGen/Wasm 48 个符号（72 定理 + 87 反例，11 项见证）；另 2 个 v0.0.10 新符号延后 |
+| `llvm_smt/wasm_host_import_abi_contract` | Wasm 宿主导入 ABI 契约：四类宿主 × 导入签名 + 85 个反例对照（不计入符号级 L2） |
+| `llvm_smt/browser_reentrancy_and_index_refinement` | 浏览器编译器重入与 `ArenaMethodIndex` 精化（15 定理 + 32 反例，19 项见证；不计入符号级 L2） |
 
 ---
 
@@ -246,6 +253,7 @@
 | `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
 | `engines/chir_alive2_tv` | Step C1 (v1) | 外部零侵入 CHIR Alive2 风格翻译验证（59/59 函数证明 + 16/16 反例；75 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
 | `engines/chir_alive2_tv_v2` | Step C1 (v2) | Wave 31 外部 CHIR/LLVM/SSA 翻译验证（新增 77 复杂函数，与 v1 合计 136 函数；165/165 UNSAT 精化含 11 项 LLVM mem2reg SSA + 33/33 变异反例；198 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
+| `engines/wasm32_chir_to_llvm_tv` | Step C2 (wasm32) | wasm32 CHIR→LLVM 翻译验证；101 份 `.smt2` 离线 Z3 重放（67 UNSAT + 34 SAT）在 CI 中执行 |
 | `engines/chir_to_llvm_tv` | Step C2 | 外部零侵入 CHIR→LLVM 降级翻译验证（56 函数 / 583 UNSAT 义务 + 25/25 合法 LLVM 变异反例） |
 | `engines/chir_smt_corpus` | Step C3 | 真实生产包 CHIR SMT 语料提取与校验引擎（覆盖 `rt_*`、`stdlib`、`sema`/`chir` 语料） |
 
@@ -254,5 +262,5 @@
 ## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 187 份 `anchors.json`，验证 4,046 条文件锚点与 18,828 个符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 194 份 `anchors.json`，验证 4,350 条文件锚点与其标注符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，138/138 文件 100%）与 `cjcj` 核心包（17/17，710/710 文件 100%）覆盖率门禁。

@@ -1,0 +1,508 @@
+{
+  "suite": "wave32_browser_reentrancy_and_index_refinement",
+  "description": "Wave 32 formal verification anchors for BrowserCompiler multi-request re-entrancy and ArenaMethodIndex vs linear-scan refinement + wasm32 ArenaMethodKey layout.",
+  "anchors": [
+    {
+      "model": "BrowserCompiler_Reentrancy",
+      "repo": "cjcj",
+      "path": "packages/browser/src/BrowserCompiler.cj",
+      "line": 27,
+      "end_line": 337,
+      "symbols": [
+        "lastWasmArtifact",
+        "lastMjsArtifact",
+        "lastLlArtifact",
+        "collectBrowserSources",
+        "browserCompileImpl"
+      ],
+      "patterns": [
+        "lastWasmArtifact = Array<UInt8>()",
+        "VfsSetCwd(\"/work\")",
+        "VfsList(\"/work\")"
+      ]
+    },
+    {
+      "model": "Vfs_GlobalState",
+      "repo": "cjcj",
+      "path": "packages/basic/src/Vfs.cj",
+      "line": 16,
+      "end_line": 150,
+      "symbols": [
+        "vfsFiles",
+        "vfsDirs",
+        "vfsTempCounter",
+        "vfsCwd",
+        "VfsWriteFile",
+        "VfsList"
+      ]
+    },
+    {
+      "model": "TimeTrace_GlobalState",
+      "repo": "cjcj",
+      "path": "packages/basic/src/TimeTrace.cj",
+      "line": 46,
+      "end_line": 85,
+      "symbols": [
+        "TimeTrace",
+        "events",
+        "exitHookInstalled",
+        "Reset"
+      ]
+    },
+    {
+      "model": "I18n_GlobalState",
+      "repo": "cjcj",
+      "path": "packages/basic/src/I18n.cj",
+      "line": 27,
+      "end_line": 30,
+      "symbols": [
+        "activeLocale",
+        "localeMutex"
+      ]
+    },
+    {
+      "model": "LLHandles_And_LLNames",
+      "repo": "cjcj",
+      "path": "packages/lltext/src/Handles.cj",
+      "line": 15,
+      "end_line": 138,
+      "symbols": [
+        "LLHandles",
+        "MAX_CHUNKS",
+        "CHUNK_SIZE",
+        "firstLiveChunk",
+        "liveContexts",
+        "ContextDisposed",
+        "LLNames",
+        "AttrId",
+        "Name"
+      ],
+      "patterns": [
+        "return names[Int64(id) - 1]",
+        "firstLiveChunk = last + 1"
+      ]
+    },
+    {
+      "model": "LLContext_Dispose_EnumAttr",
+      "repo": "cjcj",
+      "path": "packages/lltext/src/Context.cj",
+      "line": 16,
+      "end_line": 490,
+      "symbols": [
+        "LLContext",
+        "Dispose",
+        "EnumAttr"
+      ],
+      "patterns": [
+        "LLHandles.ContextDisposed()",
+        "a.key = LLNames.Name(kindId)"
+      ]
+    },
+    {
+      "model": "LLIntrinsics_Lookup_Bounds",
+      "repo": "cjcj",
+      "path": "packages/lltext/src/Intrinsics.cj",
+      "line": 157,
+      "end_line": 195,
+      "symbols": [
+        "LLIntrinsics",
+        "INTRINSIC_SIGNATURES",
+        "Lookup",
+        "BaseName",
+        "TypeOf"
+      ],
+      "patterns": [
+        "INTRINSIC_SIGNATURES[Int64(id) - 1]"
+      ]
+    },
+    {
+      "model": "LLPrinter_MDKindName",
+      "repo": "cjcj",
+      "path": "packages/lltext/src/Printer.cj",
+      "line": 345,
+      "end_line": 352,
+      "symbols": [
+        "LLPrinter",
+        "LLNames.Name"
+      ]
+    },
+    {
+      "model": "LLVMTextShim_TxStrings_And_AttrName",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/LLVMTextShim.cj",
+      "line": 20,
+      "end_line": 2515,
+      "symbols": [
+        "txStrings",
+        "TxC",
+        "LLVMSelfhostGlobalVariableAddEnumAttribute",
+        "LLVMGetEnumAttributeAtIndex",
+        "LLVMGetMDKindID"
+      ]
+    },
+    {
+      "model": "LLVM_ContextMetadataCache",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/LLVM.cj",
+      "line": 918,
+      "end_line": 1005,
+      "symbols": [
+        "LLVMNameIDCache",
+        "metadataKindsByContext",
+        "LLVMContextHandle"
+      ]
+    },
+    {
+      "model": "IRAttribute_NameIDCache",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IRAttribute.cj",
+      "line": 11,
+      "end_line": 16,
+      "symbols": [
+        "attributeKinds",
+        "GetAttributeKind"
+      ]
+    },
+    {
+      "model": "IRBuilderIntrinsic_NameIDCache",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IRBuilderIntrinsic.cj",
+      "line": 225,
+      "end_line": 226,
+      "symbols": [
+        "intrinsicIDs"
+      ]
+    },
+    {
+      "model": "LLVMMetadata_GlobalMDKindCache",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/LLVMMetadata.cj",
+      "line": 11,
+      "end_line": 35,
+      "symbols": [
+        "globalMetadataKindIDs",
+        "LLVMGetMDKindID"
+      ]
+    },
+    {
+      "model": "IncrementalGen_CacheStats",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/IncrementalGen.cj",
+      "line": 37,
+      "end_line": 50,
+      "symbols": [
+        "lastCGUObjectCacheStats",
+        "ResetLastCGUObjectCacheStats"
+      ]
+    },
+    {
+      "model": "ArenaCGTypeLayouts_Wasm32StructReorder",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 393,
+      "end_line": 555,
+      "symbols": [
+        "ArenaCGTypeLayouts",
+        "CanReorderStructFields",
+        "TryReorderStructFields",
+        "StructFieldOrder"
+      ]
+    },
+    {
+      "model": "ArenaCGCFunctionType_WasmAggregateABI",
+      "repo": "cjcj",
+      "path": "packages/codegen/src/ArenaCGCFunctionType.cj",
+      "line": 693,
+      "end_line": 722,
+      "symbols": [
+        "ClassifyWasmAggregate",
+        "FindWasmSingletonScalar"
+      ]
+    },
+    {
+      "model": "ArenaMethodIndex_KeyAndTable",
+      "repo": "cjcj",
+      "path": "packages/chir/src/ArenaMethodIndex.cj",
+      "line": 6,
+      "end_line": 57,
+      "symbols": [
+        "ArenaMethodKey",
+        "ArenaMethodIndex",
+        "hashCode",
+        "Candidates"
+      ],
+      "patterns": [
+        "ArenaMethodKey(let owner: DefId, let name: String, let isStatic: Bool, let arity: Int64, let params: Int64)"
+      ]
+    },
+    {
+      "model": "TranslatorMember_LookupReceiverMethod",
+      "repo": "cjcj",
+      "path": "packages/chir/src/translate/TranslatorMember.cj",
+      "line": 122,
+      "end_line": 483,
+      "symbols": [
+        "LookupReceiverMethod",
+        "FindMethodReceiver",
+        "GetExactParentType",
+        "GetInstCalleeInfoInGeneral"
+      ],
+      "patterns": [
+        "if (index.Candidates(key).isNone()) { return None }"
+      ]
+    },
+    {
+      "model": "ArenaTypeQueries_ArenaGetExpectedFunc",
+      "repo": "cjcj",
+      "path": "packages/chir/src/ArenaTypeQueries.cj",
+      "line": 943,
+      "end_line": 1014,
+      "symbols": [
+        "ArenaGetExpectedFunc",
+        "ArenaMethodAccepts",
+        "ArenaMethodResult",
+        "ArenaMethodMatches"
+      ]
+    },
+    {
+      "model": "ChirTypeArena_MethodBuildersAndReadOnly",
+      "repo": "cjcj",
+      "path": "packages/chir/src/ChirTypeArena.cj",
+      "line": 334,
+      "end_line": 1067,
+      "symbols": [
+        "DefMethodBuilder",
+        "methodBuilders",
+        "WithReadOnlyTypes",
+        "RequireWritable",
+        "ReadDefinition",
+        "ReadType",
+        "SetDefinitionLocked",
+        "PublishMethods",
+        "PublishAllMethods",
+        "AddDefMethod",
+        "optWorker"
+      ],
+      "patterns": [
+        "!builder.Holds(row.methods)",
+        "methodBuilders.remove(id)"
+      ]
+    },
+    {
+      "model": "ChirArenaPackage_WithMethodIndexAndWireMeta",
+      "repo": "cjcj",
+      "path": "packages/chir/src/ChirArenaPackage.cj",
+      "line": 52,
+      "end_line": 106,
+      "symbols": [
+        "ChirArenaPackage",
+        "methodIndex",
+        "WithMethodIndex",
+        "WrappedRawMethod",
+        "wireMetadata"
+      ]
+    },
+    {
+      "model": "ArenaLocalInternPool_ProvisionalTypes",
+      "repo": "cjcj",
+      "path": "packages/chir/src/ArenaLocalInternPool.cj",
+      "line": 149,
+      "end_line": 200,
+      "symbols": [
+        "ArenaLocalInternPool",
+        "ReadType",
+        "ModalBounds",
+        "Provisional"
+      ]
+    },
+    {
+      "model": "ArenaAST2CHIR_WithMethodIndexAndAddMethod",
+      "repo": "cjcj",
+      "path": "packages/chir/src/translate/ArenaAST2CHIR.cj",
+      "line": 2183,
+      "end_line": 4555,
+      "symbols": [
+        "TranslateFunctionBodies",
+        "AddMethod",
+        "WithMethodIndex"
+      ]
+    },
+    {
+      "model": "DebugLocation_InternTables",
+      "repo": "cjcj",
+      "path": "packages/chir/src/DebugLocation.cj",
+      "line": 100,
+      "end_line": 136,
+      "symbols": [
+        "DebugInternTable",
+        "debugPaths",
+        "debugScopes",
+        "indirectIds",
+        "PackDebugIds"
+      ]
+    },
+    {
+      "model": "OverrideFunctionResolver_StaticCache",
+      "repo": "cjcj",
+      "path": "packages/sema/src/OverrideFunctionResolver.cj",
+      "line": 13,
+      "end_line": 278,
+      "symbols": [
+        "OverrideFunctionResolver",
+        "memberCache",
+        "ResolverCacheKey",
+        "GetInstMemberFuncWithInstTyReadOnly",
+        "ClearCache"
+      ]
+    },
+    {
+      "model": "TypeManager_StaticBuiltinSingletons",
+      "repo": "cjcj",
+      "path": "packages/sema/src/TypeManager.cj",
+      "line": 861,
+      "end_line": 869,
+      "symbols": [
+        "theInvalidTy",
+        "theAnyTy",
+        "theQuestTy",
+        "theCStringTy",
+        "primitiveTys"
+      ]
+    },
+    {
+      "model": "ObjC_InteropLibBridge_StaticCaches",
+      "repo": "cjcj",
+      "path": "packages/sema/src/NativeFFI/ObjC/InteropLibBridge.cj",
+      "line": 69,
+      "end_line": 128,
+      "symbols": [
+        "InteropLibBridge",
+        "mutexLock",
+        "forwarderMutexDecl",
+        "objectGetClassDecl"
+      ]
+    },
+    {
+      "model": "ArkTS_GlobalFlagsAndRefs",
+      "repo": "cjcj",
+      "path": "packages/sema/src/Interop/ArkTSDeclarations.cj",
+      "line": 12,
+      "end_line": 20,
+      "symbols": [
+        "arktsSupportRefs",
+        "experimentalEnabled",
+        "targetSupported"
+      ]
+    },
+    {
+      "model": "ArkTSLowering_ResetState",
+      "repo": "cjcj",
+      "path": "packages/sema/src/NativeFFI/ArkTS/ArkTSLowering.cj",
+      "line": 31,
+      "end_line": 39,
+      "symbols": [
+        "enumTables",
+        "attaching",
+        "ResetState"
+      ]
+    },
+    {
+      "model": "Java_JClassCache_StaticNextId",
+      "repo": "cjcj",
+      "path": "packages/sema/src/NativeFFI/Java/JClassCache.cj",
+      "line": 9,
+      "end_line": 28,
+      "symbols": [
+        "JClassCache",
+        "nextId",
+        "Clear"
+      ]
+    },
+    {
+      "model": "Java_JFieldIdCache_StaticNextId",
+      "repo": "cjcj",
+      "path": "packages/sema/src/NativeFFI/Java/JFieldIdCache.cj",
+      "line": 9,
+      "end_line": 28,
+      "symbols": [
+        "JFieldIdCache",
+        "nextId",
+        "Clear"
+      ]
+    },
+    {
+      "model": "Java_JMethodIdCache_StaticNextId",
+      "repo": "cjcj",
+      "path": "packages/sema/src/NativeFFI/Java/JMethodIdCache.cj",
+      "line": 9,
+      "end_line": 28,
+      "symbols": [
+        "JMethodIdCache",
+        "nextId",
+        "Clear"
+      ]
+    },
+    {
+      "model": "ParallelBodies_ThreadLocalObserver",
+      "repo": "cjcj",
+      "path": "packages/sema/src/TypeCheckExpr/ParallelBodies.cj",
+      "line": 83,
+      "end_line": 93,
+      "symbols": [
+        "bodySemaObserver",
+        "WithBodySemaObserver"
+      ]
+    },
+    {
+      "model": "CompilerInstance_CleanupAndAstDump",
+      "repo": "cjcj",
+      "path": "packages/frontend/src/CompilerInstance.cj",
+      "line": 232,
+      "end_line": 1558,
+      "symbols": [
+        "DestroyASTResources",
+        "PerformGenericInstantiation",
+        "astDumpDir",
+        "astDumpDirInitialized",
+        "astDumpFileNum"
+      ]
+    },
+    {
+      "model": "CodeGenBridge_ToCHIR_ClearDumpAndAST",
+      "repo": "cjcj",
+      "path": "packages/frontend/src/CodeGenBridge.cj",
+      "line": 177,
+      "end_line": 360,
+      "symbols": [
+        "ToCHIR",
+        "clearDumpDir",
+        "ClearASTResources"
+      ]
+    },
+    {
+      "model": "CjoReader_ExportEpoch",
+      "repo": "cjcj",
+      "path": "packages/modules/src/CjoReader.cj",
+      "line": 262,
+      "end_line": 264,
+      "symbols": [
+        "CJO_EXPORT_EPOCH"
+      ]
+    }
+  ],
+  "deferred_v0_0_10": [
+    {
+      "model": "OptRemarks_GlobalState",
+      "repo": "cjcj",
+      "path": "packages/basic/src/OptRemarks.cj",
+      "line": 24,
+      "end_line": 50,
+      "symbols": [
+        "OptRemarks",
+        "entries",
+        "Reset"
+      ],
+      "reason": "file absent at the v0.0.9 pin"
+    }
+  ]
+}
