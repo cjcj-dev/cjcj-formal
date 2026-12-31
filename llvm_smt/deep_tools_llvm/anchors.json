@@ -1,0 +1,546 @@
+{
+ "suite": "deep_tools_llvm",
+ "repo": "cjcj-tools",
+ "anchors": [
+  {
+   "model": "lsp_resync_header_bounds",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/protocol/src/Framing.cj",
+   "line": 42,
+   "symbol": "MessageFramer.findResyncHeaderStart",
+   "pattern": "private func findResyncHeaderStart(): Int64 {",
+   "decision_points": 21
+  },
+  {
+   "model": "lsp_file_uri_escape",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/server/src/main.cj",
+   "line": 101,
+   "symbol": "fileUri",
+   "pattern": "func fileUri(path: String): String {",
+   "decision_points": 18
+  },
+  {
+   "model": "lsp_retained_option_abi",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/server/src/Project.cj",
+   "line": 9,
+   "symbol": "retainedSemanticOption",
+   "pattern": "private func retainedSemanticOption(id: ID): Bool {",
+   "decision_points": 17
+  },
+  {
+   "model": "lsp_receiver_static_access",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/src/Completion.cj",
+   "line": 154,
+   "symbol": "CompletionIndex.receiver",
+   "pattern": "private func receiver(doc: SemanticDocument, path: String, at: Int64, base: Expr, site: Ex",
+   "decision_points": 17
+  },
+  {
+   "model": "lsp_rename_version_fence",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/server/src/Rename.cj",
+   "line": 223,
+   "symbol": "RenameTransaction.result",
+   "pattern": "func result(opened: Array<DocumentSnapshot>, documentUri: (String) -> String): JsonValue {",
+   "decision_points": 13
+  },
+  {
+   "model": "lsp_rename_allowed_filter",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/src/Semantics.cj",
+   "line": 610,
+   "symbol": "SemanticDocument.renameAllowed",
+   "pattern": "private func renameAllowed(decl: Decl): Bool {",
+   "decision_points": 18
+  },
+  {
+   "model": "lsp_completion_recovered_range",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/src/Semantics.cj",
+   "line": 648,
+   "symbol": "SemanticDocument.CheckCompletion",
+   "pattern": "public func CheckCompletion(first: Int64, last: Int64): Unit {",
+   "decision_points": 21
+  },
+  {
+   "model": "lsp_completion_stale_slice",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/server/src/Completion.cj",
+   "line": 150,
+   "symbol": "CompletionRequest.result",
+   "pattern": "func result(): JsonValue {",
+   "decision_points": 23
+  },
+  {
+   "model": "lsp_command_metadata_slices",
+   "repo": "cjcj-tools",
+   "file": "packages/lsp/server/src/Project.cj",
+   "line": 60,
+   "symbol": "ProjectCommand.readCommandMetadata",
+   "pattern": "private static func readCommandMetadata(arguments: Array<String>): (String, String, Bool) ",
+   "decision_points": 17
+  },
+  {
+   "model": "cjpm_toml_unicode_escape_cursor",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/toml/parser.cj",
+   "line": 664,
+   "symbol": "Parser.replaceEscapes",
+   "pattern": "func replaceEscapes(it: Item, str: String): String {",
+   "decision_points": 17
+  },
+  {
+   "model": "cjpm_toml_signed_number_start",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/toml/lex_state.cj",
+   "line": 747,
+   "symbol": "LexStateMachine.lexDecimalNumberStart",
+   "pattern": "static func lexDecimalNumberStart(lex: Lexer): LEXSTATE {",
+   "decision_points": 14
+  },
+  {
+   "model": "cjpm_executable_name_grammar",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/config/verify.cj",
+   "line": 316,
+   "symbol": "isExecutableNamePart",
+   "pattern": "func isExecutableNamePart(part: String, isOutput: Bool): Bool {",
+   "decision_points": 13
+  },
+  {
+   "model": "cjpm_each_args_quote_parity",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/config/common_util.cj",
+   "line": 261,
+   "symbol": "parseEachArgs",
+   "pattern": "func parseEachArgs(input: String): ArrayList<String> {",
+   "decision_points": 18
+  },
+  {
+   "model": "cjpm_match_option_bounds",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/command/common.cj",
+   "line": 79,
+   "symbol": "matchOption",
+   "pattern": "func matchOption(arg: String, shortArg: String, longOptions: HashMap<String, Bool>):",
+   "decision_points": 17
+  },
+  {
+   "model": "cjpm_require_range_pairing",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/config/dep_version.cj",
+   "line": 124,
+   "symbol": "RequireVersion.init",
+   "pattern": "public init(name: String, versionStr: String) {",
+   "decision_points": 14
+  },
+  {
+   "model": "cjpm_decl_modifier_set",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/implement/map.cj",
+   "line": 342,
+   "symbol": "isDeclModifier",
+   "pattern": "private func isDeclModifier(text: String): Bool {",
+   "decision_points": 13
+  },
+  {
+   "model": "cjpm_wasm_asset_containment",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/config/target.cj",
+   "line": 336,
+   "symbol": "normalizeWasmJsAssets",
+   "pattern": "func normalizeWasmJsAssets(assets: ArrayList<String>, packageRoot: String): ?ArrayList<Str",
+   "decision_points": 13
+  },
+  {
+   "model": "cjpm_history_resolve_defaults",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/config/history.cj",
+   "line": 218,
+   "symbol": "deserializeResolve",
+   "pattern": "func deserializeResolve(dm: DataModel): ResolveItem {",
+   "decision_points": 17
+  },
+  {
+   "model": "cjpm_command_flag_scan",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/implement/build.cj",
+   "line": 1095,
+   "symbol": "appendCommandOptions",
+   "pattern": "func appendCommandOptions(compileTask: CompileTask): ArrayList<String> {",
+   "decision_points": 20
+  },
+  {
+   "model": "cjpm_resolve_install_gate",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/implement/build.cj",
+   "line": 233,
+   "symbol": "generateResolveData",
+   "pattern": "func generateResolveData(buildConfig: BuildConfig, tomlInfo: TomlInfo, isScriptDep: Bool,",
+   "decision_points": 13
+  },
+  {
+   "model": "cjpm_scan_source_filter",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/implement/map.cj",
+   "line": 798,
+   "symbol": "collectCjFilesUnder",
+   "pattern": "private func collectCjFilesUnder(dir: String, moduleName: String, srcRoot: String, noTests",
+   "decision_points": 15
+  },
+  {
+   "model": "cjpm_module_root_worklist",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/implement/map.cj",
+   "line": 835,
+   "symbol": "discoverModuleRoots",
+   "pattern": "private func discoverModuleRoots(rootPath: String, tomlInfo: TomlInfo): (String, ArrayList",
+   "decision_points": 15
+  },
+  {
+   "model": "cjpm_toml_bool_arms",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/toml/parser.cj",
+   "line": 214,
+   "symbol": "Parser.value",
+   "pattern": "func value(it: Item, parentIsArray: Bool): (TomlValue, TomlType) {",
+   "decision_points": 22
+  },
+  {
+   "model": "cjpm_toml_context_prefix",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/toml/parser.cj",
+   "line": 481,
+   "symbol": "Parser.addContext",
+   "pattern": "func addContext(key: Key, array: Bool, pos: Position): Unit {",
+   "decision_points": 22
+  },
+  {
+   "model": "cjpm_source_set_degree",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/config/cjmp.cj",
+   "line": 1117,
+   "symbol": "constructSourceLocations",
+   "pattern": "private func constructSourceLocations(sourceSets: Array<Node<SourceSetTuple>>): Result<Sou",
+   "decision_points": 22
+  },
+  {
+   "model": "cjpm_test_link_filter",
+   "repo": "cjcj-tools",
+   "file": "packages/cjpm/src/implement/test.cj",
+   "line": 587,
+   "symbol": "getLinkList",
+   "pattern": "func getLinkList(res: ModuleResolve, fullName: String, requires: HashSet<String>,",
+   "decision_points": 16
+  },
+  {
+   "model": "hle_string_literal_escape",
+   "repo": "cjcj-tools",
+   "file": "packages/hle/src/tool/util.cj",
+   "line": 59,
+   "symbol": "toCangjieStringLiteral",
+   "pattern": "public func toCangjieStringLiteral(value: String): String {",
+   "decision_points": 15
+  },
+  {
+   "model": "hle_exponent_plus_window",
+   "repo": "cjcj-tools",
+   "file": "packages/hle/src/tool/common.cj",
+   "line": 298,
+   "symbol": "dropExponentPlus",
+   "pattern": "private func dropExponentPlus(bytes: Array<UInt8>): Array<UInt8> {",
+   "decision_points": 13
+  },
+  {
+   "model": "hle_default_escape_bounds",
+   "repo": "cjcj-tools",
+   "file": "packages/hle/src/tool/common.cj",
+   "line": 176,
+   "symbol": "decodeDefaultEscape",
+   "pattern": "private func decodeDefaultEscape(runes: Array<Rune>, i: Int64): ?(String, Int64) {",
+   "decision_points": 15
+  },
+  {
+   "model": "hle_scanner_first_rune",
+   "repo": "cjcj-tools",
+   "file": "packages/hle/src/tool/type_parser.cj",
+   "line": 60,
+   "symbol": "Scanner.nextToken",
+   "pattern": "func nextToken(): SExpToken {",
+   "decision_points": 16
+  },
+  {
+   "model": "hle_default_tag_window",
+   "repo": "cjcj-tools",
+   "file": "packages/hle/src/tool/common.cj",
+   "line": 423,
+   "symbol": "locateDefaultTag",
+   "pattern": "private func locateDefaultTag(bytes: Array<UInt8>): DefaultTagScan {",
+   "decision_points": 19
+  },
+  {
+   "model": "hle_default_value_trim",
+   "repo": "cjcj-tools",
+   "file": "packages/hle/src/tool/common.cj",
+   "line": 466,
+   "symbol": "extractDefaultValueText",
+   "pattern": "private func extractDefaultValueText(comment: String): ?String {",
+   "decision_points": 14
+  },
+  {
+   "model": "cjlint_json_surrogate_pair",
+   "repo": "cjcj-tools",
+   "file": "packages/cjlint/src/Json.cj",
+   "line": 80,
+   "symbol": "JsonReader.stringValue",
+   "pattern": "func stringValue(): String {",
+   "decision_points": 20
+  },
+  {
+   "model": "cjlint_comparison_interval_direction",
+   "repo": "cjcj-tools",
+   "file": "packages/cjlint/src/ComparisonRules.cj",
+   "line": 24,
+   "symbol": "comparisonInterval",
+   "pattern": "func comparisonInterval(expression: BinaryExpr): Bool {",
+   "decision_points": 15
+  },
+  {
+   "model": "cjlint_responsibility_quote_parity",
+   "repo": "cjcj-tools",
+   "file": "packages/cjlint/src/FunctionRules.cj",
+   "line": 56,
+   "symbol": "responsibilityLines",
+   "pattern": "func responsibilityLines(source: String): Int64 {",
+   "decision_points": 18
+  },
+  {
+   "model": "cjlint_file_name_charset",
+   "repo": "cjcj-tools",
+   "file": "packages/cjlint/src/SyntaxRules.cj",
+   "line": 78,
+   "symbol": "checkFileName",
+   "pattern": "func checkFileName(engine: RuleEngine, file: File): Unit {",
+   "decision_points": 15
+  },
+  {
+   "model": "cjlint_flow_spec_match",
+   "repo": "cjcj-tools",
+   "file": "packages/cjlint/src/TaintRules.cj",
+   "line": 55,
+   "symbol": "FlowFunctionSpec.matches",
+   "pattern": "func matches(types: ChirTypeReader, id: FuncId): Bool {",
+   "decision_points": 18
+  },
+  {
+   "model": "cjlint_restricted_keyword_arms",
+   "repo": "cjcj-tools",
+   "file": "packages/cjlint/src/RestrictedSyntaxRules.cj",
+   "line": 42,
+   "symbol": "restrictedNodeKeyword",
+   "pattern": "func restrictedNodeKeyword(node: Node): String {",
+   "decision_points": 17
+  },
+  {
+   "model": "cjcov_test_scan_delimiter",
+   "repo": "cjcj-tools",
+   "file": "packages/cjcov/src/core/parsecov.cj",
+   "line": 353,
+   "symbol": "TestAnnotationScanner.scan",
+   "pattern": "func scan(source: String): Bool {",
+   "decision_points": 21
+  },
+  {
+   "model": "cjcov_gcov_head_reject",
+   "repo": "cjcj-tools",
+   "file": "packages/cjcov/src/core/parsecov.cj",
+   "line": 288,
+   "symbol": "parseGcovHead",
+   "pattern": "func parseGcovHead(gcovFile: String, options: Command, logger: SimpleLogger): (Bool, Strin",
+   "decision_points": 13
+  },
+  {
+   "model": "cjcov_build_nonempty_report",
+   "repo": "cjcj-tools",
+   "file": "packages/cjcov/src/main.cj",
+   "line": 191,
+   "symbol": "covBuild",
+   "pattern": "func covBuild(options: Command): Bool {",
+   "decision_points": 10
+  },
+  {
+   "model": "cjfmt_layout_chain_root",
+   "repo": "cjcj-tools",
+   "file": "packages/cjfmt/src/Layout.cj",
+   "line": 15,
+   "symbol": "Layout.init",
+   "pattern": "init(syntax: Syntax, options: Options) {",
+   "decision_points": 16
+  },
+  {
+   "model": "cjfmt_main_target_name",
+   "repo": "cjcj-tools",
+   "file": "packages/cjfmt/src/Main.cj",
+   "line": 72,
+   "symbol": "main",
+   "pattern": "main(args: Array<String>): Int64 {",
+   "decision_points": 14
+  },
+  {
+   "model": "cjfmt_fill_penalty_budget",
+   "repo": "cjcj-tools",
+   "file": "packages/cjfmt/src/Document.cj",
+   "line": 59,
+   "symbol": "FillCollector.collect",
+   "pattern": "func collect(doc: Doc, indent: Int64, protection: Int64): Unit {",
+   "decision_points": 13
+  },
+  {
+   "model": "cjfmt_openat_leaf_component",
+   "repo": "cjcj-tools",
+   "file": "packages/cjfmt/src/Directory.cj",
+   "line": 84,
+   "symbol": "openFormatPath",
+   "pattern": "func openFormatPath(parent: Int32, relative: String, directory: Bool, create: Bool, writab",
+   "decision_points": 12
+  },
+  {
+   "model": "llvm_sp_fi_access_width",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 425,
+   "symbol": "extractConstantFIStackAccess",
+   "pattern": "bool extractConstantFIStackAccess(const MachineFunction &MF,",
+   "decision_points": 36
+  },
+  {
+   "model": "llvm_sp_store_pair_offset",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 700,
+   "symbol": "decodeExact8ByteStackStores",
+   "pattern": "void decodeExact8ByteStackStores(",
+   "decision_points": 37
+  },
+  {
+   "model": "llvm_sp_nonpointer_store",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 520,
+   "symbol": "isKnownNonPointerStore",
+   "pattern": "bool isKnownNonPointerStore(const MachineFunction &MF,",
+   "decision_points": 31
+  },
+  {
+   "model": "llvm_sp_transfer_load_class",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1126,
+   "symbol": "transferLoad",
+   "pattern": "void transferLoad(const MachineInstr &MI, StringRef Op,",
+   "decision_points": 31
+  },
+  {
+   "model": "llvm_sp_live_unknown_fi",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 1468,
+   "symbol": "computeStackLiveStep",
+   "pattern": "void computeStackLiveStep(MachineInstr &MI, SetVector<SlotInfo> &LiveTmp) {",
+   "decision_points": 23
+  },
+  {
+   "model": "llvm_bl_typeinfo_size_overflow",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 1809,
+   "symbol": "getTypeInfoObjectBytes",
+   "pattern": "static uint64_t getTypeInfoObjectBytes(const Value *TIVal,",
+   "decision_points": 26
+  },
+  {
+   "model": "llvm_bl_barrier_intrinsic_set",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 4222,
+   "symbol": "CJBarrierLowering.isCJBarrier",
+   "pattern": "bool CJBarrierLowering::isCJBarrier(Instruction *I) {",
+   "decision_points": 25
+  },
+  {
+   "model": "llvm_bl_heap_slot_threading",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 455,
+   "symbol": "threadReservedHeapSlot",
+   "pattern": "static void threadReservedHeapSlot(Value *InHeap) {",
+   "decision_points": 24
+  },
+  {
+   "model": "llvm_frame_pad_sp_known",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJFrameSymmetryVerifier.cpp",
+   "line": 511,
+   "symbol": "FrameVerifier.run",
+   "pattern": "void FrameVerifier::run() {",
+   "decision_points": 31
+  },
+  {
+   "model": "llvm_bl_loop_version_budget",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 2176,
+   "symbol": "isVersionableReferenceLoop",
+   "pattern": "static bool isVersionableReferenceLoop(",
+   "decision_points": 28
+  },
+  {
+   "model": "llvm_bl_as1_root_worklist",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 4330,
+   "symbol": "classifyAS1SlotRoots",
+   "pattern": "static void classifyAS1SlotRoots(const Value *Slot, bool &AllStaticGlobals,",
+   "decision_points": 24
+  },
+  {
+   "model": "llvm_sl_null_base_relocate",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+   "line": 1244,
+   "symbol": "SelectionDAGBuilder.LowerStatepoint",
+   "pattern": "SelectionDAGBuilder::LowerStatepoint(const GCStatepointInst &I,",
+   "decision_points": 29
+  },
+  {
+   "model": "llvm_sp_load_decode_mov64",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJStackPointerInserter.cpp",
+   "line": 587,
+   "symbol": "decodeStackLoads",
+   "pattern": "void decodeStackLoads(const MachineFunction &MF, const TargetInstrInfo *TII,",
+   "decision_points": 67
+  },
+  {
+   "model": "llvm_sl_tail_statepoint",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/SelectionDAG/StatepointLowering.cpp",
+   "line": 913,
+   "symbol": "SelectionDAGBuilder.LowerAsSTATEPOINT",
+   "pattern": "SDValue SelectionDAGBuilder::LowerAsSTATEPOINT(",
+   "decision_points": 39
+  },
+  {
+   "model": "llvm_bl_heap_origin_budget",
+   "repo": "cjcj-llvm",
+   "file": "llvm/lib/CodeGen/CJBarrierLowering.cpp",
+   "line": 961,
+   "symbol": "hasHeapAllocationOrigin",
+   "pattern": "static bool hasHeapAllocationOrigin(Value *Root, bool FieldOffsets,",
+   "decision_points": 52
+  }
+ ]
+}

@@ -1,0 +1,2816 @@
+{
+  "super_reflexive": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 1892,
+    "symbol": "TypeManager.HasSuperTy",
+    "sha256": "5b700cc5593e0f247a67f47e3e530bfe2d430f0ece0d39c6d1a9a0c69f7138d4",
+    "operands": {
+      "1893": [
+        "Ty.IsTyCorrect(ty)",
+        "Ty.IsTyCorrect(superTy)"
+      ],
+      "1897": [
+        "SameTy(maybeInstTy, superTy)"
+      ]
+    }
+  },
+  "nominal_transitivity": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 4508,
+    "symbol": "TypeManager.hasNominalSuperTy",
+    "sha256": "22c71df0c1a71a922b65af98f6bb4510b086f82f9cdebd7bc835e2b0394e65c5",
+    "operands": {
+      "4510": [
+        "let Some(decl) <- Ty.GetInheritableDeclPtrOfTy(Some(ty))"
+      ],
+      "4513": [
+        "let Some(inheritedTy) <- inheritedType.GetTy()"
+      ],
+      "4514": [
+        "IsInheritableType(inheritedTy)",
+        "HasSuperTy(inheritedTy, superTy, substituteMapping)"
+      ]
+    }
+  },
+  "nothing_bottom": {
+    "file": "packages/ast/src/Types.cj",
+    "line": 622,
+    "symbol": "Ty.IsNothing",
+    "sha256": "969f0be6749d1efeb5c18b38b82cee827bd618e7c39ea5cf03af114b2468b340",
+    "operands": {
+      "623": [
+        "kindIndex",
+        "tyKindIndexNOTHING"
+      ]
+    }
+  },
+  "any_top": {
+    "file": "packages/ast/src/Types.cj",
+    "line": 607,
+    "symbol": "Ty.IsAny",
+    "sha256": "f0327f93a15f7d3a0c567acc65cc42d4cb7197ddcee711117c36fc43a5dc8b0f",
+    "operands": {
+      "608": [
+        "kindIndex",
+        "tyKindIndexANY"
+      ],
+      "609": [
+        "kindIndex",
+        "tyKindIndexINTERFACE"
+      ],
+      "610": [
+        "name",
+        "\"Any\""
+      ],
+      "611": [
+        "let Some(it) <- (this as InterfaceTy)"
+      ]
+    }
+  },
+  "ctype_subtype": {
+    "file": "packages/ast/src/Types.cj",
+    "line": 615,
+    "symbol": "Ty.IsCType",
+    "sha256": "852d1fc318bb198fc3b9c9ccd720fccb3dc656782093a24dfd3af7934711d6d6",
+    "operands": {
+      "616": [
+        "kindIndex",
+        "tyKindIndexINTERFACE"
+      ],
+      "617": [
+        "name",
+        "CTYPE_NAME"
+      ],
+      "618": [
+        "let Some(it) <- (this as InterfaceTy)"
+      ]
+    }
+  },
+  "super_closure_seed": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 1850,
+    "symbol": "TypeManager.ReadAllSuperTys",
+    "sha256": "28984cb57a20ce575daa5e8641d1c02fab40bc363728db22676d453f13558c30",
+    "operands": {
+      "1851": [
+        "Ty.IsTyCorrect(ty)"
+      ],
+      "1863": [
+        "maybeInstTy.IsClassLike()",
+        "maybeInstTy.IsStruct()"
+      ]
+    }
+  },
+  "cyclic_parent_stop": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 2364,
+    "symbol": "TypeManager.IsInheritableType",
+    "sha256": "e142cdbb47e1617f810aa4efa28bfc8de498e59d8341ef00c06078eb3f089e2c",
+    "operands": {
+      "2365": [
+        "Ty.IsTyCorrect(ty)",
+        "ty.IsClassLike()"
+      ],
+      "2368": [
+        "let Some(decl) <- Ty.GetInheritableDeclPtrOfTy(Some(ty))"
+      ],
+      "2369": [
+        "decl.TestAttr(Attribute.IN_REFERENCE_CYCLE)"
+      ]
+    }
+  },
+  "super_walk_descent": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 4684,
+    "symbol": "TypeManager.collectDeclaredSupers",
+    "sha256": "142972848f7ec90d8f5aa851ce79b31b53a487554f4bba2e80939aa54ec3edf6",
+    "operands": {
+      "4698": [
+        "out.Add(parent)"
+      ]
+    }
+  },
+  "lower_upper_duality": {
+    "file": "packages/sema/src/JoinAndMeet.cj",
+    "line": 102,
+    "symbol": "LessThan",
+    "sha256": "173c7418e1932ecbda7c93da5eee20801e4225e54e6a9fe80088049df79dc74a",
+    "operands": {}
+  },
+  "covariant_result": {
+    "file": "packages/sema/src/JoinAndMeet.cj",
+    "line": 151,
+    "symbol": "CoFunc",
+    "sha256": "a242aa89849e6ab8376e59fc6381f48d10c0cea3a32cdba9582697ab0bf6f574",
+    "operands": {}
+  },
+  "contravariant_argument": {
+    "file": "packages/sema/src/JoinAndMeet.cj",
+    "line": 159,
+    "symbol": "ContraFunc",
+    "sha256": "a4e40c44a50e074ab2de6f56d957628da87a366f921775a98d294434c87fa524",
+    "operands": {}
+  },
+  "tuple_components": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 167,
+    "symbol": "IsTupleSubtypeBoxed",
+    "sha256": "af4380cf92c47f039a49389537b225724272444081f3e9d4f7e50b21287aab0e",
+    "operands": {
+      "168": [
+        "leaf.typeArgs.size",
+        "root.typeArgs.size"
+      ]
+    }
+  },
+  "boxed_function": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 181,
+    "symbol": "IsFuncSubTypeBoxed",
+    "sha256": "0962582f1a2339be3ec7d76490c7c54cd896189bd37ad155df064e7514fc413e",
+    "operands": {
+      "182": [
+        "leaf.paramTys.size",
+        "root.paramTys.size"
+      ],
+      "192": [
+        "leaf.isC",
+        "root.isC",
+        "leaf.hasVariableLenArg",
+        "root.hasVariableLenArg",
+        "IsSubtypeBoxed(typeManager, leaf.retTy, root.retTy)"
+      ]
+    }
+  },
+  "function_join_shape": {
+    "file": "packages/sema/src/JoinAndMeet.cj",
+    "line": 31,
+    "symbol": "CheckFuncUniformity",
+    "sha256": "f9c5d466ce2e443d2f157ffb89719158b47bf4a325b028e961321d4292a6cecb",
+    "operands": {
+      "40": [
+        "paramCnt",
+        "curCnt"
+      ],
+      "47": [
+        "anyFuncTy",
+        "anyNonFuncTy"
+      ]
+    }
+  },
+  "tuple_mixed_join": {
+    "file": "packages/sema/src/JoinAndMeet.cj",
+    "line": 57,
+    "symbol": "CheckTupleUniformity",
+    "sha256": "1244bb37fd1d63dca4c5d2ac0a8cc31057c02680578f3cd4718a31becda79be8",
+    "operands": {
+      "73": [
+        "anyTupleTy",
+        "anyNonTupleTy"
+      ]
+    }
+  },
+  "invariant_instantiation_key": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 3948,
+    "symbol": "TypeManager.sameDeclInstantiationTypeArgs",
+    "sha256": "f9b47b5096cc2756589829b994353fce647895d433ff6551e3327a169351366a",
+    "operands": {
+      "3949": [
+        "left.size",
+        "right.size"
+      ],
+      "3953": [
+        "SameTy(left[idx], right[idx])"
+      ]
+    }
+  },
+  "generic_constructor": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 3379,
+    "symbol": "TypeManager.OfSameCtor",
+    "sha256": "41363c734e0956d58f59558470b7a93d2cf6abaa796afefa6360478e9272c37a",
+    "operands": {
+      "3380": [
+        "Ty.IsTyCorrect(ty)",
+        "Ty.IsTyCorrect(tyCtor)"
+      ],
+      "3383": [
+        "ty.TypeArgCount()",
+        "tyCtor.TypeArgCount()"
+      ],
+      "3389": [
+        "let Some(ctorArg) <- (tyCtor.TypeArgAt(idx) as GenericsTy)"
+      ],
+      "3396": [
+        "SameTy(GetInstantiatedTy(tyCtor, mapping), ty)"
+      ]
+    }
+  },
+  "generic_constraints": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 2300,
+    "symbol": "TypeManager.CheckGenericDeclInstantiation",
+    "sha256": "0c2153ab010c987e6dc7b2e1ee51c198682e864adcf9b73e8b1a09750a08dda9",
+    "operands": {
+      "2313": [
+        "genericParamTys.size",
+        "typeArgs.size"
+      ],
+      "2318": [
+        "genericParamTys[idx].HasGeneric()",
+        "SameTy(genericParamTys[idx], typeArgs[idx])"
+      ],
+      "2345": [
+        "CheckGenericConstraints(decl, instantiateMap)"
+      ]
+    }
+  },
+  "extend_substitution": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 2352,
+    "symbol": "TypeManager.CheckExtendWithConstraint",
+    "sha256": "232ee930c74cca641bda993368505aa30ff7e77b366731f3524b22c390226bdf",
+    "operands": {
+      "2353": [
+        "let Some(value) <- extendDecl"
+      ],
+      "2355": [
+        "CheckGenericDeclInstantiation(declOpt, GetTypeArgs(ty))"
+      ]
+    }
+  },
+  "extend_supertype": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 4564,
+    "symbol": "TypeManager.HasExtendInterfaceTyHelper",
+    "sha256": "4fedf427ca03a1a9841aa74b67f8dc5d00bc20686e532b4c0785ff86c1c253a8",
+    "operands": {
+      "4568": [
+        "CheckGenericDeclInstantiation(Some(extendDecl), typeArgs)"
+      ],
+      "4577": [
+        "let None <- extendedTy",
+        "extendedTy.getOrThrow().TypeArgCount()",
+        "typeArgs.size"
+      ],
+      "4590": [
+        "let Some(inheritedTy) <- superInterfaceTy.GetTy()"
+      ],
+      "4591": [
+        "IsInheritableType(inheritedTy)"
+      ],
+      "4595": [
+        "HasSuperTy(instTy, superTy, typeMapping, withExtended: true)"
+      ]
+    }
+  },
+  "static_requirement": {
+    "file": "packages/sema/src/TypeCheckGeneric.cj",
+    "line": 477,
+    "symbol": "TypeCheckerImpl.candidateImplementsStaticRequirement",
+    "sha256": "cce9ae5b1bdb9c110d7a6c53380ecf333e26de601879a64f7cba3cb59369228c",
+    "operands": {
+      "478": [
+        "candidate.TestAttr(Attribute.ABSTRACT)"
+      ],
+      "481": [
+        "candidate.IsFunc()",
+        "required.IsFunc()"
+      ],
+      "482": [
+        "typeManager.PairIsOverrideOrImpl(candidate, required)"
+      ]
+    }
+  },
+  "recursive_argument": {
+    "file": "packages/sema/src/InheritanceChecker/InstantiatedChecker.cj",
+    "line": 303,
+    "symbol": "ContainsRecursiveInstantiationArg",
+    "sha256": "aac7fc8fcbbf2f1f47c38d1098c061d2267328e460dd6629c32fa7a0dd16d22f",
+    "operands": {
+      "314": [
+        "arg.Contains(genericTy)",
+        "refEq(arg, substitutedTy)",
+        "substitutedTy.Contains(genericTy)"
+      ]
+    }
+  },
+  "recursion_any_argument": {
+    "file": "packages/sema/src/InheritanceChecker/InstantiatedChecker.cj",
+    "line": 332,
+    "symbol": "HasSelfRecursiveInstantiation",
+    "sha256": "034be1e6cd526f6fe25aa309a1f825487c717c7f25bcc1fd6f4314a8ea7cc86a",
+    "operands": {
+      "341": [
+        "ContainsRecursiveInstantiationArg(checker, genericTy, arg, currentMapping, triggeredInside)"
+      ]
+    }
+  },
+  "alias_termination": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 3853,
+    "symbol": "TypeManager.substituteAlias",
+    "sha256": "385ae08af030cce36e709824c151eeefa00ad60f1c3ee02328b40fc74db18206",
+    "operands": {
+      "3857": [
+        "depth",
+        "MAX_TYPE_ALIAS_EXPANSION_DEPTH",
+        "budget.steps",
+        "MAX_TYPE_ALIAS_EXPANSION_STEPS"
+      ]
+    }
+  },
+  "recursive_value_edge": {
+    "file": "packages/sema/src/EliminateRecursiveTypes.cj",
+    "line": 111,
+    "symbol": "RecursiveTypeGraph.AddField",
+    "sha256": "c4d1db4d20aac45d220b4bf78765884f9a2855313830164179797f7063f658e3",
+    "operands": {
+      "112": [
+        "Ty.IsTyCorrect(field)",
+        "field.HasGeneric()",
+        "field is RefEnumTy"
+      ],
+      "113": [
+        "field.IsStruct()",
+        "field.IsEnum()"
+      ]
+    }
+  },
+  "recursive_storage": {
+    "file": "packages/sema/src/EliminateRecursiveTypes.cj",
+    "line": 120,
+    "symbol": "RecursiveTypeGraph.AddFields",
+    "sha256": "505bf216bb75687cc1c13de0343a549df9655e3afe163e4210cbc6f034922d29",
+    "operands": {
+      "121": [
+        "owner.HasGeneric()"
+      ],
+      "122": [
+        "decl is StructDecl"
+      ],
+      "124": [
+        "member.astKind",
+        "ASTKind.VAR_DECL",
+        "member.TestAttr(Attribute.STATIC)",
+        "let Some(ty) <- member.GetTy()"
+      ]
+    }
+  },
+  "scc_back_edge": {
+    "file": "packages/sema/src/EliminateRecursiveTypes.cj",
+    "line": 171,
+    "symbol": "RecursiveTypeGraph.TarjanSCC",
+    "sha256": "8ae0088f2e81a994b41fcf57c3437e58ad39c363232630ba975568745c37d27c",
+    "operands": {
+      "183": [
+        "vState.onStack",
+        "vState.index",
+        "uState.lowlink"
+      ]
+    }
+  },
+  "strict_interface": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 30,
+    "symbol": "InheritsInterface",
+    "sha256": "88d76b82d62888051ea704491e58721ff672b4255c9a614e6e2a13e1060ac735",
+    "operands": {
+      "32": [
+        "SameDecl(superDecl, sup)",
+        "SameDecl(superDecl, sub)"
+      ]
+    }
+  },
+  "diamond_specificity": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 51,
+    "symbol": "IsOverriddenModalDefault",
+    "sha256": "2145423d2d6b40da2cad3a092f524bfa66ee1e78e51d97298257fc739b1de1ba",
+    "operands": {
+      "52": [
+        "IsModalDefault(general)",
+        "IsModalDefault(specific)"
+      ],
+      "55": [
+        "InheritsInterface(specificOuter, generalOuter)"
+      ]
+    }
+  },
+  "property_default": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 38,
+    "symbol": "HasDefaultImpl",
+    "sha256": "b49086eef3456a51c912c954b393de099ad788d5b5d19775651956343b119571",
+    "operands": {
+      "40": [
+        "propDecl.getters.isEmpty()"
+      ],
+      "41": [
+        "propDecl.setters.isEmpty()"
+      ],
+      "43": [
+        "decl.TestAttr(Attribute.DEFAULT)"
+      ]
+    }
+  },
+  "diamond_override": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 67,
+    "symbol": "IsConcreteMember",
+    "sha256": "b172acad6c035a36b82e1508dab7ce811530619cf32e32857bdece157334a204",
+    "operands": {
+      "68": [
+        "HasDefaultImpl(decl)",
+        "decl.TestAttr(Attribute.ABSTRACT)"
+      ]
+    }
+  },
+  "visible_generic_extend": {
+    "file": "packages/sema/src/InheritanceChecker/InstantiatedChecker.cj",
+    "line": 94,
+    "symbol": "IsVisibleGenericExtendForInstantiation",
+    "sha256": "9c9ce25c5ee58eb9cddc218326715010ca330910b44b69c0d8d11deba7bae091",
+    "operands": {
+      "99": [
+        "checker.IsExtendVisibleInCurpkg(extendDecl)"
+      ],
+      "102": [
+        "extendDecl.TestAttr(Attribute.GENERIC)",
+        "checker.typeManager.CheckGenericDeclInstantiation(extendDecl, instTys)"
+      ]
+    }
+  },
+  "overload_partition": {
+    "file": "packages/sema/src/InheritanceChecker/InstantiatedChecker.cj",
+    "line": 184,
+    "symbol": "InstantiatedOverloadGroup.CanConflict",
+    "sha256": "96834e49f8a93c1db79cda9c2f587dc882a11ebbac88f9a0b78c6cf13b716fc4",
+    "operands": {
+      "185": [
+        "let Some(a) <- FuncTyFromOption(left.ty)",
+        "let Some(b) <- FuncTyFromOption(right.ty)",
+        "a.paramTys.size",
+        "b.paramTys.size"
+      ],
+      "189": [
+        "a.TestAttr(Attribute.STATIC)",
+        "b.TestAttr(Attribute.STATIC)",
+        "SameModalInputs(a, b)"
+      ]
+    }
+  },
+  "static_shadow": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 1862,
+    "symbol": "StructInheritanceChecker.CheckSameNameInheritanceInfo",
+    "sha256": "f1778b40f3d65a53a20577c6592764565d15f9268b19305076331deec83e2f45",
+    "operands": {
+      "1875": [
+        "child.TestAttr(Attribute.STATIC)",
+        "parentDecl.TestAttr(Attribute.STATIC)"
+      ]
+    }
+  },
+  "mixed_diamond_members": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 1799,
+    "symbol": "StructInheritanceChecker.DiagnoseForConflictInheritance",
+    "sha256": "f480b653e90c20fdab2c3f39ad72a02815c47838ab219c42349e949bf03bd8af",
+    "operands": {
+      "1813": [
+        "found.size",
+        "allFunc",
+        "allProp"
+      ]
+    }
+  },
+  "diamond_propagation": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 1406,
+    "symbol": "StructInheritanceChecker.MergeInheritedMembers",
+    "sha256": "6570689e49c869ce0ac7fe0e2cca5ba61c38c8dc2a3e3ac27ad0982c29974ffe",
+    "operands": {
+      "1428": [
+        "typeMapping.IsEmpty()",
+        "inheritedInterfaces"
+      ]
+    }
+  },
+  "no_abstract_replacement": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 2081,
+    "symbol": "StructInheritanceChecker.CheckInheritanceForInterface",
+    "sha256": "7e754de3059e6fb0352ef3eefc35f012757097a69a6e0b27790da917975aa0e5",
+    "operands": {
+      "2089": [
+        "childDecl.TestAttr(Attribute.ABSTRACT)",
+        "interfaceMember.TestAttr(Attribute.ABSTRACT)"
+      ]
+    }
+  },
+  "concrete_accessor": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 1957,
+    "symbol": "StructInheritanceChecker.PropHasConcreteAccessor",
+    "sha256": "0ccd03035fc01946ef7bd6d4507fd2ff1355021d50a8b4b23418599f5f842047",
+    "operands": {
+      "1958": [
+        "propDecl.TestAttr(Attribute.ABSTRACT)"
+      ],
+      "1962": [
+        "accessors.isEmpty()"
+      ],
+      "1966": [
+        "accessor.TestAttr(Attribute.ABSTRACT)"
+      ],
+      "1969": [
+        "accessor.TestAttr(Attribute.IMPORTED)"
+      ],
+      "1972": [
+        "let Some(body) <- accessor.funcBody"
+      ],
+      "1973": [
+        "body.body.isSome()"
+      ]
+    }
+  },
+  "extend_shadow": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 2289,
+    "symbol": "StructInheritanceChecker.CheckExtendMemberValid",
+    "sha256": "7061f09cbbf80688aef480a99a16bdb47d2f9a56f1c66e6a0a5142a4d5819fc9",
+    "operands": {
+      "2292": [
+        "parentDecl.TestAnyAttr(Attribute.DEFAULT, Attribute.IN_EXTEND)",
+        "child.TestAttr(Attribute.IN_EXTEND)"
+      ]
+    }
+  },
+  "extended_default": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 2263,
+    "symbol": "StructInheritanceChecker.IsExtendedDefaultImpl",
+    "sha256": "6c94d1adad607ef8ab5c2e74fb2425f03d8a00bb163b9fae76b2af2be4854fb8",
+    "operands": {
+      "2265": [
+        "SameModalInputs(child, parentDecl)"
+      ],
+      "2266": [
+        "parentDecl.astKind",
+        "ASTKind.FUNC_DECL",
+        "parentDecl.astKind",
+        "ASTKind.PROP_DECL",
+        "HasDefaultImpl(parentDecl)"
+      ],
+      "2271": [
+        "parentOuter.astKind",
+        "ASTKind.INTERFACE_DECL"
+      ],
+      "2275": [
+        "childOuter.astKind",
+        "ASTKind.EXTEND_DECL"
+      ],
+      "2280": [
+        "typeManager.HasExtensionRelation(childTy, parentTy)"
+      ]
+    }
+  },
+  "extend_cross_package": {
+    "file": "packages/sema/src/LookUpImpl.cj",
+    "line": 323,
+    "symbol": "extendAccessibleForLookup",
+    "sha256": "3843ed2645dee11dde3ce014d175bd3edfd0656616d78ac7bb9d8e69b79e5158",
+    "operands": {
+      "356": [
+        "extendDecl.IsExportedDecl()",
+        "allUpperBoundsImported",
+        "hasAnyInterfacesImported",
+        "extendedTypeAccessible"
+      ]
+    }
+  },
+  "all_extend_bounds": {
+    "file": "packages/sema/src/LookUpImpl.cj",
+    "line": 374,
+    "symbol": "extendAllUpperBoundsImported",
+    "sha256": "df0cd38b699396ed4dac04abd52bae3bc3a0cb42198bfc50de4c5ae4b302da0e",
+    "operands": {
+      "375": [
+        "let None <- extendDecl.generic"
+      ],
+      "380": [
+        "typeAccessibleForLookup(typeManager, info, upperBound)"
+      ]
+    }
+  },
+  "extend_origin": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 794,
+    "symbol": "StructInheritanceChecker.AllExtendsImportedFromSamePackage",
+    "sha256": "846f0fd775cd4cc1a43e3dd7b4ce73c4baa111ee3f81f8a7ba216683347489a7",
+    "operands": {
+      "800": [
+        "extendDecl.TestAttr(Attribute.IMPORTED)"
+      ],
+      "804": [
+        "existing",
+        "extendDecl.fullPackageName"
+      ]
+    }
+  },
+  "inheritance_visibility": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 169,
+    "symbol": "IsInvisibleMember",
+    "sha256": "51c2052a37a820b5ec7420963c86bc254708b921a563ac8f25e44c7d7766e3d1",
+    "operands": {
+      "170": [
+        "member.TestAttr(Attribute.PRIVATE)"
+      ],
+      "174": [
+        "IsAstVisibleInRelation(member, relation)",
+        "member.TestAttr(Attribute.PROTECTED)"
+      ]
+    }
+  },
+  "sealed_boundary": {
+    "file": "packages/sema/src/TypeCheckClassLike.cj",
+    "line": 150,
+    "symbol": "TypeCheckClassLikeDiagCannotInheritSealed",
+    "sha256": "6ab08720642384e88dc6f0d9db1d258e92ea5e61a05c308adb1255fc173b817b",
+    "operands": {
+      "153": [
+        "child.astKind",
+        "ASTKind.CLASS_DECL",
+        "target.astKind",
+        "ASTKind.INTERFACE_DECL"
+      ]
+    }
+  },
+  "public_import_boundary": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 1967,
+    "symbol": "TypeManager.isVisibleInRelation",
+    "sha256": "b9a346922a0b9cdb34c34d1178f666e482aa142c50cef0f7ef5cb37be50505c1",
+    "operands": {
+      "1968": [
+        "node.TestAttr(Attribute.PUBLIC)",
+        "relation",
+        "ModulesPackageRelation.SAME_PACKAGE",
+        "node.TestAttr(Attribute.PROTECTED)",
+        "relation",
+        "ModulesPackageRelation.NONE",
+        "node.TestAttr(Attribute.INTERNAL)",
+        "relation",
+        "ModulesPackageRelation.CHILD",
+        "relation",
+        "ModulesPackageRelation.SAME_PACKAGE"
+      ]
+    }
+  },
+  "protected_module": {
+    "file": "packages/sema/src/TypeCheckReference.cj",
+    "line": 1106,
+    "symbol": "TypeCheckReferenceIsVisibleFromPackage",
+    "sha256": "418386b7f022e90b82bf93bc518badecd1c2353ca999032bb4dcc192c42d4b8c",
+    "operands": {
+      "1108": [
+        "target.TestAttr(Attribute.PUBLIC)",
+        "relation",
+        "ModulesPackageRelation.SAME_PACKAGE",
+        "target.TestAttr(Attribute.PROTECTED)",
+        "relation",
+        "ModulesPackageRelation.NONE",
+        "target.TestAttr(Attribute.INTERNAL)",
+        "relation",
+        "ModulesPackageRelation.CHILD",
+        "relation",
+        "ModulesPackageRelation.SAME_PACKAGE"
+      ]
+    }
+  },
+  "internal_descendants": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 162,
+    "symbol": "IsAstVisibleInRelation",
+    "sha256": "a42c099ef02299ac6afecb13a9d176efbdc4e164f6a142ec5c6868f58ab1a2f7",
+    "operands": {
+      "163": [
+        "node.TestAttr(Attribute.PUBLIC)",
+        "relation",
+        "PackageRelation.SAME_PACKAGE",
+        "node.TestAttr(Attribute.PROTECTED)",
+        "relation",
+        "PackageRelation.NONE",
+        "node.TestAttr(Attribute.INTERNAL)",
+        "relation",
+        "PackageRelation.CHILD",
+        "relation",
+        "PackageRelation.SAME_PACKAGE"
+      ]
+    }
+  },
+  "private_enum_file": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 927,
+    "symbol": "IsEnumConstructorVisibleAt",
+    "sha256": "88b85a3782c32503253824ffc25d27a67e7cc0a6713d7bb37aff3fd98bc6a868",
+    "operands": {
+      "930": [
+        "owner.TestAttr(Attribute.PRIVATE)",
+        "decl.TestAttr(Attribute.PRIVATE)"
+      ]
+    }
+  },
+  "qualified_access": {
+    "file": "packages/modules/src/ImportManager.cj",
+    "line": 919,
+    "symbol": "ImportManager.IsDeclAccessible",
+    "sha256": "21f63696fb994229e82af23c30d3c1f65869fa7a9c1b569b7b0fde8bd820e7ce",
+    "operands": {
+      "921": [
+        "decl.fullPackageName",
+        "filePackage.fullPackageName"
+      ],
+      "930": [
+        "importedDirectly"
+      ],
+      "936": [
+        "GetImportedDeclsByName(file, packageNames[idx]).isEmpty()",
+        "IsVisibleFromPackage(decl, relation)"
+      ]
+    }
+  },
+  "alias_access": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 1974,
+    "symbol": "TypeManager.IsDeclAccessible",
+    "sha256": "739e40ccf8fb52dd50c7c486cc9686153739b284a8b76324d7c8420c09d79696",
+    "operands": {
+      "1981": [
+        "containsDecl(getResolvedImportedDeclsByName(file, decl.identifier.Val()), decl)"
+      ],
+      "1993": [
+        "let Some(aliases) <- declToTypeAlias.get(DeclAliasKey(decl))"
+      ],
+      "1995": [
+        "getResolvedImportedDeclsByName(file, aliasName).isEmpty()"
+      ]
+    }
+  },
+  "default_access": {
+    "file": "packages/ast/src/Utils.cj",
+    "line": 468,
+    "symbol": "getDirectAccessLevel",
+    "sha256": "f563e175b9ee267f3c97dba4c31faf01325e778dad7522a66e0e13585f01d497",
+    "operands": {
+      "472": [
+        "node.TestAttr(Attribute.PUBLIC)"
+      ],
+      "471": [
+        "node.TestAttr(Attribute.PROTECTED)"
+      ],
+      "470": [
+        "node.TestAttr(Attribute.INTERNAL)"
+      ],
+      "469": [
+        "node.TestAttr(Attribute.PRIVATE)"
+      ]
+    }
+  },
+  "private_import_default": {
+    "file": "packages/ast/src/ImportPackageNodes.cj",
+    "line": 262,
+    "symbol": "ImportSpec.IsPrivateImport",
+    "sha256": "7c79cb0fade5499cac17563b081f26431b8345c0c973607c433559964c271260",
+    "operands": {
+      "263": [
+        "let Some(mod) <- modifier"
+      ],
+      "264": [
+        "mod.modifier",
+        "TokenKind.PRIVATE"
+      ]
+    }
+  },
+  "reexport_gate": {
+    "file": "packages/ast/src/ImportPackageNodes.cj",
+    "line": 247,
+    "symbol": "ImportSpec.IsReExport",
+    "sha256": "6064ba4d0e72674147e7c06d5d171e67ab98ed7761afeaa494cbda4dbc427466",
+    "operands": {
+      "248": [
+        "let Some(mod) <- modifier"
+      ],
+      "249": [
+        "mod.modifier",
+        "TokenKind.PRIVATE"
+      ],
+      "252": [
+        "noSubPkg"
+      ]
+    }
+  },
+  "reexport_order": {
+    "file": "packages/modules/src/ImportLookup.cj",
+    "line": 524,
+    "symbol": "ImportAccessLevelIndex",
+    "sha256": "7eb9ece96648d37922ebf3502e832a4fe340143f2bffb163d4ca2504ebbf2d48",
+    "operands": {}
+  },
+  "declaration_exposure": {
+    "file": "packages/sema/src/TypeCheckDecl.cj",
+    "line": 75,
+    "symbol": "TypeCheckDeclIsCompatibleAccessLevel",
+    "sha256": "a5d3b6d68242f88f8f6452935d8e34e5bbe423bdb0270bed921ed645e129509a",
+    "operands": {
+      "76": [
+        "TypeCheckDeclAccessRank(srcLevel)",
+        "TypeCheckDeclAccessRank(targetLevel)"
+      ]
+    }
+  },
+  "reexport_alias": {
+    "file": "packages/modules/src/ImportLookup.cj",
+    "line": 411,
+    "symbol": "ImportManager.AddReExportedMembers",
+    "sha256": "eca24cdf58e8a86dd35a0e5dab4f73363de0bbbaa782987480cff9e6aebcf9b2",
+    "operands": {
+      "416": [
+        "let None <- packageMembers.get(importedPackage)"
+      ],
+      "420": [
+        "importSpec.IsImportAll()"
+      ],
+      "427": [
+        "let Some(decls) <- importedMembers.get(sourceName)"
+      ],
+      "428": [
+        "importSpec.IsImportAlias()"
+      ]
+    }
+  },
+  "reexport_transitive": {
+    "file": "packages/modules/src/ImportLookup.cj",
+    "line": 437,
+    "symbol": "ImportManager.AddImportedDeclsWithAccess",
+    "sha256": "e1f6dd140c9813a192acd21a6a8cbe65aedd81a14b68544cafbddc1a443ff1f5",
+    "operands": {
+      "444": [
+        "IsCompatibleImportAccessLevel(importLevel, GetAccessLevel(decl))"
+      ]
+    }
+  },
+  "reexport_dependency": {
+    "file": "packages/modules/src/ImportResolution.cj",
+    "line": 91,
+    "symbol": "ImportManager.IsReExportBy",
+    "sha256": "8777c75cf80e09f59540c22f264a978df6cdc7f66f2f354693a6eff7ed2f08c6",
+    "operands": {
+      "92": [
+        "let Some(info) <- GetPackageInfo(srcPackage)"
+      ],
+      "95": [
+        "importSpec.IsReExport()"
+      ],
+      "98": [
+        "GetPackageNameByImport(importSpec)",
+        "reExportPackage"
+      ]
+    }
+  },
+  "cjo_access_decode": {
+    "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+    "line": 879,
+    "symbol": "CjoSignatureMaterializer.FlatImportAccessLevel",
+    "sha256": "1ca31dc310f161c35e08c906a1aa185ad0d5c53b2cf698db646f47eddf7a842f",
+    "operands": {
+      "886": [
+        "value"
+      ],
+      "883": [
+        "value"
+      ],
+      "880": [
+        "value"
+      ]
+    }
+  },
+  "cjo_import_modifier": {
+    "file": "packages/modules/src/CjoSignatureMaterializer.cj",
+    "line": 859,
+    "symbol": "CjoSignatureMaterializer.SetFlatImportAccessLevel",
+    "sha256": "416f261606b1dad1ba74141aa4521b26738d1af7c71bbe3d72d5d6bf8f54fb98",
+    "operands": {}
+  },
+  "unreachable_type": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 321,
+    "symbol": "DestructedPattern.IsUnreachableTypePattern",
+    "sha256": "881e58ef36bf877061a3b86ecad5dfcaa41afd0d2c27aed18dc4b5a778665c2c",
+    "operands": {
+      "326": [
+        "patternTy.IsNothing()"
+      ],
+      "329": [
+        "goalTy.HasGeneric()",
+        "patternTy.HasGeneric()",
+        "IsProvablyFinalDisjointTy(goalTy)",
+        "IsProvablyFinalDisjointTy(patternTy)"
+      ],
+      "337": [
+        "goalIsSubtype",
+        "patternIsSubtype"
+      ]
+    }
+  },
+  "covering_type": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 437,
+    "symbol": "DestructedPattern.FromTypePattern",
+    "sha256": "f02ece24a67720a2c601671e94d71f6703834f198b31ed94e09e90402fe33361",
+    "operands": {
+      "439": [
+        "patternTy.IsNothing()",
+        "typeManager.IsSubtype(goalTy, patternTy, implicitBoxed: true, allowOptionBox: false, includeArkTSImplicitSupertype: false)"
+      ]
+    }
+  },
+  "tuple_wildcards": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 342,
+    "symbol": "DestructedPattern.AllWildcard",
+    "sha256": "7248c48a9bf480d5ba17c9d890545eae4f670c3afbf7fe779670486ac1464109",
+    "operands": {
+      "343": [
+        "ctor.kind",
+        "PatternCtorKind.WILDCARD"
+      ],
+      "346": [
+        "ctor.kind",
+        "PatternCtorKind.TUPLE"
+      ],
+      "348": [
+        "subPattern.AllWildcard()"
+      ]
+    }
+  },
+  "wildcard_specialization": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 458,
+    "symbol": "DestructedPattern.SpecializeWildcard",
+    "sha256": "05dc31feeba29c9258b14a1e0588be4398e3ee3bbbd6a147c187bfeb4ce0c839",
+    "operands": {
+      "462": [
+        "idx",
+        "ctor.arity",
+        "idx",
+        "ty.typeArgs.size"
+      ]
+    }
+  },
+  "wildcard_base": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 596,
+    "symbol": "PatternMatrix.HasSingleRowAndAllWildcard",
+    "sha256": "dceaff7315b40234b558779c6953c0d2cfe44eb07171d4a086db7335b23120b2",
+    "operands": {
+      "597": [
+        "rows.size",
+        "rows[0].AllWildcard()"
+      ]
+    }
+  },
+  "matrix_heads": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 609,
+    "symbol": "PatternMatrix.HeadsAllWildcard",
+    "sha256": "647333858c7dc122408634edb79d2aeaef972681ba0edc71f3dd16851d0e6090",
+    "operands": {
+      "610": [
+        "rows.isEmpty()"
+      ],
+      "614": [
+        "row.IsEmpty()",
+        "row.Head().AllWildcard()"
+      ]
+    }
+  },
+  "sealed_root": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 898,
+    "symbol": "IsClosedSealedRoot",
+    "sha256": "b7fc7f4999566c87da68d4573a8e3dfc543cd5ceb5666d626d85589899069792",
+    "operands": {
+      "899": [
+        "decl.TestAttr(Attribute.SEALED)"
+      ],
+      "902": [
+        "ty.IsClass()",
+        "decl.TestAttr(Attribute.ABSTRACT)"
+      ]
+    }
+  },
+  "sealed_leaves": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 905,
+    "symbol": "IsClosedSealedLeaf",
+    "sha256": "1fa4eb8f15dc87cfd422804752084af2cefae782eae4838ac9c67e269fac7847",
+    "operands": {
+      "906": [
+        "ty.IsInterface()",
+        "decl.TestAnyAttr(Attribute.OPEN, Attribute.SEALED, Attribute.ABSTRACT)"
+      ]
+    }
+  },
+  "sealed_locality": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 889,
+    "symbol": "IsCurrentPackageDecl",
+    "sha256": "10c4a7795f8b9b5abf68d68dc6f4a8ffb12bee54334da59f7f2e2dfb2e4f583d",
+    "operands": {
+      "890": [
+        "let Some(file) <- decl.curFile"
+      ],
+      "891": [
+        "let Some(pkg) <- file.curPackage"
+      ],
+      "892": [
+        "pkg",
+        "currentPackage",
+        "decl.fullPackageName",
+        "currentPackage.fullPackageName"
+      ]
+    }
+  },
+  "disjoint_class": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 875,
+    "symbol": "IsProvablyFinalDisjointTy",
+    "sha256": "123fe712ab7bb34d2dc863bd61400786f353678aab4727c85f6724b3ebafaa15",
+    "operands": {
+      "876": [
+        "ty.IsInterface()",
+        "ty.IsTuple()",
+        "ty.IsFunc()",
+        "ty.IsGeneric()",
+        "ty.HasGeneric()",
+        "ty.IsAny()"
+      ],
+      "881": [
+        "classDecl.TestAnyAttr(Attribute.OPEN, Attribute.ABSTRACT, Attribute.SEALED)"
+      ]
+    }
+  },
+  "enum_payload": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 402,
+    "symbol": "DestructedPattern.FromEnumPattern",
+    "sha256": "f6c20ec555d84b538588c022701c6003e7f7c5aba5faeb05b785177e03ab3b7d",
+    "operands": {
+      "428": [
+        "idx",
+        "funcTy.paramTys.size",
+        "idx",
+        "pattern.patterns.size"
+      ]
+    }
+  },
+  "enum_candidate": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 475,
+    "symbol": "CandidateMatchesEnumPattern",
+    "sha256": "f567e93b1177e51fb258f438fde6822f3baa676d66d8edc852b452614e92012a",
+    "operands": {
+      "476": [
+        "pattern.patterns.isEmpty()"
+      ],
+      "477": [
+        "let Some(ty) <- decl.GetTy()"
+      ],
+      "478": [
+        "ty.IsEnum()"
+      ],
+      "482": [
+        "let Some(funcTy) <- ((decl.GetTy() ?? TypeManager.GetInvalidTy()) as FuncTy)"
+      ],
+      "483": [
+        "funcTy.paramTys.size",
+        "pattern.patterns.size"
+      ]
+    }
+  },
+  "enum_payload_types": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 812,
+    "symbol": "IsFuncTyEnumPatternMatched",
+    "sha256": "e13576396f3b495c954e65d415c6f01bafe91fb588f550eea50a61a92cbb1126",
+    "operands": {
+      "818": [
+        "funcTy.paramTys.size",
+        "pattern.patterns.size"
+      ],
+      "826": [
+        "ChkPattern(typeManager, ctx, funcTy.paramTys[idx], pattern.patterns[idx], exprChecker: exprChecker, desugarCallExpr: desugarCallExpr, refInferer: refInferer, diag: diag)"
+      ],
+      "832": [
+        "typeManager.IsTyEqual(funcTy.retTy, target)"
+      ]
+    }
+  },
+  "or_pattern_legality": {
+    "file": "packages/sema/src/TypeCheckMatchExpr.cj",
+    "line": 158,
+    "symbol": "ChkMatchCasePatterns",
+    "sha256": "54c4236d4714e7a793b2c90884a663dd4e59fcdcce3b0bc15d6767cd01afbffe",
+    "operands": {
+      "162": [
+        "ChkNoVarPatternInOrPattern(ctx, mc.patterns, diag: diag)",
+        "ChkPatternsSameASTKind(ctx, mc.patterns, diag: diag)"
+      ]
+    }
+  },
+  "guard_type": {
+    "file": "packages/sema/src/TypeCheckMatchExpr.cj",
+    "line": 183,
+    "symbol": "ChkMatchCasePatGuard",
+    "sha256": "07ff269dfcf3f8db424bfa45e9ebdf2595b7a51eefb798db02c7543efaf4a093",
+    "operands": {
+      "188": [
+        "let Some(guardExpr) <- mc.patternGuard"
+      ],
+      "190": [
+        "exprChecker.getOrThrow()(boolTy, guardExpr)"
+      ],
+      "187": []
+    }
+  },
+  "match_result_context": {
+    "file": "packages/sema/src/TypeCheckMatchExpr.cj",
+    "line": 195,
+    "symbol": "ChkMatchCaseActions",
+    "sha256": "5092b505456a8f398cc7d8ae7d25090ca9f3b89a48cdcfea9d09e109e889e438",
+    "operands": {
+      "198": [
+        "let None <- mc.exprOrDecls"
+      ],
+      "214": [
+        "typeManager.IsSubtype(blockTy, targetTy)"
+      ],
+      "219": [
+        "Ty.IsTyCorrect(blockTy)"
+      ]
+    }
+  },
+  "selectorless_case": {
+    "file": "packages/sema/src/TypeCheckExpr/TypeCheckMatchExpr.cj",
+    "line": 63,
+    "symbol": "TypeChecker.ChkMatchCaseNoSelector",
+    "sha256": "e113294f55602b88ab2fe6b0597f4c47b46605eafc5e445bb70880f888552955",
+    "operands": {
+      "66": [
+        "let Some(wildcard) <- (matchExpr as WildcardExpr)"
+      ],
+      "68": [
+        "Check(ctx, TypeManager.GetPrimitiveTy(TypeKind.TYPE_BOOLEAN), matchExpr)"
+      ],
+      "74": [
+        "Check(ctx, target, exprOrDecls)"
+      ]
+    }
+  },
+  "selectorless_total": {
+    "file": "packages/sema/src/TypeCheckExpr/TypeCheckMatchExpr.cj",
+    "line": 118,
+    "symbol": "TypeChecker.ChkMatchExprNoSelector",
+    "sha256": "3d4543514b6f1ece5810d80d69180b7e474ec4e0f715672a9a8c9a609fe8e835",
+    "operands": {
+      "122": [
+        "ChkMatchCaseNoSelector(ctx, target, mco)"
+      ],
+      "131": [
+        "CheckMatchExprNoSelectorExhaustiveness(me, diag: impl.diag)"
+      ]
+    }
+  },
+  "guarded_bool_coverage": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 621,
+    "symbol": "PatternMatrix.Specialize",
+    "sha256": "238504dd29f779852554d9f37225875ca2bb3b5690755528f3d8e32ca8d89048",
+    "operands": {
+      "625": [
+        "row.Head().CanSpecialize(typeManager, ctor)"
+      ]
+    }
+  },
+  "typed_literal_equality": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 938,
+    "symbol": "LitConstExprEq",
+    "sha256": "4ad8ebd6bfd9af2fadcb8f9ffcd5b61ddb82ab868581b9c324b748ee93a486a4",
+    "operands": {
+      "940": [
+        "let Some(leftTy) <- left.GetTy()",
+        "let Some(rightTy) <- right.GetTy()",
+        "leftTy.kind",
+        "rightTy.kind"
+      ],
+      "944": [
+        "left.constNumValue.asInt.Uint64()",
+        "right.constNumValue.asInt.Uint64()"
+      ]
+    }
+  },
+  "literal_defaults": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 21,
+    "symbol": "ConstPatternDefaultLiteralTy",
+    "sha256": "811ad7f86f7f8dc7ef1506f1e7643360fb3c1e6cb4cfa33258077e40f938fbd7",
+    "operands": {
+      "26": [
+        "lit.GetNumLitTypeKind()",
+        "TypeKind.TYPE_IDEAL_INT"
+      ],
+      "33": [
+        "lit.GetNumLitTypeKind()",
+        "TypeKind.TYPE_IDEAL_FLOAT"
+      ]
+    }
+  },
+  "integer_pattern_range": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 45,
+    "symbol": "CheckConstPatternIntegerLiteral",
+    "sha256": "19e41bac0a99ddd11b79ea73d7ada6a30fa8b69ecc016d5ddab782378f6cfbdf",
+    "operands": {
+      "48": [
+        "suffixKind",
+        "TypeKind.TYPE_INVALID"
+      ],
+      "52": [
+        "target.IsIntegerSubType()",
+        "suffixKind",
+        "target.kind",
+        "suffixKind",
+        "TypeKind.TYPE_IDEAL_INT"
+      ],
+      "54": [
+        "ChkLitConstExprRange(lit, diag: diag)"
+      ]
+    }
+  },
+  "float_pattern_suffix": {
+    "file": "packages/sema/src/TypeCheckPattern.cj",
+    "line": 60,
+    "symbol": "CheckConstPatternFloatLiteral",
+    "sha256": "a47f48f66b0f123098aacc2800e34b258065cf17645b7f87e351d69e0f83459d",
+    "operands": {
+      "63": [
+        "suffixKind",
+        "TypeKind.TYPE_INVALID"
+      ],
+      "67": [
+        "target.IsFloatingSubType()",
+        "suffixKind",
+        "target.kind",
+        "suffixKind",
+        "TypeKind.TYPE_IDEAL_FLOAT"
+      ]
+    }
+  },
+  "guard_order": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 493,
+    "symbol": "Translator.TranslateNestingCasePattern",
+    "sha256": "c4aacd5d496fff8022edb1a5ab5f6cfd2d591cebd2f5d11b99c58f799e247c35",
+    "operands": {}
+  },
+  "first_true_case": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 707,
+    "symbol": "Translator.TranslateConditionMatches",
+    "sha256": "936cf6d3d201e3bfb86aa059e9afe9c18abbe4506bffbc5ccb9fdf7d74648deb",
+    "operands": {}
+  },
+  "ordered_alternatives": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 434,
+    "symbol": "Translator.TranslateComplicatedOrPattern",
+    "sha256": "942b4f5df29260fb0f66802adfa753d7efaeec1c12f9d377636a58d59faec853",
+    "operands": {}
+  },
+  "case_fallthrough": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 306,
+    "symbol": "Translator.TranslateMatchCaseBody",
+    "sha256": "612de8a2b666f4fe7ae09b7b2c89cfe77eaf0afcfc09dd3b8f3d5bab0c9f32ca",
+    "operands": {
+      "318": [
+        "TerminatorOf(CurrentBlock()).isSome()"
+      ],
+      "321": [
+        "emit.HasPendingForInSuccessors()",
+        "emit.IsBlockReachable(currentBody, CurrentBlock())"
+      ]
+    }
+  },
+  "coalesce_effects": {
+    "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+    "line": 127,
+    "symbol": "TryDesugarForCoalescing",
+    "sha256": "a070393cc9b39e643ef0aa775a4e70550712d0695a665ad0b4625ea41e530306",
+    "operands": {
+      "129": [
+        "let Some(expr) <- (node as BinaryExpr)"
+      ],
+      "130": [
+        "expr.op",
+        "TokenKind.COALESCING"
+      ]
+    }
+  },
+  "option_identity": {
+    "file": "packages/ast/src/Types.cj",
+    "line": 530,
+    "symbol": "Ty.IsCoreOptionType",
+    "sha256": "6935425eaa3dac209266e6cc5d6a1084f985b238ee45ca0b34352f361f73b3c9",
+    "operands": {
+      "531": [
+        "IsEnum()",
+        "TypeArgCount()",
+        "let Some(enumTy) <- (this as EnumTy)"
+      ],
+      "532": [
+        "hasCoreEnumDecl(enumTy.declPtr, STD_LIB_OPTION)"
+      ]
+    }
+  },
+  "coalesce_operand": {
+    "file": "packages/sema/src/TypeCheckExpr/BinaryExpr.cj",
+    "line": 1017,
+    "symbol": "IsCoalescingLeftTyValid",
+    "sha256": "a7022d4c0a12bbc7a08fc93af2c560ecdaf7dc1b2b56acf974dae392b8cf6b4c",
+    "operands": {
+      "1036": [
+        "Ty.IsTyCorrect(realTy)",
+        "realTy.IsEnum()"
+      ],
+      "1047": [
+        "enumDecl.fullPackageName",
+        "UTILS_CORE_PACKAGE_NAME",
+        "enumTy.typeArgs.size"
+      ],
+      "1049": [
+        "enumDecl.identifier",
+        "STD_LIB_OPTION"
+      ]
+    }
+  },
+  "coalesce_payload": {
+    "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+    "line": 9,
+    "symbol": "GetValueMatchCase",
+    "sha256": "299b13f45187d8a85d1c4f1d6a88f34f21c32f13c67af9351faf98e1657edba1",
+    "operands": {
+      "10": [
+        "let Some(selectorTy) <- selector.GetTy()"
+      ],
+      "11": [
+        "selectorTy.IsCoreOptionType()",
+        "selectorTy.typeArgs.isEmpty()"
+      ]
+    }
+  },
+  "chain_selector": {
+    "file": "packages/sema/src/TypeCheckMatchExpr.cj",
+    "line": 342,
+    "symbol": "SynQuestSugarMatchCaseBody",
+    "sha256": "d6ba0c94faf081f68208db65f38d6ffecf8ffd9730f30c279f4e7c1768ed8fe8",
+    "operands": {
+      "348": [
+        "let None <- me.selector"
+      ],
+      "352": [
+        "Ty.IsTyCorrect(selector.GetTy())"
+      ],
+      "356": [
+        "selectorTy.IsCoreOptionType()"
+      ],
+      "365": [
+        "me.matchCases.size"
+      ]
+    }
+  },
+  "chain_short_circuit": {
+    "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+    "line": 387,
+    "symbol": "CreateOptionalChainCallSome",
+    "sha256": "cd66a0e5a3a590e454c67e1a732b91c177ddff1806139eda77faf2d83d119dde",
+    "operands": {}
+  },
+  "nested_options": {
+    "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+    "line": 506,
+    "symbol": "DesugarOptionType",
+    "sha256": "b5ae8d213c771093b4e6aaf031dc184508c9628a6b91a0a09a6d80a3813724db",
+    "operands": {
+      "513": [
+        "idx",
+        "typeNode.questNum"
+      ]
+    }
+  },
+  "integer_width": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 520,
+    "symbol": "CheckWidth",
+    "sha256": "e072980de4375c746334ed435c8966603069e7120a5ca3327b177c1a7685c4f9",
+    "operands": {
+      "521": [
+        "width",
+        "width"
+      ]
+    }
+  },
+  "width_mask": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 489,
+    "symbol": "BitMaskForWidth",
+    "sha256": "e5ad9fbb36f8538aea754361168b170387230ae22c705f8d71678e32ef977e73",
+    "operands": {
+      "491": [
+        "width"
+      ],
+      "494": [
+        "Pow2UInt(width)"
+      ]
+    }
+  },
+  "wrap_add": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 444,
+    "symbol": "WrappingAddUInt64",
+    "sha256": "bb513c2d303413197571dd5ca69c9a24520d1abddf4d7a3c0ff04783e8f8d1e4",
+    "operands": {
+      "451": [
+        "UInt64.Max",
+        "lhs"
+      ],
+      "448": [
+        "width"
+      ],
+      "452": [
+        "remaining",
+        "rhs"
+      ],
+      "453": [
+        "rhs",
+        "remaining"
+      ],
+      "455": [
+        "lhs",
+        "rhs"
+      ]
+    }
+  },
+  "wrap_subtract": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 458,
+    "symbol": "WrappingSubUInt64",
+    "sha256": "2962e95ae8d438978e8f0ef54392902a29814ff9b4e435e919bcf93709d596f1",
+    "operands": {
+      "465": [
+        "rhs",
+        "lhs"
+      ],
+      "462": [
+        "lhs",
+        "rhs"
+      ],
+      "463": [
+        "lhs",
+        "rhs"
+      ],
+      "466": [
+        "width"
+      ],
+      "467": [
+        "Pow2UInt(width)",
+        "difference"
+      ],
+      "469": [
+        "UInt64.Max",
+        "difference"
+      ]
+    }
+  },
+  "multiply_step": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 472,
+    "symbol": "WrappingMulUInt64",
+    "sha256": "06f5169d5cb16b16188c6e6c165f0f46814a3774acad5d092df5529b2d9299bc",
+    "operands": {
+      "478": [
+        "multiplier & 1u64"
+      ],
+      "482": [
+        "multiplier"
+      ]
+    }
+  },
+  "unsigned_narrowing": {
+    "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+    "line": 1803,
+    "symbol": "TruncateUnsigned",
+    "sha256": "e485f01c8e96c7b37beb35da38f1dc132c04a8cdc6fdb65b87bbcb7bb48734e4",
+    "operands": {
+      "1804": [
+        "width"
+      ]
+    }
+  },
+  "signed_narrowing": {
+    "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+    "line": 1810,
+    "symbol": "TruncateSigned",
+    "sha256": "3ac05841bf672f0912fdeab241ccf85beb9e1eb5009c3ce8627a4d1a20cdced6",
+    "operands": {
+      "1811": [
+        "width"
+      ],
+      "1816": [
+        "masked & signBit"
+      ]
+    }
+  },
+  "signed_encoding": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 412,
+    "symbol": "SignedToBits",
+    "sha256": "25c86238366c01bc3f020638c26200d6652cb89d5a98a9dc3a0efb31d64cfde5",
+    "operands": {
+      "417": [
+        "rem"
+      ],
+      "425": [
+        "value",
+        "Int64.Min"
+      ],
+      "414": [
+        "width"
+      ],
+      "422": [
+        "value"
+      ]
+    }
+  },
+  "decode_sign": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 429,
+    "symbol": "BitsToSigned",
+    "sha256": "83c16ebb413cc9404651b9ff409d800129b18a7b27fd7f222b3225490ebe8254",
+    "operands": {
+      "434": [
+        "truncated & signBit"
+      ],
+      "437": [
+        "width",
+        "truncated",
+        "0x8000000000000000u64"
+      ]
+    }
+  },
+  "normalize_signed": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 404,
+    "symbol": "NormalizeSigned",
+    "sha256": "9830f213434c5c6fb40a8fa2f3cd112d403ebfcecfbc71b23e77570422474ff9",
+    "operands": {}
+  },
+  "normalize_unsigned": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 408,
+    "symbol": "NormalizeUnsigned",
+    "sha256": "853cd9df4246e9fedf0937eede811b6775848cc5393b8e23b12a58fd44652857",
+    "operands": {}
+  },
+  "signed_add_policies": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 392,
+    "symbol": "SignedMax",
+    "sha256": "ead1fcf931bcc4051e2ed084acea6686b936010a13e23cb6ebae6afd32621541",
+    "operands": {}
+  },
+  "signed_sub_policies": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 384,
+    "symbol": "SignedMin",
+    "sha256": "9c869b7fcf052ce2b5f931f265431bfcb0836c9733e47fe492b9ace8665746f8",
+    "operands": {}
+  },
+  "saturating_unsigned": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 400,
+    "symbol": "UnsignedMax",
+    "sha256": "685c8df7d1b8c7e85ec1f96cdb8ae79e642aad02458921972f1913d4441613e8",
+    "operands": {}
+  },
+  "unsigned_division": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 293,
+    "symbol": "IsUnsignedDivOverflow",
+    "sha256": "e2a0ef9bd4f666c495aca9f15b92c928d4c13ea92326d7368bd3742c5cf735b8",
+    "operands": {
+      "294": [
+        "y"
+      ]
+    }
+  },
+  "unsigned_remainder": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 300,
+    "symbol": "IsUnsignedModOverflow",
+    "sha256": "68d12ae93db165123594fdc07030a25977d40b5d4eb362ba671f20233cf61abe",
+    "operands": {
+      "301": [
+        "y"
+      ]
+    }
+  },
+  "const_constructor": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 205,
+    "symbol": "HasConstInit",
+    "sha256": "39a9fa1f5a739ca8815afcb0ebc44798d50a520cda4da13626ef7c400043edaa",
+    "operands": {
+      "207": [
+        "decl.IsConst()",
+        "decl.TestAttr(Attribute.CONSTRUCTOR)"
+      ]
+    }
+  },
+  "const_initializer_context": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 300,
+    "symbol": "ConstEvaluationChecker.MarkConstContextForVar",
+    "sha256": "7d4a76c660e51ff08f0f5d64f4acfc1df2d2d7d0040a2f9dbba673183527d9d4",
+    "operands": {
+      "301": [
+        "vd.isConst"
+      ],
+      "305": [
+        "ContainsConstNode(inConstContext, node)"
+      ],
+      "312": [
+        "node.astKind",
+        "ASTKind.FUNC_BODY",
+        "node.astKind",
+        "ASTKind.RETURN_EXPR"
+      ]
+    }
+  },
+  "const_return_scope": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 712,
+    "symbol": "ConstEvaluationChecker.ChkReturnExpr",
+    "sha256": "81d7192e031a799d31b365c4bff6abf8d66a56cdfc6c2729d761822a27301397",
+    "operands": {
+      "713": [
+        "ContainsConstNode(inConstContext, ret)"
+      ],
+      "714": [
+        "let Some(refFuncBody) <- ret.refFuncBody"
+      ],
+      "715": [
+        "ContainsConstNode(inConstContext, refFuncBody)"
+      ]
+    }
+  },
+  "const_coalescing": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 805,
+    "symbol": "ConstEvaluationChecker.ChkBinaryExpr",
+    "sha256": "6af33906cfa756aeced3b3ba5cefb7212910660221ee6eaf9ee39a359634557a",
+    "operands": {
+      "807": [
+        "binary.op",
+        "TokenKind.COALESCING",
+        "let Some(value) <- binary.rightExpr"
+      ],
+      "808": [
+        "CheckConstOperand(value, binary.GetTy(), isWeak)",
+        "result"
+      ],
+      "810": [
+        "ChkOptionalExpr(binary.rightExpr, isWeak)",
+        "result"
+      ]
+    }
+  },
+  "const_branches": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 814,
+    "symbol": "ConstEvaluationChecker.ChkIfExpr",
+    "sha256": "11d9d958b647b56b52a7773df0cbf366a5a6d0306376dce0e21fd38adb8e51a8",
+    "operands": {
+      "816": [
+        "let Some(thenBody) <- ifExpr.thenBody"
+      ],
+      "817": [
+        "ChkBlock(thenBody, isWeak)",
+        "result"
+      ],
+      "819": [
+        "ChkOptionalExpr(ifExpr.elseBody, isWeak)",
+        "result"
+      ]
+    }
+  },
+  "const_match_guard": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 823,
+    "symbol": "ConstEvaluationChecker.ChkMatchCase",
+    "sha256": "8e60597ae152e2c07cd3dbc96536b6d4a0fae123aee93a2cf296b0b130d494d0",
+    "operands": {
+      "824": [
+        "matchCase.TestAnyAttr(Attribute.IS_BROKEN, Attribute.HAS_BROKEN)"
+      ],
+      "828": [
+        "let Some(block) <- matchCase.exprOrDecls"
+      ],
+      "829": [
+        "ChkBlock(block, isWeak)",
+        "result"
+      ]
+    }
+  },
+  "const_match_selector": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 845,
+    "symbol": "ConstEvaluationChecker.ChkMatchExpr",
+    "sha256": "5a866cac72450c1764391334ed14e6dd040a0e031b7967a60fc3ef4f5207699c",
+    "operands": {
+      "846": [
+        "ChkOptionalExpr(matchExpr.selector, isWeak)"
+      ],
+      "848": [
+        "ChkMatchCase(matchCase, isWeak)",
+        "result"
+      ]
+    }
+  },
+  "const_block": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 918,
+    "symbol": "ConstEvaluationChecker.ChkBlock",
+    "sha256": "12d5f308494b962d05fb0d81699063c542d91eb2ff328594c8188dc497d426b0",
+    "operands": {
+      "919": [
+        "block.TestAttr(Attribute.UNSAFE)"
+      ],
+      "923": [],
+      "926": [
+        "ChkConstDecl(decl)",
+        "result"
+      ],
+      "928": [
+        "ChkExpr(expr, isWeak)",
+        "result"
+      ]
+    }
+  },
+  "const_field_write": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 934,
+    "symbol": "ConstEvaluationChecker.IsConstructorField",
+    "sha256": "86aed267c57140a926bf622634260eb9d02d7e9e40027e6d8b35f1fa0037eb07",
+    "operands": {
+      "935": [
+        "inInit"
+      ],
+      "938": [
+        "ContainsConstDecl(structOrClassMembers, target)"
+      ],
+      "940": [
+        "let Some(member) <- (field as MemberAccess)"
+      ],
+      "942": [
+        "receiver.isThis"
+      ],
+      "944": [
+        "field is RefExpr"
+      ]
+    }
+  },
+  "const_tuple": {
+    "file": "packages/sema/src/ConstEvaluationChecker.cj",
+    "line": 788,
+    "symbol": "ConstEvaluationChecker.ChkTupleLit",
+    "sha256": "1b48fdb95a401150a96f0519695617ccfda639f664dcd5300f69c0431fe9e78b",
+    "operands": {
+      "790": [
+        "let Some(ty) <- tuple.GetTy()",
+        "ty.IsTuple()",
+        "ty.TypeArgCount()",
+        "tuple.children.size"
+      ],
+      "792": [
+        "CheckNoExternConversion(tuple.children[i], ty.TypeArgAt(i))",
+        "result"
+      ]
+    }
+  },
+  "const_boolean": {
+    "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+    "line": 1432,
+    "symbol": "BCHIRInterpreter.EvaluateBoolBinary",
+    "sha256": "a064de7de0d83f9faac73d352d282e5ebae8fea16661b27e9c8d4a5f71320996",
+    "operands": {}
+  },
+  "const_rune_order": {
+    "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+    "line": 1447,
+    "symbol": "BCHIRInterpreter.EvaluateRuneBinary",
+    "sha256": "03f5841ac89913a006fcafe679d275984debc7c299fda06442b63a9effe11124",
+    "operands": {}
+  },
+  "const_dependency_order": {
+    "file": "packages/chir/src/opt/ArenaConstEval.cj",
+    "line": 490,
+    "symbol": "ArenaConstEval.OrderByGlobalReads",
+    "sha256": "1eaa362f3926749b62ba5b87535a02972ee0aa4eb131b97e842a0956f611ab2f",
+    "operands": {
+      "492": [
+        "ordered.add(id)"
+      ]
+    }
+  },
+  "const_ready": {
+    "file": "packages/chir/src/opt/ArenaConstEval.cj",
+    "line": 499,
+    "symbol": "ArenaConstEval.UnavailableProducer",
+    "sha256": "6a7174528356a3c4a2d29ec831f60d72e1895d8ab3400c29121657a41e0140bf",
+    "operands": {
+      "501": [
+        "excluded.contains(producer)"
+      ],
+      "503": [
+        "before",
+        "positions.get(id) ?? Int64.Max"
+      ]
+    }
+  },
+  "macro_children": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 92,
+    "symbol": "hasChildMacroCall",
+    "sha256": "6c685a7fdabd9f5ff5e51569870596c3380cf21b0d5ff56ee253f714159dc984",
+    "operands": {
+      "94": [
+        "let Some(invocation) <- child.GetInvocation()"
+      ],
+      "95": [
+        "invocation.macroCallDiagInfo.isCustom"
+      ],
+      "99": [
+        "child.status",
+        "MacroEvalStatus.ANNOTATION",
+        "hasChildMacroCall(child)"
+      ]
+    }
+  },
+  "inner_before_outer": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 1353,
+    "symbol": "MacroEvaluation.EvalMacroCallsOnSingleThread",
+    "sha256": "dd0ad65c4c6414d7bab1cf80108493f801445a0646ce8bc8e4d5e5c33ecc34da",
+    "operands": {
+      "1358": [
+        "IsMacroCallReadyForEval(macCall, ci.GetDiag(), ci.GetGlobalOptions())"
+      ]
+    }
+  },
+  "generated_macro_order": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 1329,
+    "symbol": "MacroEvaluation.CreateMacroCallsTree",
+    "sha256": "cc2e993c32f653938dc84e5e79cda2b0a20bf35809aa04fa42845bb662717c53",
+    "operands": {
+      "1332": [
+        "reEval",
+        "macCall.status",
+        "MacroEvalStatus.SUCCESS"
+      ]
+    }
+  },
+  "macro_reevaluation": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 1210,
+    "symbol": "MacroEvaluation.NeedCreateMacroCallTreeForReEval",
+    "sha256": "05cb92072077ac7e2fa8d3ea1b2835cc1399afa37b2f0aa268978f93313c8b90",
+    "operands": {
+      "1212": [
+        "invocation.macroCallDiagInfo.isCustom"
+      ],
+      "1214": [
+        "hasMacroCallInTokens(invocation.newTokens, moduleName, invocation.macroCallDiagInfo.identifier, IsArkTSInteropAnnotationEnabled(ci.GetGlobalOptions()), ci.GetGlobalOptions().target.os == OSType.JS)"
+      ],
+      "1221": [
+        "macCall.status",
+        "MacroEvalStatus.REEVALFAILED"
+      ]
+    }
+  },
+  "generated_tokens": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 106,
+    "symbol": "hasMacroCallInTokens",
+    "sha256": "7de0051ab5d3a4bb91ecd25899bb96930d9262330353b0a21e35e4fef4c59aba",
+    "operands": {
+      "110": [
+        "tokens[idx].Value()",
+        "\"@\"",
+        "isModalAfterAt(tokens, idx, false)",
+        "IsIdentifierOrContextualKeyword(tokens[idx + 1].kind)",
+        "ParseIsBuiltinAnnotation(moduleName, tokens[idx + 1].Value(), arktsEnabled, wasmJsEnabled: wasmJsEnabled)",
+        "tokens[idx + 1].Value()",
+        "currentIdentifier"
+      ]
+    }
+  },
+  "failed_expansion": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 366,
+    "symbol": "SetMacroCallEvalResult",
+    "sha256": "7b83824f520cb10576b3adb8938bb8c14be344c01251f766fede2859b57d9aa6",
+    "operands": {
+      "368": [
+        "macCall.workerFailure.isEmpty()"
+      ],
+      "371": [
+        "MacroExpandFailed(invocation.newTokens)",
+        "macCall.status",
+        "MacroEvalStatus.FAIL"
+      ]
+    }
+  },
+  "macro_package": {
+    "file": "packages/macro/src/MacroExpansion.cj",
+    "line": 18,
+    "symbol": "hasDefAndCallInSamePkg",
+    "sha256": "c44e6181e4e5b41db2e4ca700fe9803a50042026b006c2f31d690755a610b7d3",
+    "operands": {
+      "22": [
+        "fd.identifier",
+        "call.GetFullName()"
+      ]
+    }
+  },
+  "interpolation_context": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 141,
+    "symbol": "macroContextParent",
+    "sha256": "e3a71dc8482e82b77cad698f4d9dbb2f8c222f04c6b636e4d0bedd0fa81fe73c",
+    "operands": {
+      "142": [
+        "call.isForInterpolation"
+      ]
+    }
+  },
+  "macro_source_line": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 379,
+    "symbol": "HandleBeforeMacroCallEval",
+    "sha256": "709dbbf65d9bb6717a9ffbfe42610ba54c7ddd075776cfa4f599c32f9add3288",
+    "operands": {
+      "410": [
+        "macCall.useParentPos"
+      ],
+      "411": [
+        "let Some(parent) <- macCall.parentMacroCall"
+      ]
+    }
+  },
+  "macro_file_scope": {
+    "file": "packages/macro/src/MacroExpansion.cj",
+    "line": 236,
+    "symbol": "replacementFile",
+    "sha256": "8a7b56b5c6c305987298c6a06bf89e026904aff7ff2656ae14ecf40cb54e9916",
+    "operands": {
+      "237": [
+        "let Some(file) <- macroNode.RequireNode().curFile"
+      ]
+    }
+  },
+  "macro_splice": {
+    "file": "packages/macro/src/MacroExpansion.cj",
+    "line": 145,
+    "symbol": "replaceNodeVector",
+    "sha256": "8014fc601a0ce580460f3fb8b95ad1ddc7901dc895ae8dae3f78f6ce96afc7fd",
+    "operands": {
+      "146": [
+        "loc",
+        "loc",
+        "container.size"
+      ],
+      "152": [
+        "idx",
+        "loc"
+      ]
+    }
+  },
+  "macro_scope_replay": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 265,
+    "symbol": "getMacroScopeKindReEval",
+    "sha256": "cd0699a00a7e9e2ad74df54d1d32aed672185dcb508b313ee6f30d51e1229e4a",
+    "operands": {
+      "266": [
+        "invocation.hasParenthesis"
+      ],
+      "269": [
+        "let Some(scopeKind) <- invocation.scopeKind"
+      ]
+    }
+  },
+  "macro_ctor_scope": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 216,
+    "symbol": "isInPrimaryFuncParam",
+    "sha256": "e55835fcf2e15c48a88c95be5433ff0490620f1d3b67f22f98690cb0c9551369",
+    "operands": {
+      "219": [
+        "ASTKindEquals(curNode.astKind, ASTKind.MACRO_EXPAND_PARAM)",
+        "curNode.begin",
+        "mcPos"
+      ],
+      "220": [
+        "let Some(invocation) <- curNode.GetConstInvocation()"
+      ],
+      "221": [
+        "let Some(scope) <- invocation.scopeKind"
+      ],
+      "227": [
+        "primaryCtorScope"
+      ]
+    }
+  },
+  "macro_in_string": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 1076,
+    "symbol": "MacroEvaluation.HasMacroCallInStrInterpolation",
+    "sha256": "276e1fff0e32f5c8e56d04da5d176ecf5db93a0587c051157d5a15549cbb390a",
+    "operands": {
+      "1083": [
+        "token.kind",
+        "TokenKind.STRING_LITERAL",
+        "token.kind",
+        "TokenKind.MULTILINE_STRING",
+        "token.Value().contains(strExprStart)"
+      ]
+    }
+  },
+  "macro_context_isolation": {
+    "file": "packages/macro/src/MacroExpansionCache.cj",
+    "line": 81,
+    "symbol": "independentExpansion",
+    "sha256": "cba2d83daf63c9e2a4d8c0dc62f64fef365c49c54a41607ffbf35ad73bf7665f",
+    "operands": {
+      "82": [
+        "call.usedContext",
+        "call.parentMacroCall.isNone()",
+        "call.children.isEmpty()",
+        "call.parentNames.isEmpty()",
+        "call.childMessages.isEmpty()",
+        "call.items.isEmpty()",
+        "call.assertParents.isEmpty()",
+        "call.pendingReports.isEmpty()",
+        "call.isForInterpolation"
+      ]
+    }
+  },
+  "macro_token_identity": {
+    "file": "packages/macro/src/MacroExpansionCache.cj",
+    "line": 66,
+    "symbol": "expansionKey",
+    "sha256": "3ce197eeb6f02bcf8467c49f9be0bb35e2fd277df9db391b110f74526405633c",
+    "operands": {}
+  },
+  "macro_library_identity": {
+    "file": "packages/macro/src/MacroExpansionCache.cj",
+    "line": 101,
+    "symbol": "MacroExpansionCache.Lookup",
+    "sha256": "e5dc8659f060de8c30719f45319fc90affb155e153502e572f749400e962b506",
+    "operands": {
+      "103": [
+        "pure.isEmpty()",
+        "call.libPath.isEmpty()",
+        "call.methodName.isEmpty()",
+        "call.packageName.isEmpty()",
+        "independentExpansion(call)",
+        "call.status",
+        "MacroEvalStatus.FAIL",
+        "pure.contains(call.packageName + \".\" + call.GetIdentifier())"
+      ],
+      "107": [
+        "version.isEmpty()",
+        "version",
+        "call.libraryVersion"
+      ],
+      "115": [
+        "let Some(tokens) <- found"
+      ]
+    }
+  },
+  "macro_generation": {
+    "file": "packages/macro/src/MacroExpansionCache.cj",
+    "line": 127,
+    "symbol": "MacroExpansionCache.Store",
+    "sha256": "0fe04d2f46a83e74b7b3f44793e282bf3e1f4c7a2745bf61b359334880f86de2",
+    "operands": {
+      "130": [
+        "key.isEmpty()",
+        "call.isDataReady",
+        "call.status",
+        "MacroEvalStatus.FAIL",
+        "independentExpansion(call)",
+        "call.libraryVersion",
+        "macroLibraryVersion(call.libPath)"
+      ],
+      "133": [
+        "MacroExpandFailed(tokens)"
+      ],
+      "136": [
+        "generation",
+        "call.cacheGeneration",
+        "entries.contains(key)"
+      ]
+    }
+  },
+  "cjo_order": {
+    "file": "packages/modules/src/CjoExportHashes.cj",
+    "line": 11,
+    "symbol": "FoldExports",
+    "sha256": "9fbf9bdb2cf82bf1e9af7925d254e9e0d849012ff59e63837122b5027b599600",
+    "operands": {}
+  },
+  "cjo_layout": {
+    "file": "packages/modules/src/CjoExportHashes.cj",
+    "line": 31,
+    "symbol": "LayoutHash",
+    "sha256": "04232e809e5a42b3c4435f3240e0fa345139c5919056986ca45994146e99cea0",
+    "operands": {
+      "43": [
+        "member.astKind",
+        "ASTKind.VAR_DECL",
+        "member.TestAttr(Attribute.STATIC)"
+      ]
+    }
+  },
+  "cjo_generic_body": {
+    "file": "packages/modules/src/CjoExportHashes.cj",
+    "line": 51,
+    "symbol": "ASTWriter.RecordExport",
+    "sha256": "26331aee7e4342f1d6bdd3af714dcf9313d710a7b9c556c1e4989bb1d88441d7",
+    "operands": {
+      "53": [
+        "isTopLevel",
+        "member",
+        "decl.IsExportedDecl()",
+        "decl.doNotExport",
+        "IsInDeclWithAttribute(decl, Attribute.PRIVATE)"
+      ],
+      "69": [
+        "savesBody",
+        "visible",
+        "generic",
+        "CanBeSrcExported(fd)"
+      ],
+      "70": [
+        "fd.funcBody.flatMap({ body => body.body }).isNone()"
+      ]
+    }
+  },
+  "cjo_reexport": {
+    "file": "packages/modules/src/CjoExportHashes.cj",
+    "line": 81,
+    "symbol": "ASTWriter.ExportHashes",
+    "sha256": "99a8be5e09ed6dea0c912d4fd8d81b5402c720dcd113d65829dbc09161b9494b",
+    "operands": {
+      "87": [
+        "spec.IsImportMulti()",
+        "spec.IsReExport(noSubPkg: pkg.noSubPkg)"
+      ]
+    }
+  },
+  "cjo_wire_pair": {
+    "file": "packages/modules/src/ModuleFormatReadBindings.cj",
+    "line": 1274,
+    "symbol": "PackageFormat_Package.GetExportHashes",
+    "sha256": "4de0dd4e4bc97022c699d9d2755283d200efbd8447885319e76514a5ca4607d3",
+    "operands": {}
+  },
+  "import_invalidation": {
+    "file": "packages/incremental_compilation/src/CompilationCacheSerialization.cj",
+    "line": 111,
+    "symbol": "HashedASTWriter.AST2FB",
+    "sha256": "266ceeb13eea838f39c51450ffea4541603268c2ac4933cdee2ac71b2e6ed8e5",
+    "operands": {}
+  },
+  "import_channels": {
+    "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+    "line": 233,
+    "symbol": "ImportHashes",
+    "sha256": "e439f78cc150da0e96cc4bf87cff7cdbaf573d4394effc7a62893e263c005914",
+    "operands": {
+      "237": [
+        "refEq(pkg, source)"
+      ],
+      "238": [
+        "let Some(hashes) <- pkg.cjoExportHashes"
+      ]
+    }
+  },
+  "legacy_import": {
+    "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+    "line": 262,
+    "symbol": "ImportPackageWalker.Get",
+    "sha256": "47c5f4002532e33c6f6af4da4117cd0444d23e34430b5ddeae597750c418cc0c",
+    "operands": {
+      "270": [
+        "refEq(packageDecl.srcPackage, sourcePackage)",
+        "packageDecl.srcPackage.cjoExportHashes.isSome()"
+      ],
+      "274": [
+        "decl.rawMangleName.isEmpty()"
+      ]
+    }
+  },
+  "dependency_partition": {
+    "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+    "line": 297,
+    "symbol": "ImportPackageWalker.CollectHashedDependencies",
+    "sha256": "aad94729232efefaf57983310ef2c73063a1c227e1b8576891854382815ca5d0",
+    "operands": {
+      "300": [
+        "refEq(item.srcPackage, args.srcPackage)",
+        "item.srcPackage.cjoExportHashes.isNone()"
+      ],
+      "302": [
+        "decl.rawMangleName.isEmpty()"
+      ]
+    }
+  },
+  "dependency_reads": {
+    "file": "packages/incremental_compilation/src/RevisionTable.cj",
+    "line": 62,
+    "symbol": "RevisionQueryReader.Get",
+    "sha256": "bb1b8ae8105ff155c2ee928d74ab84dbb0416fd40962d63cf696ac900eb65f20",
+    "operands": {
+      "63": [
+        "reads.contains(key)"
+      ]
+    }
+  },
+  "early_cutoff": {
+    "file": "packages/incremental_compilation/src/RevisionTable.cj",
+    "line": 132,
+    "symbol": "RevisionQueryEngine.Dependencies",
+    "sha256": "d5edbd72ae9ee8de99a5af56381b30ff924a86d411faeae87a2bae1202d82239",
+    "operands": {
+      "133": [
+        "let Some(memo) <- queries.get(key)"
+      ]
+    }
+  },
+  "recompute_count": {
+    "file": "packages/incremental_compilation/src/RevisionTable.cj",
+    "line": 127,
+    "symbol": "RevisionQueryEngine.ComputeCount",
+    "sha256": "0503f17b1c6e13963e58b9dd913ae713756f385249ec3f474f72d9786d89214b",
+    "operands": {
+      "128": [
+        "let Some(memo) <- queries.get(key)"
+      ]
+    }
+  },
+  "dependency_growth": {
+    "file": "packages/modules/src/PackageDependencies.cj",
+    "line": 258,
+    "symbol": "DependencyGraph.AddDependency",
+    "sha256": "199dcc8fa33fd96c676fac2aff69b7c7467454b271c9751a567751a08e416cab",
+    "operands": {
+      "259": [
+        "dependencyMap.contains(u)"
+      ],
+      "263": [
+        "edges.contains(v)"
+      ]
+    }
+  },
+  "numeric_range_dispatch": {
+    "file": "packages/sema/src/TypeCheckExpr/LitConstExpr.cj",
+    "line": 326,
+    "symbol": "SynLitConstExpr",
+    "sha256": "60d8344b18385571f897bbad1bfce73118ec2c34304cb1555e2f5e680f963901",
+    "operands": {
+      "346": [
+        "lce.kind",
+        "LitConstKind.INTEGER",
+        "lce.kind",
+        "LitConstKind.RUNE_BYTE",
+        "lce.kind",
+        "LitConstKind.FLOAT"
+      ]
+    }
+  },
+  "nonexhaustive_enum": {
+    "file": "packages/ast/src/Types.cj",
+    "line": 1833,
+    "symbol": "EnumTy.IsNonExhaustive",
+    "sha256": "3c1204a777669ca74f040b1ec56eaf17a5363706dc27cd5017f68c34860a4df3",
+    "operands": {
+      "1834": [
+        "let Some(enumDecl) <- decl"
+      ],
+      "1835": [
+        "enumDecl.hasEllipsis"
+      ]
+    }
+  },
+  "option_descent": {
+    "file": "packages/sema/src/TypeCheckUtil.cj",
+    "line": 928,
+    "symbol": "UnboxOptionType",
+    "sha256": "2e183625388a1fda32a67778c8341d316449f40de87d417734ac31f68cd73593",
+    "operands": {
+      "933": [
+        "Ty.IsTyCorrect(current)",
+        "current.IsCoreOptionType()",
+        "current.typeArgs.size"
+      ]
+    }
+  },
+  "quote_interpolation": {
+    "file": "packages/sema/src/Desugar/DesugarMacro.cj",
+    "line": 194,
+    "symbol": "BuildQuotePartExpr",
+    "sha256": "f0792f8121e8b76fa04c2b61ec81cc5849474e831dd59543d57e07d094739737",
+    "operands": {
+      "195": [
+        "let Some(tokenPart) <- (expr as TokenPart)"
+      ],
+      "198": [
+        "let Some(quoteExpr) <- (expr as QuoteExpr)"
+      ],
+      "204": []
+    }
+  },
+  "quote_concatenation": {
+    "file": "packages/sema/src/Desugar/DesugarMacro.cj",
+    "line": 178,
+    "symbol": "ConcatQuoteTokens",
+    "sha256": "c13e410b11e68bfc8dc661f046ffffd643873a8e0092248d391f722525400bff",
+    "operands": {}
+  },
+  "quote_sequence": {
+    "file": "packages/sema/src/Desugar/DesugarMacro.cj",
+    "line": 208,
+    "symbol": "DesugarQuoteExpr",
+    "sha256": "17f12ca0f17df9222db89108e3b941dd687a38fedc3e96ae5a1d58025324d344",
+    "operands": {}
+  },
+  "quote_provenance": {
+    "file": "packages/sema/src/Desugar/DesugarMacro.cj",
+    "line": 100,
+    "symbol": "CreateRefreshPosCall",
+    "sha256": "f4eb1857ab9ddd89acf1bc8ee50c6ab43d4a07f58df006b9455d0b84417a0986",
+    "operands": {}
+  },
+  "reexport_idempotence": {
+    "file": "packages/modules/src/ImportLookup.cj",
+    "line": 568,
+    "symbol": "AddDeclIfMissing",
+    "sha256": "dcc1a14c915c0abe2c7405f52eef4101a57d419f9a99702749a409874a8bbd42",
+    "operands": {
+      "576": [
+        "last.objectId",
+        "targetId"
+      ],
+      "579": [
+        "CompNodeByPos(last, decl)"
+      ],
+      "588": [
+        "cur.objectId",
+        "targetId"
+      ]
+    }
+  },
+  "support_ConstructOptionMatch": {
+    "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+    "line": 54,
+    "symbol": "ConstructOptionMatch",
+    "sha256": "96ac651901223092554ee957f224cc3ec97cc952c5aae91634be058df3d3cc96",
+    "operands": {}
+  },
+  "support_IsSignedSubOverflow": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 204,
+    "symbol": "IsSignedSubOverflow",
+    "sha256": "dda2fae60c51180ff3576e7b395dec9a897ba1f713344e2d73d0920311c1b1b0",
+    "operands": {
+      "208": [
+        "y",
+        "x",
+        "maxValue",
+        "y",
+        "y",
+        "x",
+        "minValue",
+        "y"
+      ],
+      "209": [
+        "overflow",
+        "strategy",
+        "OverflowStrategy.SATURATING"
+      ],
+      "210": [
+        "wrapped",
+        "x"
+      ]
+    }
+  },
+  "support_IsCompatibleImportAccessLevel": {
+    "file": "packages/modules/src/ImportLookup.cj",
+    "line": 520,
+    "symbol": "IsCompatibleImportAccessLevel",
+    "sha256": "5115dc8be7eb6553c3e77ad763a1a384f0edc80399e1450a4cbac3f0c2eea915",
+    "operands": {
+      "521": [
+        "ImportAccessLevelIndex(srcLevel)",
+        "ImportAccessLevelIndex(refLevel)"
+      ]
+    }
+  },
+  "support_IsUnsignedAddOverflow": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 261,
+    "symbol": "IsUnsignedAddOverflow",
+    "sha256": "4ab49ef2e34648979eb031728e89b6f3eae9698c75fe4c7310c148626ce666af",
+    "operands": {
+      "264": [
+        "x",
+        "maxValue",
+        "y"
+      ],
+      "265": [
+        "overflow",
+        "strategy",
+        "OverflowStrategy.SATURATING"
+      ],
+      "266": [
+        "wrapped",
+        "x"
+      ]
+    }
+  },
+  "support_UsefulnessChecker_SplitWildcard": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 722,
+    "symbol": "UsefulnessChecker.SplitWildcard",
+    "sha256": "1326581f3bac61f129f8ffd1c49c74b572ae3887b5b3608d5cea4d07655329b0",
+    "operands": {
+      "767": [
+        "enumTy.IsNonExhaustive()"
+      ]
+    }
+  },
+  "support_refreshMacroCallArgs": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 308,
+    "symbol": "refreshMacroCallArgs",
+    "sha256": "d20f6931c7178830c2b8d3b5138aaa0b0ad9ea6fd225a22e5aaf3a05c7f3b5d0",
+    "operands": {}
+  },
+  "support_DesugarOptionalChainWithMatchCase": {
+    "file": "packages/sema/src/Desugar/DesugarBeforeTypeCheck.cj",
+    "line": 360,
+    "symbol": "DesugarOptionalChainWithMatchCase",
+    "sha256": "34835729171eca9d0cf0fce17f32dddf9f940cf44e3d1e3243927085d47e86ca",
+    "operands": {}
+  },
+  "support_TypeManager_IsSubtype": {
+    "file": "packages/sema/src/TypeManager.cj",
+    "line": 2050,
+    "symbol": "TypeManager.IsSubtype",
+    "sha256": "5bfbd5c62fbf07c2a6f0789cb7706ffc7bca167152534ec19381388c12a011b2",
+    "operands": {
+      "2062": [
+        "ffiFastCheck",
+        "SameTy(leaf, root)",
+        "leaf.IsNothing()",
+        "root.IsPlaceholder()",
+        "implicitBoxed",
+        "leaf.IsClassLike()",
+        "root.IsAny()",
+        "leaf.IsPlaceholder()"
+      ],
+      "2061": [
+        "root.IsCType()",
+        "Ty.IsMetCType(leaf)"
+      ]
+    }
+  },
+  "support_CheckMatchExprNoSelectorExhaustiveness": {
+    "file": "packages/sema/src/TypeCheckMatchExpr.cj",
+    "line": 229,
+    "symbol": "CheckMatchExprNoSelectorExhaustiveness",
+    "sha256": "65f5a7acf12e678f8eeb6ede354af42098e16bcd80a58c93ab1f24a4ec39c2c7",
+    "operands": {
+      "239": [
+        "let Some(_) <- (matchExpr as WildcardExpr)"
+      ],
+      "253": [
+        "foundDefault"
+      ]
+    }
+  },
+  "support_IsSignedAddOverflow": {
+    "file": "packages/chir/src/OverflowChecking.cj",
+    "line": 192,
+    "symbol": "IsSignedAddOverflow",
+    "sha256": "e6e4d4d23525974d445509b8505d0b1ba57a61581e625f8f56f9b41c93bbc281",
+    "operands": {
+      "196": [
+        "y",
+        "x",
+        "maxValue",
+        "y",
+        "y",
+        "x",
+        "minValue",
+        "y"
+      ],
+      "197": [
+        "overflow",
+        "strategy",
+        "OverflowStrategy.SATURATING"
+      ],
+      "198": [
+        "wrapped",
+        "x"
+      ]
+    }
+  },
+  "support_Translator_TranslateMatchGuardCondition": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 251,
+    "symbol": "Translator.TranslateMatchGuardCondition",
+    "sha256": "c42f1ef3bd39e380392682df265847f652ac32510878cbe3f43c271f7da89df9",
+    "operands": {}
+  },
+  "support_IsMacroCallReadyForEval": {
+    "file": "packages/macro/src/MacroEvaluation.cj",
+    "line": 518,
+    "symbol": "IsMacroCallReadyForEval",
+    "sha256": "07f19475594af452d383c496e8c2f1e371d42767444845d6d9178d1d8b7da34a",
+    "operands": {
+      "526": [
+        "child.status",
+        "MacroEvalStatus.SUCCESS"
+      ],
+      "533": [
+        "successCount",
+        "macCall.children.size"
+      ],
+      "538": [
+        "macCall.status",
+        "MacroEvalStatus.READY"
+      ]
+    }
+  },
+  "support_TypeCheckClassLikeCheckSealedInheritance": {
+    "file": "packages/sema/src/TypeCheckClassLike.cj",
+    "line": 120,
+    "symbol": "TypeCheckClassLikeCheckSealedInheritance",
+    "sha256": "f4328bfacd8d66e8fb370267582a0e82467cf5d0db962f0c4b2a39f792fed711",
+    "operands": {
+      "129": [
+        "target.TestAttr(Attribute.SEALED)"
+      ],
+      "133": [
+        "target.TestAttr(Attribute.IMPORTED)",
+        "child.TestAttr(Attribute.IMPORTED)"
+      ]
+    }
+  },
+  "support_Translator_TranslatePatternGuard": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 282,
+    "symbol": "Translator.TranslatePatternGuard",
+    "sha256": "f9cdcf1ae79ec235fa16743f7a5bf839fbcd3f287b502f5b9bba486047781601",
+    "operands": {}
+  },
+  "support_Translator_TranslateMatchWithSelector": {
+    "file": "packages/chir/src/translate/TranslatorMatch.cj",
+    "line": 174,
+    "symbol": "Translator.TranslateMatchWithSelector",
+    "sha256": "95f163e26c0c76b12058399adb3afc9cdb833879755c86a91ea2f57b53162179",
+    "operands": {}
+  },
+  "support_IncrementalScopeAnalysis": {
+    "file": "packages/incremental_compilation/src/IncrementalScopeAnalysis.cj",
+    "line": 465,
+    "symbol": "IncrementalScopeAnalysis",
+    "sha256": "a7aecf892e8b4c9165c615f449920d1600cc6831879a033a44aace37ab5b0f0a",
+    "operands": {
+      "495": [
+        "hashes.signatureHash",
+        "previousCache.importHashes.signatureHash",
+        "hashes.exportBodyHash",
+        "previousCache.importHashes.exportBodyHash"
+      ]
+    }
+  },
+  "support_ASTWriter_AST2FB": {
+    "file": "packages/modules/src/CjoWriter.cj",
+    "line": 439,
+    "symbol": "ASTWriter.AST2FB",
+    "sha256": "61aab564173b8cbba23d816e780eae7917cd2e98973e44180baecee9de9e4eef",
+    "operands": {}
+  },
+  "support_RevisionQueryEngine_Evaluate": {
+    "file": "packages/incremental_compilation/src/RevisionTable.cj",
+    "line": 164,
+    "symbol": "RevisionQueryEngine.Evaluate",
+    "sha256": "3d32b6d370650386127586e09e9a54239dd2bbf2b77c760b777af7aa0e38c7f2",
+    "operands": {
+      "185": [
+        "memo.verifiedAt"
+      ],
+      "190": [
+        "depChangedAt",
+        "memo.verifiedAt"
+      ],
+      "179": [
+        "memo.verifiedAt",
+        "revision"
+      ],
+      "196": [
+        "stale"
+      ]
+    }
+  },
+  "support_RevisionQueryEngine_CanReuse": {
+    "file": "packages/incremental_compilation/src/RevisionTable.cj",
+    "line": 140,
+    "symbol": "RevisionQueryEngine.CanReuse",
+    "sha256": "fa45cf527ef5ad1134747aea2b9d793a0731051e9eccb918fd92d969d26e6695",
+    "operands": {
+      "146": [
+        "ChangedAt(dependency)",
+        "memo.verifiedAt"
+      ],
+      "142": [
+        "memo.verifiedAt",
+        "revision"
+      ],
+      "143": [
+        "memo.verifiedAt"
+      ]
+    }
+  },
+  "support_CheckMatchExprHasSelectorExhaustivenessAndReachability": {
+    "file": "packages/sema/src/PatternUsefulness.cj",
+    "line": 972,
+    "symbol": "CheckMatchExprHasSelectorExhaustivenessAndReachability",
+    "sha256": "70a573ec73aff98288f9106f584d08b961975b4579eea2cb2e9ed6d896f27dbb",
+    "operands": {
+      "999": [
+        "let None <- mc.patternGuard"
+      ]
+    }
+  },
+  "support_RevisionQueryEngine_Publish": {
+    "file": "packages/incremental_compilation/src/RevisionTable.cj",
+    "line": 154,
+    "symbol": "RevisionQueryEngine.Publish",
+    "sha256": "1fab4fa403a2c8c2fdbc12b30563c2aea42abb48202a6fc26e735615d13d0adf",
+    "operands": {
+      "156": [
+        "memo.verifiedAt",
+        "memo.value",
+        "value"
+      ]
+    }
+  },
+  "support_StructInheritanceChecker_UpdateInheritedMemberIfNeeded": {
+    "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+    "line": 1248,
+    "symbol": "StructInheritanceChecker.UpdateInheritedMemberIfNeeded",
+    "sha256": "6a9ebbc188667ee624ff1ecacca2dc4fc1d4816c66dc952e6274fced7a39799f",
+    "operands": {
+      "1368": [
+        "HasModalInputs(childDecl)",
+        "IsConcreteMember(parentDecl)",
+        "IsConcreteMember(childDecl)",
+        "keepParent",
+        "entry.signature.isInheritedInterface",
+        "relationExtend"
+      ],
+      "1376": [
+        "defaults.size"
+      ],
+      "1276": [
+        "parent.shouldBeImplemented",
+        "child.shouldBeImplemented",
+        "parentDefault",
+        "childDefault"
+      ]
+    }
+  },
+  "support_isTargetVisibleToNode": {
+    "file": "packages/sema/src/LookUpImpl.cj",
+    "line": 301,
+    "symbol": "isTargetVisibleToNode",
+    "sha256": "ca26004a1bd3b961ba6965aa75ad1a7c3f12fdc79ee7221e0ba0b7ec55ce1912",
+    "operands": {
+      "310": [
+        "owner.fileHash",
+        "file.fileHash",
+        "owner.filePath",
+        "file.filePath"
+      ]
+    }
+  },
+  "support_BCHIRInterpreter_PushIfNotOverflow": {
+    "file": "packages/chir/src/bchir/BCHIRInterpreter.cj",
+    "line": 1354,
+    "symbol": "BCHIRInterpreter.PushIfNotOverflow",
+    "sha256": "20a2c6b078924da0397ffcf9b61eecf2eb6eab7eabfe0259adf2f2dec3ed5a5c",
+    "operands": {
+      "1356": [
+        "overflow",
+        "strategy",
+        "OverflowStrategy.THROWING"
+      ],
+      "1365": [
+        "strategy",
+        "OverflowStrategy.CHECKED"
+      ],
+      "1368": [
+        "overflow"
+      ]
+    }
+  },
+  "support_DesugarForCoalescing": {
+    "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+    "line": 93,
+    "symbol": "DesugarForCoalescing",
+    "sha256": "9f95cd4c6fee8475e821ebdbf90c2753ac01ca6e22c6984ea39c3b4b5af5ee96",
+    "operands": {}
+  }
+}

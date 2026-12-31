@@ -1,0 +1,1470 @@
+{
+  "suite": "deep_wasm_plugin_ffi_wave34",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "leb_i32_roundtrip",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 42,
+      "symbol": "ByteBuf.i32",
+      "pattern": "public func i32(v: Int32): Unit {"
+    },
+    {
+      "model": "leb_i32_minimal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 42,
+      "symbol": "ByteBuf.i32",
+      "pattern": "public func i32(v: Int32): Unit {"
+    },
+    {
+      "model": "leb_i32_framing",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 42,
+      "symbol": "ByteBuf.i32",
+      "pattern": "public func i32(v: Int32): Unit {"
+    },
+    {
+      "model": "leb_i64_roundtrip",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 53,
+      "symbol": "ByteBuf.i64",
+      "pattern": "public func i64(v: Int64): Unit {"
+    },
+    {
+      "model": "leb_i64_minimal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 53,
+      "symbol": "ByteBuf.i64",
+      "pattern": "public func i64(v: Int64): Unit {"
+    },
+    {
+      "model": "leb_i64_framing",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 53,
+      "symbol": "ByteBuf.i64",
+      "pattern": "public func i64(v: Int64): Unit {"
+    },
+    {
+      "model": "leb_u32_roundtrip",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 29,
+      "symbol": "ByteBuf.u32",
+      "pattern": "public func u32(v: UInt32): Unit {"
+    },
+    {
+      "model": "leb_u32_minimal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 29,
+      "symbol": "ByteBuf.u32",
+      "pattern": "public func u32(v: UInt32): Unit {"
+    },
+    {
+      "model": "leb_u32_framing",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 29,
+      "symbol": "ByteBuf.u32",
+      "pattern": "public func u32(v: UInt32): Unit {"
+    },
+    {
+      "model": "export_uleb_u32",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 26,
+      "symbol": "readExportUleb128",
+      "pattern": "private func readExportUleb128(bytes: Array<UInt8>, start: Int64, limit: Int64"
+    },
+    {
+      "model": "component_u32_tail",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 187,
+      "symbol": "WasmReader.Unsigned",
+      "pattern": "func Unsigned(): Int64 {"
+    },
+    {
+      "model": "component_s33_index",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 163,
+      "symbol": "WriteSleb33",
+      "pattern": "func WriteSleb33(out: WasmWriter, typeIdx: Int64): WasmWriter {"
+    },
+    {
+      "model": "reader_s33_padding",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 201,
+      "symbol": "WasmReader.SignedS33",
+      "pattern": "func SignedS33(): Int64 {"
+    },
+    {
+      "model": "component_slice",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 223,
+      "symbol": "WasmReader.Take",
+      "pattern": "func Take(size: Int64): Array<UInt8> {"
+    },
+    {
+      "model": "float32_wire",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 64,
+      "symbol": "ByteBuf.f32Bits",
+      "pattern": "public func f32Bits(bits: UInt32): Unit {"
+    },
+    {
+      "model": "float64_wire",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 71,
+      "symbol": "ByteBuf.f64Bits",
+      "pattern": "public func f64Bits(bits: UInt64): Unit {"
+    },
+    {
+      "model": "data_first_aligned",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 321,
+      "symbol": "WasmModuleBuilder.addData",
+      "pattern": "public func addData(bytes: Array<UInt8>, align!: UInt32 = 8u32): UInt32 {"
+    },
+    {
+      "model": "data_cursor",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 321,
+      "symbol": "WasmModuleBuilder.addData",
+      "pattern": "public func addData(bytes: Array<UInt8>, align!: UInt32 = 8u32): UInt32 {"
+    },
+    {
+      "model": "heap_data_gap",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 331,
+      "symbol": "WasmModuleBuilder.currentDataEnd",
+      "pattern": "public func currentDataEnd(): UInt32 {"
+    },
+    {
+      "model": "reserve_memory",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 304,
+      "symbol": "WasmModuleBuilder.addExport",
+      "pattern": "public func addExport(name: String, kind: UInt8, idx: UInt32): Unit {"
+    },
+    {
+      "model": "index_function",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 285,
+      "symbol": "WasmModuleBuilder.addFunc",
+      "pattern": "public func addFunc(params: Array<UInt8>, results: Array<UInt8>): (UInt32, Was"
+    },
+    {
+      "model": "local_rle_step",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 174,
+      "symbol": "WasmFuncBuilder.encode",
+      "pattern": "public func encode(): Array<UInt8> {"
+    },
+    {
+      "model": "module_section_order",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 335,
+      "symbol": "WasmModuleBuilder.finish",
+      "pattern": "public func finish(): Array<UInt8> {"
+    },
+    {
+      "model": "module_index_sections",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 335,
+      "symbol": "WasmModuleBuilder.finish",
+      "pattern": "public func finish(): Array<UInt8> {"
+    },
+    {
+      "model": "memarg_i32load",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 146,
+      "symbol": "WasmFuncBuilder.i32Load",
+      "pattern": "public func i32Load(offset!: UInt32 = 0u32): Unit { memOp(0x28u8, 2u32, offset"
+    },
+    {
+      "model": "memarg_i64load",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 147,
+      "symbol": "WasmFuncBuilder.i64Load",
+      "pattern": "public func i64Load(offset!: UInt32 = 0u32): Unit { memOp(0x29u8, 3u32, offset"
+    },
+    {
+      "model": "memarg_f32load",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 148,
+      "symbol": "WasmFuncBuilder.f32Load",
+      "pattern": "public func f32Load(offset!: UInt32 = 0u32): Unit { memOp(0x2Au8, 2u32, offset"
+    },
+    {
+      "model": "memarg_f64load",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 149,
+      "symbol": "WasmFuncBuilder.f64Load",
+      "pattern": "public func f64Load(offset!: UInt32 = 0u32): Unit { memOp(0x2Bu8, 3u32, offset"
+    },
+    {
+      "model": "memarg_i32load8s",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 150,
+      "symbol": "WasmFuncBuilder.i32Load8S",
+      "pattern": "public func i32Load8S(offset!: UInt32 = 0u32): Unit { memOp(0x2Cu8, 0u32, offs"
+    },
+    {
+      "model": "memarg_i32load8u",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 151,
+      "symbol": "WasmFuncBuilder.i32Load8U",
+      "pattern": "public func i32Load8U(offset!: UInt32 = 0u32): Unit { memOp(0x2Du8, 0u32, offs"
+    },
+    {
+      "model": "memarg_i32load16s",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 152,
+      "symbol": "WasmFuncBuilder.i32Load16S",
+      "pattern": "public func i32Load16S(offset!: UInt32 = 0u32): Unit { memOp(0x2Eu8, 1u32, off"
+    },
+    {
+      "model": "memarg_i32load16u",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 153,
+      "symbol": "WasmFuncBuilder.i32Load16U",
+      "pattern": "public func i32Load16U(offset!: UInt32 = 0u32): Unit { memOp(0x2Fu8, 1u32, off"
+    },
+    {
+      "model": "memarg_i32store",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 154,
+      "symbol": "WasmFuncBuilder.i32Store",
+      "pattern": "public func i32Store(offset!: UInt32 = 0u32): Unit { memOp(0x36u8, 2u32, offse"
+    },
+    {
+      "model": "memarg_i64store",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 155,
+      "symbol": "WasmFuncBuilder.i64Store",
+      "pattern": "public func i64Store(offset!: UInt32 = 0u32): Unit { memOp(0x37u8, 3u32, offse"
+    },
+    {
+      "model": "memarg_f32store",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 156,
+      "symbol": "WasmFuncBuilder.f32Store",
+      "pattern": "public func f32Store(offset!: UInt32 = 0u32): Unit { memOp(0x38u8, 2u32, offse"
+    },
+    {
+      "model": "memarg_f64store",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 157,
+      "symbol": "WasmFuncBuilder.f64Store",
+      "pattern": "public func f64Store(offset!: UInt32 = 0u32): Unit { memOp(0x39u8, 3u32, offse"
+    },
+    {
+      "model": "memarg_i32store8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 158,
+      "symbol": "WasmFuncBuilder.i32Store8",
+      "pattern": "public func i32Store8(offset!: UInt32 = 0u32): Unit { memOp(0x3Au8, 0u32, offs"
+    },
+    {
+      "model": "memarg_i32store16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmBinary.cj",
+      "line": 159,
+      "symbol": "WasmFuncBuilder.i32Store16",
+      "pattern": "public func i32Store16(offset!: UInt32 = 0u32): Unit { memOp(0x3Bu8, 1u32, off"
+    },
+    {
+      "model": "stack_alloc",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 277,
+      "symbol": "emitAlloc",
+      "pattern": "private func emitAlloc(mod: WasmModuleBuilder, gHeapPtr: UInt32): UInt32 {"
+    },
+    {
+      "model": "stack_rawarraynew",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 334,
+      "symbol": "emitRawArrayNew",
+      "pattern": "private func emitRawArrayNew(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 "
+    },
+    {
+      "model": "stack_strnew",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 361,
+      "symbol": "emitStrNew",
+      "pattern": "private func emitStrNew(mod: WasmModuleBuilder, fnAlloc: UInt32, fnRawArrayNew"
+    },
+    {
+      "model": "stack_strprint",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 389,
+      "symbol": "emitStrPrint",
+      "pattern": "private func emitStrPrint(mod: WasmModuleBuilder, impPrint: UInt32): UInt32 {"
+    },
+    {
+      "model": "stack_strprintln",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 404,
+      "symbol": "emitStrPrintln",
+      "pattern": "private func emitStrPrintln(mod: WasmModuleBuilder, fnStrPrint: UInt32, impPri"
+    },
+    {
+      "model": "stack_strconcat",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 412,
+      "symbol": "emitStrConcat",
+      "pattern": "private func emitStrConcat(mod: WasmModuleBuilder, fnAlloc: UInt32, fnRawArray"
+    },
+    {
+      "model": "stack_streq",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 454,
+      "symbol": "emitStrEq",
+      "pattern": "private func emitStrEq(mod: WasmModuleBuilder): UInt32 {"
+    },
+    {
+      "model": "stack_i64tostr",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 494,
+      "symbol": "emitI64ToStr",
+      "pattern": "private func emitI64ToStr(mod: WasmModuleBuilder, fnAlloc: UInt32, fnStrNew: U"
+    },
+    {
+      "model": "stack_u64tostr",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 551,
+      "symbol": "emitU64ToStr",
+      "pattern": "private func emitU64ToStr(mod: WasmModuleBuilder, fnAlloc: UInt32, fnStrNew: U"
+    },
+    {
+      "model": "stack_booltostr",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 587,
+      "symbol": "emitBoolToStr",
+      "pattern": "private func emitBoolToStr(mod: WasmModuleBuilder, fnStrNew: UInt32, dataTrue:"
+    },
+    {
+      "model": "stack_runetostr",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 807,
+      "symbol": "emitRuneToStr",
+      "pattern": "private func emitRuneToStr(mod: WasmModuleBuilder, fnAlloc: UInt32, fnStrNew: "
+    },
+    {
+      "model": "stack_sbinit",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 872,
+      "symbol": "emitSbInit",
+      "pattern": "private func emitSbInit(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 {"
+    },
+    {
+      "model": "stack_sbappendstr",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 893,
+      "symbol": "emitSbAppendStr",
+      "pattern": "private func emitSbAppendStr(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 "
+    },
+    {
+      "model": "stack_sbappendwrapped",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 943,
+      "symbol": "emitSbAppendWrapped",
+      "pattern": "private func emitSbAppendWrapped(mod: WasmModuleBuilder, fnToStr: UInt32, fnSb"
+    },
+    {
+      "model": "stack_sbtostr",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 951,
+      "symbol": "emitSbToStr",
+      "pattern": "private func emitSbToStr(mod: WasmModuleBuilder, fnStrNew: UInt32): UInt32 {"
+    },
+    {
+      "model": "stack_printlnwrapped",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 959,
+      "symbol": "emitPrintlnWrapped",
+      "pattern": "private func emitPrintlnWrapped(mod: WasmModuleBuilder, fnToStr: UInt32, fnStr"
+    },
+    {
+      "model": "stack_panicwithmsg",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 965,
+      "symbol": "emitPanicWithMsg",
+      "pattern": "private func emitPanicWithMsg(mod: WasmModuleBuilder, impPanic: UInt32, dataMs"
+    },
+    {
+      "model": "alloc_minimum",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 277,
+      "symbol": "emitAlloc",
+      "pattern": "private func emitAlloc(mod: WasmModuleBuilder, gHeapPtr: UInt32): UInt32 {"
+    },
+    {
+      "model": "alloc_next",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 277,
+      "symbol": "emitAlloc",
+      "pattern": "private func emitAlloc(mod: WasmModuleBuilder, gHeapPtr: UInt32): UInt32 {"
+    },
+    {
+      "model": "alloc_pages",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 277,
+      "symbol": "emitAlloc",
+      "pattern": "private func emitAlloc(mod: WasmModuleBuilder, gHeapPtr: UInt32): UInt32 {"
+    },
+    {
+      "model": "alloc_grow_failure",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 277,
+      "symbol": "emitAlloc",
+      "pattern": "private func emitAlloc(mod: WasmModuleBuilder, gHeapPtr: UInt32): UInt32 {"
+    },
+    {
+      "model": "array_length",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 334,
+      "symbol": "emitRawArrayNew",
+      "pattern": "private func emitRawArrayNew(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 "
+    },
+    {
+      "model": "array_alloc_size",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 334,
+      "symbol": "emitRawArrayNew",
+      "pattern": "private func emitRawArrayNew(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 "
+    },
+    {
+      "model": "builder_wrap",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 893,
+      "symbol": "emitSbAppendStr",
+      "pattern": "private func emitSbAppendStr(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 "
+    },
+    {
+      "model": "builder_growth",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 893,
+      "symbol": "emitSbAppendStr",
+      "pattern": "private func emitSbAppendStr(mod: WasmModuleBuilder, fnAlloc: UInt32): UInt32 "
+    },
+    {
+      "model": "rune_scalar",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 807,
+      "symbol": "emitRuneToStr",
+      "pattern": "private func emitRuneToStr(mod: WasmModuleBuilder, fnAlloc: UInt32, fnStrNew: "
+    },
+    {
+      "model": "heap_floor",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 268,
+      "symbol": "WasmRuntime.finalizeHeapBase",
+      "pattern": "public func finalizeHeapBase(): Unit {"
+    },
+    {
+      "model": "dispatch_depth",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1009,
+      "symbol": "ChirWasmEmitter.emitFunctionBody",
+      "pattern": "private func emitFunctionBody(fid: FuncId, body: ChirBodyReader, f: WasmFuncBu"
+    },
+    {
+      "model": "dispatch_default",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1009,
+      "symbol": "ChirWasmEmitter.emitFunctionBody",
+      "pattern": "private func emitFunctionBody(fid: FuncId, body: ChirBodyReader, f: WasmFuncBu"
+    },
+    {
+      "model": "switch_depth",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1180,
+      "symbol": "ChirWasmEmitter.emitTerminator",
+      "pattern": "private func emitTerminator("
+    },
+    {
+      "model": "branch_select",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1180,
+      "symbol": "ChirWasmEmitter.emitTerminator",
+      "pattern": "private func emitTerminator("
+    },
+    {
+      "model": "try_operation",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1273,
+      "symbol": "ChirWasmEmitter.nonTryEquivalent",
+      "pattern": "private func nonTryEquivalent(kind: ExprKind): ExprKind {"
+    },
+    {
+      "model": "chir_call_arity",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 832,
+      "symbol": "ChirWasmEmitter.wasmSignatureOf",
+      "pattern": "private func wasmSignatureOf(funcTyId: ChirTypeId): (Array<UInt8>, Array<UInt8"
+    },
+    {
+      "model": "narrow_int8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32(f: WasmFuncBuilder, ty: ChirTypeId): Unit {"
+    },
+    {
+      "model": "narrow_uint8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32(f: WasmFuncBuilder, ty: ChirTypeId): Unit {"
+    },
+    {
+      "model": "narrow_int16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32(f: WasmFuncBuilder, ty: ChirTypeId): Unit {"
+    },
+    {
+      "model": "narrow_uint16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32(f: WasmFuncBuilder, ty: ChirTypeId): Unit {"
+    },
+    {
+      "model": "object_fields",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef(defId: DefId): StructLayout {"
+    },
+    {
+      "model": "varray_capacity",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf(id: ChirTypeId): UInt32 {"
+    },
+    {
+      "model": "scalar_load",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1310,
+      "symbol": "ChirWasmEmitter.emitLoadScalar",
+      "pattern": "private func emitLoadScalar(f: WasmFuncBuilder, elemTy: ChirTypeId, offset!: U"
+    },
+    {
+      "model": "scalar_store",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1326,
+      "symbol": "ChirWasmEmitter.emitStoreScalar",
+      "pattern": "private func emitStoreScalar(f: WasmFuncBuilder, elemTy: ChirTypeId, offset!: "
+    },
+    {
+      "model": "allocator_export",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 203,
+      "symbol": "ChirWasmEmitter.Run",
+      "pattern": "func Run(): WasmEmitResult {"
+    },
+    {
+      "model": "host_signature",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 196,
+      "symbol": "VerifyWasmJsHostImports",
+      "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+    },
+    {
+      "model": "host_preview1",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 196,
+      "symbol": "VerifyWasmJsHostImports",
+      "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+    },
+    {
+      "model": "host_closed_world",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 196,
+      "symbol": "VerifyWasmJsHostImports",
+      "pattern": "func VerifyWasmJsHostImports(bytes: Array<UInt8>): Unit {"
+    },
+    {
+      "model": "import_function_projection",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 360,
+      "symbol": "CoreSurface.ReadImports",
+      "pattern": "private func ReadImports(body: WasmReader): Unit {"
+    },
+    {
+      "model": "core_numeric_inverse",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 256,
+      "symbol": "CoreValueCode",
+      "pattern": "func CoreValueCode(name: Rune): Int64 {"
+    },
+    {
+      "model": "core_export_index",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmP3Component.cj",
+      "line": 386,
+      "symbol": "CoreSurface.ExportSignature",
+      "pattern": "func ExportSignature(name: String): ?String {"
+    },
+    {
+      "model": "standalone_host_abi",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/WasmRuntimeHelpers.cj",
+      "line": 60,
+      "symbol": "WasmRuntime.init",
+      "pattern": "public init(mod: WasmModuleBuilder, compactTraps!: Bool = false, needPrint!: B"
+    },
+    {
+      "model": "export_section_bounds",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 58,
+      "symbol": "ParseWasmExports",
+      "pattern": "public func ParseWasmExports(bytes: Array<UInt8>): Array<WasmExportEntry> {"
+    },
+    {
+      "model": "export_name_bounds",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 58,
+      "symbol": "ParseWasmExports",
+      "pattern": "public func ParseWasmExports(bytes: Array<UInt8>): Array<WasmExportEntry> {"
+    },
+    {
+      "model": "export_kind_cursor",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 58,
+      "symbol": "ParseWasmExports",
+      "pattern": "public func ParseWasmExports(bytes: Array<UInt8>): Array<WasmExportEntry> {"
+    },
+    {
+      "model": "export_kind_range",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 58,
+      "symbol": "ParseWasmExports",
+      "pattern": "public func ParseWasmExports(bytes: Array<UInt8>): Array<WasmExportEntry> {"
+    },
+    {
+      "model": "export_check",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 175,
+      "symbol": "VerifyWasmFunctionExports",
+      "pattern": "public func VerifyWasmFunctionExports(bytes: Array<UInt8>, expected: Array<Str"
+    },
+    {
+      "model": "binding_filter",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 128,
+      "symbol": "CollectExpectedWasmJsFunctionExports",
+      "pattern": "public func CollectExpectedWasmJsFunctionExports(record: WasmJsExportRecord,"
+    },
+    {
+      "model": "thread_entry",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 128,
+      "symbol": "CollectExpectedWasmJsFunctionExports",
+      "pattern": "public func CollectExpectedWasmJsFunctionExports(record: WasmJsExportRecord,"
+    },
+    {
+      "model": "bundle_validation",
+      "repo": "cjcj",
+      "file": "packages/driver/src/WasmExportVerify.cj",
+      "line": 224,
+      "symbol": "VerifyWasmJsExports",
+      "pattern": "public func VerifyWasmJsExports(wasmPath: String, record: WasmJsExportRecord,"
+    },
+    {
+      "model": "link_crt",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bo"
+    },
+    {
+      "model": "component_isolation",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bo"
+    },
+    {
+      "model": "js_explicit_libc",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bo"
+    },
+    {
+      "model": "link_runtime_order",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bo"
+    },
+    {
+      "model": "link_runtime_once",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 249,
+      "symbol": "Wasm_CJNATIVE.GenerateLinking",
+      "pattern": "protected override func GenerateLinking(objFiles: ArrayList<TempFileInfo>): Bo"
+    },
+    {
+      "model": "adapter_kind",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 48,
+      "symbol": "Wasm_CJNATIVE.PrepareComponent",
+      "pattern": "private func PrepareComponent(): Bool {"
+    },
+    {
+      "model": "sysroot_fallback",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 21,
+      "symbol": "Wasm_CJNATIVE.WasiSysrootLibPath",
+      "pattern": "private func WasiSysrootLibPath(): String {"
+    },
+    {
+      "model": "preview2_publish",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 158,
+      "symbol": "Wasm_CJNATIVE.AppendComponent",
+      "pattern": "private func AppendComponent(link: Tool, core: String, output: String): Unit {"
+    },
+    {
+      "model": "host_malloc",
+      "repo": "cjcj",
+      "file": "packages/driver/src/Wasm_CJNATIVE.cj",
+      "line": 472,
+      "symbol": "WasmJsNeedsHostAllocatorExports",
+      "pattern": "internal func WasmJsNeedsHostAllocatorExports("
+    },
+    {
+      "model": "vfs_root_clamp",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Vfs.cj",
+      "line": 34,
+      "symbol": "VfsNormalize",
+      "pattern": "public func VfsNormalize(path: String): String {"
+    },
+    {
+      "model": "vfs_reduce",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Vfs.cj",
+      "line": 34,
+      "symbol": "VfsNormalize",
+      "pattern": "public func VfsNormalize(path: String): String {"
+    },
+    {
+      "model": "vfs_canonical_form",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Vfs.cj",
+      "line": 34,
+      "symbol": "VfsNormalize",
+      "pattern": "public func VfsNormalize(path: String): String {"
+    },
+    {
+      "model": "vfs_prefix",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Vfs.cj",
+      "line": 131,
+      "symbol": "VfsList",
+      "pattern": "public func VfsList(prefix: String): Array<String> {"
+    },
+    {
+      "model": "vfs_remove_root",
+      "repo": "cjcj",
+      "file": "packages/basic/src/Vfs.cj",
+      "line": 115,
+      "symbol": "VfsRemovePath",
+      "pattern": "public func VfsRemovePath(path: String): Bool {"
+    },
+    {
+      "model": "source_base",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 144,
+      "symbol": "collectBrowserSources",
+      "pattern": "func collectBrowserSources(files: ArrayList<(String, String)>, jsExports: Hash"
+    },
+    {
+      "model": "source_cleanup",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 144,
+      "symbol": "collectBrowserSources",
+      "pattern": "func collectBrowserSources(files: ArrayList<(String, String)>, jsExports: Hash"
+    },
+    {
+      "model": "session_reset",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 174,
+      "symbol": "browserCompileImpl",
+      "pattern": "private func browserCompileImpl(requestJson: String): String {"
+    },
+    {
+      "model": "session_backend",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 174,
+      "symbol": "browserCompileImpl",
+      "pattern": "private func browserCompileImpl(requestJson: String): String {"
+    },
+    {
+      "model": "session_finally",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 174,
+      "symbol": "browserCompileImpl",
+      "pattern": "private func browserCompileImpl(requestJson: String): String {"
+    },
+    {
+      "model": "artifact_select",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 121,
+      "symbol": "browserTakeArtifactImpl",
+      "pattern": "private func browserTakeArtifactImpl(name: String): Array<UInt8> {"
+    },
+    {
+      "model": "glue_host_arity",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 464,
+      "symbol": "generateStandaloneGlue",
+      "pattern": "func generateStandaloneGlue(exports: Array<String>): String {"
+    },
+    {
+      "model": "browser_jspi",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 538,
+      "symbol": "buildWasmJsLdArgs",
+      "pattern": "private func buildWasmJsLdArgs(options: GlobalOptions, record: WasmJsExportRec"
+    },
+    {
+      "model": "browser_unicode",
+      "repo": "cjcj",
+      "file": "packages/browser/src/BrowserCompiler.cj",
+      "line": 736,
+      "symbol": "JsonCursor.readUnicodeEscape",
+      "pattern": "private func readUnicodeEscape(): Option<UInt32> {"
+    },
+    {
+      "model": "layout_align_pair",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 49,
+      "symbol": "LLLayout.ParseAlignment",
+      "pattern": "private static func ParseAlignment(fields: Array<String>, index: Int64): LLAli"
+    },
+    {
+      "model": "layout_wasm_ptr",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 24,
+      "symbol": "LLLayout.init",
+      "pattern": "public LLLayout(public let text: String) {"
+    },
+    {
+      "model": "layout_round",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 92,
+      "symbol": "LLLayout.AlignTo",
+      "pattern": "public static func AlignTo(value: UInt64, align: UInt64): UInt64 {"
+    },
+    {
+      "model": "layout_store",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 84,
+      "symbol": "LLLayout.StoreSize",
+      "pattern": "public func StoreSize(ty: LLType): UInt64 {"
+    },
+    {
+      "model": "layout_packed",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 100,
+      "symbol": "LLLayout.Alignment",
+      "pattern": "private func Alignment(ty: LLType): LLAlignment {"
+    },
+    {
+      "model": "layout_struct",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout(ty: LLType): (Array<UInt64>, UInt64) {"
+    },
+    {
+      "model": "layout_array",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 70,
+      "symbol": "LLLayout.SizeBits",
+      "pattern": "public func SizeBits(ty: LLType): UInt64 {"
+    },
+    {
+      "model": "layout_integer_width",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 130,
+      "symbol": "LLLayout.IntAlign",
+      "pattern": "private func IntAlign(bits: UInt32): LLAlignment {"
+    },
+    {
+      "model": "plugin_length",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 56,
+      "symbol": "decodeFieldLength",
+      "pattern": "func decodeFieldLength(header: Array<UInt8>, maxSize: Int64): Int64 {"
+    },
+    {
+      "model": "plugin_before_alloc",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 56,
+      "symbol": "decodeFieldLength",
+      "pattern": "func decodeFieldLength(header: Array<UInt8>, maxSize: Int64): Int64 {"
+    },
+    {
+      "model": "plugin_writer",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 73,
+      "symbol": "writeField",
+      "pattern": "private func writeField(bytes: Array<UInt8>): Unit {"
+    },
+    {
+      "model": "plugin_partial_frame",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 64,
+      "symbol": "readField",
+      "pattern": "private func readField(maxSize: Int64): Array<UInt8> {"
+    },
+    {
+      "model": "plugin_read_progress",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 43,
+      "symbol": "readExactly",
+      "pattern": "private func readExactly(bytes: Array<UInt8>): Int64 {"
+    },
+    {
+      "model": "plugin_frame_order",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 81,
+      "symbol": "PluginRuntime.run",
+      "pattern": "public static func run(plugin: CompilerPlugin): Unit {"
+    },
+    {
+      "model": "plugin_stage_advertisement",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 103,
+      "symbol": "PluginRuntime.dispatch",
+      "pattern": "static func dispatch(plugin: CompilerPlugin, data: Array<UInt8>): String {"
+    },
+    {
+      "model": "plugin_registration_order",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 103,
+      "symbol": "PluginRuntime.dispatch",
+      "pattern": "static func dispatch(plugin: CompilerPlugin, data: Array<UInt8>): String {"
+    },
+    {
+      "model": "plugin_ir_dispatch",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 103,
+      "symbol": "PluginRuntime.dispatch",
+      "pattern": "static func dispatch(plugin: CompilerPlugin, data: Array<UInt8>): String {"
+    },
+    {
+      "model": "plugin_negotiation",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Wire.cj",
+      "line": 38,
+      "symbol": "descriptor",
+      "pattern": "func descriptor(meta: PluginMeta, stages: Int64): String {"
+    },
+    {
+      "model": "plugin_priority_range",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/WasmPluginHost.cj",
+      "line": 706,
+      "symbol": "ProtocolPlugin.describe",
+      "pattern": "public func describe(): PluginDescriptor {"
+    },
+    {
+      "model": "plugin_stable_order",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "line": 158,
+      "symbol": "CompilerPlugins.add",
+      "pattern": "func add(plugin: CompilerPlugin, opts: GlobalOptions): Unit {"
+    },
+    {
+      "model": "plugin_fail_stop",
+      "repo": "cjcj",
+      "file": "packages/frontend/src/CompilerPlugins.cj",
+      "line": 171,
+      "symbol": "CompilerPlugins.run",
+      "pattern": "private func run(ci: CompilerInstance, stage: UInt32, name: String,"
+    },
+    {
+      "model": "plugin_free_null",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Runtime.cj",
+      "line": 97,
+      "symbol": "PluginRuntime.freeNative",
+      "pattern": "public static func freeNative(ptr: CString): Unit {"
+    },
+    {
+      "model": "plugin_snapshot_limit",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/PluginJson.cj",
+      "line": 85,
+      "symbol": "PluginJsonReader.value",
+      "pattern": "private func value(depth: Int64): PluginJson {"
+    },
+    {
+      "model": "plugin_severity",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Wire.cj",
+      "line": 22,
+      "symbol": "encodeDiagnostic",
+      "pattern": "func encodeDiagnostic(d: Diagnostic): String {"
+    },
+    {
+      "model": "plugin_typeref",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Wire.cj",
+      "line": 100,
+      "symbol": "encodeType",
+      "pattern": "func encodeType(t: TypeRef): String {"
+    },
+    {
+      "model": "plugin_hidden_param",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Ir.cj",
+      "line": 60,
+      "symbol": "IrFuncHandle.appendHiddenParam",
+      "pattern": "public func appendHiddenParam(name: String, paramType: TypeRef): IrParamHandle"
+    },
+    {
+      "model": "plugin_receiver",
+      "repo": "cjcj",
+      "file": "packages/plugin/src/plugin/Ir.cj",
+      "line": 90,
+      "symbol": "IrCall",
+      "pattern": "public func IrCall(receiver: IrExpr, methodName: String, args: Array<IrExpr>):"
+    },
+    {
+      "model": "jni_primitive",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/JavaAfterTypeCheckUtils.cj",
+      "line": 123,
+      "symbol": "Utils.GetJavaTypeSignature",
+      "pattern": "public func GetJavaTypeSignature(cjtype: Ty, fullPackageName!: String = \"\"): S"
+    },
+    {
+      "model": "jni_method_delimiters",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/JavaAfterTypeCheckUtils.cj",
+      "line": 123,
+      "symbol": "Utils.GetJavaTypeSignature",
+      "pattern": "public func GetJavaTypeSignature(cjtype: Ty, fullPackageName!: String = \"\"): S"
+    },
+    {
+      "model": "jni_parameter_injection",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/JavaAfterTypeCheckUtils.cj",
+      "line": 123,
+      "symbol": "Utils.GetJavaTypeSignature",
+      "pattern": "public func GetJavaTypeSignature(cjtype: Ty, fullPackageName!: String = \"\"): S"
+    },
+    {
+      "model": "jni_constructor",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaMemberSignature.cj",
+      "line": 93,
+      "symbol": "JavaMemberSignature.FromConstructor",
+      "pattern": "public static func FromConstructor(utils: Utils, ctor: FuncDecl, withMarker: B"
+    },
+    {
+      "model": "jni_class_boundaries",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Java/JavaClassSignature.cj",
+      "line": 60,
+      "symbol": "JavaClassSignature.GetJniClassName",
+      "pattern": "public func GetJniClassName(): String {"
+    },
+    {
+      "model": "jni_typed_arity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/Utils.cj",
+      "line": 53,
+      "symbol": "GetParamTys",
+      "pattern": "public func GetParamTys(params: FuncParamList): ArrayList<Ty> {"
+    },
+    {
+      "model": "objc_scalar",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/TypeMapper.cj",
+      "line": 94,
+      "symbol": "TypeMapper.Cj2ObjCForObjC",
+      "pattern": "public static func Cj2ObjCForObjC(from: Ty): MappedCType {"
+    },
+    {
+      "model": "objc_typedef",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/TypeMapper.cj",
+      "line": 51,
+      "symbol": "TypeMapper.BuildFunctionalCType",
+      "pattern": "public static func BuildFunctionalCType(funcType: FuncTy, argTypes: ArrayList<"
+    },
+    {
+      "model": "objc_registry_arity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/ObjCParamMapper.cj",
+      "line": 97,
+      "symbol": "ObjCParamMapper.ConvertParamsListToArgsList",
+      "pattern": "public static func ConvertParamsListToArgsList(typedefs: HashSet<String>,"
+    },
+    {
+      "model": "objc_self_arity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/ObjCParamMapper.cj",
+      "line": 135,
+      "symbol": "ObjCParamMapper.ConvertParamsListToCallableParamsString",
+      "pattern": "public static func ConvertParamsListToCallableParamsString(paramLists: ArrayLi"
+    },
+    {
+      "model": "objc_retain",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ObjC/ObjCParamMapper.cj",
+      "line": 172,
+      "symbol": "ObjCParamMapper.GenerateArgumentCast",
+      "pattern": "public static func GenerateArgumentCast(retTy: Ty, value: String): String {"
+    },
+    {
+      "model": "arkts_container",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/TypeMapper.cj",
+      "line": 70,
+      "symbol": "ArkTSClassifyType",
+      "pattern": "public func ArkTSClassifyType(ty: Option<Ty>, imports!: Option<SemaImportManag"
+    },
+    {
+      "model": "arkts_unary_arity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/TypeMapper.cj",
+      "line": 131,
+      "symbol": "ArkTSTypeDescGeneratable",
+      "pattern": "public func ArkTSTypeDescGeneratable(desc: ArkTSTypeDesc, allowNestedOptional!"
+    },
+    {
+      "model": "arkts_descriptor",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/TypeMapper.cj",
+      "line": 115,
+      "symbol": "ArkTSTypeDescName",
+      "pattern": "public func ArkTSTypeDescName(desc: ArkTSTypeDesc,"
+    },
+    {
+      "model": "arkts_arg_index",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSource.cj",
+      "line": 262,
+      "symbol": "ArkTSASTEmitter.ArgRef",
+      "pattern": "public func ArgRef(index: Int64): RefExpr {"
+    },
+    {
+      "model": "arkts_rest",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSource.cj",
+      "line": 1061,
+      "symbol": "ArkTSASTEmitter.EmitRestCallArray",
+      "pattern": "public func EmitRestCallArray(element: ArkTSTypeDesc, restIndex: Int64, fixed:"
+    },
+    {
+      "model": "arkts_optional_tail",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/ArkTS/Utils/FunctionSource.cj",
+      "line": 1097,
+      "symbol": "ArkTSASTEmitter.EmitOptionalCallArray",
+      "pattern": "public func EmitOptionalCallArray(types: ArrayList<ArkTSTypeDesc>, optionalSta"
+    },
+    {
+      "model": "manifest_memory",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 193,
+      "symbol": "WasmJsExportRecord.init",
+      "pattern": "private init(rows: Array<Array<String>>) {"
+    },
+    {
+      "model": "manifest_exact_width",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 135,
+      "symbol": "JsOperation.init",
+      "pattern": "init(row: Array<String>, op: String, owner: String, name: String) {"
+    },
+    {
+      "model": "manifest_parameter_pairs",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 135,
+      "symbol": "JsOperation.init",
+      "pattern": "init(row: Array<String>, op: String, owner: String, name: String) {"
+    },
+    {
+      "model": "manifest_producer",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/InteropSurface.cj",
+      "line": 272,
+      "symbol": "WasmJsSurface.appendParameters",
+      "pattern": "private func appendParameters(f: FuncDecl, ty: FuncTy, params: Array<String>, "
+    },
+    {
+      "model": "manifest_parameter_domain",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 344,
+      "symbol": "WasmJsExportRecord.validate",
+      "pattern": "private func validate(): Unit {"
+    },
+    {
+      "model": "manifest_setter",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 344,
+      "symbol": "WasmJsExportRecord.validate",
+      "pattern": "private func validate(): Unit {"
+    },
+    {
+      "model": "overload_separation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 344,
+      "symbol": "WasmJsExportRecord.validate",
+      "pattern": "private func validate(): Unit {"
+    },
+    {
+      "model": "manifest_recursion",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsExportRecord.cj",
+      "line": 283,
+      "symbol": "WasmJsExportRecord.resolveType",
+      "pattern": "public func resolveType(t: String, depth!: Int64 = 0): String {"
+    },
+    {
+      "model": "adapter_suspend",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 987,
+      "symbol": "jsCoreSuspends",
+      "pattern": "public func jsCoreSuspends(api: WasmJsExportRecord, f: JsOperation): Bool {"
+    },
+    {
+      "model": "adapter_one_promise",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1000,
+      "symbol": "jsAdapterResult",
+      "pattern": "public func jsAdapterResult(api: WasmJsExportRecord, f: JsOperation): String {"
+    },
+    {
+      "model": "adapter_hex",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1008,
+      "symbol": "jsHex",
+      "pattern": "private func jsHex(b: UInt8): String {"
+    },
+    {
+      "model": "adapter_handle_inverse",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_generation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_int8",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_int16",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_bigint",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_option_tag",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_byte_slice",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_descriptor",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_invocation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    },
+    {
+      "model": "adapter_native_host",
+      "repo": "cjcj",
+      "file": "packages/sema/src/NativeFFI/WasmJS/WasmJsAdapterGenerator.cj",
+      "line": 1043,
+      "symbol": "WasmJsAdapterGenerator.Generate",
+      "pattern": "public static func Generate(api: WasmJsExportRecord, stem: String): String {"
+    }
+  ]
+}

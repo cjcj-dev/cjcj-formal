@@ -1,0 +1,2543 @@
+[
+  {
+    "model": "subst_normal_form",
+    "contract": "acyclic two-hop substitution reaches an idempotent ground form",
+    "edit": [
+      "current = mapped",
+      "current = current"
+    ],
+    "context": "if (let Some(mapped) <- typeMapping.Get(currentGen)) { current = mapped searching = true } } } if (!current.IsGeneric() && cur",
+    "counterexample": {
+      "x": "2",
+      "y": "1",
+      "z": "0",
+      "t": "0"
+    }
+  },
+  {
+    "model": "subst_ground_fastpath",
+    "contract": "a concrete outer kind cannot bypass nested free variables",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "ypeMapping.Get(ty) ?? return ty if (!first.IsGeneric() && !first.HasGeneric()) { return first } if (let Some(fir",
+    "counterexample": {
+      "b": "True",
+      "a": "False",
+      "x": "1",
+      "y": "0"
+    }
+  },
+  {
+    "model": "subst_cycle_cut",
+    "contract": "a repeated generic halts before a duplicate visit",
+    "edit": [
+      "containsGeneric",
+      "!containsGeneric"
+    ],
+    "context": "let Some(currentGen) <- (current as GenericsTy)) { if (containsGeneric(visited, currentGen)) { return current } visited.add(c",
+    "counterexample": {
+      "x": "18446744073709551614",
+      "y": "1"
+    }
+  },
+  {
+    "model": "subst_pack_composition",
+    "contract": "singleton instantiation after renaming equals the fused substitution",
+    "edit": [
+      "Ty(afterU2I,",
+      "Ty(declaredTy,"
+    ],
+    "context": "tantiatedTy(declaredTy, u2i) return GetBestInstantiatedTy(afterU2I, maps.inst)",
+    "counterexample": {
+      "x": "4594108539407179790",
+      "y": "2280646875890311153",
+      "z": "13847727314395979760",
+      "t": "4594108539407179790"
+    }
+  },
+  {
+    "model": "subst_dispatch",
+    "contract": "only a valid open type with a nonempty map can be rebuilt",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (typeMapping.IsEmpty() || !Ty.IsTyCorrect(ty) || !NeedsInstantiation(ty)) { retu",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "True",
+      "x": "536870912",
+      "y": "0"
+    }
+  },
+  {
+    "model": "subst_function_product",
+    "contract": "unary function rewriting removes exactly the replaced variable from the free-variable set",
+    "edit": [
+      "funcTy.retTy",
+      "funcTy.paramTys[0]"
+    ],
+    "context": "cTy.paramTys, typeMapping) let ret = GetInstantiatedTy(funcTy.retTy, typeMapping) let cfg = funcTy.CopyConfig() return Get",
+    "counterexample": {
+      "k": "2048",
+      "v": "18446744073709551615",
+      "t": "0",
+      "x": "2048",
+      "y": "0"
+    }
+  },
+  {
+    "model": "subst_depth_fallback",
+    "contract": "the unchecked prefix has at most eight descents before visited-set fallback",
+    "edit": [
+      ">=",
+      ">"
+    ],
+    "context": "(ty.objectId)) { return Some(false) } } else if (depth >= 8) { return None } for (i in 0..count) { let found = n",
+    "counterexample": {
+      "x": "8"
+    }
+  },
+  {
+    "model": "mapping_shape",
+    "contract": "nested bindings require both nominal identity and kind agreement",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "tiateTy) } else { if (srcTy.kind != instantiateTy.kind || !sameDeclOpt(Ty.GetDeclPtrOfTy(srcTy), Ty.GetDeclPtrOf",
+    "counterexample": {
+      "x": "1",
+      "y": "0",
+      "k": "0",
+      "v": "0",
+      "w": "0",
+      "t": "1"
+    }
+  },
+  {
+    "model": "mapping_zip_total",
+    "contract": "nonnegative accepted lengths give identical valid index sets",
+    "edit": [
+      "!=",
+      "<"
+    ],
+    "context": "let typeMapping = TypeSubst() if (srcArgs.size != instantiateArgs.size) { return typeMapping } for (idx ",
+    "counterexample": {
+      "x": "9223364541771939842",
+      "y": "9223355676938469381",
+      "k": "9223355748195500032"
+    }
+  },
+  {
+    "model": "mapping_nonself",
+    "contract": "non-reflexive alternative dominates a self mapping in either iteration order",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "e (tyIdx < tys.size) { let ty = tys.ValueAt(tyIdx) if (!SameTy(ty.value, tyVar)) { return ty.value } tyIdx++ } ",
+    "counterexample": {
+      "x": "18446744073709547518",
+      "y": "4097"
+    }
+  },
+  {
+    "model": "inverse_first_preimage",
+    "contract": "colliding generic targets retain the first preimage",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "(idx) if (let Some(genTo) <- (ty as GenericsTy)) { if (!inversed.Contains(genTo)) { inversed.Put(genTo, tyVar.v",
+    "counterexample": {
+      "y": "2",
+      "z": "0",
+      "v": "1",
+      "k": "0"
+    }
+  },
+  {
+    "model": "occurs_proper",
+    "contract": "a direct identity is benign but a proper self occurrence is cyclic",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "y(ty, mapping) if (!SameTy(substitutedTy, tyVar.value) && substitutedTy.Contains(tyVar.value)) { return true } i",
+    "counterexample": {
+      "x": "8192",
+      "y": "0",
+      "a": "False"
+    }
+  },
+  {
+    "model": "constraint_concrete_strengthening",
+    "contract": "satisfaction of a stronger concrete bound entails the weaker one",
+    "edit": [
+      "&& typeNotMatch",
+      "&& !typeNotMatch"
+    ],
+    "context": "ch = !IsSubtype(typeTy, upperBoundTy) if (isNotGeneric && typeNotMatch) { return false } if (isNotGeneric) { continue } if (l",
+    "counterexample": {
+      "y": "18446744073709551613",
+      "z": "18446744073709551615",
+      "x": "18446744073709551614"
+    }
+  },
+  {
+    "model": "constraint_assumption_growth",
+    "contract": "adding a sufficient assumption preserves acceptance and discharges mismatch",
+    "edit": [
+      "!satisfyConstraint",
+      "satisfyConstraint"
+    ],
+    "context": "pperBoundTy)) { satisfyConstraint = true break } } if (!satisfyConstraint && typeNotMatch) { return false } } else if (typeNotMa",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "True"
+    }
+  },
+  {
+    "model": "constraint_bound_intersection",
+    "contract": "multiple upper bounds intersect, excluding reflexive C bounds",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "apping) if ((SameTy(ty, upperBoundTy) && ty.IsCType()) || !typeManager.IsSubtype(ty, upperBoundTy, implicitBoxed",
+    "counterexample": {
+      "x": "18446744073709551615",
+      "y": "18446744073709551614",
+      "a": "False",
+      "z": "18446744073709551614"
+    }
+  },
+  {
+    "model": "subtype_id_pair",
+    "contract": "ordered 32-bit type and argument pairs pack injectively",
+    "edit": [
+      "<< 32",
+      "<< 31"
+    ],
+    "context": "pair = (UInt64(leaf.raw) << 32) | UInt64(root.raw) args = (UInt64(leafArg0Id.raw) << ",
+    "counterexample": {
+      "l": "1",
+      "r": "0",
+      "i": "0",
+      "j": "2147483648"
+    }
+  },
+  {
+    "model": "subtype_flag_partition",
+    "contract": "boxing, option and ArkTS settings identify eight disjoint cache variants",
+    "edit": [
+      "4u8",
+      "2u8"
+    ],
+    "context": " else { 0u8 }) | (if (includeArkTSImplicitSupertype) { 4u8 } else { 0u8 })",
+    "counterexample": {
+      "a": "True",
+      "b": "True",
+      "c": "False",
+      "d": "True",
+      "e": "False",
+      "f": "True"
+    }
+  },
+  {
+    "model": "mono_local_key_injective",
+    "contract": "one-binding local keys separate sibling functions and substitutions even on equal hashes",
+    "edit": [
+      "key = MonoKey(fn,",
+      "key = MonoKey(fn.outerDecl.getOrThrow(),"
+    ],
+    "context": " bindings) CopyScopeBindings(fn, active, bindings) let key = MonoKey(fn, bindings) if (let Some(ordinal) <- localFuncOrdinals.g",
+    "counterexample": {
+      "x": "0",
+      "t": "0",
+      "a": "False",
+      "k": "0",
+      "v": "0",
+      "w": "0",
+      "u": "0",
+      "y": "1",
+      "z": "0"
+    }
+  },
+  {
+    "model": "mono_ordinal_fresh",
+    "contract": "within a scope the next same-name miss receives a strictly larger ordinal",
+    "edit": [
+      "+",
+      "-"
+    ],
+    "context": "ordinal = counts.get(name) ?? 0 counts[name] = ordinal + 1 localFuncCounts[scopeKey] = counts localFuncOrdinals",
+    "counterexample": {
+      "x": "0"
+    }
+  },
+  {
+    "model": "mono_lexical_projection",
+    "contract": "captured bindings are the intersection of generic parameters and active keys",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "y) <- param.GetTy().flatMap({ t => t as GenericsTy })) && (let Some(value) <- active.Get(ty))) { into.Put(ty, va",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "k": "1",
+      "v": "0"
+    }
+  },
+  {
+    "model": "mono_admission",
+    "contract": "a fresh catalog entry requires a substitution and a nominal or function declaration",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "tx.subst if (subst.IsEmpty() || (!decl.IsNominalDecl() && !(decl is FuncDecl))) { return None } if (let Some(exi",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "True"
+    }
+  },
+  {
+    "model": "mono_closed_only",
+    "contract": "invalid or unresolved concrete types cannot enter the catalog",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "te = ConcreteTy(ty, ctx) if (!Ty.IsTyCorrect(concrete) || concrete.HasGeneric()) { return None } let count = act",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "mono_recursion_rank",
+    "contract": "128 minus active count is nonnegative and decreases on every fresh recursive entry",
+    "edit": [
+      "count >=",
+      "count >"
+    ],
+    "context": "et count = activeDeclCount.get(decl.objectId) ?? 0 if (count >= 128) { throw IllegalStateException(\"monomorphization r",
+    "counterexample": {
+      "x": "128"
+    }
+  },
+  {
+    "model": "mono_recursive_publication",
+    "contract": "after publication a lookup finds exactly the owner and substitution just registered",
+    "edit": [
+      "catalog.Add(item)",
+      ""
+    ],
+    "context": "l, subst, concrete, owner, names, index, normalized) } catalog.Add(item) activeDeclCount[decl.objectId] = count + 1 steps.add(L",
+    "counterexample": {
+      "b": "True",
+      "x": "0",
+      "y": "0",
+      "z": "0",
+      "a": "False",
+      "k": "0",
+      "v": "0",
+      "w": "0",
+      "u": "0"
+    }
+  },
+  {
+    "model": "mono_leave_balance",
+    "contract": "a Leave after registration restores the old active multiplicity",
+    "edit": [
+      "-",
+      "+"
+    ],
+    "context": "ve(decl) => let count = activeDeclCount[decl.objectId] - 1 if (count == 0) { activeDeclCount.remove(decl.object",
+    "counterexample": {
+      "x": "0"
+    }
+  },
+  {
+    "model": "worklist_reverse_rank",
+    "contract": "swapping endpoints shrinks the remaining work interval without crossing its prefix",
+    "edit": [
+      "<",
+      "<="
+    ],
+    "context": "ar left = start var right = steps.size - 1 while (left < right) { let tmp = steps[left] steps[left] = steps[rig",
+    "counterexample": {
+      "x": "5481514065207492608",
+      "y": "5481514065207492608"
+    }
+  },
+  {
+    "model": "layout_high_water",
+    "contract": "two discoveries retain the maximum observed extension count",
+    "edit": [
+      ">=",
+      "<="
+    ],
+    "context": "previous = layouts.get(ty.objectId) ?? -1 if (previous >= count) { return } layouts[ty.objectId] = count let sta",
+    "counterexample": {
+      "x": "9225637099601602560",
+      "y": "2265062746826754",
+      "z": "13837323118028990467"
+    }
+  },
+  {
+    "model": "mono_complete_mapping",
+    "contract": "an existing parameter list requires a total mapping",
+    "edit": [
+      "!=",
+      "<"
+    ],
+    "context": "(params) <- decl.GetGeneric()) && mapping.entries.size != params.typeParameters.size) { return None } for (i in ",
+    "counterexample": {
+      "a": "True",
+      "x": "4719774608507552192",
+      "y": "180141786071547455"
+    }
+  },
+  {
+    "model": "mono_normalize_partition",
+    "contract": "only composites containing generics need normalization",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (!ty.HasGeneric() || ty.IsGeneric()) { return ty } if (let Some(value) <- n",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "t": "0",
+      "u": "1125899906842624"
+    }
+  },
+  {
+    "model": "mono_signature_rebuild",
+    "contract": "calling convention or return changes force function rebuilding",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "ret = Normalize(fn.retTy) var changed = fn.isClosureTy || fn.noCast || !refEq(ret, fn.retTy) for (i in 0..params",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "x": "0",
+      "y": "0"
+    }
+  },
+  {
+    "model": "memo_read_after_write",
+    "contract": "cached eager and lazy results round trip even over stale bits",
+    "edit": [
+      "(!valueBit)",
+      "valueBit"
+    ],
+    "context": "computedBit | valueBit } else { (prev | computedBit) & (!valueBit) } cache[key] = next return result",
+    "counterexample": {
+      "b": "False",
+      "old": "0",
+      "a": "True"
+    }
+  },
+  {
+    "model": "memo_disjoint_updates",
+    "contract": "eager and deferred writes commute",
+    "edit": [
+      "8u8",
+      "2u8"
+    ],
+    "context": " 4u8 } else { 1u8 } let valueBit: UInt8 = if (eager) { 8u8 } else { 2u8 } if (let Some(bits) <- cache.get(key)) {",
+    "counterexample": {
+      "c": "False",
+      "b": "True",
+      "old": "0",
+      "a": "True"
+    }
+  },
+  {
+    "model": "memo_overwrite",
+    "contract": "second write absorbs an earlier result for the same mode",
+    "edit": [
+      "else { (prev | computedBit) & (!valueBit) }",
+      "else { (prev | computedBit) | (!valueBit) }"
+    ],
+    "context": "t next = if (result) { prev | computedBit | valueBit } else { (prev | computedBit) & (!valueBit) } cache[key] = next return result",
+    "counterexample": {
+      "b": "False",
+      "c": "True",
+      "old": "0",
+      "a": "False"
+    }
+  },
+  {
+    "model": "mono_optimization_gate",
+    "contract": "freestanding policy and O2 promotion never force imported nominals through the local gate",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "optimizationLevel) >= enumIndex(OptimizationLevel.O2)) && !decl.TestAttr(Attribute.IMPORTED)) { return true } if",
+    "counterexample": {
+      "a": "False",
+      "x": "0",
+      "y": "1",
+      "b": "False"
+    }
+  },
+  {
+    "model": "mono_defer_local",
+    "contract": "deferred membership requires an imported frozen callable outside local mode",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (enableLocalMode || !decl.IsFuncOrProp() || !decl.HasAnno(AstAnnotationKin",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "True",
+      "d": "True"
+    }
+  },
+  {
+    "model": "extend_receiver_recheck",
+    "contract": "a rebuilt specialization must agree with each actual receiver argument",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "stantiatedTy(genericParamTys[idx], instantiateMap) if (!SameTy(instantiatedParam, typeArgs[idx])) { if (constra",
+    "counterexample": {
+      "x": "18446744073709551614",
+      "y": "1",
+      "v": "18446744073709551615",
+      "w": "0"
+    }
+  },
+  {
+    "model": "subst_candidate_elimination",
+    "contract": "self removal never empties a nonempty result and eliminates a dominated identity",
+    "edit": [
+      ">",
+      ">="
+    ],
+    "context": "(GetInstantiatedTy(ty, mapping)) } if (res.values.size > 1) { let _ = res.Remove(ty) } return res",
+    "counterexample": {
+      "x": "0",
+      "y": "0"
+    }
+  },
+  {
+    "model": "substitution_cartesian_product",
+    "contract": "two branching substitutions yield the complete product without correlated choices",
+    "edit": [
+      "tyIdx < tys.size",
+      "tyIdx < tys.size - 1"
+    ],
+    "context": ">() for (mapping in res) { var tyIdx: Int64 = 0 while (tyIdx < tys.size) { let ty = tys.ValueAt(tyIdx) let cloned = mapping.Cl",
+    "counterexample": {
+      "x": "18446744073709551614",
+      "y": "1",
+      "k": "0",
+      "v": "18446744073709551615",
+      "t": "1",
+      "u": "0"
+    }
+  },
+  {
+    "model": "mono_virtual_dispatch",
+    "contract": "only a concrete receiver with a virtual callable schedules override resolution",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "oncreteTy(ty, ctx) }) if ((let Some(base) <- receiver) && Ty.IsTyCorrect(base) && !base.HasGeneric() && (let Som",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False",
+      "d": "True",
+      "e": "True"
+    }
+  },
+  {
+    "model": "mono_default_uniqueness",
+    "contract": "default collection rejects an absent or ambiguous promotion before selecting slot zero",
+    "edit": [
+      "!=",
+      "<"
+    ],
+    "context": ".Promote(targetBase, outerTy) if (promoted.values.size != 1) { return } let ifaceTy = promoted.values[0] if (!Ty",
+    "counterexample": {
+      "x": "2",
+      "y": "1"
+    }
+  },
+  {
+    "model": "mono_receiver_concreteness",
+    "contract": "neither an interface nor an unresolved receiver can close default dispatch",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (!Ty.IsTyCorrect(ty) || ty.HasGeneric() || ty.IsInterface()) { return false } ",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False"
+    }
+  },
+  {
+    "model": "mono_owner_locality",
+    "contract": "prefix rebasing requires a non-generic extension method on a foreign generic owner",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": " let packageOwner: Option<Decl> = if (decl is FuncDecl && decl.GetGeneric().isNone() && (let Some(parent) <- own",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "True",
+      "d": "True",
+      "e": "True",
+      "f": "True",
+      "x": "1",
+      "y": "0"
+    }
+  },
+  {
+    "model": "varray_substitution_invariance",
+    "contract": "fixed-array subtyping preserves length and canonical element identity",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": " VArrayTy)) { return leftArray.size == rightArray.size && !leftArray.typeArgs.isEmpty() && !rightArray.typeArgs.",
+    "counterexample": {
+      "x": "0",
+      "y": "0",
+      "a": "False",
+      "b": "False",
+      "k": "1",
+      "v": "0"
+    }
+  },
+  {
+    "model": "subst_independent_commutation",
+    "contract": "noninterfering singleton mappings commute and agree with the union",
+    "edit": [
+      "return ty }",
+      "return tyVar }"
+    ],
+    "context": "if (let Some(ty) <- typeMapping.Get(tyVar)) { return ty } return tyVar",
+    "counterexample": {
+      "x": "9007199254740992",
+      "k": "18437736874454745087",
+      "y": "9007199254806528",
+      "v": "18437736874454745087",
+      "t": "9007199254740992"
+    }
+  },
+  {
+    "model": "mono_catalog_entry_separation",
+    "contract": "equal hashes cannot hide a different owner, arity or any differing ordered binding",
+    "edit": [
+      "catalog.Find(decl, subst)",
+      "catalog.Find(decl.outerDecl.getOrThrow(), subst)"
+    ],
+    "context": " FuncDecl))) { return None } if (let Some(existing) <- catalog.Find(decl, subst)) { return existing } let ty = GetDeclTy(decl) ?? retur",
+    "counterexample": {
+      "leftSize": "2",
+      "rightSize": "2",
+      "index": "0",
+      "y": "1",
+      "z": "0",
+      "k": "0",
+      "v": "0",
+      "w": "0",
+      "u": "0",
+      "x": "0",
+      "t": "0",
+      "a": "False"
+    }
+  },
+  {
+    "model": "nominal_transitivity",
+    "contract": "recursive union closes every path in the three-node nominal DAG",
+    "edit": [
+      "AddAll(ReadAllSuperTys(inheritedTy, typeMapping: substituteMapping))",
+      "Add(inheritedTy)"
+    ],
+    "context": "e.GetTy()) { if (IsInheritableType(inheritedTy)) { out.AddAll(ReadAllSuperTys(inheritedTy, typeMapping: substituteMapping)) } } } }",
+    "counterexample": {
+      "a": "True",
+      "c": "False",
+      "b": "True"
+    }
+  },
+  {
+    "model": "nominal_antisymmetry",
+    "contract": "distinct nodes in a nominal DAG cannot be mutual supertypes",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "itedType.GetTy()) { if (IsInheritableType(inheritedTy) && HasSuperTy(inheritedTy, superTy, substituteMapping)) {",
+    "counterexample": {
+      "a": "True",
+      "b": "True",
+      "c": "False"
+    }
+  },
+  {
+    "model": "nominal_reflexivity",
+    "contract": "self is included for both class-like and struct instances",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "stForTy(typeMapping, ty) if (maybeInstTy.IsClassLike() || maybeInstTy.IsStruct()) { out.Add(maybeInstTy) } else ",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "x": "255",
+      "y": "0"
+    }
+  },
+  {
+    "model": "extension_query_monotone",
+    "contract": "enabling extensions adds exactly the direct extension matches on the fallback path",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "ng, withExtended)) { return true } return withExtended && HasExtendedInterfaceTy(ty, superTy, typeMapping)",
+    "counterexample": {
+      "a": "False"
+    }
+  },
+  {
+    "model": "function_contravariance",
+    "contract": "a valid parameter accepts every argument admitted by the parent type and mode",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "f (!root.ParamMode(idx).IsSubMode(leaf.ParamMode(idx)) || !IsSubtype(root.paramTys[idx], leaf.paramTys[idx], imp",
+    "counterexample": {
+      "x": "255",
+      "y": "254",
+      "u": "254",
+      "v": "254",
+      "z": "255",
+      "w": "254"
+    }
+  },
+  {
+    "model": "abi_compatibility",
+    "contract": "the C convention and variadic flags form disjoint ABI classes",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "rtype)) { return false } } return leaf.isC == root.isC && leaf.hasVariableLenArg == root.hasVariableLenArg",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "True",
+      "d": "True"
+    }
+  },
+  {
+    "model": "tuple_product_order",
+    "contract": "covariance on both tuple fields entails covariance of their concatenation",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": " false } for (idx in 0..leftTuple.typeArgs.size) { if (!IsSubtype(leftTuple.typeArgs[idx], rightTuple.typeArgs[",
+    "counterexample": {
+      "x": "12",
+      "y": "8",
+      "u": "173",
+      "v": "45"
+    }
+  },
+  {
+    "model": "sealed_import_boundary",
+    "contract": "imported sealed parents can only acquire already imported children",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "r valid = true if (target.TestAttr(Attribute.IMPORTED) && !child.TestAttr(Attribute.IMPORTED)) { TypeCheckClassL",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "sealed_common_origin",
+    "contract": "specific sealed counterpart admits exactly common-part or specific children",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "ED)) { if (!child.TestAttr(Attribute.FROM_COMMON_PART) && !child.TestAttr(Attribute.SPECIFIC)) { TypeCheckClassL",
+    "counterexample": {
+      "a": "False",
+      "b": "True"
+    }
+  },
+  {
+    "model": "class_inheritance_gate",
+    "contract": "abstract and open classes are inheritable except mock-only opening",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "assDecl) if ((!superClass.TestAttr(Attribute.ABSTRACT) && !superClass.TestAttr(Attribute.OPEN)) || TypeCheckClas",
+    "counterexample": {
+      "a": "True",
+      "b": "False",
+      "c": "False"
+    }
+  },
+  {
+    "model": "interface_strict_edge",
+    "contract": "superinterface membership excludes reflexive declarations",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "sub.GetAllSuperDecls()) { if (SameDecl(superDecl, sup) && !SameDecl(superDecl, sub)) { return true } } return fa",
+    "counterexample": {
+      "x": "0",
+      "y": "32",
+      "z": "4"
+    }
+  },
+  {
+    "model": "modal_override_domain",
+    "contract": "a nonmodal declaration cannot suppress a modal implementation",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (!IsModalDefault(general) || !IsModalDefault(specific)) { return false } let genera",
+    "counterexample": {
+      "a": "True",
+      "b": "False"
+    }
+  },
+  {
+    "model": "diamond_modal_maxima",
+    "contract": "a third default settles a diamond in either order iff it overrides both sides",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "let result = ArrayList<Decl>() for (decl in all) { if (!all.any({ other => IsOverriddenModalDefault(decl, other",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "diamond_duplicate",
+    "contract": "repeated paths to the same implementation contribute only once",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "tModalDefaults(child)]) { for (decl in defaults) { if (!all.any({ other => SameDecl(decl, other) })) { all.add(",
+    "counterexample": {
+      "x": "0",
+      "y": "0"
+    }
+  },
+  {
+    "model": "diamond_plain_conflict",
+    "contract": "a three-way plain merge records at least two defaults regardless of grouping",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "emented || child.shouldBeImplemented || (parentDefault && childDefault) } else if (childDecl.TestAttr(Attribute.",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False"
+    }
+  },
+  {
+    "model": "abstract_replacement",
+    "contract": "the selected declaration stays concrete if either implementation is concrete",
+    "edit": [
+      "!childDecl",
+      "childDecl"
+    ],
+    "context": "aceParent = parentDecl.TestAttr(Attribute.ABSTRACT) || !childDecl.TestAttr(Attribute.ABSTRACT) var shouldUpdate = true v",
+    "counterexample": {
+      "a": "False",
+      "b": "True"
+    }
+  },
+  {
+    "model": "override_redef",
+    "contract": "instance members reject static redefinition syntax",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": " { return } if (!parentDecl.TestAttr(Attribute.STATIC) && child.TestAttr(Attribute.REDEF)) { DiagnoseRefactor(di",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "override_open",
+    "contract": "non-mock concrete class methods require OPEN while interface defaults do not",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "lse { true } if ((!parentDecl.TestAttr(Attribute.OPEN) && notInInterface) || TestManager.IsDeclOpenToMock(parent",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False"
+    }
+  },
+  {
+    "model": "override_abstract_partition",
+    "contract": "an abstract child of an overridable concrete parent has exactly one diagnostic",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "entDecl) } else if (child.TestAttr(Attribute.ABSTRACT) && notInInterface) { DiagnoseRefactor(diag, DiagKindRefac",
+    "counterexample": {
+      "a": "True",
+      "b": "False"
+    }
+  },
+  {
+    "model": "override_covariant_meet",
+    "contract": "reconciling inconsistent signatures satisfies their result and mode meet",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "s.values) { if (!childTy.retMode.IsSubMode(value.mode) || !typeManager.IsSubtype(childTy.retTy, value.ty, implic",
+    "counterexample": {
+      "x": "54",
+      "y": "191",
+      "u": "80",
+      "v": "65",
+      "z": "187",
+      "w": "81"
+    }
+  },
+  {
+    "model": "override_const_transitive",
+    "contract": "const obligations propagate across two valid overrides",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "t impl = candidate.decl.getOrThrow() if (req.IsConst() && !impl.IsConst()) { return false } if (required.upperBo",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False"
+    }
+  },
+  {
+    "model": "override_bounds_variance",
+    "contract": "a candidate may weaken but cannot strengthen the required bound",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "ounds[i].values) { if (bound.IsAny()) { continue } if (!required.upperBounds[i].values.any({ ty => typeManager.",
+    "counterexample": {
+      "x": "254",
+      "y": "252",
+      "z": "254"
+    }
+  },
+  {
+    "model": "override_visibility_order",
+    "contract": "weak visibility exactly detects a downward step on the four-level access lattice",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "ttribute.PUBLIC) && !child.TestAttr(Attribute.PUBLIC)) || (parent.TestAttr(Attribute.PROTECTED) && !child.TestAn",
+    "counterexample": {
+      "x": "2",
+      "y": "1"
+    }
+  },
+  {
+    "model": "extend_access_meet",
+    "contract": "constraint visibility is the greatest common lower bound",
+    "edit": [
+      "<",
+      ">"
+    ],
+    "context": "if (TypeCheckExtendAccessRank(left) < TypeCheckExtendAccessRank(right)) { return left } retu",
+    "counterexample": {
+      "z": "6",
+      "x": "68",
+      "y": "0"
+    }
+  },
+  {
+    "model": "extend_interface_join",
+    "contract": "the interface envelope is the least upper bound",
+    "edit": [
+      ">",
+      "<"
+    ],
+    "context": "if (TypeCheckExtendAccessRank(left) > TypeCheckExtendAccessRank(right)) { return left } retu",
+    "counterexample": {
+      "x": "0",
+      "y": "129",
+      "z": "192"
+    }
+  },
+  {
+    "model": "extend_empty_external",
+    "contract": "an external extension needs an inherited interface to derive visibility",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "Attr(Attribute.IMPORTED) } if ((!hasExtendedTypeTarget || importedExtendedTarget) && extendDecl.inheritedTypes.i",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "True"
+    }
+  },
+  {
+    "model": "orphan_external_delta",
+    "contract": "external obligations are exactly the new foreign interfaces after set subtraction",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "y))) { if (decl.fullPackageName != ctx.fullPackageName && !otherPackageExtendInterfaceTy.Contains(superTy)) { ex",
+    "counterexample": {
+      "x": "0",
+      "y": "1",
+      "z": "0",
+      "u": "0"
+    }
+  },
+  {
+    "model": "orphan_coherence",
+    "contract": "on a fresh relation either the target or the interface must be local",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "ecls.Add(superTy) } } } } } if (isImportedExtendedType && !externalDecls.values.isEmpty()) { let extendedTypeNam",
+    "counterexample": {
+      "x": "1",
+      "z": "0",
+      "y": "0"
+    }
+  },
+  {
+    "model": "orphan_no_self_justification",
+    "contract": "adding a same-package relation cannot discharge a foreign obligation",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": "Extend in extends) { if (relatedExtend.fullPackageName == ctx.fullPackageName) { continue } var typeMapping = Ty",
+    "counterexample": {
+      "x": "0",
+      "y": "0",
+      "a": "False",
+      "b": "True"
+    }
+  },
+  {
+    "model": "extend_mapping_consistency",
+    "contract": "successful overlapping substitutions agree at every shared variable",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": " (let Some(existing) <- target.Get(tyVar.value)) { if (!SameTy(existing, ty)) { return false } } else { target.",
+    "counterexample": {
+      "x": "126",
+      "y": "9",
+      "z": "129"
+    }
+  },
+  {
+    "model": "modal_default_associativity",
+    "contract": "maximal-default merging is associative across arbitrary subsets of three distinct interfaces",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "let result = ArrayList<Decl>() for (decl in all) { if (!all.any({ other => IsOverriddenModalDefault(decl, other",
+    "counterexample": {
+      "x": "54",
+      "y": "200",
+      "z": "247",
+      "a": "True",
+      "d": "True",
+      "b": "False",
+      "e": "False",
+      "c": "False",
+      "f": "False",
+      "g": "False",
+      "h": "False",
+      "third": "True"
+    }
+  },
+  {
+    "model": "specificity_asymmetry",
+    "contract": "strict dominance agrees with proper product inclusion on two nonnumeric arguments",
+    "edit": [
+      "leftToRight &&",
+      "leftToRight ||"
+    ],
+    "context": "ght.tysInArgOrder[i], right.typeMapping) leftToRight = leftToRight && typeManager.IsSubtype(leftTy, rightTy) rightToLeft = r",
+    "counterexample": {
+      "x": "254",
+      "u": "226",
+      "y": "255",
+      "v": "232"
+    }
+  },
+  {
+    "model": "specificity_transitive",
+    "contract": "strict two-slot specificity is transitive for instantiated partial-order types",
+    "edit": [
+      "leftToRight && typeManager",
+      "leftToRight && !typeManager"
+    ],
+    "context": "ght.tysInArgOrder[i], right.typeMapping) leftToRight = leftToRight && typeManager.IsSubtype(leftTy, rightTy) rightToLeft = rightToLeft &",
+    "counterexample": {
+      "x": "128",
+      "y": "118",
+      "u": "252",
+      "v": "221",
+      "z": "244",
+      "w": "252"
+    }
+  },
+  {
+    "model": "specificity_mode_pareto",
+    "contract": "equal receivers require a strict gain and no mode regression",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "ameterMode(right, ModeArgumentIndex(right, ce, i)) if (!l.IsSubMode(r)) { return false } if (l != r) { better =",
+    "counterexample": {
+      "x": "239",
+      "y": "175",
+      "u": "232",
+      "v": "104"
+    }
+  },
+  {
+    "model": "modal_copy_exemption",
+    "contract": "a worse mode matters only at a non-copy position",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "odeArgumentIndex(right.fd, ce, i)) if (!l.IsSubMode(r) && !typeManager.IsModalCopyType(left.tysInArgOrder[i])) {",
+    "counterexample": {
+      "x": "255",
+      "y": "255",
+      "a": "False"
+    }
+  },
+  {
+    "model": "overload_pointwise",
+    "contract": "pointwise nonnumeric comparison is antisymmetric on canonical binary signatures",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "ight) == ComparisonRes.GT) { return false } } else if (!typeManager.IsSubtype(left, right)) { return false } id",
+    "counterexample": {
+      "x": "50",
+      "y": "49",
+      "u": "254",
+      "v": "223"
+    }
+  },
+  {
+    "model": "arity_default_interval",
+    "contract": "diagnostic arity window is equivalent to omitting zero through all initialized slots",
+    "edit": [
+      ">=",
+      ">"
+    ],
+    "context": "d)) { params.params.size } else { 0 } if (ce.args.size >= paramSize - initializedParamSize && ce.args.size <= pa",
+    "counterexample": {
+      "actual": "0",
+      "formal": "0",
+      "initialized": "0"
+    }
+  },
+  {
+    "model": "arity_candidate_intersection",
+    "contract": "fixed candidates must pass both positional and name constraints",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "idx++ continue } if (HasSamePositionalArgsSize(fd, ce) && CheckArgsWithParamName(typeManager, None, ce, fd)) { i",
+    "counterexample": {
+      "i": "0",
+      "j": "0",
+      "a": "False"
+    }
+  },
+  {
+    "model": "arity_variadic_floor",
+    "contract": "the variadic slot absorbs exactly the excess over the fixed prefix",
+    "edit": [
+      ">=",
+      ">"
+    ],
+    "context": "return GetPositionalArgSize(ce) + 1 >= GetPositionalParamSize(fd)",
+    "counterexample": {
+      "i": "8626958653200531455",
+      "n": "8626958653200531456"
+    }
+  },
+  {
+    "model": "arity_prefix_suffix",
+    "contract": "named suffix subtraction partitions the signature into disjoint index ranges",
+    "edit": [
+      "-",
+      "+"
+    ],
+    "context": "amedSize++ } else { break } idx-- } return params.size - namedSize",
+    "counterexample": {
+      "n": "9223352263592519348",
+      "j": "4611672618397859840"
+    }
+  },
+  {
+    "model": "arity_tail_dynamic_program",
+    "contract": "the cached suffix allows omission iff every unsupplied parameter has a default",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "hot[i].isNamed) { positional-- } tail[i] = tail[i + 1] && snapshot[i].hasInitial } params = snapshot paramCount ",
+    "counterexample": {
+      "i": "0",
+      "c": "False",
+      "b": "False",
+      "a": "False"
+    }
+  },
+  {
+    "model": "arity_cached_position",
+    "contract": "the backward scan stops shortening at the final positional parameter",
+    "edit": [
+      "==",
+      ">="
+    ],
+    "context": "count var i = count while (i > 0) { i-- if (positional == i + 1 && snapshot[i].isNamed) { positional-- } tail[i]",
+    "counterexample": {
+      "c": "True",
+      "b": "False",
+      "a": "True"
+    }
+  },
+  {
+    "model": "named_first_index",
+    "contract": "duplicate nonempty names resolve to the first declaration",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": " { let name = snapshot[index].name if (!name.isEmpty() && !map.contains(name)) { map[name] = index } } Some(map)",
+    "counterexample": {
+      "x": "2",
+      "y": "2"
+    }
+  },
+  {
+    "model": "implicit_last_argument",
+    "contract": "the implicit argument moves to the named suffix only at the positional frontier",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "lCtx.positionalArgCount if (callCtx.hasImplicitLastArg && hasTrailingNamedParam && posArgs == callCtx.argCount) ",
+    "counterexample": {
+      "i": "4611686018427387904",
+      "n": "4611686018427387904",
+      "a": "False",
+      "b": "True"
+    }
+  },
+  {
+    "model": "named_initial_coverage",
+    "contract": "first named argument seeds coverage from the prefix and default slots only",
+    "edit": [
+      "<",
+      "<="
+    ],
+    "context": " else { let created = Array<Bool>(paramCount, { i => i < argIdx || ParamHasInitial(i) }) namedCoverage = Some(c",
+    "counterexample": {
+      "i": "8132234298293485824",
+      "j": "8132234298293485824",
+      "a": "False"
+    }
+  },
+  {
+    "model": "named_permutation_unique",
+    "contract": "a permutation of three distinct labels resolves bijectively onto the slots",
+    "edit": [
+      "!=",
+      "=="
+    ],
+    "context": ") { let param = params[idx] if (param.identifier.Val() != argName) { idx++ continue } if (!param.isNamedParam) {",
+    "counterexample": {
+      "x": "62",
+      "y": "134",
+      "z": "1",
+      "u": "134",
+      "v": "62",
+      "w": "1"
+    }
+  },
+  {
+    "model": "named_duplicate_safety",
+    "contract": "an already marked named position cannot be consumed twice",
+    "edit": [
+      "marks",
+      "!marks"
+    ],
+    "context": " arg, arguments: [argName]).Emit() } return None } if (marks[idx]) { if (let Some(diagValue) <- diag) { DiagnoseRef",
+    "counterexample": {
+      "u": "0",
+      "x": "0",
+      "y": "0",
+      "v": "0"
+    }
+  },
+  {
+    "model": "named_sort_commutes",
+    "contract": "independent writes by two labels yield the same parameter-ordered call",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": "< params.size) { if (params[paramIdx].identifier.Val() == argName) { out[paramIdx] = Some(arg) break } paramIdx+",
+    "counterexample": {
+      "x": "254",
+      "y": "1",
+      "u": "0",
+      "v": "1",
+      "w": "0"
+    }
+  },
+  {
+    "model": "named_mode_alignment",
+    "contract": "reversing named arguments also reverses the formal modes used to rank the call",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": "n 0..params.size) { if (params[index].identifier.Val() == name) { return index } } return i",
+    "counterexample": {
+      "x": "254",
+      "y": "1",
+      "u": "1",
+      "v": "0"
+    }
+  },
+  {
+    "model": "positional_fast_path",
+    "contract": "fast prefix checking stops at the first named slot or argument and before the end",
+    "edit": [
+      "<",
+      "<="
+    ],
+    "context": " if (ce.args.size == params.size) { var i = 0 while (i < params.size && !params[i].isNamedParam && GetArgName(f",
+    "counterexample": {
+      "i": "5645526202933446145",
+      "n": "5645526202933446145",
+      "a": "False",
+      "b": "True"
+    }
+  },
+  {
+    "model": "cached_arity_boundary",
+    "contract": "cached omission cannot cross the named frontier even with an initialized suffix",
+    "edit": [
+      "<=",
+      "<"
+    ],
+    "context": "t() && sig.allPositional) { return true } if (argCount <= sig.positionalParamCount && sig.TailHasInitialFrom(arg",
+    "counterexample": {
+      "i": "0",
+      "n": "0",
+      "a": "True"
+    }
+  },
+  {
+    "model": "cached_defaults_marks",
+    "contract": "a supplied defaulted name is accepted once and rejected on the next use",
+    "edit": [
+      "marks",
+      "!marks"
+    ],
+    "context": "arg, arguments: [argName]).Emit() } return false } if (marks[argIndex]) { if (let Some(diagValue) <- diag) { Diagno",
+    "counterexample": {
+      "a": "True",
+      "b": "True"
+    }
+  },
+  {
+    "model": "lambda_cache_invalidation",
+    "contract": "context changes invalidate inferred parameters and spare explicitly typed lambdas",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": ") != Ptr<Ty>(target) } else { true } if (targetChanged && IsAnyParamTypeOmitted(le)) { let names = ArrayList<Str",
+    "counterexample": {
+      "x": "1",
+      "y": "0",
+      "a": "False",
+      "b": "False",
+      "z": "1",
+      "u": "0"
+    }
+  },
+  {
+    "model": "lambda_incompatible",
+    "contract": "missing annotations make a parameter mismatch terminal",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "return paramsMismatched && IsAnyParamTypeOmitted(le)",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False"
+    }
+  },
+  {
+    "model": "lambda_arity",
+    "contract": "accepted contextual arity makes every formal lookup in bounds",
+    "edit": [
+      "!=",
+      "<"
+    ],
+    "context": "etParamTys = formal.paramTys if (paramList.params.size != targetParamTys.size) { if (let Some(diagValue) <- impl",
+    "counterexample": {
+      "i": "0",
+      "n": "2",
+      "k": "9223372036854775811"
+    }
+  },
+  {
+    "model": "lambda_parameter_variance",
+    "contract": "contextual domain flows contravariantly into an annotated parameter",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "Param(ctx, targetParamTy, param)) { return false } if (!impl.typeManager.IsSubtype(targetParamTy, param.GetTy()",
+    "counterexample": {
+      "x": "254",
+      "y": "255",
+      "z": "252"
+    }
+  },
+  {
+    "model": "lambda_mode_inference",
+    "contract": "contextual modes must refine written modes except on copy types",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "e if (!impl.typeManager.IsModalCopyType(targetParamTy) && !formal.ParamMode(idx).IsSubMode(param.resolvedMode)) ",
+    "counterexample": {
+      "a": "False",
+      "x": "255",
+      "y": "255"
+    }
+  },
+  {
+    "model": "lambda_body_validity",
+    "contract": "return inference commits only after body, function and block checks succeed",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "dy) currentFuncBody = previousFuncBody if (bodyMatched && Ty.IsTyCorrect(funcBody.GetTy()) && Ty.IsTyCorrect(fun",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "True"
+    }
+  },
+  {
+    "model": "lambda_bidirectional_commit",
+    "contract": "neither successful synthesis nor successful argument checking suffices alone",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "le.funcBody.getOrThrow() if (ChkLamBody(ctx, funcBody) && paramsMatched) { ds.ReportDiag() var bodyRetTy = targe",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "x": "1",
+      "y": "0",
+      "z": "0"
+    }
+  },
+  {
+    "model": "lambda_result_refinement",
+    "contract": "the inferred return refines its contextual upper bound when a body signature exists",
+    "edit": [
+      "bodyFuncTy.retTy",
+      "targetFuncTy.retTy"
+    ],
+    "context": "e(bodyFuncTy) <- (funcBodyTy as FuncTy)) { bodyRetTy = bodyFuncTy.retTy } } let cfg = targetFuncTy.CopyConfig() let params = f",
+    "counterexample": {
+      "y": "44",
+      "x": "238",
+      "a": "True"
+    }
+  },
+  {
+    "model": "inout_target_domain",
+    "contract": "only pointer, fixed array or CType targets reach inout pointer construction",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "GetInvalidTy()) return false } if (ptrParamTy.isNone() && varrParamTy.isNone() && !(target == impl.typeManager.G",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "x": "1",
+      "y": "0"
+    }
+  },
+  {
+    "model": "lambda_reinference_frame",
+    "contract": "reinference clears previously typed declarations and expressions while preserving other nodes",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "sitAction.WALK_CHILDREN } if (((node as Decl).isSome() || (node as Expr).isSome()) && !Ty.IsInitialTy(node.GetTy",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False",
+      "z": "0",
+      "x": "64"
+    }
+  },
+  {
+    "model": "context_cache_separation",
+    "contract": "a target or expected-mode change precludes reuse under an injective context key",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": "(let Some(lastKey) <- nodeCache.lastKey) { if (lastKey == key) { if (let Some(cache) <- nodeCache.GetChkCache(ke",
+    "counterexample": {
+      "x": "1",
+      "y": "0",
+      "u": "0",
+      "v": "0"
+    }
+  },
+  {
+    "model": "unsolved_negative_cache",
+    "contract": "with unsolved variables a previous failure must not suppress a new successful check",
+    "edit": [
+      "!impl.typeManager.GetUnsolved",
+      "impl.typeManager.GetUnsolved"
+    ],
+    "context": "if (!impl.typeManager.GetUnsolvedTyVars().isEmpty()) { return Check(ctx, target, expr) }",
+    "counterexample": {
+      "a": "False",
+      "c": "True",
+      "b": "True",
+      "d": "False"
+    }
+  },
+  {
+    "model": "named_defaults_trace",
+    "contract": "two supplied names cover three formals exactly when distinct and all omitted slots have defaults",
+    "edit": [
+      "marks[index] = true",
+      "marks[index] = false"
+    ],
+    "context": "lse } namedArgFound = true } if (index < paramCount) { marks[index] = true hasTy[index] = true } argIdx++ } for (entry in hasTy) ",
+    "counterexample": {
+      "i": "0",
+      "j": "0",
+      "a": "False",
+      "b": "True",
+      "c": "True"
+    }
+  },
+  {
+    "model": "enum_constructor_separation",
+    "contract": "within one enum distinct names leave a missing constructor witness",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "torKind.ENUM) { if (other.kind != PatternCtorKind.ENUM || enumIdentifier != other.enumIdentifier) { return false",
+    "counterexample": {
+      "x": "0",
+      "y": "18446744073709551615",
+      "z": "0"
+    }
+  },
+  {
+    "model": "enum_shape_equivalence",
+    "contract": "matching enum heads agree on nullary versus callable form and type-argument count",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "r.enumTy) { return leftTy.IsEnum() == rightTy.IsEnum() && leftTy.typeArgs.size == rightTy.typeArgs.size } } retu",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "i": "1",
+      "j": "1",
+      "c": "True",
+      "n": "0"
+    }
+  },
+  {
+    "model": "bool_exhaustiveness",
+    "contract": "two Boolean alternatives exhaust the domain iff they differ",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "OOLEAN) { return other.kind == PatternCtorKind.BOOLEAN && boolValue == other.boolValue } if (kind == PatternCtor",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "wildcard_precedence",
+    "contract": "wildcard and missing catch-all rows each cover all heads before shape tests",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (other.kind == PatternCtorKind.WILDCARD || other.kind == PatternCtorKind.MISSING) { return true }",
+    "counterexample": {
+      "x": "5352528849294957804",
+      "y": "13094215224414593811",
+      "z": "14091799000019649306"
+    }
+  },
+  {
+    "model": "open_enum_remainder",
+    "contract": "full declared coverage still needs a catch-all for an open enum",
+    "edit": [
+      "enumTy",
+      "!enumTy"
+    ],
+    "context": "se { ctors.add(PatternCtor.Enum(decl, ty)) } } } } if (enumTy.IsNonExhaustive()) { ctors.add(PatternCtor.NonExhausti",
+    "counterexample": {
+      "b": "False",
+      "c": "True",
+      "d": "True",
+      "a": "False"
+    }
+  },
+  {
+    "model": "wildcard_boolean_partition",
+    "contract": "the wildcard split enumerates each possible Boolean exactly once",
+    "edit": [
+      "Boolean(false)",
+      "Boolean(true)"
+    ],
+    "context": "rn ctors } if (ty.IsBoolean()) { ctors.add(PatternCtor.Boolean(false)) ctors.add(PatternCtor.Boolean(true)) return ctors } i",
+    "counterexample": {
+      "a": "False"
+    }
+  },
+  {
+    "model": "integer_literal_equivalence",
+    "contract": "same-kind integer and byte rune equality is transitive on their 64-bit values",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": "eturn false } return left.constNumValue.asInt.Uint64() == right.constNumValue.asInt.Uint64() } if (left.kind != ",
+    "counterexample": {
+      "x": "18446744065119617022",
+      "y": "8589934593",
+      "z": "18446744065119617022"
+    }
+  },
+  {
+    "model": "integer_typed_distinction",
+    "contract": "identical digits of different resolved integer types are not interchangeable",
+    "edit": [
+      "!=",
+      "=="
+    ],
+    "context": "&& (let Some(rightTy) <- right.GetTy()) && leftTy.kind != rightTy.kind) { return false } return left.constNumVal",
+    "counterexample": {
+      "x": "18446744073709551614",
+      "y": "1",
+      "a": "True",
+      "b": "True"
+    }
+  },
+  {
+    "model": "pattern_disjointness",
+    "contract": "comparable final types are never discarded as unreachable",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "deArkTSImplicitSupertype: false) return !goalIsSubtype && !patternIsSubtype } return true",
+    "counterexample": {
+      "x": "1119012630707691738",
+      "y": "18421952353688876027"
+    }
+  },
+  {
+    "model": "generic_pattern_conservative",
+    "contract": "generic or non-final types defer disjointness proof",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "y.IsNothing()) { return true } if (goalTy.HasGeneric() || patternTy.HasGeneric() || !IsProvablyFinalDisjointTy(g",
+    "counterexample": {
+      "a": "True",
+      "b": "False",
+      "c": "True",
+      "d": "True"
+    }
+  },
+  {
+    "model": "nested_irrefutability",
+    "contract": "recursively nested wildcard tuples are irrefutable iff every leaf is wild",
+    "edit": [
+      "!",
+      ""
+    ],
+    "context": "torKind.TUPLE) { for (subPattern in subPatterns) { if (!subPattern.AllWildcard()) { return false } } return tru",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False"
+    }
+  },
+  {
+    "model": "tuple_column_elimination",
+    "contract": "without constructor coverage only irrefutable rows survive wildcard elimination",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": ", ctor) || (otherCtor.kind == PatternCtorKind.WILDCARD && AllWildcard())",
+    "counterexample": {
+      "a": "False",
+      "x": "0",
+      "y": "0",
+      "b": "False"
+    }
+  },
+  {
+    "model": "tuple_field_zip",
+    "contract": "the tuple decomposition pairs exactly the intersection of valid field positions",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": " var idx: Int64 = 0 while (idx < tupleTy.typeArgs.size && idx < pattern.patterns.size) { sub.add(FromPattern(typ",
+    "counterexample": {
+      "n": "6350134324390694920",
+      "m": "1729489640849244673",
+      "i": "5260248955145062528"
+    }
+  },
+  {
+    "model": "enum_field_arity",
+    "contract": "a well-typed payload has no dropped or surplus specialized column",
+    "edit": [
+      "<",
+      ">"
+    ],
+    "context": "ist<DestructedPattern>() var idx: Int64 = 0 while (idx < funcTy.paramTys.size && idx < pattern.patterns.size) {",
+    "counterexample": {
+      "i": "4736106825718523064",
+      "n": "4736106825718523065",
+      "m": "4736106825718523065"
+    }
+  },
+  {
+    "model": "wildcard_expansion",
+    "contract": "wildcard expansion stays within both constructor arity and tuple type arguments",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "nd.TUPLE) { var idx: Int64 = 0 while (idx < ctor.arity && idx < ty.typeArgs.size) { sub.add(DestructedPattern(Pa",
+    "counterexample": {
+      "i": "0",
+      "n": "1",
+      "m": "0"
+    }
+  },
+  {
+    "model": "replace_head_frame",
+    "contract": "head replacement preserves exactly the prefix and never copies the old head",
+    "edit": [
+      "<",
+      "<="
+    ],
+    "context": "ist<DestructedPattern>() var idx: Int64 = 0 while (idx < stack.size - 1) { newStack.add(stack[idx]) idx++ } new",
+    "counterexample": {
+      "n": "4",
+      "i": "3",
+      "x": "1",
+      "y": "0"
+    }
+  },
+  {
+    "model": "specialize_apply_inverse",
+    "contract": "reverse push and top-down Apply recover each nested field at its original index",
+    "edit": [
+      "headSub.size - 1",
+      "headSub.size - 2"
+    ],
+    "context": "+ } let headSub = Head().Specialize(ctor) var subIdx = headSub.size - 1 while (subIdx >= 0) { newStack.add(headSub[subIdx]) su",
+    "counterexample": {
+      "prefix": "0",
+      "arity": "1",
+      "field": "0"
+    }
+  },
+  {
+    "model": "apply_stack_conservation",
+    "contract": "reconstruction consumes arity fields and restores exactly one head",
+    "edit": [
+      "-",
+      "+"
+    ],
+    "context": "ayList<DestructedPattern>() let keepCount = stack.size - ctor.arity var idx: Int64 = 0 while (idx < keepCount) ",
+    "counterexample": {
+      "n": "4323455642275676158",
+      "m": "288230376151711746"
+    }
+  },
+  {
+    "model": "apply_read_bounds",
+    "contract": "each constructor field read is within the consumed suffix",
+    "edit": [
+      "<",
+      "<="
+    ],
+    "context": "n: Int64 = 0 var readIdx = stack.size - 1 while (taken < ctor.arity) { subPatterns.add(stack[readIdx]) readIdx-",
+    "counterexample": {
+      "size": "0",
+      "arity": "0",
+      "taken": "0"
+    }
+  },
+  {
+    "model": "matrix_wildcard_rows",
+    "contract": "only nonempty rows with irrefutable heads permit matrix-wide elimination",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "{ return false } for (row in rows) { if (row.IsEmpty() || !row.Head().AllWildcard()) { return false } } return t",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False",
+      "d": "False"
+    }
+  },
+  {
+    "model": "matrix_specialization",
+    "contract": "matching the specialized tail commutes with selection of a constructor column",
+    "edit": [
+      "row.Head",
+      "!row.Head"
+    ],
+    "context": "x() for (row in rows) { CJC_ASSERT(!row.IsEmpty()) if (row.Head().CanSpecialize(typeManager, ctor)) { newMatrix.rows.a",
+    "counterexample": {
+      "x": "0",
+      "z": "1",
+      "a": "False",
+      "y": "0",
+      "b": "True"
+    }
+  },
+  {
+    "model": "matrix_empty_vector",
+    "contract": "a zero-column query is useful only when no row already covers the empty vector",
+    "edit": [
+      "matrix",
+      "!matrix"
+    ],
+    "context": "c.IsEmpty()) { let out = ArrayList<PatternStack>() if (matrix.IsEmpty()) { out.add(PatternStack()) } return out } if",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "guarded_rows",
+    "contract": "a guarded arm alone cannot hide the next matching witness",
+    "edit": [
+      "let None <- mc.patternGuard",
+      "let Some(_) <- mc.patternGuard"
+    ],
+    "context": "ker.FindWitnesses(vec) if (!witnesses.isEmpty()) { if (let None <- mc.patternGuard) { checker.AddWitnesses(witnesses) } } else { mc.Enabl",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "True"
+    }
+  },
+  {
+    "model": "sealed_leaf_closed",
+    "contract": "sealed enumeration excludes all open, nested sealed and abstract leaves",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "return !ty.IsInterface() && !decl.TestAnyAttr(Attribute.OPEN, Attribute.SEALED, At",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False",
+      "d": "False"
+    }
+  },
+  {
+    "model": "sealed_root_closed",
+    "contract": "a sealed concrete class needs a self case beyond its listed children",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "tribute.SEALED)) { return false } return !ty.IsClass() || decl.TestAttr(Attribute.ABSTRACT)",
+    "counterexample": {
+      "a": "False",
+      "b": "False"
+    }
+  },
+  {
+    "model": "sealed_hierarchy_scope",
+    "contract": "generic and foreign C representations cannot be closed by local enumeration",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (ty.commonDecl.isNone() || !ty.typeArgs.isEmpty() || ty.IsCType()) { return false",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False"
+    }
+  },
+  {
+    "model": "interval_split",
+    "contract": "ascending half-open ranges split at any interior or boundary point without overlap",
+    "edit": [
+      "TokenKind.LT",
+      "TokenKind.LE"
+    ],
+    "context": ".LE } else { TokenKind.GE } } else { if (increasing) { TokenKind.LT } else { TokenKind.GT } } let rangeCond = CreateRangeC",
+    "counterexample": {
+      "x": "12143057323761345540",
+      "y": "16754742242677105152",
+      "z": "0",
+      "t": "16754742242677105152"
+    }
+  },
+  {
+    "model": "interval_merge",
+    "contract": "a half-open prefix and closed suffix merge to cover exactly the closed interval",
+    "edit": [
+      "TokenKind.GE",
+      "TokenKind.GT"
+    ],
+    "context": "pr.isClosed) { if (increasing) { TokenKind.LE } else { TokenKind.GE } } else { if (increasing) { TokenKind.LT } else { Tok",
+    "counterexample": {
+      "x": "11690008787186689",
+      "y": "11698805953951744",
+      "z": "4611686019504078848",
+      "t": "11690008787186689"
+    }
+  },
+  {
+    "model": "interval_descending",
+    "contract": "descending unit-step ranges compose across the cut without losing endpoints",
+    "edit": [
+      "TokenKind.GT",
+      "TokenKind.LT"
+    ],
+    "context": ".GE } } else { if (increasing) { TokenKind.LT } else { TokenKind.GT } } let rangeCond = CreateRangeCond(forInExpr, index, ",
+    "counterexample": {
+      "x": "16145443701886287874",
+      "y": "6953665302458531841",
+      "z": "8070450532247928832",
+      "t": "16177054382548844544"
+    }
+  },
+  {
+    "model": "interval_closed_endpoint",
+    "contract": "closing an ascending range adds exactly its stop even at signed extrema",
+    "edit": [
+      "TokenKind.LE",
+      "TokenKind.LT"
+    ],
+    "context": ") let op = if (rangeExpr.isClosed) { if (increasing) { TokenKind.LE } else { TokenKind.GE } } else { if (increasing) { Tok",
+    "counterexample": {
+      "x": "12556236472581095426",
+      "y": "15798828203750981632",
+      "t": "15798828203750981632"
+    }
+  },
+  {
+    "model": "range_unit_stride",
+    "contract": "integer specialization only accepts adjacent steps in either direction",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "pr.constNumValue.asInt.`Int64`() return stepValue == 1 || stepValue == -1 } return true",
+    "counterexample": {
+      "x": "0",
+      "y": "18446744073709551615"
+    }
+  },
+  {
+    "model": "enum_candidate_refinement",
+    "contract": "non-nullary candidate arity implies the payload checker accepts the same index domain",
+    "edit": [
+      "==",
+      "<="
+    ],
+    "context": "InvalidTy()) as FuncTy)) { return funcTy.paramTys.size == pattern.patterns.size } return false",
+    "counterexample": {
+      "n": "4611686018427387902",
+      "m": "4611686018427387905"
+    }
+  },
+  {
+    "model": "tuple_typing_specialization",
+    "contract": "every index of an accepted tuple pattern is visited in decomposition",
+    "edit": [
+      "!=",
+      ">"
+    ],
+    "context": "y) <- (target as TupleTy)) { if (tupleTy.typeArgs.size != pattern.patterns.size) { if (let Some(diagValue) <- di",
+    "counterexample": {
+      "i": "576460752303423488",
+      "m": "4611686018427387904",
+      "n": "1"
+    }
+  },
+  {
+    "model": "private_constructor_visibility",
+    "contract": "either privacy annotation forces the owner visibility check before import lookup",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "uterDecl ?? decl if (owner.TestAttr(Attribute.PRIVATE) || decl.TestAttr(Attribute.PRIVATE)) { if (node.curFile.i",
+    "counterexample": {
+      "a": "False",
+      "b": "True",
+      "c": "False"
+    }
+  },
+  {
+    "model": "nested_product_witness",
+    "contract": "two perpendicular wildcard rows leave exactly their complementary Boolean pair",
+    "edit": [
+      "row.Head().CanSpecialize",
+      "!row.Head().CanSpecialize"
+    ],
+    "context": "x() for (row in rows) { CJC_ASSERT(!row.IsEmpty()) if (row.Head().CanSpecialize(typeManager, ctor)) { newMatrix.rows.add(row.Specializ",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False",
+      "d": "False"
+    }
+  },
+  {
+    "model": "token_slice_clipping",
+    "contract": "a range scan stops at the earlier of finish and the end of input",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "ArrayList<Token>() var idx = start while (idx < finish && idx < input.size) { out.add(input[idx]) idx++ } return",
+    "counterexample": {
+      "i": "0",
+      "x": "9223372036854775810",
+      "y": "9223372036854775810",
+      "n": "3"
+    }
+  },
+  {
+    "model": "token_splice_frontier",
+    "contract": "a four-token replacement advances over exactly its own span and leaves outside steps unchanged",
+    "edit": [
+      "idx == start",
+      "idx >= start"
+    ],
+    "context": ">() var idx: Int64 = 0 while (idx < tokens.size) { if (idx == start) { rebuilt.add(replacement) idx += count } else { rebu",
+    "counterexample": {
+      "x": "450711810752905216",
+      "n": "5494743393407860734",
+      "i": "5062397829180293117"
+    }
+  },
+  {
+    "model": "escape_lookahead",
+    "contract": "a nonterminal escape always has a next token",
+    "edit": [
+      "==",
+      ">"
+    ],
+    "context": "ize) { if (inputTokens[idx].Value() == \"\\\\\") { if (idx == inputTokens.size - 1) { return false } if (inputTokens",
+    "counterexample": {
+      "i": "5647273719496703",
+      "n": "5647273719496704"
+    }
+  },
+  {
+    "model": "escape_locality",
+    "contract": "in a single file only listed coordinates are escaped independent of list order",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": "for (escapePos in escapePosVec) { if (escapePos == pos) { return true } } return false",
+    "counterexample": {
+      "x": "0",
+      "z": "1",
+      "y": "0"
+    }
+  },
+  {
+    "model": "macro_invocation_head",
+    "contract": "a macro probe needs both the sigil and a readable following name",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "if (curIndex >= inputTokens.size - 1 || inputTokens[curIndex].Value() != \"@\") { return false }",
+    "counterexample": {
+      "i": "9223372036854775804",
+      "n": "9223372036854775806",
+      "x": "1073741824",
+      "y": "0"
+    }
+  },
+  {
+    "model": "bracket_depth_stop",
+    "contract": "bracket walking stops exactly at depth zero or exhaustion",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": " } var depth: Int64 = 1 idx++ while (idx < tokens.size && depth > 0) { if (tokens[idx].kind == openKind) { depth",
+    "counterexample": {
+      "n": "36028814198833152",
+      "i": "36028814198833152",
+      "x": "2"
+    }
+  },
+  {
+    "model": "token_end_boundary",
+    "contract": "adjacent end and begin matches give the same exclusive slice cut",
+    "edit": [
+      "+",
+      "-"
+    ],
+    "context": "idx } if (tokens[idx].End() == targetPos) { return idx + 1 } idx++ } return tokens.size - 1",
+    "counterexample": {
+      "i": "0",
+      "n": "1"
+    }
+  },
+  {
+    "model": "parser_scope_injection",
+    "contract": "all sixteen evaluation scopes remain distinguishable after conversion",
+    "edit": [
+      "EvalParsedScopeKind.CLASS_BODY",
+      "EvalParsedScopeKind.STRUCT_BODY"
+    ],
+    "context": "lParsedScopeKind.TOPLEVEL case ScopeKind.CLASS_BODY => EvalParsedScopeKind.CLASS_BODY case ScopeKind.INTERFACE_BODY => EvalParsedScopeKind.I",
+    "counterexample": {
+      "i": "0",
+      "j": "13"
+    }
+  },
+  {
+    "model": "scope_phase_agreement",
+    "contract": "expansion and evaluation dispatch to the same parser scope",
+    "edit": [
+      "ParsedScopeKind.PROP_MEMBER_GETTER_BODY",
+      "ParsedScopeKind.PROP_MEMBER_SETTER_BODY"
+    ],
+    "context": "_SETTER_BODY case ScopeKind.PROP_MEMBER_GETTER_BODY => ParsedScopeKind.PROP_MEMBER_GETTER_BODY case ScopeKind.ENUM_BODY => ParsedScopeKind.ENUM_BODY ",
+    "counterexample": {
+      "i": "11"
+    }
+  },
+  {
+    "model": "primary_parameter_hygiene",
+    "contract": "unrelated nodes or distinct begin positions cannot select primary-parameter scope",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "indEquals(curNode.astKind, ASTKind.MACRO_EXPAND_PARAM) && curNode.begin == mcPos) { if (let Some(invocation) <- ",
+    "counterexample": {
+      "a": "False",
+      "x": "0",
+      "y": "0"
+    }
+  },
+  {
+    "model": "interpolation_parent",
+    "contract": "interpolation is transparent to the parent chain while an ordinary call opens a scope",
+    "edit": [
+      "call.is",
+      "!call.is"
+    ],
+    "context": "return if (call.isForInterpolation) { call.parentMacroCall } else { Some(",
+    "counterexample": {
+      "x": "2305843002771243007",
+      "y": "6442450944",
+      "a": "False"
+    }
+  },
+  {
+    "model": "ancestor_context",
+    "contract": "parent traversal matches a full name in either ancestor and excludes siblings",
+    "edit": [
+      "==",
+      "!="
+    ],
+    "context": " <- mcNode.parentMacroCall) { if (parent.GetFullName() == parentName) { return true } return TraverseParentMacro",
+    "counterexample": {
+      "x": "106961179461651575",
+      "y": "18339782894247900040",
+      "z": "9874178055223886348"
+    }
+  },
+  {
+    "model": "modal_pair_lookahead",
+    "contract": "a candidate modal pair needs two in-bounds nontrivia slots",
+    "edit": [
+      ">=",
+      ">"
+    ],
+    "context": "odalTrivia(tokens[pair].kind)) { pair++ } if (pair + 1 >= tokens.size || !isMacroModalPair(tokens[at].kind, toke",
+    "counterexample": {
+      "i": "0",
+      "n": "1",
+      "a": "True"
+    }
+  },
+  {
+    "model": "modal_adjacency",
+    "contract": "requiring adjacent specifiers preserves touching pairs and excludes spaced ones",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "s[pair + 1])) { return false } return !requireAdjacent || tokens[pair].End() == tokens[pair + 1].Begin()",
+    "counterexample": {
+      "x": "0",
+      "y": "0"
+    }
+  },
+  {
+    "model": "retokenization_gap",
+    "contract": "zero gap is reserved for doubled question marks and modal pairs",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "at-- } if ((tokensToParse[idx].kind == TokenKind.QUEST && tokensToParse[idx - 1].kind == TokenKind.QUEST) || (at",
+    "counterexample": {
+      "x": "0",
+      "z": "1",
+      "y": "1",
+      "i": "0",
+      "a": "False"
+    }
+  },
+  {
+    "model": "combined_span_partition",
+    "contract": "split punctuation tiles the original two- or three-column span exactly once",
+    "edit": [
+      "+ 3",
+      "+ 2"
+    ],
+    "context": "okenKind.ASSIGN, \"=\", token.Begin() + 2, token.Begin() + 3)) } else if (token.kind == TokenKind.GE) { newTokens.a",
+    "counterexample": {
+      "x": "4611686018427387902"
+    }
+  },
+  {
+    "model": "interpolation_translation",
+    "contract": "moving interpolation coordinates to a new start and back restores bounded coordinates",
+    "edit": [
+      "start.line -",
+      "start.line +"
+    ],
+    "context": "let line = pos.line + start.line - tokenBegin.line var column = pos.column if (pos.line =",
+    "counterexample": {
+      "sourceLine": "1",
+      "sourceCol": "0",
+      "baseLine": "1",
+      "baseCol": "1",
+      "destLine": "0",
+      "destCol": "0"
+    }
+  },
+  {
+    "model": "position_map_first_writer",
+    "contract": "the first nontrivia occurrence owns the original position key",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "en.Value(), begin, end) if (token.kind != TokenKind.NL && token.kind != TokenKind.COMMENT && !hasPosition64(invo",
+    "counterexample": {
+      "x": "8935137206216538300",
+      "y": "921025730531424298",
+      "z": "9511606867493013315"
+    }
+  },
+  {
+    "model": "expanded_span_chain",
+    "contract": "two consecutive synthetic spans conserve combined width plus the optional gap",
+    "edit": [
+      "+",
+      "-"
+    ],
+    "context": "et end = Position(mcPos.fileID, mcPos.line, lastColumn + getTokenLengthForMap(token), token.End().isCurFile) to",
+    "counterexample": {
+      "x": "211106366750720",
+      "y": "134217729",
+      "z": "0",
+      "a": "False"
+    }
+  },
+  {
+    "model": "raw_delimiter_width",
+    "contract": "each additional hash delimiter contributes exactly two columns",
+    "edit": [
+      "* 2",
+      "* 1"
+    ],
+    "context": "RAW_STRING => originalSize + (Int64(delimiterNum) + 1) * 2 case _ => originalSize }",
+    "counterexample": {
+      "i": "0",
+      "x": "0"
+    }
+  },
+  {
+    "model": "wire_position_domain",
+    "contract": "position guard accepts exactly lossless unsigned-file and signed-coordinate round trips",
+    "edit": [
+      "file >",
+      "file >="
+    ],
+    "context": "if (file > UInt64(UInt32.Max) || line < Int64(Int32.Min) || line ",
+    "counterexample": {
+      "x": "4294967295",
+      "y": "0",
+      "z": "0"
+    }
+  },
+  {
+    "model": "macro_cache_isolation",
+    "contract": "any observed context, parent, child, report or interpolation excludes reuse",
+    "edit": [
+      "&&",
+      "||"
+    ],
+    "context": "return !call.usedContext && call.parentMacroCall.isNone() && call.children.isEmpty",
+    "counterexample": {
+      "a": "False",
+      "b": "False",
+      "c": "False",
+      "d": "False",
+      "e": "False",
+      "f": "False",
+      "g": "False",
+      "h": "False",
+      "r": "False"
+    }
+  },
+  {
+    "model": "library_cache_epoch",
+    "contract": "different or absent library versions cannot share an expansion",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "acroLibraryVersion(call.libPath) if (version.isEmpty() || version != call.libraryVersion) { return false } let k",
+    "counterexample": {
+      "x": "4",
+      "y": "1"
+    }
+  },
+  {
+    "model": "macro_clear_barrier",
+    "contract": "clearing the cache blocks stale in-flight inserts even into an empty slot",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "ronized(lock) { if (generation != call.cacheGeneration || entries.contains(key)) { return } if (!slots[next].isE",
+    "counterexample": {
+      "i": "0"
+    }
+  },
+  {
+    "model": "cache_token_span_identity",
+    "contract": "the length-delimited key includes both token endpoints under injective field encoding",
+    "edit": [
+      "token.End()",
+      "token.Begin()"
+    ],
+    "context": "ue()) keyPosition(key, token.Begin()) keyPosition(key, token.End()) }",
+    "counterexample": {
+      "x": "0",
+      "u": "0",
+      "y": "1",
+      "v": "0"
+    }
+  },
+  {
+    "model": "coalesce_first_match",
+    "contract": "Some returns its bound value and only None selects the fallback",
+    "edit": [
+      "add(valCase)",
+      "add(wildMatchCase)"
+    ],
+    "context": ", someExpr, someVar, selector)) { matchExpr.matchCases.add(valCase) otherExpr.curFile = selector.curFile let wildMatchCase",
+    "counterexample": {
+      "y": "18446744073709551614",
+      "a": "True",
+      "x": "1"
+    }
+  },
+  {
+    "model": "coalesce_lowering_domain",
+    "contract": "only a parameterized core Option can reach extraction of the payload type",
+    "edit": [
+      "||",
+      "&&"
+    ],
+    "context": "tTy) <- left.GetTy()) { if (!leftTy.IsCoreOptionType() || leftTy.typeArgs.isEmpty()) { return } let someVar = Cr",
+    "counterexample": {
+      "n": "2",
+      "a": "False"
+    }
+  },
+  {
+    "model": "unit_insertion_idempotent",
+    "contract": "after setting the then-branch type to Unit a second pass adds no node",
+    "edit": [
+      "if (typeManager.IsSubtype",
+      "if (!typeManager.IsSubtype"
+    ],
+    "context": "henBody) { if (let Some(thenTy) <- thenBody.GetTy()) { if (typeManager.IsSubtype(thenTy, exprTy)) { return } } else { return } if (then",
+    "counterexample": {
+      "i": "2",
+      "a": "False"
+    }
+  },
+  {
+    "model": "range_lowering_flags",
+    "contract": "lowered calls preserve start and stop presence independently of closedness",
+    "edit": [
+      "BOOL, hasStopText",
+      "BOOL, hasStartText"
+    ],
+    "context": "args.add(CreateFuncArg(CreateLitConstExpr(LitConstKind.BOOL, hasStopText, boolTy))) args.add(CreateFuncArg(CreateLitConstExpr(L",
+    "counterexample": {
+      "a": "False",
+      "d": "False",
+      "c": "False",
+      "f": "False",
+      "b": "False",
+      "e": "True"
+    }
+  },
+  {
+    "model": "pipeline_evaluation_order",
+    "contract": "the pipeline initializes its temporary before the inner call reads it",
+    "edit": [
+      "nodes.add(varDecl) nodes.add(desugar)",
+      "nodes.add(desugar) nodes.add(varDecl)"
+    ],
+    "context": "l.args[0].expr = refExpr let nodes = ArrayList<Node>() nodes.add(varDecl) nodes.add(desugar) let block = CreateBlock(nodes, expr.GetTy()) CopyBasic",
+    "counterexample": {
+      "i": "0",
+      "j": "0",
+      "x": "0",
+      "y": "18446744073709551615"
+    }
+  }
+]

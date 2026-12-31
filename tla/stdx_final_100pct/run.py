@@ -41,7 +41,7 @@ def inventory():
         MANIFEST.resolve(),
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    inventories = sorted(p for p in FORMAL.rglob("anchors.json") if p.resolve() not in skip and "top_l0" not in p.parent.name)
+    inventories = list(parser["file_baseline"](FORMAL, skip))
     covered = set()
     for p in inventories:
         entries = parser["extract_entries"](json.loads(p.read_text()), str(p))

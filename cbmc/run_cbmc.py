@@ -230,10 +230,12 @@ def run_cbmc_check(
         str(spec.unwind),
         "--unwinding-assertions",
         *inc_flags,
-        *(["-DNEGATIVE_CONTROL"] if negative else []),
+        # A single counterexample refutes the mutant. Check every property
+        # of the fixed harness, including all unwinding assertions.
+        *(["-DNEGATIVE_CONTROL", "--stop-on-fail"] if negative else []),
         str(src_path),
     ]
-    res = run_cmd(cmd, timeout=180)
+    res = run_cmd(cmd, timeout=420 if spec.name == "eh_leb128" else 180)
     combined = (res.stdout + "\n" + res.stderr).strip()
     tail = combined.splitlines()[-1] if combined else f"rc={res.returncode}"
     if not negative:

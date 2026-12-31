@@ -1,0 +1,1606 @@
+{
+  "suite": "deep_http_json_io_wave34",
+  "repo": "cangjie-stdx",
+  "anchors": [
+    {
+      "model": "chunk_ascii_alphabet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 86,
+      "symbol": "Int64.fromHexByte",
+      "pattern": "static func fromHexByte(h: Byte): ?Int64 {"
+    },
+    {
+      "model": "chunk_case_fold",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 86,
+      "symbol": "Int64.fromHexByte",
+      "pattern": "static func fromHexByte(h: Byte): ?Int64 {"
+    },
+    {
+      "model": "chunk_extension_boundary",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/str.cj",
+      "line": 246,
+      "symbol": "Str.splitFirst",
+      "pattern": "func splitFirst(b: Byte, beg: Int64): ?Str {"
+    },
+    {
+      "model": "chunk_significant_width",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 58,
+      "symbol": "Int64.fromHexStr",
+      "pattern": "static func fromHexStr(hexRaw: Str): Int64 {"
+    },
+    {
+      "model": "chunk_leading_zero_invariance",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 58,
+      "symbol": "Int64.fromHexStr",
+      "pattern": "static func fromHexStr(hexRaw: Str): Int64 {"
+    },
+    {
+      "model": "chunk_full_fold",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 58,
+      "symbol": "Int64.fromHexStr",
+      "pattern": "static func fromHexStr(hexRaw: Str): Int64 {"
+    },
+    {
+      "model": "chunk_total_no_wrap",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_body.cj",
+      "line": 360,
+      "symbol": "HttpChunkedBodyProvider.getRemainSize",
+      "pattern": "private func getRemainSize(remainChunkSize: Int64): Int64 {"
+    },
+    {
+      "model": "chunk_limit_after_append",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_body.cj",
+      "line": 360,
+      "symbol": "HttpChunkedBodyProvider.getRemainSize",
+      "pattern": "private func getRemainSize(remainChunkSize: Int64): Int64 {"
+    },
+    {
+      "model": "chunk_trailer_once",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_body.cj",
+      "line": 360,
+      "symbol": "HttpChunkedBodyProvider.getRemainSize",
+      "pattern": "private func getRemainSize(remainChunkSize: Int64): Int64 {"
+    },
+    {
+      "model": "canonical_fast_path_classifier",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 100,
+      "symbol": "canonicalPath",
+      "pattern": "func canonicalPath(path: String): String {"
+    },
+    {
+      "model": "canonical_copy_frontier",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 100,
+      "symbol": "canonicalPath",
+      "pattern": "func canonicalPath(path: String): String {"
+    },
+    {
+      "model": "canonical_segment_induction",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 100,
+      "symbol": "canonicalPath",
+      "pattern": "func canonicalPath(path: String): String {"
+    },
+    {
+      "model": "canonical_append_parent_cancellation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 100,
+      "symbol": "canonicalPath",
+      "pattern": "func canonicalPath(path: String): String {"
+    },
+    {
+      "model": "canonical_nearest_separator_8",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 152,
+      "symbol": "findPrevSlash",
+      "pattern": "func findPrevSlash(path: Array<Byte>, curIdx: Int64): Int64 {"
+    },
+    {
+      "model": "connect_authority_port",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "line": 1192,
+      "symbol": "ConnNode.requestTarget",
+      "pattern": "private func requestTarget(request: HttpRequest): StringBuilder {"
+    },
+    {
+      "model": "request_form_dispatch",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "line": 1192,
+      "symbol": "ConnNode.requestTarget",
+      "pattern": "private func requestTarget(request: HttpRequest): StringBuilder {"
+    },
+    {
+      "model": "origin_query_delimiter",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "line": 1192,
+      "symbol": "ConnNode.requestTarget",
+      "pattern": "private func requestTarget(request: HttpRequest): StringBuilder {"
+    },
+    {
+      "model": "hpack_prefix_sentinel",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 315,
+      "symbol": "decodeIntAt",
+      "pattern": "private func decodeIntAt(b: Byte, n: Int64, block: Array<UInt8>, startPos: Int64, end"
+    },
+    {
+      "model": "hpack_extension_radix",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 315,
+      "symbol": "decodeIntAt",
+      "pattern": "private func decodeIntAt(b: Byte, n: Int64, block: Array<UInt8>, startPos: Int64, end"
+    },
+    {
+      "model": "hpack_termination_payload",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 315,
+      "symbol": "decodeIntAt",
+      "pattern": "private func decodeIntAt(b: Byte, n: Int64, block: Array<UInt8>, startPos: Int64, end"
+    },
+    {
+      "model": "hpack_group_overflow",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 315,
+      "symbol": "decodeIntAt",
+      "pattern": "private func decodeIntAt(b: Byte, n: Int64, block: Array<UInt8>, startPos: Int64, end"
+    },
+    {
+      "model": "hpack_string_span",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 227,
+      "symbol": "Decoder.decodeStringAt",
+      "pattern": "private func decodeStringAt(b: Byte, block: Array<UInt8>, startPos: Int64, end: Int64"
+    },
+    {
+      "model": "huffman_output_capacity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 248,
+      "symbol": "Decoder.decodeHuffmanRange",
+      "pattern": "private func decodeHuffmanRange(block: Array<UInt8>, startPos: Int64, endPos: Int64, "
+    },
+    {
+      "model": "huffman_refill_invariant",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 248,
+      "symbol": "Decoder.decodeHuffmanRange",
+      "pattern": "private func decodeHuffmanRange(block: Array<UInt8>, startPos: Int64, endPos: Int64, "
+    },
+    {
+      "model": "huffman_tail_progress",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 248,
+      "symbol": "Decoder.decodeHuffmanRange",
+      "pattern": "private func decodeHuffmanRange(block: Array<UInt8>, startPos: Int64, endPos: Int64, "
+    },
+    {
+      "model": "huffman_eos_prefix",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 308,
+      "symbol": "isHuffmanPadding",
+      "pattern": "private func isHuffmanPadding(buffer: UInt64, bitsLen: Int64): Bool {"
+    },
+    {
+      "model": "huffman_codebook_prefix_free",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "line": 176,
+      "symbol": "QuickHuffman.buildTrie",
+      "pattern": "private static func buildTrie(): NodeHuffman {"
+    },
+    {
+      "model": "huffman_minimum_and_eos",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "line": 176,
+      "symbol": "QuickHuffman.buildTrie",
+      "pattern": "private static func buildTrie(): NodeHuffman {"
+    },
+    {
+      "model": "huffman_leaf_expansion",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "line": 450,
+      "symbol": "QuickHuffman.addLeaf",
+      "pattern": "private static func addLeaf(node: NodeHuffman, sym: UInt16, codeMSB: UInt64, bitsLen:"
+    },
+    {
+      "model": "huffman_recursive_descent",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "line": 450,
+      "symbol": "QuickHuffman.addLeaf",
+      "pattern": "private static func addLeaf(node: NodeHuffman, sym: UInt16, codeMSB: UInt64, bitsLen:"
+    },
+    {
+      "model": "huffman_decode_consumption",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "line": 163,
+      "symbol": "QuickHuffman.decode",
+      "pattern": "private static func decode(buffer: UInt64, node: NodeHuffman): (Byte, Int64) {"
+    },
+    {
+      "model": "headers_claim_monotone",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 101,
+      "symbol": "ClientStream.claimInitialHeaders",
+      "pattern": "func claimInitialHeaders(): ClientInitialHeadersState {"
+    },
+    {
+      "model": "headers_claim_commit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 112,
+      "symbol": "ClientStream.completeInitialHeaders",
+      "pattern": "func completeInitialHeaders(): ClientInitialHeadersState {"
+    },
+    {
+      "model": "goaway_classifies_claimed",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 150,
+      "symbol": "ClientStream.rejectInitialHeadersOnGoaway",
+      "pattern": "func rejectInitialHeadersOnGoaway(): (ClientInitialHeadersState, Bool) {"
+    },
+    {
+      "model": "goaway_commit_race",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 150,
+      "symbol": "ClientStream.rejectInitialHeadersOnGoaway",
+      "pattern": "func rejectInitialHeadersOnGoaway(): (ClientInitialHeadersState, Bool) {"
+    },
+    {
+      "model": "body_write_at_most_once",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 205,
+      "symbol": "ClientStream.markRequestBodyStarted",
+      "pattern": "func markRequestBodyStarted(): ClientRequestBodyAction {"
+    },
+    {
+      "model": "body_retry_after_goaway",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_client.cj",
+      "line": 205,
+      "symbol": "ClientStream.markRequestBodyStarted",
+      "pattern": "func markRequestBodyStarted(): ClientRequestBodyAction {"
+    },
+    {
+      "model": "h2_trailer_phase",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 291,
+      "symbol": "Stream.onFieldsRead",
+      "pattern": "private func onFieldsRead(frame: FieldsFrame): Unit {"
+    },
+    {
+      "model": "h2_remote_half_close",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 212,
+      "symbol": "Stream.onDataRead",
+      "pattern": "private func onDataRead(frame: DataFrame): Unit {"
+    },
+    {
+      "model": "h2_padded_data_credit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 212,
+      "symbol": "Stream.onDataRead",
+      "pattern": "private func onDataRead(frame: DataFrame): Unit {"
+    },
+    {
+      "model": "h2_body_exact_on_end",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 433,
+      "symbol": "Stream.dataEnd",
+      "pattern": "private func dataEnd(): Unit {"
+    },
+    {
+      "model": "h2_window_growth",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 328,
+      "symbol": "Stream.onWindowUpdateRead",
+      "pattern": "private func onWindowUpdateRead(frame: WindowUpdateFrame): Unit {"
+    },
+    {
+      "model": "h2_refill_cas_accounting",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 276,
+      "symbol": "Stream.sendWindowUpdateOnStream",
+      "pattern": "private func sendWindowUpdateOnStream(): Unit {"
+    },
+    {
+      "model": "h2_push_response_halves",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 551,
+      "symbol": "Stream.onHeadersFieldsWrite",
+      "pattern": "private func onHeadersFieldsWrite(frame: FieldsFrame): Unit {"
+    },
+    {
+      "model": "h2_deferred_reset_identity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 610,
+      "symbol": "Stream.close",
+      "pattern": "func close(h2Error: H2Error, message: String, slow!: Bool = false): Unit {"
+    },
+    {
+      "model": "pool_shard_bounds",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 30,
+      "symbol": "NativeBufPool.take",
+      "pattern": "func take(): NativeBuf {"
+    },
+    {
+      "model": "pool_publication_unique",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 94,
+      "symbol": "NativeBuf.returnToPool",
+      "pattern": "func returnToPool(): Bool {"
+    },
+    {
+      "model": "pool_acquire_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 98,
+      "symbol": "NativeBuf.acquireFromPool",
+      "pattern": "func acquireFromPool(): Unit {"
+    },
+    {
+      "model": "pool_eviction_single_debit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 112,
+      "symbol": "NativeBuf.freeOnce",
+      "pattern": "private func freeOnce(owner: Int64): Unit {"
+    },
+    {
+      "model": "keepalive_reader_empty",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 1002,
+      "symbol": "BufferedReader.reset",
+      "pattern": "func reset(): Unit {"
+    },
+    {
+      "model": "upgrade_readahead_conservation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 527,
+      "symbol": "BufferedReader.releaseWindow",
+      "pattern": "func releaseWindow(preserve!: Bool = false): Unit {"
+    },
+    {
+      "model": "keepalive_header_slot_elimination",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_header.cj",
+      "line": 265,
+      "symbol": "HttpHeaders.reset",
+      "pattern": "func reset(): Unit {"
+    },
+    {
+      "model": "keepalive_scratch_retention",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server1_1.cj",
+      "line": 294,
+      "symbol": "ResponseBuffer.reset",
+      "pattern": "func reset(): Unit {"
+    },
+    {
+      "model": "stream_pool_quiescence",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server2_0.cj",
+      "line": 1309,
+      "symbol": "HttpServer2.tryReturnStreamToPoolLocked",
+      "pattern": "private func tryReturnStreamToPoolLocked(stream: Stream): Unit {"
+    },
+    {
+      "model": "stream_pool_no_second_put",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server2_0.cj",
+      "line": 1309,
+      "symbol": "HttpServer2.tryReturnStreamToPoolLocked",
+      "pattern": "private func tryReturnStreamToPoolLocked(stream: Stream): Unit {"
+    },
+    {
+      "model": "stream_reuse_generation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "line": 116,
+      "symbol": "Stream.reset",
+      "pattern": "func reset(server: HttpServer2, id: UInt32): Unit {"
+    },
+    {
+      "model": "chunk_parse_error_partition",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_body.cj",
+      "line": 491,
+      "symbol": "HttpChunkedBodyProvider.readChunkSize",
+      "pattern": "private func readChunkSize(): Int64 {"
+    },
+    {
+      "model": "http_framing_exclusive",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/utils.cj",
+      "line": 633,
+      "symbol": "checkClAndTe",
+      "pattern": "func checkClAndTe(headers: HttpHeaders, isReq!: Bool = false): (?Int64, Bool) {"
+    },
+    {
+      "model": "http_trailer_forces_chunking",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "line": 264,
+      "symbol": "applyTrailersForSend",
+      "pattern": "func applyTrailersForSend(request: HttpRequest, chunked: Bool): Bool {"
+    },
+    {
+      "model": "http_window_offsets_lossless",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_header.cj",
+      "line": 54,
+      "symbol": "FieldSpan.of",
+      "pattern": "static func of(start: Int64, colon: Int64, beg: Int64, last: Int64, end: Int64, id: I"
+    },
+    {
+      "model": "keepalive_stage_capacity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 1077,
+      "symbol": "BufferedWriter.ensureStageArr",
+      "pattern": "private func ensureStageArr(required: Int64): Array<Byte> {"
+    },
+    {
+      "model": "keepalive_coalescing_order",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "line": 1105,
+      "symbol": "BufferedWriter.sendResponse",
+      "pattern": "func sendResponse(head: NativeBuf, len: Int64, body: Array<Byte>, deferFlush!: Bool ="
+    },
+    {
+      "model": "timeout_pin_identity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/http_server2_0.cj",
+      "line": 1352,
+      "symbol": "HttpServer2.closeStreamForTimeout",
+      "pattern": "func closeStreamForTimeout(stream: Stream, id: UInt32, expectedGen: UInt64, h2Error: "
+    },
+    {
+      "model": "hpack_integer_step_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_encoder.cj",
+      "line": 366,
+      "symbol": "Encoder.writeInt",
+      "pattern": "private func writeInt(value: Int64, prefixBits: Byte, prefixN: Int64): Unit {"
+    },
+    {
+      "model": "huffman_octet_padding",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_encoder.cj",
+      "line": 388,
+      "symbol": "Encoder.writeString",
+      "pattern": "private func writeString(string: String, trace: Bool): Unit {"
+    },
+    {
+      "model": "hpack_representation_partition",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 79,
+      "symbol": "Decoder.decode",
+      "pattern": "func decode(headerBlock: Array<UInt8>): FieldsList {"
+    },
+    {
+      "model": "hpack_ack_shrink_obligation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "line": 208,
+      "symbol": "Decoder.ackHeaderTableSizeLimit",
+      "pattern": "func ackHeaderTableSizeLimit(): Unit {"
+    },
+    {
+      "model": "hpack_dynamic_index_range",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 194,
+      "symbol": "HeaderTable.get",
+      "pattern": "func get(index: Int64): HeaderField {"
+    },
+    {
+      "model": "hpack_lookup_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 263,
+      "symbol": "HeaderTable.indexOf",
+      "pattern": "func indexOf(field: HeaderField): Index {"
+    },
+    {
+      "model": "hpack_insertion_budget",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 221,
+      "symbol": "HeaderTable.insert",
+      "pattern": "func insert(field: HeaderField): Unit {"
+    },
+    {
+      "model": "hpack_ring_grow_no_alias",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 330,
+      "symbol": "HeaderTable.growRing",
+      "pattern": "private func growRing(): Unit {"
+    },
+    {
+      "model": "hpack_eviction_progress",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "line": 362,
+      "symbol": "HeaderTable.reduceSizeTo",
+      "pattern": "private func reduceSizeTo(limit: Int64) {"
+    },
+    {
+      "model": "tape_stop_first_lane",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 136,
+      "symbol": "StringStop",
+      "pattern": "static inline int64_t StringStop(const uint8_t* data, int64_t pos, int64_t size)"
+    },
+    {
+      "model": "tape_stop_safe_skip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 136,
+      "symbol": "StringStop",
+      "pattern": "static inline int64_t StringStop(const uint8_t* data, int64_t pos, int64_t size)"
+    },
+    {
+      "model": "json_mask_cross_implementation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_string_escape.c",
+      "line": 278,
+      "symbol": "swar_json_str_stop",
+      "pattern": "static inline uint64_t swar_json_str_stop(uint64_t w)"
+    },
+    {
+      "model": "json_lowest_marker",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_string_escape.c",
+      "line": 278,
+      "symbol": "swar_json_str_stop",
+      "pattern": "static inline uint64_t swar_json_str_stop(uint64_t w)"
+    },
+    {
+      "model": "json_two_word_priority",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_string_escape.c",
+      "line": 289,
+      "symbol": "CJ_JSON_ScanStringStop",
+      "pattern": "int64_t CJ_JSON_ScanStringStop(const uint8_t* data, int64_t from, int64_t size)"
+    },
+    {
+      "model": "json_blank_run",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 110,
+      "symbol": "SkipSpace",
+      "pattern": "static inline int64_t SkipSpace(const uint8_t* data, int64_t pos, int64_t size)"
+    },
+    {
+      "model": "json_escape_skip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 161,
+      "symbol": "ScanString",
+      "pattern": "static inline int64_t ScanString(const uint8_t* data, int64_t pos, int64_t size, uint"
+    },
+    {
+      "model": "json_eight_digits_exact",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 184,
+      "symbol": "ScanDigits",
+      "pattern": "static inline int64_t ScanDigits(const uint8_t* data, int64_t pos, int64_t size, uint"
+    },
+    {
+      "model": "json_decimal_pair_lanes",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 184,
+      "symbol": "ScanDigits",
+      "pattern": "static inline int64_t ScanDigits(const uint8_t* data, int64_t pos, int64_t size, uint"
+    },
+    {
+      "model": "json_decimal_merge_weights",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 184,
+      "symbol": "ScanDigits",
+      "pattern": "static inline int64_t ScanDigits(const uint8_t* data, int64_t pos, int64_t size, uint"
+    },
+    {
+      "model": "tape_reserve_key_value",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_slice_overshoot",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_eof_balance",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_after_value_pop",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_delimiter_matching",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_no_trailing_comma",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_push_induction",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_member_cardinality",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_container_payload",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 387,
+      "symbol": "CJ_JSON_TapeScan",
+      "pattern": "int64_t CJ_JSON_TapeScan(CjJsonTape* tape, const uint8_t* data, int64_t size)"
+    },
+    {
+      "model": "tape_shape_namespace",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 325,
+      "symbol": "CloseObject",
+      "pattern": "static void CloseObject(CjJsonTape* tape, TapeFrame* frame, const uint8_t* data)"
+    },
+    {
+      "model": "tape_shape_arity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 325,
+      "symbol": "CloseObject",
+      "pattern": "static void CloseObject(CjJsonTape* tape, TapeFrame* frame, const uint8_t* data)"
+    },
+    {
+      "model": "tape_kind_metadata_isolation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 48,
+      "symbol": "tapeKind",
+      "pattern": "func tapeKind(head: UInt64): UInt64 {"
+    },
+    {
+      "model": "tape_sibling_subtree_skip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 300,
+      "symbol": "NextSibling",
+      "pattern": "static inline uint32_t NextSibling(const TapeNode* nodes, uint32_t index)"
+    },
+    {
+      "model": "tape_container_cursor_agreement",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 256,
+      "symbol": "JsonTapeValue.after",
+      "pattern": "private func after(at: Int64): Int64 {"
+    },
+    {
+      "model": "json_number_required_runs",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 219,
+      "symbol": "ScanNumber",
+      "pattern": "static int64_t ScanNumber(const uint8_t* data, int64_t start, int64_t size, TapeNode*"
+    },
+    {
+      "model": "json_signed_magnitude",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 219,
+      "symbol": "ScanNumber",
+      "pattern": "static int64_t ScanNumber(const uint8_t* data, int64_t start, int64_t size, TapeNode*"
+    },
+    {
+      "model": "json_exponent_accumulator",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 219,
+      "symbol": "ScanNumber",
+      "pattern": "static int64_t ScanNumber(const uint8_t* data, int64_t start, int64_t size, TapeNode*"
+    },
+    {
+      "model": "tape_copy_layout",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 184,
+      "symbol": "JsonTape.parse",
+      "pattern": "public static func parse(text: String): JsonTape {"
+    },
+    {
+      "model": "tape_escape_revalidation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 217,
+      "symbol": "JsonTape.hasValidEscapes",
+      "pattern": "private func hasValidEscapes(): Bool {"
+    },
+    {
+      "model": "tape_lookup_last_wins_four",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 353,
+      "symbol": "JsonTapeValue.get",
+      "pattern": "public func get(key: String): ?JsonTapeValue {"
+    },
+    {
+      "model": "tape_prediction_key_boundary",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 356,
+      "symbol": "ScanKey",
+      "pattern": "static inline int64_t ScanKey(CjJsonTape* tape, TapeFrame* frame, const uint8_t* data"
+    },
+    {
+      "model": "tape_prediction_object_index",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 341,
+      "symbol": "OpenObjectPrediction",
+      "pattern": "static inline void OpenObjectPrediction(const CjJsonTape* tape, TapeFrame* frame)"
+    },
+    {
+      "model": "tape_member_iterator_budget",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 436,
+      "symbol": "TapeMembers.next",
+      "pattern": "public func next(): ?(String, JsonTapeValue) {"
+    },
+    {
+      "model": "tape_duplicate_scan_initialized",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/native/json_tape.c",
+      "line": 307,
+      "symbol": "HasDuplicateKeys",
+      "pattern": "static bool HasDuplicateKeys(const TapeNode* nodes, uint32_t object, uint32_t count, "
+    },
+    {
+      "model": "tape_slice_first_terminal",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/json/json_tape.cj",
+      "line": 58,
+      "symbol": "scanTape",
+      "pattern": "func scanTape(tape: CPointer<Unit>, bytes: Array<Byte>): Bool {"
+    },
+    {
+      "model": "base64_alphabet_inverse",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 20,
+      "symbol": "buildBase64DecodeTable",
+      "pattern": "func buildBase64DecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "base64_minimal_output",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "base64_triplet_frontier",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "base64_tail_padding_count",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "base64_triplet_bit_order",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "base64_tail_canonical_bits",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 125,
+      "symbol": "toBase64",
+      "pattern": "func toBase64(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "base64_quartet_alignment",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "base64_interior_sextets",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "base64_padding_grammar",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "base64_quartet_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "base64_partial_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "base64_quartet_loop_bound",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "base64_decode_exact_fill",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/base64/base64_string.cj",
+      "line": 42,
+      "symbol": "fromBase64",
+      "pattern": "func fromBase64(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_whitespace_partition",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 22,
+      "symbol": "buildHexDecodeTable",
+      "pattern": "func buildHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "hex_output_exact_cover",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 133,
+      "symbol": "encode",
+      "pattern": "func encode(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "hex_unrolled_frontier",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_batch_classification",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_fast_exit_no_slack",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_scalar_pending_parity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_finish_even_nonempty",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 46,
+      "symbol": "decodeHexBytes",
+      "pattern": "func decodeHexBytes(data: Array<UInt8>): Option<Array<UInt8>> {"
+    },
+    {
+      "model": "hex_nibble_roundtrip",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/hex/hex_string.cj",
+      "line": 133,
+      "symbol": "encode",
+      "pattern": "func encode(data: Array<UInt8>): String {"
+    },
+    {
+      "model": "percent_case_equivalence",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 18,
+      "symbol": "buildUrlHexDecodeTable",
+      "pattern": "func buildUrlHexDecodeTable(): Array<UInt8> {"
+    },
+    {
+      "model": "percent_complete_triplet",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "percent_cursor_contraction",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "percent_pair_acceptance",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "query_plus_conversion",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "url_rune_copy_invariant",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 311,
+      "symbol": "decode",
+      "pattern": "func decode(str: String, isQuery!: Bool = false): String {"
+    },
+    {
+      "model": "url_escape_capacity",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 228,
+      "symbol": "encodeEscapedBytes",
+      "pattern": "func encodeEscapedBytes(raw: Array<Byte>, firstEsc: Int64, componentMaskTuple: (Int64"
+    },
+    {
+      "model": "url_escape_reassembly",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/url_util.cj",
+      "line": 228,
+      "symbol": "encodeEscapedBytes",
+      "pattern": "func encodeEscapedBytes(raw: Array<Byte>, firstEsc: Int64, componentMaskTuple: (Int64"
+    },
+    {
+      "model": "query_key_value_partition",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/form.cj",
+      "line": 56,
+      "symbol": "Form.init",
+      "pattern": "public init(queryComponent: String) {"
+    },
+    {
+      "model": "query_serialization_budget",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/encoding/url/form.cj",
+      "line": 245,
+      "symbol": "Form.toEncodeString",
+      "pattern": "public func toEncodeString(): String {"
+    },
+    {
+      "model": "tar_gnu_positive_representable",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/parse.cj",
+      "line": 39,
+      "symbol": "GnuBase256.parsePositive",
+      "pattern": "static func parsePositive(buffer: Array<UInt8>): Int64 {"
+    },
+    {
+      "model": "tar_gnu_negative_extension",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/parse.cj",
+      "line": 48,
+      "symbol": "GnuBase256.parseNegative",
+      "pattern": "static func parseNegative(buffer: Array<UInt8>): Int64 {"
+    },
+    {
+      "model": "tar_minimal_block_padding",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "line": 31,
+      "symbol": "calculateDataBlockPadding",
+      "pattern": "func calculateDataBlockPadding(size: Int64): Int64 {"
+    },
+    {
+      "model": "tar_pax_decimal_representability",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "line": 234,
+      "symbol": "TarReader.parseInt64",
+      "pattern": "private static func parseInt64(data: Array<UInt8>): Int64 {"
+    },
+    {
+      "model": "tar_pax_replace_accounting",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "line": 144,
+      "symbol": "TarReader.mergePaxGlobalData",
+      "pattern": "private func mergePaxGlobalData(newData: HashMap<String, String>): Unit {"
+    },
+    {
+      "model": "tar_partial_read_completion",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "line": 356,
+      "symbol": "TarDataInputStream.read",
+      "pattern": "public func read(outBuf: Array<UInt8>): Int64 {"
+    },
+    {
+      "model": "tar_finish_idempotent",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/tar/tar_reader.cj",
+      "line": 403,
+      "symbol": "TarDataInputStream.finishAndSkipPadding",
+      "pattern": "private func finishAndSkipPadding() {"
+    },
+    {
+      "model": "zlib_chunk_narrowing",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/zlib/zlib_stream.cj",
+      "line": 223,
+      "symbol": "CompressOutputStream.write",
+      "pattern": "public func write(inBuf: Array<Byte>): Unit {"
+    },
+    {
+      "model": "deflate_output_frontier",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/zlib/deflate.cj",
+      "line": 106,
+      "symbol": "Deflate.deflate",
+      "pattern": "func deflate(outBuf: Array<UInt8>, outOffset: Int64, outLen: Int64, flush: FlushType)"
+    },
+    {
+      "model": "inflate_input_conservation",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/compress/zlib/inflate.cj",
+      "line": 102,
+      "symbol": "Inflate.inflate",
+      "pattern": "func inflate(outBuf: Array<UInt8>, outOffset: Int64, outLen: Int64, flush: FlushType)"
+    },
+    {
+      "model": "actor_empty_to_nonempty",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/semaphore.cj",
+      "line": 34,
+      "symbol": "SingleConsumerSemaphore.signal",
+      "pattern": "func signal(): Unit {"
+    },
+    {
+      "model": "actor_single_consumer_credit",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/semaphore.cj",
+      "line": 59,
+      "symbol": "SingleConsumerSemaphore.wait",
+      "pattern": "func wait(timeout: Duration): Bool {"
+    },
+    {
+      "model": "actor_wait_residual",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/semaphore.cj",
+      "line": 59,
+      "symbol": "SingleConsumerSemaphore.wait",
+      "pattern": "func wait(timeout: Duration): Bool {"
+    },
+    {
+      "model": "mailbox_priority_bijection",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/priority_queue.cj",
+      "line": 36,
+      "symbol": "ConcurrentPriorityQueue.add",
+      "pattern": "func add(item: T, priority: Int64): Unit {"
+    },
+    {
+      "model": "mailbox_highest_ready_snapshot",
+      "repo": "cangjie-stdx",
+      "file": "src/stdx/actors/priority_queue.cj",
+      "line": 44,
+      "symbol": "ConcurrentPriorityQueue.remove",
+      "pattern": "func remove(timeout: Duration): Option<T> {"
+    },
+    {
+      "model": "input_fast_path_window",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 69,
+      "symbol": "BufferedInputStream.read",
+      "pattern": "public func read(buffer: Array<Byte>): Int64 {"
+    },
+    {
+      "model": "input_direct_read_blocks",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 69,
+      "symbol": "BufferedInputStream.read",
+      "pattern": "public func read(buffer: Array<Byte>): Int64 {"
+    },
+    {
+      "model": "input_direct_short_read",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 69,
+      "symbol": "BufferedInputStream.read",
+      "pattern": "public func read(buffer: Array<Byte>): Int64 {"
+    },
+    {
+      "model": "input_copy_exhausts_one_side",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 69,
+      "symbol": "BufferedInputStream.read",
+      "pattern": "public func read(buffer: Array<Byte>): Int64 {"
+    },
+    {
+      "model": "input_byte_after_refill",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 141,
+      "symbol": "BufferedInputStream.readByte",
+      "pattern": "public func readByte(): ?Byte {"
+    },
+    {
+      "model": "input_relative_seek_compensation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 208,
+      "symbol": "BufferedInputStream.seek",
+      "pattern": "public func seek(sp: SeekPosition): Int64 {"
+    },
+    {
+      "model": "input_length_includes_readahead",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_input_stream.cj",
+      "line": 240,
+      "symbol": "BufferedInputStream.remainLength",
+      "pattern": "public prop remainLength: Int64 {"
+    },
+    {
+      "model": "output_write_conservation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "line": 71,
+      "symbol": "BufferedOutputStream.write",
+      "pattern": "public func write(buffer: Array<Byte>): Unit {"
+    },
+    {
+      "model": "output_direct_bypass",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "line": 71,
+      "symbol": "BufferedOutputStream.write",
+      "pattern": "public func write(buffer: Array<Byte>): Unit {"
+    },
+    {
+      "model": "output_single_byte_rollover",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "line": 101,
+      "symbol": "BufferedOutputStream.writeByte",
+      "pattern": "public func writeByte(v: Byte): Unit {"
+    },
+    {
+      "model": "output_flush_exact_prefix",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "line": 117,
+      "symbol": "BufferedOutputStream.flushOutBuf",
+      "pattern": "func flushOutBuf(): Unit {"
+    },
+    {
+      "model": "output_rebind_isolation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/buffered_output_stream.cj",
+      "line": 144,
+      "symbol": "BufferedOutputStream.reset",
+      "pattern": "public func reset(output: T): Unit {"
+    },
+    {
+      "model": "bytebuffer_seek_preserves_end",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/byte_buffer.cj",
+      "line": 312,
+      "symbol": "ByteBuffer.seek",
+      "pattern": "public func seek(sp: SeekPosition): Int64 {"
+    },
+    {
+      "model": "bytebuffer_truncation_clamp",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/byte_buffer.cj",
+      "line": 226,
+      "symbol": "ByteBuffer.setLength",
+      "pattern": "public func setLength(length: Int64): Unit {"
+    },
+    {
+      "model": "bytebuffer_sparse_reserve",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/byte_buffer.cj",
+      "line": 257,
+      "symbol": "ByteBuffer.reserve",
+      "pattern": "public func reserve(additional: Int64): Unit {"
+    },
+    {
+      "model": "path_join_single_separator",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 223,
+      "symbol": "Path.join",
+      "pattern": "public func join(path: String): Path {"
+    },
+    {
+      "model": "path_join_disjoint_spans",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "line": 775,
+      "symbol": "joinPathStrings",
+      "pattern": "func joinPathStrings(left: String, right: String, addSlash: Bool): String {"
+    },
+    {
+      "model": "path_separator_scan_induction",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 329,
+      "symbol": "Path.normalize",
+      "pattern": "public func normalize(): Path {"
+    },
+    {
+      "model": "path_dot_dispatch",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 398,
+      "symbol": "Path.normalizePart",
+      "pattern": "private func normalizePart(raw: Array<Byte>, start: Int64, len: Int64, newPath: Array"
+    },
+    {
+      "model": "path_append_frontier",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 398,
+      "symbol": "Path.normalizePart",
+      "pattern": "private func normalizePart(raw: Array<Byte>, start: Int64, len: Int64, newPath: Array"
+    },
+    {
+      "model": "path_parent_at_root",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 415,
+      "symbol": "Path.processDotDot",
+      "pattern": "func processDotDot(newPath: Array<Byte>, newIdx: Int64, rootLen: Int64): Int64 {"
+    },
+    {
+      "model": "path_parent_removes_one",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 415,
+      "symbol": "Path.processDotDot",
+      "pattern": "func processDotDot(newPath: Array<Byte>, newIdx: Int64, rootLen: Int64): Int64 {"
+    },
+    {
+      "model": "path_parent_chain_capacity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/path.cj",
+      "line": 415,
+      "symbol": "Path.processDotDot",
+      "pattern": "func processDotDot(newPath: Array<Byte>, newIdx: Int64, rootLen: Int64): Int64 {"
+    },
+    {
+      "model": "socket_counter_field",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_state.cj",
+      "line": 69,
+      "symbol": "SocketState.useCounter",
+      "pattern": "mut prop useCounter: UInt32 {"
+    },
+    {
+      "model": "socket_state_isolation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_state.cj",
+      "line": 88,
+      "symbol": "SocketState.nativeStateNum",
+      "pattern": "private mut prop nativeStateNum: UInt32 {"
+    },
+    {
+      "model": "socket_shutdown_monotonicity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/socket_state.cj",
+      "line": 103,
+      "symbol": "SocketState.nativeState",
+      "pattern": "mut prop nativeState: HolderState {"
+    },
+    {
+      "model": "ipv4_prefix_partition",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_prefix.cj",
+      "line": 153,
+      "symbol": "IPv4Prefix.netmaskBits",
+      "pattern": "func netmaskBits(): UInt32 {"
+    },
+    {
+      "model": "ipv4_membership_by_prefix",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_prefix.cj",
+      "line": 133,
+      "symbol": "IPv4Prefix.contains",
+      "pattern": "public func contains(rhs: IPv4Address): Bool {"
+    },
+    {
+      "model": "prefix_overlap_interval",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/ip_prefix.cj",
+      "line": 140,
+      "symbol": "IPv4Prefix.overlaps",
+      "pattern": "public func overlaps(rhs: IPv4Prefix): Bool {"
+    },
+    {
+      "model": "atomic_cas_linearization",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "line": 441,
+      "symbol": "AtomicInt64.compareAndSwap",
+      "pattern": "public func compareAndSwap(old: Int64, new: Int64): Bool {"
+    },
+    {
+      "model": "atomic_ticket_intervals",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "line": 884,
+      "symbol": "AtomicUInt64.fetchAdd",
+      "pattern": "public func fetchAdd(val: UInt64): UInt64 {"
+    },
+    {
+      "model": "atomic_debit_nonnegative",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "line": 463,
+      "symbol": "AtomicInt64.fetchSub",
+      "pattern": "public func fetchSub(val: Int64): Int64 {"
+    },
+    {
+      "model": "atomic_option_publish_once",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "line": 1147,
+      "symbol": "AtomicOptionReference.compareAndSwap",
+      "pattern": "public func compareAndSwap(old: Option<T>, new: Option<T>): Bool {"
+    },
+    {
+      "model": "atomic_option_single_take",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/atomic.cj",
+      "line": 1127,
+      "symbol": "AtomicOptionReference.swap",
+      "pattern": "public func swap(val: Option<T>): Option<T> {"
+    },
+    {
+      "model": "semaphore_recheck_after_wake",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "line": 48,
+      "symbol": "Semaphore.acquire",
+      "pattern": "public func acquire(amount!: Int64 = 1): Unit {"
+    },
+    {
+      "model": "semaphore_waiter_balance",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "line": 48,
+      "symbol": "Semaphore.acquire",
+      "pattern": "public func acquire(amount!: Int64 = 1): Unit {"
+    },
+    {
+      "model": "semaphore_try_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "line": 71,
+      "symbol": "Semaphore.tryAcquire",
+      "pattern": "public func tryAcquire(amount!: Int64 = 1): Bool {"
+    },
+    {
+      "model": "semaphore_saturating_release",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "line": 92,
+      "symbol": "Semaphore.release",
+      "pattern": "public func release(amount!: Int64 = 1): Unit {"
+    },
+    {
+      "model": "semaphore_wake_eligible",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/semaphore.cj",
+      "line": 92,
+      "symbol": "Semaphore.release",
+      "pattern": "public func release(amount!: Int64 = 1): Unit {"
+    },
+    {
+      "model": "counter_stale_read_retry",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_counter.cj",
+      "line": 42,
+      "symbol": "SyncCounter.dec",
+      "pattern": "public func dec(): Unit {"
+    },
+    {
+      "model": "counter_zero_notification",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_counter.cj",
+      "line": 42,
+      "symbol": "SyncCounter.dec",
+      "pattern": "public func dec(): Unit {"
+    },
+    {
+      "model": "counter_wait_predicate",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_counter.cj",
+      "line": 65,
+      "symbol": "SyncCounter.waitUntilZero",
+      "pattern": "public func waitUntilZero(timeout!: Duration = Duration.Max): Unit {"
+    },
+    {
+      "model": "counter_wait_publication_order",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_list.cj",
+      "line": 136,
+      "symbol": "SyncList.waitIf",
+      "pattern": "func waitIf(pred: () -> Bool, timeout!: Duration = Duration.Max): Unit {"
+    },
+    {
+      "model": "notify_timeout_exclusion",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/sync_list.cj",
+      "line": 29,
+      "symbol": "NotifyOnce.notify",
+      "pattern": "func notify(): Bool {"
+    },
+    {
+      "model": "reentrant_unlock_owner",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/reentrant_mutex.cj",
+      "line": 57,
+      "symbol": "ReentrantMutex.unlock",
+      "pattern": "public open func unlock(): Unit {"
+    },
+    {
+      "model": "reentrant_try_unlock_balance",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/reentrant_mutex.cj",
+      "line": 47,
+      "symbol": "ReentrantMutex.tryLock",
+      "pattern": "public open func tryLock(): Bool {"
+    },
+    {
+      "model": "mutex_wait_budget",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sync/mutex_cjnative.cj",
+      "line": 138,
+      "symbol": "MutexCondition.waitUntil",
+      "pattern": "public func waitUntil(predicate: () -> Bool, timeout!: Duration): Bool {"
+    }
+  ]
+}

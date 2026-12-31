@@ -1,0 +1,1526 @@
+{
+  "suite": "deep_stdlib_core_ast_regex_wave34",
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "core_utf_width",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 146,
+      "symbol": "Rune.utf8Size",
+      "pattern": "public static func utf8Size(c: Rune): Int64 {"
+    },
+    {
+      "model": "core_utf2_read",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 84,
+      "symbol": "checkUtf8Of2BytesWithoutException",
+      "pattern": "func checkUtf8Of2BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endI"
+    },
+    {
+      "model": "core_utf2_canonical",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 84,
+      "symbol": "checkUtf8Of2BytesWithoutException",
+      "pattern": "func checkUtf8Of2BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endI"
+    },
+    {
+      "model": "core_utf2_inverse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 240,
+      "symbol": "Rune.writeUtf8Unchecked",
+      "pattern": "static func writeUtf8Unchecked(ch: UInt32, arr: RawArray<UInt8>, index: Int64): Int6"
+    },
+    {
+      "model": "core_utf3_read",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 160,
+      "symbol": "checkUtf8Of3BytesWithoutException",
+      "pattern": "func checkUtf8Of3BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endI"
+    },
+    {
+      "model": "core_utf3_canonical",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 160,
+      "symbol": "checkUtf8Of3BytesWithoutException",
+      "pattern": "func checkUtf8Of3BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endI"
+    },
+    {
+      "model": "core_utf3_inverse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 240,
+      "symbol": "Rune.writeUtf8Unchecked",
+      "pattern": "static func writeUtf8Unchecked(ch: UInt32, arr: RawArray<UInt8>, index: Int64): Int6"
+    },
+    {
+      "model": "core_utf4_read",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 252,
+      "symbol": "checkUtf8Of4BytesWithoutException",
+      "pattern": "func checkUtf8Of4BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endI"
+    },
+    {
+      "model": "core_utf4_canonical",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 252,
+      "symbol": "checkUtf8Of4BytesWithoutException",
+      "pattern": "func checkUtf8Of4BytesWithoutException(arr: RawArray<UInt8>, startIndex: Int64, endI"
+    },
+    {
+      "model": "core_utf4_inverse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 240,
+      "symbol": "Rune.writeUtf8Unchecked",
+      "pattern": "static func writeUtf8Unchecked(ch: UInt32, arr: RawArray<UInt8>, index: Int64): Int6"
+    },
+    {
+      "model": "core_utf_swar",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4548,
+      "symbol": "utf8RuneSize",
+      "pattern": "func utf8RuneSize(arr: RawArray<UInt8>, start: Int64, length: Int64): Int64 {"
+    },
+    {
+      "model": "core_utf_horizontal_sum",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4548,
+      "symbol": "utf8RuneSize",
+      "pattern": "func utf8RuneSize(arr: RawArray<UInt8>, start: Int64, length: Int64): Int64 {"
+    },
+    {
+      "model": "core_slice_extent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3161,
+      "symbol": "String.[]",
+      "pattern": "public operator const func [](range: Range<Int64>): String {"
+    },
+    {
+      "model": "core_slice_start",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3161,
+      "symbol": "String.[]",
+      "pattern": "public operator const func [](range: Range<Int64>): String {"
+    },
+    {
+      "model": "core_slice_end",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3161,
+      "symbol": "String.[]",
+      "pattern": "public operator const func [](range: Range<Int64>): String {"
+    },
+    {
+      "model": "core_slice_closed",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3161,
+      "symbol": "String.[]",
+      "pattern": "public operator const func [](range: Range<Int64>): String {"
+    },
+    {
+      "model": "core_index_empty",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 924,
+      "symbol": "String.indexOf",
+      "pattern": "public func indexOf(str: String, fromIndex: Int64): Option<Int64> {"
+    },
+    {
+      "model": "core_index_relative",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 898,
+      "symbol": "String.indexOfImpl",
+      "pattern": "private func indexOfImpl(b: Byte, fromIndex: Int64): Int64 {"
+    },
+    {
+      "model": "core_index_window",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3386,
+      "symbol": "String.indexOfString",
+      "pattern": "private func indexOfString(str: String, startIndex!: Int64 = 0, fromLast!: Bool = fa"
+    },
+    {
+      "model": "core_scan_vectors",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3790,
+      "symbol": "scanByteInRange",
+      "pattern": "func scanByteInRange(arr: RawArray<UInt8>, base: Int64, end: Int64, target: UInt8): "
+    },
+    {
+      "model": "core_scan_tail",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3790,
+      "symbol": "scanByteInRange",
+      "pattern": "func scanByteInRange(arr: RawArray<UInt8>, base: Int64, end: Int64, target: UInt8): "
+    },
+    {
+      "model": "core_split_cap",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3404,
+      "symbol": "String.splitOfString",
+      "pattern": "private func splitOfString(str: String, maxSplits: Int64, removeEmpty: Bool): Array<"
+    },
+    {
+      "model": "core_split_partition",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3404,
+      "symbol": "String.splitOfString",
+      "pattern": "private func splitOfString(str: String, maxSplits: Int64, removeEmpty: Bool): Array<"
+    },
+    {
+      "model": "core_split_filter",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3404,
+      "symbol": "String.splitOfString",
+      "pattern": "private func splitOfString(str: String, maxSplits: Int64, removeEmpty: Bool): Array<"
+    },
+    {
+      "model": "core_split_rune",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 3686,
+      "symbol": "String.splitOfStringForOneRune",
+      "pattern": "private func splitOfStringForOneRune(maxSplits: Int64): Array<String> {"
+    },
+    {
+      "model": "core_replace_nonoverlap",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1447,
+      "symbol": "String.replaceString",
+      "pattern": "private func replaceString(old: String, new: String): String {"
+    },
+    {
+      "model": "core_replace_growth",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1447,
+      "symbol": "String.replaceString",
+      "pattern": "private func replaceString(old: String, new: String): String {"
+    },
+    {
+      "model": "core_replace_shrink",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1447,
+      "symbol": "String.replaceString",
+      "pattern": "private func replaceString(old: String, new: String): String {"
+    },
+    {
+      "model": "core_replace_spill",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1447,
+      "symbol": "String.replaceString",
+      "pattern": "private func replaceString(old: String, new: String): String {"
+    },
+    {
+      "model": "core_zero_lanes",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4402,
+      "symbol": "swarZeroByteFlags",
+      "pattern": "func swarZeroByteFlags(x: UInt64): UInt64 {"
+    },
+    {
+      "model": "core_replace_lane",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 1447,
+      "symbol": "String.replaceString",
+      "pattern": "private func replaceString(old: String, new: String): String {"
+    },
+    {
+      "model": "core_array_slice",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 338,
+      "symbol": "Array.slice",
+      "pattern": "public func slice(start: Int64, len: Int64): Array<T> {"
+    },
+    {
+      "model": "core_copy_source",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 859,
+      "symbol": "Array.copyTo",
+      "pattern": "public func copyTo(dst: Array<T>, srcStart: Int64, dstStart: Int64, copyLen: Int64):"
+    },
+    {
+      "model": "core_copy_destination",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 859,
+      "symbol": "Array.copyTo",
+      "pattern": "public func copyTo(dst: Array<T>, srcStart: Int64, dstStart: Int64, copyLen: Int64):"
+    },
+    {
+      "model": "core_copy_parallel",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 20,
+      "symbol": "copyLargeArray",
+      "pattern": "private func copyLargeArray<T>(src: RawArray<T>, dst: RawArray<T>, srcStart: Int64, "
+    },
+    {
+      "model": "core_swap_bounds",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 1026,
+      "symbol": "Array.swap",
+      "pattern": "public func swap(index1: Int64, index2: Int64): Unit {"
+    },
+    {
+      "model": "core_swap_involution",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 1026,
+      "symbol": "Array.swap",
+      "pattern": "public func swap(index1: Int64, index2: Int64): Unit {"
+    },
+    {
+      "model": "core_split_views",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 1059,
+      "symbol": "Array.splitAt",
+      "pattern": "public func splitAt(mid: Int64): (Array<T>, Array<T>) {"
+    },
+    {
+      "model": "core_clone_stride",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 53,
+      "symbol": "rangeCloneSize",
+      "pattern": "private func rangeCloneSize(start_: Int64, end_: Int64, step: Int64): Int64 {"
+    },
+    {
+      "model": "core_step_ceiling",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 1156,
+      "symbol": "Array.step",
+      "pattern": "public func step(count: Int64): Array<T> {"
+    },
+    {
+      "model": "core_range_direction",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/range.cj",
+      "line": 42,
+      "symbol": "Range.isEmpty",
+      "pattern": "public const func isEmpty(): Bool {"
+    },
+    {
+      "model": "core_range_remainder",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/range.cj",
+      "line": 62,
+      "symbol": "Range.last",
+      "pattern": "private const func last() {"
+    },
+    {
+      "model": "core_range_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/range.cj",
+      "line": 62,
+      "symbol": "Range.last",
+      "pattern": "private const func last() {"
+    },
+    {
+      "model": "core_range_stop",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/range.cj",
+      "line": 106,
+      "symbol": "RangeIterator.next",
+      "pattern": "public func next(): Option<T> {"
+    },
+    {
+      "model": "core_range_rank",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/range.cj",
+      "line": 106,
+      "symbol": "RangeIterator.next",
+      "pattern": "public func next(): Option<T> {"
+    },
+    {
+      "model": "core_index_probe_complete",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string.cj",
+      "line": 4102,
+      "symbol": "indexOfSubstr",
+      "pattern": "func indexOfSubstr("
+    },
+    {
+      "model": "core_encode_capacity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 295,
+      "symbol": "Rune.checkIndexValid",
+      "pattern": "private static func checkIndexValid(c: Rune, arr: Array<UInt8>, index: Int64): Unit "
+    },
+    {
+      "model": "core_reverse_step",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 558,
+      "symbol": "Array.reverse",
+      "pattern": "public func reverse(): Unit {"
+    },
+    {
+      "model": "core_normalize",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 666,
+      "symbol": "Array.normalize",
+      "pattern": "private const func normalize(range: Range<Int64>): (Int64, Int64) {"
+    },
+    {
+      "model": "core_empty_view",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/array.cj",
+      "line": 653,
+      "symbol": "Array.isLegal",
+      "pattern": "private const func isLegal(start_: Int64, end_: Int64): Bool {"
+    },
+    {
+      "model": "core_range_divisor",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/range.cj",
+      "line": 24,
+      "symbol": "Range.init",
+      "pattern": "public const init(start: T, end: T, step: Int64, hasStart: Bool, hasEnd: Bool, isClo"
+    },
+    {
+      "model": "core_bind_left",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 127,
+      "symbol": "Option.flatMap",
+      "pattern": "public func flatMap<R>(transform: (T) -> Option<R>): Option<R> {"
+    },
+    {
+      "model": "core_bind_right",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 127,
+      "symbol": "Option.flatMap",
+      "pattern": "public func flatMap<R>(transform: (T) -> Option<R>): Option<R> {"
+    },
+    {
+      "model": "core_bind_associative",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 127,
+      "symbol": "Option.flatMap",
+      "pattern": "public func flatMap<R>(transform: (T) -> Option<R>): Option<R> {"
+    },
+    {
+      "model": "core_map_identity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 112,
+      "symbol": "Option.map",
+      "pattern": "public func map<R>(transform: (T) -> R): Option<R> {"
+    },
+    {
+      "model": "core_map_composition",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 112,
+      "symbol": "Option.map",
+      "pattern": "public func map<R>(transform: (T) -> R): Option<R> {"
+    },
+    {
+      "model": "core_filter_fusion",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 119,
+      "symbol": "Option.filter",
+      "pattern": "public func filter(predicate: (T) -> Bool): Option<T> {"
+    },
+    {
+      "model": "core_join_bind",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 197,
+      "symbol": "Option.flatten",
+      "pattern": "public func flatten(): Option<T> {"
+    },
+    {
+      "model": "core_default_naturality",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 71,
+      "symbol": "Option.getOrDefault",
+      "pattern": "public func getOrDefault(other: () -> T): T {"
+    },
+    {
+      "model": "core_option_equality",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/option.cj",
+      "line": 151,
+      "symbol": "Option.==",
+      "pattern": "public operator func ==(other: Option<T>): Bool {"
+    },
+    {
+      "model": "core_result_catch",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/exclusive_scope.cj",
+      "line": 44,
+      "symbol": "ExclusiveScope.run",
+      "pattern": "func run(fn: () -> T): Unit {"
+    },
+    {
+      "model": "core_result_dispatch",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/exclusive_scope.cj",
+      "line": 23,
+      "symbol": "exclusiveScope",
+      "pattern": "public func exclusiveScope<T>(fn: () -> T): T {"
+    },
+    {
+      "model": "core_derived_result_left",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/exclusive_scope.cj",
+      "line": 23,
+      "symbol": "exclusiveScope",
+      "pattern": "public func exclusiveScope<T>(fn: () -> T): T {"
+    },
+    {
+      "model": "core_derived_result_right",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/exclusive_scope.cj",
+      "line": 23,
+      "symbol": "exclusiveScope",
+      "pattern": "public func exclusiveScope<T>(fn: () -> T): T {"
+    },
+    {
+      "model": "core_derived_result_associative",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/exclusive_scope.cj",
+      "line": 23,
+      "symbol": "exclusiveScope",
+      "pattern": "public func exclusiveScope<T>(fn: () -> T): T {"
+    },
+    {
+      "model": "regex_word_class",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 63,
+      "symbol": "wordByte",
+      "pattern": "private func wordByte(b: Byte): Bool {"
+    },
+    {
+      "model": "regex_star_atom",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 75,
+      "symbol": "BytePattern.parse",
+      "pattern": "static func parse(pattern: String, options: UInt32, re: RegexHandlePtr): ?BytePatter"
+    },
+    {
+      "model": "regex_scanner_states",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 75,
+      "symbol": "BytePattern.parse",
+      "pattern": "static func parse(pattern: String, options: UInt32, re: RegexHandlePtr): ?BytePatter"
+    },
+    {
+      "model": "regex_dfa_step",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 123,
+      "symbol": "BytePattern.next",
+      "pattern": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "model": "regex_nfa_restart",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 123,
+      "symbol": "BytePattern.next",
+      "pattern": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "model": "regex_word_plus",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 123,
+      "symbol": "BytePattern.next",
+      "pattern": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "model": "regex_repeat_star",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 123,
+      "symbol": "BytePattern.next",
+      "pattern": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "model": "regex_dot_extent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 123,
+      "symbol": "BytePattern.next",
+      "pattern": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "model": "regex_literal_accept",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 123,
+      "symbol": "BytePattern.next",
+      "pattern": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "model": "regex_count_region",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 164,
+      "symbol": "BytePattern.count",
+      "pattern": "func count(input: String, begin: Int64, end: Int64): Int64 {"
+    },
+    {
+      "model": "regex_find_stack",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 190,
+      "symbol": "BytePattern.findAll",
+      "pattern": "func findAll(input: String, owner: ?Regex): Array<MatchData> {"
+    },
+    {
+      "model": "regex_empty_progress",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 709,
+      "symbol": "Regex.nextMatchOffset",
+      "pattern": "func nextMatchOffset(input: String, position: Position): Int64 {"
+    },
+    {
+      "model": "regex_utf_next",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 732,
+      "symbol": "nextCodePoint",
+      "pattern": "func nextCodePoint(input: String, offset: Int64): Int64 {"
+    },
+    {
+      "model": "regex_set_region",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/matcher.cj",
+      "line": 262,
+      "symbol": "Matcher.setRegion",
+      "pattern": "public func setRegion(beginIndex: Int64, endIndex: Int64): Matcher {"
+    },
+    {
+      "model": "regex_match_region",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/matcher.cj",
+      "line": 68,
+      "symbol": "Matcher.checkBounds",
+      "pattern": "private func checkBounds(mdOption: Option<MatchData>): Bool {"
+    },
+    {
+      "model": "regex_group_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/match_data.cj",
+      "line": 83,
+      "symbol": "MatchData.matchPosition",
+      "pattern": "public func matchPosition(group: Int64): Position {"
+    },
+    {
+      "model": "regex_absent_group",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/match_data.cj",
+      "line": 48,
+      "symbol": "MatchData.matchString",
+      "pattern": "public func matchString(group: Int64): String {"
+    },
+    {
+      "model": "regex_capture_conversion",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/match_data.cj",
+      "line": 21,
+      "symbol": "Position.init",
+      "pattern": "init(start: UIntNative, end: UIntNative) {"
+    },
+    {
+      "model": "regex_capture_stack",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 420,
+      "symbol": "Regex.findGroups",
+      "pattern": "private func findGroups(input: String, length: UIntNative, start: UIntNative, anchor"
+    },
+    {
+      "model": "regex_capture_retry",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 420,
+      "symbol": "Regex.findGroups",
+      "pattern": "private func findGroups(input: String, length: UIntNative, start: UIntNative, anchor"
+    },
+    {
+      "model": "regex_capture_order",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 420,
+      "symbol": "Regex.findGroups",
+      "pattern": "private func findGroups(input: String, length: UIntNative, start: UIntNative, anchor"
+    },
+    {
+      "model": "regex_named_group",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "line": 327,
+      "symbol": "Regex.getNamedGroups",
+      "pattern": "public func getNamedGroups(): Map<String, Int64> {"
+    },
+    {
+      "model": "regex_native_copy",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/native/regex_match.c",
+      "line": 748,
+      "symbol": "CJ_REGEX_MatchGroups",
+      "pattern": "extern int64_t CJ_REGEX_MatchGroups(RegexHandle* handle, const unsigned char* subjec"
+    },
+    {
+      "model": "regex_batch_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/native/regex_match.c",
+      "line": 818,
+      "symbol": "CJ_REGEX_MatchBatch",
+      "pattern": "extern int64_t CJ_REGEX_MatchBatch(RegexHandle* handle, const unsigned char* subject"
+    },
+    {
+      "model": "regex_native_eof",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/native/regex_match.c",
+      "line": 798,
+      "symbol": "NextMatchOffset",
+      "pattern": "static PCRE2_SIZE NextMatchOffset(const unsigned char* subject, PCRE2_SIZE length, c"
+    },
+    {
+      "model": "regex_replacement",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/matcher.cj",
+      "line": 160,
+      "symbol": "Matcher.replace",
+      "pattern": "public func replace(replacement: String): String {"
+    },
+    {
+      "model": "regex_tls_capacity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/native/regex_match.c",
+      "line": 370,
+      "symbol": "AcquireTlsMatchData",
+      "pattern": "static pcre2_match_data* AcquireTlsMatchData(MatchContext* state, uint32_t needed,"
+    },
+    {
+      "model": "ast_peek",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 28,
+      "symbol": "TokensIterator.peek",
+      "pattern": "public func peek(): Option<Token> {"
+    },
+    {
+      "model": "ast_next",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 44,
+      "symbol": "TokensIterator.next",
+      "pattern": "public func next(): Option<Token> {"
+    },
+    {
+      "model": "ast_concat_size",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 569,
+      "symbol": "ConcatTokens.init",
+      "pattern": "init(lc: Tokens, rc: Tokens) {"
+    },
+    {
+      "model": "ast_concat_lookup",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 589,
+      "symbol": "ConcatTokens.get",
+      "pattern": "public override func get(index: Int64): Token {"
+    },
+    {
+      "model": "ast_slice_domain",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 605,
+      "symbol": "ConcatTokens.[]",
+      "pattern": "public operator func [](range: Range<Int64>): Tokens {"
+    },
+    {
+      "model": "ast_slice_left",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 605,
+      "symbol": "ConcatTokens.[]",
+      "pattern": "public operator func [](range: Range<Int64>): Tokens {"
+    },
+    {
+      "model": "ast_slice_right",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 605,
+      "symbol": "ConcatTokens.[]",
+      "pattern": "public operator func [](range: Range<Int64>): Tokens {"
+    },
+    {
+      "model": "ast_slice_join",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 605,
+      "symbol": "ConcatTokens.[]",
+      "pattern": "public operator func [](range: Range<Int64>): Tokens {"
+    },
+    {
+      "model": "ast_concat_remove",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 211,
+      "symbol": "Tokens.remove",
+      "pattern": "public func remove(index: Int64): Tokens {"
+    },
+    {
+      "model": "ast_concat_append",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 643,
+      "symbol": "ConcatTokens.append",
+      "pattern": "public override func append(tks: Tokens): Tokens {"
+    },
+    {
+      "model": "ast_length_wire",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/to_bytes.cj",
+      "line": 16,
+      "symbol": "castUInt32ToBytes",
+      "pattern": "func castUInt32ToBytes(v: UInt32): Array<UInt8> {"
+    },
+    {
+      "model": "ast_record_cursor",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 89,
+      "symbol": "Tokens.init",
+      "pattern": "init(buf: Array<UInt8>) {"
+    },
+    {
+      "model": "ast_quoted_trim",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "line": 171,
+      "symbol": "String.toTokens",
+      "pattern": "public func toTokens(): Tokens {"
+    },
+    {
+      "model": "ast_multiline_trim",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "line": 171,
+      "symbol": "String.toTokens",
+      "pattern": "public func toTokens(): Tokens {"
+    },
+    {
+      "model": "ast_quoted_utf2",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "line": 171,
+      "symbol": "String.toTokens",
+      "pattern": "public func toTokens(): Tokens {"
+    },
+    {
+      "model": "ast_quoted_utf3",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "line": 171,
+      "symbol": "String.toTokens",
+      "pattern": "public func toTokens(): Tokens {"
+    },
+    {
+      "model": "ast_quoted_utf4",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "line": 171,
+      "symbol": "String.toTokens",
+      "pattern": "public func toTokens(): Tokens {"
+    },
+    {
+      "model": "ast_escape_verbatim",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 367,
+      "symbol": "appendBodyEscape",
+      "pattern": "func appendBodyEscape(runes: Array<Rune>, start: Int64, out: StringBuilder): Int64 {"
+    },
+    {
+      "model": "ast_trailing_slash",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 367,
+      "symbol": "appendBodyEscape",
+      "pattern": "func appendBodyEscape(runes: Array<Rune>, start: Int64, out: StringBuilder): Int64 {"
+    },
+    {
+      "model": "ast_escape_fallback",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 408,
+      "symbol": "safeQuotedBody",
+      "pattern": "func safeQuotedBody(v: String, quoteMark: Rune, aware: Bool): String {"
+    },
+    {
+      "model": "ast_unicode_digits",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "line": 328,
+      "symbol": "skipUnicodeEscape",
+      "pattern": "func skipUnicodeEscape(runes: Array<Rune>, start: Int64): Int64 {"
+    },
+    {
+      "model": "ast_unicode_close",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "line": 328,
+      "symbol": "skipUnicodeEscape",
+      "pattern": "func skipUnicodeEscape(runes: Array<Rune>, start: Int64): Int64 {"
+    },
+    {
+      "model": "ast_hole_balance",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "line": 210,
+      "symbol": "skipInterpolationHole",
+      "pattern": "func skipInterpolationHole(runes: Array<Rune>, start: Int64, allowNewline: Bool): In"
+    },
+    {
+      "model": "ast_hole_exit",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "line": 210,
+      "symbol": "skipInterpolationHole",
+      "pattern": "func skipInterpolationHole(runes: Array<Rune>, start: Int64, allowNewline: Bool): In"
+    },
+    {
+      "model": "ast_raw_fence",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/tokens.cj",
+      "line": 482,
+      "symbol": "tokenToString",
+      "pattern": "func tokenToString(tk: Token): String {"
+    },
+    {
+      "model": "ast_precedence",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/token_kind.cj",
+      "line": 1041,
+      "symbol": "TokenKind.opPrecedence",
+      "pattern": "func opPrecedence() {"
+    },
+    {
+      "model": "ast_parenthesize",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/exprs.cj",
+      "line": 4370,
+      "symbol": "addParen",
+      "pattern": "func addParen(ret: Tokens, innerExpr: Expr, thisExpr: Expr, addOnEqualPred!: Bool = "
+    },
+    {
+      "model": "ast_paren_balance",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/exprs.cj",
+      "line": 4370,
+      "symbol": "addParen",
+      "pattern": "func addParen(ret: Tokens, innerExpr: Expr, thisExpr: Expr, addOnEqualPred!: Bool = "
+    },
+    {
+      "model": "ast_binary_ties",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/exprs.cj",
+      "line": 184,
+      "symbol": "BinaryExpr.toTokens",
+      "pattern": "public func toTokens(): Tokens {"
+    },
+    {
+      "model": "ast_hex_ranges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "line": 321,
+      "symbol": "isHexRune",
+      "pattern": "func isHexRune(c: Rune): Bool {"
+    },
+    {
+      "model": "ast_raw_count",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "line": 154,
+      "symbol": "countDelimiter",
+      "pattern": "func countDelimiter(charArray: Array<Rune>): (UInt16, String, String) {"
+    },
+    {
+      "model": "reflect_subtype_box",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "line": 727,
+      "symbol": "TypeInfo.isSubtypeOf",
+      "pattern": "public func isSubtypeOf(supertype: TypeInfo): Bool {"
+    },
+    {
+      "model": "reflect_super_any",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "line": 682,
+      "symbol": "TypeInfo.superInterfaces",
+      "pattern": "public prop superInterfaces: Collection<InterfaceTypeInfo> {"
+    },
+    {
+      "model": "reflect_parent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/class_type_info_cjnative.cj",
+      "line": 93,
+      "symbol": "ClassTypeInfo.superClass",
+      "pattern": "public prop superClass: Option<ClassTypeInfo> {"
+    },
+    {
+      "model": "reflect_subtypes",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/interface_type_info_cjnative.cj",
+      "line": 85,
+      "symbol": "getSubtypes",
+      "pattern": "private func getSubtypes<T>(curType: TypeInfo, typeInfos: Collection<TypeInfo>): Arr"
+    },
+    {
+      "model": "reflect_overload",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "line": 745,
+      "symbol": "TypeInfo.getInstanceFunction",
+      "pattern": "public func getInstanceFunction(name: String, parameterTypes: Array<TypeInfo>): Inst"
+    },
+    {
+      "model": "reflect_class_field",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/class_type_info_cjnative.cj",
+      "line": 176,
+      "symbol": "ClassTypeInfo.getInstanceVariable",
+      "pattern": "public func getInstanceVariable(name: String): InstanceVariableInfo {"
+    },
+    {
+      "model": "reflect_struct_field",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/struct_type_info_cjnative.cj",
+      "line": 111,
+      "symbol": "StructTypeInfo.getInstanceVariable",
+      "pattern": "public func getInstanceVariable(name: String): InstanceVariableInfo {"
+    },
+    {
+      "model": "reflect_struct_construct",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/struct_type_info_cjnative.cj",
+      "line": 91,
+      "symbol": "StructTypeInfo.construct",
+      "pattern": "public func construct(args: Array<Any>): Any {"
+    },
+    {
+      "model": "reflect_property_slice",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "line": 842,
+      "symbol": "TypeInfo.collectInstanceMembers",
+      "pattern": "private func collectInstanceMembers(): InstanceMembers {"
+    },
+    {
+      "model": "reflect_parameter_slot",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/function_info_cjnative.cj",
+      "line": 969,
+      "symbol": "getParameters",
+      "pattern": "func getParameters(cp: CPointer<Unit>): ArrayList<ParameterInfo> {"
+    },
+    {
+      "model": "reflect_field_slot",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/variable_info_cjnative.cj",
+      "line": 423,
+      "symbol": "getInstanceVariableInfos",
+      "pattern": "func getInstanceVariableInfos(info: CPointer<Unit>, typeName: String, isStruct: Bool"
+    },
+    {
+      "model": "reflect_generic_arity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/function_info_cjnative.cj",
+      "line": 993,
+      "symbol": "checkParamaterSize",
+      "pattern": "func checkParamaterSize(genericParams: Collection<GenericTypeInfo>, actualParamSize:"
+    },
+    {
+      "model": "reflect_parameter_window",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/utils.cj",
+      "line": 82,
+      "symbol": "matchesParameters",
+      "pattern": "func matchesParameters(params: ReadOnlyList<ParameterInfo>, types: Array<TypeInfo>):"
+    },
+    {
+      "model": "reflect_parameter_identity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/utils.cj",
+      "line": 82,
+      "symbol": "matchesParameters",
+      "pattern": "func matchesParameters(params: ReadOnlyList<ParameterInfo>, types: Array<TypeInfo>):"
+    },
+    {
+      "model": "reflect_method_entry",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/function_info_cjnative.cj",
+      "line": 267,
+      "symbol": "InstanceFunctionInfo.apply",
+      "pattern": "public func apply(instance: Any, args: Array<Any>): Any {"
+    },
+    {
+      "model": "reflect_template_comma",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "line": 86,
+      "symbol": "TypeTemplateParser.parseGenericString",
+      "pattern": "func parseGenericString(name: Array<Byte>, begin: Int64, end: Int64, templateName: S"
+    },
+    {
+      "model": "reflect_prefix_access",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "line": 283,
+      "symbol": "TypeInfo.hasPrefixAt",
+      "pattern": "private static func hasPrefixAt(bytes: Array<Byte>, start: Int64, prefix: Array<Byte"
+    },
+    {
+      "model": "reflect_field_write",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/variable_info_cjnative.cj",
+      "line": 136,
+      "symbol": "InstanceVariableInfo.setValue",
+      "pattern": "public func setValue(instance: Any, newValue: Any): Unit {"
+    },
+    {
+      "model": "reflect_parameter_widen",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/parameter_info_cjnative.cj",
+      "line": 30,
+      "symbol": "ParameterInfo.index",
+      "pattern": "public prop index: Int64 {"
+    },
+    {
+      "model": "argopt_dispatch",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 751,
+      "symbol": "ArgParser.parse",
+      "pattern": "func parse(args: Array<String>, specs: Array<ArgumentSpec>): ParsedArguments {"
+    },
+    {
+      "model": "argopt_start_replay",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 751,
+      "symbol": "ArgParser.parse",
+      "pattern": "func parse(args: Array<String>, specs: Array<ArgumentSpec>): ParsedArguments {"
+    },
+    {
+      "model": "argopt_strip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 751,
+      "symbol": "ArgParser.parse",
+      "pattern": "func parse(args: Array<String>, specs: Array<ArgumentSpec>): ParsedArguments {"
+    },
+    {
+      "model": "argopt_parser_rank",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 751,
+      "symbol": "ArgParser.parse",
+      "pattern": "func parse(args: Array<String>, specs: Array<ArgumentSpec>): ParsedArguments {"
+    },
+    {
+      "model": "argopt_long_only",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 728,
+      "symbol": "ArgParser.parseOption",
+      "pattern": "func parseOption(arg: String, next: ?String, longOptionOnly!: Bool = false) {"
+    },
+    {
+      "model": "argopt_long_values",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 628,
+      "symbol": "ArgParser.parseLongOption",
+      "pattern": "func parseLongOption(arg: String, next: ?String): Bool {"
+    },
+    {
+      "model": "argopt_long_consume",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 628,
+      "symbol": "ArgParser.parseLongOption",
+      "pattern": "func parseLongOption(arg: String, next: ?String): Bool {"
+    },
+    {
+      "model": "argopt_required_short",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 697,
+      "symbol": "ArgParser.parseShortOption",
+      "pattern": "func parseShortOption(arg: String, next: ?String) {"
+    },
+    {
+      "model": "argopt_cluster_prefix",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 650,
+      "symbol": "ArgParser.generateNoValueSpecForShortOption",
+      "pattern": "func generateNoValueSpecForShortOption(runeArray: Array<Rune>): ArrayList<ArgumentSp"
+    },
+    {
+      "model": "argopt_cluster_tail",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 661,
+      "symbol": "ArgParser.parseNoValueForShortOption",
+      "pattern": "func parseNoValueForShortOption(runeArray: Array<Rune>, next: ?String) {"
+    },
+    {
+      "model": "argopt_duplicate",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 577,
+      "symbol": "ArgParser.checkDuplicateLongOption",
+      "pattern": "func checkDuplicateLongOption(s: String) {"
+    },
+    {
+      "model": "argopt_aliases",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 612,
+      "symbol": "ArgParser.addOptionAndExecuteAction",
+      "pattern": "func addOptionAndExecuteAction(key: String, val: String, spec: ArgumentSpec) {"
+    },
+    {
+      "model": "argopt_legacy_inline",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 330,
+      "symbol": "ParserHelper.doLongParser",
+      "pattern": "private func doLongParser(longOpts: Array<String>, args: Array<String>, i: Int64): ("
+    },
+    {
+      "model": "argopt_legacy_mark",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/argopt/arg_opt.cj",
+      "line": 300,
+      "symbol": "ParserHelper.argsParser",
+      "pattern": "func argsParser(args: Array<String>, shortArgFormat: String, longArgList: Array<Stri"
+    },
+    {
+      "model": "random_uint8_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 305,
+      "symbol": "Random.nextUInt8",
+      "pattern": "public func nextUInt8(upper: UInt8): UInt8 {"
+    },
+    {
+      "model": "random_uint8_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 305,
+      "symbol": "Random.nextUInt8",
+      "pattern": "public func nextUInt8(upper: UInt8): UInt8 {"
+    },
+    {
+      "model": "random_uint16_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 328,
+      "symbol": "Random.nextUInt16",
+      "pattern": "public func nextUInt16(upper: UInt16): UInt16 {"
+    },
+    {
+      "model": "random_uint16_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 328,
+      "symbol": "Random.nextUInt16",
+      "pattern": "public func nextUInt16(upper: UInt16): UInt16 {"
+    },
+    {
+      "model": "random_uint32_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 351,
+      "symbol": "Random.nextUInt32",
+      "pattern": "public func nextUInt32(upper: UInt32): UInt32 {"
+    },
+    {
+      "model": "random_uint32_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 351,
+      "symbol": "Random.nextUInt32",
+      "pattern": "public func nextUInt32(upper: UInt32): UInt32 {"
+    },
+    {
+      "model": "random_uint64_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 374,
+      "symbol": "Random.nextUInt64",
+      "pattern": "public func nextUInt64(upper: UInt64): UInt64 {"
+    },
+    {
+      "model": "random_uint64_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 374,
+      "symbol": "Random.nextUInt64",
+      "pattern": "public func nextUInt64(upper: UInt64): UInt64 {"
+    },
+    {
+      "model": "random_int8_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 397,
+      "symbol": "Random.nextInt8",
+      "pattern": "public func nextInt8(upper: Int8): Int8 {"
+    },
+    {
+      "model": "random_int8_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 397,
+      "symbol": "Random.nextInt8",
+      "pattern": "public func nextInt8(upper: Int8): Int8 {"
+    },
+    {
+      "model": "random_int16_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 420,
+      "symbol": "Random.nextInt16",
+      "pattern": "public func nextInt16(upper: Int16): Int16 {"
+    },
+    {
+      "model": "random_int16_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 420,
+      "symbol": "Random.nextInt16",
+      "pattern": "public func nextInt16(upper: Int16): Int16 {"
+    },
+    {
+      "model": "random_int32_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 443,
+      "symbol": "Random.nextInt32",
+      "pattern": "public func nextInt32(upper: Int32): Int32 {"
+    },
+    {
+      "model": "random_int32_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 443,
+      "symbol": "Random.nextInt32",
+      "pattern": "public func nextInt32(upper: Int32): Int32 {"
+    },
+    {
+      "model": "random_int64_uniform",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 466,
+      "symbol": "Random.nextInt64",
+      "pattern": "public func nextInt64(upper: Int64): Int64 {"
+    },
+    {
+      "model": "random_int64_range",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 466,
+      "symbol": "Random.nextInt64",
+      "pattern": "public func nextInt64(upper: Int64): Int64 {"
+    },
+    {
+      "model": "random_residue_bijection",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 374,
+      "symbol": "Random.nextUInt64",
+      "pattern": "public func nextUInt64(upper: UInt64): UInt64 {"
+    },
+    {
+      "model": "random_twist_front",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 112,
+      "symbol": "Random.twist",
+      "pattern": "private func twist(): Unit {"
+    },
+    {
+      "model": "random_twist_back",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 112,
+      "symbol": "Random.twist",
+      "pattern": "private func twist(): Unit {"
+    },
+    {
+      "model": "random_twist_cursor",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 233,
+      "symbol": "Random.nextUInt64",
+      "pattern": "public func nextUInt64(): UInt64 {"
+    },
+    {
+      "model": "random_bits_mask",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/random/random.cj",
+      "line": 163,
+      "symbol": "Random.nextBits",
+      "pattern": "public func nextBits(bits: UInt64): UInt64 {"
+    },
+    {
+      "model": "env_key",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/env/env.cj",
+      "line": 113,
+      "symbol": "isValidEnvKey",
+      "pattern": "func isValidEnvKey(key: String): Bool {"
+    },
+    {
+      "model": "env_set_cstring",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/env/env.cj",
+      "line": 117,
+      "symbol": "setVariable",
+      "pattern": "public func setVariable(key: String, value: String): Unit {"
+    },
+    {
+      "model": "env_remove",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/env/env.cj",
+      "line": 138,
+      "symbol": "removeVariable",
+      "pattern": "public func removeVariable(key: String): Unit {"
+    },
+    {
+      "model": "env_entry_split",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/env/env.cj",
+      "line": 251,
+      "symbol": "getEnvirments",
+      "pattern": "func getEnvirments(env: CPointer<CString>): ?Array<(String, String)> {"
+    },
+    {
+      "model": "env_sentinel",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/env/env.cj",
+      "line": 235,
+      "symbol": "cpointerToArray",
+      "pattern": "func cpointerToArray(cpointer: CPointer<CString>): ?Array<String> {"
+    },
+    {
+      "model": "process_snapshot",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "line": 1169,
+      "symbol": "snapshotValidatedEnvironment",
+      "pattern": "func snapshotValidatedEnvironment(environment: ?Map<String, String>): ?Array<(String"
+    },
+    {
+      "model": "process_utf16",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "line": 574,
+      "symbol": "utf16UnitLength",
+      "pattern": "func utf16UnitLength(text: String): Int64 {"
+    },
+    {
+      "model": "process_command_limit",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "line": 609,
+      "symbol": "checkCommandLineLength",
+      "pattern": "func checkCommandLineLength(commandLine: String) {"
+    },
+    {
+      "model": "process_quote",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "line": 752,
+      "symbol": "escapeArgument",
+      "pattern": "func escapeArgument(arg: String): String {"
+    },
+    {
+      "model": "process_trailing",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "line": 752,
+      "symbol": "escapeArgument",
+      "pattern": "func escapeArgument(arg: String): String {"
+    },
+    {
+      "model": "process_timeout",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/sub_process.cj",
+      "line": 383,
+      "symbol": "timeoutToMilliseconds",
+      "pattern": "func timeoutToMilliseconds(timeout: Duration): UInt32 {"
+    },
+    {
+      "model": "process_reap",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/sub_process.cj",
+      "line": 214,
+      "symbol": "reapSubProcessAfterTimeout",
+      "pattern": "func reapSubProcessAfterTimeout(process: SubProcess): Unit {"
+    },
+    {
+      "model": "process_partial_read",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process_utils.cj",
+      "line": 204,
+      "symbol": "readToByteBuffer",
+      "pattern": "func readToByteBuffer(inputStream: InputStream): ByteBuffer {"
+    }
+  ]
+}

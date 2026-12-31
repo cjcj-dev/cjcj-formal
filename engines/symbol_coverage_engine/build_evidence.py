@@ -51,7 +51,32 @@ def proof_lines(lines):
     return pos, neg
 
 
+# A model key is stored once. The two result tokens are the compact receipt.
+# Never use the aggregate summary or a neighbouring proof as a negative control.
+Z3_RESULT = re.compile(r"^\[PASS\] (\S+)/(fixed|neg): (z3 (?:UNSAT|SAT))(?:\s|$)")
+
+
+def paired_z3_suite(suite):
+    return suite.startswith("vcgen/") or suite.endswith("_wave34") or suite == "llvm_smt/deep_tools_llvm"
+
+
 def paired(suite, names, text):
+    if paired_z3_suite(suite):
+        results = {}
+        for line in text.splitlines():
+            match = Z3_RESULT.match(line)
+            if match and match[1] in names:
+                model, side, result = match.groups()
+                pair = results.setdefault(model, {})
+                if side in pair:
+                    raise ValueError(f"Duplicate result for {suite}/{model}/{side}")
+                pair[side] = result
+        return {
+            name: dict(positive=pair["fixed"], negative=pair["neg"])
+            for name, pair in results.items()
+            if pair == {"fixed": "z3 UNSAT", "neg": "z3 SAT"}
+        }
+
     lines = text.splitlines()
     receipts = {}
 
@@ -487,6 +512,8 @@ def main():
             else {scope for _, _, scope, _ in entries(json.loads(path.read_text()))}
         )
         models = paired(suite, names, run["stdout"]) if run["exit_code"] == 0 else {}
+        if paired_z3_suite(suite) and run["exit_code"] == 0 and models.keys() != names:
+            raise ValueError(f"{suite}: missing proof pairs for {sorted(names - models.keys())[:5]}")
         rec = {k: run[k] for k in ("exit_code", "suite_hash", "args", "script")}
         if suite in DIRECT and run["exit_code"] == 0:
             filename, needle, key, prefix, binding = DIRECT[suite]

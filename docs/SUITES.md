@@ -1,10 +1,10 @@
 # 验证套件完整清单
 
-本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **195 个验证套件**（共 **199 个执行步骤**：139 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 42 组 LLVM/SMT + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **8 套 Step A/B/C 零侵入分析与翻译验证引擎**。
+本文档列出 `cjcj-formal` 在 `scripts/verify_all.py` 中注册的全部 **222 个验证套件**（共 **226 个执行步骤**：141 组 TLA+ 套件 + `tla:tlc-specs` 全量 TLC + 14 组 CBMC + 55 组 LLVM/SMT + 12 组 VCGen + 6 仓 ABI + 源码锚点 + 覆盖率门禁），以及 `engines/` 下的 **9 套 Step A/B/C 零侵入分析与翻译验证引擎**。
 
-## 1. TLA+ 并发、状态机与语言规范套件（139 组 / `tla/` 下 154 规约）
+## 1. TLA+ 并发、状态机与语言规范套件（141 组 / `tla/` 下 154 规约）
 
-### `cjcj-runtime`（29 组 / 44 规约）
+### `cjcj-runtime`（32 组 / 44 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/existing` | `PackageInitPurge`、`RtSyncPrimitives` 等 4 份基础规约与 3 组 C 状态机 |
@@ -36,8 +36,11 @@
 | `tla/rt_remaining_100pct` | `Coordinator`、`Pending`（Wave 24：补齐 `cjcj-runtime` 剩余 22 份生产文件至 **138/138 = 100%** + 96 Z3 证明 + 6 TLC 运行） |
 | `tla/rt_top50_l0_symbols` | Wave 30 Top-L0：`cjcj-runtime` 33 个高决策点核心函数的分支级模型（36 正向证明 + 88 拒绝反例） |
 | `tla/rt_top_l0_wave31` | Wave 31 Top-L0：`cjcj-runtime` 次批 40 个高决策点核心函数分支级模型（40 正向定理 + 80 拒绝反例，覆盖 755 决策点） |
+| `tla/rt_top_l0_wave32` | Wave 32 Top-L0：`cjcj-runtime` 50 个高决策点函数（50 定理 + 65 反例，5 项见证） |
+| `tla/rt_top_l0_wave33` | Wave 33 运行时 Top-L0 符号模型 |
+| `tla/concurrency_bmc_wave34` | Wave 34 有界并发模型，覆盖调度器、GC、同步原语与 Actor（164 对） |
 
-### `cjcj` 编译器（25 组 / 26 规约）
+### `cjcj` 编译器（24 组 / 26 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/compiler_pipeline` | `IncrementalCacheSoundness`、`ParallelDriverPipeline`（2 规约） |
@@ -88,7 +91,7 @@
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
 | `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
-### `cangjie-runtime` 标准库（29 组 / 33 规约）
+### `cangjie-runtime` 标准库（32 组 / 33 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
@@ -121,7 +124,6 @@
 | `tla/stdlib_final_100pct` | Wave 28：`stdlib` 最终 108 份文件封顶 **100%**（55 Z3 证明 + 86 FSM + 31 反例） |
 | `tla/stdlib_stdx_tools_top_l0_symbols` | Wave 30 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓 29 个最高决策点符号（90 Z3 证明 + 72 反例，覆盖 2,113 决策点） |
 | `tla/stdlib_stdx_tools_top_l0_wave31` | Wave 31 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓次批 40 个高决策点符号（40 Z3 定理 + 40 反例，覆盖 1,327 决策点） |
-| `tla/rt_top_l0_wave32` | Wave 32 Top-L0：`cjcj-runtime` 50 个高决策点函数（50 定理 + 65 反例，5 项见证） |
 | `tla/stdlib_top_l0_wave32` | Wave 32 Top-L0：`stdlib` 50 个高决策点符号（50 定理 + 50 反例，6 项见证） |
 | `tla/stdx_tools_top_l0_wave32` | Wave 32 Top-L0：`stdx`/`tools` 50 个高决策点符号（50 定理 + 50 反例，5 项见证） |
 
@@ -194,7 +196,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（42 组 / 20 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（55 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -240,14 +242,41 @@
 | `llvm_smt/codegen_wasm_top_l0_wave32` | Wave 32 Top-L0：CodeGen/Wasm 48 个符号（72 定理 + 87 反例，11 项见证）；另 2 个 v0.0.10 新符号延后 |
 | `llvm_smt/wasm_host_import_abi_contract` | Wasm 宿主导入 ABI 契约：四类宿主 × 导入签名 + 85 个反例对照（不计入符号级 L2） |
 | `llvm_smt/browser_reentrancy_and_index_refinement` | 浏览器编译器重入与 `ArenaMethodIndex` 精化（15 定理 + 32 反例，19 项见证；不计入符号级 L2） |
+| `llvm_smt/cjcj_top_l0_wave33` | Compiler W33 | 编译器 Top-L0 符号模型 |
+| `llvm_smt/llvm_passes_32bit_align_invariant` | LLVM | 指针位宽与对齐不变量 |
+| `llvm_smt/chir_llvm_tv_wave34` | W34 | CHIR、LLVM、Wasm 翻译验证（258 对） |
+| `llvm_smt/deep_cjcj_chir_opt_wave34` | W34 | 常量求值、范围、优化与代码生成（184 对） |
+| `llvm_smt/deep_cjcj_frontend_wave34` | W34 | 词法、解析、名称修饰、模块与增量编译（140 对） |
+| `llvm_smt/deep_cjcj_sema_generics_wave34` | W34 | 泛型、重载、继承、模式与宏（175 对） |
+| `llvm_smt/deep_http_json_io_wave34` | W34 | HTTP、JSON、编解码与流（200 对） |
+| `llvm_smt/deep_stdlib_core_ast_regex_wave34` | W34 | 标准库核心、语法树、正则表达式、反射与平台接口（190 对） |
+| `llvm_smt/deep_tools_llvm` | W34 | 工具与 LLVM 状态点、屏障及栈槽（60 对） |
+| `llvm_smt/deep_wasm_plugin_ffi_wave34` | W34 | Wasm、浏览器宿主、插件与 FFI（183 对） |
+| `llvm_smt/spec_conformance_wave34` | W34 | 语言规范与编译器语义（164 对） |
+| `llvm_smt/stdlib_algo_numeric_wave34` | W34 | 集合、排序、数值与编码（163 对） |
+| `llvm_smt/tools_deep_wave34` | W34 | cjpm、cjlint、cjfmt、LSP、HLE 与计数器（187 对） |
+
+### Wave 34 自动验证条件生成（12 组）
+
+`python3 scripts/verify_all.py --suite vcgen` 读取 `RT_ROOT`、`CJCJ_ROOT`、`STDLIB_ROOT`、`STDX_ROOT`、`TOOLS_ROOT`。也可使用统一入口的同名仓库参数。每组使用实时源码和清单，普通回放保留已审阅的契约。扩展组按声明位置扣除同仓基础组已选中的实现。
+
+| 仓库 | 套件与正反验证对数 |
+|---|---|
+| cjcj | `vcgen/vcgen_cjcj_frontend` 12,252、`vcgen/vcgen_cjcj_backend` 7,980、`vcgen/vcgen_cjcj_ext` 4,707 |
+| cjcj-runtime | `vcgen/vcgen_runtime` 1,962、`vcgen/vcgen_runtime_ext` 2,451 |
+| cangjie-runtime | `vcgen/vcgen_stdlib` 11,061、`vcgen/vcgen_stdlib_ext` 1,669 |
+| cangjie-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221 |
+| cjcj-tools | `vcgen/vcgen_tools` 2,495、`vcgen/vcgen_tools_ext` 637 |
+
+Wave 34 共 55,202 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
 
 ---
 
-## 4. Step A/B/C 零侵入覆盖率、变异与翻译验证引擎（`engines/`，8 套）
+## 4. Step A/B/C 零侵入覆盖率、变异与翻译验证引擎（`engines/`，9 套）
 
 | 引擎目录 | 定位 | 核心成果与运行方式 |
 |---|---|---|
-| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,096 文件 / 55,893 符号 / 164,972 决策点；L2+L3 **12.56%**，`cjcj-runtime` **23.67%**） |
+| `engines/symbol_coverage_engine` | Step A1 | 五仓零通胀符号级 `L0/L1/L2/L3` 覆盖账本（2,111 文件 / 56,293 符号 / 166,592 决策点；L2+L3 **91.19%**，`cjcj-runtime` **91.69%**） |
 | `engines/cbmc_branch_mcdc` | Step A2 | 46 个 CBMC 桩真实 C 分支（**90.74%**）与 LLVM MC/DC（**79.11%**）覆盖率采集与门禁，含 30 个原生扩展驱动与单测 |
 | `engines/rt_branch_mutation` | Step B1 | `cjcj-runtime` 真实源码分支变异引擎与存活变异体分类台账（本地需预编译 `cjc` SDK 运行实时活动） |
 | `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
@@ -262,5 +291,5 @@
 ## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 194 份 `anchors.json`，验证 4,350 条文件锚点与其标注符号未发生漂移。
-- `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，138/138 文件 100%）与 `cjcj` 核心包（17/17，710/710 文件 100%）覆盖率门禁。
+- `scripts/check_source_anchors.py`：扫描全部 221 份 `anchors.json`，验证 59,685 条文件锚点与其标注符号未发生漂移。
+- `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，142/142 文件 100%）与 `cjcj` 核心包（17/17，714/714 文件 100%）覆盖率门禁。

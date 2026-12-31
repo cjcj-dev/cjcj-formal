@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import sys
 import os
 import re
 from collections import Counter, deque
@@ -15,6 +16,8 @@ import z3 as z
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("STDLIB_ROOT", "/root/cj_build/wt_010_stdlib"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
+sys.path.insert(0, str(FORMAL / "scripts"))
+import check_source_anchors as csa
 W24 = FORMAL / "tla/stdlib_io_regex_reflect_math/anchors.json"
 PREFIX = "stdlib/libs/std/"
 LO, HI, NS = -(1 << 63), (1 << 63) - 1, 10**9
@@ -45,7 +48,7 @@ def anchors():
         FORMAL / "tla/stdlib_final_100pct/anchors.json",
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    baseline = [p for p in FORMAL.rglob("anchors.json") if p.resolve() not in skip and "top_l0" not in p.parent.name]
+    baseline = list(csa.file_baseline(FORMAL, skip))
     if baseline and W24.is_file():
         for path in baseline:
             previous.update(re.findall(r'stdlib/libs/std/[^"\s]+\.cj', path.read_text()))

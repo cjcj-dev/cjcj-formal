@@ -338,9 +338,13 @@ def production(path):
     return not path.stem.endswith(("_test", "TestFixtures", "TestSupport"))
 
 
+def checkout(key):
+    return Path(os.environ.get(key.upper() + "_ROOT", BUILD / REPOS[key][1])).resolve()
+
+
 def sources(args=None):
     for key, (_, wt, prefix) in REPOS.items():
-        root = getattr(args, key, BUILD / wt).resolve()
+        root = getattr(args, key, checkout(key)).resolve()
         tree = root / prefix if (root / prefix).is_dir() else root
         if not tree.is_dir() or (tree == root and not root.as_posix().endswith("/" + prefix)):
             raise ValueError(f"Expected checkout or {prefix} at {root}")
@@ -435,6 +439,10 @@ def resolve(rows, ref, lines):
             if (not requires_body or s["has_body"])
             and rx.match(re.sub(r"^operator (?:const )?", "", s["signature"]))
         ]
+    elif lines and "." in ref and re.fullmatch(r"[\w.`]+\.[^\w\s.]+", ref):
+        # Qualified operators (e.g. Key.!=) require the exact owner, token
+        # and declaration line. Never use a bare punctuation substring.
+        candidates = [s for s in rows if s["kind"] == "operator func" and s["qualified"] == ref]
     elif SIMPLE.fullmatch(ref):
         q = ref.replace("::", ".")
         candidates = [s for s in rows if s["qualified"] == q or ("." not in q and s["name"] == q)]
@@ -466,7 +474,7 @@ def resolve(rows, ref, lines):
 
 
 def manifests(formal, wave24=None, wave25=None):
-    for sub in ("tla", "cbmc", "llvm_smt", "abi_matrix"):
+    for sub in ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix"):
         for path in sorted((formal / sub).rglob("anchors.json")):
             yield path.parent.relative_to(formal).as_posix(), path
     for label, root in [("wave24", wave24), ("wave25", wave25)]:
@@ -486,6 +494,10 @@ def fingerprint(folder):
             p.suffix not in (".py", ".cfg", ".tla", ".ll", ".json", ".c", ".cj", ".h", ".inc", ".sh")
             or not p.is_file()
         ):
+            continue
+        # TLC writes timestamped trace-explorer modules alongside specs
+        # after negative controls. These ignored outputs vary on every run.
+        if re.fullmatch(r".+_TTrace_\d+\.tla", p.name) and not p.with_suffix(".cfg").exists():
             continue
         if p.parent != folder and p.relative_to(folder).parts[0] in (
             "build",
@@ -674,7 +686,7 @@ def score(files, args):
                 )
             )
     standalone = []
-    for family in ("tla", "cbmc", "llvm_smt", "abi_matrix"):
+    for family in ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix"):
         for f in sorted((args.formal / family).rglob("*.py")):
             if not (f.parent / "anchors.json").is_file():
                 standalone.append(str(f.relative_to(args.formal)))
@@ -876,7 +888,7 @@ def write(path, text):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for key, (_, wt, _) in REPOS.items():
-        parser.add_argument("--" + key, type=Path, default=BUILD / wt)
+        parser.add_argument("--" + key, type=Path, default=checkout(key))
     parser.add_argument("--formal", type=Path, default=FORMAL)
     for n in (24, 25):
         parser.add_argument(f"--wave{n}", type=Path, default=None)

@@ -1,0 +1,5102 @@
+{
+  "suite": "vcgen_tools_ext",
+  "repo": "cjcj-tools",
+  "anchors": [
+    {
+      "model": "ext_5aeb7ef987_236_Comparison_Check",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/Comparison.cj",
+      "line": 236,
+      "symbol": "Check",
+      "pattern": "public func Check(id: String, bad: Bool, a: Decl, b: Decl): Unit {"
+    },
+    {
+      "model": "ext_5aeb7ef987_556_Comparison_CheckReturn",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/Comparison.cj",
+      "line": 556,
+      "symbol": "CheckReturn",
+      "pattern": "public func CheckReturn(a: Decl, b: Decl, old: Option<Ty>, now: Option<Ty>): Unit {"
+    },
+    {
+      "model": "ext_c557ec6b23_20_Help",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/Options.cj",
+      "line": 20,
+      "symbol": "Help",
+      "pattern": "func Help(): Unit {"
+    },
+    {
+      "model": "ext_5ca5494e20_12_RuleCatalog",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/Rules.cj",
+      "line": 12,
+      "symbol": "RuleCatalog",
+      "pattern": "func RuleCatalog(): HashMap<String, Rule> {"
+    },
+    {
+      "model": "ext_c5a9da7d67_17_ExprHash",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcompat/src/VariableRules.cj",
+      "line": 17,
+      "symbol": "ExprHash",
+      "pattern": "private func ExprHash(expr: Expr): UInt64 {"
+    },
+    {
+      "model": "ext_9d39cd8a63_96_Html_getDateTime",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/genreports.cj",
+      "line": 96,
+      "symbol": "getDateTime",
+      "pattern": "func getDateTime(): String {"
+    },
+    {
+      "model": "ext_9d39cd8a63_105_Html_getSourcePage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/genreports.cj",
+      "line": 105,
+      "symbol": "getSourcePage",
+      "pattern": "func getSourcePage(srcFileName: String): String {"
+    },
+    {
+      "model": "ext_9d39cd8a63_234_Html_replaceRootPage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/genreports.cj",
+      "line": 234,
+      "symbol": "replaceRootPage",
+      "pattern": "func replaceRootPage() {"
+    },
+    {
+      "model": "ext_80319a7e63_25_FileJson_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/json.cj",
+      "line": 25,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_80319a7e63_33_FileJson_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/json.cj",
+      "line": 33,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): FileJson {"
+    },
+    {
+      "model": "ext_80319a7e63_50_FileListJson_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/json.cj",
+      "line": 50,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_80319a7e63_56_FileListJson_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/json.cj",
+      "line": 56,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): FileListJson {"
+    },
+    {
+      "model": "ext_17df8a075e_488_writeReadMeNoValidSrc",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/core/parsecov.cj",
+      "line": 488,
+      "symbol": "writeReadMeNoValidSrc",
+      "pattern": "public func writeReadMeNoValidSrc(fpath: String) {"
+    },
+    {
+      "model": "ext_04cd8795fe_50_Command_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/command.cj",
+      "line": 50,
+      "symbol": "init",
+      "pattern": "public init(argMap: HashMap<String, String>) {"
+    },
+    {
+      "model": "ext_04cd8795fe_73_getParseOption",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/command.cj",
+      "line": 73,
+      "symbol": "getParseOption",
+      "pattern": "public func getParseOption(sysArgs: Array<String>): HashMap<String, String> {"
+    },
+    {
+      "model": "ext_04cd8795fe_98_subprocessCallWithOutput",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/command.cj",
+      "line": 98,
+      "symbol": "subprocessCallWithOutput",
+      "pattern": "public func subprocessCallWithOutput(exeTool: String, arguments: ArrayList<String>, workingDirectory!: ?Path = None): (B"
+    },
+    {
+      "model": "ext_2c92bcdc98_18_getCjcovHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/common.cj",
+      "line": 18,
+      "symbol": "getCjcovHelp",
+      "pattern": "public func getCjcovHelp(): String {"
+    },
+    {
+      "model": "ext_2c92bcdc98_72_getSimpleUsage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/common.cj",
+      "line": 72,
+      "symbol": "getSimpleUsage",
+      "pattern": "public func getSimpleUsage(): String {"
+    },
+    {
+      "model": "ext_2c92bcdc98_86_segmentFileNameAndPath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/common.cj",
+      "line": 86,
+      "symbol": "segmentFileNameAndPath",
+      "pattern": "public func segmentFileNameAndPath(path: String): (String, String) {"
+    },
+    {
+      "model": "ext_2c92bcdc98_149_replaceSpecialChar",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/common.cj",
+      "line": 149,
+      "symbol": "replaceSpecialChar",
+      "pattern": "public func replaceSpecialChar(inputStr: String): String {"
+    },
+    {
+      "model": "ext_2c92bcdc98_256_getSep",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/common.cj",
+      "line": 256,
+      "symbol": "getSep",
+      "pattern": "public func getSep(): String {"
+    },
+    {
+      "model": "ext_2c92bcdc98_260_toCanonical",
+      "repo": "cjcj-tools",
+      "file": "packages/cjcov/src/util/common.cj",
+      "line": 260,
+      "symbol": "toCanonical",
+      "pattern": "public func toCanonical(path: String): String {"
+    },
+    {
+      "model": "ext_c392e53555_8_unsafePath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 8,
+      "symbol": "unsafePath",
+      "pattern": "func unsafePath(path: String): FSException {"
+    },
+    {
+      "model": "ext_c392e53555_81_closeFormatFd",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 81,
+      "symbol": "closeFormatFd",
+      "pattern": "func closeFormatFd(fd: Int32): Unit { let _ = unsafe { close(fd) } }"
+    },
+    {
+      "model": "ext_c392e53555_154_FormatDirectory_path",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 154,
+      "symbol": "path",
+      "pattern": "prop path: String { get() { \"/proc/self/fd/${fd}/.\" } }"
+    },
+    {
+      "model": "ext_c392e53555_155_FormatDirectory_identity",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 155,
+      "symbol": "identity",
+      "pattern": "func identity(): String { formatMetadata(fd, \"\", false)[0] }"
+    },
+    {
+      "model": "ext_c392e53555_156_FormatDirectory_child",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 156,
+      "symbol": "child",
+      "pattern": "func child(name: String, create: Bool): FormatDirectory {"
+    },
+    {
+      "model": "ext_c392e53555_159_FormatDirectory_openFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 159,
+      "symbol": "openFile",
+      "pattern": "func openFile(name: String, create: Bool, writable: Bool): FormatFile {"
+    },
+    {
+      "model": "ext_c392e53555_172_FormatFile_readBytes",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 172,
+      "symbol": "readBytes",
+      "pattern": "func readBytes(): Array<UInt8> {"
+    },
+    {
+      "model": "ext_c392e53555_205_singleLink",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 205,
+      "symbol": "singleLink",
+      "pattern": "func singleLink(file: File): Bool {"
+    },
+    {
+      "model": "ext_c392e53555_223_singleLink",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 223,
+      "symbol": "singleLink",
+      "pattern": "func singleLink(file: File): Bool {"
+    },
+    {
+      "model": "ext_c392e53555_256_FormatDirectory_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 256,
+      "symbol": "init",
+      "pattern": "init(path: String, create: Bool) {"
+    },
+    {
+      "model": "ext_c392e53555_260_FormatDirectory_identity",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 260,
+      "symbol": "identity",
+      "pattern": "func identity(): String { canonicalize(path).toString() }"
+    },
+    {
+      "model": "ext_c392e53555_261_FormatDirectory_child",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 261,
+      "symbol": "child",
+      "pattern": "func child(name: String, create: Bool): FormatDirectory {"
+    },
+    {
+      "model": "ext_c392e53555_282_FormatFile_isClosed",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 282,
+      "symbol": "isClosed",
+      "pattern": "public func isClosed(): Bool { file.isClosed() }"
+    },
+    {
+      "model": "ext_c392e53555_283_FormatFile_close",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Directory.cj",
+      "line": 283,
+      "symbol": "close",
+      "pattern": "public func close(): Unit { file.close() }"
+    },
+    {
+      "model": "ext_9765ac6067_19_concat",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Document.cj",
+      "line": 19,
+      "symbol": "concat",
+      "pattern": "func concat(docs: ArrayList<Doc>): Doc { return Doc(1, children: docs.toArray()) }"
+    },
+    {
+      "model": "ext_9765ac6067_20_nest",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Document.cj",
+      "line": 20,
+      "symbol": "nest",
+      "pattern": "func nest(doc: Doc, amount: Int64): Doc { return Doc(2, children: [doc], amount: amount) }"
+    },
+    {
+      "model": "ext_9765ac6067_26_fill",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Document.cj",
+      "line": 26,
+      "symbol": "fill",
+      "pattern": "func fill(doc: Doc): Doc { return Doc(6, children: [doc]) }"
+    },
+    {
+      "model": "ext_9765ac6067_125_Renderer_breakLine",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Document.cj",
+      "line": 125,
+      "symbol": "breakLine",
+      "pattern": "func breakLine(indent: Int64): Unit {"
+    },
+    {
+      "model": "ext_5f72814628_21_FormattingInput_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/FormattingInput.cj",
+      "line": 21,
+      "symbol": "init",
+      "pattern": "public init(name: String, source: String) {"
+    },
+    {
+      "model": "ext_5f72814628_34_parseFormattingFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/FormattingInput.cj",
+      "line": 34,
+      "symbol": "parseFormattingFile",
+      "pattern": "func parseFormattingFile(parser: Parser): File {"
+    },
+    {
+      "model": "ext_d1f169440a_15_rebaseToken",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Frontend.cj",
+      "line": 15,
+      "symbol": "rebaseToken",
+      "pattern": "func rebaseToken(token: Token, base: Position): Token {"
+    },
+    {
+      "model": "ext_d1f169440a_351_Syntax_addAngles",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Frontend.cj",
+      "line": 351,
+      "symbol": "addAngles",
+      "pattern": "func addAngles(left: Position, right: Position): Unit {"
+    },
+    {
+      "model": "ext_5214aac3eb_9_parseFormattingSource",
+      "repo": "cjcj-tools",
+      "file": "packages/cjfmt/src/Main.cj",
+      "line": 9,
+      "symbol": "parseFormattingSource",
+      "pattern": "func parseFormattingSource(input: String, value: String, stage: String): Syntax {"
+    },
+    {
+      "model": "ext_aa0aed284c_423_HeaderEmitter_emitFiles",
+      "repo": "cjcj-tools",
+      "file": "packages/cjhead/src/HeaderEmitter.cj",
+      "line": 423,
+      "symbol": "emitFiles",
+      "pattern": "func emitFiles(files: ArrayList<File>, merge: Bool): String {"
+    },
+    {
+      "model": "ext_a27c2e3efb_26_flowKind",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 26,
+      "symbol": "flowKind",
+      "pattern": "func flowKind(body: ChirBodyReader, expr: ExprId): ExprKind { ArenaExprKind(body.ReadExpr(expr).kind) }"
+    },
+    {
+      "model": "ext_a27c2e3efb_27_flowResult",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 27,
+      "symbol": "flowResult",
+      "pattern": "func flowResult(body: ChirBodyReader, expr: ExprId): ValId { body.ReadExpr(expr).result }"
+    },
+    {
+      "model": "ext_a27c2e3efb_28_flowLocation",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 28,
+      "symbol": "flowLocation",
+      "pattern": "func flowLocation(body: ChirBodyReader, expr: ExprId): DebugLocation { body.DecodeLocation(body.ReadExpr(expr).packedLoc"
+    },
+    {
+      "model": "ext_a27c2e3efb_29_flowValueLocation",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 29,
+      "symbol": "flowValueLocation",
+      "pattern": "func flowValueLocation(body: ChirBodyReader, value: ValId): DebugLocation { body.DecodeLocation(body.ValueLocation(value"
+    },
+    {
+      "model": "ext_a27c2e3efb_30_flowDef",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 30,
+      "symbol": "flowDef",
+      "pattern": "func flowDef(body: ChirBodyReader, value: ValId): ExprId { body.ReadValue(value).defExpr }"
+    },
+    {
+      "model": "ext_a27c2e3efb_31_flowType",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 31,
+      "symbol": "flowType",
+      "pattern": "func flowType(body: ChirBodyReader, value: ValId): ChirTypeId { body.ReadValue(value).typeId }"
+    },
+    {
+      "model": "ext_a27c2e3efb_67_flowDebugName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 67,
+      "symbol": "flowDebugName",
+      "pattern": "func flowDebugName(body: ChirBodyReader, expr: ExprId): String {"
+    },
+    {
+      "model": "ext_a27c2e3efb_139_flowSuccessor",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 139,
+      "symbol": "flowSuccessor",
+      "pattern": "func flowSuccessor(body: ChirBodyReader, expr: ExprId, operand: UInt32): BlockId {"
+    },
+    {
+      "model": "ext_a27c2e3efb_143_flowEntry",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 143,
+      "symbol": "flowEntry",
+      "pattern": "func flowEntry(body: ChirBodyReader): BlockId { body.ReadGroup(body.RootGroup()).entry }"
+    },
+    {
+      "model": "ext_a27c2e3efb_152_flowGenerated",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/DataflowRules.cj",
+      "line": 152,
+      "symbol": "flowGenerated",
+      "pattern": "func flowGenerated(types: ChirTypeReader, function: FuncSlot): Bool {"
+    },
+    {
+      "model": "ext_8ce8cfb82a_14_parenthesesDiagnostic",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ExpressionRules.cj",
+      "line": 14,
+      "symbol": "parenthesesDiagnostic",
+      "pattern": "func parenthesesDiagnostic(engine: RuleEngine, node: Node, index: Int64, argument!: String = \"\"): Unit {"
+    },
+    {
+      "model": "ext_a83084e6ed_36_flowIndexPath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/FlowAddress.cj",
+      "line": 36,
+      "symbol": "flowIndexPath",
+      "pattern": "func flowIndexPath(body: ChirBodyReader, expr: ExprId): Array<UInt64> {"
+    },
+    {
+      "model": "ext_a83084e6ed_147_flowMember",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/FlowAddress.cj",
+      "line": 147,
+      "symbol": "flowMember",
+      "pattern": "func flowMember(types: ChirTypeReader, def: DefId, index: UInt64): Option<ArenaMemberSlot> {"
+    },
+    {
+      "model": "ext_4dfa044898_92_responsibilityDiagnostic",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/FunctionRules.cj",
+      "line": 92,
+      "symbol": "responsibilityDiagnostic",
+      "pattern": "func responsibilityDiagnostic(engine: RuleEngine, node: Node, offset: Int64, name: String): Unit {"
+    },
+    {
+      "model": "ext_ca773a86a2_40_FlowSourceInfo_toLocation",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ImmutableRules.cj",
+      "line": 40,
+      "symbol": "toLocation",
+      "pattern": "func toLocation(path: String, begin: FlowPosition, end: FlowPosition): DebugLocation {"
+    },
+    {
+      "model": "ext_ca773a86a2_269_ImmutableCheck_globalKey",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ImmutableRules.cj",
+      "line": 269,
+      "symbol": "globalKey",
+      "pattern": "func globalKey(types: ChirTypeReader, global: GlobalSlot, owner: DefId): String {"
+    },
+    {
+      "model": "ext_7f21515d9b_40_JsonReader_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Json.cj",
+      "line": 40,
+      "symbol": "init",
+      "pattern": "init(text: String) { bytes = text.toArray() }"
+    },
+    {
+      "model": "ext_7f21515d9b_41_JsonReader_error",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Json.cj",
+      "line": 41,
+      "symbol": "error",
+      "pattern": "func error(): Nothing { throw Exception(\"Invalid JSON at byte ${offset}\") }"
+    },
+    {
+      "model": "ext_2d48604894_12_fail",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Main.cj",
+      "line": 12,
+      "symbol": "fail",
+      "pattern": "func fail(message: String): Nothing { throw Exception(message) }"
+    },
+    {
+      "model": "ext_2d48604894_13_errorln",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Main.cj",
+      "line": 13,
+      "symbol": "errorln",
+      "pattern": "func errorln(message: String): Unit { getStdErr().write((message + \"\\n\").toArray()) }"
+    },
+    {
+      "model": "ext_2d48604894_15_helpText",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Main.cj",
+      "line": 15,
+      "symbol": "helpText",
+      "pattern": "func helpText(): String {"
+    },
+    {
+      "model": "ext_2d48604894_169_readJson",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Main.cj",
+      "line": 169,
+      "symbol": "readJson",
+      "pattern": "func readJson(path: String): JsonValue {"
+    },
+    {
+      "model": "ext_9dff8a8215_109_ratchetFingerprint",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/RatchetDiff.cj",
+      "line": 109,
+      "symbol": "ratchetFingerprint",
+      "pattern": "private func ratchetFingerprint(normFile: String, ruleKey: String, normDesc: String): String {"
+    },
+    {
+      "model": "ext_a3545fdf55_8_diagnosticMessage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Reference.cj",
+      "line": 8,
+      "symbol": "diagnosticMessage",
+      "pattern": "func diagnosticMessage(kind: String): String {"
+    },
+    {
+      "model": "ext_ed81fa3198_38_Finding_json",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Report.cj",
+      "line": 38,
+      "symbol": "json",
+      "pattern": "func json(): String {"
+    },
+    {
+      "model": "ext_ed81fa3198_44_Finding_csv",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Report.cj",
+      "line": 44,
+      "symbol": "csv",
+      "pattern": "func csv(): String {"
+    },
+    {
+      "model": "ext_ed81fa3198_82_csvQuote",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Report.cj",
+      "line": 82,
+      "symbol": "csvQuote",
+      "pattern": "func csvQuote(value: String): String { return \"\\\"\" + value.replace(\"\\\"\", \"\\\"\\\"\") + \"\\\"\" }"
+    },
+    {
+      "model": "ext_25eca54fc3_47_emitMutexVisibility",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ResolvedExceptionRules.cj",
+      "line": 47,
+      "symbol": "emitMutexVisibility",
+      "pattern": "func emitMutexVisibility(engine: RuleEngine, variable: VarDecl, index: Int64, value: String): Unit {"
+    },
+    {
+      "model": "ext_73aa75fede_35_ignoredSyntaxKeyword",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/RestrictedSyntaxRules.cj",
+      "line": 35,
+      "symbol": "ignoredSyntaxKeyword",
+      "pattern": "func ignoredSyntaxKeyword(key: String): Bool {"
+    },
+    {
+      "model": "ext_4937a63da8_64_RuleEngine_emit",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Rules.cj",
+      "line": 64,
+      "symbol": "emit",
+      "pattern": "func emit(node: Node, kind: String, args: Array<String>): Unit {"
+    },
+    {
+      "model": "ext_4937a63da8_67_RuleEngine_emitIdentifier",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/Rules.cj",
+      "line": 67,
+      "symbol": "emitIdentifier",
+      "pattern": "func emitIdentifier(decl: Decl, kind: String): Unit {"
+    },
+    {
+      "model": "ext_70de76f354_114_checkMinimumScope",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ScopeRules.cj",
+      "line": 114,
+      "symbol": "checkMinimumScope",
+      "pattern": "func checkMinimumScope(engine: RuleEngine, root: Node): Unit {"
+    },
+    {
+      "model": "ext_b056a45a93_208_checkShadows",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ShadowRules.cj",
+      "line": 208,
+      "symbol": "checkShadows",
+      "pattern": "func checkShadows(engine: RuleEngine, root: Node): Unit {"
+    },
+    {
+      "model": "ext_cff5741887_48_ShortCircuitCheck_emit",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/ShortCircuitRules.cj",
+      "line": 48,
+      "symbol": "emit",
+      "pattern": "func emit(node: Node, name: String): Unit { engine.emit(node, \"G_EXP_03_side_effect_information\", [name]) }"
+    },
+    {
+      "model": "ext_4f444dcc3e_29_flowReturnType",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/TaintRules.cj",
+      "line": 29,
+      "symbol": "flowReturnType",
+      "pattern": "func flowReturnType(types: ChirTypeReader, signature: ChirTypeId): ChirTypeId {"
+    },
+    {
+      "model": "ext_78814fd688_26_CheckFlow_either",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/TestQualityRules.cj",
+      "line": 26,
+      "symbol": "either",
+      "pattern": "func either(other: CheckFlow): CheckFlow {"
+    },
+    {
+      "model": "ext_78814fd688_33_CheckFlow_afterLoop",
+      "repo": "cjcj-tools",
+      "file": "packages/cjlint/src/TestQualityRules.cj",
+      "line": 33,
+      "symbol": "afterLoop",
+      "pattern": "func afterLoop(): CheckFlow {"
+    },
+    {
+      "model": "ext_dd5eec955e_31_stagePreClean",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/build.cj",
+      "line": 31,
+      "symbol": "stagePreClean",
+      "pattern": "func stagePreClean(): Int64 {"
+    },
+    {
+      "model": "ext_2492de6682_84_BenchCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/bench.cj",
+      "line": 84,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_2492de6682_91_BenchCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/bench.cj",
+      "line": 91,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_b1f323a6e3_126_BuildCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/build.cj",
+      "line": 126,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_b1f323a6e3_133_BuildCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/build.cj",
+      "line": 133,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_ed59beae04_43_BundleCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/bundle.cj",
+      "line": 43,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_ed59beae04_50_BundleCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/bundle.cj",
+      "line": 50,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_a134cd70b2_42_CheckCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/check.cj",
+      "line": 42,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_a134cd70b2_49_CheckCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/check.cj",
+      "line": 49,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_a816888ae8_112_Handle_printError",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/cjpm.cj",
+      "line": 112,
+      "symbol": "printError",
+      "pattern": "public open func printError(): Unit {"
+    },
+    {
+      "model": "ext_a816888ae8_116_Handle_printPass",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/cjpm.cj",
+      "line": 116,
+      "symbol": "printPass",
+      "pattern": "public open func printPass(): Unit {"
+    },
+    {
+      "model": "ext_a816888ae8_136_CpmCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/cjpm.cj",
+      "line": 136,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_a816888ae8_141_CpmCommand_printError",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/cjpm.cj",
+      "line": 141,
+      "symbol": "printError",
+      "pattern": "public override func printError(): Unit {"
+    },
+    {
+      "model": "ext_369b343033_46_CleanCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/clean.cj",
+      "line": 46,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_369b343033_53_CleanCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/clean.cj",
+      "line": 53,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_c81ee482bf_272_findCjc",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/common.cj",
+      "line": 272,
+      "symbol": "findCjc",
+      "pattern": "public func findCjc(): Unit {"
+    },
+    {
+      "model": "ext_8deb24c19f_18_compilerFlagError",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/compiler_flags.cj",
+      "line": 18,
+      "symbol": "compilerFlagError",
+      "pattern": "func compilerFlagError(message: String): ?ArrayList<String> {"
+    },
+    {
+      "model": "ext_19192f040f_53_InitCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/init.cj",
+      "line": 53,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_19192f040f_60_InitCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/init.cj",
+      "line": 60,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_3ce28ce7b5_100_InstallCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/install.cj",
+      "line": 100,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_3ce28ce7b5_107_InstallCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/install.cj",
+      "line": 107,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_3d5dbb1fbb_51_MapCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/map.cj",
+      "line": 51,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_3d5dbb1fbb_58_MapCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/map.cj",
+      "line": 58,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_b055c7ff36_38_PublishCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/publish.cj",
+      "line": 38,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_b055c7ff36_45_PublishCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/publish.cj",
+      "line": 45,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_7d305415e1_66_RunCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/run.cj",
+      "line": 66,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_7d305415e1_73_RunCommand_printPass",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/run.cj",
+      "line": 73,
+      "symbol": "printPass",
+      "pattern": "public override func printPass(): Unit {"
+    },
+    {
+      "model": "ext_7d305415e1_120_RunCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/run.cj",
+      "line": 120,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_50d54c1b9b_7_ShowCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/show.cj",
+      "line": 7,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_50d54c1b9b_13_ShowCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/show.cj",
+      "line": 13,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_1b336981ed_109_TestCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/test.cj",
+      "line": 109,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_1b336981ed_116_TestCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/test.cj",
+      "line": 116,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_8632dbd3c7_54_TreeCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/tree.cj",
+      "line": 54,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_8632dbd3c7_61_TreeCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/tree.cj",
+      "line": 61,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_689f3f9b54_48_UninstallCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/uninstall.cj",
+      "line": 48,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_689f3f9b54_54_UninstallCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/uninstall.cj",
+      "line": 54,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_3a4b49089a_39_UpdateCommand_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/update.cj",
+      "line": 39,
+      "symbol": "init",
+      "pattern": "init(args: Array<String>) {"
+    },
+    {
+      "model": "ext_3a4b49089a_46_UpdateCommand_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/command/update.cj",
+      "line": 46,
+      "symbol": "printHelp",
+      "pattern": "public override func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_3431781097_29_BuildScriptStep",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/build_script.cj",
+      "line": 29,
+      "symbol": "func ==(",
+      "pattern": "public operator func ==(other: BuildScriptStep): Bool {"
+    },
+    {
+      "model": "ext_3431781097_36_BuildScriptStep",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/build_script.cj",
+      "line": 36,
+      "symbol": "func !=(",
+      "pattern": "public operator func !=(other: BuildScriptStep): Bool {"
+    },
+    {
+      "model": "ext_a2f1cd2926_29_RepositoryInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/central_repository.cj",
+      "line": 29,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a2f1cd2926_49_GlobalRepoConfig_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/central_repository.cj",
+      "line": 49,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a2f1cd2926_69_SettingsConfig_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/central_repository.cj",
+      "line": 69,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_a2f1cd2926_75_SettingsConfig_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/central_repository.cj",
+      "line": 75,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_17_ImportInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 17,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_43_FullName_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 43,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_84_RequiresPackages_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 84,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_152_RequiresPackagesInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 152,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_188_makeCangjieStaticlibName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 188,
+      "symbol": "makeCangjieStaticlibName",
+      "pattern": "public func makeCangjieStaticlibName(file: String): String {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_192_makeLtoName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 192,
+      "symbol": "makeLtoName",
+      "pattern": "public func makeLtoName(file: String): String {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_207_MockSupport",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 207,
+      "symbol": "func ==(",
+      "pattern": "public override operator func ==(other: MockSupport): Bool {"
+    },
+    {
+      "model": "ext_0a4fe4eda5_216_MockSupport",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjc_dependency.cj",
+      "line": 216,
+      "symbol": "func !=(",
+      "pattern": "public override operator func !=(other: MockSupport): Bool {"
+    },
+    {
+      "model": "ext_a27c1cc046_34_Feature_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 34,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_a27c1cc046_38_Feature_builtin",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 38,
+      "symbol": "builtin",
+      "pattern": "private static func builtin(value: String): Feature {"
+    },
+    {
+      "model": "ext_a27c1cc046_74_Feature_fromString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 74,
+      "symbol": "fromString",
+      "pattern": "public static func fromString(value: String): Result<Feature, CJMPError> {"
+    },
+    {
+      "model": "ext_a27c1cc046_80_Feature_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 80,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a27c1cc046_84_Feature_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 84,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): Feature {"
+    },
+    {
+      "model": "ext_a27c1cc046_102_FeatureMappingBuilder_finish",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 102,
+      "symbol": "finish",
+      "pattern": "public func finish(): FeatureMapping {"
+    },
+    {
+      "model": "ext_a27c1cc046_117_FeatureMapping_builder",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 117,
+      "symbol": "builder",
+      "pattern": "static func builder(): FeatureMappingBuilder {"
+    },
+    {
+      "model": "ext_a27c1cc046_121_FeatureMapping_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 121,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a27c1cc046_125_FeatureMapping_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 125,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): FeatureMapping {"
+    },
+    {
+      "model": "ext_a27c1cc046_163_FeatureDeducer_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 163,
+      "symbol": "init",
+      "pattern": "public init(enabled!: Bool = true) {"
+    },
+    {
+      "model": "ext_a27c1cc046_169_FeatureDeducer_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 169,
+      "symbol": "init",
+      "pattern": "private init(it: Iterable<Feature>, mapping: FeatureMapping, enabled!: Bool = true) {"
+    },
+    {
+      "model": "ext_a27c1cc046_193_FeatureDeducer_addFeature",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 193,
+      "symbol": "addFeature",
+      "pattern": "public func addFeature(feature: Feature): FeatureDeducer {"
+    },
+    {
+      "model": "ext_a27c1cc046_197_FeatureDeducer_addFeature",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 197,
+      "symbol": "addFeature",
+      "pattern": "public func addFeature(features: Iterable<Feature>): FeatureDeducer {"
+    },
+    {
+      "model": "ext_a27c1cc046_205_FeatureDeducer_cleanFeatures",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 205,
+      "symbol": "cleanFeatures",
+      "pattern": "public func cleanFeatures(): FeatureDeducer {"
+    },
+    {
+      "model": "ext_a27c1cc046_214_FeatureDeducer_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 214,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a27c1cc046_246_CJMPPackageInfo_fromSourceSetEntry",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 246,
+      "symbol": "fromSourceSetEntry",
+      "pattern": "static func fromSourceSetEntry(modulePath: String, entry: SourceSetEntry): CJMPPackageInfo {"
+    },
+    {
+      "model": "ext_a27c1cc046_269_CJMPPackageInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 269,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a27c1cc046_305_CJMPSource_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 305,
+      "symbol": "init",
+      "pattern": "public init(modulePath: String, srcDir: String) {"
+    },
+    {
+      "model": "ext_a27c1cc046_314_CJMPSource_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 314,
+      "symbol": "init",
+      "pattern": "init(modulePath: String, mapping: HashMap<String, SourceSetEntry>, dag: DAG<String, Unit>) {"
+    },
+    {
+      "model": "ext_a27c1cc046_330_CJMPSource__sources",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 330,
+      "symbol": "_sources",
+      "pattern": "public prop _sources: Array<CJMPPackageInfo> {"
+    },
+    {
+      "model": "ext_a27c1cc046_368_CJMPSource_files",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 368,
+      "symbol": "files",
+      "pattern": "public func files(): Iterator<FileInfo> {"
+    },
+    {
+      "model": "ext_a27c1cc046_382_CJMPSource_product",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 382,
+      "symbol": "product",
+      "pattern": "public prop product: CJMPPackageInfo {"
+    },
+    {
+      "model": "ext_a27c1cc046_390_CJMPSource_allPaths",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 390,
+      "symbol": "allPaths",
+      "pattern": "public prop allPaths: Array<Path> {"
+    },
+    {
+      "model": "ext_a27c1cc046_396_CJMPSource_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 396,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a27c1cc046_421_Node_map",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 421,
+      "symbol": "map",
+      "pattern": "public func map<G>(transform: (T) -> G): Node<G> {"
+    },
+    {
+      "model": "ext_a27c1cc046_442_Location_enter",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 442,
+      "symbol": "enter",
+      "pattern": "func enter(name: String): Location {"
+    },
+    {
+      "model": "ext_a27c1cc046_456_ParseContext_getContext",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 456,
+      "symbol": "getContext",
+      "pattern": "func getContext<U>(name: String): ParseContext<U> where U <: ConfigObject<U> {"
+    },
+    {
+      "model": "ext_a27c1cc046_462_ParseContext_underlying",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 462,
+      "symbol": "underlying",
+      "pattern": "public func underlying(): ParseContext<T> {"
+    },
+    {
+      "model": "ext_a27c1cc046_487_ParseContext_parseField",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 487,
+      "symbol": "parseField",
+      "pattern": "public func parseField<U>(tobj: TomlObject, name: String): Result<Node<U>, Array<CJMPError>> where U <: ConfigObject<U> "
+    },
+    {
+      "model": "ext_a27c1cc046_596_QName_root",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 596,
+      "symbol": "root",
+      "pattern": "public prop root: String {"
+    },
+    {
+      "model": "ext_a27c1cc046_633_QName_parse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 633,
+      "symbol": "parse",
+      "pattern": "public static func parse(ctx: ParseContext<QName>, value: String): Result<QName, Array<CJMPError>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_642_typename",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 642,
+      "symbol": "typename",
+      "pattern": "public static func typename(): String {"
+    },
+    {
+      "model": "ext_a27c1cc046_656_Sequence_empty",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 656,
+      "symbol": "empty",
+      "pattern": "static func empty(): Sequence<T> {"
+    },
+    {
+      "model": "ext_a27c1cc046_662_Sequence_typename",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 662,
+      "symbol": "typename",
+      "pattern": "public static func typename(): String {"
+    },
+    {
+      "model": "ext_a27c1cc046_679_Sequence_iterator",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 679,
+      "symbol": "iterator",
+      "pattern": "public func iterator(): Iterator<Node<T>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_692_SourceSetSchema_parse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 692,
+      "symbol": "parse",
+      "pattern": "public static func parse(ctx: ParseContext<SourceSetSchema>, tobj: TomlObject): Result<SourceSetSchema, Array<CJMPError>"
+    },
+    {
+      "model": "ext_a27c1cc046_708_FeatureSchema_parse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 708,
+      "symbol": "parse",
+      "pattern": "public static func parse(ctx: ParseContext<FeatureSchema>, tobj: TomlObject): Result<FeatureSchema, Array<CJMPError>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_715_FeatureSchema_tryParseSingle",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 715,
+      "symbol": "tryParseSingle",
+      "pattern": "private static func tryParseSingle(ctx: ParseContext<FeatureSchema>, tobj: TomlObject): Result<FeatureSchema, Array<CJMP"
+    },
+    {
+      "model": "ext_a27c1cc046_724_FeatureSchema_tryParseMultiple",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 724,
+      "symbol": "tryParseMultiple",
+      "pattern": "private static func tryParseMultiple(ctx: ParseContext<FeatureSchema>, tobj: TomlObject): Result<FeatureSchema, Array<CJ"
+    },
+    {
+      "model": "ext_a27c1cc046_735_PackageSchema_parse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 735,
+      "symbol": "parse",
+      "pattern": "public static func parse(ctx: ParseContext<PackageSchema>, tobj: TomlObject): Result<PackageSchema, Array<CJMPError>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_749_CJMPConfigSchema_parse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 749,
+      "symbol": "parse",
+      "pattern": "public static func parse(ctx: ParseContext<CJMPConfigSchema>, tobj: TomlObject): Result<CJMPConfigSchema, Array<CJMPErro"
+    },
+    {
+      "model": "ext_a27c1cc046_759_parseCJMPConfigSchema",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 759,
+      "symbol": "parseCJMPConfigSchema",
+      "pattern": "public func parseCJMPConfigSchema(tv: TomlValue): Result<CJMPConfigSchema, Array<CJMPError>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_899_verifyFeatureArrayPre",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 899,
+      "symbol": "verifyFeatureArrayPre",
+      "pattern": "private func verifyFeatureArrayPre(seq: Sequence<QName>): Result<Array<Node<Feature>>, Array<CJMPError>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_1018_verifyMultiplatformPost",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1018,
+      "symbol": "verifyMultiplatformPost",
+      "pattern": "public func verifyMultiplatformPost(modulePath: String, name: String, resolveMap: ResolveMap): Result<VerifiedModuleInfo"
+    },
+    {
+      "model": "ext_a27c1cc046_1048_verifySourceSetsPost",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1048,
+      "symbol": "verifySourceSetsPost",
+      "pattern": "private func verifySourceSetsPost(modulePath: String, sourceSetDecls: Array<Node<SourceSetDecl>>, resolveMap: ResolveMap"
+    },
+    {
+      "model": "ext_a27c1cc046_1350_EnabledFeaturesPrinter_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1350,
+      "symbol": "toString",
+      "pattern": "public func toString() {"
+    },
+    {
+      "model": "ext_a27c1cc046_1361_NoSourceSetWasSelectedError_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1361,
+      "symbol": "toString",
+      "pattern": "public func toString() {"
+    },
+    {
+      "model": "ext_a27c1cc046_1391_Array_join",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1391,
+      "symbol": "join",
+      "pattern": "public func join(): Result<Array<T>, Array<E>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_1404_Result_arrErr",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1404,
+      "symbol": "arrErr",
+      "pattern": "func arrErr(): Result<T, Array<E>> {"
+    },
+    {
+      "model": "ext_a27c1cc046_1419_Node_hashCode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cjmp.cj",
+      "line": 1419,
+      "symbol": "hashCode",
+      "pattern": "public func hashCode(): Int64 {"
+    },
+    {
+      "model": "ext_bcd2c9ef19_22_execAndToTerminal",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/common_util.cj",
+      "line": 22,
+      "symbol": "execAndToTerminal",
+      "pattern": "public func execAndToTerminal(exeTool: String, arguments: Array<String>, timeout!: Option<Duration> = None,"
+    },
+    {
+      "model": "ext_bcd2c9ef19_76_execAndToFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/common_util.cj",
+      "line": 76,
+      "symbol": "execAndToFile",
+      "pattern": "public func execAndToFile(exeTool: String, arguments: ArrayList<String>, outFile: File, errFile: File,"
+    },
+    {
+      "model": "ext_81c49a9e31_90_makeDylibName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 90,
+      "symbol": "makeDylibName",
+      "pattern": "public func makeDylibName(file: String): String {"
+    },
+    {
+      "model": "ext_81c49a9e31_131_makeDylibName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 131,
+      "symbol": "makeDylibName",
+      "pattern": "public func makeDylibName(file: String): String {"
+    },
+    {
+      "model": "ext_81c49a9e31_190_makeDylibName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 190,
+      "symbol": "makeDylibName",
+      "pattern": "public func makeDylibName(file: String): String {"
+    },
+    {
+      "model": "ext_81c49a9e31_601_OutputType_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 601,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_81c49a9e31_642_CjpmState_setObjOutputRequiresExperimental",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 642,
+      "symbol": "setObjOutputRequiresExperimental",
+      "pattern": "public func setObjOutputRequiresExperimental(value: ?Bool): Unit {"
+    },
+    {
+      "model": "ext_81c49a9e31_646_CjpmState_probeObjOutputRequiresExperimental",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 646,
+      "symbol": "probeObjOutputRequiresExperimental",
+      "pattern": "private func probeObjOutputRequiresExperimental(): Bool {"
+    },
+    {
+      "model": "ext_81c49a9e31_695_CjpmState_setExperimental",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 695,
+      "symbol": "setExperimental",
+      "pattern": "public func setExperimental(value: Bool): Unit {"
+    },
+    {
+      "model": "ext_81c49a9e31_751_PkgInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 751,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_81c49a9e31_760_PkgInfo_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 760,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(_: DataModel): PkgInfo {"
+    },
+    {
+      "model": "ext_81c49a9e31_776_CommandInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 776,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_81c49a9e31_782_CommandInfo_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 782,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(_: DataModel): CommandInfo {"
+    },
+    {
+      "model": "ext_81c49a9e31_859_PackageList_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 859,
+      "symbol": "init",
+      "pattern": "init() {"
+    },
+    {
+      "model": "ext_81c49a9e31_897_PackageList_makeProductSuffixes",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 897,
+      "symbol": "makeProductSuffixes",
+      "pattern": "private static func makeProductSuffixes(packages: Iterable<ResolveItem>): HashMap<String, String> {"
+    },
+    {
+      "model": "ext_81c49a9e31_1197_Stack_push",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 1197,
+      "symbol": "push",
+      "pattern": "public func push(element: T): Unit {"
+    },
+    {
+      "model": "ext_81c49a9e31_1324_isSuperPackageExist",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/config.cj",
+      "line": 1324,
+      "symbol": "isSuperPackageExist",
+      "pattern": "public func isSuperPackageExist(fileName: String, filePath: String, isCrossBin: Bool): Bool {"
+    },
+    {
+      "model": "ext_b1fe5abc9c_9_replaceNativeInfo",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/cross_compile.cj",
+      "line": 9,
+      "symbol": "replaceNativeInfo",
+      "pattern": "public func replaceNativeInfo(oriInfo: TargetInfo, newInfo: TargetInfo): Unit {"
+    },
+    {
+      "model": "ext_424ceacfff_33_SingleVersion_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "line": 33,
+      "symbol": "init",
+      "pattern": "public init(version: String) {"
+    },
+    {
+      "model": "ext_424ceacfff_40_SingleVersion_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "line": 40,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_424ceacfff_44_SingleVersion_minVersion",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "line": 44,
+      "symbol": "minVersion",
+      "pattern": "public static func minVersion(): SingleVersion {"
+    },
+    {
+      "model": "ext_424ceacfff_100_RequireRange_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "line": 100,
+      "symbol": "init",
+      "pattern": "public init(other: RequireRange) {"
+    },
+    {
+      "model": "ext_424ceacfff_193_RequireVersion_isMatchWith",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dep_version.cj",
+      "line": 193,
+      "symbol": "isMatchWith",
+      "pattern": "public func isMatchWith(versionStr: String): Bool {"
+    },
+    {
+      "model": "ext_2b40c7aa0b_40_DepInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dependencies.cj",
+      "line": 40,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_2b40c7aa0b_160_DepInfo_updateWith",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dependencies.cj",
+      "line": 160,
+      "symbol": "updateWith",
+      "pattern": "public func updateWith(other: DepInfo): Unit {"
+    },
+    {
+      "model": "ext_2b40c7aa0b_174_DepInfo",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dependencies.cj",
+      "line": 174,
+      "symbol": "func ==(",
+      "pattern": "public operator func ==(other: DepInfo): Bool {"
+    },
+    {
+      "model": "ext_2b40c7aa0b_180_DepInfo",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/dependencies.cj",
+      "line": 180,
+      "symbol": "func !=(",
+      "pattern": "public operator func !=(other: DepInfo): Bool {"
+    },
+    {
+      "model": "ext_be095bbce3_73_EnvironmentBuilder_prepend",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 73,
+      "symbol": "prepend",
+      "pattern": "public func prepend(name: String, iter: Iterable<String>): Unit {"
+    },
+    {
+      "model": "ext_be095bbce3_88_EnvironmentBuilder_append",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 88,
+      "symbol": "append",
+      "pattern": "public func append(name: String, iter: Iterable<String>): Unit {"
+    },
+    {
+      "model": "ext_be095bbce3_92_EnvironmentBuilder_replace",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 92,
+      "symbol": "replace",
+      "pattern": "public func replace(_name: String, value: String): Unit {"
+    },
+    {
+      "model": "ext_be095bbce3_97_EnvironmentBuilder_replace",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 97,
+      "symbol": "replace",
+      "pattern": "public func replace(name: String, iter: Iterable<String>): Unit {"
+    },
+    {
+      "model": "ext_be095bbce3_112_EnvironmentBuilder_setIfAbsent",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 112,
+      "symbol": "setIfAbsent",
+      "pattern": "public func setIfAbsent(name: String, iter: Iterable<String>): Unit {"
+    },
+    {
+      "model": "ext_be095bbce3_204_EnvironmentBuilder_asVar",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 204,
+      "symbol": "asVar",
+      "pattern": "private static func asVar(v: String): String { \"%${v}%\" }"
+    },
+    {
+      "model": "ext_be095bbce3_206_EnvironmentBuilder_asVar",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/environment_builder.cj",
+      "line": 206,
+      "symbol": "asVar",
+      "pattern": "private static func asVar(v: String): String { \"$${v}\" }"
+    },
+    {
+      "model": "ext_cf13dad330_16_CLibrary_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/ffi.cj",
+      "line": 16,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_cf13dad330_35_ForeignInterfaces_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/ffi.cj",
+      "line": 35,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b55ebae5a3_34_ModuleResolve_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "line": 34,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b55ebae5a3_58_BinDeps_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "line": 58,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b55ebae5a3_190_serializeResolve",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "line": 190,
+      "symbol": "serializeResolve",
+      "pattern": "func serializeResolve(r: ResolveItem): DataModel {"
+    },
+    {
+      "model": "ext_b55ebae5a3_268_configureModuleResolveData",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "line": 268,
+      "symbol": "configureModuleResolveData",
+      "pattern": "public func configureModuleResolveData(targetDir: String, nativeDir: String, resolve: ModuleResolve,"
+    },
+    {
+      "model": "ext_b55ebae5a3_305_getExtraRuntimePaths",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "line": 305,
+      "symbol": "getExtraRuntimePaths",
+      "pattern": "public func getExtraRuntimePaths(): Array<String> {"
+    },
+    {
+      "model": "ext_b55ebae5a3_391_getForeignStr",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/history.cj",
+      "line": 391,
+      "symbol": "getForeignStr",
+      "pattern": "func getForeignStr(name: String, path: String): ArrayList<String> {"
+    },
+    {
+      "model": "ext_e81b099016_30_supportLtoForCurrentTarget",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lto_combine_capabilities.cj",
+      "line": 30,
+      "symbol": "supportLtoForCurrentTarget",
+      "pattern": "public func supportLtoForCurrentTarget(): Bool {"
+    },
+    {
+      "model": "ext_e81b099016_35_supportModuleCombineForCurrentTarget",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lto_combine_capabilities.cj",
+      "line": 35,
+      "symbol": "supportModuleCombineForCurrentTarget",
+      "pattern": "public func supportModuleCombineForCurrentTarget(): Bool {"
+    },
+    {
+      "model": "ext_e81b099016_39_isIosTarget",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lto_combine_capabilities.cj",
+      "line": 39,
+      "symbol": "isIosTarget",
+      "pattern": "public func isIosTarget(compileTarget: String): Bool {"
+    },
+    {
+      "model": "ext_e81b099016_55_supportModuleCombineForCurrentTarget",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lto_combine_capabilities.cj",
+      "line": 55,
+      "symbol": "supportModuleCombineForCurrentTarget",
+      "pattern": "public func supportModuleCombineForCurrentTarget(hasLto: Bool): Bool {"
+    },
+    {
+      "model": "ext_53293a34b3_18_reportIosCombinedRequiresLto",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/lto_combine_validation.cj",
+      "line": 18,
+      "symbol": "reportIosCombinedRequiresLto",
+      "pattern": "public func reportIosCombinedRequiresLto(): Unit {"
+    },
+    {
+      "model": "ext_416a122a31_136_ArtifactIndex_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/meta_data.cj",
+      "line": 136,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_416a122a31_169_ArtifactIndex_genFileCheckSum",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/meta_data.cj",
+      "line": 169,
+      "symbol": "genFileCheckSum",
+      "pattern": "public func genFileCheckSum(filePath: String): Bool {"
+    },
+    {
+      "model": "ext_416a122a31_209_ArtifactIndex_addOneTargetDeps",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/meta_data.cj",
+      "line": 209,
+      "symbol": "addOneTargetDeps",
+      "pattern": "func addOneTargetDeps(targetInfo: TargetInfo, targetName: String, depType: ?String): Bool {"
+    },
+    {
+      "model": "ext_416a122a31_268_MetaData_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/meta_data.cj",
+      "line": 268,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_1b2c2dee19_144_PackageConfiguration_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/package.cj",
+      "line": 144,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a8c47ed370_42_Profile_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 42,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a8c47ed370_76_BuildProfile_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 76,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a8c47ed370_108_LTOBuildProfile_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 108,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a8c47ed370_130_TestProfile_verbose",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 130,
+      "symbol": "verbose",
+      "pattern": "public prop verbose: Bool {"
+    },
+    {
+      "model": "ext_a8c47ed370_181_TestProfile_isProgressReportDisabled",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 181,
+      "symbol": "isProgressReportDisabled",
+      "pattern": "public prop isProgressReportDisabled: Bool {"
+    },
+    {
+      "model": "ext_a8c47ed370_187_TestProfile_isProgressReportBrief",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 187,
+      "symbol": "isProgressReportBrief",
+      "pattern": "public prop isProgressReportBrief: Bool {"
+    },
+    {
+      "model": "ext_a8c47ed370_215_TestProfile_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 215,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(dm: DataModel): TestProfile {"
+    },
+    {
+      "model": "ext_a8c47ed370_220_TestProfile_toStringWithoutCompilationOptions",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 220,
+      "symbol": "toStringWithoutCompilationOptions",
+      "pattern": "public func toStringWithoutCompilationOptions(): String {"
+    },
+    {
+      "model": "ext_a8c47ed370_256_RunProfile_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 256,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a8c47ed370_316_EnvInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 316,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_a8c47ed370_431_getOSPageSize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/profile.cj",
+      "line": 431,
+      "symbol": "getOSPageSize",
+      "pattern": "func getOSPageSize(): Float64 {"
+    },
+    {
+      "model": "ext_f00135c241_35_BinDependencies_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/target.cj",
+      "line": 35,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_f00135c241_68_TargetInfo_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/target.cj",
+      "line": 68,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_f00135c241_173_TargetConfig_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/target.cj",
+      "line": 173,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_f00135c241_212_TargetConfig_replaceEnvVars",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/target.cj",
+      "line": 212,
+      "symbol": "replaceEnvVars",
+      "pattern": "public func replaceEnvVars(): Unit {"
+    },
+    {
+      "model": "ext_f00135c241_218_TargetConfig_getCheckEnvVars",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/target.cj",
+      "line": 218,
+      "symbol": "getCheckEnvVars",
+      "pattern": "public func getCheckEnvVars(): ArrayList<String> {"
+    },
+    {
+      "model": "ext_4bf0bc0eff_129_TomlInfo_getDirectDependencies",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/toml.cj",
+      "line": 129,
+      "symbol": "getDirectDependencies",
+      "pattern": "public func getDirectDependencies(): HashSet<String> {"
+    },
+    {
+      "model": "ext_4bf0bc0eff_493_loadStringFromFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/toml.cj",
+      "line": 493,
+      "symbol": "loadStringFromFile",
+      "pattern": "public func loadStringFromFile(file: String): (String, Bool) {"
+    },
+    {
+      "model": "ext_4bf0bc0eff_582_verifyModuleConfigPost",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/toml.cj",
+      "line": 582,
+      "symbol": "verifyModuleConfigPost",
+      "pattern": "public func verifyModuleConfigPost(cfg: TomlInfo, path: String, isTest!: Bool = false,"
+    },
+    {
+      "model": "ext_3de32e8c80_278_safeCheck",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/verify.cj",
+      "line": 278,
+      "symbol": "safeCheck",
+      "pattern": "public func safeCheck(text: String, path: String): Bool {"
+    },
+    {
+      "model": "ext_3de32e8c80_412_fixCompileOption",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/verify.cj",
+      "line": 412,
+      "symbol": "fixCompileOption",
+      "pattern": "public func fixCompileOption(compileOption: String, configFilePath: String): String {"
+    },
+    {
+      "model": "ext_f8875652fa_60_isWasmFamilyTarget",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/wasm_target.cj",
+      "line": 60,
+      "symbol": "isWasmFamilyTarget",
+      "pattern": "public func isWasmFamilyTarget(target: String): Bool {"
+    },
+    {
+      "model": "ext_f8875652fa_74_unsupportedWasmTargetMessage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/wasm_target.cj",
+      "line": 74,
+      "symbol": "unsupportedWasmTargetMessage",
+      "pattern": "public func unsupportedWasmTargetMessage(target: String): String {"
+    },
+    {
+      "model": "ext_f8875652fa_81_wasmUnsupportedFeatureMessage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/wasm_target.cj",
+      "line": 81,
+      "symbol": "wasmUnsupportedFeatureMessage",
+      "pattern": "public func wasmUnsupportedFeatureMessage(feature: String): String {"
+    },
+    {
+      "model": "ext_8fbc920cd4_94_WorkSpace_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/config/workspace.cj",
+      "line": 94,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b54b4d9774_486_addCompileCost",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "line": 486,
+      "symbol": "addCompileCost",
+      "pattern": "func addCompileCost(compilePerformanceTargetDir : String): Unit {"
+    },
+    {
+      "model": "ext_b54b4d9774_620_splitLinkOptionTokens",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "line": 620,
+      "symbol": "splitLinkOptionTokens",
+      "pattern": "func splitLinkOptionTokens(raw: String): ArrayList<String> {"
+    },
+    {
+      "model": "ext_b54b4d9774_1380_getForcedBinDepForLinuxOrWin",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "line": 1380,
+      "symbol": "getForcedBinDepForLinuxOrWin",
+      "pattern": "func getForcedBinDepForLinuxOrWin(compileTask: CompileTask, buildConfig: BuildConfig,"
+    },
+    {
+      "model": "ext_b54b4d9774_1385_getForcedBinDepForMac",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "line": 1385,
+      "symbol": "getForcedBinDepForMac",
+      "pattern": "func getForcedBinDepForMac(compileTask: CompileTask, buildConfig: BuildConfig, binDepSet: HashSet<String>): ArrayList<St"
+    },
+    {
+      "model": "ext_b54b4d9774_1451_getDepSet",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build.cj",
+      "line": 1451,
+      "symbol": "getDepSet",
+      "pattern": "public func getDepSet(fullName: String, buildConfig: BuildConfig): HashSet<String> {"
+    },
+    {
+      "model": "ext_bc73f889bc_133_CompileTask_copy",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 133,
+      "symbol": "copy",
+      "pattern": "public func copy("
+    },
+    {
+      "model": "ext_bc73f889bc_288_initializeEngine",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 288,
+      "symbol": "initializeEngine",
+      "pattern": "private func initializeEngine(buildConfig: BuildConfig): IncrementalEngine {"
+    },
+    {
+      "model": "ext_bc73f889bc_454_createArtifactGroup_cjo",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 454,
+      "symbol": "cjo",
+      "pattern": "func cjo(): Artifact {"
+    },
+    {
+      "model": "ext_bc73f889bc_457_createArtifactGroup_artifact",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 457,
+      "symbol": "artifact",
+      "pattern": "func artifact(name: String, checkKind: ArtifactCheckKind): Artifact {"
+    },
+    {
+      "model": "ext_bc73f889bc_690_PackageSource_files",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 690,
+      "symbol": "files",
+      "pattern": "public func files(): Array<FileInfo> {"
+    },
+    {
+      "model": "ext_bc73f889bc_696_PackageSource_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 696,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_735_CompilerOptions_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 735,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_744_CompilerOptions_fromArgs",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 744,
+      "symbol": "fromArgs",
+      "pattern": "static func fromArgs(options: ArrayList<String>): CompilerOptions {"
+    },
+    {
+      "model": "ext_bc73f889bc_771_ArtifactCheckKind_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 771,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_897_Artifact_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 897,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_949_ArtifactGroup_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 949,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_1120_TaskContext_freshId",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1120,
+      "symbol": "freshId",
+      "pattern": "public func freshId(): TaskId {"
+    },
+    {
+      "model": "ext_bc73f889bc_1126_TaskContext_checkFinalized",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1126,
+      "symbol": "checkFinalized",
+      "pattern": "public func checkFinalized(): Unit {"
+    },
+    {
+      "model": "ext_bc73f889bc_1130_TaskContext_createTask",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1130,
+      "symbol": "createTask",
+      "pattern": "func createTask<R>(id!: TaskId, dependencies!: Array<TaskId>, comp!: () -> R, cache!: ?IncrementalCache = None,"
+    },
+    {
+      "model": "ext_bc73f889bc_1170_Task_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1170,
+      "symbol": "init",
+      "pattern": "init(id: TaskId, cache: ?IncrementalCache, context: TaskContext, comp: () -> T, validateCached: (T) -> Bool) {"
+    },
+    {
+      "model": "ext_bc73f889bc_1244_Task_map",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1244,
+      "symbol": "map",
+      "pattern": "public func map<U>(transform: (T) -> U): Task<U> where U <: SerializableIncData<U> {"
+    },
+    {
+      "model": "ext_bc73f889bc_1332_IncrementalEngine_askAll",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1332,
+      "symbol": "askAll",
+      "pattern": "func askAll(): Unit {"
+    },
+    {
+      "model": "ext_bc73f889bc_1729_TaskResult",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1729,
+      "symbol": "func +(",
+      "pattern": "operator func +(b: TaskResult): TaskResult {"
+    },
+    {
+      "model": "ext_bc73f889bc_1741_Array_cached",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1741,
+      "symbol": "cached",
+      "pattern": "prop cached: Bool {"
+    },
+    {
+      "model": "ext_bc73f889bc_1747_Array_fatal",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 1747,
+      "symbol": "fatal",
+      "pattern": "prop fatal: Bool {"
+    },
+    {
+      "model": "ext_bc73f889bc_2164_verifyPluginArtifactCheckKindAndLegacyRejection",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2164,
+      "symbol": "verifyPluginArtifactCheckKindAndLegacyRejection",
+      "pattern": "func verifyPluginArtifactCheckKindAndLegacyRejection(outputType: OutputType, target: String): Bool {"
+    },
+    {
+      "model": "ext_bc73f889bc_2338_verifyNativeExeAndDynamicCheckContentsAndCorruptionRebuild_runBuild",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2338,
+      "symbol": "runBuild",
+      "pattern": "func runBuild(): (TaskResult, Bool, Bool) {"
+    },
+    {
+      "model": "ext_bc73f889bc_2413_CacheItem_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2413,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_2459_IncrementalCache_remove",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2459,
+      "symbol": "remove",
+      "pattern": "func remove(id: TaskId): Unit {"
+    },
+    {
+      "model": "ext_bc73f889bc_2464_IncrementalCache_readValue",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2464,
+      "symbol": "readValue",
+      "pattern": "func readValue(id: TaskId): ?DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_2468_IncrementalCache_readInputHash",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2468,
+      "symbol": "readInputHash",
+      "pattern": "func readInputHash(id: TaskId): ?Hash {"
+    },
+    {
+      "model": "ext_bc73f889bc_2505_IncrementalCache_forceComputeDepHash",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2505,
+      "symbol": "forceComputeDepHash",
+      "pattern": "func forceComputeDepHash(dependencies: Array<TaskId>): Hash {"
+    },
+    {
+      "model": "ext_bc73f889bc_2509_IncrementalCache_readCacheFromJson",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2509,
+      "symbol": "readCacheFromJson",
+      "pattern": "private static func readCacheFromJson(cacheLocation: Path): ConcurrentHashMap<TaskId, CacheItem> {"
+    },
+    {
+      "model": "ext_bc73f889bc_2530_readJsonFileOrEmpty",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2530,
+      "symbol": "readJsonFileOrEmpty",
+      "pattern": "private func readJsonFileOrEmpty(path: Path): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_2542_writeJsonToFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2542,
+      "symbol": "writeJsonToFile",
+      "pattern": "private func writeJsonToFile(path: Path, cache: ConcurrentHashMap<TaskId, CacheItem>): Unit {"
+    },
+    {
+      "model": "ext_bc73f889bc_2659_FeatureMapping_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2659,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_bc73f889bc_2728_addStartTime",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2728,
+      "symbol": "addStartTime",
+      "pattern": "private func addStartTime(fullName: String, cmdArgs: String): Unit {"
+    },
+    {
+      "model": "ext_bc73f889bc_2736_addEndTime",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2736,
+      "symbol": "addEndTime",
+      "pattern": "private func addEndTime(fullName: String): Unit {"
+    },
+    {
+      "model": "ext_bc73f889bc_2799_makeLogFileName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_parallel.cj",
+      "line": 2799,
+      "symbol": "makeLogFileName",
+      "pattern": "private func makeLogFileName(fullName: String, target: String, sourceSetDir: String, suffix: String): String {"
+    },
+    {
+      "model": "ext_c025ce6c7c_271_writeResolvedLocks",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_script.cj",
+      "line": 271,
+      "symbol": "writeResolvedLocks",
+      "pattern": "func writeResolvedLocks(rootPath: String, rootLock: ModuleLock): Bool {"
+    },
+    {
+      "model": "ext_c025ce6c7c_367_relocateScript",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_script.cj",
+      "line": 367,
+      "symbol": "relocateScript",
+      "pattern": "func relocateScript(scriptConfig: ScriptConfig): Bool {"
+    },
+    {
+      "model": "ext_c025ce6c7c_422_getEnvBuilder",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/build_script.cj",
+      "line": 422,
+      "symbol": "getEnvBuilder",
+      "pattern": "func getEnvBuilder(ldPath: HashSet<String>): EnvironmentBuilder {"
+    },
+    {
+      "model": "ext_2e0112b1f9_334_isBinary",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/bundle.cj",
+      "line": 334,
+      "symbol": "isBinary",
+      "pattern": "func isBinary(fileInfo: FileInfo): Bool {"
+    },
+    {
+      "model": "ext_29f030b89b_128_getParentPkg",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/check.cj",
+      "line": 128,
+      "symbol": "getParentPkg",
+      "pattern": "func getParentPkg(subPkg: String): String {"
+    },
+    {
+      "model": "ext_c966033d7c_19_pluginDigest",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/compiler_plugins.cj",
+      "line": 19,
+      "symbol": "pluginDigest",
+      "pattern": "func pluginDigest(bytes: Array<Byte>): String {"
+    },
+    {
+      "model": "ext_d02ed2b76b_293_DepAnalysisEngine_resetState",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "line": 293,
+      "symbol": "resetState",
+      "pattern": "func resetState(name: String, version: String): Unit {"
+    },
+    {
+      "model": "ext_d02ed2b76b_592_DepAnalysisEngine_addDepInfo",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "line": 592,
+      "symbol": "addDepInfo",
+      "pattern": "public func addDepInfo(name: String, depInfo: DepInfo): Unit {"
+    },
+    {
+      "model": "ext_d02ed2b76b_597_DepAnalysisEngine_addDepPath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "line": 597,
+      "symbol": "addDepPath",
+      "pattern": "public func addDepPath(name: String, depPath: String): Unit {"
+    },
+    {
+      "model": "ext_d02ed2b76b_602_DepAnalysisEngine_addDepToml",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "line": 602,
+      "symbol": "addDepToml",
+      "pattern": "public func addDepToml(name: String, depToml: TomlInfo): Unit {"
+    },
+    {
+      "model": "ext_d02ed2b76b_607_DepAnalysisEngine_addDepRoot",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "line": 607,
+      "symbol": "addDepRoot",
+      "pattern": "public func addDepRoot(name: String, depRoot: String): Unit {"
+    },
+    {
+      "model": "ext_d02ed2b76b_877_DepAnalysisState_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_engine.cj",
+      "line": 877,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_db8efb5d82_1023_DepModel_updateDepIncrementalCache",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/dep_model.cj",
+      "line": 1023,
+      "symbol": "updateDepIncrementalCache",
+      "pattern": "func updateDepIncrementalCache(): Unit {"
+    },
+    {
+      "model": "ext_3f4050c4fc_37_registryCacheName",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/depot.cj",
+      "line": 37,
+      "symbol": "registryCacheName",
+      "pattern": "private func registryCacheName(key: String, baseUrl: String): String {"
+    },
+    {
+      "model": "ext_a7857f58fe_25_runExpandedCmd",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/expanded_cmd.cj",
+      "line": 25,
+      "symbol": "runExpandedCmd",
+      "pattern": "func runExpandedCmd(arguments: ArrayList<String>): Bool {"
+    },
+    {
+      "model": "ext_c51e1048b9_32_getFileList",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/file_utils.cj",
+      "line": 32,
+      "symbol": "getFileList",
+      "pattern": "func getFileList(path: String): ArrayList<FileInfo> {"
+    },
+    {
+      "model": "ext_c51e1048b9_36_getDirectoryList",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/file_utils.cj",
+      "line": 36,
+      "symbol": "getDirectoryList",
+      "pattern": "func getDirectoryList(path: String): ArrayList<FileInfo> {"
+    },
+    {
+      "model": "ext_d8afc1c325_162_GitCli_isAvailable",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/git.cj",
+      "line": 162,
+      "symbol": "isAvailable",
+      "pattern": "public func isAvailable(): Bool {"
+    },
+    {
+      "model": "ext_d8afc1c325_168_getGitStoragePath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/git.cj",
+      "line": 168,
+      "symbol": "getGitStoragePath",
+      "pattern": "func getGitStoragePath(): Path {"
+    },
+    {
+      "model": "ext_7a5a343eca_205_createTomlFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/init.cj",
+      "line": 205,
+      "symbol": "createTomlFile",
+      "pattern": "func createTomlFile(configFileName: String, tomlInfo: TomlInfo): Bool {"
+    },
+    {
+      "model": "ext_b0fccf4984_391_cleanProject",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/install.cj",
+      "line": 391,
+      "symbol": "cleanProject",
+      "pattern": "func cleanProject(installConfig: InstallConfig): Bool {"
+    },
+    {
+      "model": "ext_b0fccf4984_427_saveInstallList",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/install.cj",
+      "line": 427,
+      "symbol": "saveInstallList",
+      "pattern": "public func saveInstallList(root: String): Bool {"
+    },
+    {
+      "model": "ext_c86575d130_78_jobserverErrno",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "line": 78,
+      "symbol": "jobserverErrno",
+      "pattern": "private func jobserverErrno(): Int32 { unsafe { __errno().read() } }"
+    },
+    {
+      "model": "ext_c86575d130_81_jobserverErrno",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "line": 81,
+      "symbol": "jobserverErrno",
+      "pattern": "private func jobserverErrno(): Int32 { unsafe { __errno_location().read() } }"
+    },
+    {
+      "model": "ext_c86575d130_84_jobserverErrno",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "line": 84,
+      "symbol": "jobserverErrno",
+      "pattern": "private func jobserverErrno(): Int32 { unsafe { __error().read() } }"
+    },
+    {
+      "model": "ext_c86575d130_215_Jobserver_authFlags",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "line": 215,
+      "symbol": "authFlags",
+      "pattern": "func authFlags(): String {"
+    },
+    {
+      "model": "ext_c86575d130_360_Jobserver_closeDescriptor",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "line": 360,
+      "symbol": "closeDescriptor",
+      "pattern": "private func closeDescriptor(): Unit {"
+    },
+    {
+      "model": "ext_c86575d130_451_finishJobserver",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/jobserver.cj",
+      "line": 451,
+      "symbol": "finishJobserver",
+      "pattern": "func finishJobserver(server: Jobserver): Unit {"
+    },
+    {
+      "model": "ext_899d796ecc_39_BoundedFileLogger_console",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/logger.cj",
+      "line": 39,
+      "symbol": "console",
+      "pattern": "public func console(msg: String): Unit {"
+    },
+    {
+      "model": "ext_899d796ecc_69_BoundedFileLogger_printLogs",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/logger.cj",
+      "line": 69,
+      "symbol": "printLogs",
+      "pattern": "private static func printLogs(outLogFile: String, errLogFile: String): Bool {"
+    },
+    {
+      "model": "ext_d054b80ba3_187_isIosProjectCombineCompileTask",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_mode.cj",
+      "line": 187,
+      "symbol": "isIosProjectCombineCompileTask",
+      "pattern": "func isIosProjectCombineCompileTask(compileTask: CompileTask): Bool {"
+    },
+    {
+      "model": "ext_d054b80ba3_192_isIosModuleLtoCombineRootCompileTask",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_mode.cj",
+      "line": 192,
+      "symbol": "isIosModuleLtoCombineRootCompileTask",
+      "pattern": "func isIosModuleLtoCombineRootCompileTask(compileTask: CompileTask): Bool {"
+    },
+    {
+      "model": "ext_9bbc7856a3_20_combineAllDepsField",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_policy.cj",
+      "line": 20,
+      "symbol": "combineAllDepsField",
+      "pattern": "private func combineAllDepsField(rootName: String): String {"
+    },
+    {
+      "model": "ext_9bbc7856a3_186_validateCombinedRootHasSource",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_policy.cj",
+      "line": 186,
+      "symbol": "validateCombinedRootHasSource",
+      "pattern": "func validateCombinedRootHasSource(superPkgName: String): Bool {"
+    },
+    {
+      "model": "ext_9bbc7856a3_193_warnCombinedMacroRoot",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_policy.cj",
+      "line": 193,
+      "symbol": "warnCombinedMacroRoot",
+      "pattern": "func warnCombinedMacroRoot(superPkgName: String): Unit {"
+    },
+    {
+      "model": "ext_9bbc7856a3_198_warnCombinedPlatformUnsupported",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_policy.cj",
+      "line": 198,
+      "symbol": "warnCombinedPlatformUnsupported",
+      "pattern": "func warnCombinedPlatformUnsupported(superPkgName: String): Unit {"
+    },
+    {
+      "model": "ext_9bbc7856a3_204_warnCombinedRootOutputTypeNotDynamic",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_policy.cj",
+      "line": 204,
+      "symbol": "warnCombinedRootOutputTypeNotDynamic",
+      "pattern": "func warnCombinedRootOutputTypeNotDynamic(superPkgName: String, configFilePath: String): Unit {"
+    },
+    {
+      "model": "ext_e3dd121480_78_applyProjectCombineBuildOrder",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/lto_combine_state.cj",
+      "line": 78,
+      "symbol": "applyProjectCombineBuildOrder",
+      "pattern": "func applyProjectCombineBuildOrder(dm: DepModel, rootName: String): Unit {"
+    },
+    {
+      "model": "ext_38af675d6e_451_scanFile",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/map.cj",
+      "line": 451,
+      "symbol": "scanFile",
+      "pattern": "func scanFile(relFile: String, defaultPkg: String, content: String, query: ?SymbolQuery): ScannedFile {"
+    },
+    {
+      "model": "ext_38af675d6e_1109_renderSymbolJson",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/map.cj",
+      "line": 1109,
+      "symbol": "renderSymbolJson",
+      "pattern": "private func renderSymbolJson(s: MapSymbol): String {"
+    },
+    {
+      "model": "ext_38af675d6e_1118_renderPackageJson",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/map.cj",
+      "line": 1118,
+      "symbol": "renderPackageJson",
+      "pattern": "private func renderPackageJson(p: MapPackageSummary): String {"
+    },
+    {
+      "model": "ext_0823b71291_68_linkPackage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/package_link.cj",
+      "line": 68,
+      "symbol": "linkPackage",
+      "pattern": "public func linkPackage(libName: String, libPath: String, compileTask: CompileTask): ArrayList<String> {"
+    },
+    {
+      "model": "ext_0823b71291_110_appendOptionForBindep",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/package_link.cj",
+      "line": 110,
+      "symbol": "appendOptionForBindep",
+      "pattern": "func appendOptionForBindep(binDepMap: HashMap<String, BinDeps>, linkPkgs: HashSet<String>,"
+    },
+    {
+      "model": "ext_0823b71291_297_getIosLtoCombineNativeStaticlibCompileArgs",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/package_link.cj",
+      "line": 297,
+      "symbol": "getIosLtoCombineNativeStaticlibCompileArgs",
+      "pattern": "func getIosLtoCombineNativeStaticlibCompileArgs(): ArrayList<String> {"
+    },
+    {
+      "model": "ext_9a61b0ba1f_67_SymbolQuery_json",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/show.cj",
+      "line": 67,
+      "symbol": "json",
+      "pattern": "func json(): String {"
+    },
+    {
+      "model": "ext_8742addce1_657_getTestConditionOption",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 657,
+      "symbol": "getTestConditionOption",
+      "pattern": "func getTestConditionOption(cmdOption: HashSet<String>, conditionMap: HashMap<String, String>): Array<String> {"
+    },
+    {
+      "model": "ext_8742addce1_697_getOutput",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 697,
+      "symbol": "getOutput",
+      "pattern": "public func getOutput(targetDir: String, fullName: String, isCross: Bool): String {"
+    },
+    {
+      "model": "ext_8742addce1_1088_getTestSourceHash",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1088,
+      "symbol": "getTestSourceHash",
+      "pattern": "func getTestSourceHash(pkgSrcDir: CJMPSource): String {"
+    },
+    {
+      "model": "ext_8742addce1_1207_DummyTestFile_generateSources",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1207,
+      "symbol": "generateSources",
+      "pattern": "static func generateSources(targetDir: String, packageName: String): Unit {"
+    },
+    {
+      "model": "ext_8742addce1_1358_TestRunner_isIncremental",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1358,
+      "symbol": "isIncremental",
+      "pattern": "private static func isIncremental(testConfig: TestConfig): Bool {"
+    },
+    {
+      "model": "ext_8742addce1_1542_ExecutableTestProject_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1542,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_8742addce1_1548_ExecutableTestProject_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1548,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(_: DataModel): ExecutableTestProject {"
+    },
+    {
+      "model": "ext_8742addce1_1552_ExecutableTestProject_toJson",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1552,
+      "symbol": "toJson",
+      "pattern": "func toJson(): String {"
+    },
+    {
+      "model": "ext_8742addce1_1561_ExecutableTestModule_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1561,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_8742addce1_1567_ExecutableTestModule_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1567,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(_: DataModel): ExecutableTestModule {"
+    },
+    {
+      "model": "ext_8742addce1_1576_ExecutableTestPackage_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1576,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_8742addce1_1582_ExecutableTestPackage_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1582,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(_: DataModel): ExecutableTestPackage {"
+    },
+    {
+      "model": "ext_8742addce1_1595_TestPackageExecuteCommand_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1595,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_8742addce1_1602_TestPackageExecuteCommand_deserialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/test.cj",
+      "line": 1602,
+      "symbol": "deserialize",
+      "pattern": "public static func deserialize(_: DataModel): TestPackageExecuteCommand {"
+    },
+    {
+      "model": "ext_a57a5180a3_60_wasmJsAdapterPath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/implement/wasm_runner.cj",
+      "line": 60,
+      "symbol": "wasmJsAdapterPath",
+      "pattern": "func wasmJsAdapterPath(module: String): String {"
+    },
+    {
+      "model": "ext_2c208ebe75_15_getCommandArgs",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/main.cj",
+      "line": 15,
+      "symbol": "getCommandArgs",
+      "pattern": "func getCommandArgs(): Array<String> {"
+    },
+    {
+      "model": "ext_96369fa282_68_isLetter",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/char_util.cj",
+      "line": 68,
+      "symbol": "isLetter",
+      "pattern": "func isLetter(c: Rune): Bool {"
+    },
+    {
+      "model": "ext_afb00c8bd9_14_Comment_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/comment.cj",
+      "line": 14,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_afb00c8bd9_18_Comment_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/comment.cj",
+      "line": 18,
+      "symbol": "init",
+      "pattern": "public init(cap: Int64) {"
+    },
+    {
+      "model": "ext_afb00c8bd9_22_Comment_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/comment.cj",
+      "line": 22,
+      "symbol": "init",
+      "pattern": "public init(elements: Collection<String>) {"
+    },
+    {
+      "model": "ext_afb00c8bd9_44_Comment",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/comment.cj",
+      "line": 44,
+      "symbol": "func [](",
+      "pattern": "public operator func [](index: Int64): String {"
+    },
+    {
+      "model": "ext_afb00c8bd9_48_Comment_iterator",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/comment.cj",
+      "line": 48,
+      "symbol": "iterator",
+      "pattern": "public func iterator(): Iterator<String> {"
+    },
+    {
+      "model": "ext_afb00c8bd9_64_Comment_clear",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/comment.cj",
+      "line": 64,
+      "symbol": "clear",
+      "pattern": "public func clear(): Unit {"
+    },
+    {
+      "model": "ext_6d9b915da9_25_Encoder_encode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/encoder.cj",
+      "line": 25,
+      "symbol": "encode",
+      "pattern": "public func encode(tv: TomlValue): Unit {"
+    },
+    {
+      "model": "ext_6d9b915da9_32_Encoder_encode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/encoder.cj",
+      "line": 32,
+      "symbol": "encode",
+      "pattern": "public func encode(dm: DataModel): Unit {"
+    },
+    {
+      "model": "ext_6d9b915da9_238_Encoder_indentStr",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/encoder.cj",
+      "line": 238,
+      "symbol": "indentStr",
+      "pattern": "func indentStr(key: Key): String {"
+    },
+    {
+      "model": "ext_3abc52a8b8_14_Key_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 14,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_3abc52a8b8_18_Key_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 18,
+      "symbol": "init",
+      "pattern": "public init(cap: Int64) {"
+    },
+    {
+      "model": "ext_3abc52a8b8_22_Key_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 22,
+      "symbol": "init",
+      "pattern": "public init(elements: Collection<String>) {"
+    },
+    {
+      "model": "ext_3abc52a8b8_44_Key_cloneAppend",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 44,
+      "symbol": "cloneAppend",
+      "pattern": "public func cloneAppend(elements: Collection<String>): Key {"
+    },
+    {
+      "model": "ext_3abc52a8b8_50_Key",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 50,
+      "symbol": "func [](",
+      "pattern": "public operator func [](index: Int64): String {"
+    },
+    {
+      "model": "ext_3abc52a8b8_54_Key",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 54,
+      "symbol": "func [](",
+      "pattern": "public operator func [](range: Range<Int64>): ArrayList<String> {"
+    },
+    {
+      "model": "ext_3abc52a8b8_58_Key_iterator",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 58,
+      "symbol": "iterator",
+      "pattern": "public func iterator(): Iterator<String> {"
+    },
+    {
+      "model": "ext_3abc52a8b8_83_Key_add",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 83,
+      "symbol": "add",
+      "pattern": "public func add(piece: String): Key {"
+    },
+    {
+      "model": "ext_3abc52a8b8_89_Key_clone",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/key.cj",
+      "line": 89,
+      "symbol": "clone",
+      "pattern": "public func clone(): Key {"
+    },
+    {
+      "model": "ext_e14fbffcb7_10_LexException_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_exception.cj",
+      "line": 10,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_512f875cee_93_ITEMTYPE",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_item.cj",
+      "line": 93,
+      "symbol": "func ==(",
+      "pattern": "public operator func ==(rhs: ITEMTYPE): Bool {"
+    },
+    {
+      "model": "ext_512f875cee_97_ITEMTYPE",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_item.cj",
+      "line": 97,
+      "symbol": "func !=(",
+      "pattern": "public operator func !=(rhs: ITEMTYPE): Bool {"
+    },
+    {
+      "model": "ext_512f875cee_115_Item_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_item.cj",
+      "line": 115,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_612de9823b_105_LEXSTATE_hashCode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 105,
+      "symbol": "hashCode",
+      "pattern": "public func hashCode(): Int64 {"
+    },
+    {
+      "model": "ext_612de9823b_109_LEXSTATE",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 109,
+      "symbol": "func ==(",
+      "pattern": "public operator func ==(rhs: LEXSTATE): Bool {"
+    },
+    {
+      "model": "ext_612de9823b_113_LEXSTATE",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 113,
+      "symbol": "func !=(",
+      "pattern": "public operator func !=(rhs: LEXSTATE): Bool {"
+    },
+    {
+      "model": "ext_612de9823b_235_LexStateMachine_lexTableEnd",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 235,
+      "symbol": "lexTableEnd",
+      "pattern": "static func lexTableEnd(lex: Lexer): LEXSTATE {"
+    },
+    {
+      "model": "ext_612de9823b_445_LexStateMachine_lexArrayEnd",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 445,
+      "symbol": "lexArrayEnd",
+      "pattern": "static func lexArrayEnd(lex: Lexer): LEXSTATE {"
+    },
+    {
+      "model": "ext_612de9823b_490_LexStateMachine_lexInlineTableEnd",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 490,
+      "symbol": "lexInlineTableEnd",
+      "pattern": "static func lexInlineTableEnd(lex: Lexer): LEXSTATE {"
+    },
+    {
+      "model": "ext_612de9823b_846_LexStateMachine_lexCommentStart",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 846,
+      "symbol": "lexCommentStart",
+      "pattern": "static func lexCommentStart(lex: Lexer): LEXSTATE {"
+    },
+    {
+      "model": "ext_612de9823b_863_LexStateMachine_lexSkip",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lex_state.cj",
+      "line": 863,
+      "symbol": "lexSkip",
+      "pattern": "static func lexSkip(lex: Lexer, nextState: LEXSTATE): LEXSTATE {"
+    },
+    {
+      "model": "ext_89814f66e2_24_Position_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lexer.cj",
+      "line": 24,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_89814f66e2_134_Lexer_ignore",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lexer.cj",
+      "line": 134,
+      "symbol": "ignore",
+      "pattern": "func ignore() {"
+    },
+    {
+      "model": "ext_89814f66e2_165_Lexer_peek",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lexer.cj",
+      "line": 165,
+      "symbol": "peek",
+      "pattern": "func peek(): Rune {"
+    },
+    {
+      "model": "ext_89814f66e2_192_Lexer_errorPrevLine",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lexer.cj",
+      "line": 192,
+      "symbol": "errorPrevLine",
+      "pattern": "func errorPrevLine(e: LexException): LEXSTATE {"
+    },
+    {
+      "model": "ext_89814f66e2_202_Lexer_errorPos",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lexer.cj",
+      "line": 202,
+      "symbol": "errorPos",
+      "pattern": "func errorPos(start: Int64, length: Int64, e: LexException): LEXSTATE {"
+    },
+    {
+      "model": "ext_89814f66e2_226_Lexer_errorControlChar",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/lexer.cj",
+      "line": 226,
+      "symbol": "errorControlChar",
+      "pattern": "func errorControlChar(c: Rune): LEXSTATE {"
+    },
+    {
+      "model": "ext_c71880d56c_21_LinkedHashMap_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 21,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_c71880d56c_53_LinkedHashMap_add",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 53,
+      "symbol": "add",
+      "pattern": "public func add(all!: Collection<(K, V)>): Unit {"
+    },
+    {
+      "model": "ext_c71880d56c_70_LinkedHashMap_remove",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 70,
+      "symbol": "remove",
+      "pattern": "public func remove(all!: Collection<K>): Unit {"
+    },
+    {
+      "model": "ext_c71880d56c_75_LinkedHashMap_removeIf",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 75,
+      "symbol": "removeIf",
+      "pattern": "public func removeIf(_: (K, V) -> Bool): Unit {"
+    },
+    {
+      "model": "ext_c71880d56c_79_LinkedHashMap_clear",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 79,
+      "symbol": "clear",
+      "pattern": "public func clear(): Unit {"
+    },
+    {
+      "model": "ext_c71880d56c_84_LinkedHashMap_clone",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 84,
+      "symbol": "clone",
+      "pattern": "public func clone(): LinkedHashMap<K, V> {"
+    },
+    {
+      "model": "ext_c71880d56c_88_LinkedHashMap_keys",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 88,
+      "symbol": "keys",
+      "pattern": "public func keys(): EquatableCollection<K> {"
+    },
+    {
+      "model": "ext_c71880d56c_92_LinkedHashMap_values",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 92,
+      "symbol": "values",
+      "pattern": "public func values(): Collection<V> {"
+    },
+    {
+      "model": "ext_c71880d56c_104_LinkedHashMap_iterator",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 104,
+      "symbol": "iterator",
+      "pattern": "public func iterator(): Iterator<(K, V)> {"
+    },
+    {
+      "model": "ext_c71880d56c_108_LinkedHashMap",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 108,
+      "symbol": "func [](",
+      "pattern": "public operator func [](key: K): V {"
+    },
+    {
+      "model": "ext_c71880d56c_112_LinkedHashMap",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 112,
+      "symbol": "func [](",
+      "pattern": "public operator func [](key: K, value!: V): Unit {"
+    },
+    {
+      "model": "ext_c71880d56c_184_LinkedHashMapKeys_contains",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 184,
+      "symbol": "contains",
+      "pattern": "public func contains(all!: Collection<K>): Bool {"
+    },
+    {
+      "model": "ext_c71880d56c_189_LinkedHashMapKeys_iterator",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 189,
+      "symbol": "iterator",
+      "pattern": "public func iterator(): Iterator<K> {"
+    },
+    {
+      "model": "ext_c71880d56c_214_LinkedHashMapValues_iterator",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/linkedhashmap.cj",
+      "line": 214,
+      "symbol": "iterator",
+      "pattern": "public func iterator(): Iterator<V> {"
+    },
+    {
+      "model": "ext_0e96588ecc_16_ParseException_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parse_exception.cj",
+      "line": 16,
+      "symbol": "init",
+      "pattern": "public init(message: String, pos: Position) {"
+    },
+    {
+      "model": "ext_0e96588ecc_20_ParseException_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parse_exception.cj",
+      "line": 20,
+      "symbol": "init",
+      "pattern": "public init(message: String, pos: Position, lastKey: String) {"
+    },
+    {
+      "model": "ext_27554c3c5c_59_parse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 59,
+      "symbol": "parse",
+      "pattern": "public func parse(data: String): Parser {"
+    },
+    {
+      "model": "ext_27554c3c5c_117_Parser_nextPos",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 117,
+      "symbol": "nextPos",
+      "pattern": "func nextPos(): Item {"
+    },
+    {
+      "model": "ext_27554c3c5c_123_Parser_expect",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 123,
+      "symbol": "expect",
+      "pattern": "func expect(typ: ITEMTYPE): Item {"
+    },
+    {
+      "model": "ext_27554c3c5c_538_Parser_set",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 538,
+      "symbol": "set",
+      "pattern": "func set(key: String, val: TomlValue, typ: TomlType, pos: Position) {"
+    },
+    {
+      "model": "ext_27554c3c5c_595_Parser_addImplicit",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 595,
+      "symbol": "addImplicit",
+      "pattern": "func addImplicit(key: Key) {"
+    },
+    {
+      "model": "ext_27554c3c5c_599_Parser_removeImplicit",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 599,
+      "symbol": "removeImplicit",
+      "pattern": "func removeImplicit(key: Key) {"
+    },
+    {
+      "model": "ext_27554c3c5c_603_Parser_isImplicit",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 603,
+      "symbol": "isImplicit",
+      "pattern": "func isImplicit(key: Key): Bool {"
+    },
+    {
+      "model": "ext_27554c3c5c_607_Parser_addImplicitContext",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/parser.cj",
+      "line": 607,
+      "symbol": "addImplicitContext",
+      "pattern": "func addImplicitContext(key: Key, pos: Position) {"
+    },
+    {
+      "model": "ext_674fbe3643_93_unmarshal",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml.cj",
+      "line": 93,
+      "symbol": "unmarshal",
+      "pattern": "public func unmarshal<T>(path: String): T where T <: Serializable<T> {"
+    },
+    {
+      "model": "ext_674fbe3643_106_marshal",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml.cj",
+      "line": 106,
+      "symbol": "marshal",
+      "pattern": "public func marshal<T>(object: T): Array<Byte> where T <: Serializable<T> {"
+    },
+    {
+      "model": "ext_71e303fbc6_18_TomlException_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_exception.cj",
+      "line": 18,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_f8f11a3ad1_20_TomlBaseType_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_type.cj",
+      "line": 20,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_f8f11a3ad1_28_TomlBaseType",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_type.cj",
+      "line": 28,
+      "symbol": "func ==(",
+      "pattern": "public operator func ==(rhs: TomlBaseType): Bool {"
+    },
+    {
+      "model": "ext_f8f11a3ad1_32_TomlBaseType",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_type.cj",
+      "line": 32,
+      "symbol": "func !=(",
+      "pattern": "public operator func !=(rhs: TomlBaseType): Bool {"
+    },
+    {
+      "model": "ext_22684c3303_83_TomlString_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 83,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_101_TomlInteger_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 101,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_119_TomlFloat_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 119,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_137_TomlBoolean_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 137,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_155_TomlOffsetDatetime_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 155,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_173_TomlLocalDatetime_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 173,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_191_TomlLocalDate_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 191,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_209_TomlLocalTime_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 209,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_217_TomlArray_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 217,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_22684c3303_227_TomlArray_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 227,
+      "symbol": "init",
+      "pattern": "public init(list: Collection<TomlValue>) {"
+    },
+    {
+      "model": "ext_22684c3303_245_TomlArray",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 245,
+      "symbol": "func [](",
+      "pattern": "public operator func [](index: Int64): TomlValue {"
+    },
+    {
+      "model": "ext_22684c3303_253_TomlArray_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 253,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_261_TomlObject_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 261,
+      "symbol": "init",
+      "pattern": "public init() {"
+    },
+    {
+      "model": "ext_22684c3303_296_TomlObject",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 296,
+      "symbol": "func [](",
+      "pattern": "public operator func [](key: String): TomlValue {"
+    },
+    {
+      "model": "ext_22684c3303_304_TomlObject",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 304,
+      "symbol": "func [](",
+      "pattern": "public operator func [](key: String, value!: TomlValue): Unit {"
+    },
+    {
+      "model": "ext_22684c3303_308_TomlObject_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 308,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_326_LocalDate_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 326,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_22684c3303_348_LocalDate_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 348,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_22684c3303_376_LocalTime_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 376,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_22684c3303_416_LocalDatetime_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 416,
+      "symbol": "init",
+      "pattern": "public init("
+    },
+    {
+      "model": "ext_22684c3303_434_LocalDatetime_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/toml/toml_value.cj",
+      "line": 434,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_a6a8a62bde_18_CliFailError_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/errors.cj",
+      "line": 18,
+      "symbol": "init",
+      "pattern": "public init(errors: Iterable<String>) {"
+    },
+    {
+      "model": "ext_a6a8a62bde_49_assertion",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/errors.cj",
+      "line": 49,
+      "symbol": "assertion",
+      "pattern": "public func assertion(lambda: () -> Bool): Unit {"
+    },
+    {
+      "model": "ext_50db2faa5c_46_DAGBuilder_finish",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 46,
+      "symbol": "finish",
+      "pattern": "public func finish(): DAG<K, V> {"
+    },
+    {
+      "model": "ext_50db2faa5c_61_Node_filterEdges",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 61,
+      "symbol": "filterEdges",
+      "pattern": "func filterEdges(cond: (K) -> Bool): Node<K> {"
+    },
+    {
+      "model": "ext_50db2faa5c_83_DAG_roots",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 83,
+      "symbol": "roots",
+      "pattern": "public prop roots: Array<K> {"
+    },
+    {
+      "model": "ext_50db2faa5c_92_DAG_builder",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 92,
+      "symbol": "builder",
+      "pattern": "public static func builder(): DAGBuilder<K, V> {"
+    },
+    {
+      "model": "ext_50db2faa5c_156_DAG_map",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 156,
+      "symbol": "map",
+      "pattern": "public func map<U>(transform: (K, V) -> U): DAG<K, U> {"
+    },
+    {
+      "model": "ext_50db2faa5c_162_DAG_traverseReverse",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 162,
+      "symbol": "traverseReverse",
+      "pattern": "public func traverseReverse(from: K, onEntry: (K) -> Unit): Unit {"
+    },
+    {
+      "model": "ext_50db2faa5c_199_DAG_incoming",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 199,
+      "symbol": "incoming",
+      "pattern": "public func incoming(id: K): Array<K> {"
+    },
+    {
+      "model": "ext_50db2faa5c_203_DAG_outcoming",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 203,
+      "symbol": "outcoming",
+      "pattern": "public func outcoming(id: K): Array<K> {"
+    },
+    {
+      "model": "ext_50db2faa5c_209_DAG_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 209,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_50db2faa5c_233_Node_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/graph.cj",
+      "line": 233,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_e6d4679f8e_23_normalizeLocale",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/i18n.cj",
+      "line": 23,
+      "symbol": "normalizeLocale",
+      "pattern": "private func normalizeLocale(raw: String): String {"
+    },
+    {
+      "model": "ext_3a966903af_94_Result_unit",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/result.cj",
+      "line": 94,
+      "symbol": "unit",
+      "pattern": "public func unit(): Result<Unit, E> {"
+    },
+    {
+      "model": "ext_82133f5e6b_44_PackageFqName_init",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/util.cj",
+      "line": 44,
+      "symbol": "init",
+      "pattern": "public init(value: String) {"
+    },
+    {
+      "model": "ext_82133f5e6b_134_WithDefault_modify",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/util.cj",
+      "line": 134,
+      "symbol": "modify",
+      "pattern": "public mut func modify(value: T) {"
+    },
+    {
+      "model": "ext_82133f5e6b_146_unorderedHash",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/util.cj",
+      "line": 146,
+      "symbol": "unorderedHash",
+      "pattern": "public func unorderedHash(iter: Iterable<Hash>): Hash {"
+    },
+    {
+      "model": "ext_82133f5e6b_151_unorderedHash",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/util/util.cj",
+      "line": 151,
+      "symbol": "unorderedHash",
+      "pattern": "public func unorderedHash<T>(iter: Iterable<T>): Hash where T <: Hashable {"
+    },
+    {
+      "model": "ext_cf01499e3f_134_CjoPublicationEvents_lastErrno",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/watcher/events_darwin.cj",
+      "line": 134,
+      "symbol": "lastErrno",
+      "pattern": "private func lastErrno(): Int32 { unsafe { __error().read() } }"
+    },
+    {
+      "model": "ext_311b62cb1f_79_CjoPublicationEvents_arm",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/watcher/events_windows.cj",
+      "line": 79,
+      "symbol": "arm",
+      "pattern": "private func arm(index: Int64): Unit {"
+    },
+    {
+      "model": "ext_2df8fc3f84_62_CjoPublicationWatcher_stop",
+      "repo": "cjcj-tools",
+      "file": "packages/cjpm/src/watcher/publication.cj",
+      "line": 62,
+      "symbol": "stop",
+      "pattern": "public func stop(): Unit { synchronized(mutex) { stopped = true } }"
+    },
+    {
+      "model": "ext_83617f206b_4_record",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/platform/windows/live.cj",
+      "line": 4,
+      "symbol": "record",
+      "pattern": "func record(_: Array<String>): Int64 {"
+    },
+    {
+      "model": "ext_83617f206b_8_dumpHeap",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/platform/windows/live.cj",
+      "line": 8,
+      "symbol": "dumpHeap",
+      "pattern": "func dumpHeap(_: Int32, _: String): Int64 {"
+    },
+    {
+      "model": "ext_0ddd9e1d6d_27_Cursor_count",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/hprof.cj",
+      "line": 27,
+      "symbol": "count",
+      "pattern": "func count(): Int64 { Int64(number(4)) }"
+    },
+    {
+      "model": "ext_0ddd9e1d6d_104_Profile_load",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/hprof.cj",
+      "line": 104,
+      "symbol": "load",
+      "pattern": "static func load(path: String): Profile {"
+    },
+    {
+      "model": "ext_10822ada2c_82_HttpView_snapshot",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/http.cj",
+      "line": 82,
+      "symbol": "snapshot",
+      "pattern": "func snapshot(): String {"
+    },
+    {
+      "model": "ext_ee693589a7_26_Jni_slot",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 26,
+      "symbol": "slot",
+      "pattern": "func slot(index: Int64): JObject { unsafe { (env.read()+index).read() } }"
+    },
+    {
+      "model": "ext_ee693589a7_27_Jni_pending",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 27,
+      "symbol": "pending",
+      "pattern": "func pending(): Bool { unsafe { CFunc<(JEnv)->UInt8>(slot(228))(env) != 0 } }"
+    },
+    {
+      "model": "ext_ee693589a7_31_Jni_find",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 31,
+      "symbol": "find",
+      "pattern": "func find(name: String): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_36_Jni_method",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 36,
+      "symbol": "method",
+      "pattern": "func method(cls: JObject, name: String, signature: String): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_41_Jni_field",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 41,
+      "symbol": "field",
+      "pattern": "func field(cls: JObject, name: String, signature: String): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_47_Jni_allocate",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 47,
+      "symbol": "allocate",
+      "pattern": "func allocate(name: String): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_52_Jni_klass",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 52,
+      "symbol": "klass",
+      "pattern": "func klass(obj: JObject): JObject { checked(unsafe { CFunc<(JEnv,JObject)->JObject>(slot(31))(env,obj) }) }"
+    },
+    {
+      "model": "ext_ee693589a7_53_Jni_setObject",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 53,
+      "symbol": "setObject",
+      "pattern": "func setObject(obj: JObject, name: String, signature: String, value: JObject): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_58_Jni_setInt",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 58,
+      "symbol": "setInt",
+      "pattern": "func setInt(obj: JObject, name: String, value: Int32): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_63_Jni_setLong",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 63,
+      "symbol": "setLong",
+      "pattern": "func setLong(obj: JObject, name: String, value: Int64): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_68_Jni_setDouble",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 68,
+      "symbol": "setDouble",
+      "pattern": "func setDouble(obj: JObject, name: String, value: Float64): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_114_Jni_setString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 114,
+      "symbol": "setString",
+      "pattern": "func setString(obj: JObject, name: String, text: String): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_117_Jni_list",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 117,
+      "symbol": "list",
+      "pattern": "func list(): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_135_Jni_listGet",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 135,
+      "symbol": "listGet",
+      "pattern": "func listGet(obj: JObject, index: Int32): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_251_Java_com_cjprof_jni_Cjprof_initialize",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 251,
+      "symbol": "Java_com_cjprof_jni_Cjprof_initialize",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_initialize(env: JEnv, _: JObject): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_261_Java_com_cjprof_jni_Cjprof_cleanHeapSnapshotFiles",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 261,
+      "symbol": "Java_com_cjprof_jni_Cjprof_cleanHeapSnapshotFiles",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_cleanHeapSnapshotFiles(env: JEnv, _: JObject, ids: JObject): Unit {"
+    },
+    {
+      "model": "ext_ee693589a7_266_Java_com_cjprof_jni_Cjprof_queryAllHeapSnapshot",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 266,
+      "symbol": "Java_com_cjprof_jni_Cjprof_queryAllHeapSnapshot",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_queryAllHeapSnapshot(env: JEnv, _: JObject): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_271_Java_com_cjprof_jni_Cjprof_getSnapshotIDByFilePath",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 271,
+      "symbol": "Java_com_cjprof_jni_Cjprof_getSnapshotIDByFilePath",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_getSnapshotIDByFilePath(env: JEnv, _: JObject, path: JObject): Int64 {"
+    },
+    {
+      "model": "ext_ee693589a7_276_Java_com_cjprof_jni_Cjprof_getConstructorNodesBySnapshotID",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 276,
+      "symbol": "Java_com_cjprof_jni_Cjprof_getConstructorNodesBySnapshotID",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_getConstructorNodesBySnapshotID(env: JEnv, _: JObject, id: Int64): JObject {"
+    },
+    {
+      "model": "ext_ee693589a7_281_Java_com_cjprof_jni_Cjprof_getRootNodesBySnapshotID",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 281,
+      "symbol": "Java_com_cjprof_jni_Cjprof_getRootNodesBySnapshotID",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_getRootNodesBySnapshotID(env: JEnv, _: JObject, id: Int64, types: JObject): JObje"
+    },
+    {
+      "model": "ext_ee693589a7_286_Java_com_cjprof_jni_Cjprof_getRootDiffNodesBySnapshotID",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 286,
+      "symbol": "Java_com_cjprof_jni_Cjprof_getRootDiffNodesBySnapshotID",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_getRootDiffNodesBySnapshotID(env: JEnv, _: JObject, base: Int64, target: Int64, t"
+    },
+    {
+      "model": "ext_ee693589a7_291_Java_com_cjprof_jni_Cjprof_expandConstructorNode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 291,
+      "symbol": "Java_com_cjprof_jni_Cjprof_expandConstructorNode",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_expandConstructorNode(env: JEnv, _: JObject, snapshot: Int64, id: Int64, start: I"
+    },
+    {
+      "model": "ext_ee693589a7_296_Java_com_cjprof_jni_Cjprof_expandConstructorDiffNode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 296,
+      "symbol": "Java_com_cjprof_jni_Cjprof_expandConstructorDiffNode",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_expandConstructorDiffNode(env: JEnv, _: JObject, base: Int64, target: Int64, id: "
+    },
+    {
+      "model": "ext_ee693589a7_301_Java_com_cjprof_jni_Cjprof_expandInstanceNode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 301,
+      "symbol": "Java_com_cjprof_jni_Cjprof_expandInstanceNode",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_expandInstanceNode(env: JEnv, _: JObject, snapshot: Int64, id: Int64, start: Int3"
+    },
+    {
+      "model": "ext_ee693589a7_306_Java_com_cjprof_jni_Cjprof_expandInstanceDiffNode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 306,
+      "symbol": "Java_com_cjprof_jni_Cjprof_expandInstanceDiffNode",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_expandInstanceDiffNode(env: JEnv, _: JObject, base: Int64, target: Int64, id: Int"
+    },
+    {
+      "model": "ext_ee693589a7_311_Java_com_cjprof_jni_Cjprof_expandDetailNode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 311,
+      "symbol": "Java_com_cjprof_jni_Cjprof_expandDetailNode",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_expandDetailNode(env: JEnv, _: JObject, snapshot: Int64, id: Int64, reference: UI"
+    },
+    {
+      "model": "ext_ee693589a7_316_Java_com_cjprof_jni_Cjprof_expandDetailDiffNode",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 316,
+      "symbol": "Java_com_cjprof_jni_Cjprof_expandDetailDiffNode",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_expandDetailDiffNode(env: JEnv, _: JObject, base: Int64, target: Int64, id: Int64"
+    },
+    {
+      "model": "ext_ee693589a7_321_Java_com_cjprof_jni_Cjprof_querySnapshotComparison",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 321,
+      "symbol": "Java_com_cjprof_jni_Cjprof_querySnapshotComparison",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_querySnapshotComparison(env: JEnv, _: JObject, base: Int64, target: Int64): JObje"
+    },
+    {
+      "model": "ext_ee693589a7_336_Java_com_cjprof_jni_Cjprof_querySnapshotCountOfResults",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 336,
+      "symbol": "Java_com_cjprof_jni_Cjprof_querySnapshotCountOfResults",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_querySnapshotCountOfResults(env: JEnv, _: JObject, keyword: JObject, ignoreCase: "
+    },
+    {
+      "model": "ext_ee693589a7_341_Java_com_cjprof_jni_Cjprof_querySnapshotNodeByIndex",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 341,
+      "symbol": "Java_com_cjprof_jni_Cjprof_querySnapshotNodeByIndex",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_querySnapshotNodeByIndex(env: JEnv, _: JObject, keyword: JObject, ignoreCase: UIn"
+    },
+    {
+      "model": "ext_ee693589a7_346_Java_com_cjprof_jni_Cjprof_queryComparisonCountOfResults",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 346,
+      "symbol": "Java_com_cjprof_jni_Cjprof_queryComparisonCountOfResults",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_queryComparisonCountOfResults(env: JEnv, _: JObject, keyword: JObject, ignoreCase"
+    },
+    {
+      "model": "ext_ee693589a7_351_Java_com_cjprof_jni_Cjprof_queryComparisonNodeByIndex",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/jni.cj",
+      "line": 351,
+      "symbol": "Java_com_cjprof_jni_Cjprof_queryComparisonNodeByIndex",
+      "pattern": "public func Java_com_cjprof_jni_Cjprof_queryComparisonNodeByIndex(env: JEnv, _: JObject, keyword: JObject, ignoreCase: U"
+    },
+    {
+      "model": "ext_0afb1a0d46_16_joinJson",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/json.cj",
+      "line": 16,
+      "symbol": "joinJson",
+      "pattern": "func joinJson(items: ArrayList<String>): String { \"[\" + String.join(items.toArray(), delimiter: \",\") + \"]\" }"
+    },
+    {
+      "model": "ext_0f81d0f4b5_7_help",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/main.cj",
+      "line": 7,
+      "symbol": "help",
+      "pattern": "func help(): Unit {"
+    },
+    {
+      "model": "ext_0f81d0f4b5_11_heapHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/main.cj",
+      "line": 11,
+      "symbol": "heapHelp",
+      "pattern": "func heapHelp(): Unit {"
+    },
+    {
+      "model": "ext_131ddf00f2_36_systemError",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/record.cj",
+      "line": 36,
+      "symbol": "systemError",
+      "pattern": "func systemError():Int32 { unsafe { __errno_location().read() } }"
+    },
+    {
+      "model": "ext_131ddf00f2_129_RecordSession_start",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/record.cj",
+      "line": 129,
+      "symbol": "start",
+      "pattern": "func start(pid:Int32):Unit {"
+    },
+    {
+      "model": "ext_131ddf00f2_216_runRecordNative",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/record.cj",
+      "line": 216,
+      "symbol": "runRecordNative",
+      "pattern": "func runRecordNative(_:CPointer<Unit>):CPointer<Unit>{"
+    },
+    {
+      "model": "ext_131ddf00f2_219_recordHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/record.cj",
+      "line": 219,
+      "symbol": "recordHelp",
+      "pattern": "func recordHelp():Unit {"
+    },
+    {
+      "model": "ext_ee42253741_41_xml",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/report.cj",
+      "line": 41,
+      "symbol": "xml",
+      "pattern": "func xml(s: String): String {"
+    },
+    {
+      "model": "ext_ee42253741_44_staticRoot",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/report.cj",
+      "line": 44,
+      "symbol": "staticRoot",
+      "pattern": "func staticRoot(): String {"
+    },
+    {
+      "model": "ext_cda180d370_57_snapshotBytes",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/snapshot.cj",
+      "line": 57,
+      "symbol": "snapshotBytes",
+      "pattern": "func snapshotBytes(value: UInt64): UInt64 { value & 0xffffffff }"
+    },
+    {
+      "model": "ext_cda180d370_176_SnapshotStore_snapshotId",
+      "repo": "cjcj-tools",
+      "file": "packages/cjprof/src/snapshot.cj",
+      "line": 176,
+      "symbol": "snapshotId",
+      "pattern": "func snapshotId(path: String): UInt64 { try { return snapshotHash(canonicalize(path).toString()) } catch (_: Exception) "
+    },
+    {
+      "model": "ext_7e7371779b_103_usage",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "line": 103,
+      "symbol": "usage",
+      "pattern": "func usage() {"
+    },
+    {
+      "model": "ext_7e7371779b_127_printVersion",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "line": 127,
+      "symbol": "printVersion",
+      "pattern": "func printVersion() {"
+    },
+    {
+      "model": "ext_7e7371779b_131_needMoreInformation",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "line": 131,
+      "symbol": "needMoreInformation",
+      "pattern": "func needMoreInformation() {"
+    },
+    {
+      "model": "ext_7e7371779b_146_getFileContent",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "line": 146,
+      "symbol": "getFileContent",
+      "pattern": "func getFileContent(fileName: String): (Array<Byte>, Bool) {"
+    },
+    {
+      "model": "ext_7e7371779b_186_byteArrayListToString",
+      "repo": "cjcj-tools",
+      "file": "packages/cjtrace-recover/src/cjtrace-recover.cj",
+      "line": 186,
+      "symbol": "byteArrayListToString",
+      "pattern": "func byteArrayListToString(arrList: ArrayList<Byte>) {"
+    },
+    {
+      "model": "ext_eaf977ba2f_184_A2CJ_transInterface",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 184,
+      "symbol": "transInterface",
+      "pattern": "public func transInterface(objectType: ObjectType): Tokens {"
+    },
+    {
+      "model": "ext_eaf977ba2f_191_A2CJ_transClass",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 191,
+      "symbol": "transClass",
+      "pattern": "public func transClass(objectType: ObjectType): Tokens {"
+    },
+    {
+      "model": "ext_eaf977ba2f_198_A2CJ_transMethod",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 198,
+      "symbol": "transMethod",
+      "pattern": "public func transMethod(methodType: MethodType): Tokens {"
+    },
+    {
+      "model": "ext_eaf977ba2f_203_A2CJ_transType",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 203,
+      "symbol": "transType",
+      "pattern": "public func transType(typeType: TypeType): Tokens {"
+    },
+    {
+      "model": "ext_eaf977ba2f_211_A2CJ_transConst",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 211,
+      "symbol": "transConst",
+      "pattern": "public func transConst(constType: VariableType): Tokens {"
+    },
+    {
+      "model": "ext_eaf977ba2f_217_A2CJ_transEnum",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 217,
+      "symbol": "transEnum",
+      "pattern": "public func transEnum(enumType: EnumType): Tokens {"
+    },
+    {
+      "model": "ext_eaf977ba2f_223_A2CJ_addHeader",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 223,
+      "symbol": "addHeader",
+      "pattern": "public func addHeader(out: Tokens): Unit {"
+    },
+    {
+      "model": "ext_eaf977ba2f_252_A2CJ_addImport",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 252,
+      "symbol": "addImport",
+      "pattern": "public func addImport(gconfig: GlobalConfig, out: Tokens): Unit {"
+    },
+    {
+      "model": "ext_eaf977ba2f_279_A2CJ_handleDefault",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 279,
+      "symbol": "handleDefault",
+      "pattern": "public func handleDefault(out: Tokens): Unit {"
+    },
+    {
+      "model": "ext_eaf977ba2f_284_A2CJ_handleAsyncPlan",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/entry/hle.cj",
+      "line": 284,
+      "symbol": "handleAsyncPlan",
+      "pattern": "public func handleAsyncPlan(out: Tokens): Unit {"
+    },
+    {
+      "model": "ext_3f5528a9bb_96_printHelp",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/main.cj",
+      "line": 96,
+      "symbol": "printHelp",
+      "pattern": "func printHelp(): Unit {"
+    },
+    {
+      "model": "ext_3f5528a9bb_259_installedHlePath",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/main.cj",
+      "line": 259,
+      "symbol": "installedHlePath",
+      "pattern": "func installedHlePath(relative: String): String {"
+    },
+    {
+      "model": "ext_3f5528a9bb_356_parseOneFiles",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/main.cj",
+      "line": 356,
+      "symbol": "parseOneFiles",
+      "pattern": "func parseOneFiles(moduleNameTemp: String): Unit {"
+    },
+    {
+      "model": "ext_3f5528a9bb_436_getFileName",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/main.cj",
+      "line": 436,
+      "symbol": "getFileName",
+      "pattern": "func getFileName(arkpath: String): String {"
+    },
+    {
+      "model": "ext_3f5528a9bb_549_getArrayFromJson",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/main.cj",
+      "line": 549,
+      "symbol": "getArrayFromJson",
+      "pattern": "func getArrayFromJson(dataModel: DataModelStruct, key: String): JsonArray {"
+    },
+    {
+      "model": "ext_b390a961dc_79_addUserDefinedName",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 79,
+      "symbol": "addUserDefinedName",
+      "pattern": "public func addUserDefinedName(name: String): Unit {"
+    },
+    {
+      "model": "ext_b390a961dc_85_isUserDefinedName",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 85,
+      "symbol": "isUserDefinedName",
+      "pattern": "public func isUserDefinedName(name: String): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_581_TypeParameter_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 581,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b390a961dc_616_EnumType_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 616,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b390a961dc_688_MethodType_isStatic",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 688,
+      "symbol": "isStatic",
+      "pattern": "public func isStatic(): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_693_MethodType_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 693,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b390a961dc_732_MethodType",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 732,
+      "symbol": "func ==(",
+      "pattern": "public override operator func ==(that: MethodType): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_744_MethodType",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 744,
+      "symbol": "func !=(",
+      "pattern": "public override operator func !=(that: MethodType): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_765_VariableType_signature",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 765,
+      "symbol": "signature",
+      "pattern": "public func signature(): String {"
+    },
+    {
+      "model": "ext_b390a961dc_770_VariableType_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 770,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b390a961dc_815_TypeType_signature",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 815,
+      "symbol": "signature",
+      "pattern": "public func signature(): String {"
+    },
+    {
+      "model": "ext_b390a961dc_852_TypeType_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 852,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b390a961dc_935_Property_isReadOnly",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 935,
+      "symbol": "isReadOnly",
+      "pattern": "public func isReadOnly(): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_939_Property_isStatic",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 939,
+      "symbol": "isStatic",
+      "pattern": "public func isStatic(): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_943_Property_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 943,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_b390a961dc_1001_ObjectType",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 1001,
+      "symbol": "func ==(",
+      "pattern": "public operator func ==(that: ObjectType): Bool {"
+    },
+    {
+      "model": "ext_b390a961dc_1006_ObjectType",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 1006,
+      "symbol": "func !=(",
+      "pattern": "public operator func !=(that: ObjectType) {"
+    },
+    {
+      "model": "ext_b390a961dc_1036_ObjectType_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/common.cj",
+      "line": 1036,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_f004cf2271_11_createArkAPICallAsync",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_ark_api_call_async.cj",
+      "line": 11,
+      "symbol": "createArkAPICallAsync",
+      "pattern": "public func createArkAPICallAsync(gconfig: GlobalConfig): String {"
+    },
+    {
+      "model": "ext_5520cc3a0e_11_createBuildGn",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_build_gn.cj",
+      "line": 11,
+      "symbol": "createBuildGn",
+      "pattern": "public func createBuildGn(gconfig: GlobalConfig): String {"
+    },
+    {
+      "model": "ext_69d2a7ab99_11_createBusinessExceptionKit",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_business_exception.cj",
+      "line": 11,
+      "symbol": "createBusinessExceptionKit",
+      "pattern": "public func createBusinessExceptionKit(gconfig: GlobalConfig): String {"
+    },
+    {
+      "model": "ext_69d2a7ab99_16_getBusinessExceptionContent",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_business_exception.cj",
+      "line": 16,
+      "symbol": "getBusinessExceptionContent",
+      "pattern": "private func getBusinessExceptionContent(moduleName: String): String {"
+    },
+    {
+      "model": "ext_69d2a7ab99_20_getBusinessExceptionHeader",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_business_exception.cj",
+      "line": 20,
+      "symbol": "getBusinessExceptionHeader",
+      "pattern": "private func getBusinessExceptionHeader(moduleName: String): String {"
+    },
+    {
+      "model": "ext_69d2a7ab99_55_getBusinessExceptionClassFields",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_business_exception.cj",
+      "line": 55,
+      "symbol": "getBusinessExceptionClassFields",
+      "pattern": "private func getBusinessExceptionClassFields(): String {"
+    },
+    {
+      "model": "ext_69d2a7ab99_93_getBusinessExceptionClassMethods",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_business_exception.cj",
+      "line": 93,
+      "symbol": "getBusinessExceptionClassMethods",
+      "pattern": "private func getBusinessExceptionClassMethods(): String {"
+    },
+    {
+      "model": "ext_69d2a7ab99_126_getBusinessExceptionBody",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_business_exception.cj",
+      "line": 126,
+      "symbol": "getBusinessExceptionBody",
+      "pattern": "private func getBusinessExceptionBody(): String {"
+    },
+    {
+      "model": "ext_16eadc6108_11_createCallbackManager",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/create_callback_manager.cj",
+      "line": 11,
+      "symbol": "createCallbackManager",
+      "pattern": "public func createCallbackManager(gconfig: GlobalConfig): String {"
+    },
+    {
+      "model": "ext_5e8eefe736_152_GlobalConfig_showConfig",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/global_config.cj",
+      "line": 152,
+      "symbol": "showConfig",
+      "pattern": "public func showConfig(): Unit {"
+    },
+    {
+      "model": "ext_5e8eefe736_169_GlobalConfig_getCjModuleNameForTpc",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/global_config.cj",
+      "line": 169,
+      "symbol": "getCjModuleNameForTpc",
+      "pattern": "public func getCjModuleNameForTpc(): String {"
+    },
+    {
+      "model": "ext_2b75bf9f37_83_TransEnum_addKey",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_enum.cj",
+      "line": 83,
+      "symbol": "addKey",
+      "pattern": "private func addKey(k: String): Unit {"
+    },
+    {
+      "model": "ext_2b75bf9f37_132_TransEnum_addGetJSV",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_enum.cj",
+      "line": 132,
+      "symbol": "addGetJSV",
+      "pattern": "private func addGetJSV() {"
+    },
+    {
+      "model": "ext_2b75bf9f37_156_TransEnum_addParseJSV",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_enum.cj",
+      "line": 156,
+      "symbol": "addParseJSV",
+      "pattern": "private func addParseJSV() {"
+    },
+    {
+      "model": "ext_2b75bf9f37_169_TransEnum_addTryParseJSV",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_enum.cj",
+      "line": 169,
+      "symbol": "addTryParseJSV",
+      "pattern": "private func addTryParseJSV() {"
+    },
+    {
+      "model": "ext_93b8e372cf_115_TransMethod_generateFunc",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_method.cj",
+      "line": 115,
+      "symbol": "generateFunc",
+      "pattern": "public func generateFunc(): Tokens {"
+    },
+    {
+      "model": "ext_93b8e372cf_189_TransMethod_generateMemberFunc",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_method.cj",
+      "line": 189,
+      "symbol": "generateMemberFunc",
+      "pattern": "public func generateMemberFunc(): Tokens {"
+    },
+    {
+      "model": "ext_93b8e372cf_257_TransMethod_paramListToCJ",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_method.cj",
+      "line": 257,
+      "symbol": "paramListToCJ",
+      "pattern": "public func paramListToCJ(parameters!: ArrayList<TsParameter> = this.methodType.parameters): Tokens {"
+    },
+    {
+      "model": "ext_93b8e372cf_271_TransMethod_parametersToJS",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_method.cj",
+      "line": 271,
+      "symbol": "parametersToJS",
+      "pattern": "public func parametersToJS(ctx: Tokens, parameters!: ArrayList<TsParameter> = this.methodType.parameters): Array<Tokens>"
+    },
+    {
+      "model": "ext_93b8e372cf_305_TransMethod_handleAsyncCallBack",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_method.cj",
+      "line": 305,
+      "symbol": "handleAsyncCallBack",
+      "pattern": "func handleAsyncCallBack(): Tokens {"
+    },
+    {
+      "model": "ext_93b8e372cf_431_TransMethod_processOffEvent",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_method.cj",
+      "line": 431,
+      "symbol": "processOffEvent",
+      "pattern": "private func processOffEvent(isMember: Bool, apiCallParamsToJS: Tokens, paramToken: Tokens,"
+    },
+    {
+      "model": "ext_aab62193ed_356_TransObject_appendPropAssignment",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_object.cj",
+      "line": 356,
+      "symbol": "appendPropAssignment",
+      "pattern": "private func appendPropAssignment(assignment: Tokens, arkProp: Property): Unit {"
+    },
+    {
+      "model": "ext_aab62193ed_511_TransObject_genSet",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/trans_object.cj",
+      "line": 511,
+      "symbol": "genSet",
+      "pattern": "func genSet(arkProp: Property, propAccess: Tokens, toValue: Tokens): Tokens {"
+    },
+    {
+      "model": "ext_1eb86323bf_38_TsType_fromSExp",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/ts_type.cj",
+      "line": 38,
+      "symbol": "fromSExp",
+      "pattern": "public static func fromSExp(exp: String): TsType {"
+    },
+    {
+      "model": "ext_1eb86323bf_110_TsParameter_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/ts_type.cj",
+      "line": 110,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_1eb86323bf_114_TsParameter_serialize",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/ts_type.cj",
+      "line": 114,
+      "symbol": "serialize",
+      "pattern": "public func serialize(): DataModel {"
+    },
+    {
+      "model": "ext_1eb86323bf_134_TsGeneric_toString",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/ts_type.cj",
+      "line": 134,
+      "symbol": "toString",
+      "pattern": "public func toString(): String {"
+    },
+    {
+      "model": "ext_26df1af9e0_13_TsType_toCJType",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/type_conversion.cj",
+      "line": 13,
+      "symbol": "toCJType",
+      "pattern": "public func toCJType(): String {"
+    },
+    {
+      "model": "ext_26df1af9e0_17_TsType_toCJTypeTokens",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/type_conversion.cj",
+      "line": 17,
+      "symbol": "toCJTypeTokens",
+      "pattern": "public func toCJTypeTokens(): Tokens {"
+    },
+    {
+      "model": "ext_26df1af9e0_24_TsType_toJSValue",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/type_conversion.cj",
+      "line": 24,
+      "symbol": "toJSValue",
+      "pattern": "public func toJSValue(gconfig: GlobalConfig, targetObj: Tokens, ctxParam: Tokens, isOptional!: Bool = false,"
+    },
+    {
+      "model": "ext_26df1af9e0_32_TsType_fromJSValue",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/type_conversion.cj",
+      "line": 32,
+      "symbol": "fromJSValue",
+      "pattern": "public func fromJSValue(gconfig: GlobalConfig, targetObj: Tokens, ctxParam: Tokens, isOptional!: Bool = false,"
+    },
+    {
+      "model": "ext_26df1af9e0_81_toCJType_opt",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/type_conversion.cj",
+      "line": 81,
+      "symbol": "opt",
+      "pattern": "func opt(p: TsParameter) {"
+    },
+    {
+      "model": "ext_fe3b25f5eb_403_TypeParser_syntaxError",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/type_parser.cj",
+      "line": 403,
+      "symbol": "syntaxError",
+      "pattern": "func syntaxError(expect: String, tok: SExpToken) {"
+    },
+    {
+      "model": "ext_7533ec6411_89_escapeComment",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/util.cj",
+      "line": 89,
+      "symbol": "escapeComment",
+      "pattern": "public func escapeComment(s: String): String {"
+    },
+    {
+      "model": "ext_7533ec6411_145_trimPackageBlanks",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/util.cj",
+      "line": 145,
+      "symbol": "trimPackageBlanks",
+      "pattern": "private func trimPackageBlanks(s: String): String {"
+    },
+    {
+      "model": "ext_7533ec6411_175_escapeRawComment",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/util.cj",
+      "line": 175,
+      "symbol": "escapeRawComment",
+      "pattern": "public func escapeRawComment(comment: String): String {"
+    },
+    {
+      "model": "ext_7533ec6411_267_transAsyncCallback",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/util.cj",
+      "line": 267,
+      "symbol": "transAsyncCallback",
+      "pattern": "public func transAsyncCallback(typeStr: String): String {"
+    },
+    {
+      "model": "ext_7533ec6411_366_declareCallbackManager",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/util.cj",
+      "line": 366,
+      "symbol": "declareCallbackManager",
+      "pattern": "public func declareCallbackManager(): Tokens {"
+    },
+    {
+      "model": "ext_7533ec6411_370_getTokenWithoutNL",
+      "repo": "cjcj-tools",
+      "file": "packages/hle/src/tool/util.cj",
+      "line": 370,
+      "symbol": "getTokenWithoutNL",
+      "pattern": "public func getTokenWithoutNL(str: String): Tokens {"
+    },
+    {
+      "model": "ext_2a12b25b59_65_DocumentStore_Open",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/protocol/src/Documents.cj",
+      "line": 65,
+      "symbol": "Open",
+      "pattern": "public func Open(uri: String, version: Int64, text: String): DocumentSnapshot {"
+    },
+    {
+      "model": "ext_2a12b25b59_71_DocumentStore_Get",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/protocol/src/Documents.cj",
+      "line": 71,
+      "symbol": "Get",
+      "pattern": "public func Get(uri: String): DocumentSnapshot {"
+    },
+    {
+      "model": "ext_2a12b25b59_74_DocumentStore_Snapshots",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/protocol/src/Documents.cj",
+      "line": 74,
+      "symbol": "Snapshots",
+      "pattern": "public func Snapshots(): Array<DocumentSnapshot> { return documents.values().toArray() }"
+    },
+    {
+      "model": "ext_d3c56b6bcd_37_MessageFramer_rejectAndResync",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/protocol/src/Framing.cj",
+      "line": 37,
+      "symbol": "rejectAndResync",
+      "pattern": "private func rejectAndResync(message: String): Nothing {"
+    },
+    {
+      "model": "ext_d3c56b6bcd_175_EncodeMessage",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/protocol/src/Framing.cj",
+      "line": 175,
+      "symbol": "EncodeMessage",
+      "pattern": "public func EncodeMessage(json: String): Array<UInt8> {"
+    },
+    {
+      "model": "ext_63e469bb93_35_PackageAnalysis_release",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Analysis.cj",
+      "line": 35,
+      "symbol": "release",
+      "pattern": "func release(): Unit {"
+    },
+    {
+      "model": "ext_63e469bb93_41_canonicalArtifactPath",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Analysis.cj",
+      "line": 41,
+      "symbol": "canonicalArtifactPath",
+      "pattern": "func canonicalArtifactPath(raw: String): String {"
+    },
+    {
+      "model": "ext_63e469bb93_45_retainedReloadWarning",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Analysis.cj",
+      "line": 45,
+      "symbol": "retainedReloadWarning",
+      "pattern": "func retainedReloadWarning(path: String): String {"
+    },
+    {
+      "model": "ext_065275cf52_292_CompletionRequest_item",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Completion.cj",
+      "line": 292,
+      "symbol": "item",
+      "pattern": "private func item(name: String, detail: String): JsonValue {"
+    },
+    {
+      "model": "ext_065275cf52_298_CompletionRequest_finish",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Completion.cj",
+      "line": 298,
+      "symbol": "finish",
+      "pattern": "private func finish(items: Array<JsonValue>): JsonValue {"
+    },
+    {
+      "model": "ext_d4dd9591e7_35_RenameTransaction_target",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Rename.cj",
+      "line": 35,
+      "symbol": "target",
+      "pattern": "prop target: SemanticBinding { get() { return selectedTarget.getOrThrow() } }"
+    },
+    {
+      "model": "ext_d4dd9591e7_36_RenameTransaction_requestLocation",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Rename.cj",
+      "line": 36,
+      "symbol": "requestLocation",
+      "pattern": "prop requestLocation: SemanticLocation { get() { return selectedLocation.getOrThrow() } }"
+    },
+    {
+      "model": "ext_092cc4ed04_39_AnalysisWorker_init",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "line": 39,
+      "symbol": "init",
+      "pattern": "init() {"
+    },
+    {
+      "model": "ext_092cc4ed04_111_AnalysisWorker_cancelled",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "line": 111,
+      "symbol": "cancelled",
+      "pattern": "private func cancelled(ticket: Int64): Bool {"
+    },
+    {
+      "model": "ext_092cc4ed04_115_AnalysisWorker_requestCancelled",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "line": 115,
+      "symbol": "requestCancelled",
+      "pattern": "private func requestCancelled(ticket: Int64): Bool {"
+    },
+    {
+      "model": "ext_092cc4ed04_376_AnalysisWorker_testPendingClosedPaths",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/Worker.cj",
+      "line": 376,
+      "symbol": "testPendingClosedPaths",
+      "pattern": "func testPendingClosedPaths(): HashSet<String> {"
+    },
+    {
+      "model": "ext_5f4d169335_35_readBytes",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 35,
+      "symbol": "readBytes",
+      "pattern": "func readBytes(pointer: CPointer<UInt8>, size: Int64): Int64 { Int64(unsafe { _read(0, pointer, UInt32(size)) }) }"
+    },
+    {
+      "model": "ext_5f4d169335_37_readBytes",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 37,
+      "symbol": "readBytes",
+      "pattern": "func readBytes(pointer: CPointer<UInt8>, size: Int64): Int64 { Int64(unsafe { read(0, pointer, UIntNative(size)) }) }"
+    },
+    {
+      "model": "ext_5f4d169335_54_field",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 54,
+      "symbol": "field",
+      "pattern": "func field(value: JsonValue, key: String): JsonValue { return value.asObject()[key] }"
+    },
+    {
+      "model": "ext_5f4d169335_55_string",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 55,
+      "symbol": "string",
+      "pattern": "func string(value: JsonValue, key: String): String { return field(value, key).asString().getValue() }"
+    },
+    {
+      "model": "ext_5f4d169335_56_number",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 56,
+      "symbol": "number",
+      "pattern": "func number(value: JsonValue, key: String): Int64 { return field(value, key).asInt().getValue() }"
+    },
+    {
+      "model": "ext_5f4d169335_57_position",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 57,
+      "symbol": "position",
+      "pattern": "func position(value: JsonValue): ProtocolPosition { return ProtocolPosition(number(value, \"line\"), number(value, \"charac"
+    },
+    {
+      "model": "ext_5f4d169335_58_positionJson",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 58,
+      "symbol": "positionJson",
+      "pattern": "func positionJson(value: ProtocolPosition): JsonValue {"
+    },
+    {
+      "model": "ext_5f4d169335_61_rangeJson",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 61,
+      "symbol": "rangeJson",
+      "pattern": "func rangeJson(start: ProtocolPosition, end: ProtocolPosition): JsonValue {"
+    },
+    {
+      "model": "ext_5f4d169335_98_uriPath",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 98,
+      "symbol": "uriPath",
+      "pattern": "func uriPath(path: String): String { \"/\" + path.replace(\"\\\\\", \"/\") }"
+    },
+    {
+      "model": "ext_5f4d169335_126_parent",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 126,
+      "symbol": "parent",
+      "pattern": "func parent(path: String): String { return Path(path).parent.toString() }"
+    },
+    {
+      "model": "ext_5f4d169335_128_send",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 128,
+      "symbol": "send",
+      "pattern": "func send(value: JsonValue): Unit {"
+    },
+    {
+      "model": "ext_5f4d169335_132_response",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 132,
+      "symbol": "response",
+      "pattern": "func response(id: JsonValue, result: JsonValue): Unit {"
+    },
+    {
+      "model": "ext_5f4d169335_135_error",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 135,
+      "symbol": "error",
+      "pattern": "func error(id: JsonValue, code: Int64, message: String): Unit {"
+    },
+    {
+      "model": "ext_5f4d169335_169_usageText",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 169,
+      "symbol": "usageText",
+      "pattern": "func usageText(): String {"
+    },
+    {
+      "model": "ext_5f4d169335_173_cliFailure",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 173,
+      "symbol": "cliFailure",
+      "pattern": "func cliFailure(message: String): Int64 {"
+    },
+    {
+      "model": "ext_5f4d169335_252_Server_schedule",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 252,
+      "symbol": "schedule",
+      "pattern": "private func schedule(invalidate!: Bool = false, closed!: String = \"\"): Unit {"
+    },
+    {
+      "model": "ext_5f4d169335_382_diagnosticsMessage",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 382,
+      "symbol": "diagnosticsMessage",
+      "pattern": "func diagnosticsMessage(uri: String, version: Int64, items: Array<JsonValue>): JsonValue {"
+    },
+    {
+      "model": "ext_5f4d169335_421_SemanticSnapshot_documentUri",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 421,
+      "symbol": "documentUri",
+      "pattern": "func documentUri(path: String): String {"
+    },
+    {
+      "model": "ext_5f4d169335_424_SemanticSnapshot_locationJson",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 424,
+      "symbol": "locationJson",
+      "pattern": "func locationJson(location: SemanticLocation): JsonValue {"
+    },
+    {
+      "model": "ext_5f4d169335_479_SemanticSnapshot_publish",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 479,
+      "symbol": "publish",
+      "pattern": "func publish(path: String, version: Int64, items: Array<JsonValue>): Unit {"
+    },
+    {
+      "model": "ext_5f4d169335_492_SemanticSnapshot_projectDiagnostic",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 492,
+      "symbol": "projectDiagnostic",
+      "pattern": "func projectDiagnostic(message: String): JsonValue {"
+    },
+    {
+      "model": "ext_5f4d169335_496_SemanticSnapshot_projectWarning",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/server/src/main.cj",
+      "line": 496,
+      "symbol": "projectWarning",
+      "pattern": "func projectWarning(message: String): JsonValue {"
+    },
+    {
+      "model": "ext_ef8abb6b6f_16_CompletionSpan_init",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/src/Completion.cj",
+      "line": 16,
+      "symbol": "init",
+      "pattern": "public init(text: String, position: ProtocolPosition, checked!: Bool = false) {"
+    },
+    {
+      "model": "ext_467de8e05a_20_sdkCompilerEntry",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/src/Semantics.cj",
+      "line": 20,
+      "symbol": "sdkCompilerEntry",
+      "pattern": "func sdkCompilerEntry(sdk: String): String { sdk + \"/bin/cjc.exe\" }"
+    },
+    {
+      "model": "ext_467de8e05a_22_sdkCompilerEntry",
+      "repo": "cjcj-tools",
+      "file": "packages/lsp/src/Semantics.cj",
+      "line": 22,
+      "symbol": "sdkCompilerEntry",
+      "pattern": "func sdkCompilerEntry(sdk: String): String { sdk + \"/bin/cjc\" }"
+    }
+  ]
+}

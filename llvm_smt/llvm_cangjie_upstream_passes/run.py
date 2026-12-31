@@ -15,6 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.getenv("LLVM_ROOT", os.getenv("CJ_LLVM_SRC", "/root/cj_build/wt_cjcj_llvm_009")))
 BIN = Path(os.getenv("CJ_LLVM_BIN", "/root/cj_build/build_wt_cjcj_llvm_009/bin"))
 FORMAL = Path(os.getenv("FORMAL_ROOT", str(HERE.parents[1])))
+sys.path.insert(0, str(FORMAL / "scripts"))
+import check_source_anchors as csa
 import z3 as z
 from probes import exercise
 
@@ -37,7 +39,7 @@ def previous():
                     yield path
             for item in node.values():
                 yield from files(item, repo)
-    return {f for p in FORMAL.rglob("anchors.json") if p.parent != HERE
+    return {f for p in csa.file_baseline(FORMAL, {HERE / "anchors.json"})
             for f in files(json.loads(p.read_text()))}
 
 

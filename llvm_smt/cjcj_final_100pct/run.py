@@ -25,7 +25,7 @@ def prior():
     # Unified inside cjcj-formal: partition manifests excluding self & Wave 30 top-L0 overlap.
     skip = {HERE / "anchors.json", FORMAL / "llvm_smt/chir_top_l0_symbols/anchors.json", FORMAL / "llvm_smt/sema_wasm_top_l0_symbols/anchors.json"}
     files = set()
-    manifests = [p for p in sorted(FORMAL.rglob("anchors.json")) if p.resolve() not in skip and "top_l0" not in p.parent.name]
+    manifests = list(csa.file_baseline(FORMAL, skip))
     for p in manifests:
         for e in csa.extract_entries(json.loads(p.read_text()), p.parent.name):
             if e["repo"] == "cjcj":

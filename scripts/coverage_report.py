@@ -3,7 +3,7 @@
 
 Measures three orthogonal, machine-verifiable coverage metrics directly from
 the checked-out source trees and formal verification manifests (`**/anchors.json`,
-`tla/`, `cbmc/`, `llvm_smt/`, `abi_matrix/`):
+`tla/`, `cbmc/`, `llvm_smt/`, `vcgen/`, `abi_matrix/`):
 
   1. Core Package / Subsystem Coverage (% of core packages covered by at least
      one verified formal model, CBMC harness, SMT proof, or ABI/static guard).
@@ -117,6 +117,8 @@ def classify_suite(anchor_file: Path) -> str:
         return "CBMC"
     if rel.startswith("llvm_smt/"):
         return "SMT"
+    if rel.startswith("vcgen/"):
+        return "VCGen"
     if rel.startswith("abi_matrix/"):
         return "ABI"
     return "OTHER"
@@ -124,7 +126,7 @@ def classify_suite(anchor_file: Path) -> str:
 
 def collect_anchors() -> list[dict]:
     records: list[dict] = []
-    for sub in ("tla", "cbmc", "llvm_smt", "abi_matrix"):
+    for sub in csa.SCAN_DIRS:
         sub_dir = ROOT / sub
         if not sub_dir.is_dir():
             continue
@@ -225,7 +227,7 @@ def analyze_repo_packages(
 
         kinds = sorted(pkg_kinds.get(pkg, set()))
         has_any = len(kinds) > 0
-        has_formal = any(k in ("TLA+", "CBMC", "SMT") for k in kinds)
+        has_formal = any(k in ("TLA+", "CBMC", "SMT", "VCGen") for k in kinds)
         if has_any:
             covered_pkgs += 1
         if has_formal:
@@ -283,7 +285,7 @@ def render_markdown(summary: dict) -> str:
             f"(**{sec['package_coverage_pct']}%**)"
         )
         lines.append(
-            f"- **包级深度形式化覆盖率（TLA+ / CBMC / SMT）**："
+            f"- **包级深度形式化覆盖率（TLA+ / CBMC / SMT / VCGen）**："
             f"`{sec['core_packages_formal_model']}/{sec['core_packages_total']}` "
             f"(**{sec['formal_model_package_pct']}%**)"
         )

@@ -1,0 +1,2070 @@
+{
+  "suite": "chir_llvm_tv_wave34",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "const_branch",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstEval.cj",
+      "line": 206,
+      "symbol": "ArenaConstEval.InitSuccessors",
+      "pattern": "private func InitSuccessors("
+    },
+    {
+      "model": "const_switch_native32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstEval.cj",
+      "line": 206,
+      "symbol": "ArenaConstEval.InitSuccessors",
+      "pattern": "private func InitSuccessors("
+    },
+    {
+      "model": "const_switch_native64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstEval.cj",
+      "line": 206,
+      "symbol": "ArenaConstEval.InitSuccessors",
+      "pattern": "private func InitSuccessors("
+    },
+    {
+      "model": "const_bool",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaConstEval.cj",
+      "line": 673,
+      "symbol": "ArenaInitializerValue.Scalar",
+      "pattern": "func Scalar("
+    },
+    {
+      "model": "sroa_reinit_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaScalarReplacement.cj",
+      "line": 415,
+      "symbol": "ArenaFieldScalarizer.RewriteCFG",
+      "pattern": "func RewriteCFG("
+    },
+    {
+      "model": "sroa_reinit_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaScalarReplacement.cj",
+      "line": 415,
+      "symbol": "ArenaFieldScalarizer.RewriteCFG",
+      "pattern": "func RewriteCFG("
+    },
+    {
+      "model": "sroa_intrinsic_input",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaScalarReplacement.cj",
+      "line": 611,
+      "symbol": "ArenaFieldScalarizer.StoreInput",
+      "pattern": "private func StoreInput("
+    },
+    {
+      "model": "inline_return",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "line": 1082,
+      "symbol": "ArenaOptRetargetReturnSlots",
+      "pattern": "func ArenaOptRetargetReturnSlots("
+    },
+    {
+      "model": "inline_div",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaFunctionInline.cj",
+      "line": 1541,
+      "symbol": "ArenaInlineExpansion.ThrowingForm",
+      "pattern": "private func ThrowingForm("
+    },
+    {
+      "model": "devirt_rtti_32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "line": 1103,
+      "symbol": "ArenaDevirtualization.GuardDispatch",
+      "pattern": "private static func GuardDispatch("
+    },
+    {
+      "model": "devirt_rtti_64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaDevirtualization.cj",
+      "line": 1103,
+      "symbol": "ArenaDevirtualization.GuardDispatch",
+      "pattern": "private static func GuardDispatch("
+    },
+    {
+      "model": "coverage_counter",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaLatePasses.cj",
+      "line": 788,
+      "symbol": "ArenaCoverageRun.InstrumentCounter",
+      "pattern": "private func InstrumentCounter("
+    },
+    {
+      "model": "dce_add",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "line": 822,
+      "symbol": "ArenaSmallOpts.RunDeadCodeElimination",
+      "pattern": "public func RunDeadCodeElimination("
+    },
+    {
+      "model": "dce_rune",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaSmallOpts.cj",
+      "line": 851,
+      "symbol": "ArenaSmallOpts.IsDead",
+      "pattern": "private func IsDead("
+    },
+    {
+      "model": "rank_i8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "unrank_i8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 70,
+      "symbol": "ArenaNumber.Bits",
+      "pattern": "func Bits("
+    },
+    {
+      "model": "possible_bits_i8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "index_ok_i8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_i8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_ok_u8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_u8",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "rank_i16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "unrank_i16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 70,
+      "symbol": "ArenaNumber.Bits",
+      "pattern": "func Bits("
+    },
+    {
+      "model": "possible_bits_i16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "index_ok_i16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_i16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_ok_u16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_u16",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "rank_i32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "unrank_i32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 70,
+      "symbol": "ArenaNumber.Bits",
+      "pattern": "func Bits("
+    },
+    {
+      "model": "possible_bits_i32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "index_ok_i32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_i32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_ok_u32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_u32",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "rank_i64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 69,
+      "symbol": "ArenaNumber.Rank",
+      "pattern": "func Rank("
+    },
+    {
+      "model": "possible_bits_i64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 75,
+      "symbol": "ArenaNumber.PossibleBits",
+      "pattern": "func PossibleBits("
+    },
+    {
+      "model": "index_ok_i64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_i64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_ok_u64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "index_fail_u64",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 57,
+      "symbol": "ArenaNumber.IndexTarget",
+      "pattern": "func IndexTarget("
+    },
+    {
+      "model": "interval_lt",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "interval_le",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "interval_ge",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "interval_gt",
+      "repo": "cjcj",
+      "file": "packages/chir/src/opt/ArenaRangeAnalysis.cj",
+      "line": 341,
+      "symbol": "CompareBounds",
+      "pattern": "private func CompareBounds("
+    },
+    {
+      "model": "small_power_domain",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 147,
+      "symbol": "SmallPowerExponent",
+      "pattern": "func SmallPowerExponent("
+    },
+    {
+      "model": "pow_base_cases",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_2",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_3",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_4",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_5",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_6",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_7",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "pow_i64_8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 264,
+      "symbol": "EmitSmallIntegerPower",
+      "pattern": "func EmitSmallIntegerPower("
+    },
+    {
+      "model": "shift_i8_count_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "shift_mask_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 540,
+      "symbol": "IsProvenInBoundsShiftCount",
+      "pattern": "internal func IsProvenInBoundsShiftCount("
+    },
+    {
+      "model": "shift_i16_count_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "shift_mask_i16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 540,
+      "symbol": "IsProvenInBoundsShiftCount",
+      "pattern": "internal func IsProvenInBoundsShiftCount("
+    },
+    {
+      "model": "shift_i32_count_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "shift_mask_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 540,
+      "symbol": "IsProvenInBoundsShiftCount",
+      "pattern": "internal func IsProvenInBoundsShiftCount("
+    },
+    {
+      "model": "shift_i64_count_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArithmeticOpImpl.cj",
+      "line": 270,
+      "symbol": "EmitShiftCountGuard",
+      "pattern": "func EmitShiftCountGuard("
+    },
+    {
+      "model": "shift_mask_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 540,
+      "symbol": "IsProvenInBoundsShiftCount",
+      "pattern": "internal func IsProvenInBoundsShiftCount("
+    },
+    {
+      "model": "wrap_add_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "wrap_sub_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "wrap_mul_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "throw_add_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_add_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "throw_sub_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_sub_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "throw_add_u32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_add_u32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "throw_sub_u32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_sub_u32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "wrap_add_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "wrap_sub_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "wrap_mul_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderArithmetic.cj",
+      "line": 71,
+      "symbol": "IRBuilder2.CreateBinaryTyped",
+      "pattern": "public func CreateBinaryTyped("
+    },
+    {
+      "model": "throw_add_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_add_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "throw_sub_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_sub_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "throw_add_u64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_add_u64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "throw_sub_u64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 846,
+      "symbol": "OverflowIntrinsicName",
+      "pattern": "private func OverflowIntrinsicName("
+    },
+    {
+      "model": "sat_sub_u64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/OverflowDispatcher.cj",
+      "line": 860,
+      "symbol": "SaturatingIntrinsicName",
+      "pattern": "private func SaturatingIntrinsicName("
+    },
+    {
+      "model": "narrow_i16_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i16_ui8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui16_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui16_ui8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i32_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i32_ui8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui32_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui32_ui8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i32_i16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i32_ui16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui32_i16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui32_ui16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i64_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i64_ui8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui64_i8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui64_ui8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i64_i16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i64_ui16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui64_i16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui64_ui16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i64_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_i64_ui32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui64_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "narrow_ui64_ui32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 884,
+      "symbol": "GenerateIntegerConversionExpr",
+      "pattern": "private func GenerateIntegerConversionExpr("
+    },
+    {
+      "model": "finite_f16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 700,
+      "symbol": "GenerateCondCheckInfiniteOrNaN",
+      "pattern": "private func GenerateCondCheckInfiniteOrNaN("
+    },
+    {
+      "model": "cast_Float16Int8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16UInt8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16Int16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16UInt16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16Int32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16UInt32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16Int64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float16UInt64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "finite_f32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 700,
+      "symbol": "GenerateCondCheckInfiniteOrNaN",
+      "pattern": "private func GenerateCondCheckInfiniteOrNaN("
+    },
+    {
+      "model": "cast_Float32Int8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32UInt8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32Int16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32UInt16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32Int32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32UInt32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32Int64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float32UInt64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "finite_f64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 700,
+      "symbol": "GenerateCondCheckInfiniteOrNaN",
+      "pattern": "private func GenerateCondCheckInfiniteOrNaN("
+    },
+    {
+      "model": "cast_Float64Int8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64UInt8",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64Int16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64UInt16",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64Int32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64UInt32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64Int64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "cast_Float64UInt64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 823,
+      "symbol": "GenerateFloatToIntegerConvExpr",
+      "pattern": "private func GenerateFloatToIntegerConvExpr("
+    },
+    {
+      "model": "rune_i32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "rune_u32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "rune_i64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "rune_u64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/TypeCastImpl.cj",
+      "line": 908,
+      "symbol": "GenerateUnicodeScalarValueCheck",
+      "pattern": "private func GenerateUnicodeScalarValueCheck("
+    },
+    {
+      "model": "wasm_narrow_int8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32("
+    },
+    {
+      "model": "wasm_reload_int8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1310,
+      "symbol": "ChirWasmEmitter.emitLoadScalar",
+      "pattern": "private func emitLoadScalar("
+    },
+    {
+      "model": "wasm_narrow_uint8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32("
+    },
+    {
+      "model": "wasm_reload_uint8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1310,
+      "symbol": "ChirWasmEmitter.emitLoadScalar",
+      "pattern": "private func emitLoadScalar("
+    },
+    {
+      "model": "wasm_narrow_int16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32("
+    },
+    {
+      "model": "wasm_reload_int16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1310,
+      "symbol": "ChirWasmEmitter.emitLoadScalar",
+      "pattern": "private func emitLoadScalar("
+    },
+    {
+      "model": "wasm_narrow_uint16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 554,
+      "symbol": "ChirWasmEmitter.emitNarrowInt32",
+      "pattern": "private func emitNarrowInt32("
+    },
+    {
+      "model": "wasm_reload_uint16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1310,
+      "symbol": "ChirWasmEmitter.emitLoadScalar",
+      "pattern": "private func emitLoadScalar("
+    },
+    {
+      "model": "wasm_throw_i64_add",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_sat_i64_add",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_throw_u64_add",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_sat_u64_add",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_throw_i64_sub",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_sat_i64_sub",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_throw_u64_sub",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_sat_u64_sub",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_usub_sat_8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_usub_sat_16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_usub_sat_32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1769,
+      "symbol": "ChirWasmEmitter.emitFinishSmallInt",
+      "pattern": "private func emitFinishSmallInt("
+    },
+    {
+      "model": "wasm_shr_i8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_u8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_i16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_u16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_i32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_u32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_i64",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_shr_u64",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f32_equal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f32_notequal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f32_lt",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f32_gt",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f32_le",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f32_ge",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f64_equal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f64_notequal",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f64_lt",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f64_gt",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f64_le",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_f64_ge",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 1827,
+      "symbol": "ChirWasmEmitter.emitBinaryOp",
+      "pattern": "private func emitBinaryOp("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_int8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_uint8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_int16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_uint16",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_int32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_uint32",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_int64",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "wasm_llvm_throw_f64_uint64",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 2207,
+      "symbol": "ChirWasmEmitter.emitNumericCast",
+      "pattern": "private func emitNumericCast("
+    },
+    {
+      "model": "store_bytes",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 84,
+      "symbol": "LLLayout.StoreSize",
+      "pattern": "public func StoreSize("
+    },
+    {
+      "model": "align_2",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 92,
+      "symbol": "LLLayout.AlignTo",
+      "pattern": "public static func AlignTo("
+    },
+    {
+      "model": "align_4",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 92,
+      "symbol": "LLLayout.AlignTo",
+      "pattern": "public static func AlignTo("
+    },
+    {
+      "model": "align_8",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 92,
+      "symbol": "LLLayout.AlignTo",
+      "pattern": "public static func AlignTo("
+    },
+    {
+      "model": "align_16",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 92,
+      "symbol": "LLLayout.AlignTo",
+      "pattern": "public static func AlignTo("
+    },
+    {
+      "model": "native_x86_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "record_x86_64",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "native_aarch64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "record_aarch64",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "native_wasm32_js",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "record_wasm32_js",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "native_wasm32_wasi",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 1137,
+      "symbol": "PrimitiveLLVMLayout",
+      "pattern": "func PrimitiveLLVMLayout("
+    },
+    {
+      "model": "record_wasm32_wasi",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 145,
+      "symbol": "LLLayout.StructLayout",
+      "pattern": "public func StructLayout("
+    },
+    {
+      "model": "field_lookup",
+      "repo": "cjcj",
+      "file": "packages/lltext/src/Layout.cj",
+      "line": 158,
+      "symbol": "LLLayout.ElementAt",
+      "pattern": "public func ElementAt("
+    },
+    {
+      "model": "niche_selector_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "line": 514,
+      "symbol": "IRBuilder2.GetOptionLikeReferenceTag",
+      "pattern": "func GetOptionLikeReferenceTag("
+    },
+    {
+      "model": "niche_payload_32",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 236,
+      "symbol": "ArenaCGTypeLayouts.EnumLayout",
+      "pattern": "private func EnumLayout("
+    },
+    {
+      "model": "niche_selector_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/IRBuilderAggregate.cj",
+      "line": 514,
+      "symbol": "IRBuilder2.GetOptionLikeReferenceTag",
+      "pattern": "func GetOptionLikeReferenceTag("
+    },
+    {
+      "model": "niche_payload_64",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 236,
+      "symbol": "ArenaCGTypeLayouts.EnumLayout",
+      "pattern": "private func EnumLayout("
+    },
+    {
+      "model": "retain_niche",
+      "repo": "cjcj",
+      "file": "packages/codegen/src/ArenaCGTypeLayouts.cj",
+      "line": 414,
+      "symbol": "ArenaCGTypeLayouts.TryReorderStructFields",
+      "pattern": "private func TryReorderStructFields("
+    },
+    {
+      "model": "wasm_struct_align2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "wasm_struct_align4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "wasm_struct_align8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "wasm_class_align2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "wasm_class_align4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "wasm_class_align8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 898,
+      "symbol": "ChirWasmEmitter.layoutOfDef",
+      "pattern": "private func layoutOfDef("
+    },
+    {
+      "model": "varray_size_1",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "varray_size_2",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "varray_size_4",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "varray_size_8",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 853,
+      "symbol": "ChirWasmEmitter.byteSizeOf",
+      "pattern": "private func byteSizeOf("
+    },
+    {
+      "model": "wasm_enum_offset",
+      "repo": "cjcj",
+      "file": "packages/wasmemit/src/ChirToWasm.cj",
+      "line": 958,
+      "symbol": "ChirWasmEmitter.fieldOffsetAndType",
+      "pattern": "private func fieldOffsetAndType("
+    },
+    {
+      "model": "known_bits_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1278,
+      "symbol": "versionLoopsForBoundsChecks",
+      "pattern": "static bool versionLoopsForBoundsChecks("
+    },
+    {
+      "model": "loop_ult_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_ne_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_slt_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_sle_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_sgt_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_sge_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "header_last_i32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "latch_last_i32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "header_last_u32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "latch_last_u32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "counted_offset_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 938,
+      "symbol": "provesIndexBound",
+      "pattern": "static bool provesIndexBound("
+    },
+    {
+      "model": "known_bits_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1278,
+      "symbol": "versionLoopsForBoundsChecks",
+      "pattern": "static bool versionLoopsForBoundsChecks("
+    },
+    {
+      "model": "loop_ult_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_ne_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_slt_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_sle_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_sgt_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "loop_sge_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "header_last_i64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "latch_last_i64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "header_last_u64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "latch_last_u64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 1150,
+      "symbol": "emitBoundsCheckGuard",
+      "pattern": "static Value *emitBoundsCheckGuard("
+    },
+    {
+      "model": "counted_offset_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJSimpleRangeAnalysis.cpp",
+      "line": 938,
+      "symbol": "provesIndexBound",
+      "pattern": "static bool provesIndexBound("
+    },
+    {
+      "model": "wide_mul_split",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJWideMulOpt.cpp",
+      "line": 40,
+      "symbol": "matchLowHalf",
+      "pattern": "static bool matchLowHalf("
+    },
+    {
+      "model": "wide_mul_low64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJWideMulOpt.cpp",
+      "line": 64,
+      "symbol": "CJWideMulOpt.run",
+      "pattern": "PreservedAnalyses CJWideMulOpt::run("
+    },
+    {
+      "model": "bool_store",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJBoolSlotOpt.cpp",
+      "line": 68,
+      "symbol": "widenAccess",
+      "pattern": "static void widenAccess("
+    },
+    {
+      "model": "bool_load",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJBoolSlotOpt.cpp",
+      "line": 68,
+      "symbol": "widenAccess",
+      "pattern": "static void widenAccess("
+    },
+    {
+      "model": "endian_load_2x8_i16",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 606,
+      "symbol": "combineLittleEndianLoads",
+      "pattern": "static bool combineLittleEndianLoads("
+    },
+    {
+      "model": "endian_load_2x8_i32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 606,
+      "symbol": "combineLittleEndianLoads",
+      "pattern": "static bool combineLittleEndianLoads("
+    },
+    {
+      "model": "endian_load_2x8_i64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 606,
+      "symbol": "combineLittleEndianLoads",
+      "pattern": "static bool combineLittleEndianLoads("
+    },
+    {
+      "model": "endian_load_4x8_i32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 606,
+      "symbol": "combineLittleEndianLoads",
+      "pattern": "static bool combineLittleEndianLoads("
+    },
+    {
+      "model": "endian_load_4x8_i64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 606,
+      "symbol": "combineLittleEndianLoads",
+      "pattern": "static bool combineLittleEndianLoads("
+    },
+    {
+      "model": "endian_load_8x8_i64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 606,
+      "symbol": "combineLittleEndianLoads",
+      "pattern": "static bool combineLittleEndianLoads("
+    },
+    {
+      "model": "endian_swap_16",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 294,
+      "symbol": "emitFastEndianRead",
+      "pattern": "static Value *emitFastEndianRead("
+    },
+    {
+      "model": "endian_swap_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 294,
+      "symbol": "emitFastEndianRead",
+      "pattern": "static Value *emitFastEndianRead("
+    },
+    {
+      "model": "endian_swap_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/Transforms/Scalar/CJEndianLoadOpt.cpp",
+      "line": 294,
+      "symbol": "emitFastEndianRead",
+      "pattern": "static Value *emitFastEndianRead("
+    },
+    {
+      "model": "barrier_disjoint",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierOpt.cpp",
+      "line": 1142,
+      "symbol": "rangesDisjoint",
+      "pattern": "static bool rangesDisjoint("
+    },
+    {
+      "model": "barrier_slot_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierOpt.cpp",
+      "line": 61,
+      "symbol": "createStoreOrMems",
+      "pattern": "Instruction *createStoreOrMems("
+    },
+    {
+      "model": "barrier_move_32",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierOpt.cpp",
+      "line": 61,
+      "symbol": "createStoreOrMems",
+      "pattern": "Instruction *createStoreOrMems("
+    },
+    {
+      "model": "barrier_slot_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierOpt.cpp",
+      "line": 61,
+      "symbol": "createStoreOrMems",
+      "pattern": "Instruction *createStoreOrMems("
+    },
+    {
+      "model": "barrier_move_64",
+      "repo": "cjcj",
+      "file": "llvm_passes/lib/CJBarrierOpt.cpp",
+      "line": 61,
+      "symbol": "createStoreOrMems",
+      "pattern": "Instruction *createStoreOrMems("
+    }
+  ]
+}

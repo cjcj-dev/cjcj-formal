@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify that every source-code anchor referenced by formal models still exists.
 
-Discovers all `**/anchors.json` across `tla/`, `cbmc/`, `llvm_smt/` (and
+Discovers all `**/anchors.json` across `tla/`, `cbmc/`, `llvm_smt/`, `vcgen/` (and
 `abi_matrix/` if present) and checks that every referenced repository file
 and function/constant symbol exists in the checked-out pinned repositories.
 
@@ -15,12 +15,13 @@ exit:  0 all checked anchors exist, 1 missing file/symbol or required repo
 """
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN_DIRS = ("tla", "cbmc", "llvm_smt", "abi_matrix")
+SCAN_DIRS = ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix")
 
 REPO_ALIASES = {
     "cjcj-runtime": "rt",
@@ -157,22 +158,34 @@ def extract_entries(data, default_scope: str) -> list[dict]:
     return entries
 
 
-def symbol_present(text: str, symbol: str) -> bool:
-    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol):
-        return re.search(r"\b" + re.escape(symbol) + r"\b", text) is not None
-    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+", symbol):
-        return all(
-            re.search(r"\b" + re.escape(part) + r"\b", text) is not None
-            for part in symbol.split(".")
-        )
-    if "." in symbol:
-        parts = symbol.split(".")
-        return all(
-            (re.search(r"\b" + re.escape(p) + r"\b", text) is not None
-             if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", p) else p in text)
-            for p in parts if p
-        )
-    return symbol in text
+def file_baseline(root: Path, skip=()):
+    """Rebuild the historical file inventories before symbol-level campaigns.
+
+    Waves 25–28 assert which files each suite added. Later symbol suites
+    intentionally overlap these files and must only enter the live scan.
+    """
+    for family in ("tla", "cbmc", "llvm_smt", "abi_matrix"):
+        for manifest in sorted((root / family).rglob("anchors.json")):
+            suite = manifest.parent.name
+            if "top_l0" in suite or suite.endswith("_wave34") or suite == "deep_tools_llvm":
+                continue
+            if manifest.resolve() not in skip:
+                yield manifest
+
+
+def symbol_present(text: str, symbol: str, words: set[str] | None = None) -> bool:
+    # A source file can have hundreds of anchors. Reuse the exact same
+    # Unicode word boundaries as the original per-identifier regex checks.
+    for part in symbol.split("."):
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part):
+            if words is None:
+                if not re.search(r"\b" + re.escape(part) + r"\b", text):
+                    return False
+            elif part not in words:
+                return False
+        elif part not in text:
+            return False
+    return True
 
 
 def discover_siblings(anchor_parent: Path) -> dict[str, Path]:
@@ -216,6 +229,8 @@ def main() -> int:
         "llvm": args.llvm,
     }
     for key, path in explicit.items():
+        if path is None and (root := os.environ.get(key.upper() + "_ROOT")):
+            path = Path(root)
         if path is not None:
             if not path.is_dir():
                 parser.error(f"--{key}: {path} is not a directory")
@@ -235,6 +250,7 @@ def main() -> int:
     failed = 0
     skipped = 0
     file_cache: dict[Path, str] = {}
+    word_cache: dict[Path, set[str]] = {}
 
     for af in anchor_files:
         rel_af = af.relative_to(ROOT).as_posix()
@@ -278,8 +294,9 @@ def main() -> int:
             if text is None:
                 text = target.read_text(encoding="utf-8", errors="replace")
                 file_cache[target] = text
+                word_cache[target] = set(re.findall(r"\w+", text))
 
-            missing_syms = [s for s in entry["symbols"] if not symbol_present(text, s)]
+            missing_syms = [s for s in entry["symbols"] if not symbol_present(text, s, word_cache[target])]
 
             def pattern_present(pat: str, src: str) -> bool:
                 if pat in src:

@@ -1,0 +1,961 @@
+{
+  "packages/chir/src/opt/ArenaConstEval.cj:101:ArenaConstEval.EvaluateInitializers": {
+    "end_line": 130,
+    "decisions": {
+      "if": 2,
+      "&&": 4,
+      "for": 1
+    },
+    "sha256": "f09dcddb202901d0a04037953e6f1f948b14d2d4ff9b671127de419ccd425518"
+  },
+  "packages/chir/src/opt/ArenaConstEval.cj:673:ArenaInitializerValue.Scalar": {
+    "end_line": 715,
+    "decisions": {
+      "match": 2,
+      "case": 17,
+      "if": 7
+    },
+    "sha256": "c9b4d9e66427b692c21d631f0008f02b26adad464c508b0268ee54373b613a9d"
+  },
+  "packages/chir/src/opt/ArenaConstEval.cj:758:ArenaInitializerValue.StringValue": {
+    "end_line": 778,
+    "decisions": {
+      "if": 5,
+      "||": 4,
+      "??": 1,
+      "for": 1
+    },
+    "sha256": "2b69a39c2729fb90e29b259c33f8974e0a1da2f5ed4633f9c9e8cb77e8205349"
+  },
+  "packages/chir/src/opt/ArenaConstEval.cj:815:ArenaInitializerValue.EnumValue": {
+    "end_line": 836,
+    "decisions": {
+      "if": 11,
+      "&&": 3,
+      "||": 2,
+      "for": 1,
+      "??": 1
+    },
+    "sha256": "a0d178543eef2f43495904334b6abc578fbe37c44960a997b941162214a5100c"
+  },
+  "packages/chir/src/opt/ArenaConstEval.cj:609:ArenaConstEval.CollectInitializerUses": {
+    "end_line": 654,
+    "decisions": {
+      "if": 7,
+      "&&": 4,
+      "for": 5,
+      "||": 3,
+      "??": 2
+    },
+    "sha256": "9e49a7b0cd01ec06552f3a7136ae2ddc974495b56bb81b8f160c30d3a4797cd6"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:170:FoldInteger": {
+    "end_line": 219,
+    "decisions": {
+      "&&": 12,
+      "if": 14,
+      "||": 4,
+      "match": 1,
+      "case": 9
+    },
+    "sha256": "bf67c2ce55971ea0ae304f254d7fdb6a3a76f734a55a2aa1b184a9b94c383ae6"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:126:IntegerWidth": {
+    "end_line": 136,
+    "decisions": {
+      "match": 1,
+      "case": 7,
+      "if": 1
+    },
+    "sha256": "6fd9a6c187ca5ea627a74415e73a39e423d4a1fda808cb7e72b6a954a4de204f"
+  },
+  "packages/chir/src/OverflowChecking.cj:26:OverflowChecker.IsIntOverflow": {
+    "end_line": 46,
+    "decisions": {
+      "match": 1,
+      "case": 7
+    },
+    "sha256": "7f051980f4e9be813ec0de716fea7c4eab889347f7f907c203ec9b8c49270f8d"
+  },
+  "packages/chir/src/OverflowChecking.cj:192:IsSignedAddOverflow": {
+    "end_line": 202,
+    "decisions": {
+      "&&": 3,
+      "||": 1,
+      "if": 2
+    },
+    "sha256": "e6e4d4d23525974d445509b8505d0b1ba57a61581e625f8f56f9b41c93bbc281"
+  },
+  "packages/chir/src/OverflowChecking.cj:444:WrappingAddUInt64": {
+    "end_line": 456,
+    "decisions": {
+      "if": 2
+    },
+    "sha256": "bb513c2d303413197571dd5ca69c9a24520d1abddf4d7a3c0ff04783e8f8d1e4"
+  },
+  "packages/chir/src/OverflowChecking.cj:204:IsSignedSubOverflow": {
+    "end_line": 214,
+    "decisions": {
+      "&&": 3,
+      "||": 1,
+      "if": 2
+    },
+    "sha256": "dda2fae60c51180ff3576e7b395dec9a897ba1f713344e2d73d0920311c1b1b0"
+  },
+  "packages/chir/src/OverflowChecking.cj:458:WrappingSubUInt64": {
+    "end_line": 470,
+    "decisions": {
+      "if": 2
+    },
+    "sha256": "2962e95ae8d438978e8f0ef54392902a29814ff9b4e435e919bcf93709d596f1"
+  },
+  "packages/chir/src/OverflowChecking.cj:230:IsSignedDivOverflow": {
+    "end_line": 246,
+    "decisions": {
+      "if": 4,
+      "&&": 1
+    },
+    "sha256": "df0388fd6ec42adf10eccdb7336171e3be223aa8780dfb7bbb94aafa0d346ca6"
+  },
+  "packages/chir/src/OverflowChecking.cj:248:IsSignedModOverflow": {
+    "end_line": 259,
+    "decisions": {
+      "if": 2,
+      "&&": 1
+    },
+    "sha256": "740161b8fcb4314dccfd61fe781bc120ef1049ee313b9475b23887fba122fcfb"
+  },
+  "packages/chir/src/OverflowChecking.cj:48:OverflowChecker.IsUIntOverflow": {
+    "end_line": 68,
+    "decisions": {
+      "match": 1,
+      "case": 7
+    },
+    "sha256": "5febc5fe9249be43926f0209f2866b9f34d7bda518b8f34b32cb757ed70d9aab"
+  },
+  "packages/chir/src/OverflowChecking.cj:261:IsUnsignedAddOverflow": {
+    "end_line": 270,
+    "decisions": {
+      "if": 2,
+      "&&": 1
+    },
+    "sha256": "4ab49ef2e34648979eb031728e89b6f3eae9698c75fe4c7310c148626ce666af"
+  },
+  "packages/chir/src/OverflowChecking.cj:272:IsUnsignedSubOverflow": {
+    "end_line": 281,
+    "decisions": {
+      "if": 2,
+      "&&": 1
+    },
+    "sha256": "02886217e1a5473822b0bf29dfdd93ddd35513227c345f341c9b6bb39132f494"
+  },
+  "packages/chir/src/OverflowChecking.cj:293:IsUnsignedDivOverflow": {
+    "end_line": 298,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "e2a0ef9bd4f666c495aca9f15b92c928d4c13ea92326d7368bd3742c5cf735b8"
+  },
+  "packages/chir/src/OverflowChecking.cj:300:IsUnsignedModOverflow": {
+    "end_line": 305,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "68d12ae93db165123594fdc07030a25977d40b5d4eb362ba671f20233cf61abe"
+  },
+  "packages/chir/src/OverflowChecking.cj:472:WrappingMulUInt64": {
+    "end_line": 487,
+    "decisions": {
+      "while": 1,
+      "if": 2
+    },
+    "sha256": "06f5169d5cb16b16188c6e6c165f0f46814a3774acad5d092df5529b2d9299bc"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:121:IntegerBits": {
+    "end_line": 124,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "3f3b89dc6f3854c13bc79609c12e68f79918b716e4533b955f1705e4528f7a2c"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:592:ArenaConstAnalysis.KnownIntegerTrap": {
+    "end_line": 608,
+    "decisions": {
+      "if": 7,
+      "&&": 6,
+      "||": 4
+    },
+    "sha256": "f1ff50856eff5aaba0e35bf08684078573adada93976407aa654826550258128"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:779:ArenaConstFacts.Identity": {
+    "end_line": 804,
+    "decisions": {
+      "if": 11,
+      "||": 1,
+      "&&": 8,
+      "match": 1,
+      "case": 6
+    },
+    "sha256": "ee3c5890bc6631ce2a59080a91d5982fac6f8ac858df5420b10cd826848a809f"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:565:ArenaConstAnalysis.BranchOperand": {
+    "end_line": 581,
+    "decisions": {
+      "if": 4,
+      "&&": 4,
+      "||": 4
+    },
+    "sha256": "d40840159b434ef20cec38cde77ba5b6582cc8d8693b0d23f67c63a5efa10feb"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:121:ArenaJoinFact": {
+    "end_line": 132,
+    "decisions": {
+      "&&": 8,
+      "||": 4,
+      "if": 6
+    },
+    "sha256": "00aa575e80d229495e4e0b579d32101ede95c74b2fd5971a67188d222101e8f5"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:2103:ArenaRangeAnalysis.RefineEdge": {
+    "end_line": 2206,
+    "decisions": {
+      "if": 33,
+      "&&": 13,
+      "||": 5
+    },
+    "sha256": "43c351818092b09d7cab6137675b727ffa41c193850c10132899678e36f90d96"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:1525:ArenaRangeAnalysis.Merge": {
+    "end_line": 1601,
+    "decisions": {
+      "if": 12,
+      "for": 4,
+      "&&": 3,
+      "while": 4,
+      "??": 2
+    },
+    "sha256": "7b98710113e49a1772e7474ac69742aada5b698c94b6be0496f31d7662608628"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:69:ArenaNumber.Rank": {
+    "end_line": 69,
+    "decisions": {},
+    "sha256": "61e68f743f08aa6c03bcdbb8d4dc1351ec2bb58924575bd5bdcdd144c2a75e81"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:70:ArenaNumber.Bits": {
+    "end_line": 73,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "bf74c18bfc82d98e2c3a01dc4c2e3d665f817c1f54f64258732fd219f86bd3b7"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:75:ArenaNumber.PossibleBits": {
+    "end_line": 86,
+    "decisions": {},
+    "sha256": "0d56f33f6a0589a27a954af897c82781427bdb3b4477f4f8eaeee01f3e52f3d1"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:33:ArenaNumber.init": {
+    "end_line": 46,
+    "decisions": {
+      "match": 1,
+      "case": 7,
+      "if": 2,
+      "||": 1,
+      "&&": 2
+    },
+    "sha256": "bca8872f31532fdf72f1792e5c706ba17c882348ae8bcb202b80c183afabd01a"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:57:ArenaNumber.IndexTarget": {
+    "end_line": 62,
+    "decisions": {
+      "if": 3,
+      "||": 1,
+      "&&": 2
+    },
+    "sha256": "d4dd852bfdab96be62668d6a6b5028116ca47469bffb71baa8e5de2a6ea004d4"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:94:ArenaNumber.ShiftRight": {
+    "end_line": 98,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "761e0e68c3d67eb4f3037b162dcf6e5c011460ecfd006b9bc90b608e73132b37"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:1761:ArenaRangeAnalysis.Evaluate": {
+    "end_line": 1962,
+    "decisions": {
+      "if": 64,
+      "&&": 77,
+      "||": 33,
+      "match": 4,
+      "case": 23
+    },
+    "sha256": "3377f9103062f76c3e55ab3426519a043ee1c7052c5eddb977c49cf168162192"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:2007:ArenaRangeAnalysis.ProductBounds": {
+    "end_line": 2024,
+    "decisions": {
+      "for": 2,
+      "if": 5
+    },
+    "sha256": "bef0432fd0ec45c695e2641d2ca65f5d5075b417fb1e9c865e0e8babb28de50e"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:1964:ArenaRangeAnalysis.DivRemBounds": {
+    "end_line": 2005,
+    "decisions": {
+      "if": 14,
+      "&&": 2,
+      "for": 2
+    },
+    "sha256": "b077c2a65a05aedda435ba11be404310859cc3b63190758e920cf66537eda4a8"
+  },
+  "packages/chir/src/opt/ArenaRangeAnalysis.cj:341:CompareBounds": {
+    "end_line": 353,
+    "decisions": {
+      "match": 1,
+      "case": 6,
+      "||": 8,
+      "&&": 4,
+      "if": 2
+    },
+    "sha256": "538b9c1b8351ceb2f263461492c722b59bfcf3d35ecf0af2527e148af69f9703"
+  },
+  "packages/chir/src/opt/ArenaScalarReplacement.cj:951:ArenaFieldScalarizer.MemberType": {
+    "end_line": 976,
+    "decisions": {
+      "if": 5,
+      "??": 2,
+      "while": 1,
+      "||": 2,
+      "for": 1
+    },
+    "sha256": "b49f8a380282221d1644a793682f199c4f268f269384da67a5aaebcddc301fe2"
+  },
+  "packages/chir/src/opt/ArenaScalarReplacement.cj:841:ArenaFieldScalarizer.CollectField": {
+    "end_line": 876,
+    "decisions": {
+      "if": 13,
+      "&&": 5,
+      "for": 1,
+      "||": 2,
+      "??": 1
+    },
+    "sha256": "e898be29e406d98e0b8e03d9eb3d41ea55c71b5a3e847d9568a2dcd2f7e67ce7"
+  },
+  "packages/chir/src/opt/ArenaScalarReplacement.cj:389:ArenaFieldScalarizer.Plan": {
+    "end_line": 413,
+    "decisions": {
+      "??": 3,
+      "if": 4,
+      "for": 1
+    },
+    "sha256": "a9dc98a60fcb76f7ebd2910326b5d9f3d134da2427bee20b29451daced779081"
+  },
+  "packages/chir/src/opt/ArenaScalarReplacement.cj:611:ArenaFieldScalarizer.StoreInput": {
+    "end_line": 613,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "459dc45ecca2745b3f498286626c5d0fa489ab548668a50e237a2d236391c649"
+  },
+  "packages/chir/src/opt/ArenaScalarReplacement.cj:668:ArenaFieldScalarizer.CompositeSlotWidth": {
+    "end_line": 720,
+    "decisions": {
+      "if": 15,
+      "||": 8,
+      "for": 4,
+      "??": 7
+    },
+    "sha256": "ee8f8cbc6d1ae60f0e0cd2cd4b9be6263cddef0a5eb1bc37c8faa69d5eedc132"
+  },
+  "packages/chir/src/opt/ArenaScalarReplacement.cj:415:ArenaFieldScalarizer.RewriteCFG": {
+    "end_line": 539,
+    "decisions": {
+      "??": 6,
+      "if": 25,
+      "||": 6,
+      "&&": 7,
+      "for": 11
+    },
+    "sha256": "38a67bda9ce9e41698f18a180cf4c8031e1fc82b71b59b64326fbac5728132c1"
+  },
+  "packages/chir/src/opt/ArenaFunctionInline.cj:1373:ArenaInlineExpansion.Run": {
+    "end_line": 1470,
+    "decisions": {
+      "if": 19,
+      "for": 2,
+      "&&": 3,
+      "||": 3,
+      "while": 1
+    },
+    "sha256": "a94527ccd217db604aeb6515f85c4b85cc46bc517c5cc6a6428253031e8ca5e1"
+  },
+  "packages/chir/src/opt/ArenaFunctionInline.cj:393:ArenaFunctionInline.TryInlineInternal": {
+    "end_line": 474,
+    "decisions": {
+      "if": 29,
+      "&&": 13,
+      "||": 6,
+      "??": 1
+    },
+    "sha256": "41a950687a759e47c83702ca9db856d57416eb3290287f2a073f002c9301441a"
+  },
+  "packages/chir/src/opt/ArenaFunctionInline.cj:1491:ArenaInlineExpansion.ResultAt": {
+    "end_line": 1519,
+    "decisions": {
+      "if": 7,
+      "||": 1
+    },
+    "sha256": "7a2283af84882ccc4b5bfd75d99de449e37b6a2d54cfc126c71985a8973401eb"
+  },
+  "packages/chir/src/opt/ArenaFunctionInline.cj:1082:ArenaOptRetargetReturnSlots": {
+    "end_line": 1089,
+    "decisions": {
+      "for": 1,
+      "if": 1
+    },
+    "sha256": "5f20e9e378551a5fbebb7aff9368bfe46ed16e720b647f3d7351a52f5c9a3e87"
+  },
+  "packages/chir/src/opt/ArenaFunctionInline.cj:326:ArenaFunctionInline.InlineWaves": {
+    "end_line": 346,
+    "decisions": {
+      "for": 4,
+      "if": 2
+    },
+    "sha256": "c32e8ea8a6a0fc25356edaab721e4aded323f8643880412c73c1f3da806e4c4d"
+  },
+  "packages/chir/src/opt/ArenaFunctionInline.cj:186:ArenaFunctionInline.RunOnPackage": {
+    "end_line": 302,
+    "decisions": {
+      "for": 12,
+      "if": 19,
+      "&&": 12,
+      "||": 3
+    },
+    "sha256": "6c8056abe6a454e034847f59972af96a4f50e2babcc6021949495cfb8a242141"
+  },
+  "packages/chir/src/opt/ArenaInlineFuel.cj:81:ArenaInlineFuelController.Spend": {
+    "end_line": 85,
+    "decisions": {},
+    "sha256": "f4394f56127f35176ca1fee6c1e47e0d8b74143ffbc0c6ff8b6fbae88bf7d204"
+  },
+  "packages/chir/src/opt/ArenaInlineFuel.cj:65:ArenaInlineFuelController.Cost": {
+    "end_line": 75,
+    "decisions": {
+      "if": 2,
+      "for": 1,
+      "&&": 1
+    },
+    "sha256": "cac73e882a037b8c06346403cbd8bb59538fdb8dffcbbdd68461ef4cfdd4b213"
+  },
+  "packages/chir/src/opt/ArenaInlineFuel.cj:79:ArenaInlineFuelController.CanAfford": {
+    "end_line": 79,
+    "decisions": {},
+    "sha256": "1312749ea20a08357d9369b4d4b8c3f97144c57de33dbc5d85579777476a4780"
+  },
+  "packages/chir/src/opt/ArenaDevirtualization.cj:752:ArenaDispatchTables.ExactTarget": {
+    "end_line": 789,
+    "decisions": {
+      "if": 11,
+      "??": 1,
+      "for": 1,
+      "||": 1,
+      "&&": 1
+    },
+    "sha256": "f662bfc27bebf1b8c9bd26622425f452d278f73eea76ef21507908ac3bee0de8"
+  },
+  "packages/chir/src/opt/ArenaDevirtualization.cj:303:ArenaDispatchTables.Method": {
+    "end_line": 326,
+    "decisions": {
+      "if": 8,
+      "||": 1,
+      "&&": 2,
+      "for": 1
+    },
+    "sha256": "880725f7e75f0ee3a6ccb02a5e3190aaffc62cb07e8f59025c5c4f602c4130a1"
+  },
+  "packages/chir/src/opt/ArenaDevirtualization.cj:339:ArenaDispatchTables.Resolve": {
+    "end_line": 396,
+    "decisions": {
+      "??": 2,
+      "if": 15,
+      "&&": 8,
+      "||": 4,
+      "for": 2
+    },
+    "sha256": "bf2bfbbfb5acead135610305ec6ec395a2841111a842020ec30c4993b8cfa800"
+  },
+  "packages/chir/src/opt/ArenaDevirtualization.cj:1462:VerifyDevirtRewrite": {
+    "end_line": 1508,
+    "decisions": {
+      "if": 16,
+      "||": 5,
+      "for": 2,
+      "??": 1,
+      "&&": 1
+    },
+    "sha256": "e6ff3fe85368da5e558aa6712572d1d942450a2d82383bf4e3d4477328cec1c2"
+  },
+  "packages/chir/src/opt/ArenaDevirtualization.cj:1357:ArenaDevirtualization.Rewrite": {
+    "end_line": 1454,
+    "decisions": {
+      "if": 23,
+      "||": 1,
+      "for": 4,
+      "&&": 10
+    },
+    "sha256": "62355db5f4b99ddf12d1f8ea4d321b534b2b803da59fce7c6181f394ecc8c349"
+  },
+  "packages/chir/src/opt/ArenaSmallOpts.cj:851:ArenaSmallOpts.IsDead": {
+    "end_line": 883,
+    "decisions": {
+      "if": 3,
+      "||": 7,
+      "&&": 3,
+      "match": 1,
+      "case": 6
+    },
+    "sha256": "ec7ccdabfe014a14a7d32f3b3c078ccc12f20d2540c893a51ca7b479a75d86f0"
+  },
+  "packages/chir/src/opt/ArenaConstAnalysis.cj:97:ArenaStrategy": {
+    "end_line": 106,
+    "decisions": {
+      "match": 1,
+      "case": 6
+    },
+    "sha256": "09c84a03b26da3db2527644821f116ecb2c9d986a4d850176c9f1c37d0b0e098"
+  },
+  "packages/chir/src/opt/ArenaSmallOpts.cj:1141:ArenaDeadRegion.Sweep": {
+    "end_line": 1209,
+    "decisions": {
+      "while": 3,
+      "if": 13,
+      "for": 8,
+      "&&": 6,
+      "||": 2
+    },
+    "sha256": "ddefa7a43a6c787cd97f6bfec7243f93b9fd4f829b87e2df8b38249a0032ab2d"
+  },
+  "packages/chir/src/opt/ArenaSmallOpts.cj:1231:ArenaDeadRegion.MarkBlock": {
+    "end_line": 1236,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "049831f460c8176ae10b9edcbdb3ffc8bd6c0a974689faf823b77f424c805abd"
+  },
+  "packages/chir/src/opt/ArenaSmallOpts.cj:1222:ArenaDeadRegion.MarkGroup": {
+    "end_line": 1229,
+    "decisions": {
+      "if": 2,
+      "for": 1
+    },
+    "sha256": "2a46ba0326a181e7c2b6505e42c4c5f84dbf263476095fb78a1554e8ef04c9e2"
+  },
+  "packages/chir/src/opt/ArenaSmallOpts.cj:1244:ArenaDeadRegion.CanErase": {
+    "end_line": 1267,
+    "decisions": {
+      "for": 4,
+      "if": 8,
+      "&&": 2
+    },
+    "sha256": "4541c63f51d574440b43244b7b27dc7481eb673109463ab568a6e1117d7fbc5e"
+  },
+  "packages/chir/src/opt/ArenaSmallOpts.cj:1238:ArenaDeadRegion.LiveDefinition": {
+    "end_line": 1242,
+    "decisions": {
+      "if": 1,
+      "||": 1
+    },
+    "sha256": "215cb2aaba1be88b9e0df4664d82037183600a6a932125bed5911fb6c6932071"
+  },
+  "packages/chir/src/opt/ArenaLatePasses.cj:874:ArenaCoverageRun.TraceMemoryComparison": {
+    "end_line": 980,
+    "decisions": {
+      "if": 18,
+      "||": 6,
+      "match": 1,
+      "case": 5,
+      "&&": 3,
+      "for": 1
+    },
+    "sha256": "6559c4f29fbac5bc75cfdb7980aff0c424525ec80b67228667c2de97a6107f2f"
+  },
+  "packages/codegen/src/ArithmeticOpImpl.cj:147:SmallPowerExponent": {
+    "end_line": 150,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "95f5e465ebe8babc6a78ba86445323c1052fd7debd2cb35475072daeecc56142"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:526:IsConstantNonNegativeBelow": {
+    "end_line": 538,
+    "decisions": {
+      "if": 4,
+      "||": 2,
+      "&&": 1
+    },
+    "sha256": "8af7476af5f5a2c76697fe2fe3a880ab0dc40b4a1cd238f82bf6feb3f7b34761"
+  },
+  "packages/codegen/src/ArithmeticOpImpl.cj:152:CreateFastPowerCallForInt64PowerUInt64": {
+    "end_line": 201,
+    "decisions": {
+      "if": 3,
+      "&&": 2
+    },
+    "sha256": "8d7b7321c0f3a970961a8efabd497ec37e4312e811f08123b706e38842f8b423"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:274:GenerateOverflowCheckPow": {
+    "end_line": 308,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "8c98c9e4a5cb1f4e86b0b13057dd84cd5f0a7e7efb660b26038a1e489016661d"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:254:EmitPowerProduct": {
+    "end_line": 262,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "80756933bff00f6ae6a8bf35b6f2c9ae9d612c040f0f6fc60af8691bf0df7faf"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:264:EmitSmallIntegerPower": {
+    "end_line": 272,
+    "decisions": {
+      "if": 3
+    },
+    "sha256": "8bdddfa8962aa063aeed9ba39a9a60733193bdff505cbb7d6b06994105bbe9d3"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:757:SaturationLimit": {
+    "end_line": 781,
+    "decisions": {
+      "if": 2,
+      "match": 1,
+      "case": 4
+    },
+    "sha256": "d5cdb1f5a75e59b8dbd2913d1697693fa6daf56207a370f06ddbc5520db2fd94"
+  },
+  "packages/codegen/src/ArithmeticOpImpl.cj:95:HandleExponentIsPositive": {
+    "end_line": 115,
+    "decisions": {},
+    "sha256": "9f15f1c8192148c87278b40bb2c30bc2411a80b0705f9f9ba2b66cc3276496e8"
+  },
+  "packages/codegen/src/ArithmeticOpImpl.cj:270:EmitShiftCountGuard": {
+    "end_line": 310,
+    "decisions": {
+      "if": 3,
+      "&&": 1
+    },
+    "sha256": "b1fc807ba159acd38972f5ab2914061366c694d453ee3177602fb500d00aa15b"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:540:IsProvenInBoundsShiftCount": {
+    "end_line": 557,
+    "decisions": {
+      "if": 6,
+      "&&": 1,
+      "for": 1
+    },
+    "sha256": "bc7006d3f66a3ec2dfa1f6aecfc3c2bf21c9d076f49411862b18ff761ecce707"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:637:GenerateOverflowDivOrMod": {
+    "end_line": 707,
+    "decisions": {
+      "if": 14,
+      "&&": 3,
+      "||": 1
+    },
+    "sha256": "2c44fd028e4d60dce93d6fe862256eab8772a5ed002d1cfc495f3189a0a94088"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:593:EmitCheckedDivOrMod": {
+    "end_line": 615,
+    "decisions": {
+      "if": 3,
+      "&&": 1,
+      "||": 1
+    },
+    "sha256": "476e8c6bc703d02e20a168882983d078ea95aacb08e8e6a299b09880a25b5a28"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:712:TryBypassSignedRemainder": {
+    "end_line": 738,
+    "decisions": {
+      "if": 2,
+      "||": 2,
+      "&&": 1
+    },
+    "sha256": "c6c808f8903b5a0fbabfdfae3b7ca7db4f6d4158fbc9da4bcb163396e577ba7d"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:205:GenerateOverflowCheckedFunc": {
+    "end_line": 236,
+    "decisions": {
+      "if": 4
+    },
+    "sha256": "57b1ba124f6a995bec92f25cc1a390c11baf3d900ed67b2ba774891cde7f1158"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:798:EmitIntegerOption": {
+    "end_line": 804,
+    "decisions": {},
+    "sha256": "4119be28605b9b7435587a6aa0333e95e712fece954168edef99627509085134"
+  },
+  "packages/codegen/src/OverflowDispatcher.cj:806:EmitOverflowCheck": {
+    "end_line": 828,
+    "decisions": {
+      "if": 3
+    },
+    "sha256": "fa12449d0f4f7c1cb0225177127009aaf5d3378564f307dd58338ba4d6303315"
+  },
+  "packages/chir/src/Enums.cj:61:TypeKindIndex": {
+    "end_line": 96,
+    "decisions": {
+      "match": 1,
+      "case": 32
+    },
+    "sha256": "9f1821eb75c005249de985ad0b16f178ea761f3126bd19acb2f51914dedc50bc"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:717:GenerateCondCheckLowerBound": {
+    "end_line": 736,
+    "decisions": {
+      "if": 4
+    },
+    "sha256": "8d8e380f55a9b454476c6a3d98cd0170d5154b3a9d5092c385975a1486bb4b4f"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:769:GenerateCondCheckUpperBound": {
+    "end_line": 810,
+    "decisions": {
+      "if": 9
+    },
+    "sha256": "a84660f6ad62b4c5cb1e1f6601a70cbb5d673ccf82fb8fc735f463ac1359696c"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:884:GenerateIntegerConversionExpr": {
+    "end_line": 906,
+    "decisions": {
+      "if": 3
+    },
+    "sha256": "7441586734c9cbbd2ddef0b02e17f21a200f6878e4fa5ddf665719a004e3e6f7"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:644:GenerateOverflowThrowingBasicBlock": {
+    "end_line": 698,
+    "decisions": {
+      "if": 3
+    },
+    "sha256": "0657d1facd375143b8e1947a3df0388df8efaff4ab932fccfc719ce5ab5bb354"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:844:GenerateOverflowSaturatingBasicBlock": {
+    "end_line": 882,
+    "decisions": {
+      "if": 2
+    },
+    "sha256": "f8fd8bce7b81161fc0e213fb8e752647e682bdbfc544b8a882bc77b1f2f7a0f5"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:749:NeedsIntToUIntConversion": {
+    "end_line": 757,
+    "decisions": {
+      "match": 1,
+      "case": 4
+    },
+    "sha256": "c0f01792dc9ef690ecb0dcb1edf197b77f867ce4eb736396c595dc83cdfe71ad"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:759:NeedsUIntToIntConversion": {
+    "end_line": 767,
+    "decisions": {
+      "match": 1,
+      "case": 4
+    },
+    "sha256": "c78beef2f9292945222f23c18373e223e90ea5e90b6e6e5a1bada9bc9c5fd333"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:700:GenerateCondCheckInfiniteOrNaN": {
+    "end_line": 715,
+    "decisions": {},
+    "sha256": "f85b1f9bc912dedcea6edd4872f78b5c2b7a69c7eb0c2cdc2ee03e56290d5c14"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:908:GenerateUnicodeScalarValueCheck": {
+    "end_line": 956,
+    "decisions": {
+      "if": 4,
+      "&&": 1,
+      "||": 1
+    },
+    "sha256": "c2f1168969a16011394fd81426d3a09366dfffc0b581ea4dee170c6f22ad13c7"
+  },
+  "packages/codegen/src/TypeCastImpl.cj:958:GenerateIntegerToRuneTypeCast": {
+    "end_line": 966,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "79e8abcc1f3947eb2c6105e472645caa1e116b6df04a92ec50c2d96f2145374b"
+  },
+  "packages/codegen/src/EmitGlobalVariableIR.cj:20:GlobalVariableGeneratorImpl.EmitIR": {
+    "end_line": 88,
+    "decisions": {
+      "for": 2,
+      "if": 16,
+      "??": 1,
+      "&&": 5
+    },
+    "sha256": "cbab515e26129fe3cbcb33a7a00ba21fc211616c730c7a4a9bf29c9f8f6675cc"
+  },
+  "packages/codegen/src/IRBuilder.cj:218:IRBuilder2.GetPtrSize": {
+    "end_line": 220,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "2226a43be86ad2a2336ccd44f088725d48eae37371420913f0a1e85c9383238d"
+  },
+  "packages/codegen/src/EmitGlobalVariableIR.cj:96:AppendZeroSizeGVGuard": {
+    "end_line": 112,
+    "decisions": {
+      "if": 2
+    },
+    "sha256": "9f52703257117b23406d4e637f9e9fc89331a88582550c2246d7209ee5291140"
+  },
+  "packages/codegen/src/CGUtils.cj:192:AlignedUpTo": {
+    "end_line": 195,
+    "decisions": {},
+    "sha256": "e656479c312c89af769d3f9859b458079d729f89e855d038b3b0407773d099e3"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:1192:AppendStructAlignmentPadding": {
+    "end_line": 1207,
+    "decisions": {
+      "for": 1,
+      "if": 2
+    },
+    "sha256": "a80a21b6471be98f70e2a4be11b727b908ed2773169b825e815e469dbf9e97e7"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:1209:AlignedStructFieldType": {
+    "end_line": 1229,
+    "decisions": {
+      "??": 1,
+      "if": 1
+    },
+    "sha256": "55e9cccdf071072f09d289afc0874d2e7eebbd5433ef2777753c042583121359"
+  },
+  "packages/codegen/src/IRBuilderMemory.cj:124:IRBuilder2.AlignmentAtOffset": {
+    "end_line": 130,
+    "decisions": {
+      "while": 1,
+      "&&": 1
+    },
+    "sha256": "752fd5ecf2d8b95209f95300d6dd540ab79b882717825e0e2d55b65192685a3c"
+  },
+  "packages/codegen/src/IRBuilderMemory.cj:132:IRBuilder2.GetAddressAlignment": {
+    "end_line": 219,
+    "decisions": {
+      "if": 18,
+      "||": 12,
+      "while": 2,
+      "&&": 3,
+      "??": 1
+    },
+    "sha256": "fd8f5169a5f39f560af18d0b818e61e88f010855de118f275abb72b07858a2a9"
+  },
+  "packages/codegen/src/IRBuilderMemory.cj:469:IRBuilder2.IsFreshHeapAllocPayloadPointer": {
+    "end_line": 541,
+    "decisions": {
+      "if": 14,
+      "while": 2,
+      "&&": 6,
+      "||": 1
+    },
+    "sha256": "af45a25533046f90992772fa66242c54f849e3fac13dfe4494a7e195d0c1232b"
+  },
+  "packages/codegen/src/IRBuilder.cj:226:IRBuilder2.GetSizetLLVMType": {
+    "end_line": 232,
+    "decisions": {
+      "if": 1
+    },
+    "sha256": "5cd7d457a575c1ff89562af3e5d9a4306aaa318f0b575f1a9b13bb395155c23a"
+  },
+  "packages/codegen/src/IRBuilderMemory.cj:668:IRBuilder2.CreateIndexedGEP": {
+    "end_line": 693,
+    "decisions": {
+      "if": 3,
+      "for": 1
+    },
+    "sha256": "6b5356e82adeba023ef22014a1233a4a138a1267bd594300829ed3dca91f319e"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:414:ArenaCGTypeLayouts.TryReorderStructFields": {
+    "end_line": 436,
+    "decisions": {
+      "if": 3,
+      "&&": 1
+    },
+    "sha256": "d6cca4616839aa7b54ebe0cf8a6ef960e996a1f2b95096bf3c33da3bb1656907"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:19:StructFieldOrder.init": {
+    "end_line": 25,
+    "decisions": {
+      "for": 1
+    },
+    "sha256": "8ddc3a6c13170749201eb9c14f4183d472811282d155029e22e8566673c30fe5"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:58:ArenaCGTypeLayout.PhysicalFieldIndex": {
+    "end_line": 60,
+    "decisions": {
+      "??": 1
+    },
+    "sha256": "d2ed1b9916c961a1fac0183fccde9ef9adc9a103ebb119de415ec564bd660660"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:62:ArenaCGTypeLayout.LogicalFieldIndex": {
+    "end_line": 64,
+    "decisions": {
+      "??": 1
+    },
+    "sha256": "f9c0c3f3b83bad95089e3cbcc6c7eb4c2b7723cf585a77932caafb9287d49ad1"
+  },
+  "packages/codegen/src/ArenaCGTypeLayouts.cj:521:ArenaCGTypeLayouts.FinishRecord": {
+    "end_line": 559,
+    "decisions": {
+      "for": 2,
+      "??": 2,
+      "if": 12,
+      "&&": 4
+    },
+    "sha256": "0e38f67a2320c6c92b1473ad4f48065a51625cf654b21dc14b61a55151ae40f6"
+  },
+  "packages/codegen/src/ArenaCGTypeInfos.cj:187:ArenaCGTypeInfos.DefineConcrete": {
+    "end_line": 304,
+    "decisions": {
+      "if": 27,
+      "&&": 11,
+      "??": 4,
+      "||": 6
+    },
+    "sha256": "a1e7b9b4f138e68f0a64cc27987253925238ad8dbb444077078f44e928d7a936"
+  },
+  "packages/codegen/src/ArenaCGTypeInfos.cj:341:ArenaCGTypeInfos.Fields": {
+    "end_line": 375,
+    "decisions": {
+      "if": 6,
+      "&&": 1,
+      "for": 2,
+      "||": 1,
+      "match": 1,
+      "case": 4
+    },
+    "sha256": "2d29e5f83bc45bb68b03370a4d68d4295055fb160a208f1ba35ce88a9cb6723b"
+  },
+  "packages/codegen/src/DIBuilder.cj:1378:DIBuilder.CreateStructMemberType": {
+    "end_line": 1404,
+    "decisions": {
+      "if": 2,
+      "for": 1,
+      "&&": 1
+    },
+    "sha256": "e227372f363b8779e801c0780e36ef4f2bb304b6fe7e4668abd22cbc3ce2a3c3"
+  },
+  "packages/codegen/src/CGCommonDef.cj:194:ArenaCGType.GetOrCreateTypeInfoType": {
+    "end_line": 235,
+    "decisions": {
+      "if": 2
+    },
+    "sha256": "2097e5f40034a935b241d382ad4770a28dc01bd81c1799e7e37bd1046dddb440"
+  },
+  "packages/codegen/src/CGUtils.cj:157:SetStructTypeBody": {
+    "end_line": 173,
+    "decisions": {
+      "if": 4,
+      "while": 1
+    },
+    "sha256": "8020cde4736bb73ea1cf5b31ae413b5eb00d26c61f95460e3c8d11e8424506c1"
+  },
+  "packages/codegen/src/RuntimeLayout.cj": {
+    "sha256": "dc5bae563607f63fbfdb956ec5bec22f1fe64545da00a0ba97fd786e05fa06d3"
+  }
+}

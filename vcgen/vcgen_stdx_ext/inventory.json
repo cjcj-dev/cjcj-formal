@@ -1,0 +1,4456 @@
+{
+  "counts": {
+    "files": 229,
+    "declarations": 6692,
+    "bodies": 6499,
+    "vcgen_stdx_cj": 6278,
+    "vcgen_stdx": 1127,
+    "covered": 6278,
+    "remaining": 221
+  },
+  "declarations": [
+    {
+      "file": "src/stdx/chir/class_def.cj",
+      "model": "stdx_ext_chir_class_def_ClassLikeDef____L92",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "ClassLikeDef.==",
+      "kind": "operator func",
+      "line": 92,
+      "column": 12,
+      "end_line": 94,
+      "signature": "operator func==(other: ClassLikeDef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2884,
+        2927,
+        2967
+      ]
+    },
+    {
+      "file": "src/stdx/chir/custom_type_def.cj",
+      "model": "stdx_ext_chir_custom_type_def_CustomTypeDef____L803",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "CustomTypeDef.==",
+      "kind": "operator func",
+      "line": 803,
+      "column": 12,
+      "end_line": 805,
+      "signature": "operator func==(other: CustomTypeDef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        24843,
+        24887,
+        24927
+      ]
+    },
+    {
+      "file": "src/stdx/chir/enum_def.cj",
+      "model": "stdx_ext_chir_enum_def_EnumDef____L167",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "EnumDef.==",
+      "kind": "operator func",
+      "line": 167,
+      "column": 12,
+      "end_line": 169,
+      "signature": "operator func==(other: EnumDef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        5007,
+        5045,
+        5085
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Expression____L927",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Expression.==",
+      "kind": "operator func",
+      "line": 927,
+      "column": 12,
+      "end_line": 929,
+      "signature": "operator func==(other: Expression): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        24552,
+        24593,
+        24633
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_AllocateBase____L963",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "AllocateBase.==",
+      "kind": "operator func",
+      "line": 963,
+      "column": 12,
+      "end_line": 965,
+      "signature": "operator func==(other: AllocateBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        25484,
+        25527,
+        25567
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Allocate____L995",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Allocate.==",
+      "kind": "operator func",
+      "line": 995,
+      "column": 12,
+      "end_line": 997,
+      "signature": "operator func==(other: Allocate): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        26412,
+        26451,
+        26491
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryAllocate____L1059",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryAllocate.==",
+      "kind": "operator func",
+      "line": 1059,
+      "column": 12,
+      "end_line": 1061,
+      "signature": "operator func==(other: TryAllocate): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        28500,
+        28542,
+        28582
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_BinaryExpressionBase____L1097",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "BinaryExpressionBase.==",
+      "kind": "operator func",
+      "line": 1097,
+      "column": 12,
+      "end_line": 1099,
+      "signature": "operator func==(other: BinaryExpressionBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        29550,
+        29601,
+        29641
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_BinaryExpression____L1141",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "BinaryExpression.==",
+      "kind": "operator func",
+      "line": 1141,
+      "column": 12,
+      "end_line": 1143,
+      "signature": "operator func==(other: BinaryExpression): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        31097,
+        31144,
+        31184
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryBinaryExpression____L1212",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryBinaryExpression.==",
+      "kind": "operator func",
+      "line": 1212,
+      "column": 12,
+      "end_line": 1214,
+      "signature": "operator func==(other: TryBinaryExpression): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        33659,
+        33709,
+        33749
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Branch____L1291",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Branch.==",
+      "kind": "operator func",
+      "line": 1291,
+      "column": 12,
+      "end_line": 1293,
+      "signature": "operator func==(other: Branch): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        36007,
+        36044,
+        36084
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Constant____L1323",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Constant.==",
+      "kind": "operator func",
+      "line": 1323,
+      "column": 12,
+      "end_line": 1325,
+      "signature": "operator func==(other: Constant): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        36874,
+        36913,
+        36953
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Debug____L1373",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Debug.==",
+      "kind": "operator func",
+      "line": 1373,
+      "column": 12,
+      "end_line": 1375,
+      "signature": "operator func==(other: Debug): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        38260,
+        38296,
+        38336
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Exit____L1402",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Exit.==",
+      "kind": "operator func",
+      "line": 1402,
+      "column": 12,
+      "end_line": 1404,
+      "signature": "operator func==(other: Exit): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        38923,
+        38958,
+        38998
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Exclave____L1452",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Exclave.==",
+      "kind": "operator func",
+      "line": 1452,
+      "column": 12,
+      "end_line": 1454,
+      "signature": "operator func==(other: Exclave): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        40172,
+        40210,
+        40250
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_StartRegion____L1483",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "StartRegion.==",
+      "kind": "operator func",
+      "line": 1483,
+      "column": 12,
+      "end_line": 1485,
+      "signature": "operator func==(other: StartRegion): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        40981,
+        41023,
+        41063
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_EndRegion____L1514",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "EndRegion.==",
+      "kind": "operator func",
+      "line": 1514,
+      "column": 12,
+      "end_line": 1516,
+      "signature": "operator func==(other: EndRegion): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        41777,
+        41817,
+        41857
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Field____L1567",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Field.==",
+      "kind": "operator func",
+      "line": 1567,
+      "column": 12,
+      "end_line": 1569,
+      "signature": "operator func==(other: Field): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        43381,
+        43417,
+        43457
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_FieldByName____L1619",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "FieldByName.==",
+      "kind": "operator func",
+      "line": 1619,
+      "column": 12,
+      "end_line": 1621,
+      "signature": "operator func==(other: FieldByName): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        44975,
+        45017,
+        45057
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_FuncCall____L1665",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "FuncCall.==",
+      "kind": "operator func",
+      "line": 1665,
+      "column": 12,
+      "end_line": 1667,
+      "signature": "operator func==(other: FuncCall): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        46147,
+        46186,
+        46226
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_ApplyBase____L1736",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "ApplyBase.==",
+      "kind": "operator func",
+      "line": 1736,
+      "column": 12,
+      "end_line": 1738,
+      "signature": "operator func==(other: ApplyBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        48296,
+        48336,
+        48376
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Apply____L1777",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Apply.==",
+      "kind": "operator func",
+      "line": 1777,
+      "column": 12,
+      "end_line": 1779,
+      "signature": "operator func==(other: Apply): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        49515,
+        49551,
+        49591
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryApply____L1850",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryApply.==",
+      "kind": "operator func",
+      "line": 1850,
+      "column": 12,
+      "end_line": 1852,
+      "signature": "operator func==(other: TryApply): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        51906,
+        51945,
+        51985
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_IntrinsicBase____L1868",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "IntrinsicBase.==",
+      "kind": "operator func",
+      "line": 1868,
+      "column": 12,
+      "end_line": 1870,
+      "signature": "operator func==(other: IntrinsicBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        52434,
+        52478,
+        52518
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Intrinsic____L1903",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Intrinsic.==",
+      "kind": "operator func",
+      "line": 1903,
+      "column": 12,
+      "end_line": 1905,
+      "signature": "operator func==(other: Intrinsic): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        53482,
+        53522,
+        53562
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryIntrinsic____L1969",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryIntrinsic.==",
+      "kind": "operator func",
+      "line": 1969,
+      "column": 12,
+      "end_line": 1971,
+      "signature": "operator func==(other: TryIntrinsic): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        55708,
+        55751,
+        55791
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_InvokeBase____L2048",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "InvokeBase.==",
+      "kind": "operator func",
+      "line": 2048,
+      "column": 12,
+      "end_line": 2050,
+      "signature": "operator func==(other: InvokeBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        58004,
+        58045,
+        58085
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Invoke____L2094",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Invoke.==",
+      "kind": "operator func",
+      "line": 2094,
+      "column": 12,
+      "end_line": 2096,
+      "signature": "operator func==(other: Invoke): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        59331,
+        59368,
+        59408
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryInvoke____L2172",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryInvoke.==",
+      "kind": "operator func",
+      "line": 2172,
+      "column": 12,
+      "end_line": 2174,
+      "signature": "operator func==(other: TryInvoke): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        61852,
+        61892,
+        61932
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GetElementByName____L2224",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GetElementByName.==",
+      "kind": "operator func",
+      "line": 2224,
+      "column": 12,
+      "end_line": 2226,
+      "signature": "operator func==(other: GetElementByName): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        63498,
+        63545,
+        63585
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GetElementRef____L2259",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GetElementRef.==",
+      "kind": "operator func",
+      "line": 2259,
+      "column": 12,
+      "end_line": 2261,
+      "signature": "operator func==(other: GetElementRef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        64695,
+        64739,
+        64779
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GetException____L2291",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GetException.==",
+      "kind": "operator func",
+      "line": 2291,
+      "column": 12,
+      "end_line": 2293,
+      "signature": "operator func==(other: GetException): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        65546,
+        65589,
+        65629
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GetInstantiateValue____L2337",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GetInstantiateValue.==",
+      "kind": "operator func",
+      "line": 2337,
+      "column": 12,
+      "end_line": 2339,
+      "signature": "operator func==(other: GetInstantiateValue): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        67009,
+        67059,
+        67099
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GetRTTI____L2369",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GetRTTI.==",
+      "kind": "operator func",
+      "line": 2369,
+      "column": 12,
+      "end_line": 2371,
+      "signature": "operator func==(other: GetRTTI): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        67873,
+        67911,
+        67951
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GetRTTIStatic____L2418",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GetRTTIStatic.==",
+      "kind": "operator func",
+      "line": 2418,
+      "column": 12,
+      "end_line": 2420,
+      "signature": "operator func==(other: GetRTTIStatic): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        69030,
+        69074,
+        69114
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_GoTo____L2449",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GoTo.==",
+      "kind": "operator func",
+      "line": 2449,
+      "column": 12,
+      "end_line": 2451,
+      "signature": "operator func==(other: GoTo): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        69805,
+        69840,
+        69880
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_InstanceOf____L2499",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "InstanceOf.==",
+      "kind": "operator func",
+      "line": 2499,
+      "column": 12,
+      "end_line": 2501,
+      "signature": "operator func==(other: InstanceOf): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        71160,
+        71201,
+        71241
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Lambda____L2736",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Lambda.==",
+      "kind": "operator func",
+      "line": 2736,
+      "column": 12,
+      "end_line": 2738,
+      "signature": "operator func==(other: Lambda): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        77499,
+        77536,
+        77576
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Load____L2779",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Load.==",
+      "kind": "operator func",
+      "line": 2779,
+      "column": 12,
+      "end_line": 2781,
+      "signature": "operator func==(other: Load): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        78617,
+        78652,
+        78692
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_MultiBranch____L2885",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "MultiBranch.==",
+      "kind": "operator func",
+      "line": 2885,
+      "column": 12,
+      "end_line": 2887,
+      "signature": "operator func==(other: MultiBranch): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        82194,
+        82236,
+        82276
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_NumericCastBase____L2923",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "NumericCastBase.==",
+      "kind": "operator func",
+      "line": 2923,
+      "column": 12,
+      "end_line": 2925,
+      "signature": "operator func==(other: NumericCastBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        83156,
+        83202,
+        83242
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_NumericCast____L2957",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "NumericCast.==",
+      "kind": "operator func",
+      "line": 2957,
+      "column": 12,
+      "end_line": 2959,
+      "signature": "operator func==(other: NumericCast): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        84239,
+        84281,
+        84321
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryNumericCast____L3022",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryNumericCast.==",
+      "kind": "operator func",
+      "line": 3022,
+      "column": 12,
+      "end_line": 3024,
+      "signature": "operator func==(other: TryNumericCast): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        86401,
+        86446,
+        86486
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_RaiseException____L3070",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "RaiseException.==",
+      "kind": "operator func",
+      "line": 3070,
+      "column": 12,
+      "end_line": 3072,
+      "signature": "operator func==(other: RaiseException): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        87847,
+        87892,
+        87932
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_RawArrayAllocateBase____L3102",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "RawArrayAllocateBase.==",
+      "kind": "operator func",
+      "line": 3102,
+      "column": 12,
+      "end_line": 3104,
+      "signature": "operator func==(other: RawArrayAllocateBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        88687,
+        88738,
+        88778
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_RawArrayAllocate____L3135",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "RawArrayAllocate.==",
+      "kind": "operator func",
+      "line": 3135,
+      "column": 12,
+      "end_line": 3137,
+      "signature": "operator func==(other: RawArrayAllocate): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        89761,
+        89808,
+        89848
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryRawArrayAllocate____L3200",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryRawArrayAllocate.==",
+      "kind": "operator func",
+      "line": 3200,
+      "column": 12,
+      "end_line": 3202,
+      "signature": "operator func==(other: TryRawArrayAllocate): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        92032,
+        92082,
+        92122
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_RawArrayInitByValue____L3234",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "RawArrayInitByValue.==",
+      "kind": "operator func",
+      "line": 3234,
+      "column": 12,
+      "end_line": 3236,
+      "signature": "operator func==(other: RawArrayInitByValue): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        93174,
+        93224,
+        93264
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_RawArrayLiteralInit____L3268",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "RawArrayLiteralInit.==",
+      "kind": "operator func",
+      "line": 3268,
+      "column": 12,
+      "end_line": 3270,
+      "signature": "operator func==(other: RawArrayLiteralInit): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        94274,
+        94324,
+        94364
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_SpawnBase____L3314",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "SpawnBase.==",
+      "kind": "operator func",
+      "line": 3314,
+      "column": 12,
+      "end_line": 3316,
+      "signature": "operator func==(other: SpawnBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        95479,
+        95519,
+        95559
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Spawn____L3367",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Spawn.==",
+      "kind": "operator func",
+      "line": 3367,
+      "column": 12,
+      "end_line": 3369,
+      "signature": "operator func==(other: Spawn): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        97032,
+        97068,
+        97108
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TrySpawn____L3448",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TrySpawn.==",
+      "kind": "operator func",
+      "line": 3448,
+      "column": 12,
+      "end_line": 3450,
+      "signature": "operator func==(other: TrySpawn): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        99472,
+        99511,
+        99551
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Store____L3503",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Store.==",
+      "kind": "operator func",
+      "line": 3503,
+      "column": 12,
+      "end_line": 3505,
+      "signature": "operator func==(other: Store): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        100902,
+        100938,
+        100978
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_StoreElementByName____L3566",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "StoreElementByName.==",
+      "kind": "operator func",
+      "line": 3566,
+      "column": 12,
+      "end_line": 3568,
+      "signature": "operator func==(other: StoreElementByName): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        102822,
+        102871,
+        102911
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_StoreElementRef____L3611",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "StoreElementRef.==",
+      "kind": "operator func",
+      "line": 3611,
+      "column": 12,
+      "end_line": 3613,
+      "signature": "operator func==(other: StoreElementRef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        104234,
+        104280,
+        104320
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Tuple____L3654",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Tuple.==",
+      "kind": "operator func",
+      "line": 3654,
+      "column": 12,
+      "end_line": 3656,
+      "signature": "operator func==(other: Tuple): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        105420,
+        105456,
+        105496
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TypeCast____L3701",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TypeCast.==",
+      "kind": "operator func",
+      "line": 3701,
+      "column": 12,
+      "end_line": 3703,
+      "signature": "operator func==(other: TypeCast): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        106522,
+        106561,
+        106601
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_Box____L3734",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Box.==",
+      "kind": "operator func",
+      "line": 3734,
+      "column": 12,
+      "end_line": 3736,
+      "signature": "operator func==(other: Box): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        107410,
+        107444,
+        107484
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_StaticCast____L3767",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "StaticCast.==",
+      "kind": "operator func",
+      "line": 3767,
+      "column": 12,
+      "end_line": 3769,
+      "signature": "operator func==(other: StaticCast): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        108342,
+        108383,
+        108423
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_CastToConcrete____L3797",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "CastToConcrete.==",
+      "kind": "operator func",
+      "line": 3797,
+      "column": 12,
+      "end_line": 3799,
+      "signature": "operator func==(other: CastToConcrete): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        109261,
+        109306,
+        109346
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_CastToGeneric____L3827",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "CastToGeneric.==",
+      "kind": "operator func",
+      "line": 3827,
+      "column": 12,
+      "end_line": 3829,
+      "signature": "operator func==(other: CastToGeneric): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        110178,
+        110222,
+        110262
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_UnboxToRef____L3860",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "UnboxToRef.==",
+      "kind": "operator func",
+      "line": 3860,
+      "column": 12,
+      "end_line": 3862,
+      "signature": "operator func==(other: UnboxToRef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        111120,
+        111161,
+        111201
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_UnboxToValue____L3893",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "UnboxToValue.==",
+      "kind": "operator func",
+      "line": 3893,
+      "column": 12,
+      "end_line": 3895,
+      "signature": "operator func==(other: UnboxToValue): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        112073,
+        112116,
+        112156
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_UnaryExpressionBase____L3931",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "UnaryExpressionBase.==",
+      "kind": "operator func",
+      "line": 3931,
+      "column": 12,
+      "end_line": 3933,
+      "signature": "operator func==(other: UnaryExpressionBase): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        113043,
+        113093,
+        113133
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_TryUnaryExpression____L3996",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "TryUnaryExpression.==",
+      "kind": "operator func",
+      "line": 3996,
+      "column": 12,
+      "end_line": 3998,
+      "signature": "operator func==(other: TryUnaryExpression): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        115186,
+        115235,
+        115275
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_UnaryExpression____L4038",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "UnaryExpression.==",
+      "kind": "operator func",
+      "line": 4038,
+      "column": 12,
+      "end_line": 4040,
+      "signature": "operator func==(other: UnaryExpression): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        116487,
+        116533,
+        116573
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_VArrayBuilder____L4073",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "VArrayBuilder.==",
+      "kind": "operator func",
+      "line": 4073,
+      "column": 12,
+      "end_line": 4075,
+      "signature": "operator func==(other: VArrayBuilder): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        117642,
+        117686,
+        117726
+      ]
+    },
+    {
+      "file": "src/stdx/chir/expression.cj",
+      "model": "stdx_ext_chir_expression_VArrayExpr____L4107",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "VArrayExpr.==",
+      "kind": "operator func",
+      "line": 4107,
+      "column": 12,
+      "end_line": 4109,
+      "signature": "operator func==(other: VArrayExpr): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        118682,
+        118723,
+        118763
+      ]
+    },
+    {
+      "file": "src/stdx/chir/struct_def.cj",
+      "model": "stdx_ext_chir_struct_def_StructDef____L80",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "StructDef.==",
+      "kind": "operator func",
+      "line": 80,
+      "column": 12,
+      "end_line": 82,
+      "signature": "operator func==(other: StructDef): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2259,
+        2299,
+        2339
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_Value____L272",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Value.==",
+      "kind": "operator func",
+      "line": 272,
+      "column": 12,
+      "end_line": 274,
+      "signature": "operator func==(other: Value): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        6662,
+        6698,
+        6738
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_Block____L496",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Block.==",
+      "kind": "operator func",
+      "line": 496,
+      "column": 12,
+      "end_line": 498,
+      "signature": "operator func==(other: Block): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        12914,
+        12950,
+        12990
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_BlockGroup____L638",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "BlockGroup.==",
+      "kind": "operator func",
+      "line": 638,
+      "column": 12,
+      "end_line": 640,
+      "signature": "operator func==(other: BlockGroup): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        17104,
+        17145,
+        17185
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_GlobalValue____L936",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GlobalValue.==",
+      "kind": "operator func",
+      "line": 936,
+      "column": 12,
+      "end_line": 938,
+      "signature": "operator func==(other: GlobalValue): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        25454,
+        25496,
+        25536
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_Function____L1387",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Function.==",
+      "kind": "operator func",
+      "line": 1387,
+      "column": 12,
+      "end_line": 1389,
+      "signature": "operator func==(other: Function): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        38216,
+        38255,
+        38295
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_GlobalVar____L1484",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "GlobalVar.==",
+      "kind": "operator func",
+      "line": 1484,
+      "column": 12,
+      "end_line": 1486,
+      "signature": "operator func==(other: GlobalVar): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        40928,
+        40968,
+        41008
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_LiteralValue____L1505",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "LiteralValue.==",
+      "kind": "operator func",
+      "line": 1505,
+      "column": 12,
+      "end_line": 1507,
+      "signature": "operator func==(other: LiteralValue): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        41498,
+        41541,
+        41581
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_BoolLiteral____L1568",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "BoolLiteral.==",
+      "kind": "operator func",
+      "line": 1568,
+      "column": 12,
+      "end_line": 1570,
+      "signature": "operator func==(other: BoolLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        43015,
+        43057,
+        43097
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_FloatLiteral____L1634",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "FloatLiteral.==",
+      "kind": "operator func",
+      "line": 1634,
+      "column": 12,
+      "end_line": 1636,
+      "signature": "operator func==(other: FloatLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        44882,
+        44925,
+        44965
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_IntLiteral____L1719",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "IntLiteral.==",
+      "kind": "operator func",
+      "line": 1719,
+      "column": 12,
+      "end_line": 1721,
+      "signature": "operator func==(other: IntLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        47176,
+        47217,
+        47257
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_NullLiteral____L1766",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "NullLiteral.==",
+      "kind": "operator func",
+      "line": 1766,
+      "column": 12,
+      "end_line": 1768,
+      "signature": "operator func==(other: NullLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        48364,
+        48406,
+        48446
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_RuneLiteral____L1825",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "RuneLiteral.==",
+      "kind": "operator func",
+      "line": 1825,
+      "column": 12,
+      "end_line": 1827,
+      "signature": "operator func==(other: RuneLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        49870,
+        49912,
+        49952
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_StringLiteral____L1885",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "StringLiteral.==",
+      "kind": "operator func",
+      "line": 1885,
+      "column": 12,
+      "end_line": 1887,
+      "signature": "operator func==(other: StringLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        51429,
+        51473,
+        51513
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_UnitLiteral____L1926",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "UnitLiteral.==",
+      "kind": "operator func",
+      "line": 1926,
+      "column": 12,
+      "end_line": 1928,
+      "signature": "operator func==(other: UnitLiteral): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        52418,
+        52460,
+        52500
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_LocalVar____L1995",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "LocalVar.==",
+      "kind": "operator func",
+      "line": 1995,
+      "column": 12,
+      "end_line": 1997,
+      "signature": "operator func==(other: LocalVar): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        53951,
+        53990,
+        54030
+      ]
+    },
+    {
+      "file": "src/stdx/chir/value.cj",
+      "model": "stdx_ext_chir_value_Parameter____L2082",
+      "status": "anchored",
+      "name": "==",
+      "qualified": "Parameter.==",
+      "kind": "operator func",
+      "line": 2082,
+      "column": 12,
+      "end_line": 2084,
+      "signature": "operator func==(other: Parameter): Bool",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        56351,
+        56391,
+        56431
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar_gzip.cj",
+      "model": "stdx_ext_compress_tar_gzip_TarGzip_init_L17",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "TarGzip.init",
+      "kind": "init",
+      "line": 17,
+      "column": 13,
+      "end_line": 17,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        517,
+        524,
+        526
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/native.cj",
+      "model": "stdx_ext_compress_tar_native_Native_init_L122",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "Native.init",
+      "kind": "init",
+      "line": 122,
+      "column": 13,
+      "end_line": 122,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        4294,
+        4301,
+        4303
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/native.cj",
+      "model": "stdx_ext_compress_tar_native_Native_setUid_L207",
+      "status": "anchored",
+      "name": "setUid",
+      "qualified": "Native.setUid",
+      "kind": "func",
+      "line": 207,
+      "column": 12,
+      "end_line": 207,
+      "signature": "func setUid(path: Path, uid: Int32): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        8337,
+        8379,
+        8381
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/native.cj",
+      "model": "stdx_ext_compress_tar_native_Native_setGid_L209",
+      "status": "anchored",
+      "name": "setGid",
+      "qualified": "Native.setGid",
+      "kind": "func",
+      "line": 209,
+      "column": 12,
+      "end_line": 209,
+      "signature": "func setGid(path: Path, gid: Int32): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        8421,
+        8463,
+        8465
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/native.cj",
+      "model": "stdx_ext_compress_tar_native_Native_setUserName_L212",
+      "status": "anchored",
+      "name": "setUserName",
+      "qualified": "Native.setUserName",
+      "kind": "func",
+      "line": 212,
+      "column": 12,
+      "end_line": 212,
+      "signature": "func setUserName(path: Path, userName: String): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        8506,
+        8559,
+        8561
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/native.cj",
+      "model": "stdx_ext_compress_tar_native_Native_setGroupName_L214",
+      "status": "anchored",
+      "name": "setGroupName",
+      "qualified": "Native.setGroupName",
+      "kind": "func",
+      "line": 214,
+      "column": 12,
+      "end_line": 214,
+      "signature": "func setGroupName(path: Path, groupName: String): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        8601,
+        8656,
+        8658
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/native.cj",
+      "model": "stdx_ext_compress_tar_native_Native_setChangeTime_L225",
+      "status": "anchored",
+      "name": "setChangeTime",
+      "qualified": "Native.setChangeTime",
+      "kind": "func",
+      "line": 225,
+      "column": 12,
+      "end_line": 227,
+      "signature": "func setChangeTime(path: Path, timestamp: Int64): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        9070,
+        9125,
+        9204
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/parse.cj",
+      "model": "stdx_ext_compress_tar_parse_GnuBase256_init_L32",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "GnuBase256.init",
+      "kind": "init",
+      "line": 32,
+      "column": 13,
+      "end_line": 32,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1217,
+        1224,
+        1226
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/tar.cj",
+      "model": "stdx_ext_compress_tar_tar_Tar_init_L16",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "Tar.init",
+      "kind": "init",
+      "line": 16,
+      "column": 13,
+      "end_line": 16,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        532,
+        539,
+        540
+      ]
+    },
+    {
+      "file": "src/stdx/compress/tar/tar_header_buffer.cj",
+      "model": "stdx_ext_compress_tar_tar_header_buffer_FieldLocation_init_L16",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FieldLocation.init",
+      "kind": "primary init",
+      "line": 16,
+      "column": 19,
+      "end_line": 16,
+      "signature": "FieldLocation(let offset: Int64, let length: Int64)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        407,
+        459,
+        461
+      ]
+    },
+    {
+      "file": "src/stdx/contract/macros/inheritance/resolve.cj",
+      "model": "stdx_ext_contract_macros_inheritance_resolve_AttrNames_init_L850",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "AttrNames.init",
+      "kind": "init",
+      "line": 850,
+      "column": 12,
+      "end_line": 850,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        37878,
+        37885,
+        37886
+      ]
+    },
+    {
+      "file": "src/stdx/effect/immediate.cj",
+      "model": "stdx_ext_effect_immediate_ImmediateFrameExceptionWrapper_init_L16",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ImmediateFrameExceptionWrapper.init",
+      "kind": "primary init",
+      "line": 16,
+      "column": 5,
+      "end_line": 16,
+      "signature": "ImmediateFrameExceptionWrapper(let frame: Option<HandlerFrame>, let exception: Exception)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        521,
+        611,
+        612
+      ]
+    },
+    {
+      "file": "src/stdx/effect/immediate.cj",
+      "model": "stdx_ext_effect_immediate_ImmediateFrameErrorWrapper_init_L22",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ImmediateFrameErrorWrapper.init",
+      "kind": "primary init",
+      "line": 22,
+      "column": 5,
+      "end_line": 22,
+      "signature": "ImmediateFrameErrorWrapper(let frame: Option<HandlerFrame>, let error: Error)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        781,
+        859,
+        860
+      ]
+    },
+    {
+      "file": "src/stdx/effect/immediate.cj",
+      "model": "stdx_ext_effect_immediate_ImmediateEarlyReturn_init_L31",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ImmediateEarlyReturn.init",
+      "kind": "primary init",
+      "line": 31,
+      "column": 5,
+      "end_line": 31,
+      "signature": "ImmediateEarlyReturn(let frame: Option<HandlerFrame>, let result: Any)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1151,
+        1222,
+        1223
+      ]
+    },
+    {
+      "file": "src/stdx/effect/immediate.cj",
+      "model": "stdx_ext_effect_immediate_ImmediateHandlerCase_init_L35",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ImmediateHandlerCase.init",
+      "kind": "primary init",
+      "line": 35,
+      "column": 5,
+      "end_line": 35,
+      "signature": "ImmediateHandlerCase(let frame: HandlerFrame, let h: (Cmd) -> ImmediateHandlerReturn<Res>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1291,
+        1382,
+        1383
+      ]
+    },
+    {
+      "file": "src/stdx/effect/immediate.cj",
+      "model": "stdx_ext_effect_immediate_ImmediateFrame_init_L56",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ImmediateFrame.init",
+      "kind": "primary init",
+      "line": 56,
+      "column": 12,
+      "end_line": 56,
+      "signature": "ImmediateFrame(let fn: () -> Ret)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2045,
+        2079,
+        2080
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/json_object.cj",
+      "model": "stdx_ext_encoding_json_json_object_JsonNull_init_L173",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "JsonNull.init",
+      "kind": "init",
+      "line": 173,
+      "column": 12,
+      "end_line": 173,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        5699,
+        5706,
+        5707
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/json_object.cj",
+      "model": "stdx_ext_encoding_json_json_object_JsonNull_init_L176",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "JsonNull.init",
+      "kind": "init",
+      "line": 176,
+      "column": 20,
+      "end_line": 176,
+      "signature": "init(this @local!)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        5763,
+        5782,
+        5783
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/json_value.cj",
+      "model": "stdx_ext_encoding_json_json_value_JsonValue_init_L28",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "JsonValue.init",
+      "kind": "init",
+      "line": 28,
+      "column": 12,
+      "end_line": 28,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        649,
+        656,
+        657
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/json_value.cj",
+      "model": "stdx_ext_encoding_json_json_value_JsonValue_invalidateCapacity_L106",
+      "status": "anchored",
+      "name": "invalidateCapacity",
+      "qualified": "JsonValue.invalidateCapacity",
+      "kind": "func",
+      "line": 106,
+      "column": 15,
+      "end_line": 108,
+      "signature": "func invalidateCapacity(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2648,
+        2680,
+        2701
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/json_value.cj",
+      "model": "stdx_ext_encoding_json_json_value_JsonValue_init_L230",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "JsonValue.init",
+      "kind": "init",
+      "line": 230,
+      "column": 20,
+      "end_line": 230,
+      "signature": "init(this @local!)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        6697,
+        6716,
+        6717
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/json_value.cj",
+      "model": "stdx_ext_encoding_json_json_value_JsonValue_invalidateCapacity_L282",
+      "status": "anchored",
+      "name": "invalidateCapacity",
+      "qualified": "JsonValue.invalidateCapacity",
+      "kind": "func",
+      "line": 282,
+      "column": 15,
+      "end_line": 284,
+      "signature": "func invalidateCapacity(this @local!): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        8799,
+        8843,
+        8864
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/stream/json_token.cj",
+      "model": "stdx_ext_encoding_json_stream_json_token_JsonStateStack_init_L83",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "JsonStateStack.init",
+      "kind": "init",
+      "line": 83,
+      "column": 5,
+      "end_line": 83,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2437,
+        2444,
+        2445
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/json/stream/json_writer.cj",
+      "model": "stdx_ext_encoding_json_stream_json_writer_WriteConfig_init_L261",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "WriteConfig.init",
+      "kind": "primary init",
+      "line": 261,
+      "column": 13,
+      "end_line": 267,
+      "signature": "WriteConfig( var _newline!: String, var _indent!: String, var _usesSpaceAfterSeparators!: Bool, var _htmlSafe!: Bool, var _timeFormat!: String )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        7236,
+        7425,
+        7426
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/url/url.cj",
+      "model": "stdx_ext_encoding_url_url_URL_init_L160",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "URL.init",
+      "kind": "init",
+      "line": 160,
+      "column": 13,
+      "end_line": 160,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        3618,
+        3625,
+        3626
+      ]
+    },
+    {
+      "file": "src/stdx/encoding/url/url.cj",
+      "model": "stdx_ext_encoding_url_url_UserInfo_init_L1291",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "UserInfo.init",
+      "kind": "init",
+      "line": 1291,
+      "column": 12,
+      "end_line": 1291,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        43978,
+        43985,
+        43986
+      ]
+    },
+    {
+      "file": "src/stdx/log/log_exception.cj",
+      "model": "stdx_ext_log_log_exception_LogException_init_L12",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "LogException.init",
+      "kind": "init",
+      "line": 12,
+      "column": 12,
+      "end_line": 12,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        343,
+        350,
+        351
+      ]
+    },
+    {
+      "file": "src/stdx/log/noop_logger.cj",
+      "model": "stdx_ext_log_noop_logger_NoopLogger_init_L12",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "NoopLogger.init",
+      "kind": "init",
+      "line": 12,
+      "column": 12,
+      "end_line": 12,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        333,
+        340,
+        341
+      ]
+    },
+    {
+      "file": "src/stdx/log/noop_logger.cj",
+      "model": "stdx_ext_log_noop_logger_NoopLogger_log_L20",
+      "status": "anchored",
+      "name": "log",
+      "qualified": "NoopLogger.log",
+      "kind": "func",
+      "line": 20,
+      "column": 12,
+      "end_line": 20,
+      "signature": "func log(record: LogRecord): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        503,
+        537,
+        538
+      ]
+    },
+    {
+      "file": "src/stdx/log/noop_logger.cj",
+      "model": "stdx_ext_log_noop_logger_NoopLogger_log_L22",
+      "status": "anchored",
+      "name": "log",
+      "qualified": "NoopLogger.log",
+      "kind": "func",
+      "line": 22,
+      "column": 12,
+      "end_line": 22,
+      "signature": "func log(level: LogLevel, message: String, attrs: Array<Attr>): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        579,
+        648,
+        649
+      ]
+    },
+    {
+      "file": "src/stdx/log/noop_logger.cj",
+      "model": "stdx_ext_log_noop_logger_NoopLogger_log_L24",
+      "status": "anchored",
+      "name": "log",
+      "qualified": "NoopLogger.log",
+      "kind": "func",
+      "line": 24,
+      "column": 12,
+      "end_line": 24,
+      "signature": "func log(level: LogLevel, message: () -> String, attrs: Array<Attr>): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        690,
+        765,
+        766
+      ]
+    },
+    {
+      "file": "src/stdx/log/noop_logger.cj",
+      "model": "stdx_ext_log_noop_logger_NoopLogger_close_L34",
+      "status": "anchored",
+      "name": "close",
+      "qualified": "NoopLogger.close",
+      "kind": "func",
+      "line": 34,
+      "column": 12,
+      "end_line": 35,
+      "signature": "func close(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        973,
+        992,
+        998
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "model": "stdx_ext_net_http_buffered_conn_NativeBufPool_init_L26",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "NativeBufPool.init",
+      "kind": "primary init",
+      "line": 26,
+      "column": 5,
+      "end_line": 28,
+      "signature": "NativeBufPool(let capacity: Int64, let width: Int64)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        835,
+        888,
+        971
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "model": "stdx_ext_net_http_buffered_conn_NativeBuf_init_L86",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "NativeBuf.init",
+      "kind": "primary init",
+      "line": 86,
+      "column": 5,
+      "end_line": 92,
+      "signature": "NativeBuf(let size: Int64)",
+      "has_body": true,
+      "decisions": {
+        "if": 1
+      },
+      "branches": 1,
+      "span": [
+        2596,
+        2623,
+        2831
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/buffered_conn.cj",
+      "model": "stdx_ext_net_http_buffered_conn_ParsedRequestHead_init_L311",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ParsedRequestHead.init",
+      "kind": "primary init",
+      "line": 311,
+      "column": 5,
+      "end_line": 322,
+      "signature": "ParsedRequestHead( let start: Int64, let headEnd: Int64, let firstSp: Int64, let secondSp: Int64, let method: String, let version: Protocol, let fieldCount: Int64, let headerMask: UInt64, let ascii: Bool, let simpleOrigin: Bool )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        9402,
+        9716,
+        9717
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/client.cj",
+      "model": "stdx_ext_net_http_client_ClientBuilder_init_L45",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ClientBuilder.init",
+      "kind": "init",
+      "line": 45,
+      "column": 12,
+      "end_line": 45,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1610,
+        1617,
+        1618
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/client.cj",
+      "model": "stdx_ext_net_http_client_Client_init_L353",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "Client.init",
+      "kind": "init",
+      "line": 353,
+      "column": 5,
+      "end_line": 353,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        12472,
+        12479,
+        12480
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/cookie_jar.cj",
+      "model": "stdx_ext_net_http_cookie_jar_CookieEntry_init_L33",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "CookieEntry.init",
+      "kind": "primary init",
+      "line": 33,
+      "column": 5,
+      "end_line": 45,
+      "signature": "CookieEntry( let name: String, let value: String, let expiryTime: DateTime, let domain: String, let path: String, var creationTime: DateTime, var lastAccessTime: DateTime, let persistentFlag: Bool, let hostOnlyFlag: Bool, let secureOnlyFlag: Bool, let httpOnlyFlag: Bool )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1005,
+        1370,
+        1371
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/coroutine_pool.cj",
+      "model": "stdx_ext_net_http_coroutine_pool_FutureTask_init_L33",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FutureTask.init",
+      "kind": "primary init",
+      "line": 33,
+      "column": 5,
+      "end_line": 33,
+      "signature": "FutureTask(let fn: () -> T, let connId!: ?UInt64, let onClose!: ?(() -> Unit), let onCloseGracefully!: ?(() -> Unit))",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        857,
+        975,
+        976
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/coroutine_pool.cj",
+      "model": "stdx_ext_net_http_coroutine_pool_DummyFutureTask_init_L68",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "DummyFutureTask.init",
+      "kind": "primary init",
+      "line": 68,
+      "column": 5,
+      "end_line": 70,
+      "signature": "DummyFutureTask()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1791,
+        1809,
+        1916
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/coroutine_pool.cj",
+      "model": "stdx_ext_net_http_coroutine_pool_DummyFutureTask_run_L72",
+      "status": "anchored",
+      "name": "run",
+      "qualified": "DummyFutureTask.run",
+      "kind": "func",
+      "line": 72,
+      "column": 12,
+      "end_line": 72,
+      "signature": "func run(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1930,
+        1947,
+        1974
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/coroutine_pool.cj",
+      "model": "stdx_ext_net_http_coroutine_pool_DummyFutureTask_close_L73",
+      "status": "anchored",
+      "name": "close",
+      "qualified": "DummyFutureTask.close",
+      "kind": "func",
+      "line": 73,
+      "column": 12,
+      "end_line": 73,
+      "signature": "func close(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1987,
+        2006,
+        2033
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/coroutine_pool.cj",
+      "model": "stdx_ext_net_http_coroutine_pool_DummyFutureTask_closeGracefully_L74",
+      "status": "anchored",
+      "name": "closeGracefully",
+      "qualified": "DummyFutureTask.closeGracefully",
+      "kind": "func",
+      "line": 74,
+      "column": 12,
+      "end_line": 74,
+      "signature": "func closeGracefully(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2046,
+        2075,
+        2102
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/coroutine_pool.cj",
+      "model": "stdx_ext_net_http_coroutine_pool_CoroutinePool_init_L262",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "CoroutinePool.init",
+      "kind": "primary init",
+      "line": 262,
+      "column": 5,
+      "end_line": 275,
+      "signature": "CoroutinePool( let preheatSize: Int64, // preheat size while start let capacity: Int64, // pool capacity let queueCapacity: Int64, // queue capacity let rejectPolicy!: RejectPolicy = Reject )",
+      "has_body": true,
+      "decisions": {
+        "&&": 1
+      },
+      "branches": 1,
+      "span": [
+        7646,
+        7874,
+        8363
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/exception.cj",
+      "model": "stdx_ext_net_http_exception_NegotiateException_init_L102",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "NegotiateException.init",
+      "kind": "init",
+      "line": 102,
+      "column": 5,
+      "end_line": 102,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2262,
+        2269,
+        2270
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/frame.cj",
+      "model": "stdx_ext_net_http_frame_Frame_writeTo_L113",
+      "status": "anchored",
+      "name": "writeTo",
+      "qualified": "Frame.writeTo",
+      "kind": "func",
+      "line": 113,
+      "column": 17,
+      "end_line": 113,
+      "signature": "func writeTo(_: BufferedWriter): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        3401,
+        3439,
+        3440
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/hpack_decoder.cj",
+      "model": "stdx_ext_net_http_hpack_decoder_Decoder_init_L50",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "Decoder.init",
+      "kind": "primary init",
+      "line": 50,
+      "column": 5,
+      "end_line": 52,
+      "signature": "Decoder(let encoder: Encoder, let name!: String = \"unknown\", var _logger!: Logger = mutexLogger())",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1347,
+        1446,
+        1533
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/hpack_header_table.cj",
+      "model": "stdx_ext_net_http_hpack_header_table_StaticNameBucket_init_L21",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "StaticNameBucket.init",
+      "kind": "primary init",
+      "line": 21,
+      "column": 5,
+      "end_line": 25,
+      "signature": "StaticNameBucket( let firstIndex: Int64, let firstValue: String, let extra: ?Array<(String, Int64)> )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        437,
+        567,
+        568
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/hpack_quick_huffman.cj",
+      "model": "stdx_ext_net_http_hpack_quick_huffman_NodeHuffman_init_L468",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "NodeHuffman.init",
+      "kind": "primary init",
+      "line": 468,
+      "column": 5,
+      "end_line": 469,
+      "signature": "NodeHuffman(var sym!: UInt16 = 0, var bitsLen!: UInt8 = 0, var children!: Array<NodeHuffman> = Array<NodeHuffman>())",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        17012,
+        17129,
+        17135
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_body.cj",
+      "model": "stdx_ext_net_http_http_body_HttpEmptyBody_init_L29",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpEmptyBody.init",
+      "kind": "init",
+      "line": 29,
+      "column": 13,
+      "end_line": 29,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        719,
+        726,
+        727
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_body.cj",
+      "model": "stdx_ext_net_http_http_body_HttpBufferedBody_init_L85",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpBufferedBody.init",
+      "kind": "primary init",
+      "line": 85,
+      "column": 5,
+      "end_line": 85,
+      "signature": "HttpBufferedBody(let body: InputStream)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1821,
+        1861,
+        1862
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_body.cj",
+      "model": "stdx_ext_net_http_http_body_HttpNormalBody_init_L118",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpNormalBody.init",
+      "kind": "primary init",
+      "line": 118,
+      "column": 5,
+      "end_line": 129,
+      "signature": "HttpNormalBody(let body: HttpNormalBodyProvider)",
+      "has_body": true,
+      "decisions": {
+        "while": 1
+      },
+      "branches": 1,
+      "span": [
+        2502,
+        2551,
+        2905
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_body.cj",
+      "model": "stdx_ext_net_http_http_body_HttpNormalBodyProvider_init_L169",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpNormalBodyProvider.init",
+      "kind": "primary init",
+      "line": 169,
+      "column": 5,
+      "end_line": 175,
+      "signature": "HttpNormalBodyProvider(let providerConn: BodyProviderConn, let contentLength: Int64, let timer: HttpTimer)",
+      "has_body": true,
+      "decisions": {
+        "if": 1
+      },
+      "branches": 1,
+      "span": [
+        4202,
+        4309,
+        4453
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_body.cj",
+      "model": "stdx_ext_net_http_http_body_HttpChunkedBodyProvider_init_L280",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpChunkedBodyProvider.init",
+      "kind": "primary init",
+      "line": 280,
+      "column": 5,
+      "end_line": 295,
+      "signature": "HttpChunkedBodyProvider(let providerConn: BodyProviderConn, let msg: Object, let timer: HttpTimer, let maxBodySize: Int64)",
+      "has_body": true,
+      "decisions": {
+        "match": 1,
+        "case": 3
+      },
+      "branches": 4,
+      "span": [
+        7863,
+        7994,
+        8490
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_body.cj",
+      "model": "stdx_ext_net_http_http_body_HttpExpectBodyProvider_init_L520",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpExpectBodyProvider.init",
+      "kind": "primary init",
+      "line": 520,
+      "column": 5,
+      "end_line": 535,
+      "signature": "HttpExpectBodyProvider(let conn: HttpEngineConn1, let request: HttpRequest, let chunked: Bool, let contentLength: ?Int64, let timer: HttpTimer, let maxRequestBodySize: Int64)",
+      "has_body": true,
+      "decisions": {
+        "match": 2,
+        "case": 4
+      },
+      "branches": 6,
+      "span": [
+        16578,
+        16761,
+        17342
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "model": "stdx_ext_net_http_http_client1_1_HttpClient1_init_L37",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpClient1.init",
+      "kind": "primary init",
+      "line": 37,
+      "column": 5,
+      "end_line": 40,
+      "signature": "HttpClient1(let client: Client)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        965,
+        997,
+        1079
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "model": "stdx_ext_net_http_http_client1_1_HttpEngine1_init_L341",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpEngine1.init",
+      "kind": "primary init",
+      "line": 341,
+      "column": 5,
+      "end_line": 351,
+      "signature": "HttpEngine1( let addrport: AddrPort, let client: Client, let httpClient1: HttpClient1, let proxyAuth: String )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        15040,
+        15187,
+        15338
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "model": "stdx_ext_net_http_http_client1_1_ConnNode_init_L904",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ConnNode.init",
+      "kind": "primary init",
+      "line": 904,
+      "column": 5,
+      "end_line": 917,
+      "signature": "ConnNode( client: Client, request: HttpRequest, let h1Engine: HttpEngine1, let isTls: Bool, let isToProxy: Bool, let isToHttpsProxy: Bool )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        38075,
+        38267,
+        38518
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_client1_1.cj",
+      "model": "stdx_ext_net_http_http_client1_1_ResponseBodyProviderUtilConnectionClose_init_L1566",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ResponseBodyProviderUtilConnectionClose.init",
+      "kind": "primary init",
+      "line": 1566,
+      "column": 5,
+      "end_line": 1566,
+      "signature": "ResponseBodyProviderUtilConnectionClose(let connNode: ConnNode, let timer: HttpTimer)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        64750,
+        64836,
+        64837
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_handler.cj",
+      "model": "stdx_ext_net_http_http_handler_FuncHandler_init_L22",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FuncHandler.init",
+      "kind": "primary init",
+      "line": 22,
+      "column": 12,
+      "end_line": 22,
+      "signature": "FuncHandler(let handler: (HttpContext) -> Unit)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        547,
+        595,
+        596
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_handler.cj",
+      "model": "stdx_ext_net_http_http_handler_MultipartParser_init_L650",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "MultipartParser.init",
+      "kind": "primary init",
+      "line": 650,
+      "column": 5,
+      "end_line": 650,
+      "signature": "MultipartParser(let reader: MultipartReader, let basePath: String, let filenameValidator: Option<(String) -> Bool>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        19898,
+        20014,
+        20015
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_header.cj",
+      "model": "stdx_ext_net_http_http_header_FieldSpan_init_L51",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FieldSpan.init",
+      "kind": "primary init",
+      "line": 51,
+      "column": 5,
+      "end_line": 51,
+      "signature": "FieldSpan(let colon: UInt16, let beg: UInt16, let last: UInt16, let end: UInt16, let id: Int8)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1806,
+        1901,
+        1902
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_header.cj",
+      "model": "stdx_ext_net_http_http_header_RequestFields_init_L66",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "RequestFields.init",
+      "kind": "primary init",
+      "line": 66,
+      "column": 5,
+      "end_line": 67,
+      "signature": "RequestFields(let text: String, let start: Int64, let spans: Array<FieldSpan>, let mask: UInt64, let persistent: Bool)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2574,
+        2701,
+        2702
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_header.cj",
+      "model": "stdx_ext_net_http_http_header_HeaderEntries_init_L568",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HeaderEntries.init",
+      "kind": "primary init",
+      "line": 568,
+      "column": 5,
+      "end_line": 568,
+      "signature": "HeaderEntries(let headers: HttpHeaders)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        19568,
+        19608,
+        19609
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_header.cj",
+      "model": "stdx_ext_net_http_http_header_HeaderEntriesIterator_init_L584",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HeaderEntriesIterator.init",
+      "kind": "primary init",
+      "line": 584,
+      "column": 5,
+      "end_line": 584,
+      "signature": "HeaderEntriesIterator(let headers: HttpHeaders, var bits: Int64, let custom: ?HashMapIterator<Str, HeaderValue>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        19967,
+        20080,
+        20081
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_header.cj",
+      "model": "stdx_ext_net_http_http_header_HttpHeadersIterator_init_L599",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpHeadersIterator.init",
+      "kind": "primary init",
+      "line": 599,
+      "column": 5,
+      "end_line": 599,
+      "signature": "HttpHeadersIterator(let iter: HeaderEntriesIterator)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        20473,
+        20526,
+        20527
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_header.cj",
+      "model": "stdx_ext_net_http_http_header_HeaderValueIterator_init_L736",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HeaderValueIterator.init",
+      "kind": "primary init",
+      "line": 736,
+      "column": 5,
+      "end_line": 736,
+      "signature": "HeaderValueIterator(var hv: HeaderValue)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        23779,
+        23820,
+        23821
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_request.cj",
+      "model": "stdx_ext_net_http_http_request_HttpRequestBuilder_init_L56",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpRequestBuilder.init",
+      "kind": "init",
+      "line": 56,
+      "column": 12,
+      "end_line": 56,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1696,
+        1703,
+        1704
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_request.cj",
+      "model": "stdx_ext_net_http_http_request_HttpRequest_init_L428",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpRequest.init",
+      "kind": "primary init",
+      "line": 428,
+      "column": 5,
+      "end_line": 444,
+      "signature": "HttpRequest( var _method!: String = \"GET\", var _url!: ?URL = None, var _version!: Protocol = http20, var _headers!: ?HttpHeaders = None, var _body!: InputStream = HttpEmptyBody.INSTANCE, var _trailers!: ?HttpHeaders = None, var _bodySize!: ?Int64 = 0, // contentLength is used to decide how to send the request.body var contentLength!: ?Int64 = None, var expectContinuation!: Bool = false, var priorityValue!: String = \"\", var _form!: ?Form = None, var _remoteAddr!: ?RequestAddress = None, var _readTimeout!: ?Duration = None, var _writeTimeout!: ?Duration = None )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        13495,
+        14186,
+        14187
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_response.cj",
+      "model": "stdx_ext_net_http_http_response_HttpResponseBuilder_init_L37",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpResponseBuilder.init",
+      "kind": "init",
+      "line": 37,
+      "column": 12,
+      "end_line": 37,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1021,
+        1028,
+        1029
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_response.cj",
+      "model": "stdx_ext_net_http_http_response_HttpResponse_init_L222",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpResponse.init",
+      "kind": "primary init",
+      "line": 222,
+      "column": 5,
+      "end_line": 231,
+      "signature": "HttpResponse( var _version!: Protocol, var _status!: UInt16, var _headers!: ?HttpHeaders, var _body!: InputStream, var _trailers!: ?HttpHeaders, var _bodySize!: ?Int64, var _request!: ?HttpRequest, var pushResponses!: ?ArrayList<Object> = None )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        6734,
+        7048,
+        7049
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_response.cj",
+      "model": "stdx_ext_net_http_http_response_HttpResponseWriter_init_L373",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpResponseWriter.init",
+      "kind": "primary init",
+      "line": 373,
+      "column": 12,
+      "end_line": 373,
+      "signature": "HttpResponseWriter(let ctx: HttpContext)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        10796,
+        10837,
+        10838
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/http_server1_1.cj",
+      "model": "stdx_ext_net_http_http_server1_1_HttpEngineConn1_returnConn_L572",
+      "status": "anchored",
+      "name": "returnConn",
+      "qualified": "HttpEngineConn1.returnConn",
+      "kind": "func",
+      "line": 572,
+      "column": 12,
+      "end_line": 574,
+      "signature": "func returnConn(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        20435,
+        20459,
+        20476
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/protocol_service.cj",
+      "model": "stdx_ext_net_http_protocol_service_ProtocolService_closeGracefully_L127",
+      "status": "anchored",
+      "name": "closeGracefully",
+      "qualified": "ProtocolService.closeGracefully",
+      "kind": "func",
+      "line": 127,
+      "column": 20,
+      "end_line": 127,
+      "signature": "func closeGracefully(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2816,
+        2845,
+        2846
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/protocol_service.cj",
+      "model": "stdx_ext_net_http_protocol_service_ProtocolService_close_L132",
+      "status": "anchored",
+      "name": "close",
+      "qualified": "ProtocolService.close",
+      "kind": "func",
+      "line": 132,
+      "column": 20,
+      "end_line": 132,
+      "signature": "func close(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2922,
+        2941,
+        2942
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/server.cj",
+      "model": "stdx_ext_net_http_server_ServerBuilder_init_L82",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ServerBuilder.init",
+      "kind": "init",
+      "line": 82,
+      "column": 12,
+      "end_line": 82,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2732,
+        2739,
+        2740
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/server.cj",
+      "model": "stdx_ext_net_http_server_Server_init_L501",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "Server.init",
+      "kind": "primary init",
+      "line": 501,
+      "column": 5,
+      "end_line": 551,
+      "signature": "Server( let _listener!: ServerSocket, let _logger!: Logger, let _distributor!: HttpRequestDistributor, let _protocolServiceFactory!: ProtocolServiceFactory, let _transportConfig!: TransportConfig, var _tlsConfig!: ?TlsConfig, let _readTimeout!: Duration, let _writeTimeout!: Duration, let _readHeaderTimeout!: Duration, let _httpKeepAliveTimeout!: Duration, let _maxRequestHeaderSize!: Int64, let _maxRequestBodySize!: Int64, let _headerTableSize!: UInt32, let _maxConcurrentStreams!: UInt32, let _initialWindowSize!: UInt32, let _maxFrameSize!: UInt32, let _maxHeaderListSize!: UInt32, let _enableConnectProtocol!: Bool, var _afterBind!: () -> Unit, var _onShutdown!: () -> Unit, let _servicePoolConfig!: ServicePoolConfig, let _hasCustomServicePoolConfig!: Bool = false, let quit!: AtomicBool = AtomicBool(false) )",
+      "has_body": true,
+      "decisions": {
+        "&&": 2,
+        "||": 2,
+        "if": 2
+      },
+      "branches": 6,
+      "span": [
+        17301,
+        18306,
+        19783
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/stream_client.cj",
+      "model": "stdx_ext_net_http_stream_client_Http2ClientBodyProvider_drainForClose_L1423",
+      "status": "anchored",
+      "name": "drainForClose",
+      "qualified": "Http2ClientBodyProvider.drainForClose",
+      "kind": "func",
+      "line": 1423,
+      "column": 12,
+      "end_line": 1425,
+      "signature": "func drainForClose(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        55031,
+        55058,
+        55075
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "model": "stdx_ext_net_http_stream_server2_0_WebSocketConn2_init_L1382",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "WebSocketConn2.init",
+      "kind": "primary init",
+      "line": 1382,
+      "column": 5,
+      "end_line": 1384,
+      "signature": "WebSocketConn2(let engine: HttpEngineConn2)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        59072,
+        59116,
+        59173
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "model": "stdx_ext_net_http_stream_server2_0_WebSocketConn2_drainForClose_L1406",
+      "status": "anchored",
+      "name": "drainForClose",
+      "qualified": "WebSocketConn2.drainForClose",
+      "kind": "func",
+      "line": 1406,
+      "column": 12,
+      "end_line": 1408,
+      "signature": "func drainForClose(): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        59793,
+        59820,
+        59837
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "model": "stdx_ext_net_http_stream_server2_0_StreamingSocket2_init_L1418",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "StreamingSocket2.init",
+      "kind": "primary init",
+      "line": 1418,
+      "column": 5,
+      "end_line": 1418,
+      "signature": "StreamingSocket2(let engine: HttpEngineConn2)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        59976,
+        60022,
+        60023
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/stream_server2_0.cj",
+      "model": "stdx_ext_net_http_stream_server2_0_HttpExpectBodyProviderH2_init_L1528",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpExpectBodyProviderH2.init",
+      "kind": "primary init",
+      "line": 1528,
+      "column": 5,
+      "end_line": 1528,
+      "signature": "HttpExpectBodyProviderH2(let conn: HttpEngineConn2)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        63207,
+        63259,
+        63260
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/transport.cj",
+      "model": "stdx_ext_net_http_transport_AddrPort_init_L24",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "AddrPort.init",
+      "kind": "primary init",
+      "line": 24,
+      "column": 5,
+      "end_line": 24,
+      "signature": "AddrPort(let addr: String, let port: UInt16)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        582,
+        627,
+        628
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/transport.cj",
+      "model": "stdx_ext_net_http_transport_ConnectMapKey_init_L53",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ConnectMapKey.init",
+      "kind": "primary init",
+      "line": 53,
+      "column": 5,
+      "end_line": 53,
+      "signature": "ConnectMapKey(let addrPort: AddrPort, let httpsProxy: Option<AddrPort>, let proxyAuth: String)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1391,
+        1486,
+        1487
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/utils.cj",
+      "model": "stdx_ext_net_http_utils_HttpTimer_init_L331",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpTimer.init",
+      "kind": "init",
+      "line": 331,
+      "column": 13,
+      "end_line": 331,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        10768,
+        10775,
+        10776
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "model": "stdx_ext_net_http_utils2_0_HttpResponsePusher_init_L340",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "HttpResponsePusher.init",
+      "kind": "primary init",
+      "line": 340,
+      "column": 13,
+      "end_line": 340,
+      "signature": "HttpResponsePusher(let engine: HttpEngineConn2)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        10899,
+        10947,
+        10948
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/utils2_0.cj",
+      "model": "stdx_ext_net_http_utils2_0_FieldsWriter_init_L525",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FieldsWriter.init",
+      "kind": "primary init",
+      "line": 525,
+      "column": 5,
+      "end_line": 528,
+      "signature": "FieldsWriter(let conn: BufferedWriter)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        16018,
+        16057,
+        16136
+      ]
+    },
+    {
+      "file": "src/stdx/net/http/websocket_conn.cj",
+      "model": "stdx_ext_net_http_websocket_conn_WebSocketConn1_init_L28",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "WebSocketConn1.init",
+      "kind": "primary init",
+      "line": 28,
+      "column": 5,
+      "end_line": 28,
+      "signature": "WebSocketConn1(let conn: BufferedConn)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        889,
+        928,
+        929
+      ]
+    },
+    {
+      "file": "src/stdx/plugin/manager/execute.cj",
+      "model": "stdx_ext_plugin_manager_execute_PluginResult_init_L15",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "PluginResult.init",
+      "kind": "primary init",
+      "line": 15,
+      "column": 5,
+      "end_line": 15,
+      "signature": "PluginResult(public let data: CPointer<UInt8>, public let length: Int64, public let success: Bool)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        353,
+        452,
+        453
+      ]
+    },
+    {
+      "file": "src/stdx/string_intern/base_double_linked_list_memory_cache.cj",
+      "model": "stdx_ext_string_intern_base_double_linked_list_memory_cache_BaseDoubleLinkedListMemoryCache_report_L96",
+      "status": "anchored",
+      "name": "report",
+      "qualified": "BaseDoubleLinkedListMemoryCache.report",
+      "kind": "func",
+      "line": 96,
+      "column": 20,
+      "end_line": 97,
+      "signature": "func report(_: ICacheObj<K, V>, _: String)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        3581,
+        3624,
+        3630
+      ]
+    },
+    {
+      "file": "src/stdx/string_intern/fifo_memory_cache.cj",
+      "model": "stdx_ext_string_intern_fifo_memory_cache_FIFOMemoryCache_adjustCacheAfterHit_L25",
+      "status": "anchored",
+      "name": "adjustCacheAfterHit",
+      "qualified": "FIFOMemoryCache.adjustCacheAfterHit",
+      "kind": "func",
+      "line": 25,
+      "column": 15,
+      "end_line": 26,
+      "signature": "func adjustCacheAfterHit(_: ICacheObj<K, V>): Unit",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1126,
+        1177,
+        1183
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitAtomicType_L242",
+      "status": "anchored",
+      "name": "visitAtomicType",
+      "qualified": "ASTVisitor.visitAtomicType",
+      "kind": "func",
+      "line": 242,
+      "column": 13,
+      "end_line": 244,
+      "signature": "func visitAtomicType(node: AtomicType)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        11340,
+        11379,
+        11436
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitBreakExpr_L258",
+      "status": "anchored",
+      "name": "visitBreakExpr",
+      "qualified": "ASTVisitor.visitBreakExpr",
+      "kind": "func",
+      "line": 258,
+      "column": 13,
+      "end_line": 260,
+      "signature": "func visitBreakExpr(node: BreakExpr)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        11685,
+        11722,
+        11762
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitContinueExpr_L306",
+      "status": "anchored",
+      "name": "visitContinueExpr",
+      "qualified": "ASTVisitor.visitContinueExpr",
+      "kind": "func",
+      "line": 306,
+      "column": 13,
+      "end_line": 308,
+      "signature": "func visitContinueExpr(node: ContinueExpr)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        13133,
+        13176,
+        13216
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitImportAlias_L456",
+      "status": "anchored",
+      "name": "visitImportAlias",
+      "qualified": "ASTVisitor.visitImportAlias",
+      "kind": "func",
+      "line": 456,
+      "column": 13,
+      "end_line": 458,
+      "signature": "func visitImportAlias(node: ImportAlias)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        16918,
+        16959,
+        17029
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitImportAll_L460",
+      "status": "anchored",
+      "name": "visitImportAll",
+      "qualified": "ASTVisitor.visitImportAll",
+      "kind": "func",
+      "line": 460,
+      "column": 13,
+      "end_line": 462,
+      "signature": "func visitImportAll(node: ImportAll)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        17044,
+        17081,
+        17132
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitImportContent_L464",
+      "status": "anchored",
+      "name": "visitImportContent",
+      "qualified": "ASTVisitor.visitImportContent",
+      "kind": "func",
+      "line": 464,
+      "column": 13,
+      "end_line": 466,
+      "signature": "func visitImportContent(node: ImportContent)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        17147,
+        17192,
+        17243
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitImportSingle_L481",
+      "status": "anchored",
+      "name": "visitImportSingle",
+      "qualified": "ASTVisitor.visitImportSingle",
+      "kind": "func",
+      "line": 481,
+      "column": 13,
+      "end_line": 483,
+      "signature": "func visitImportSingle(node: ImportSingle)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        17573,
+        17616,
+        17671
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitLitConstExpr_L529",
+      "status": "anchored",
+      "name": "visitLitConstExpr",
+      "qualified": "ASTVisitor.visitLitConstExpr",
+      "kind": "func",
+      "line": 529,
+      "column": 13,
+      "end_line": 531,
+      "signature": "func visitLitConstExpr(node: LitConstExpr)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        18772,
+        18815,
+        18887
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitLitConstRuneExpr_L533",
+      "status": "anchored",
+      "name": "visitLitConstRuneExpr",
+      "qualified": "ASTVisitor.visitLitConstRuneExpr",
+      "kind": "func",
+      "line": 533,
+      "column": 13,
+      "end_line": 535,
+      "signature": "func visitLitConstRuneExpr(node: LitConstRuneExpr)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        18902,
+        18953,
+        19009
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitModifier_L603",
+      "status": "anchored",
+      "name": "visitModifier",
+      "qualified": "ASTVisitor.visitModifier",
+      "kind": "func",
+      "line": 603,
+      "column": 13,
+      "end_line": 605,
+      "signature": "func visitModifier(node: Modifier)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        21402,
+        21437,
+        21492
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitQuoteToken_L689",
+      "status": "anchored",
+      "name": "visitQuoteToken",
+      "qualified": "ASTVisitor.visitQuoteToken",
+      "kind": "func",
+      "line": 689,
+      "column": 13,
+      "end_line": 691,
+      "signature": "func visitQuoteToken(node: QuoteToken)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        23795,
+        23834,
+        23886
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitVarOrEnumPattern_L840",
+      "status": "anchored",
+      "name": "visitVarOrEnumPattern",
+      "qualified": "ASTVisitor.visitVarOrEnumPattern",
+      "kind": "func",
+      "line": 840,
+      "column": 13,
+      "end_line": 842,
+      "signature": "func visitVarOrEnumPattern(node: VarOrEnumPattern)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        27643,
+        27694,
+        27749
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitVarPattern_L844",
+      "status": "anchored",
+      "name": "visitVarPattern",
+      "qualified": "ASTVisitor.visitVarPattern",
+      "kind": "func",
+      "line": 844,
+      "column": 13,
+      "end_line": 846,
+      "signature": "func visitVarPattern(node: VarPattern)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        27764,
+        27803,
+        27852
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitWildcardPattern_L863",
+      "status": "anchored",
+      "name": "visitWildcardPattern",
+      "qualified": "ASTVisitor.visitWildcardPattern",
+      "kind": "func",
+      "line": 863,
+      "column": 13,
+      "end_line": 865,
+      "signature": "func visitWildcardPattern(node: WildcardPattern)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        28229,
+        28278,
+        28318
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/ast_visitor.cj",
+      "model": "stdx_ext_syntax_ast_visitor_ASTVisitor_visitFeatureId_L886",
+      "status": "anchored",
+      "name": "visitFeatureId",
+      "qualified": "ASTVisitor.visitFeatureId",
+      "kind": "func",
+      "line": 886,
+      "column": 13,
+      "end_line": 888,
+      "signature": "func visitFeatureId(node: FeatureId)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        28803,
+        28840,
+        28914
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/code_position.cj",
+      "model": "stdx_ext_syntax_code_position_FileInfos_init_L12",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FileInfos.init",
+      "kind": "primary init",
+      "line": 12,
+      "column": 5,
+      "end_line": 12,
+      "signature": "FileInfos(let name: String, let path: String, let fileID!: UInt32 = 0)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        311,
+        382,
+        383
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/offset.cj",
+      "model": "stdx_ext_syntax_offset_Offset_init_L14",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "Offset.init",
+      "kind": "init",
+      "line": 14,
+      "column": 5,
+      "end_line": 14,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        358,
+        365,
+        366
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/package.cj",
+      "model": "stdx_ext_syntax_package_FeatureIdPosInfos_init_L837",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FeatureIdPosInfos.init",
+      "kind": "primary init",
+      "line": 837,
+      "column": 5,
+      "end_line": 837,
+      "signature": "FeatureIdPosInfos(let ftrIdIdentifiersPos: Array<CodePosition>, let dotsPoses: Array<CodePosition>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        28316,
+        28416,
+        28417
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/package.cj",
+      "model": "stdx_ext_syntax_package_FeaturesSetPosInfos_init_L914",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FeaturesSetPosInfos.init",
+      "kind": "primary init",
+      "line": 914,
+      "column": 5,
+      "end_line": 915,
+      "signature": "FeaturesSetPosInfos(let lCurlPos: CodePosition, let rCurlPos: CodePosition, let commaPoses: Array<CodePosition>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        31161,
+        31282,
+        31283
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/package.cj",
+      "model": "stdx_ext_syntax_package_FeaturesSetPropInfos_init_L919",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FeaturesSetPropInfos.init",
+      "kind": "primary init",
+      "line": 919,
+      "column": 5,
+      "end_line": 919,
+      "signature": "FeaturesSetPropInfos(let contentPropInfos: Array<PropInfo>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        31321,
+        31381,
+        31382
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/package.cj",
+      "model": "stdx_ext_syntax_package_FeaturesDirectivePosInfos_init_L1016",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FeaturesDirectivePosInfos.init",
+      "kind": "primary init",
+      "line": 1016,
+      "column": 5,
+      "end_line": 1016,
+      "signature": "FeaturesDirectivePosInfos(let featuresKeywordPos: CodePosition)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        34724,
+        34788,
+        34789
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/package.cj",
+      "model": "stdx_ext_syntax_package_FeaturesDirectivePropInfos_init_L1020",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "FeaturesDirectivePropInfos.init",
+      "kind": "primary init",
+      "line": 1020,
+      "column": 5,
+      "end_line": 1020,
+      "signature": "FeaturesDirectivePropInfos(let featuresSetPropInfo: PropInfo)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        34833,
+        34895,
+        34896
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/parser_impl.cj",
+      "model": "stdx_ext_syntax_parser_impl_ParserImpl_init_L34",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ParserImpl.init",
+      "kind": "primary init",
+      "line": 34,
+      "column": 5,
+      "end_line": 34,
+      "signature": "ParserImpl(private let filePath: String)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        951,
+        992,
+        993
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/parser_impl.cj",
+      "model": "stdx_ext_syntax_parser_impl_NodeLoader_init_L153",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "NodeLoader.init",
+      "kind": "primary init",
+      "line": 153,
+      "column": 13,
+      "end_line": 156,
+      "signature": "NodeLoader(private let filePath: String, private var diagInfo!: Array<Diagnostic> = [])",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        5324,
+        5412,
+        5472
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/syntax_node_impl_creator.cj",
+      "model": "stdx_ext_syntax_syntax_node_impl_creator_SyntaxNodeImplCreator_init_L17",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "SyntaxNodeImplCreator.init",
+      "kind": "init",
+      "line": 17,
+      "column": 13,
+      "end_line": 18,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        492,
+        499,
+        505
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "model": "stdx_ext_syntax_syntax_node_impl_translator_fail_L15",
+      "status": "anchored",
+      "name": "fail",
+      "qualified": "fail",
+      "kind": "func",
+      "line": 15,
+      "column": 9,
+      "end_line": 16,
+      "signature": "func fail(info: String)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        384,
+        408,
+        410
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "model": "stdx_ext_syntax_syntax_node_impl_translator_SyntaxNodeImplTranslator_init_L24",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "SyntaxNodeImplTranslator.init",
+      "kind": "init",
+      "line": 24,
+      "column": 13,
+      "end_line": 25,
+      "signature": "init()",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        580,
+        587,
+        593
+      ]
+    },
+    {
+      "file": "src/stdx/syntax/syntax_node_impl_translator.cj",
+      "model": "stdx_ext_syntax_syntax_node_impl_translator_LocalParser_init_L3776",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "LocalParser.init",
+      "kind": "primary init",
+      "line": 3776,
+      "column": 5,
+      "end_line": 3779,
+      "signature": "LocalParser(let nodes: Array<SyntaxNodeImpl>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        179421,
+        179467,
+        179524
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/dpor_pop.cj",
+      "model": "stdx_ext_unittest_concurrent_dpor_pop_DporPopRace_init_L112",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "DporPopRace.init",
+      "kind": "primary init",
+      "line": 112,
+      "column": 14,
+      "end_line": 115,
+      "signature": "DporPopRace( internal let p!: Int64, internal let q!: Int64 )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        5218,
+        5300,
+        5301
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/dpor_report.cj",
+      "model": "stdx_ext_unittest_concurrent_dpor_report_DporReport_init_L49",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "DporReport.init",
+      "kind": "primary init",
+      "line": 49,
+      "column": 14,
+      "end_line": 84,
+      "signature": "DporReport( /** Schedules actually executed. */ public let schedulesExplored!: Int64, /** The exploration completed (budget not exhausted, nothing * dropped as diverged — see `divergedRuns`). */ public let exhausted!: Bool, /** Any explored schedule hit a wait-for deadlock (a diagnosis, * reported like PCT's; see \"Deadlock detection\" in the README). */ public let deadlocked!: Bool, /** The last explored schedule (replayable). */ public let lastSchedule!: PCTSchedule, /** Data races found in the first racing schedule (the exploration * stops there); empty without an mtrace runtime. */ protected let racePairs!: Array<DporRacePair>, /** The exploration stopped because a schedule exhibited a data * race (the racing schedule is the reproduction artifact). */ public let stoppedOnRace!: Bool, /** mtrace events dropped across the exploration (buffer overflow * or memory cap): a non-zero value means the race report is * incomplete. Zero without an mtrace runtime. */ internal let droppedEvents!: UInt64, /** Windows dropped as diverged (determinism-contract violations or * structural failures): a non-zero value means the exploration is * incomplete (`exhausted` is false when any window diverged). */ public let divergedRuns!: Int64, /** Child reversals skipped by the line-7 sleep check (each would * have completed a sleeping schedule — sound skipping, reported * for exploration diagnostics). */ public let sleepSkippedRuns!: Int64, /** Backtrack points pruned by the switch bound (see * `ScenarioBuilder.switchBound`): the exploration is incomplete * for that reason — distinct from budget and first-failure stops. */ public let depthPruned!: Bool = false, // cjlint-ignore !G.FUN.01 config-carrier signature: the named parameters are the structured configuration/context of this framework step; bundling them into a struct would only move the count /** A human-readable exploration statistics line. */ public let stats!: String )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1698,
+        3940,
+        3941
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/pct_window.cj",
+      "model": "stdx_ext_unittest_concurrent_pct_window_PctWindowConfig_init_L20",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "PctWindowConfig.init",
+      "kind": "primary init",
+      "line": 20,
+      "column": 14,
+      "end_line": 38,
+      "signature": "PctWindowConfig( /** The PCT seed; reproduces the run when passed back in. */ internal let seed!: UInt64, /** Priority-change-point budget (PCT's K). */ internal let pcpBudget!: Int64 = 2, /** Probability a decision point consumes a PCP. */ internal let pcpFireProb!: Float64 = 0.05, /** Grid-poll run that triggers fair scheduling. */ internal let starvationThreshold!: UInt64 = 10_000u64, /** A recorded schedule replayed instead of exploring a fresh one. */ internal let replaySchedule!: ?PCTSchedule = None, /** Per-schedule bound on voluntary (op-boundary/grid) preemption * switches; -1 (default) is unbounded. The PCP budget bounds * priority-change *fires* (one fired PCP can cascade into several * preemptions); this bounds the switches themselves. Forced * transfers (park/wait handoffs) and anti-starvation yields never * count against it, so liveness and replays are unaffected. */ internal let switchBound!: Int64 = -1 )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        663,
+        1747,
+        1748
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/pct_window.cj",
+      "model": "stdx_ext_unittest_concurrent_pct_window_PctWindowReport_init_L48",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "PctWindowReport.init",
+      "kind": "primary init",
+      "line": 48,
+      "column": 14,
+      "end_line": 59,
+      "signature": "PctWindowReport( /** The recorded schedule of the window's single iteration. */ internal let schedule!: PCTSchedule, /** The authoritative deadlock verdict (a wait-for cycle abort). */ internal let deadlocked!: Bool, /** The first deadlock-abort message, when one occurred. */ internal let deadlockDetail!: ?String, /** The first actor-level exception in actor order (deadlock aborts * excluded), `None` when every actor completed normally; it fails * the whole iteration. An Error surfaces here as a wrapper. */ internal let firstException!: ?Exception )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        2087,
+        2731,
+        2732
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_engine.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_engine_ModeEngine_init_L40",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ModeEngine.init",
+      "kind": "primary init",
+      "line": 40,
+      "column": 14,
+      "end_line": 43,
+      "signature": "ModeEngine( protected let runner: ScenarioRunner<S>, protected let scenario: ConcurrentScenario<S> )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1637,
+        1758,
+        1759
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_engine.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_engine_StressEngine_init_L78",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "StressEngine.init",
+      "kind": "primary init",
+      "line": 78,
+      "column": 14,
+      "end_line": 87,
+      "signature": "StressEngine(runner: ScenarioRunner<S>, scenario: ConcurrentScenario<S>, parallel!: Bool, backoffGenerator!: ?BackoffGenerator = None)",
+      "has_body": true,
+      "decisions": {
+        "if": 1
+      },
+      "branches": 1,
+      "span": [
+        3052,
+        3195,
+        3453
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_engine.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_engine_PctEngine_init_L253",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "PctEngine.init",
+      "kind": "primary init",
+      "line": 253,
+      "column": 14,
+      "end_line": 255,
+      "signature": "PctEngine(runner: ScenarioRunner<S>, scenario: ConcurrentScenario<S>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        11603,
+        11673,
+        11711
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_engine.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_engine_DporEngine_init_L378",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "DporEngine.init",
+      "kind": "primary init",
+      "line": 378,
+      "column": 14,
+      "end_line": 380,
+      "signature": "DporEngine(runner: ScenarioRunner<S>, scenario: ConcurrentScenario<S>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        17291,
+        17362,
+        17400
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_result.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_result_ActorResult_init_L18",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ActorResult.init",
+      "kind": "primary init",
+      "line": 18,
+      "column": 15,
+      "end_line": 24,
+      "signature": "ActorResult( protected let actorId!: Int64, protected let actorName!: String, protected let exception!: ?Exception, protected let startTime!: DateTime, protected let endTime!: DateTime )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        506,
+        737,
+        738
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_result.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_result_ScenarioIterationResult_init_L51",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ScenarioIterationResult.init",
+      "kind": "primary init",
+      "line": 51,
+      "column": 15,
+      "end_line": 58,
+      "signature": "ScenarioIterationResult( protected let iteration!: Int64, protected let failedAfter!: Bool, protected let actorResults!: Array<ActorResult>, protected let consistencyValidation!: ?ConsistencyValidationResult, protected let pctSchedule!: ?PCTSchedule = None, protected let dporReport!: ?DporReport = None )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1429,
+        1787,
+        1788
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_result.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_result_ScenarioResult_init_L170",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ScenarioResult.init",
+      "kind": "primary init",
+      "line": 170,
+      "column": 15,
+      "end_line": 178,
+      "signature": "ScenarioResult( /** Scenario name (from the `scenario(name)` entry point). */ private let scenarioName!: String, /** Iterations actually executed; early exit can make this fewer. */ public let iterationsExecuted!: Int64, protected let iterationResults!: ArrayList<ScenarioIterationResult>, /** Total wall-clock duration of the `ConcurrentScenario.run()` call. */ private let totalDuration!: Duration )",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        4751,
+        5213,
+        5214
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/concurrent/scenario_runner.cj",
+      "model": "stdx_ext_unittest_concurrent_scenario_runner_ScenarioRunner_init_L28",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "ScenarioRunner.init",
+      "kind": "primary init",
+      "line": 28,
+      "column": 15,
+      "end_line": 28,
+      "signature": "ScenarioRunner(private let scenario: ConcurrentScenario<S>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        1008,
+        1068,
+        1069
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/data/csv_strategy.cj",
+      "model": "stdx_ext_unittest_data_csv_strategy_CsvParser_init_L45",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "CsvParser.init",
+      "kind": "primary init",
+      "line": 45,
+      "column": 5,
+      "end_line": 68,
+      "signature": "CsvParser( header!: Header = FirstRow, let delimiter!: Rune = CSV_DEFAULT_DELIMITER, let quoteChar!: Rune = CSV_DEFAULT_QUOTE, let escapeChar!: Rune = CSV_DEFAULT_ESCAPE, let commentChar!: Option<Rune> = None, let skipRows!: Array<UInt64> = [], let skipColumns!: Array<UInt64> = [], let skipEmptyLines!: Bool = false )",
+      "has_body": true,
+      "decisions": {
+        "match": 1,
+        "case": 3
+      },
+      "branches": 4,
+      "span": [
+        1343,
+        1730,
+        2194
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/data/csv_strategy.cj",
+      "model": "stdx_ext_unittest_data_csv_strategy_LineIterator_init_L322",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "LineIterator.init",
+      "kind": "primary init",
+      "line": 322,
+      "column": 5,
+      "end_line": 322,
+      "signature": "LineIterator(protected let reader: StringReader<T>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        10467,
+        10519,
+        10520
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/data/csv_strategy.cj",
+      "model": "stdx_ext_unittest_data_csv_strategy_CsvStrategy_init_L350",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "CsvStrategy.init",
+      "kind": "primary init",
+      "line": 350,
+      "column": 5,
+      "end_line": 350,
+      "signature": "CsvStrategy(let data: ArrayList<HashMap<String, String>>)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        11055,
+        11113,
+        11114
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/data/json_strategy.cj",
+      "model": "stdx_ext_unittest_data_json_strategy_SerializableProvider_init_L18",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "SerializableProvider.init",
+      "kind": "primary init",
+      "line": 18,
+      "column": 5,
+      "end_line": 18,
+      "signature": "SerializableProvider(let data: DataModelSeq)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        525,
+        570,
+        571
+      ]
+    },
+    {
+      "file": "src/stdx/unittest/data/json_strategy.cj",
+      "model": "stdx_ext_unittest_data_json_strategy_JsonStrategy_init_L26",
+      "status": "anchored",
+      "name": "init",
+      "qualified": "JsonStrategy.init",
+      "kind": "primary init",
+      "line": 26,
+      "column": 5,
+      "end_line": 26,
+      "signature": "JsonStrategy(let data: JsonArray)",
+      "has_body": true,
+      "decisions": {},
+      "branches": 0,
+      "span": [
+        785,
+        819,
+        820
+      ]
+    }
+  ]
+}

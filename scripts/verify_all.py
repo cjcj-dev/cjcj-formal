@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified runner for all 4 cjcj-formal verification suites.
+"""Unified runner for all cjcj-formal verification suites.
 
 Suites:
   1. TLA+ (BFS + TLC):
@@ -11,7 +11,8 @@ Suites:
          `TLA2TOOLS_JAR` is available (`--require-tlc` to make TLC mandatory)
   2. CBMC:
        - cbmc/run_cbmc.py (`--require-cbmc` to make CBMC mandatory)
-  3. LLVM / SMT:
+  3. LLVM / SMT and source VCGen:
+       - vcgen/*/run.py (source roots via environment)
        - llvm_smt/run_alive2.py (`--require-alive2` to make Alive2 mandatory)
   4. Cross-Repo ABI Matrix & Source Anchors:
        - abi_matrix/check_abi_6repos.py
@@ -23,6 +24,7 @@ usage: verify_all.py [--rt DIR] [--cjcj DIR] [--stdlib DIR] [--stdx DIR]
 exit:  0 all executed suites pass, 1 on any failure
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 import shutil
@@ -175,6 +177,7 @@ BFS_SCRIPTS = [
     ("tla:stdlib_top_l0_wave32", ROOT / "tla/stdlib_top_l0_wave32/run.py"),
     ("tla:stdx_tools_top_l0_wave32", ROOT / "tla/stdx_tools_top_l0_wave32/run.py"),
     ("tla:rt_top_l0_wave33", ROOT / "tla/rt_top_l0_wave33/run.py"),
+    ("tla:concurrency_bmc_wave34", ROOT / "tla/concurrency_bmc_wave34/run.py"),
 ]
 
 CBMC_SCRIPTS = [
@@ -239,6 +242,32 @@ SMT_SCRIPTS = [
     ("llvm_smt:llvm_passes_32bit_align_invariant", ROOT / "llvm_smt/llvm_passes_32bit_align_invariant/run.py"),
     ("llvm_smt:wasm_host_import_abi_contract", ROOT / "llvm_smt/wasm_host_import_abi_contract/run.py"),
     ("llvm_smt:browser_reentrancy_and_index_refinement", ROOT / "llvm_smt/browser_reentrancy_and_index_refinement/run.py"),
+    ("llvm_smt:chir_llvm_tv_wave34", ROOT / "llvm_smt/chir_llvm_tv_wave34/run.py"),
+    ("llvm_smt:deep_cjcj_chir_opt_wave34", ROOT / "llvm_smt/deep_cjcj_chir_opt_wave34/run.py"),
+    ("llvm_smt:deep_cjcj_frontend_wave34", ROOT / "llvm_smt/deep_cjcj_frontend_wave34/run.py"),
+    ("llvm_smt:deep_cjcj_sema_generics_wave34", ROOT / "llvm_smt/deep_cjcj_sema_generics_wave34/run.py"),
+    ("llvm_smt:deep_http_json_io_wave34", ROOT / "llvm_smt/deep_http_json_io_wave34/run.py"),
+    ("llvm_smt:deep_stdlib_core_ast_regex_wave34", ROOT / "llvm_smt/deep_stdlib_core_ast_regex_wave34/run.py"),
+    ("llvm_smt:deep_tools_llvm", ROOT / "llvm_smt/deep_tools_llvm/run.py"),
+    ("llvm_smt:deep_wasm_plugin_ffi_wave34", ROOT / "llvm_smt/deep_wasm_plugin_ffi_wave34/run.py"),
+    ("llvm_smt:spec_conformance_wave34", ROOT / "llvm_smt/spec_conformance_wave34/run.py"),
+    ("llvm_smt:stdlib_algo_numeric_wave34", ROOT / "llvm_smt/stdlib_algo_numeric_wave34/run.py"),
+    ("llvm_smt:tools_deep_wave34", ROOT / "llvm_smt/tools_deep_wave34/run.py"),
+]
+
+VCGEN_SCRIPTS = [
+    ("vcgen:vcgen_cjcj_backend", ROOT / "vcgen/vcgen_cjcj_backend/run.py"),
+    ("vcgen:vcgen_cjcj_ext", ROOT / "vcgen/vcgen_cjcj_ext/run.py"),
+    ("vcgen:vcgen_cjcj_frontend", ROOT / "vcgen/vcgen_cjcj_frontend/run.py"),
+    ("vcgen:vcgen_runtime", ROOT / "vcgen/vcgen_runtime/run.py"),
+    ("vcgen:vcgen_runtime_ext", ROOT / "vcgen/vcgen_runtime_ext/run.py"),
+    ("vcgen:vcgen_stdlib", ROOT / "vcgen/vcgen_stdlib/run.py"),
+    ("vcgen:vcgen_stdlib_ext", ROOT / "vcgen/vcgen_stdlib_ext/run.py"),
+    ("vcgen:vcgen_stdx", ROOT / "vcgen/vcgen_stdx/run.py"),
+    ("vcgen:vcgen_stdx_cj", ROOT / "vcgen/vcgen_stdx_cj/run.py"),
+    ("vcgen:vcgen_stdx_ext", ROOT / "vcgen/vcgen_stdx_ext/run.py"),
+    ("vcgen:vcgen_tools", ROOT / "vcgen/vcgen_tools/run.py"),
+    ("vcgen:vcgen_tools_ext", ROOT / "vcgen/vcgen_tools_ext/run.py"),
 ]
 
 SIBLING_PROBES = {
@@ -290,6 +319,8 @@ def resolve_repos(args) -> dict[str, Path]:
         val = getattr(args, key)
         if val is not None:
             repos[key] = val.resolve()
+        elif root := os.environ.get(key.upper() + "_ROOT"):
+            repos[key] = Path(root).resolve()
     return repos
 
 
@@ -380,7 +411,7 @@ def run_tlc_on_new_specs(require_tlc: bool) -> tuple[str, float]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Unified runner for all 4 cjcj-formal suites.")
+    parser = argparse.ArgumentParser(description="Unified runner for all cjcj-formal suites.")
     parser.add_argument("--rt", type=Path, help="cjcj-runtime checkout")
     parser.add_argument("--cjcj", type=Path, help="cjcj compiler checkout")
     parser.add_argument("--stdlib", type=Path, help="cangjie-runtime checkout")
@@ -397,14 +428,19 @@ def main() -> int:
     parser.add_argument("--coverage-md", type=Path, help="optional path to write Markdown coverage report")
     parser.add_argument(
         "--suite",
-        choices=("all", "tla", "tla-bfs", "tla-tlc", "cbmc", "llvm", "abi"),
+        choices=("all", "tla", "tla-bfs", "tla-tlc", "cbmc", "llvm", "vcgen", "abi"),
         default="all",
         help="run only a specific suite (default: all)",
     )
+    parser.add_argument("--jobs", type=int, default=1, help="parallel verification steps (default: 1)")
     parser.add_argument("--shard-index", type=int, default=0, help="0-based shard index for --suite tla-bfs")
     parser.add_argument("--shard-count", type=int, default=1, help="total shards for --suite tla-bfs")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    if not 0 <= args.shard_index < args.shard_count:
+        parser.error("expected 0 <= shard-index < shard-count")
 
     for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
         val = getattr(args, key)
@@ -415,6 +451,7 @@ def main() -> int:
     repo_args: list[str] = []
     step_env = dict(os.environ)
     step_env["FORMAL_ROOT"] = str(ROOT)
+    step_env["PYTHONDONTWRITEBYTECODE"] = "1"
     ENV_MAP = {
         "rt": ("RUNTIME_ROOT", "RT_ROOT", "CJCJ_RUNTIME"),
         "cjcj": ("CJCJ_ROOT", "CJCJ"),
@@ -429,8 +466,7 @@ def main() -> int:
             for env_name in ENV_MAP[key]:
                 step_env[env_name] = str(repos[key])
 
-    def forward_repo_flags(script: Path) -> list[str]:
-        flags = script_supported_flags(script)
+    def forward_repo_flags(flags: set[str]) -> list[str]:
         out: list[str] = []
         for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
             if key in repos:
@@ -445,67 +481,58 @@ def main() -> int:
     start = time.time()
     summary: list[tuple[str, str, float]] = []
 
-    # ---- Suite 1: TLA+ BFS & TLC ----
-    if args.suite in ("all", "tla", "tla-bfs"):
-        bfs_list = BFS_SCRIPTS
-        if args.suite == "tla-bfs" and args.shard_count > 1:
-            bfs_list = [item for idx, item in enumerate(BFS_SCRIPTS) if idx % args.shard_count == args.shard_index]
-        for name, script in bfs_list:
-            if not script.is_file():
-                print(f"\n>>> [{name}] SKIP ({script.relative_to(ROOT)} not present)", flush=True)
-                summary.append((name, "SKIP", 0.0))
-                continue
+    def run_script(item):
+        name, script = item
+        if not script.is_file():
+            print(f"\n>>> [{name}] FAIL ({script.relative_to(ROOT)} not present)", flush=True)
+            return "FAIL", 0.0
+        cmd = [sys.executable, str(script)]
+        # VCGen and Wave 34 runners read roots from step_env. Some execute
+        # unconditionally on import, so never invoke them to probe --help.
+        if not (name.startswith("vcgen:") or name.endswith(("_wave34", ":deep_tools_llvm"))):
             flags = script_supported_flags(script)
-            cmd = [sys.executable, str(script)]
             if args.verbose and ("-v" in flags or "--verbose" in flags):
                 cmd.append("-v" if "-v" in flags else "--verbose")
-            if args.require_tlc and "--require-tlc" in flags:
-                cmd.append("--require-tlc")
-            cmd.extend(forward_repo_flags(script))
-            st, dt = run_step(name, cmd, env=step_env)
-            summary.append((name, st, dt))
+            for required, flag in (
+                (args.require_tlc, "--require-tlc"),
+                (args.require_cbmc, "--require-cbmc"),
+                (args.require_alive2, "--require-alive2"),
+                (args.require_all_repos, "--require-sources"),
+            ):
+                if required and flag in flags:
+                    cmd.append(flag)
+            if args.jobs > 1 and name.startswith("cbmc:") and "--jobs" in flags:
+                cmd.extend(["--jobs", str(max(1, (os.cpu_count() or 1) // args.jobs))])
+            cmd.extend(forward_repo_flags(flags))
+        return run_step(name, cmd, env=step_env)
 
-    if args.suite in ("all", "tla", "tla-tlc"):
-        # Run TLC across all additional TLA+ specs under tla/**
-        st, dt = run_tlc_on_new_specs(args.require_tlc)
-        summary.append(("tla:tlc-specs", st, dt))
-
-    # ---- Suite 2: CBMC ----
-    if args.suite in ("all", "cbmc"):
-        for name, cbmc_script in CBMC_SCRIPTS:
-            if not cbmc_script.is_file():
-                status = "FAIL" if args.require_cbmc else "SKIP"
-                print(f"\n>>> [{name}] {status} ({cbmc_script.relative_to(ROOT)} not present)", flush=True)
-                summary.append((name, status, 0.0))
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        pending = []
+        if args.suite in ("all", "tla", "tla-tlc"):
+            pending.append(("tla:tlc-specs", pool.submit(run_tlc_on_new_specs, args.require_tlc)))
+        for family, scripts in (
+            ("cbmc", CBMC_SCRIPTS),
+            ("tla-bfs", BFS_SCRIPTS),
+            ("llvm", SMT_SCRIPTS),
+        ):
+            if args.suite not in ("all", family) and not (args.suite == "tla" and family == "tla-bfs"):
                 continue
-            flags = script_supported_flags(cbmc_script)
-            cmd = [sys.executable, str(cbmc_script)]
-            if args.require_cbmc and "--require-cbmc" in flags:
-                cmd.append("--require-cbmc")
-            if args.verbose and ("--verbose" in flags):
-                cmd.append("--verbose")
-            cmd.extend(forward_repo_flags(cbmc_script))
-            st, dt = run_step(name, cmd, env=step_env)
-            summary.append((name, st, dt))
+            for index, item in enumerate(scripts):
+                if args.suite == "tla-bfs" and index % args.shard_count != args.shard_index:
+                    continue
+                pending.append((item[0], pool.submit(run_script, item)))
+                # Finish the FFI length sweep (30s per query) before starting
+                # the CBMC drivers that each allocate a pool of their own.
+                if item[0] == "cbmc:ext_ffi" and args.jobs > 1:
+                    pending[-1][1].result()
+        for name, result in pending:
+            summary.append((name, *result.result()))
 
-    # ---- Suite 3: LLVM / SMT ----
-    if args.suite in ("all", "llvm"):
-        for name, smt_script in SMT_SCRIPTS:
-            if not smt_script.is_file():
-                print(f"\n>>> [{name}] SKIP ({smt_script.relative_to(ROOT)} not present)", flush=True)
-                summary.append((name, "SKIP", 0.0))
-                continue
-            flags = script_supported_flags(smt_script)
-            cmd = [sys.executable, str(smt_script)]
-            if args.require_alive2 and "--require-alive2" in flags:
-                cmd.append("--require-alive2")
-            if args.require_all_repos and "--require-sources" in flags:
-                cmd.append("--require-sources")
-            if args.verbose and ("--verbose" in flags):
-                cmd.append("--verbose")
-            cmd.extend(forward_repo_flags(smt_script))
-            st, dt = run_step(name, cmd, env=step_env)
-            summary.append((name, st, dt))
+    # VCGen starts its own process pools. Run these serially after the
+    # time-budgeted CBMC and TLC checks, even with --jobs.
+    if args.suite in ("all", "vcgen"):
+        for item in VCGEN_SCRIPTS:
+            summary.append((item[0], *run_script(item)))
 
     # ---- Suite 4: Cross-Repo ABI Matrix, Source Anchors & Coverage Gate ----
     if args.suite in ("all", "abi"):

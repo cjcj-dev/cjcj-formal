@@ -5,6 +5,7 @@ os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import hashlib
 import itertools as it
 import json
+import sys
 from pathlib import Path
 import re
 from collections import Counter, deque
@@ -13,6 +14,8 @@ import z3 as z
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_perf_stdx"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
+sys.path.insert(0, str(FORMAL / "scripts"))
+import check_source_anchors as csa
 W24 = FORMAL / "tla/stdx_protocols_codecs_actors/anchors.json"
 REPO = "cangjie-stdx"
 class Sources(dict):
@@ -60,7 +63,7 @@ def baselines():
         FORMAL / "tla/stdx_final_100pct/anchors.json",
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
-    files = [f for f in FORMAL.rglob("anchors.json") if f.resolve() not in skip and "top_l0" not in f.parent.name]
+    files = list(csa.file_baseline(FORMAL, skip))
     check(files and W24.is_file(), "both anchor inventories required")
     a = set().union(*(inventory(f) for f in files))
     b = inventory(W24)

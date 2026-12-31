@@ -7,6 +7,8 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
+from build_evidence import paired, paired_z3_suite
+from replay import jobs
 import symbol_coverage as sc
 
 
@@ -150,11 +152,69 @@ class Lexing(unittest.TestCase):
             self.assertEqual(score(), ["L1", "L0"])
 
 
+class Wave34(unittest.TestCase):
+    def test_tlc_trace_is_not_a_spec(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            spec = folder / "Queue.tla"
+            spec.write_text("original")
+            before = sc.fingerprint(folder)
+            trace = folder / "Queue_TTrace_1798740039.tla"
+            trace.write_text("generated")
+            self.assertEqual(sc.fingerprint(folder), before)
+            spec.write_text("changed")
+            self.assertNotEqual(sc.fingerprint(folder), before)
+            spec.write_text("original")
+            trace.with_suffix(".cfg").write_text("SPECIFICATION Spec")
+            self.assertNotEqual(sc.fingerprint(folder), before)
+
+    def test_exact_pairs_only(self):
+        log = """[PASS] a/fixed: z3 UNSAT (ok)
+[PASS] ab/neg: z3 SAT
+[PASS] wrong/neg: z3 UNSAT
+[PASS] wrong/fixed: z3 SAT
+[PASS] partial/fixed: z3 UNSAT
+[PASS] partial/neg: z3 SATURDAY
+[PASS] a/neg: z3 SAT (mutant)
+PASS example: 5 proofs UNSAT, 5 negative controls caught"""
+        for suite in ("vcgen/test", "llvm_smt/example_wave34", "llvm_smt/deep_tools_llvm"):
+            self.assertEqual(
+                paired(suite, {"a", "ab", "wrong", "partial"}, log),
+                {"a": {"positive": "z3 UNSAT", "negative": "z3 SAT"}},
+            )
+            with self.assertRaises(ValueError):
+                paired(suite, {"a"}, log + "\n[PASS] a/neg: z3 SAT")
+
+    def test_registered_receipts(self):
+        book = json.loads((sc.HERE / "verification_evidence.json").read_text())
+        manifests = {k: v for k, v in sc.manifests(sc.FORMAL) if paired_z3_suite(k)}
+        registered = {k for k, _, _ in jobs() if paired_z3_suite(k)}
+        self.assertEqual(registered, set(manifests))
+        for suite, path in manifests.items():
+            with self.subTest(suite=suite):
+                run = book["runs"][suite]
+                self.assertEqual(run["exit_code"], 0)
+                self.assertEqual(run["suite_hash"], sc.fingerprint(path.parent))
+                anchors = json.loads(path.read_text())["anchors"]
+                expected = {a["model"] for a in anchors}
+                self.assertEqual(len(expected), len(anchors))
+                self.assertEqual(run["models"].keys(), expected)
+                for receipt in run["models"].values():
+                    self.assertEqual(receipt, {"positive": "z3 UNSAT", "negative": "z3 SAT"})
+
+    def test_qualified_operator(self):
+        rows = sc.extract_symbols("class A { operator func !=(x: A): Bool { true } }")
+        self.assertEqual(sc.resolve(rows, "A.!=", {1})[0], rows)
+        self.assertFalse(sc.resolve(rows, "A.!=", set())[0])
+        self.assertFalse(sc.resolve(rows, "A.!=", {2})[0])
+        self.assertFalse(sc.resolve(rows, "B.!=", {1})[0])
+
+
 class Report(unittest.TestCase):
     def test_rollups_and_evidence(self):
         data = json.loads((sc.HERE / "coverage_summary.json").read_text())
         self.assertEqual(set(data["repos"]), {repo[0] for repo in sc.REPOS.values()})
-        self.assertEqual(data["audit"]["manifest_count"], 197)
+        self.assertEqual(data["audit"]["manifest_count"], len(list(sc.manifests(sc.FORMAL))))
         lines = (sc.HERE / "SYMBOL_COVERAGE_REPORT.md").read_text().splitlines()
         for probe in data["audit"]["live_probes"]:
             self.assertEqual(probe["matched"], probe.get("executed", probe.get("bindings")))
@@ -199,7 +259,7 @@ class Report(unittest.TestCase):
                 self.assertEqual(totals[k], repo[k])
             combined.update(totals)
             top = sc.top(repo)
-            self.assertEqual(len(top), 50)
+            self.assertEqual(len(top), min(50, repo["L0"]))
             for rank, (branches, path, line, col, _) in enumerate(top, 1):
                 self.assertTrue(
                     any(

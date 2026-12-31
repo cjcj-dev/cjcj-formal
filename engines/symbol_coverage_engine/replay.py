@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Optional evidence refresh for the local wave29 checkout. Runs trusted suites read-only."""
+"""Refresh model evidence from registered suites. Runs trusted suites read-only."""
 
 import concurrent.futures
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
+from itertools import chain
 from pathlib import Path
 
-from symbol_coverage import BUILD, FORMAL, HERE, REPOS, digest, fingerprint, sources
+from symbol_coverage import BUILD, FORMAL, HERE, REPOS, checkout, digest, fingerprint, sources
 
 TMP = BUILD / ".tmp_work"
-ROOTS = {k: BUILD / wt for k, (_, wt, _) in REPOS.items()}
-ROOTS["llvm"] = Path(os.environ.get("LLVM_ROOT", BUILD / "wt_010_fix_w25_llvm"))
+ROOTS = {k: checkout(k) for k in REPOS}
+ROOTS["llvm"] = Path(os.environ.get("LLVM_ROOT", BUILD / "wt_010_fix_w25_llvm")).resolve()
 
 
 def execute(task):
@@ -54,13 +56,12 @@ def execute(task):
             str(script),
             *args,
         ]
-        if label.startswith(("tla/", "llvm_smt", "cbmc")):
+        if label.startswith(("tla/", "llvm_smt", "vcgen/", "cbmc")):
             copy = Path(td) / "copy"
             shutil.copytree(script.parent, copy, symlinks=True)
             cmd[cmd.index("--chdir") : cmd.index("--chdir")] = ["--bind", str(copy), str(script.parent)]
         env.update(
-            JAVA="/tmp/npt_tlc_dl/jre/bin/java",
-            TLA2TOOLS_JAR="/tmp/npt_tlc_dl/tla2tools.jar",
+            FORMAL_ROOT=str(FORMAL),
             CJCJ_ROOT=str(ROOTS["cjcj"]),
             CJCJ=str(ROOTS["cjcj"]),
             RT_ROOT=str(ROOTS["rt"]),
@@ -75,7 +76,11 @@ def execute(task):
         )
         try:
             p = subprocess.run(
-                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900 if label.startswith("cbmc") else 155, env=env
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=900 if label.startswith(("cbmc", "vcgen/")) else 155,
+                env=env,
             )
             rc = p.returncode
             log = p.stdout
@@ -96,10 +101,10 @@ def execute(task):
 
 
 def jobs():
-    for rel in re.findall(
-        r'ROOT / "((?:tla|cbmc|llvm_smt)/[^"]+\.py)"', (FORMAL / "scripts/verify_all.py").read_text()
-    ):
-        file = FORMAL / rel
+    registry = runpy.run_path(str(FORMAL / "scripts/verify_all.py"))
+    groups = ("BFS_SCRIPTS", "CBMC_SCRIPTS", "SMT_SCRIPTS", "VCGEN_SCRIPTS")
+    for _, file in chain.from_iterable(registry[group] for group in groups):
+        rel = file.relative_to(FORMAL).as_posix()
         if not (file.parent / "anchors.json").is_file() and "existing" not in rel:
             continue
         flags = set(re.findall(r"""['"](--[\w-]+)['"]""", file.read_text()))
@@ -120,7 +125,12 @@ if __name__ == "__main__":
     if sys.argv[1:] and (not index.exists() or json.loads(index.read_text()) != before):
         sys.exit("The source snapshot changed. Refresh all runs together.")
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        list(pool.map(execute, jobs()))
+        # VCGen already fans out to a pool of solver processes per runner.
+        tasks = list(jobs())
+        list(pool.map(execute, (t for t in tasks if not t[0].startswith("vcgen/"))))
+    for task in tasks:
+        if task[0].startswith("vcgen/"):
+            execute(task)
     if before != {k + "/" + rel: digest(p) for k, rel, p in sources()}:
         sys.exit("Sources changed during replay. Discard these results.")
     index.write_text(json.dumps(before, sort_keys=True))

@@ -389,10 +389,10 @@ jobs:
           retention-days: 14
 
   verify-llvm-abi:
-    name: Suites 3 & 4 — LLVM/SMT, 6-Repo ABI, Anchors & 100% Coverage
+    name: Suites 3 & 4 — LLVM/SMT, VCGen, 6-Repo ABI, Anchors & 100% Coverage
     needs: pins
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -553,11 +553,15 @@ jobs:
       - name: Install GCC, Clang, LLVM tools & Z3
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc clang llvm python3-z3 z3
+          sudo apt-get install -y --no-install-recommends gcc clang llvm python3-venv z3
+          python3 -m venv "$RUNNER_TEMP/formal-z3"
+          "$RUNNER_TEMP/formal-z3/bin/python" -m pip install z3-solver==5.5.0.0
+          echo "$RUNNER_TEMP/formal-z3/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/formal-z3/bin:$PATH"
           llvm-as --version || true
           z3 -version || true
           python3 -c "import z3; print('z3', z3.get_version_string())"
-      - name: Run LLVM/SMT, ABI, Anchors & Coverage Gate
+      - name: Run LLVM/SMT, VCGen, ABI, Anchors & Coverage Gate
         run: |
           set -o pipefail
           EXTRA_FLAGS=""
@@ -577,6 +581,17 @@ jobs:
             ${EXTRA_FLAGS} \
             | tee formal_llvm_abi.log
           python3 scripts/verify_all.py \
+            --suite vcgen \
+            --no-siblings \
+            --require-all-repos \
+            --rt repos/cjcj-runtime \
+            --cjcj repos/cjcj \
+            --stdlib repos/cangjie-runtime \
+            --stdx repos/cangjie-stdx \
+            --tools repos/cjcj-tools \
+            --llvm repos/cjcj-llvm \
+            | tee -a formal_llvm_abi.log
+          python3 scripts/verify_all.py \
             --suite abi \
             --no-siblings \
             --require-all-repos \
@@ -592,6 +607,7 @@ jobs:
             | tee -a formal_llvm_abi.log
       - name: Verify Step A/B/C Offline Engines & Z3 SMT2 Replay
         run: |
+          (cd engines/symbol_coverage_engine && python3 -B -m unittest test_symbol_coverage.Wave34)
           (cd engines/cbmc_branch_mcdc && python3 -B -m unittest test_coverage)
           (cd engines/cjcj_branch_mutation && python3 -B -m unittest test_branch_mutator)
           python3 - <<'EOF'
