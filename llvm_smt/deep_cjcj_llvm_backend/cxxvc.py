@@ -6,6 +6,7 @@ Sub-expressions the subset does not interpret (LLVM API calls, member reads) bec
 free 64-bit atoms keyed by their canonical source text, so equal text = equal atom.
 """
 import os, re, sys
+from paired_smt import check_z3
 sys.dont_write_bytecode = True
 FORMAL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(FORMAL, "engines/symbol_coverage_engine"))
@@ -414,7 +415,7 @@ class M:
         return r
     # --- statements
     def feas(m, pc):
-        s = z3.Solver(); s.set("timeout", 5000); s.add(*m.pre, *pc); return s.check() != z3.unsat
+        s = z3.Solver(); s.set("timeout", 5000); s.add(*m.pre, *pc); return check_z3(s) != z3.unsat
     def run(m, body, st):
         live, done = [st], []
         for x in body:

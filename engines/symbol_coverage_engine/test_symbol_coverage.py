@@ -153,6 +153,37 @@ class Lexing(unittest.TestCase):
 
 
 class Wave34(unittest.TestCase):
+    def test_primary_constructor_anchor(self):
+        from check_source_anchors import primary_init_present
+
+        text = "class Item {\n    Item(let value: Int64) {}\n}"
+        self.assertTrue(primary_init_present(text, "Item.init", 2))
+        self.assertFalse(primary_init_present(text, "Item.init", 1))
+        self.assertFalse(primary_init_present(text, "Other.init", 2))
+        self.assertFalse(primary_init_present(text, "Item.init", None))
+        self.assertFalse(primary_init_present(text.replace("Item(", "func Item("), "Item.init", 2))
+
+    def test_unknown_retry_preserves_results(self):
+        import runpy
+        from unittest.mock import Mock, call
+        import z3
+
+        check = runpy.run_path(str(sc.FORMAL / "llvm_smt/paired_smt.py"))["check_z3"]
+        for answer in (z3.sat, z3.unsat):
+            solver = Mock()
+            solver.check.side_effect = [answer]
+            self.assertEqual(check(solver), answer)
+            solver.set.assert_not_called()
+            solver.check.side_effect = [z3.unknown, answer]
+            self.assertEqual(check(solver), answer)
+            self.assertEqual(solver.set.call_args_list, [call(timeout=15000), call(timeout=5000)])
+        solver = Mock()
+        solver.check.side_effect = [z3.unknown, z3.unknown]
+        with self.assertRaisesRegex(RuntimeError, "unknown"):
+            check(solver, initial_timeout=8000)
+        self.assertEqual(solver.check.call_count, 2)
+        solver.set.assert_called_with(timeout=8000)
+
     def test_tlc_trace_is_not_a_spec(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

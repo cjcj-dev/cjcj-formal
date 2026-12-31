@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Wave 35 deep cjcj-llvm backend suite.  Usage: run.py [--anchors] [--only SUBSTR]"""
 import sys, os, json, time, multiprocessing as mp, traceback
+from paired_smt import check_z3
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cxxvc, z3
@@ -15,10 +16,10 @@ def solve(x, mutant):
     goal = x["build"](m)
     if mutant and not m.hit: return "MUTATION-NOT-APPLIED", ""
     s = z3.Solver(); s.set("timeout", 5000); s.add(*m.pre)
-    if not mutant and s.check() != z3.sat: return "VACUOUS", ""
+    if not mutant and check_z3(s) != z3.sat: return "VACUOUS", ""
     s.add(z3.Not(goal))
     for case in getattr(m, "split", [z3.BoolVal(True)]):  # exhaustive case split, 5000 ms each
-        s.push(); s.add(case); r = s.check()
+        s.push(); s.add(case); r = check_z3(s)
         if r != z3.unsat: break
         s.pop()
     w = ""

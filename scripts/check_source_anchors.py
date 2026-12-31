@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_DIRS = ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix")
 
-# Source-driven suites without a wave suffix. Each prints a fixed/neg Z3 pair
+# Source-driven suites outside the _wave34 naming convention. Each prints a fixed/neg Z3 pair
 # per model, and reads its checkouts from the environment.
 PAIRED_SUITES = (
     "deep_tools_llvm",
@@ -36,6 +36,20 @@ PAIRED_SUITES = (
     "deep_gc_safepoint_abi",
     "deep_stdlib_stdx_safety",
     "deep_stdx_json_syntax_w36",
+    "deep_cjcj_sema_macro_w36",
+    "deep_stdlib_l0_w36",
+    "deep_tools_w36",
+    "deep_cjcj_sema_generics_w36",
+    "deep_cjcj_diag_macro_basic_w36",
+    "deep_cjcj_chir_algebra_w36",
+    "deep_cjcj_wasm_lltext_w36",
+    "deep_stdlib_math_time_unicode_w36",
+    "deep_cjcj_ast_parse_inc_w36",
+    "deep_cjcj_modules_cjo_w36",
+    "deep_cjcj_bchir_ast2chir_w36",
+    "deep_stdlib_core_io_regex_w36",
+    "deep_tools_l0_sweep_w37",
+    "deep_cjcj_chir_mono_types_w37",
 )
 
 REPO_ALIASES = {
@@ -62,12 +76,12 @@ REPO_ALIASES = {
 }
 
 SIBLING_PROBES = {
-    "rt": (("cjcj-runtime", "wt_009_rt"), "packages/rt_loader/src"),
-    "cjcj": (("cjcj", "wt_009_cjcj"), "packages/codegen/src"),
-    "stdlib": (("cangjie-runtime", "stdlib", "wt_009_stdlib"), "stdlib/libs/std/reflect"),
-    "stdx": (("cangjie-stdx", "stdx"), "src/stdx/net/tls"),
-    "tools": (("cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"), "packages/cjpm/src/config/wasm_target.cj"),
-    "llvm": (("cjcj-llvm", "llvm", "wt_cjcj_llvm_009"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
+    "rt": (("wt_010_int_rt", "cjcj-runtime", "wt_009_rt"), "packages/rt_loader/src"),
+    "cjcj": (("wt_010_int_cjcj", "cjcj", "wt_009_cjcj"), "packages/codegen/src"),
+    "stdlib": (("wt_010_int_stdlib", "cangjie-runtime", "stdlib", "wt_009_stdlib"), "stdlib/libs/std/reflect"),
+    "stdx": (("wt_010_perf_stdx_v2", "cangjie-stdx", "stdx"), "src/stdx/net/tls"),
+    "tools": (("wt_010_int_tools", "cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"), "packages/cjpm/src/config/wasm_target.cj"),
+    "llvm": (("wt_010_fix_w25_llvm", "cjcj-llvm", "llvm", "wt_cjcj_llvm_009"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
 }
 
 
@@ -130,6 +144,7 @@ def extract_entries(data, default_scope: str) -> list[dict]:
             "repo": canonical_repo(str(repo or "")),
             "raw_repo": str(repo or ""),
             "file": str(file_rel),
+            "line": item.get("line"),
             "symbols": symbols,
             "patterns": patterns,
         })
@@ -201,6 +216,19 @@ def symbol_present(text: str, symbol: str, words: set[str] | None = None) -> boo
         elif part not in text:
             return False
     return True
+
+
+def primary_init_present(text: str, symbol: str, line: int) -> bool:
+    """A Cangjie primary constructor is spelled Type(...), without the word init."""
+    if not symbol.endswith(".init") or not isinstance(line, int) or line < 1:
+        return False
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engines/symbol_coverage_engine"))
+    try:
+        from symbol_coverage import extract_symbols, resolve
+    finally:
+        sys.path.pop(0)
+    rows, reason = resolve(extract_symbols(text), symbol, {line})
+    return reason == "matched" and len(rows) == 1 and rows[0]["kind"] == "primary init"
 
 
 def discover_siblings(anchor_parent: Path) -> dict[str, Path]:
@@ -311,7 +339,11 @@ def main() -> int:
                 file_cache[target] = text
                 word_cache[target] = set(re.findall(r"\w+", text))
 
-            missing_syms = [s for s in entry["symbols"] if not symbol_present(text, s, word_cache[target])]
+            missing_syms = [
+                s for s in entry["symbols"]
+                if not symbol_present(text, s, word_cache[target])
+                and not (target.suffix == ".cj" and primary_init_present(text, s, entry["line"]))
+            ]
 
             def pattern_present(pat: str, src: str) -> bool:
                 if pat in src:

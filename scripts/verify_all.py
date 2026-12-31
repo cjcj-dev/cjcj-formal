@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_source_anchors import PAIRED_SUITES  # noqa: E402
+from check_source_anchors import PAIRED_SUITES, SIBLING_PROBES  # noqa: E402
 
 BFS_SCRIPTS = [
     ("tla:existing", ROOT / "tla/existing/verify_formal.py"),
@@ -264,6 +264,20 @@ SMT_SCRIPTS = [
     ("llvm_smt:deep_gc_safepoint_abi", ROOT / "llvm_smt/deep_gc_safepoint_abi/run.py"),
     ("llvm_smt:deep_stdlib_stdx_safety", ROOT / "llvm_smt/deep_stdlib_stdx_safety/run.py"),
     ("llvm_smt:deep_stdx_json_syntax_w36", ROOT / "llvm_smt/deep_stdx_json_syntax_w36/run.py"),
+    ("llvm_smt:deep_cjcj_sema_macro_w36", ROOT / "llvm_smt/deep_cjcj_sema_macro_w36/run.py"),
+    ("llvm_smt:deep_stdlib_l0_w36", ROOT / "llvm_smt/deep_stdlib_l0_w36/run.py"),
+    ("llvm_smt:deep_tools_w36", ROOT / "llvm_smt/deep_tools_w36/run.py"),
+    ("llvm_smt:deep_cjcj_sema_generics_w36", ROOT / "llvm_smt/deep_cjcj_sema_generics_w36/run.py"),
+    ("llvm_smt:deep_cjcj_diag_macro_basic_w36", ROOT / "llvm_smt/deep_cjcj_diag_macro_basic_w36/run.py"),
+    ("llvm_smt:deep_cjcj_chir_algebra_w36", ROOT / "llvm_smt/deep_cjcj_chir_algebra_w36/run.py"),
+    ("llvm_smt:deep_cjcj_wasm_lltext_w36", ROOT / "llvm_smt/deep_cjcj_wasm_lltext_w36/run.py"),
+    ("llvm_smt:deep_stdlib_math_time_unicode_w36", ROOT / "llvm_smt/deep_stdlib_math_time_unicode_w36/run.py"),
+    ("llvm_smt:deep_cjcj_ast_parse_inc_w36", ROOT / "llvm_smt/deep_cjcj_ast_parse_inc_w36/run.py"),
+    ("llvm_smt:deep_cjcj_modules_cjo_w36", ROOT / "llvm_smt/deep_cjcj_modules_cjo_w36/run.py"),
+    ("llvm_smt:deep_cjcj_bchir_ast2chir_w36", ROOT / "llvm_smt/deep_cjcj_bchir_ast2chir_w36/run.py"),
+    ("llvm_smt:deep_stdlib_core_io_regex_w36", ROOT / "llvm_smt/deep_stdlib_core_io_regex_w36/run.py"),
+    ("llvm_smt:deep_tools_l0_sweep_w37", ROOT / "llvm_smt/deep_tools_l0_sweep_w37/run.py"),
+    ("llvm_smt:deep_cjcj_chir_mono_types_w37", ROOT / "llvm_smt/deep_cjcj_chir_mono_types_w37/run.py"),
 ]
 
 VCGEN_SCRIPTS = [
@@ -281,16 +295,6 @@ VCGEN_SCRIPTS = [
     ("vcgen:vcgen_tools_ext", ROOT / "vcgen/vcgen_tools_ext/run.py"),
     ("vcgen:vcgen_stdx_crypto_tls", ROOT / "vcgen/vcgen_stdx_crypto_tls/run.py"),
 ]
-
-SIBLING_PROBES = {
-    "rt": (("cjcj-runtime", "wt_009_rt"), "packages/rt_loader/src"),
-    "cjcj": (("cjcj", "wt_009_cjcj"), "packages/codegen/src"),
-    "stdlib": (("cangjie-runtime", "stdlib", "wt_009_stdlib"), "stdlib/libs/std/reflect"),
-    "stdx": (("cangjie-stdx", "stdx"), "src/stdx/net/tls"),
-    "tools": (("cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"), "packages/cjpm/src/config/wasm_target.cj"),
-    "llvm": (("cjcj-llvm", "llvm", "wt_cjcj_llvm_009"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
-}
-
 
 def find_tlc() -> list[str] | None:
     tlc = shutil.which("tlc")

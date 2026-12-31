@@ -2,6 +2,7 @@
 """Build obligations from source, then replay the SMT-LIB in independent Z3 workers."""
 
 import sys
+from paired_smt import check_z3
 import time
 
 start = time.monotonic()
@@ -35,7 +36,7 @@ def solve(job):
     s = z.Solver()
     s.set(timeout=5000)
     s.from_string(query)
-    result = s.check()
+    result = check_z3(s)
     expected = z.unsat if mode == "fixed" else z.sat
     detail = ""
     if result == z.unknown:

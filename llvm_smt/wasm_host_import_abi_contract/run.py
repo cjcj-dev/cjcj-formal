@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from paired_smt import check_z3
 import re
 from pathlib import Path
 import subprocess
@@ -92,7 +93,7 @@ def violations(guest, host):
     solver.add(z3.Or(alternatives))
     seen = set()
     while True:
-        status = solver.check()
+        status = check_z3(solver)
         if status==z3.unsat:
             return seen
         check(status==z3.sat, "Z3 inconclusive: "+solver.reason_unknown())
@@ -135,7 +136,7 @@ def native_only(guest):
     solver.set(timeout=5000)
     solver.add(z3.Or(*[z3.And(pick==i, z3.Or(z3.BoolVal(k not in CJ), z3.BoolVal(not k.startswith("cj.")),
                z3.IntVal(type_id(guest[k])) != (type_id(CJ[k]) if k in CJ else -1))) for i,k in enumerate(keys)]))
-    result = solver.check()
+    result = check_z3(solver)
     check(result != z3.unknown, "Z3 inconclusive")
     return None if result == z3.unsat else keys[solver.model()[pick].as_long()]
 
@@ -236,7 +237,7 @@ def main():
     print(f"{inv.files} package sources, {len(inv.foreign)} foreign declarations, "
           f"{len(inv.link)} runtime targets, {len(inv.routes)} dynamic routes, {len(inv.guest)} guest keys")
     result = subprocess.run(["node","--no-warnings","--expose-internals",HERE/"hosts.cjs",
-                             root/SDK,root/ADAPTER,root/PLUGIN],check=True,stdout=subprocess.PIPE,timeout=4)
+                             root/SDK,root/ADAPTER,root/PLUGIN],check=True,stdout=subprocess.PIPE,timeout=15)
     data = json.loads(result.stdout)
     if args.verbose:
         for title,items in (("foreign",inv.foreign),("linked",inv.link),("guest",inv.guest),

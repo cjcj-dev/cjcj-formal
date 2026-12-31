@@ -5,6 +5,7 @@ import ast
 import hashlib
 import json
 import os
+from paired_smt import check_z3
 import re
 from collections import Counter, deque
 from itertools import permutations, product
@@ -74,13 +75,13 @@ def prove(name, pre, invariant, mutant=None):
     s = z.Solver()
     s.set(timeout=8000)
     s.add(pre)
-    check(s.check() == z.sat, f"{name}: vacuous or unknown domain")
+    check(check_z3(s, initial_timeout=8000) == z.sat, f"{name}: vacuous or unknown domain")
     for label, prop, required in [("proof", invariant, z.unsat), ("mutant", mutant, z.sat)]:
         if prop is None:
             continue
         s.push()
         s.add(z.Not(prop))
-        result = s.check()
+        result = check_z3(s, initial_timeout=8000)
         if result != required:
             detail = s.model() if result == z.sat else s.reason_unknown()
             raise AssertionError(f"{name}: {label} got {result} {detail}")

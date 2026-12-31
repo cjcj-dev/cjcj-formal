@@ -1,0 +1,1330 @@
+{
+  "string_unsigned_index_domain": {
+    "mutation": "compare signed indexes",
+    "model": "(define-fun length () (_ BitVec 64)\n  #x0000000000000001)\n(define-fun index () (_ BitVec 64)\n  #x8000000000000000)"
+  },
+  "array_unsigned_index_domain": {
+    "mutation": "compare signed indexes",
+    "model": "(define-fun length () (_ BitVec 64)\n  #x0000000000000001)\n(define-fun index () (_ BitVec 64)\n  #x8000000000000000)"
+  },
+  "array_subscript_unsigned_index_domain": {
+    "mutation": "compare signed indexes",
+    "model": "(define-fun length () (_ BitVec 64)\n  #x0000000000000001)\n(define-fun index () (_ BitVec 64)\n  #x8000000000000000)"
+  },
+  "local_decode_unsigned_index_domain": {
+    "mutation": "compare signed indexes",
+    "model": "(define-fun length () (_ BitVec 64)\n  #x0000000000000001)\n(define-fun index () (_ BitVec 64)\n  #x8000000000000000)"
+  },
+  "string_load_within_backing_view": {
+    "mutation": "permit one past end",
+    "model": "(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)\n(define-fun p () Int\n  0)"
+  },
+  "byte_scan_clamps_negative_origin": {
+    "mutation": "pass negative origin",
+    "model": "(define-fun i () Int\n  (- 1))\n(define-fun n () Int\n  1)"
+  },
+  "byte_scan_rebases_absolute_hit": {
+    "mutation": "return raw offset",
+    "model": "(define-fun p () Int\n  1)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  1)"
+  },
+  "empty_needle_accepts_terminal_origin": {
+    "mutation": "exclude terminal position",
+    "model": "(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)"
+  },
+  "reverse_word_probe_stays_in_suffix": {
+    "mutation": "subtract nine",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  8)"
+  },
+  "string_only_contiguous_steps": {
+    "mutation": "accept positive strides",
+    "model": "(define-fun t () Int\n  2)"
+  },
+  "string_open_end_overrides_closed_adjustment": {
+    "mutation": "retain closed adjustment",
+    "model": "(define-fun j () Int\n  0)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)\n(define-fun hasEnd () Bool\n  false)"
+  },
+  "string_closed_last_byte_included": {
+    "mutation": "omit increment",
+    "model": "(define-fun n () Int\n  1)\n(define-fun j () Int\n  0)\n(define-fun hasEnd () Bool\n  true)\n(define-fun closed () Bool\n  true)"
+  },
+  "string_half_open_extent": {
+    "mutation": "omit order check",
+    "model": "(define-fun hasEnd () Bool\n  false)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  1)"
+  },
+  "slice_start_excludes_continuations": {
+    "mutation": "check only byte 0x80",
+    "model": "(define-fun j () Int\n  0)\n(define-fun closed () Bool\n  false)\n(define-fun x () (_ BitVec 8)\n  #x82)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun hasEnd () Bool\n  true)"
+  },
+  "slice_start_never_loads_sentinel": {
+    "mutation": "remove size short circuit",
+    "model": "(define-fun j () Int\n  (- 1))\n(define-fun closed () Bool\n  true)\n(define-fun hasEnd () Bool\n  true)\n(define-fun x () (_ BitVec 8)\n  #x80)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)"
+  },
+  "slice_end_excludes_continuations": {
+    "mutation": "check only byte 0x80",
+    "model": "(define-fun y () (_ BitVec 8)\n  #x81)\n(define-fun j () Int\n  (- 1))\n(define-fun closed () Bool\n  true)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun hasEnd () Bool\n  true)"
+  },
+  "slice_end_never_loads_sentinel": {
+    "mutation": "remove size short circuit",
+    "model": "(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)\n(define-fun hasEnd () Bool\n  false)\n(define-fun y () (_ BitVec 8)\n  #x80)"
+  },
+  "nested_slice_start_roundtrips": {
+    "mutation": "narrow start to 16 bits",
+    "model": "(define-fun base () (_ BitVec 64)\n  #x0000000000300000)\n(define-fun offset () (_ BitVec 64)\n  #x000000007fd7fffe)"
+  },
+  "repeat_prefix_nonoverlapping_copy": {
+    "mutation": "copy entire remainder",
+    "model": "(define-fun n () Int\n  3)\n(define-fun i () Int\n  1)"
+  },
+  "repeat_prefix_decreasing_work": {
+    "mutation": "double final short block",
+    "model": "(define-fun n () Int\n  5)\n(define-fun i () Int\n  3)"
+  },
+  "rune_width_1_minimal_encoding": {
+    "mutation": "move inclusive width cutoff",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x0000007f)"
+  },
+  "utf8_1_payload_roundtrip": {
+    "mutation": "clear final payload bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x00000001)"
+  },
+  "utf8_1_unique_leading_boundary": {
+    "mutation": "toggle leader high bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x00000000)"
+  },
+  "rune_width_2_minimal_encoding": {
+    "mutation": "move inclusive width cutoff",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x000007ff)"
+  },
+  "utf8_2_payload_roundtrip": {
+    "mutation": "clear final payload bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x00000101)"
+  },
+  "utf8_2_unique_leading_boundary": {
+    "mutation": "toggle leader high bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x00000100)"
+  },
+  "decode_2_complete_scalar_domain": {
+    "mutation": "drop continuation rejection",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xc0)\n(define-fun byte2 () (_ BitVec 8)\n  #x00)"
+  },
+  "decode_2_truncation_before_load": {
+    "mutation": "reduce required bytes by one",
+    "model": "(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "boolean_validator_2_agrees_with_decoder": {
+    "mutation": "accept on nonzero leader alone",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xc4)\n(define-fun byte2 () (_ BitVec 8)\n  #x00)"
+  },
+  "check_utf8_2_cursor_alignment": {
+    "mutation": "advance into last continuation",
+    "model": "(define-fun n () Int\n  2)\n(define-fun i () Int\n  0)"
+  },
+  "throw_utf8_2_cursor_alignment": {
+    "mutation": "advance into last continuation",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  2)"
+  },
+  "rune_width_3_minimal_encoding": {
+    "mutation": "move inclusive width cutoff",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x0000ffff)"
+  },
+  "utf8_3_payload_roundtrip": {
+    "mutation": "clear final payload bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x00001001)"
+  },
+  "utf8_3_unique_leading_boundary": {
+    "mutation": "toggle leader high bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x0000e000)"
+  },
+  "decode_3_complete_scalar_domain": {
+    "mutation": "drop continuation rejection",
+    "model": "(define-fun byte3 () (_ BitVec 8)\n  #x00)\n(define-fun byte2 () (_ BitVec 8)\n  #x20)\n(define-fun byte1 () (_ BitVec 8)\n  #xe0)"
+  },
+  "decode_3_truncation_before_load": {
+    "mutation": "reduce required bytes by one",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  2)"
+  },
+  "decode_3_reject_overlong": {
+    "mutation": "skip lower scalar cutoff",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xe0)\n(define-fun byte3 () (_ BitVec 8)\n  #x80)\n(define-fun byte2 () (_ BitVec 8)\n  #x80)"
+  },
+  "decode_3_scalar_ceiling_or_surrogate": {
+    "mutation": "omit final restricted lead pair",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xed)\n(define-fun byte3 () (_ BitVec 8)\n  #x80)\n(define-fun byte2 () (_ BitVec 8)\n  #xa0)"
+  },
+  "boolean_validator_3_agrees_with_decoder": {
+    "mutation": "accept on nonzero leader alone",
+    "model": "(define-fun byte3 () (_ BitVec 8)\n  #x00)\n(define-fun byte1 () (_ BitVec 8)\n  #xe0)\n(define-fun byte2 () (_ BitVec 8)\n  #x00)"
+  },
+  "check_utf8_3_cursor_alignment": {
+    "mutation": "advance into last continuation",
+    "model": "(define-fun n () Int\n  3)\n(define-fun i () Int\n  0)"
+  },
+  "throw_utf8_3_cursor_alignment": {
+    "mutation": "advance into last continuation",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  3)"
+  },
+  "rune_width_4_minimal_encoding": {
+    "mutation": "move inclusive width cutoff",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x0010ffff)"
+  },
+  "utf8_4_payload_roundtrip": {
+    "mutation": "clear final payload bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x0002e001)"
+  },
+  "utf8_4_unique_leading_boundary": {
+    "mutation": "toggle leader high bit",
+    "model": "(define-fun scalar () (_ BitVec 32)\n  #x00020000)"
+  },
+  "decode_4_complete_scalar_domain": {
+    "mutation": "drop continuation rejection",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xf0)\n(define-fun byte3 () (_ BitVec 8)\n  #x00)\n(define-fun byte4 () (_ BitVec 8)\n  #x00)\n(define-fun byte2 () (_ BitVec 8)\n  #x1e)"
+  },
+  "decode_4_truncation_before_load": {
+    "mutation": "reduce required bytes by one",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  3)"
+  },
+  "decode_4_reject_overlong": {
+    "mutation": "skip lower scalar cutoff",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xf0)\n(define-fun byte3 () (_ BitVec 8)\n  #x80)\n(define-fun byte4 () (_ BitVec 8)\n  #x80)\n(define-fun byte2 () (_ BitVec 8)\n  #x80)"
+  },
+  "decode_4_scalar_ceiling_or_surrogate": {
+    "mutation": "omit final restricted lead pair",
+    "model": "(define-fun byte4 () (_ BitVec 8)\n  #x80)\n(define-fun byte3 () (_ BitVec 8)\n  #x80)\n(define-fun byte2 () (_ BitVec 8)\n  #x90)\n(define-fun byte1 () (_ BitVec 8)\n  #xf4)"
+  },
+  "boolean_validator_4_agrees_with_decoder": {
+    "mutation": "accept on nonzero leader alone",
+    "model": "(define-fun byte1 () (_ BitVec 8)\n  #xf0)\n(define-fun byte4 () (_ BitVec 8)\n  #x00)\n(define-fun byte2 () (_ BitVec 8)\n  #x00)\n(define-fun byte3 () (_ BitVec 8)\n  #x00)"
+  },
+  "check_utf8_4_cursor_alignment": {
+    "mutation": "advance into last continuation",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  4)"
+  },
+  "throw_utf8_4_cursor_alignment": {
+    "mutation": "advance into last continuation",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  4)"
+  },
+  "rune_write_fits_exactly": {
+    "mutation": "ignore encoded width",
+    "model": "(define-fun l () Int\n  1)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)"
+  },
+  "reverse_decode_skips_only_continuations": {
+    "mutation": "skip multibyte leader too",
+    "model": "(define-fun x () (_ BitVec 8)\n  #xc0)"
+  },
+  "ascii_block_32_load_and_progress": {
+    "mutation": "advance past inspected block",
+    "model": "(define-fun n () Int\n  32)\n(define-fun i () Int\n  0)"
+  },
+  "ascii_block_8_load_and_progress": {
+    "mutation": "advance past inspected block",
+    "model": "(define-fun n () Int\n  8)\n(define-fun i () Int\n  0)"
+  },
+  "builder_append_overflow_cutoff": {
+    "mutation": "reject exact Int64 maximum",
+    "model": "(define-fun c () Int\n  0)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_append_growth_saturates": {
+    "mutation": "remove saturation branch",
+    "model": "(define-fun c () Int\n  9223372036854775806)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_append_enough_room_for_suffix": {
+    "mutation": "ignore required minimum",
+    "model": "(define-fun c () Int\n  4611686018427387903)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_append_growth_policy_lower_bound": {
+    "mutation": "discard geometric slack",
+    "model": "(define-fun c () Int\n  4611686018427387904)\n(define-fun l () Int\n  9223372036854775805)\n(define-fun p () Int\n  0)"
+  },
+  "builder_reserve_overflow_cutoff": {
+    "mutation": "reject exact Int64 maximum",
+    "model": "(define-fun c () Int\n  0)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_reserve_growth_saturates": {
+    "mutation": "remove saturation branch",
+    "model": "(define-fun c () Int\n  6148914691236517206)\n(define-fun l () Int\n  6148914691236517207)\n(define-fun p () Int\n  0)"
+  },
+  "builder_reserve_enough_room_for_suffix": {
+    "mutation": "ignore required minimum",
+    "model": "(define-fun c () Int\n  6148914691236517204)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_reserve_growth_policy_lower_bound": {
+    "mutation": "discard geometric slack",
+    "model": "(define-fun c () Int\n  6148914691236517206)\n(define-fun l () Int\n  9223372036854775806)\n(define-fun p () Int\n  0)"
+  },
+  "builder_expand_overflow_cutoff": {
+    "mutation": "reject exact Int64 maximum",
+    "model": "(define-fun c () Int\n  0)\n(define-fun p () Int\n  0)\n(define-fun l () Int\n  9223372036854775807)"
+  },
+  "builder_expand_growth_saturates": {
+    "mutation": "remove saturation branch",
+    "model": "(define-fun c () Int\n  9223372036854775806)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_expand_enough_room_for_suffix": {
+    "mutation": "ignore required minimum",
+    "model": "(define-fun c () Int\n  4611686018427387903)\n(define-fun l () Int\n  9223372036854775807)\n(define-fun p () Int\n  0)"
+  },
+  "builder_expand_growth_policy_lower_bound": {
+    "mutation": "discard geometric slack",
+    "model": "(define-fun c () Int\n  4611686018427387904)\n(define-fun l () Int\n  9223372036854775806)\n(define-fun p () Int\n  0)"
+  },
+  "builder_string_length_lossless_narrowing": {
+    "mutation": "admit 2^32 bytes",
+    "model": "(define-fun p () Int\n  4294967296)"
+  },
+  "append_direct_path_no_overrun": {
+    "mutation": "compare against total capacity",
+    "model": "(define-fun c () Int\n  1)\n(define-fun l () Int\n  1)\n(define-fun p () Int\n  1)"
+  },
+  "append_upto_4_overlap_covers_all_bytes": {
+    "mutation": "shift trailing copy right",
+    "model": "(define-fun l () Int\n  4)\n(define-fun p () Int\n  0)\n(define-fun s () Int\n  0)\n(define-fun c () Int\n  4)\n(define-fun i () Int\n  1)"
+  },
+  "append_upto_8_overlap_covers_all_bytes": {
+    "mutation": "shift trailing copy right",
+    "model": "(define-fun l () Int\n  8)\n(define-fun s () Int\n  0)\n(define-fun c () Int\n  8)\n(define-fun i () Int\n  3)\n(define-fun p () Int\n  0)"
+  },
+  "append_upto_16_overlap_covers_all_bytes": {
+    "mutation": "shift trailing copy right",
+    "model": "(define-fun l () Int\n  16)\n(define-fun s () Int\n  0)\n(define-fun c () Int\n  16)\n(define-fun i () Int\n  7)\n(define-fun p () Int\n  0)"
+  },
+  "append_upto_32_overlap_covers_all_bytes": {
+    "mutation": "shift trailing copy right",
+    "model": "(define-fun l () Int\n  32)\n(define-fun s () Int\n  0)\n(define-fun c () Int\n  32)\n(define-fun p () Int\n  0)\n(define-fun i () Int\n  15)"
+  },
+  "append_upto_64_overlap_covers_all_bytes": {
+    "mutation": "shift trailing copy right",
+    "model": "(define-fun l () Int\n  64)\n(define-fun p () Int\n  0)\n(define-fun s () Int\n  0)\n(define-fun c () Int\n  64)\n(define-fun i () Int\n  31)"
+  },
+  "builder_self_append_disjoint_halves": {
+    "mutation": "ignore occupied prefix",
+    "model": "(define-fun c () Int\n  1)\n(define-fun p () Int\n  1)"
+  },
+  "decimal_prefix_padding_partition": {
+    "mutation": "omit digit subtraction",
+    "model": "(define-fun l () Int\n  2)\n(define-fun d () Int\n  1)\n(define-fun p () Int\n  0)"
+  },
+  "slice_exact_admission": {
+    "mutation": "remove residual bound",
+    "model": "(define-fun l () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun n () Int\n  0)"
+  },
+  "slice_raw_base_and_extent": {
+    "mutation": "forget parent view offset",
+    "model": "(define-fun l () Int\n  0)\n(define-fun p () Int\n  1)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)"
+  },
+  "array_range_lower_bound": {
+    "mutation": "remove lower comparison",
+    "model": "(define-fun n () Int\n  0)\n(define-fun j () Int\n  (- 1))\n(define-fun i () Int\n  (- 1))"
+  },
+  "array_range_order_bound": {
+    "mutation": "remove order comparison",
+    "model": "(define-fun n () Int\n  0)\n(define-fun i () Int\n  1)\n(define-fun j () Int\n  0)"
+  },
+  "array_range_upper_bound": {
+    "mutation": "remove upper comparison",
+    "model": "(define-fun j () Int\n  1)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)"
+  },
+  "range_default_start_is_origin": {
+    "mutation": "use unspecified start",
+    "model": "(define-fun hasStart () Bool\n  false)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  2)"
+  },
+  "range_default_end_not_extended": {
+    "mutation": "extend omitted closed end",
+    "model": "(define-fun closed () Bool\n  true)\n(define-fun n () Int\n  0)\n(define-fun hasEnd () Bool\n  false)\n(define-fun t () Int\n  0)"
+  },
+  "closed_ascending_inclusive_cardinality": {
+    "mutation": "leave closed end unadjusted",
+    "model": "(define-fun j () Int\n  0)\n(define-fun closed () Bool\n  true)\n(define-fun hasStart () Bool\n  true)\n(define-fun t () Int\n  1)\n(define-fun hasEnd () Bool\n  true)\n(define-fun n () Int\n  0)\n(define-fun i () Int\n  0)"
+  },
+  "closed_descending_inclusive_cardinality": {
+    "mutation": "leave closed end unadjusted",
+    "model": "(define-fun j () Int\n  0)\n(define-fun closed () Bool\n  true)\n(define-fun hasStart () Bool\n  true)\n(define-fun t () Int\n  (- 1))\n(define-fun n () Int\n  0)\n(define-fun hasEnd () Bool\n  true)\n(define-fun i () Int\n  0)"
+  },
+  "range_view_unit_stride": {
+    "mutation": "allow strided views",
+    "model": "(define-fun t () Int\n  2)"
+  },
+  "range_view_end_reconstruction": {
+    "mutation": "use end as length",
+    "model": "(define-fun p () Int\n  0)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  1)\n(define-fun j () Int\n  1)"
+  },
+  "range_assignment_exact_size": {
+    "mutation": "allow shorter source",
+    "model": "(define-fun l () Int\n  0)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun j () Int\n  1)"
+  },
+  "clone_stride_unsigned_min_int": {
+    "mutation": "drop compensating unit",
+    "model": "(define-fun step () (_ BitVec 64)\n  #x8000000000000001)"
+  },
+  "clone_ceil_division_terminal": {
+    "mutation": "round down partial stride",
+    "model": "(define-fun t () Int\n  2)\n(define-fun k () Int\n  0)\n(define-fun n () Int\n  1)\n(define-fun remainder () Int\n  1)\n(define-fun product () Int\n  0)"
+  },
+  "array_step_positive_divisor": {
+    "mutation": "permit zero divisor",
+    "model": "(define-fun t () Int\n  0)"
+  },
+  "step_last_sample_precedes_end": {
+    "mutation": "divide full length",
+    "model": "(define-fun t () Int\n  9223372036854775807)\n(define-fun n () Int\n  9223372036854775807)\n(define-fun div0 ((x!0 Int) (x!1 Int)) Int\n  1)"
+  },
+  "take_clamps_to_available": {
+    "mutation": "omit clamp",
+    "model": "(define-fun k () Int\n  1)\n(define-fun n () Int\n  0)"
+  },
+  "skip_take_partition": {
+    "mutation": "retain negative remainder",
+    "model": "(define-fun k () Int\n  1)\n(define-fun n () Int\n  0)"
+  },
+  "copy_source_last_byte": {
+    "mutation": "omit source residual check",
+    "model": "(define-fun c () Int\n  2)\n(define-fun l () Int\n  2)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun j () Int\n  0)"
+  },
+  "copy_destination_last_byte": {
+    "mutation": "omit destination residual check",
+    "model": "(define-fun c () Int\n  1)\n(define-fun l () Int\n  2)\n(define-fun n () Int\n  2)\n(define-fun i () Int\n  0)\n(define-fun j () Int\n  0)"
+  },
+  "parallel_copy_disjoint_cover": {
+    "mutation": "delegate entire copy to first worker",
+    "model": "(define-fun n () Int\n  2)"
+  },
+  "swar_zero_detection_with_cross_byte_borrows": {
+    "mutation": "omit subtract and complement",
+    "model": "(define-fun word () (_ BitVec 64)\n  #x8080808080808080)"
+  },
+  "swar_exact_zero_flags_per_lane": {
+    "mutation": "shift one extra bit",
+    "model": "(define-fun word () (_ BitVec 64)\n  #x4000000000000000)"
+  },
+  "swar_splat_preserves_all_octets": {
+    "mutation": "omit low multiplier lane",
+    "model": "(define-fun x () (_ BitVec 8)\n  #x01)"
+  },
+  "swar_first_flag_lowest_zero_byte": {
+    "mutation": "move past first flag",
+    "model": "(define-fun word () (_ BitVec 64)\n  #x2040402010402000)"
+  },
+  "swar_last_flag_highest_zero_byte": {
+    "mutation": "omit final decrement",
+    "model": "(define-fun word () (_ BitVec 64)\n  #x4008808010800200)"
+  },
+  "short_ascii_16_two_ends_cover_every_byte": {
+    "mutation": "move trailing load one byte left",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  16)"
+  },
+  "short_ascii_8_two_ends_cover_every_byte": {
+    "mutation": "move trailing load one byte left",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  8)"
+  },
+  "short_ascii_4_two_ends_cover_every_byte": {
+    "mutation": "move trailing load one byte left",
+    "model": "(define-fun n () Int\n  4)\n(define-fun i () Int\n  0)"
+  },
+  "tiny_ascii_middle_sample_covers_three": {
+    "mutation": "repeat first sample",
+    "model": "(define-fun n () Int\n  3)\n(define-fun i () Int\n  1)"
+  },
+  "range_constructor_excludes_zero": {
+    "mutation": "allow zero and reject reverse",
+    "model": "(define-fun t () Int\n  0)"
+  },
+  "range_endpoint_singleton": {
+    "mutation": "always use half open test",
+    "model": "(define-fun closed () Bool\n  true)\n(define-fun t () Int\n  2)\n(define-fun b () Int\n  3)\n(define-fun a () Int\n  3)"
+  },
+  "range_empty_direction": {
+    "mutation": "assume ascending",
+    "model": "(define-fun t () Int\n  (- 1))\n(define-fun a () Int\n  (- 1))\n(define-fun b () Int\n  0)"
+  },
+  "range_forward_last_aligned": {
+    "mutation": "ignore remainder and exclusivity",
+    "model": "(define-fun quotient () Int\n  0)\n(define-fun t () Int\n  2)\n(define-fun b () Int\n  0)\n(define-fun a () Int\n  (- 1))\n(define-fun r () Int\n  1)\n(define-fun closed () Bool\n  false)"
+  },
+  "range_forward_next_outside": {
+    "mutation": "stop one stride early",
+    "model": "(define-fun quotient () Int\n  1)\n(define-fun a () Int\n  (- 128))\n(define-fun closed () Bool\n  false)\n(define-fun r () Int\n  0)\n(define-fun t () Int\n  128)\n(define-fun b () Int\n  0)"
+  },
+  "range_reverse_last_aligned": {
+    "mutation": "ignore remainder and exclusivity",
+    "model": "(define-fun t () Int\n  (- 2))\n(define-fun b () Int\n  0)\n(define-fun quotient () Int\n  0)\n(define-fun a () Int\n  1)\n(define-fun r () Int\n  1)\n(define-fun closed () Bool\n  false)"
+  },
+  "range_reverse_next_outside": {
+    "mutation": "stop one stride early",
+    "model": "(define-fun quotient () Int\n  1)\n(define-fun a () Int\n  4)\n(define-fun closed () Bool\n  false)\n(define-fun r () Int\n  0)\n(define-fun t () Int\n  (- 4))\n(define-fun b () Int\n  0)"
+  },
+  "range_iterator_terminal_absorbing": {
+    "mutation": "revive exhausted iterator",
+    "model": "(define-fun h () Bool\n  false)\n(define-fun b () Int\n  3)\n(define-fun a () Int\n  2)"
+  },
+  "range_iterator_distance_decreases": {
+    "mutation": "reverse update",
+    "model": "(define-fun t () Int\n  1)\n(define-fun h () Bool\n  true)\n(define-fun b () Int\n  0)\n(define-fun a () Int\n  (- 1))"
+  },
+  "option_observers_exhaustive": {
+    "mutation": "exchange observer arms",
+    "model": "(define-fun h () Bool\n  false)"
+  },
+  "option_observers_exclusive": {
+    "mutation": "invert observer",
+    "model": "(define-fun h () Bool\n  false)"
+  },
+  "option_default_value_selection": {
+    "mutation": "reverse default selection",
+    "model": "(define-fun a () Int\n  2)\n(define-fun h () Bool\n  false)\n(define-fun b () Int\n  3)"
+  },
+  "option_unwrap_defined_on_presence": {
+    "mutation": "throw for Some",
+    "model": "(define-fun h () Bool\n  false)"
+  },
+  "option_map_identity": {
+    "mutation": "wrap absent payload",
+    "model": "(define-fun h () Bool\n  false)\n(define-fun a () Int\n  0)"
+  },
+  "option_map_composition": {
+    "mutation": "omit inner transform",
+    "model": "(define-fun h () Bool\n  true)\n(define-fun a () Int\n  2)\n(define-fun G ((x!0 Int)) Int\n  (ite (= x!0 4) 5\n    3))\n(define-fun F ((x!0 Int)) Int\n  4)"
+  },
+  "option_bind_left_unit": {
+    "mutation": "rewrap failed transform",
+    "model": "(define-fun a () Int\n  2)\n(define-fun P ((x!0 Int)) Bool\n  false)\n(define-fun F ((x!0 Int)) Int\n  0)"
+  },
+  "option_bind_right_unit": {
+    "mutation": "evaluate absent branch",
+    "model": "(define-fun h () Bool\n  false)\n(define-fun a () Int\n  0)"
+  },
+  "option_bind_associativity": {
+    "mutation": "ignore first failure",
+    "model": "(define-fun h () Bool\n  true)\n(define-fun a () Int\n  3)\n(define-fun Q ((x!0 Int)) Bool\n  true)\n(define-fun F ((x!0 Int)) Int\n  2)\n(define-fun G ((x!0 Int)) Int\n  4)\n(define-fun P ((x!0 Int)) Bool\n  false)"
+  },
+  "option_flatten_map_is_bind": {
+    "mutation": "keep outer tag only",
+    "model": "(define-fun a () Int\n  2)\n(define-fun h () Bool\n  true)\n(define-fun P ((x!0 Int)) Bool\n  false)\n(define-fun F ((x!0 Int)) Int\n  0)"
+  },
+  "option_filter_conjunction": {
+    "mutation": "discard first guard",
+    "model": "(define-fun h () Bool\n  true)\n(define-fun a () Int\n  2)\n(define-fun Q ((x!0 Int)) Bool\n  true)\n(define-fun P ((x!0 Int)) Bool\n  false)"
+  },
+  "option_filter_map_fusion": {
+    "mutation": "test original payload",
+    "model": "(define-fun a () Int\n  2)\n(define-fun h () Bool\n  true)\n(define-fun F ((x!0 Int)) Int\n  3)\n(define-fun P ((x!0 Int)) Bool\n  (ite (= x!0 3) true\n    false))"
+  },
+  "option_equality_transitive": {
+    "mutation": "compare absent payloads",
+    "model": "(define-fun k () Bool\n  false)\n(define-fun c () Int\n  3)\n(define-fun h () Bool\n  false)\n(define-fun a () Int\n  2)\n(define-fun m () Bool\n  false)"
+  },
+  "option_equal_implies_equal_hash": {
+    "mutation": "hash inactive payload",
+    "model": "(define-fun k () Bool\n  false)\n(define-fun h () Bool\n  false)\n(define-fun a () Int\n  2)\n(define-fun H ((x!0 Int)) Int\n  3)"
+  },
+  "result_callback_preserves_variant": {
+    "mutation": "collapse Error into Exception",
+    "model": "(define-fun a () Int\n  2)"
+  },
+  "result_fold_preserves_error_and_wraps_exception": {
+    "mutation": "swap failure continuations",
+    "model": "(define-fun a () Int\n  2)"
+  },
+  "derive_result_exception_channel": {
+    "mutation": "swap Ok and Err",
+    "model": "(define-fun h () Bool\n  false)"
+  },
+  "derive_result_fold_routes_only_success": {
+    "mutation": "run derive on parse failure",
+    "model": "(define-fun h () Bool\n  false)\n(define-fun b () Int\n  5)\n(define-fun a () Int\n  2)\n(define-fun G ((x!0 Int)) Int\n  4)\n(define-fun F ((x!0 Int)) Int\n  3)"
+  },
+  "box_equal_transitive": {
+    "mutation": "negate equality",
+    "model": "(define-fun c () Int\n  2)\n(define-fun b () Int\n  2)\n(define-fun a () Int\n  2)"
+  },
+  "box_greater_transitive": {
+    "mutation": "reverse final operands",
+    "model": "(define-fun c () Int\n  (- 1))\n(define-fun a () Int\n  1)\n(define-fun b () Int\n  0)"
+  },
+  "box_less_transitive": {
+    "mutation": "reverse final operands",
+    "model": "(define-fun a () Int\n  (- 1))\n(define-fun c () Int\n  1)\n(define-fun b () Int\n  0)"
+  },
+  "box_at_least_transitive": {
+    "mutation": "reverse final operands",
+    "model": "(define-fun c () Int\n  (- 2))\n(define-fun b () Int\n  (- 1))\n(define-fun a () Int\n  (- 1))"
+  },
+  "box_at_most_transitive": {
+    "mutation": "reverse final operands",
+    "model": "(define-fun c () Int\n  2)\n(define-fun b () Int\n  1)\n(define-fun a () Int\n  1)"
+  },
+  "box_compare_antisymmetric": {
+    "mutation": "map greater to LT",
+    "model": "(define-fun b () Int\n  0)\n(define-fun a () Int\n  1)"
+  },
+  "box_compare_strict_chain": {
+    "mutation": "reverse composed comparison",
+    "model": "(define-fun c () Int\n  1)\n(define-fun b () Int\n  0)\n(define-fun a () Int\n  (- 1))"
+  },
+  "rune_compare_antisymmetric": {
+    "mutation": "map greater to LT",
+    "model": "(define-fun a () Int\n  1)\n(define-fun b () Int\n  0)"
+  },
+  "rune_compare_strict_chain": {
+    "mutation": "reverse composed comparison",
+    "model": "(define-fun c () Int\n  1)\n(define-fun a () Int\n  (- 1))\n(define-fun b () Int\n  0)"
+  },
+  "int64_compare_antisymmetric": {
+    "mutation": "map greater to LT",
+    "model": "(define-fun b () Int\n  0)\n(define-fun a () Int\n  1)"
+  },
+  "int64_compare_strict_chain": {
+    "mutation": "reverse composed comparison",
+    "model": "(define-fun c () Int\n  1)\n(define-fun a () Int\n  (- 1))\n(define-fun b () Int\n  0)"
+  },
+  "ordering_compare_rank_embedding": {
+    "mutation": "transpose ordering table",
+    "model": "(define-fun b () Int\n  (- 1))\n(define-fun a () Int\n  1)"
+  },
+  "byte_capacity_initial_domain": {
+    "mutation": "change zero capacity admission",
+    "model": "(define-fun capacity () Int\n  0)"
+  },
+  "input_capacity_initial_domain": {
+    "mutation": "change zero capacity admission",
+    "model": "(define-fun capacity () Int\n  0)"
+  },
+  "output_capacity_initial_domain": {
+    "mutation": "change zero capacity admission",
+    "model": "(define-fun capacity () Int\n  0)"
+  },
+  "byte_read_bounded_progress": {
+    "mutation": "use maximum",
+    "model": "(define-fun length () Int\n  2)\n(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)"
+  },
+  "byte_read_conserves_logical_end": {
+    "mutation": "add read count to remaining",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  2)\n(define-fun available () Int\n  2)\n(define-fun cursor () Int\n  0)"
+  },
+  "byte_read_cursor_monotone_bounded": {
+    "mutation": "advance by requested size",
+    "model": "(define-fun length () Int\n  2)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "byte_read_past_end_stops": {
+    "mutation": "test only equality",
+    "model": "(define-fun cursor () Int\n  1)\n(define-fun capacity () Int\n  0)\n(define-fun available () Int\n  (- 1))"
+  },
+  "readbyte_last_consumes_one": {
+    "mutation": "retain length",
+    "model": "(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "readbyte_access_guard": {
+    "mutation": "read at EOF",
+    "model": "(define-fun capacity () Int\n  0)\n(define-fun cursor () Int\n  0)\n(define-fun available () Int\n  0)"
+  },
+  "seek_conserves_absolute_end": {
+    "mutation": "subtract absolute position",
+    "model": "(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  0)\n(define-fun pos () Int\n  0)\n(define-fun cursor () Int\n  1)"
+  },
+  "seek_past_end_signed_distance": {
+    "mutation": "clamp negative remainder",
+    "model": "(define-fun capacity () Int\n  0)\n(define-fun cursor () Int\n  9223372036854775807)\n(define-fun available () Int\n  (- 9223372036854775807))\n(define-fun pos () Int\n  9223372036854775807)"
+  },
+  "seek_from_end_zeroes_prior_displacement": {
+    "mutation": "discard previous cursor",
+    "model": "(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  0)\n(define-fun cursor () Int\n  1)\n(define-fun delta () Int\n  0)"
+  },
+  "set_length_clamps_and_preserves_prefix": {
+    "mutation": "leave cursor after truncation",
+    "model": "(define-fun length () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  0)\n(define-fun cursor () Int\n  1)"
+  },
+  "set_length_remaining_reconstructs_target": {
+    "mutation": "ignore read prefix",
+    "model": "(define-fun length () Int\n  2)\n(define-fun cursor () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  0)"
+  },
+  "checked_growth_full_signed_domain": {
+    "mutation": "exclude exact maximum",
+    "model": "(define-fun count () Int\n  0)\n(define-fun capacity () Int\n  9223372036854775807)"
+  },
+  "checked_growth_room": {
+    "mutation": "subtract increment",
+    "model": "(define-fun count () Int\n  1)\n(define-fun capacity () Int\n  0)"
+  },
+  "byte_grow_meets_both_minima": {
+    "mutation": "ignore caller minimum",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  0)"
+  },
+  "byte_grow_prefix_copy_fits": {
+    "mutation": "copy to seek position",
+    "model": "(define-fun length () Int\n  0)\n(define-fun capacity () Int\n  0)\n(define-fun available () Int\n  (- 1))\n(define-fun cursor () Int\n  1)"
+  },
+  "reserve_fast_path_exact_free_space": {
+    "mutation": "use negative length as space",
+    "model": "(define-fun count () Int\n  0)\n(define-fun capacity () Int\n  0)\n(define-fun cursor () Int\n  1)\n(define-fun available () Int\n  (- 1))"
+  },
+  "reserve_growth_base_covers_gap": {
+    "mutation": "always use allocated capacity",
+    "model": "(define-fun count () Int\n  1)\n(define-fun capacity () Int\n  0)\n(define-fun available () Int\n  (- 1))\n(define-fun cursor () Int\n  1)"
+  },
+  "write_range_reserves_before_copy": {
+    "mutation": "ignore unread suffix",
+    "model": "(define-fun count () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "write_range_extends_after_seek": {
+    "mutation": "reuse negative remainder",
+    "model": "(define-fun count () Int\n  0)\n(define-fun capacity () Int\n  0)\n(define-fun cursor () Int\n  1)\n(define-fun available () Int\n  (- 1))"
+  },
+  "writebyte_full_buffer_requires_growth": {
+    "mutation": "omit equality",
+    "model": "(define-fun cursor () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  (- 1))"
+  },
+  "writebyte_logical_end_monotone": {
+    "mutation": "omit increment",
+    "model": "(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)"
+  },
+  "input_fast_copy_both_bounds": {
+    "mutation": "compare with capacity",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  1)\n(define-fun available () Int\n  0)"
+  },
+  "input_fast_copy_conservation": {
+    "mutation": "invert decrement",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  0)\n(define-fun available () Int\n  1)"
+  },
+  "aligned_read_maximum_block": {
+    "mutation": "round up a block",
+    "model": "(define-fun length () Int\n  9223372036854775807)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  0)\n(define-fun cursor () Int\n  0)\n(define-fun mod0 ((x!0 Int) (x!1 Int)) Int\n  0)\n(define-fun div0 ((x!0 Int) (x!1 Int)) Int\n  9223372036854775807)"
+  },
+  "input_bulk_destination_partition": {
+    "mutation": "account requested block on partial read",
+    "model": "(define-fun count () Int\n  0)\n(define-fun read () Int\n  1)\n(define-fun cursor () Int\n  0)\n(define-fun available () Int\n  0)\n(define-fun capacity () Int\n  2)\n(define-fun length () Int\n  2)\n(define-fun div0 ((x!0 Int) (x!1 Int)) Int\n  1)"
+  },
+  "input_bulk_loop_variant": {
+    "mutation": "increase remainder",
+    "model": "(define-fun count () Int\n  0)\n(define-fun read () Int\n  1)\n(define-fun cursor () Int\n  0)\n(define-fun length () Int\n  9223372036854775807)\n(define-fun capacity () Int\n  9223372036854775807)\n(define-fun available () Int\n  0)\n(define-fun div0 ((x!0 Int) (x!1 Int)) Int\n  1)"
+  },
+  "input_partial_refill_copy_bounds": {
+    "mutation": "copy all requested bytes",
+    "model": "(define-fun length () Int\n  2)\n(define-fun capacity () Int\n  1)\n(define-fun count () Int\n  0)\n(define-fun available () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "input_partial_refill_dual_conservation": {
+    "mutation": "count all buffered data",
+    "model": "(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  2)\n(define-fun length () Int\n  1)\n(define-fun available () Int\n  2)\n(define-fun count () Int\n  0)"
+  },
+  "input_partial_failure_returns_only_progress": {
+    "mutation": "swallow error before progress",
+    "model": "(define-fun count () Int\n  0)"
+  },
+  "refill_empty_sets_eof_sentinel": {
+    "mutation": "retain zero on EOF",
+    "model": "(define-fun capacity () Int\n  0)\n(define-fun read () Int\n  0)"
+  },
+  "input_read_byte_consumption": {
+    "mutation": "forget cursor increment",
+    "model": "(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)"
+  },
+  "input_eof_no_phantom_unread": {
+    "mutation": "expose EOF sentinel",
+    "model": "(define-fun available () Int\n  (- 1))"
+  },
+  "input_seek_relative_to_logical_position": {
+    "mutation": "ignore lookahead",
+    "model": "(define-fun cursor () Int\n  1)\n(define-fun available () Int\n  1)\n(define-fun delta () Int\n  0)"
+  },
+  "remaining_length_includes_lookahead": {
+    "mutation": "use physical position",
+    "model": "(define-fun length () Int\n  1)\n(define-fun cursor () Int\n  1)\n(define-fun available () Int\n  1)"
+  },
+  "output_fast_append_bounded": {
+    "mutation": "ignore occupancy",
+    "model": "(define-fun length () Int\n  1)\n(define-fun cursor () Int\n  2)\n(define-fun capacity () Int\n  2)"
+  },
+  "output_write_all_paths_conserve_bytes": {
+    "mutation": "omit old buffered prefix",
+    "model": "(define-fun length () Int\n  1)\n(define-fun cursor () Int\n  1)\n(define-fun capacity () Int\n  1)"
+  },
+  "output_large_write_bypasses_buffer": {
+    "mutation": "stage oversize writes",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "output_byte_flush_before_full_slot": {
+    "mutation": "skip full flush",
+    "model": "(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  1)"
+  },
+  "output_byte_preserves_stream_size": {
+    "mutation": "double increment",
+    "model": "(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  1)"
+  },
+  "output_closed_if_either_layer_closed": {
+    "mutation": "ignore resource closure",
+    "model": "(define-fun resource () Bool\n  true)\n(define-fun h () Bool\n  true)\n(define-fun closed () Bool\n  false)"
+  },
+  "flush_exact_pending_prefix": {
+    "mutation": "write stale tail",
+    "model": "(define-fun capacity () Int\n  2)\n(define-fun cursor () Int\n  1)"
+  },
+  "flush_twice_idempotent": {
+    "mutation": "retain pending bytes",
+    "model": "(define-fun capacity () Int\n  2)\n(define-fun cursor () Int\n  1)"
+  },
+  "reset_drains_open_stream": {
+    "mutation": "discard on reset",
+    "model": "(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  1)\n(define-fun closed () Bool\n  false)"
+  },
+  "close_finally_runs_after_flush_failure": {
+    "mutation": "close only after successful flush",
+    "model": "(define-fun h () Bool\n  false)\n(define-fun closed () Bool\n  false)"
+  },
+  "reader_consumption_keeps_refill_end": {
+    "mutation": "subtract one for multibyte rune",
+    "model": "(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  2)\n(define-fun available () Int\n  2)\n(define-fun read () Int\n  2)"
+  },
+  "reader_refill_threshold_covers_all_widths": {
+    "mutation": "lower threshold to three",
+    "model": "(define-fun length () Int\n  4)\n(define-fun capacity () Int\n  3)\n(define-fun cursor () Int\n  0)\n(define-fun available () Int\n  3)"
+  },
+  "reader_compaction_leaves_required_space": {
+    "mutation": "retain consumed prefix",
+    "model": "(define-fun cursor () Int\n  1)\n(define-fun capacity () Int\n  4096)\n(define-fun length () Int\n  1)\n(define-fun available () Int\n  0)"
+  },
+  "reader_partial_rune_rejects_eof": {
+    "mutation": "accept empty refill",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  4096)\n(define-fun available () Int\n  0)\n(define-fun read () Int\n  0)\n(define-fun cursor () Int\n  0)"
+  },
+  "reader_refill_variant_and_capacity": {
+    "mutation": "overwrite preserved byte count",
+    "model": "(define-fun length () Int\n  2)\n(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  4096)\n(define-fun available () Int\n  1)\n(define-fun read () Int\n  1)"
+  },
+  "readline_cr_lookahead_valid": {
+    "mutation": "look beyond trailing CR",
+    "model": "(define-fun count () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun byte () (_ BitVec 8)\n  #x0d)\n(define-fun available () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "readline_delimiter_consumption": {
+    "mutation": "always consume two bytes",
+    "model": "(define-fun count () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun cursor () Int\n  0)\n(define-fun available () Int\n  1)"
+  },
+  "readuntil_ascii_delimiter_included": {
+    "mutation": "leave delimiter unconsumed",
+    "model": "(define-fun count () Int\n  0)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun following () (_ BitVec 8)\n  #x00)\n(define-fun cursor () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun available () Int\n  1)"
+  },
+  "writer_ensure_space_after_flush": {
+    "mutation": "skip flush",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  1)"
+  },
+  "writer_rune_advance_fits_default_buffer": {
+    "mutation": "count runes instead of bytes",
+    "model": "(define-fun length () Int\n  6)\n(define-fun cursor () Int\n  4090)\n(define-fun capacity () Int\n  4096)\n(define-fun read () Int\n  4)"
+  },
+  "writeln_reserves_newline_slot": {
+    "mutation": "allow exact string fit",
+    "model": "(define-fun length () Int\n  1)\n(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "writeln_cursor_past_delimiter": {
+    "mutation": "omit delimiter increment",
+    "model": "(define-fun length () Int\n  0)\n(define-fun capacity () Int\n  1)\n(define-fun cursor () Int\n  0)"
+  },
+  "reader_word_little_endian_reconstruction": {
+    "mutation": "omit highest byte",
+    "model": "(define-fun b7 () (_ BitVec 8)\n  #x01)\n(define-fun b0 () (_ BitVec 8)\n  #x00)\n(define-fun b1 () (_ BitVec 8)\n  #x00)\n(define-fun b2 () (_ BitVec 8)\n  #x00)\n(define-fun b3 () (_ BitVec 8)\n  #x00)\n(define-fun b4 () (_ BitVec 8)\n  #x00)\n(define-fun b5 () (_ BitVec 8)\n  #x00)\n(define-fun b6 () (_ BitVec 8)\n  #x00)"
+  },
+  "line_block_scan_never_skips_cr_or_lf": {
+    "mutation": "ignore carriage return lanes",
+    "model": "(define-fun b5 () (_ BitVec 8)\n  #x00)\n(define-fun b6 () (_ BitVec 8)\n  #x1a)\n(define-fun b4 () (_ BitVec 8)\n  #x0d)\n(define-fun b3 () (_ BitVec 8)\n  #x08)\n(define-fun b2 () (_ BitVec 8)\n  #x8a)\n(define-fun b1 () (_ BitVec 8)\n  #x4a)\n(define-fun b7 () (_ BitVec 8)\n  #x00)\n(define-fun b0 () (_ BitVec 8)\n  #x4a)"
+  },
+  "line_ascii_disables_unchecked_decode_on_high_bit": {
+    "mutation": "inspect low lane only",
+    "model": "(define-fun high () (_ BitVec 64)\n  #x0000000000000000)\n(define-fun b1 () (_ BitVec 8)\n  #x80)\n(define-fun b0 () (_ BitVec 8)\n  #x00)\n(define-fun b2 () (_ BitVec 8)\n  #x00)\n(define-fun b3 () (_ BitVec 8)\n  #x00)\n(define-fun b4 () (_ BitVec 8)\n  #x00)\n(define-fun b5 () (_ BitVec 8)\n  #x00)\n(define-fun b6 () (_ BitVec 8)\n  #x00)\n(define-fun b7 () (_ BitVec 8)\n  #x00)"
+  },
+  "builder64_decimal_width_all_values": {
+    "mutation": "include cutoff in lower subtree",
+    "model": "(define-fun num () Int\n  9999999999999999999)"
+  },
+  "builder64_radix_pair_recurrence": {
+    "mutation": "shorten digit count",
+    "model": "(define-fun num () Int\n  1000000000)"
+  },
+  "builder32_decimal_width_all_values": {
+    "mutation": "include cutoff in lower subtree",
+    "model": "(define-fun num () Int\n  999999999)"
+  },
+  "builder32_radix_pair_recurrence": {
+    "mutation": "shorten digit count",
+    "model": "(define-fun num () Int\n  1000000000)"
+  },
+  "writer64_decimal_width_all_values": {
+    "mutation": "include cutoff in lower subtree",
+    "model": "(define-fun num () Int\n  9999999999999999999)"
+  },
+  "writer64_radix_pair_recurrence": {
+    "mutation": "shorten digit count",
+    "model": "(define-fun num () Int\n  1000000000)"
+  },
+  "four_digit_lookup_pairs_bounded": {
+    "mutation": "skip reduction modulo 100",
+    "model": "(define-fun num () Int\n  9900)\n(define-fun pos () Int\n  0)"
+  },
+  "wide_decimal_remainder_narrows_safely": {
+    "mutation": "narrow unreduced value",
+    "model": "(define-fun num () Int\n  100000000)"
+  },
+  "wide_decimal_eight_digit_recomposition": {
+    "mutation": "retain upper quartet",
+    "model": "(define-fun num () Int\n  199999999)"
+  },
+  "array_two_digit_table_footprint": {
+    "mutation": "misalign table pair",
+    "model": "(define-fun num () Int\n  100)"
+  },
+  "array_right_to_left_pair_cursor": {
+    "mutation": "retreat one digit only",
+    "model": "(define-fun digits () Int\n  20)\n(define-fun pos () Int\n  1)"
+  },
+  "stack_two_digit_table_footprint": {
+    "mutation": "misalign table pair",
+    "model": "(define-fun num () Int\n  100)"
+  },
+  "stack_right_to_left_pair_cursor": {
+    "mutation": "retreat one digit only",
+    "model": "(define-fun pos () Int\n  1)\n(define-fun digits () Int\n  20)"
+  },
+  "signed_magnitude_including_int64_min": {
+    "mutation": "ones complement instead of two",
+    "model": "(define-fun signed () (_ BitVec 64)\n  #x8000000000000002)"
+  },
+  "signed_format_cursor_reserves_sign": {
+    "mutation": "omit sign width",
+    "model": "(define-fun capacity () Int\n  2)\n(define-fun digits () Int\n  1)\n(define-fun pos () Int\n  0)\n(define-fun negative () Bool\n  true)"
+  },
+  "fixed_six_fraction_exact_partition": {
+    "mutation": "emit only units digit",
+    "model": "(define-fun frac () Int\n  10)"
+  },
+  "fixed_six_dot_and_fraction_fit": {
+    "mutation": "omit decimal point",
+    "model": "(define-fun digits () Int\n  20)\n(define-fun pos () Int\n  0)\n(define-fun negative () Bool\n  false)"
+  },
+  "writer_fixed6_shift_domain": {
+    "mutation": "increase shift bias",
+    "model": "(define-fun exp () Int\n  1006)"
+  },
+  "writer_round_nearest_ties_even": {
+    "mutation": "round all ties upward",
+    "model": "(define-fun rem () Int\n  1)\n(define-fun half () Int\n  1)\n(define-fun value () Int\n  0)"
+  },
+  "builder_fixed6_shift_domain": {
+    "mutation": "increase shift bias",
+    "model": "(define-fun exp () Int\n  1006)"
+  },
+  "builder_round_nearest_ties_even": {
+    "mutation": "round all ties upward",
+    "model": "(define-fun rem () Int\n  1)\n(define-fun half () Int\n  1)\n(define-fun value () Int\n  0)"
+  },
+  "region_exact_interval_domain": {
+    "mutation": "omit ordering check",
+    "model": "(define-fun begin () Int\n  1)\n(define-fun j () Int\n  0)\n(define-fun size () Int\n  0)"
+  },
+  "region_restarts_existing_iterator": {
+    "mutation": "preserve stale offset",
+    "model": "(define-fun begin () Int\n  0)\n(define-fun i () Int\n  1)\n(define-fun size () Int\n  0)\n(define-fun j () Int\n  0)"
+  },
+  "matcher_region_contains_returned_span": {
+    "mutation": "drop end constraint",
+    "model": "(define-fun end () Int\n  2)\n(define-fun begin () Int\n  1)\n(define-fun start () Int\n  1)\n(define-fun size () Int\n  2)\n(define-fun j () Int\n  1)"
+  },
+  "matcher_scanner_agrees_with_region_filter": {
+    "mutation": "forget lower bound",
+    "model": "(define-fun start () Int\n  0)\n(define-fun end () Int\n  0)\n(define-fun begin () Int\n  1)\n(define-fun size () Int\n  1)\n(define-fun j () Int\n  1)"
+  },
+  "matcher_success_cursor_strictly_increases": {
+    "mutation": "resume at start",
+    "model": "(define-fun start () Int\n  0)\n(define-fun offset () Int\n  0)\n(define-fun end () Int\n  1)\n(define-fun j () Int\n  1)\n(define-fun begin () Int\n  0)\n(define-fun size () Int\n  1)"
+  },
+  "find_index_nonempty_suffix": {
+    "mutation": "allow terminal find index",
+    "model": "(define-fun i () Int\n  0)\n(define-fun size () Int\n  0)"
+  },
+  "full_match_implies_entire_subject": {
+    "mutation": "test end only",
+    "model": "(define-fun start () Int\n  1)\n(define-fun end () Int\n  1)\n(define-fun size () Int\n  1)"
+  },
+  "replacement_size_prefix_suffix_partition": {
+    "mutation": "forget removed span",
+    "model": "(define-fun start () Int\n  0)\n(define-fun j () Int\n  1)\n(define-fun delta () Int\n  0)\n(define-fun begin () Int\n  0)\n(define-fun size () Int\n  1)\n(define-fun limit () Int\n  0)\n(define-fun end () Int\n  1)"
+  },
+  "replacement_offset_tracks_next_suffix": {
+    "mutation": "discard previous offset",
+    "model": "(define-fun start () Int\n  1)\n(define-fun j () Int\n  1)\n(define-fun delta () Int\n  (- 1))\n(define-fun begin () Int\n  0)\n(define-fun size () Int\n  1)\n(define-fun end () Int\n  1)\n(define-fun limit () Int\n  0)"
+  },
+  "replacement_cursor_clamped_at_region_end": {
+    "mutation": "store exhausted sentinel",
+    "model": "(define-fun start () Int\n  0)\n(define-fun j () Int\n  0)\n(define-fun offset () Int\n  1)\n(define-fun delta () Int\n  0)\n(define-fun begin () Int\n  0)\n(define-fun size () Int\n  0)\n(define-fun end () Int\n  0)\n(define-fun limit () Int\n  0)"
+  },
+  "word_byte_classifier_all_octets": {
+    "mutation": "omit underscore",
+    "model": "(define-fun byte () (_ BitVec 8)\n  #x5f)"
+  },
+  "star_atom_extraction_in_pattern": {
+    "mutation": "retain atom in prefix",
+    "model": "(define-fun byte () (_ BitVec 8)\n  #x2a)\n(define-fun limit () Int\n  2)"
+  },
+  "scanner_nonempty_bounded_literal_prefix": {
+    "mutation": "admit bare star atom",
+    "model": "(define-fun byte () (_ BitVec 8)\n  #x2a)\n(define-fun limit () Int\n  2)"
+  },
+  "literal_first_span_stays_within_input": {
+    "mutation": "add trailing byte",
+    "model": "(define-fun start () Int\n  0)\n(define-fun size () Int\n  1)\n(define-fun limit () Int\n  1)"
+  },
+  "word_plus_minimum_fits_maximum": {
+    "mutation": "permit zero width plus",
+    "model": "(define-fun start () Int\n  0)\n(define-fun size () Int\n  1)"
+  },
+  "word_skip_loop_progress": {
+    "mutation": "stall at separator",
+    "model": "(define-fun start () Int\n  0)\n(define-fun word () Bool\n  false)\n(define-fun size () Int\n  1)"
+  },
+  "word_plus_induction_preserves_span": {
+    "mutation": "advance two bytes",
+    "model": "(define-fun start () Int\n  0)\n(define-fun word () Bool\n  true)\n(define-fun end () Int\n  1)\n(define-fun size () Int\n  2)"
+  },
+  "prefix_initial_position": {
+    "mutation": "zero length seed",
+    "model": "(define-fun start () Int\n  0)\n(define-fun size () Int\n  1)"
+  },
+  "prefix_walk_indices_lockstep": {
+    "mutation": "increment only prefix index",
+    "model": "(define-fun start () Int\n  0)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun i () Int\n  1)\n(define-fun prefix () (_ BitVec 8)\n  #x00)\n(define-fun size () Int\n  2)\n(define-fun limit () Int\n  2)\n(define-fun end () Int\n  1)"
+  },
+  "dot_exact_one_min_max": {
+    "mutation": "make dot optional",
+    "model": "(define-fun start () Int\n  0)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun dot () Bool\n  true)\n(define-fun limit () Int\n  4)\n(define-fun size () Int\n  1)\n(define-fun end () Int\n  0)\n(define-fun i () Int\n  4)"
+  },
+  "dot_excludes_lf": {
+    "mutation": "remove LF exclusion",
+    "model": "(define-fun start () Int\n  0)\n(define-fun byte () (_ BitVec 8)\n  #x0a)\n(define-fun limit () Int\n  4)\n(define-fun dot () Bool\n  true)\n(define-fun size () Int\n  1)\n(define-fun end () Int\n  0)\n(define-fun i () Int\n  4)"
+  },
+  "prefix_failure_retry_strictly_progresses": {
+    "mutation": "restart at failed candidate",
+    "model": "(define-fun start () Int\n  0)\n(define-fun limit () Int\n  6)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun offset () Int\n  0)\n(define-fun dot () Bool\n  false)\n(define-fun i () Int\n  5)\n(define-fun size () Int\n  1)\n(define-fun end () Int\n  0)"
+  },
+  "star_zero_minimum_fits_residual_maximum": {
+    "mutation": "force mandatory first repetition",
+    "model": "(define-fun start () Int\n  0)\n(define-fun limit () Int\n  1)\n(define-fun size () Int\n  1)\n(define-fun end () Int\n  1)"
+  },
+  "star_greedy_progress_and_upper_bound": {
+    "mutation": "consume extra byte",
+    "model": "(define-fun start () Int\n  0)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun limit () Int\n  1)\n(define-fun repeat () (_ BitVec 8)\n  #x00)\n(define-fun size () Int\n  2)\n(define-fun end () Int\n  1)"
+  },
+  "scan_count_bounded_by_consumed_bytes": {
+    "mutation": "double count",
+    "model": "(define-fun start () Int\n  0)\n(define-fun count () Int\n  0)\n(define-fun j () Int\n  1)\n(define-fun begin () Int\n  0)\n(define-fun end () Int\n  1)\n(define-fun size () Int\n  1)"
+  },
+  "findall_small_span_stack_bound": {
+    "mutation": "advance two slots",
+    "model": "(define-fun count () Int\n  7)"
+  },
+  "non_utf_offset_progress_even_empty": {
+    "mutation": "repeat empty match",
+    "model": "(define-fun start () Int\n  1)\n(define-fun end () Int\n  1)\n(define-fun size () Int\n  1)"
+  },
+  "empty_at_end_exhaustion_marker": {
+    "mutation": "clamp sentinel",
+    "model": "(define-fun start () Int\n  0)\n(define-fun size () Int\n  0)\n(define-fun end () Int\n  0)"
+  },
+  "codepoint_skips_only_continuation_bytes": {
+    "mutation": "skip all high bytes",
+    "model": "(define-fun byte () (_ BitVec 8)\n  #xc0)\n(define-fun size () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "codepoint_loop_stays_in_bounds": {
+    "mutation": "skip an extra byte",
+    "model": "(define-fun size () Int\n  1)\n(define-fun byte () (_ BitVec 8)\n  #x80)\n(define-fun i () Int\n  0)"
+  },
+  "iterator_stops_only_after_terminal_position": {
+    "mutation": "lose terminal empty match",
+    "model": "(define-fun offset () Int\n  0)\n(define-fun size () Int\n  0)"
+  },
+  "capture_access_requires_positions": {
+    "mutation": "omit disabled captures guard",
+    "model": "(define-fun absent () Bool\n  true)\n(define-fun group () Int\n  1)\n(define-fun pairs () Int\n  2)"
+  },
+  "capture_index_strict_bounds": {
+    "mutation": "admit index pairCount",
+    "model": "(define-fun absent () Bool\n  false)\n(define-fun group () Int\n  1)\n(define-fun pairs () Int\n  1)"
+  },
+  "capture_zero_independent_of_group_storage": {
+    "mutation": "omit whole-match branch",
+    "model": "(define-fun group () Int\n  0)\n(define-fun pairs () Int\n  1)\n(define-fun absent () Bool\n  false)"
+  },
+  "group_count_excludes_whole": {
+    "mutation": "include group zero",
+    "model": "(define-fun pairs () Int\n  1)"
+  },
+  "uncaptured_group_never_sliced": {
+    "mutation": "require both sentinels",
+    "model": "(define-fun start () Int\n  0)\n(define-fun end () Int\n  (- 1))"
+  },
+  "capture_stack_last_pair_fits": {
+    "mutation": "raise stack threshold one pair",
+    "model": "(define-fun count () Int\n  65)\n(define-fun pairs () Int\n  65)\n(define-fun i () Int\n  64)"
+  },
+  "capture_heap_retry_allocation": {
+    "mutation": "allocate one word per pair",
+    "model": "(define-fun pairs () Int\n  65)\n(define-fun count () Int\n  65)\n(define-fun i () Int\n  32)"
+  },
+  "native_capture_copy_truncates_to_caller": {
+    "mutation": "ignore output vector size",
+    "model": "(define-fun count () Int\n  2)\n(define-fun pairs () Int\n  1)"
+  },
+  "native_batch_limit_bounded": {
+    "mutation": "discard physical batch bound",
+    "model": "(define-fun limit () Int\n  65)"
+  },
+  "native_batch_record_index": {
+    "mutation": "permit full batch store",
+    "model": "(define-fun count () Int\n  64)\n(define-fun size () Int\n  0)\n(define-fun offset () Int\n  0)\n(define-fun limit () Int\n  0)"
+  },
+  "split_reserves_final_tail_slot": {
+    "mutation": "use whole limit for delimiters",
+    "model": "(define-fun limit () Int\n  2)"
+  },
+  "split_budget_decreases_without_underflow": {
+    "mutation": "charge an extra delimiter",
+    "model": "(define-fun count () Int\n  1)\n(define-fun limit () Int\n  2)"
+  },
+  "replace_limit_conserved_between_batches": {
+    "mutation": "decrement once per batch",
+    "model": "(define-fun matched () Int\n  2)\n(define-fun limit () Int\n  2)"
+  },
+  "native_non_utf_batch_offset_agrees_with_managed": {
+    "mutation": "return length plus one instead of native sentinel",
+    "model": "(define-fun end () Int\n  0)\n(define-fun start () Int\n  0)\n(define-fun size () Int\n  0)"
+  },
+  "native_empty_at_end_never_repeats": {
+    "mutation": "keep offset on empty span",
+    "model": "(define-fun start () Int\n  4294967294)\n(define-fun end () Int\n  4294967294)\n(define-fun size () Int\n  4294967295)"
+  },
+  "native_utf_continuation_test_matches_managed": {
+    "mutation": "skip every byte in UTF mode",
+    "model": "(define-fun size () Int\n  1)\n(define-fun byte () (_ BitVec 8)\n  #x00)\n(define-fun i () Int\n  0)"
+  },
+  "cli_lone_dash_is_operand": {
+    "mutation": "admit lone dash",
+    "model": "(define-fun length () Int\n  1)\n(define-fun x () Int\n  45)"
+  },
+  "cli_start_reprocesses_same_token": {
+    "mutation": "forget option rewind",
+    "model": "(define-fun length () Int\n  2)\n(define-fun x () Int\n  45)\n(define-fun argIndex () Int\n  0)\n(define-fun argc () Int\n  1)"
+  },
+  "cli_end_consumes_each_operand_once": {
+    "mutation": "leave index unchanged",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun argc () Int\n  1)"
+  },
+  "cli_long_nonempty_name_slice": {
+    "mutation": "skip first name byte",
+    "model": "(define-fun length () Int\n  3)"
+  },
+  "cli_short_nonempty_name_slice": {
+    "mutation": "skip first name byte",
+    "model": "(define-fun length () Int\n  2)"
+  },
+  "cli_lookahead_some_exactly_before_last": {
+    "mutation": "look two tokens ahead",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun argc () Int\n  2)"
+  },
+  "cli_short_alias_namespace_disjoint": {
+    "mutation": "ignore long collision",
+    "model": "(define-fun short () Bool\n  false)\n(define-fun long () Bool\n  true)"
+  },
+  "cli_duplicate_check_symmetric_single_rune": {
+    "mutation": "ignore short collision",
+    "model": "(define-fun long () Bool\n  false)\n(define-fun short () Bool\n  true)\n(define-fun length () Int\n  1)"
+  },
+  "cli_long_multirune_does_not_alias_first": {
+    "mutation": "compare only initial rune",
+    "model": "(define-fun long () Bool\n  false)\n(define-fun short () Bool\n  true)\n(define-fun length () Int\n  2)"
+  },
+  "cli_full_alias_updates_both_keys": {
+    "mutation": "omit short alias on long input",
+    "model": "(define-fun x () Int\n  3)\n(define-fun specSize () Int\n  3)\n(define-fun split () Int\n  2)"
+  },
+  "long_required_fails_exactly_without_value": {
+    "mutation": "default missing value to empty",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun length () Int\n  1)\n(define-fun mode () Int\n  2)\n(define-fun argc () Int\n  1)\n(define-fun missing () Bool\n  true)"
+  },
+  "long_no_value_rejects_assignment": {
+    "mutation": "accept suffix",
+    "model": "(define-fun missing () Bool\n  false)\n(define-fun argIndex () Int\n  0)\n(define-fun length () Int\n  2)\n(define-fun argc () Int\n  2)\n(define-fun mode () Int\n  0)"
+  },
+  "long_optional_never_steals_next": {
+    "mutation": "take next positional value",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun length () Int\n  1)\n(define-fun mode () Int\n  1)\n(define-fun argc () Int\n  2)\n(define-fun missing () Bool\n  false)"
+  },
+  "long_inline_value_has_second_field": {
+    "mutation": "read field one for bare flag",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun mode () Int\n  1)\n(define-fun length () Int\n  1)\n(define-fun argc () Int\n  2)\n(define-fun missing () Bool\n  false)"
+  },
+  "long_success_consumption_bounded": {
+    "mutation": "always consume lookahead",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun missing () Bool\n  false)\n(define-fun mode () Int\n  0)\n(define-fun argc () Int\n  2)\n(define-fun length () Int\n  1)"
+  },
+  "short_required_inline_nonempty": {
+    "mutation": "treat bare name as attached",
+    "model": "(define-fun length () Int\n  1)"
+  },
+  "short_optional_suffix_exact": {
+    "mutation": "drop single rune suffix",
+    "model": "(define-fun length () Int\n  2)"
+  },
+  "short_required_consumes_next_once": {
+    "mutation": "consume twice",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun length () Int\n  1)\n(define-fun argc () Int\n  2)"
+  },
+  "short_cluster_dispatch_partition": {
+    "mutation": "lose final value-taking rune",
+    "model": "(define-fun length () Int\n  1)\n(define-fun prefix () Int\n  0)"
+  },
+  "short_cluster_last_rune_index": {
+    "mutation": "use rune count as index",
+    "model": "(define-fun length () Int\n  1)\n(define-fun prefix () Int\n  0)"
+  },
+  "short_cluster_attached_suffix_nonempty": {
+    "mutation": "skip an extra rune",
+    "model": "(define-fun length () Int\n  2)\n(define-fun prefix () Int\n  0)"
+  },
+  "cli_double_dash_prevents_short_fallback": {
+    "mutation": "allow short fallback for long-only",
+    "model": "(define-fun double () Bool\n  true)\n(define-fun known () Bool\n  false)"
+  },
+  "legacy_long_inline_slice_in_bounds": {
+    "mutation": "admit empty inline value as nonempty",
+    "model": "(define-fun argIndex () Int\n  0)\n(define-fun length () Int\n  3)\n(define-fun argc () Int\n  1)\n(define-fun split () Int\n  2)"
+  },
+  "legacy_long_no_value_rejects_equals": {
+    "mutation": "ignore unexpected equals",
+    "model": "(define-fun missing () Bool\n  false)\n(define-fun argc () Int\n  1)\n(define-fun argIndex () Int\n  0)\n(define-fun length () Int\n  3)\n(define-fun has () Bool\n  false)\n(define-fun split () Int\n  2)"
+  },
+  "legacy_long_lookahead_bounds": {
+    "mutation": "read past final argument",
+    "model": "(define-fun length () Int\n  2)\n(define-fun has () Bool\n  true)\n(define-fun argc () Int\n  1)\n(define-fun argIndex () Int\n  0)\n(define-fun split () Int\n  (- 1))"
+  },
+  "legacy_short_colon_probe_in_bounds": {
+    "mutation": "allow index at end",
+    "model": "(define-fun split () Int\n  0)\n(define-fun specSize () Int\n  1)"
+  },
+  "legacy_short_flag_disallows_suffix": {
+    "mutation": "accept attached value for flag",
+    "model": "(define-fun length () Int\n  3)"
+  },
+  "reflection_template_data_alignment": {
+    "mutation": "allow missing parallel row",
+    "model": "(define-fun null () Bool\n  false)\n(define-fun i () Int\n  0)\n(define-fun n () Int\n  0)\n(define-fun m () Int\n  1)"
+  },
+  "reflection_template_requires_metadata": {
+    "mutation": "ignore null type pointer",
+    "model": "(define-fun null () Bool\n  true)\n(define-fun n () Int\n  1)\n(define-fun m () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "reflection_template_return_only_at_root": {
+    "mutation": "return after final iteration",
+    "model": "(define-fun m () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "nested_type_recursive_start_progress": {
+    "mutation": "recurse at opening bracket",
+    "model": "(define-fun p () Int\n  0)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "nested_type_parenthesis_depth_nonnegative": {
+    "mutation": "unconditional decrement",
+    "model": "(define-fun depth () Int\n  0)"
+  },
+  "nested_type_splits_only_outer_comma": {
+    "mutation": "split tuple arguments",
+    "model": "(define-fun depth () Int\n  1)\n(define-fun char () (_ BitVec 8)\n  #x2c)"
+  },
+  "nested_type_next_slice_excludes_comma": {
+    "mutation": "retain comma in next argument",
+    "model": "(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun p () Int\n  0)"
+  },
+  "prefix_comparison_both_arrays_in_bounds": {
+    "mutation": "allow last byte beyond buffer",
+    "model": "(define-fun p () Int\n  0)\n(define-fun n () Int\n  0)\n(define-fun m () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "prefix_comparison_progress": {
+    "mutation": "repeat byte",
+    "model": "(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)\n(define-fun m () Int\n  1)\n(define-fun p () Int\n  0)"
+  },
+  "core_name_boundary_excludes_identifiers": {
+    "mutation": "classify underscore as delimiter",
+    "model": "(define-fun char () (_ BitVec 8)\n  #x5f)"
+  },
+  "generic_arrow_has_predecessor": {
+    "mutation": "remove index zero check",
+    "model": "(define-fun char () (_ BitVec 8)\n  #x2d)\n(define-fun i () Int\n  0)\n(define-fun n () Int\n  1)"
+  },
+  "generic_close_bracket_balance": {
+    "mutation": "increment depth",
+    "model": "(define-fun depth () Int\n  1)"
+  },
+  "generic_closed_only_at_outermost": {
+    "mutation": "close on nested bracket",
+    "model": "(define-fun depth () Int\n  2)"
+  },
+  "metadata_hot_slot_mask_within_table": {
+    "mutation": "remove slot mask",
+    "model": "(define-fun key () (_ BitVec 64)\n  #x0000000000002000)"
+  },
+  "metadata_hot_slot_collision_misses": {
+    "mutation": "drop pointer comparison",
+    "model": "(define-fun a () Int\n  4)\n(define-fun b () Int\n  4)\n(define-fun seen () Bool\n  true)\n(define-fun j () Int\n  3)\n(define-fun p () Int\n  2)"
+  },
+  "metadata_generation_change_misses": {
+    "mutation": "drop UUID comparison",
+    "model": "(define-fun j () Int\n  4)\n(define-fun b () Int\n  3)\n(define-fun seen () Bool\n  true)\n(define-fun a () Int\n  2)\n(define-fun p () Int\n  4)"
+  },
+  "metadata_zero_uuid_not_published": {
+    "mutation": "cache zero generation",
+    "model": "(define-fun a () Int\n  0)"
+  },
+  "parameter_native_index_roundtrip": {
+    "mutation": "truncate to UInt16",
+    "model": "(define-fun idx () (_ BitVec 64)\n  #x0000000000010000)"
+  },
+  "invoke_generic_parameter_access": {
+    "mutation": "omit generic arity guard",
+    "model": "(define-fun i () Int\n  0)\n(define-fun b () Int\n  0)\n(define-fun m () Int\n  1)\n(define-fun n () Int\n  0)\n(define-fun a () Int\n  0)"
+  },
+  "invoke_actual_parameter_access": {
+    "mutation": "omit actual arity guard",
+    "model": "(define-fun b () Int\n  0)\n(define-fun i () Int\n  0)\n(define-fun m () Int\n  0)\n(define-fun n () Int\n  0)\n(define-fun a () Int\n  1)"
+  },
+  "signature_match_parallel_index": {
+    "mutation": "admit fewer parameters",
+    "model": "(define-fun i () Int\n  0)\n(define-fun n () Int\n  0)\n(define-fun m () Int\n  1)"
+  },
+  "signature_structural_or_reference_match": {
+    "mutation": "require reference identity",
+    "model": "(define-fun b () Int\n  2)\n(define-fun same () Bool\n  false)\n(define-fun a () Int\n  2)"
+  },
+  "overload_selection_rejects_wrong_signature": {
+    "mutation": "match by name only",
+    "model": "(define-fun ok () Bool\n  false)\n(define-fun b () Int\n  2)\n(define-fun a () Int\n  2)"
+  },
+  "instance_lookup_first_matching_member": {
+    "mutation": "prefer last duplicate",
+    "model": "(define-fun b () Int\n  2)\n(define-fun a () Int\n  2)\n(define-fun p () Int\n  2)"
+  },
+  "qualified_basename_after_final_dot": {
+    "mutation": "include separator or negative sentinel",
+    "model": "(define-fun n () Int\n  0)\n(define-fun i () Int\n  (- 1))"
+  },
+  "annotation_unique_or_none": {
+    "mutation": "accept duplicate annotation",
+    "model": "(define-fun k () Int\n  1)"
+  },
+  "parameter_arrow_lookbehind": {
+    "mutation": "drop first byte check",
+    "model": "(define-fun char () (_ BitVec 8)\n  #x2d)\n(define-fun n () Int\n  1)\n(define-fun i () Int\n  0)"
+  },
+  "parameter_negative_depth_rejected": {
+    "mutation": "require both depths negative",
+    "model": "(define-fun depth () Int\n  0)\n(define-fun p () Int\n  (- 1))"
+  },
+  "parameter_top_level_comma_only": {
+    "mutation": "ignore parentheses",
+    "model": "(define-fun depth () Int\n  0)\n(define-fun p () Int\n  1)\n(define-fun char () (_ BitVec 8)\n  #x2c)"
+  },
+  "parameter_tail_balanced": {
+    "mutation": "ignore unmatched angle bracket",
+    "model": "(define-fun p () Int\n  0)\n(define-fun depth () Int\n  1)"
+  }
+}

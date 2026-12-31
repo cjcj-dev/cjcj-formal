@@ -3,17 +3,17 @@
 | 仓库 | 包 | 文件 | 符号 | L0 | L1 | L2 | L3 | L2 + L3 占比 | 源码决策点 | L0 决策点 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | cjcj-runtime | 14 | 142 | 4,840 | 399 | 3 | 4,438 | 0 | 91.69% | 13,434 | 2 |
-| cjcj | 24 | 802 | 25,186 | 1,508 | 8 | 23,655 | 15 | 93.98% | 94,381 | 114 |
-| cangjie-runtime | 49 | 568 | 14,084 | 1,169 | 61 | 12,669 | 185 | 91.27% | 24,186 | 121 |
+| cjcj | 24 | 802 | 25,186 | 868 | 2 | 24,301 | 15 | 96.55% | 94,381 | 0 |
+| cangjie-runtime | 49 | 568 | 14,084 | 1,083 | 61 | 12,755 | 185 | 91.88% | 24,186 | 0 |
 | cangjie-stdx | 48 | 358 | 8,843 | 444 | 37 | 8,030 | 332 | 94.56% | 19,520 | 9 |
-| cjcj-tools | 10 | 241 | 3,340 | 200 | 7 | 3,133 | 0 | 93.80% | 15,072 | 6 |
-| **合计** | 145 | 2,111 | 56,293 | 3,720 | 116 | 51,925 | 532 | 93.19% | 166,593 | 252 |
+| cjcj-tools | 10 | 241 | 3,340 | 88 | 5 | 3,247 | 0 | 97.22% | 15,072 | 0 |
+| **合计** | 145 | 2,111 | 56,293 | 2,882 | 108 | 52,771 | 532 | 94.69% | 166,593 | 11 |
 
-仅统计有函数体的实现时，共 53,345 个，其中 L0 992 个、L1 36 个、L2 51,785 个、L3 532 个。
+仅统计有函数体的实现时，共 53,345 个，其中 L0 154 个、L1 28 个、L2 52,631 个、L3 532 个。
 
 ## 统计口径
 
-- 按声明位置去重，每个符号只计最高等级。共读取 231 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。182 个套件有可定位的正向验证与负对照记录。
+- 按声明位置去重，每个符号只计最高等级。共读取 245 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。196 个套件有可定位的正向验证与负对照记录。
 - **L0** 暂无可唯一归属的引用。仅文件命中、类型名、普通代码片段和无法区分的重载均不加分。
 - **L1** 有明确声明锚点或结构、ABI、MC 检查。未通过、超时或缺少对应负对照证据的模型最多计入此级。
 - **L2** 声明明确关联到形式模型，回放成功且有相应负对照被拒绝的记录。模型只覆盖选定性质。
@@ -82,111 +82,111 @@
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 26 | `CheckBinaryExprCaseBuiltIn` | `packages/sema/src/TypeCheckExpr/BinaryExpr.cj:1349:10` |
-| 2 | 17 | `SynFlowExpr` | `packages/sema/src/TypeCheckExpr/BinaryExpr.cj:358:9` |
-| 3 | 16 | `MacroCallDiagInfo.MapPos` | `packages/basic/src/MacroCallDiagInfo.cj:173:12` |
-| 4 | 15 | `IsCangjieIdentifier` | `packages/utils/src/Unicode.cj:398:8` |
-| 5 | 8 | `Node.GetMacroCallNewPos` | `packages/ast/src/Node.cj:610:12` |
-| 6 | 4 | `Parser.PopulateMacroOriginPositions` | `packages/parse/src/ParseMacro.cj:491:13` |
-| 7 | 4 | `IsASCIIIdStart` | `packages/utils/src/Unicode.cj:372:8` |
-| 8 | 2 | `ReplaceSplitCache` | `packages/codegen/src/CHIRSplitter.cj:55:16` |
-| 9 | 2 | `WaitForAnyThreadFuture` | `packages/driver/src/ToolFuture.cj:494:9` |
-| 10 | 2 | `AtomicReplaceFile` | `packages/incremental_compilation/src/CGUObjectCache.cj:31:16` |
-| 11 | 2 | `TypeChecker.SynthesizeAndReplaceIdealTy` | `packages/sema/src/TypeCheckExpr/Block.cj:7:12` |
-| 12 | 2 | `TypeChecker.SynthesizeAndReplaceIdealTy` | `packages/sema/src/TypeCheckExpr/Block.cj:123:14` |
-| 13 | 2 | `canRemovePath` | `packages/utils/src/FileUtil.cj:373:9` |
-| 14 | 1 | `DiagnosticHandler.EmitCategoryDiagnosticInfos` | `packages/basic/src/DiagnosticEngine.cj:415:17` |
-| 15 | 1 | `DiagnosticHandler.GetCategoryDiagnostic` | `packages/basic/src/DiagnosticEngine.cj:428:17` |
-| 16 | 1 | `ChirFuncArena.hasProvisionalIds` | `packages/chir/src/ChirFuncArena.cj:256:16` |
-| 17 | 1 | `GenNameForBB` | `packages/codegen/src/CGUtils.cj:60:8` |
-| 18 | 1 | `HasClosedInterfaceTables` | `packages/codegen/src/LLVMBitcode.cj:34:8` |
-| 19 | 1 | `RemoveMembersShouldNotInherit` | `packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj:177:9` |
-| 20 | 1 | `RemoveInvisibleMember` | `packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj:181:9` |
-| 21 | 1 | `StructInheritanceChecker.RemoveAbstractMembers` | `packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj:1164:13` |
-| 22 | 1 | `SynBinaryOperand` | `packages/sema/src/TypeCheckExpr/BinaryExpr.cj:232:9` |
-| 23 | 1 | `ChkBinaryOperand` | `packages/sema/src/TypeCheckExpr/BinaryExpr.cj:240:9` |
-| 24 | 1 | `SynFlowExpr` | `packages/sema/src/TypeCheckExpr/BinaryExpr.cj:934:9` |
-| 25 | 1 | `IsASCIIIdContinue` | `packages/utils/src/Unicode.cj:378:8` |
-| 26 | 0 | `InvertedIndex.init` | `packages/ast/src/ASTContext.cj:35:12` |
-| 27 | 0 | `InvertedIndex.GetScopeGate` | `packages/ast/src/ASTContext.cj:81:12` |
-| 28 | 0 | `InvertedIndex.SortedKindIndices` | `packages/ast/src/ASTContext.cj:136:20` |
-| 29 | 0 | `Names.init` | `packages/ast/src/ASTContext.cj:320:12` |
-| 30 | 0 | `Candidate.init` | `packages/ast/src/ASTContext.cj:347:12` |
-| 31 | 0 | `ASTContext.ClearTypeCheckCache` | `packages/ast/src/ASTContext.cj:937:12` |
-| 32 | 0 | `ASTTypeValidator.init` | `packages/ast/src/ASTTypeValidator.cj:16:12` |
-| 33 | 0 | `ASTAttributeBits.init` | `packages/ast/src/AttributePack.cj:367:5` |
-| 34 | 0 | `AttributePack.init` | `packages/ast/src/AttributePack.cj:410:12` |
-| 35 | 0 | `BodyWalkerScratch.init` | `packages/ast/src/BodyTypeckResults.cj:68:12` |
-| 36 | 0 | `BodyEdit.Apply` | `packages/ast/src/BodyTypeckResults.cj:214:12` |
-| 37 | 0 | `BodyField.init` | `packages/ast/src/BodyTypeckResults.cj:242:5` |
-| 38 | 0 | `TargetCache.init` | `packages/ast/src/Cache.cj:10:12` |
-| 39 | 0 | `CacheKey.init` | `packages/ast/src/Cache.cj:39:12` |
-| 40 | 0 | `TypeCheckCache.init` | `packages/ast/src/Cache.cj:73:12` |
-| 41 | 0 | `MemSig.init` | `packages/ast/src/Cache.cj:133:12` |
-| 42 | 0 | `DefaultVisitFunc` | `packages/ast/src/Clone.cj:6:8` |
-| 43 | 0 | `ASTCloner.init` | `packages/ast/src/Clone.cj:129:12` |
-| 44 | 0 | `Comment.init` | `packages/ast/src/Comment.cj:22:12` |
-| 45 | 0 | `CommentGroup.init` | `packages/ast/src/Comment.cj:48:12` |
-| 46 | 0 | `CommentGroups.init` | `packages/ast/src/Comment.cj:74:12` |
-| 47 | 0 | `DeclHash.init` | `packages/ast/src/DeclNodes.cj:15:12` |
-| 48 | 0 | `FloatLiteralValue.init` | `packages/ast/src/ExprNodes.cj:234:12` |
-| 49 | 0 | `ConstNumValue.init` | `packages/ast/src/ExprNodes.cj:241:12` |
-| 50 | 0 | `Handler.init` | `packages/ast/src/ExprNodes.cj:539:12` |
+| 1 | 0 | `BodyEdit.Apply` | `packages/ast/src/BodyTypeckResults.cj:214:12` |
+| 2 | 0 | `GetUserDefaultUILanguage` | `packages/basic/src/I18n.cj:56:9` |
+| 3 | 0 | `GetModuleHandleA` | `packages/basic/src/Utils.cj:150:5` |
+| 4 | 0 | `GetProcAddress` | `packages/basic/src/Utils.cj:151:5` |
+| 5 | 0 | `CjcjCangjieVersion` | `packages/basic/src/Version.cj:5:9` |
+| 6 | 0 | `abort` | `packages/basic/src/WarningOptionMgr.cj:6:5` |
+| 7 | 0 | `ChirTypeReader.GetObjectTy` | `packages/chir/src/ArenaIds.cj:89:5` |
+| 8 | 0 | `ChirTypeReader.GetAnyTy` | `packages/chir/src/ArenaIds.cj:90:5` |
+| 9 | 0 | `ChirTypeReader.GetSourceFileName` | `packages/chir/src/ArenaIds.cj:91:5` |
+| 10 | 0 | `ChirTypeReader.ExtendsOf` | `packages/chir/src/ArenaIds.cj:92:5` |
+| 11 | 0 | `ChirTypeReader.ExtendsOfBuiltin` | `packages/chir/src/ArenaIds.cj:93:5` |
+| 12 | 0 | `ChirTypeReader.TypeCount` | `packages/chir/src/ArenaIds.cj:94:5` |
+| 13 | 0 | `ChirTypeReader.ReadType` | `packages/chir/src/ArenaIds.cj:95:5` |
+| 14 | 0 | `ChirTypeReader.LookupType` | `packages/chir/src/ArenaIds.cj:96:5` |
+| 15 | 0 | `ChirTypeReader.TypeArgument` | `packages/chir/src/ArenaIds.cj:97:5` |
+| 16 | 0 | `ChirTypeReader.TypeAuxiliary` | `packages/chir/src/ArenaIds.cj:98:5` |
+| 17 | 0 | `ChirTypeReader.ReadString` | `packages/chir/src/ArenaIds.cj:99:5` |
+| 18 | 0 | `ChirTypeReader.ReadFunction` | `packages/chir/src/ArenaIds.cj:100:5` |
+| 19 | 0 | `ChirTypeReader.ReadGlobal` | `packages/chir/src/ArenaIds.cj:101:5` |
+| 20 | 0 | `ChirTypeReader.ReadDefinition` | `packages/chir/src/ArenaIds.cj:102:5` |
+| 21 | 0 | `ChirTypeReader.ReadEnumConstructor` | `packages/chir/src/ArenaIds.cj:103:5` |
+| 22 | 0 | `ChirTypeReader.DecodeEnumConstructorAnnoInfo` | `packages/chir/src/ArenaIds.cj:104:5` |
+| 23 | 0 | `ChirTypeReader.PackageInitFuncId` | `packages/chir/src/ArenaIds.cj:105:5` |
+| 24 | 0 | `ChirTypeReader.PackageLiteralInitFuncId` | `packages/chir/src/ArenaIds.cj:106:5` |
+| 25 | 0 | `ChirTypeReader.DecodeFunctionLocation` | `packages/chir/src/ArenaIds.cj:107:5` |
+| 26 | 0 | `ChirTypeReader.ReadConstant` | `packages/chir/src/ArenaIds.cj:108:5` |
+| 27 | 0 | `ChirTypeReader.ReadMember` | `packages/chir/src/ArenaIds.cj:109:5` |
+| 28 | 0 | `ChirTypeReader.ReadVTable` | `packages/chir/src/ArenaIds.cj:110:5` |
+| 29 | 0 | `ChirTypeReader.ReadVirtualMethod` | `packages/chir/src/ArenaIds.cj:111:5` |
+| 30 | 0 | `ChirTypeReader.DeclarationIdAt` | `packages/chir/src/ArenaIds.cj:112:5` |
+| 31 | 0 | `ChirBodyReader.Types` | `packages/chir/src/ArenaIds.cj:116:5` |
+| 32 | 0 | `ChirBodyReader.FunctionId` | `packages/chir/src/ArenaIds.cj:117:5` |
+| 33 | 0 | `ChirBodyReader.RootGroup` | `packages/chir/src/ArenaIds.cj:118:5` |
+| 34 | 0 | `ChirBodyReader.ExprCount` | `packages/chir/src/ArenaIds.cj:119:5` |
+| 35 | 0 | `ChirBodyReader.ValueCount` | `packages/chir/src/ArenaIds.cj:120:5` |
+| 36 | 0 | `ChirBodyReader.BlockCount` | `packages/chir/src/ArenaIds.cj:121:5` |
+| 37 | 0 | `ChirBodyReader.GroupCount` | `packages/chir/src/ArenaIds.cj:122:5` |
+| 38 | 0 | `ChirBodyReader.ReadExpr` | `packages/chir/src/ArenaIds.cj:123:5` |
+| 39 | 0 | `ChirBodyReader.ReadLink` | `packages/chir/src/ArenaIds.cj:124:5` |
+| 40 | 0 | `ChirBodyReader.ReadValue` | `packages/chir/src/ArenaIds.cj:125:5` |
+| 41 | 0 | `ChirBodyReader.ValueIdAt` | `packages/chir/src/ArenaIds.cj:126:5` |
+| 42 | 0 | `ChirBodyReader.ReadBlock` | `packages/chir/src/ArenaIds.cj:127:5` |
+| 43 | 0 | `ChirBodyReader.ReadGroup` | `packages/chir/src/ArenaIds.cj:128:5` |
+| 44 | 0 | `ChirBodyReader.IsTerminator` | `packages/chir/src/ArenaIds.cj:129:5` |
+| 45 | 0 | `ChirBodyReader.IsDeleted` | `packages/chir/src/ArenaIds.cj:130:5` |
+| 46 | 0 | `ChirBodyReader.OperandCount` | `packages/chir/src/ArenaIds.cj:131:5` |
+| 47 | 0 | `ChirBodyReader.FirstSuccessor` | `packages/chir/src/ArenaIds.cj:132:5` |
+| 48 | 0 | `ChirBodyReader.Operand` | `packages/chir/src/ArenaIds.cj:133:5` |
+| 49 | 0 | `ChirBodyReader.User` | `packages/chir/src/ArenaIds.cj:134:5` |
+| 50 | 0 | `ChirBodyReader.Predecessor` | `packages/chir/src/ArenaIds.cj:135:5` |
 
 ## cangjie-runtime · L0 决策点最多的 50 个符号
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 11 | `fail` | `stdlib/libs/std/net/native/net_wasip2.c:42:12` |
-| 2 | 11 | `fail` | `stdlib/libs/std/net/native/net_wasip3.c:184:12` |
-| 3 | 9 | `CJ_OS_IsTypeFunc` | `stdlib/libs/std/posix/native/file_dirc.c:62:13` |
-| 4 | 8 | `GetCurrentWorkingDirectory` | `stdlib/libs/std/process/native/process_impl_macos.c:457:7` |
-| 5 | 7 | `CJ_SOCKET_GetErrMessage` | `stdlib/libs/std/net/native/net_wasip2.c:65:7` |
-| 6 | 7 | `CJ_SOCKET_GetErrMessage` | `stdlib/libs/std/net/native/net_wasip3.c:207:7` |
-| 7 | 5 | `CJ_AST_ParseReceiverDecl` | `stdlib/libs/std/ast/native/ast_api.cpp:552:11` |
-| 8 | 5 | `GetDesiredAccess` | `stdlib/libs/std/fs/native/file_system_win.c:1091:14` |
-| 9 | 5 | `sameAddr` | `stdlib/libs/std/net/native/net_wasip3.c:310:13` |
-| 10 | 5 | `GetSystemTimeOrUserTime` | `stdlib/libs/std/process/native/process_impl_macos.c:48:9` |
-| 11 | 4 | `CJ_OS_GetStdHandle` | `stdlib/libs/std/process/native/process_ffi_win.c:1119:17` |
-| 12 | 4 | `CJ_OS_GetProcessInfoByPid` | `stdlib/libs/std/process/native/process_impl_macos.c:527:21` |
-| 13 | 3 | `Chmod` | `stdlib/libs/std/fs/native/file_system.h:94:15` |
-| 14 | 3 | `wasiFamily` | `stdlib/libs/std/net/native/net_wasip2.c:78:12` |
-| 15 | 3 | `StartInfoStd` | `stdlib/libs/std/process/native/process_ffi_win.c:294:15` |
-| 16 | 2 | `CJ_CORE_CanUseSIMD` | `stdlib/libs/std/core/native/SIMD_support.c:14:6` |
-| 17 | 2 | `CJ_CORE_PrintUTF8` | `stdlib/libs/std/core/native/print.c:80:16` |
-| 18 | 2 | `CJ_CORE_ErrorPrintUTF8` | `stdlib/libs/std/core/native/print.c:101:16` |
-| 19 | 2 | `IsDirectory` | `stdlib/libs/std/fs/native/file_system_win.c:129:15` |
-| 20 | 2 | `checkedFd` | `stdlib/libs/std/net/native/net_wasip2.c:141:12` |
-| 21 | 2 | `toFamily` | `stdlib/libs/std/net/native/net_wasip3.c:239:12` |
-| 22 | 2 | `CJ_OS_ProcessorCount` | `stdlib/libs/std/runtime/native/runtime_ffi.c:24:16` |
-| 23 | 1 | `GetDefaultFsResult` | `stdlib/libs/std/fs/native/file_system.h:129:16` |
-| 24 | 1 | `CJ_FS_Exists` | `stdlib/libs/std/fs/native/file_system_win.c:414:15` |
-| 25 | 1 | `CJ_FS_CloseFile` | `stdlib/libs/std/fs/native/file_system_win.c:1179:16` |
-| 26 | 1 | `CJ_GetOptionInt` | `stdlib/libs/std/net/native/net_wasip2.c:559:5` |
-| 27 | 1 | `CJ_RawAddressLenGet` | `stdlib/libs/std/net/native/net_wasip2.c:600:10` |
-| 28 | 1 | `check` | `stdlib/libs/std/net/native/net_wasip3.c:234:12` |
-| 29 | 1 | `runWait` | `stdlib/libs/std/net/native/net_wasip3.c:408:13` |
-| 30 | 1 | `awaitCall` | `stdlib/libs/std/net/native/net_wasip3.c:436:17` |
-| 31 | 1 | `cancelled` | `stdlib/libs/std/net/native/net_wasip3.c:442:12` |
-| 32 | 1 | `clamp` | `stdlib/libs/std/net/native/net_wasip3.c:477:17` |
-| 33 | 1 | `CJ_GetOptionInt` | `stdlib/libs/std/net/native/net_wasip3.c:1144:5` |
-| 34 | 1 | `CJ_RawAddressLenGet` | `stdlib/libs/std/net/native/net_wasip3.c:1185:10` |
-| 35 | 1 | `EnterBlockingSyscall` | `stdlib/libs/std/process/native/process_ffi_unix.c:74:13` |
-| 36 | 1 | `EnterBlockingSyscall` | `stdlib/libs/std/process/native/process_ffi_win.c:54:13` |
-| 37 | 1 | `CJ_OS_CloseFile` | `stdlib/libs/std/process/native/process_ffi_win.c:1086:16` |
-| 38 | 1 | `CJ_TIME_Now` | `stdlib/libs/std/time/native/time.c:18:20` |
-| 39 | 1 | `CJ_TIME_MonotonicNow` | `stdlib/libs/std/time/native/time.c:35:20` |
-| 40 | 0 | `CJ_AST_ParseExpr` | `stdlib/libs/std/ast/ffi.cj:19:5` |
-| 41 | 0 | `CJ_AST_ParseDecl` | `stdlib/libs/std/ast/ffi.cj:21:5` |
-| 42 | 0 | `CJ_AST_ParseReceiverDecl` | `stdlib/libs/std/ast/ffi.cj:23:5` |
-| 43 | 0 | `CJ_AST_ParsePropMemberDecl` | `stdlib/libs/std/ast/ffi.cj:25:5` |
-| 44 | 0 | `CJ_AST_ParsePrimaryConstructor` | `stdlib/libs/std/ast/ffi.cj:27:5` |
-| 45 | 0 | `CJ_AST_ParsePattern` | `stdlib/libs/std/ast/ffi.cj:29:5` |
-| 46 | 0 | `CJ_AST_ParseType` | `stdlib/libs/std/ast/ffi.cj:31:5` |
-| 47 | 0 | `CJ_AST_ParseTopLevel` | `stdlib/libs/std/ast/ffi.cj:33:5` |
-| 48 | 0 | `CJ_AST_ParseAnnotationArguments` | `stdlib/libs/std/ast/ffi.cj:35:5` |
-| 49 | 0 | `CJ_AST_Lex` | `stdlib/libs/std/ast/ffi.cj:37:5` |
-| 50 | 0 | `CJ_CheckParentContext` | `stdlib/libs/std/ast/ffi.cj:39:5` |
+| 1 | 0 | `CJ_AST_ParseExpr` | `stdlib/libs/std/ast/ffi.cj:19:5` |
+| 2 | 0 | `CJ_AST_ParseDecl` | `stdlib/libs/std/ast/ffi.cj:21:5` |
+| 3 | 0 | `CJ_AST_ParseReceiverDecl` | `stdlib/libs/std/ast/ffi.cj:23:5` |
+| 4 | 0 | `CJ_AST_ParsePropMemberDecl` | `stdlib/libs/std/ast/ffi.cj:25:5` |
+| 5 | 0 | `CJ_AST_ParsePrimaryConstructor` | `stdlib/libs/std/ast/ffi.cj:27:5` |
+| 6 | 0 | `CJ_AST_ParsePattern` | `stdlib/libs/std/ast/ffi.cj:29:5` |
+| 7 | 0 | `CJ_AST_ParseType` | `stdlib/libs/std/ast/ffi.cj:31:5` |
+| 8 | 0 | `CJ_AST_ParseTopLevel` | `stdlib/libs/std/ast/ffi.cj:33:5` |
+| 9 | 0 | `CJ_AST_ParseAnnotationArguments` | `stdlib/libs/std/ast/ffi.cj:35:5` |
+| 10 | 0 | `CJ_AST_Lex` | `stdlib/libs/std/ast/ffi.cj:37:5` |
+| 11 | 0 | `CJ_CheckParentContext` | `stdlib/libs/std/ast/ffi.cj:39:5` |
+| 12 | 0 | `CJ_SetItemInfo` | `stdlib/libs/std/ast/ffi.cj:41:5` |
+| 13 | 0 | `CJ_GetChildMessages` | `stdlib/libs/std/ast/ffi.cj:43:5` |
+| 14 | 0 | `CJ_CheckAddSpace` | `stdlib/libs/std/ast/ffi.cj:45:5` |
+| 15 | 0 | `CJ_AST_DiagReport` | `stdlib/libs/std/ast/ffi.cj:47:5` |
+| 16 | 0 | `CJ_GetMacroPosition` | `stdlib/libs/std/ast/ffi.cj:50:5` |
+| 17 | 0 | `CJ_AST_Float64ToCPointer` | `stdlib/libs/std/ast/ffi.cj:53:5` |
+| 18 | 0 | `Node.toTokens` | `stdlib/libs/std/ast/nodes.cj:36:12` |
+| 19 | 0 | `Node.dump` | `stdlib/libs/std/ast/nodes.cj:47:15` |
+| 20 | 0 | `ToBytes.toBytes` | `stdlib/libs/std/ast/to_bytes.cj:12:5` |
+| 21 | 0 | `BigEndianOrder.writeBigEndian` | `stdlib/libs/std/binary/binary.cj:22:5` |
+| 22 | 0 | `BigEndianOrder.readBigEndian` | `stdlib/libs/std/binary/binary.cj:29:12` |
+| 23 | 0 | `LittleEndianOrder.writeLittleEndian` | `stdlib/libs/std/binary/binary.cj:42:5` |
+| 24 | 0 | `LittleEndianOrder.readLittleEndian` | `stdlib/libs/std/binary/binary.cj:49:12` |
+| 25 | 0 | `SwapEndianOrder.swapBytes` | `stdlib/libs/std/binary/binary.cj:61:5` |
+| 26 | 0 | `ConcurrentMap.get` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:27:5` |
+| 27 | 0 | `ConcurrentMap.contains` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:38:5` |
+| 28 | 0 | `ConcurrentMap.put` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:52:5` |
+| 29 | 0 | `ConcurrentMap.add` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:53:5` |
+| 30 | 0 | `ConcurrentMap.putIfAbsent` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:70:5` |
+| 31 | 0 | `ConcurrentMap.remove` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:82:5` |
+| 32 | 0 | `ConcurrentMap.remove` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:97:5` |
+| 33 | 0 | `ConcurrentMap.replace` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:113:5` |
+| 34 | 0 | `ConcurrentMap.replace` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:131:5` |
+| 35 | 0 | `ConcurrentMap.replace` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:148:5` |
+| 36 | 0 | `ConcurrentMap.entryView` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:161:5` |
+| 37 | 0 | `ConcurrentMap.[]` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:171:5` |
+| 38 | 0 | `ConcurrentMap.[]` | `stdlib/libs/std/collection/concurrent/concurrent_map_interface.cj:180:5` |
+| 39 | 0 | `ReadOnlyList.first` | `stdlib/libs/std/collection/list_interface.cj:17:5` |
+| 40 | 0 | `ReadOnlyList.last` | `stdlib/libs/std/collection/list_interface.cj:18:5` |
+| 41 | 0 | `ReadOnlyList.[]` | `stdlib/libs/std/collection/list_interface.cj:21:5` |
+| 42 | 0 | `List.add` | `stdlib/libs/std/collection/list_interface.cj:71:5` |
+| 43 | 0 | `List.add` | `stdlib/libs/std/collection/list_interface.cj:72:5` |
+| 44 | 0 | `List.add` | `stdlib/libs/std/collection/list_interface.cj:73:5` |
+| 45 | 0 | `List.add` | `stdlib/libs/std/collection/list_interface.cj:74:5` |
+| 46 | 0 | `List.remove` | `stdlib/libs/std/collection/list_interface.cj:75:5` |
+| 47 | 0 | `List.remove` | `stdlib/libs/std/collection/list_interface.cj:76:5` |
+| 48 | 0 | `List.removeIf` | `stdlib/libs/std/collection/list_interface.cj:77:5` |
+| 49 | 0 | `List.clear` | `stdlib/libs/std/collection/list_interface.cj:78:5` |
+| 50 | 0 | `List.[]` | `stdlib/libs/std/collection/list_interface.cj:79:5` |
 
 ## cangjie-stdx · L0 决策点最多的 50 个符号
 
@@ -247,53 +247,53 @@
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 6 | `Rebuilder.init` | `packages/cjpm/src/implement/build_parallel.cj:1773:5` |
-| 2 | 0 | `Options.init` | `packages/cjcompat/src/Options.cj:17:5` |
-| 3 | 0 | `FileJson.init` | `packages/cjcov/src/core/json.cj:17:12` |
-| 4 | 0 | `openat` | `packages/cjfmt/src/Directory.cj:58:5` |
-| 5 | 0 | `mkdirat` | `packages/cjfmt/src/Directory.cj:59:5` |
-| 6 | 0 | `close` | `packages/cjfmt/src/Directory.cj:60:5` |
-| 7 | 0 | `statx` | `packages/cjfmt/src/Directory.cj:61:5` |
-| 8 | 0 | `pread` | `packages/cjfmt/src/Directory.cj:62:5` |
-| 9 | 0 | `pwrite` | `packages/cjfmt/src/Directory.cj:63:5` |
-| 10 | 0 | `ftruncate` | `packages/cjfmt/src/Directory.cj:64:5` |
-| 11 | 0 | `GetFileInformationByHandle` | `packages/cjfmt/src/Directory.cj:201:5` |
-| 12 | 0 | `fstat` | `packages/cjfmt/src/Directory.cj:219:5` |
-| 13 | 0 | `FormatDirectory.close` | `packages/cjfmt/src/Directory.cj:275:12` |
-| 14 | 0 | `ScriptArgs.init` | `packages/cjpm/src/command/build_script.cj:16:5` |
-| 15 | 0 | `Handle.printHelp` | `packages/cjpm/src/command/cjpm.cj:108:17` |
-| 16 | 0 | `CpmCommand.printPass` | `packages/cjpm/src/command/cjpm.cj:145:21` |
-| 17 | 0 | `MapCommand.printPass` | `packages/cjpm/src/command/map.cj:63:21` |
-| 18 | 0 | `ShowCommand.printPass` | `packages/cjpm/src/command/show.cj:41:21` |
-| 19 | 0 | `RepositoryInfo.init` | `packages/cjpm/src/config/central_repository.cj:23:12` |
-| 20 | 0 | `FullName.init` | `packages/cjpm/src/config/cjc_dependency.cj:36:13` |
-| 21 | 0 | `RequiresPackagesInfo.init` | `packages/cjpm/src/config/cjc_dependency.cj:144:12` |
-| 22 | 0 | `Feature.init` | `packages/cjpm/src/config/cjmp.cj:32:13` |
-| 23 | 0 | `FeatureMappingBuilder.init` | `packages/cjpm/src/config/cjmp.cj:93:5` |
-| 24 | 0 | `FeatureMapping.init` | `packages/cjpm/src/config/cjmp.cj:111:31` |
-| 25 | 0 | `CJMPPackageInfo.init` | `packages/cjpm/src/config/cjmp.cj:236:12` |
-| 26 | 0 | `Node.init` | `packages/cjpm/src/config/cjmp.cj:416:5` |
-| 27 | 0 | `Location.init` | `packages/cjpm/src/config/cjmp.cj:435:5` |
-| 28 | 0 | `ParseContext.init` | `packages/cjpm/src/config/cjmp.cj:452:5` |
-| 29 | 0 | `ConfigObject.isOptional` | `packages/cjpm/src/config/cjmp.cj:498:12` |
-| 30 | 0 | `ConfigObject.typename` | `packages/cjpm/src/config/cjmp.cj:499:12` |
-| 31 | 0 | `ConfigObject.parse` | `packages/cjpm/src/config/cjmp.cj:500:12` |
-| 32 | 0 | `ConfigString.parse` | `packages/cjpm/src/config/cjmp.cj:517:12` |
-| 33 | 0 | `ConfigTable.parse` | `packages/cjpm/src/config/cjmp.cj:534:12` |
-| 34 | 0 | `QName.init` | `packages/cjpm/src/config/cjmp.cj:580:13` |
-| 35 | 0 | `Sequence.init` | `packages/cjpm/src/config/cjmp.cj:654:13` |
-| 36 | 0 | `SourceSetSchema.init` | `packages/cjpm/src/config/cjmp.cj:685:13` |
-| 37 | 0 | `PackageSchema.init` | `packages/cjpm/src/config/cjmp.cj:731:13` |
-| 38 | 0 | `CJMPConfigSchema.init` | `packages/cjpm/src/config/cjmp.cj:743:13` |
-| 39 | 0 | `ModuleSchemaResolved.init` | `packages/cjpm/src/config/cjmp.cj:767:12` |
-| 40 | 0 | `FeatureDecl.init` | `packages/cjpm/src/config/cjmp.cj:777:5` |
-| 41 | 0 | `SourceSetDecl.init` | `packages/cjpm/src/config/cjmp.cj:784:5` |
-| 42 | 0 | `VerifiedModuleInfo.init` | `packages/cjpm/src/config/cjmp.cj:908:5` |
-| 43 | 0 | `SourceLocations.init` | `packages/cjpm/src/config/cjmp.cj:918:5` |
-| 44 | 0 | `SourceSetEntry.init` | `packages/cjpm/src/config/cjmp.cj:1010:5` |
-| 45 | 0 | `SourceLocationsPrinter.init` | `packages/cjpm/src/config/cjmp.cj:1297:5` |
-| 46 | 0 | `SourcesPrinter.init` | `packages/cjpm/src/config/cjmp.cj:1337:5` |
-| 47 | 0 | `EnabledFeaturesPrinter.init` | `packages/cjpm/src/config/cjmp.cj:1348:5` |
-| 48 | 0 | `NoSourceSetWasSelectedError.init` | `packages/cjpm/src/config/cjmp.cj:1356:5` |
-| 49 | 0 | `system` | `packages/cjpm/src/config/common_util.cj:18:9` |
-| 50 | 0 | `CjcInfo.init` | `packages/cjpm/src/config/config.cj:263:13` |
+| 1 | 0 | `openat` | `packages/cjfmt/src/Directory.cj:58:5` |
+| 2 | 0 | `mkdirat` | `packages/cjfmt/src/Directory.cj:59:5` |
+| 3 | 0 | `close` | `packages/cjfmt/src/Directory.cj:60:5` |
+| 4 | 0 | `statx` | `packages/cjfmt/src/Directory.cj:61:5` |
+| 5 | 0 | `pread` | `packages/cjfmt/src/Directory.cj:62:5` |
+| 6 | 0 | `pwrite` | `packages/cjfmt/src/Directory.cj:63:5` |
+| 7 | 0 | `ftruncate` | `packages/cjfmt/src/Directory.cj:64:5` |
+| 8 | 0 | `GetFileInformationByHandle` | `packages/cjfmt/src/Directory.cj:201:5` |
+| 9 | 0 | `fstat` | `packages/cjfmt/src/Directory.cj:219:5` |
+| 10 | 0 | `ConfigObject.isOptional` | `packages/cjpm/src/config/cjmp.cj:498:12` |
+| 11 | 0 | `ConfigObject.typename` | `packages/cjpm/src/config/cjmp.cj:499:12` |
+| 12 | 0 | `ConfigObject.parse` | `packages/cjpm/src/config/cjmp.cj:500:12` |
+| 13 | 0 | `ConfigString.parse` | `packages/cjpm/src/config/cjmp.cj:517:12` |
+| 14 | 0 | `ConfigTable.parse` | `packages/cjpm/src/config/cjmp.cj:534:12` |
+| 15 | 0 | `system` | `packages/cjpm/src/config/common_util.cj:18:9` |
+| 16 | 0 | `getpagesize` | `packages/cjpm/src/config/profile.cj:428:9` |
+| 17 | 0 | `proc_listpids` | `packages/cjpm/src/config/profile.cj:471:9` |
+| 18 | 0 | `proc_name` | `packages/cjpm/src/config/profile.cj:475:9` |
+| 19 | 0 | `proc_pidinfo` | `packages/cjpm/src/config/profile.cj:479:9` |
+| 20 | 0 | `malloc` | `packages/cjpm/src/config/profile.cj:483:9` |
+| 21 | 0 | `free` | `packages/cjpm/src/config/profile.cj:487:9` |
+| 22 | 0 | `ErasedTask.compute` | `packages/cjpm/src/implement/build_parallel.cj:1157:15` |
+| 23 | 0 | `ErasedTask.cleanCompute` | `packages/cjpm/src/implement/build_parallel.cj:1158:15` |
+| 24 | 0 | `ErasedTask.asDataModel` | `packages/cjpm/src/implement/build_parallel.cj:1159:15` |
+| 25 | 0 | `ErasedTask.tryComputedHash` | `packages/cjpm/src/implement/build_parallel.cj:1160:15` |
+| 26 | 0 | `ErasedTask.computedHash` | `packages/cjpm/src/implement/build_parallel.cj:1161:15` |
+| 27 | 0 | `ErasedTask.readValidCachedValue` | `packages/cjpm/src/implement/build_parallel.cj:1162:15` |
+| 28 | 0 | `IncData.incHash` | `packages/cjpm/src/implement/build_parallel.cj:2392:5` |
+| 29 | 0 | `SerializableIncData.incHash` | `packages/cjpm/src/implement/build_parallel.cj:2399:5` |
+| 30 | 0 | `CreateSemaphoreA` | `packages/cjpm/src/implement/jobserver.cj:32:5` |
+| 31 | 0 | `GetCurrentProcessId` | `packages/cjpm/src/implement/jobserver.cj:33:5` |
+| 32 | 0 | `GetLastError` | `packages/cjpm/src/implement/jobserver.cj:35:5` |
+| 33 | 0 | `WaitForSingleObject` | `packages/cjpm/src/implement/jobserver.cj:36:5` |
+| 34 | 0 | `ReleaseSemaphore` | `packages/cjpm/src/implement/jobserver.cj:37:5` |
+| 35 | 0 | `CloseHandle` | `packages/cjpm/src/implement/jobserver.cj:38:5` |
+| 36 | 0 | `mkfifo` | `packages/cjpm/src/implement/jobserver.cj:61:5` |
+| 37 | 0 | `open` | `packages/cjpm/src/implement/jobserver.cj:62:5` |
+| 38 | 0 | `read` | `packages/cjpm/src/implement/jobserver.cj:63:5` |
+| 39 | 0 | `write` | `packages/cjpm/src/implement/jobserver.cj:64:5` |
+| 40 | 0 | `close` | `packages/cjpm/src/implement/jobserver.cj:65:5` |
+| 41 | 0 | `__errno` | `packages/cjpm/src/implement/jobserver.cj:69:9` |
+| 42 | 0 | `__errno_location` | `packages/cjpm/src/implement/jobserver.cj:72:9` |
+| 43 | 0 | `__error` | `packages/cjpm/src/implement/jobserver.cj:75:9` |
+| 44 | 0 | `IterableResultExtend.allResult` | `packages/cjpm/src/util/result.cj:155:5` |
+| 45 | 0 | `IterableResultExtend.anyResult` | `packages/cjpm/src/util/result.cj:156:5` |
+| 46 | 0 | `kqueue` | `packages/cjpm/src/watcher/events_darwin.cj:10:5` |
+| 47 | 0 | `kevent` | `packages/cjpm/src/watcher/events_darwin.cj:11:5` |
+| 48 | 0 | `open` | `packages/cjpm/src/watcher/events_darwin.cj:15:5` |
+| 49 | 0 | `close` | `packages/cjpm/src/watcher/events_darwin.cj:16:5` |
+| 50 | 0 | `__error` | `packages/cjpm/src/watcher/events_darwin.cj:17:5` |

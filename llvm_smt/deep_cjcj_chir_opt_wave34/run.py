@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import sys, time
+from paired_smt import check_z3
 sys.dont_write_bytecode = True
 start = time.perf_counter()
 from core import *
@@ -17,7 +18,7 @@ def verify(name, case):
     for tag, expr, expected, explanation in [('fixed',bad,z.unsat,summary),('neg',mutant,z.sat,mutation)]:
         solver.push()
         solver.add(expr)
-        result = solver.check()
+        result = check_z3(solver)
         if result != expected:
             reason = solver.reason_unknown() if result == z.unknown else (solver.model() if result == z.sat else '')
             raise RuntimeError(f'{name}/{tag}: {result} {reason}')
