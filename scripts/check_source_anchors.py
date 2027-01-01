@@ -55,6 +55,7 @@ PAIRED_SUITES = (
     "deep_cjcj_plugin_inc_w37",
     "deep_cjcj_sema_expr_flow_w37",
     "deep_stdlib_fs_sync_random_w37",
+    "declaration_calls",
 )
 
 REPO_ALIASES = {

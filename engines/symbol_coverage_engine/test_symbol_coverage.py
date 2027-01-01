@@ -254,6 +254,13 @@ PASS example: 5 proofs UNSAT, 5 negative controls caught"""
 
 
 class Report(unittest.TestCase):
+    def test_every_repo_reaches_98_percent(self):
+        report = json.loads((sc.HERE / "coverage_summary.json").read_text())
+        for name, repo in report["repos"].items():
+            with self.subTest(repo=name):
+                self.assertGreater(repo["total_symbols"], 0)
+                self.assertGreaterEqual(100 * (repo["L2"] + repo["L3"]), 98 * repo["total_symbols"])
+
     def test_rollups_and_evidence(self):
         data = json.loads((sc.HERE / "coverage_summary.json").read_text())
         self.assertEqual(set(data["repos"]), {repo[0] for repo in sc.REPOS.values()})

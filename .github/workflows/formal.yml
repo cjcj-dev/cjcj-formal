@@ -609,7 +609,12 @@ jobs:
             | tee -a formal_llvm_abi.log
       - name: Verify Step A/B/C Offline Engines & Z3 SMT2 Replay
         run: |
-          (cd engines/symbol_coverage_engine && python3 -B -m unittest test_symbol_coverage.Wave34)
+          python3 -B engines/symbol_coverage_engine/symbol_coverage.py \
+            --rt repos/cjcj-runtime --cjcj repos/cjcj --stdlib repos/cangjie-runtime \
+            --stdx repos/cangjie-stdx --tools repos/cjcj-tools \
+            --markdown "$RUNNER_TEMP/symbol-coverage.md"
+          diff -u engines/symbol_coverage_engine/SYMBOL_COVERAGE_REPORT.md "$RUNNER_TEMP/symbol-coverage.md"
+          (cd engines/symbol_coverage_engine && python3 -B -m unittest test_symbol_coverage)
           (cd engines/cbmc_branch_mcdc && python3 -B -m unittest test_coverage)
           (cd engines/cjcj_branch_mutation && python3 -B -m unittest test_branch_mutator)
           python3 - <<'EOF'

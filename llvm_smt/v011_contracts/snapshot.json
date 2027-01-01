@@ -1,0 +1,113 @@
+{
+  "files": {
+    "packages/cjpm/src/implement/build_script_protocol.cj": "99e7872b5c8c6a4e8a35b39bf0a3e3e9222629bf232122309b1f089cc37c2b04",
+    "packages/cjpm/src/implement/build_script_stage.cj": "ef0591142ac1021b141a18e04f1e4545d32826b6512f2833385f7bb19424242b",
+    "packages/cjpm/src/implement/build_script.cj": "5b33e0b29679ab93341beb0ba122278cb9e3eded9ce174f5cc9f7c78eff09138",
+    "packages/cjpm/src/config/compiler_override.cj": "6a22ba142de6973cd5870201df7d76b5fd651aae859d7aeb0af63bd9eb648560",
+    "llvm_passes/lib/Transforms/Scalar/CJSimpleOpt.cpp": "c26f54e168a4b60c28c5fcead6073050c55d1254879e4923b8f43d60261b0faa",
+    "llvm/include/llvm/IR/Intrinsics.td": "b0fb5ebd01cf148cd99933b6b63c8a8540db171b33c870fa4269eaa9c6073a70",
+    "llvm/include/llvm/Analysis/TargetTransformInfoImpl.h": "c6d5e8dac7b30f6538e4f0c954549522737d7337e086ac23c6d33bccefddbd93",
+    "llvm/lib/Transforms/Instrumentation/CGProfile.cpp": "24a2d6105c107ecbcb98bc08d14e4f374b68fc4a2f703120fdbeacf005a25d4e",
+    "llvm/include/llvm/CodeGen/CangjieRuntimeLayout.h": "3217268d47d32613eaed6f3f6ed1639759d9c44a4fb1eb8053fb69960c9f5d76",
+    "llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp": "a17f7f8c23f3f6e16d7e5449be5448bdcc0afda6f252e64ffeb30a628b85ed24",
+    "llvm/lib/Target/X86/X86InstrCompiler.td": "2cb32b2385099492d8f1a9ea5c2b43dcabdb44dc7dc5a155f700632a13c8856a",
+    "llvm/lib/Target/X86/X86MCInstLower.cpp": "b0b99f9b3a004a593eb09cacd4ebf0a83aaf971ae0a518067ea31f97dffd3927",
+    "llvm/lib/Target/X86/CangjieX86MCInstLower.cpp": "7b69a4e0b923cf058aadf77e1724f35f0a201d1577f64ab57a0f8eb56d042d9c",
+    "llvm/lib/Target/AArch64/AArch64InstrInfo.td": "9fb068adfec5dc9cf18f586483853e8e0825ed83f5e328d8ee0e0fddd9de51c3",
+    "llvm/lib/Target/AArch64/AArch64AsmPrinter.cpp": "9b97168bc75a1fa1631d04f0fc2cd64b16e207d928e6e1e2da455ccd63bac61e",
+    "llvm/lib/Target/AArch64/CangjieAArch64AsmPrinter.cpp": "b8acf7a9bae4ccaa2ea944ac97b23b98e2c5da6257e8566ead9405d0e4399c99"
+  },
+  "env": [
+    [
+      "OUT_DIR",
+      "outDir"
+    ],
+    [
+      "TARGET",
+      "target"
+    ],
+    [
+      "HOST",
+      "host"
+    ],
+    [
+      "NUM_JOBS",
+      "numJobs"
+    ],
+    [
+      "OPT_LEVEL",
+      "optLevel"
+    ],
+    [
+      "DEBUG",
+      "isDebug.toString()"
+    ],
+    [
+      "PROFILE",
+      "if (isDebug) { \"debug\" } else { \"release\" }"
+    ],
+    [
+      "CJPM_MANIFEST_DIR",
+      "manifestDir"
+    ],
+    [
+      "CJPM_MANIFEST_LINKS",
+      "links"
+    ],
+    [
+      "CJPM_PKG_NAME",
+      "pkgName"
+    ],
+    [
+      "CJPM_PKG_VERSION",
+      "pkgVersion"
+    ],
+    [
+      "CJPM_CJC",
+      "cjc"
+    ],
+    [
+      "CJPM_AR",
+      "ar"
+    ],
+    [
+      "CJPM_SDK_ROOT",
+      "sdkRoot"
+    ],
+    [
+      "CJPM_CFG_TARGET_OS",
+      "triple.os"
+    ],
+    [
+      "CJPM_CFG_TARGET_ARCH",
+      "triple.arch"
+    ],
+    [
+      "CJPM_CFG_TARGET_ENV",
+      "triple.env"
+    ],
+    [
+      "CJPM_CFG_TARGET_FAMILY",
+      "triple.family"
+    ],
+    [
+      "CJPM_CFG_TARGET_POINTER_WIDTH",
+      "triple.pointerWidth"
+    ],
+    [
+      "CJPM_CFG_UNIX",
+      "\"1\""
+    ],
+    [
+      "CJPM_CFG_WINDOWS",
+      "\"1\""
+    ]
+  ],
+  "hash_limit": 1048576,
+  "tls": 16,
+  "offsets": {
+    "AArch64": 456,
+    "WindowsX86": 536,
+    "X86": 336
+  }
+}

@@ -541,7 +541,7 @@ def main():
             ", ".join(sorted(names - models.keys()))[:86],
         )
     (HERE / "verification_evidence.json").write_text(
-        json.dumps(book, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
+        json.dumps(book, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     )
 
 
