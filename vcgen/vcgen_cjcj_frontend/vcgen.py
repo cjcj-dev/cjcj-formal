@@ -369,10 +369,16 @@ def relation(s, c, post, mode):
 def ask(solver, facts, condition):
     solver.push()
     try:
-        solver.add(*(facts + condition))
+        constraints = facts + condition
+        solver.add(*constraints)
         outcome = solver.check()
         if outcome == z.unknown:
-            raise RuntimeError(solver.reason_unknown())
+            retry = z.Then("simplify", "solve-eqs", "simplify", "smt").solver()
+            retry.set(timeout=15000)
+            retry.add(*constraints)
+            outcome = retry.check()
+            if outcome == z.unknown:
+                raise RuntimeError(retry.reason_unknown())
         return outcome
     finally:
         solver.pop()
