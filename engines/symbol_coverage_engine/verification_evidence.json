@@ -5851,20 +5851,20 @@
       "exit_code": 0,
       "models": {
         "align_zext_vs_sext": {
-          "negative": "[PASS] align_zext_vs_sext/neg:sext: z3 SAT counterexample — ti_align=128 -> zext=128 vs sext=-128",
-          "positive": "[PASS] align_zext_vs_sext/fixed: z3 UNSAT — zext i8->i64 preserves all [0..255] including 128"
+          "negative": "[PASS] align_zext_vs_sext/neg:sext: z3 SAT counterexample \u2014 ti_align=128 -> zext=128 vs sext=-128",
+          "positive": "[PASS] align_zext_vs_sext/fixed: z3 UNSAT \u2014 zext i8->i64 preserves all [0..255] including 128"
         },
         "option_ref_niche": {
-          "negative": "[PASS] option_ref_niche/neg:nullable-some-zero: z3 SAT counterexample — is_some=True, ref_ptr=0x0 collides Some(0) with None",
-          "positive": "[PASS] option_ref_niche/fixed: z3 UNSAT — None==0, Some(p)==p round-trips identically for all non-null 64-bit refs"
+          "negative": "[PASS] option_ref_niche/neg:nullable-some-zero: z3 SAT counterexample \u2014 is_some=True, ref_ptr=0x0 collides Some(0) with None",
+          "positive": "[PASS] option_ref_niche/fixed: z3 UNSAT \u2014 None==0, Some(p)==p round-trips identically for all non-null 64-bit refs"
         },
         "overflow_wrapping_hash": {
-          "negative": "[PASS] overflow_wrapping_hash/neg:signed-overflow-nsw: z3 SAT counterexample — key=0x89e98 triggers mul nsw signed overflow poison",
-          "positive": "[PASS] overflow_wrapping_hash/fixed: z3 UNSAT — wrapping Fibonacci hash + power-of-two mask == urem for all 64-bit keys and 2^k capacities"
+          "negative": "[PASS] overflow_wrapping_hash/neg:signed-overflow-nsw: z3 SAT counterexample \u2014 key=0x89e98 triggers mul nsw signed overflow poison",
+          "positive": "[PASS] overflow_wrapping_hash/fixed: z3 UNSAT \u2014 wrapping Fibonacci hash + power-of-two mask == urem for all 64-bit keys and 2^k capacities"
         },
         "zgc_read_barrier_mask": {
-          "negative": "[PASS] zgc_read_barrier_mask/neg:broken-mask: z3 SAT counterexample — colored=0x6a44662473f88000, good=0x1000 slips bad bit-15 color past broken mask 0x7000",
-          "positive": "[PASS] zgc_read_barrier_mask/fixed: z3 UNSAT — 3-insn ZGC fast-path (and badMask, icmp eq 0, lshr 16) matches reference for all 64-bit colored ptrs"
+          "negative": "[PASS] zgc_read_barrier_mask/neg:broken-mask: z3 SAT counterexample \u2014 colored=0x6a44662473f88000, good=0x1000 slips bad bit-15 color past broken mask 0x7000",
+          "positive": "[PASS] zgc_read_barrier_mask/fixed: z3 UNSAT \u2014 3-insn ZGC fast-path (and badMask, icmp eq 0, lshr 16) matches reference for all 64-bit colored ptrs"
         }
       },
       "script": "llvm_smt/run_alive2.py",
@@ -61869,132 +61869,132 @@
       "exit_code": 0,
       "models": {
         "A30_ArrayCopyGeneric": {
-          "negative": "[PASS] A30_ArrayCopyGeneric/neg:raw_unclamped: z3 SAT counterexample — comp0=False, dstSize=283483242627, hasRefs=False, isRef=False, srcSize=9223372320338018435",
-          "positive": "[PASS] A30_ArrayCopyGeneric/fixed: z3 UNSAT — copied length stays in both views, is complete when srcSize<=dstSize, reference components use barriers"
+          "negative": "[PASS] A30_ArrayCopyGeneric/neg:raw_unclamped: z3 SAT counterexample \u2014 comp0=False, dstSize=283483242627, hasRefs=False, isRef=False, srcSize=9223372320338018435",
+          "positive": "[PASS] A30_ArrayCopyGeneric/fixed: z3 UNSAT \u2014 copied length stays in both views, is complete when srcSize<=dstSize, reference components use barriers"
         },
         "A30_ArrayCopyStruct": {
-          "negative": "[PASS] A30_ArrayCopyStruct/neg:always_forward: z3 SAT counterexample — comp0=False, d=1, gctib0=False, hasRefs=True, layout0=False, n=3, stride0=False",
-          "positive": "[PASS] A30_ArrayCopyStruct/fixed: z3 UNSAT — element loops equal memmove for 1..4 whole elements at every overlap; elements with a bitmap never go raw"
+          "negative": "[PASS] A30_ArrayCopyStruct/neg:always_forward: z3 SAT counterexample \u2014 comp0=False, d=1, gctib0=False, hasRefs=True, layout0=False, n=3, stride0=False",
+          "positive": "[PASS] A30_ArrayCopyStruct/fixed: z3 UNSAT \u2014 element loops equal memmove for 1..4 whole elements at every overlap; elements with a bitmap never go raw"
         },
         "A30_AtomicCompareSwap": {
-          "negative": "[PASS] A30_AtomicCompareSwap/neg:no_retry: rejected, counterexample — failure reported while slot still holds the expected object; choices=[0, 0, 1]",
-          "positive": "[PASS] A30_AtomicCompareSwap/fixed: exhaustive, no violation in 358 states — recoloring races retry, success marks the overwritten value and stores the current color (3 iterations)"
+          "negative": "[PASS] A30_AtomicCompareSwap/neg:no_retry: rejected, counterexample \u2014 failure reported while slot still holds the expected object; choices=[0, 0, 1]",
+          "positive": "[PASS] A30_AtomicCompareSwap/fixed: exhaustive, no violation in 358 states \u2014 recoloring races retry, success marks the overwritten value and stores the current color (3 iterations)"
         },
         "A30_AtomicSwap": {
-          "negative": "[PASS] A30_AtomicSwap/neg:load_then_store: rejected, counterexample — returned X but overwrote Y; choices=[0, 1]",
-          "positive": "[PASS] A30_AtomicSwap/fixed: exhaustive, no violation in 2 states — exchange returns the overwritten value and marks it (assumes no color flip between 1292 and 1306)"
+          "negative": "[PASS] A30_AtomicSwap/neg:load_then_store: rejected, counterexample \u2014 returned X but overwrote Y; choices=[0, 1]",
+          "positive": "[PASS] A30_AtomicSwap/fixed: exhaustive, no violation in 2 states \u2014 exchange returns the overwritten value and marks it (assumes no color flip between 1292 and 1306)"
         },
         "A30_BuildFunctionRanges": {
-          "negative": "[PASS] A30_BuildFunctionRanges/neg:legacy_count_shift_3: z3 SAT counterexample — begin=8, end=34044580000808, entryAddr=12884901888, i=2199023255552, startRel=2147483648",
-          "positive": "[PASS] A30_BuildFunctionRanges/fixed: z3 UNSAT — record reads stay inside the function map and compact offsets are signed"
+          "negative": "[PASS] A30_BuildFunctionRanges/neg:legacy_count_shift_3: z3 SAT counterexample \u2014 begin=8, end=34044580000808, entryAddr=12884901888, i=2199023255552, startRel=2147483648",
+          "positive": "[PASS] A30_BuildFunctionRanges/fixed: z3 UNSAT \u2014 record reads stay inside the function map and compact offsets are signed"
         },
         "A30_BuildNewTypeInfo": {
-          "negative": "[PASS] A30_BuildNewTypeInfo/neg:rawarray_omitted: z3 SAT counterexample — argSize=0, kind=130, ttFieldNum=65535, ttTypeArgs=255",
-          "positive": "[PASS] A30_BuildNewTypeInfo/fixed: z3 UNSAT — stored field and type-argument counts equal the request for up to 255 arguments (the caller rejects more)"
+          "negative": "[PASS] A30_BuildNewTypeInfo/neg:rawarray_omitted: z3 SAT counterexample \u2014 argSize=0, kind=130, ttFieldNum=65535, ttTypeArgs=255",
+          "positive": "[PASS] A30_BuildNewTypeInfo/fixed: z3 UNSAT \u2014 stored field and type-argument counts equal the request for up to 255 arguments (the caller rejects more)"
         },
         "A30_CJThreadNewCore": {
-          "negative": "[PASS] A30_CJThreadNewCore/neg:stale_registry_entry: rejected, counterexample — freed thread still registered; choices=[2, 0]",
-          "positive": "[PASS] A30_CJThreadNewCore/fixed: exhaustive, no violation in 5 states — cached, reset-failure and fresh paths each register the thread once"
+          "negative": "[PASS] A30_CJThreadNewCore/neg:stale_registry_entry: rejected, counterexample \u2014 freed thread still registered; choices=[2, 0]",
+          "positive": "[PASS] A30_CJThreadNewCore/fixed: exhaustive, no violation in 5 states \u2014 cached, reset-failure and fresh paths each register the thread once"
         },
         "A30_CollectSubPackages": {
-          "negative": "[PASS] A30_CollectSubPackages/neg:duplicate_pin: rejected, counterexample — input=((0, 0, 1, 1), (), 4, 0) pins [1, 1] for libraries [1]",
-          "positive": "[PASS] A30_CollectSubPackages/fixed: exhaustive, no violation in 6144 states — each returned live library is pinned once, closing libraries are skipped, output stays within capacity"
+          "negative": "[PASS] A30_CollectSubPackages/neg:duplicate_pin: rejected, counterexample \u2014 input=((0, 0, 1, 1), (), 4, 0) pins [1, 1] for libraries [1]",
+          "positive": "[PASS] A30_CollectSubPackages/fixed: exhaustive, no violation in 6144 states \u2014 each returned live library is pinned once, closing libraries are skipped, output stays within capacity"
         },
         "A30_CopyMaybeLocalStruct": {
-          "negative": "[PASS] A30_CopyMaybeLocalStruct/neg:always_forward: rejected, counterexample — input=(2, 1, 1) words differ from memmove",
-          "positive": "[PASS] A30_CopyMaybeLocalStruct/fixed: exhaustive, no violation in 1764 states — all 1..6-word layouts, bitmaps and word overlaps equal memmove with one barrier per reference word"
+          "negative": "[PASS] A30_CopyMaybeLocalStruct/neg:always_forward: rejected, counterexample \u2014 input=(2, 1, 1) words differ from memmove",
+          "positive": "[PASS] A30_CopyMaybeLocalStruct/fixed: exhaustive, no violation in 1764 states \u2014 all 1..6-word layouts, bitmaps and word overlaps equal memmove with one barrier per reference word"
         },
         "A30_CopySmallFast": {
-          "negative": "[PASS] A30_CopySmallFast/neg:or_instead_of_and: z3 SAT counterexample — dst=140737219919871, len=123145570746372, src=70368744177664",
-          "positive": "[PASS] A30_CopySmallFast/fixed: z3 UNSAT — memcpy is chosen only for disjoint ranges; the 16-byte path equals memmove for every overlap"
+          "negative": "[PASS] A30_CopySmallFast/neg:or_instead_of_and: z3 SAT counterexample \u2014 dst=140737219919871, len=123145570746372, src=70368744177664",
+          "positive": "[PASS] A30_CopySmallFast/fixed: z3 UNSAT \u2014 memcpy is chosen only for disjoint ranges; the 16-byte path equals memmove for every overlap"
         },
         "A30_EnsureGCTib": {
-          "negative": "[PASS] A30_EnsureGCTib/neg:bitmap_rounds_down: z3 SAT counterexample — i=3838, j=7, off=73764, size=196616",
-          "positive": "[PASS] A30_EnsureGCTib/fixed: z3 UNSAT — every accepted slot has a bitmap byte and lies inside the instance"
+          "negative": "[PASS] A30_EnsureGCTib/neg:bitmap_rounds_down: z3 SAT counterexample \u2014 i=3838, j=7, off=73764, size=196616",
+          "positive": "[PASS] A30_EnsureGCTib/fixed: z3 UNSAT \u2014 every accepted slot has a bitmap byte and lies inside the instance"
         },
         "A30_GetEnumTag": {
-          "negative": "[PASS] A30_GetEnumTag/neg:temp_enum_guard_dropped: z3 SAT counterexample — byte=234, ctor0_unassoc=False, ctor1_unassoc=True, fieldRefNull=True, isTempEnum=True, kind2=True, optionLikeRef=False, word=4294967061",
-          "positive": "[PASS] A30_GetEnumTag/fixed: z3 UNSAT — tag decoding equals the layout table for every KIND2 tag byte"
+          "negative": "[PASS] A30_GetEnumTag/neg:temp_enum_guard_dropped: z3 SAT counterexample \u2014 byte=234, ctor0_unassoc=False, ctor1_unassoc=True, fieldRefNull=True, isTempEnum=True, kind2=True, optionLikeRef=False, word=4294967061",
+          "positive": "[PASS] A30_GetEnumTag/fixed: z3 UNSAT \u2014 tag decoding equals the layout table for every KIND2 tag byte"
         },
         "A30_IsSubType": {
-          "negative": "[PASS] A30_IsSubType/neg:parameter_covariant: rejected, counterexample — input=(('F', 'O', 'O'), ('F', 'O', 'A')) disagrees with value-set inclusion",
-          "positive": "[PASS] A30_IsSubType/fixed: exhaustive, no violation in 1024 states — class, tuple and function branches equal value-set inclusion on a small universe"
+          "negative": "[PASS] A30_IsSubType/neg:parameter_covariant: rejected, counterexample \u2014 input=(('F', 'O', 'O'), ('F', 'O', 'A')) disagrees with value-set inclusion",
+          "positive": "[PASS] A30_IsSubType/fixed: exhaustive, no violation in 1024 states \u2014 class, tuple and function branches equal value-set inclusion on a small universe"
         },
         "A30_LsdaActionChain": {
-          "negative": "[PASS] A30_LsdaActionChain/neg:next_relative_to_wrong_base: rejected, counterexample — input=((0, 1, 126), 2, ()) got NONE want CLEANUP",
-          "positive": "[PASS] A30_LsdaActionChain/fixed: exhaustive, no violation in 162360 states — action tables up to 5 single-byte SLEB fields match a chain reference, cycles included"
+          "negative": "[PASS] A30_LsdaActionChain/neg:next_relative_to_wrong_base: rejected, counterexample \u2014 input=((0, 1, 126), 2, ()) got NONE want CLEANUP",
+          "positive": "[PASS] A30_LsdaActionChain/fixed: exhaustive, no violation in 162360 states \u2014 action tables up to 5 single-byte SLEB fields match a chain reference, cycles included"
         },
         "A30_MarkObject": {
-          "negative": "[PASS] A30_MarkObject/neg:ignore_set_result: rejected, counterexample — live count 2, expected 1; choices=[1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]",
-          "positive": "[PASS] A30_MarkObject/fixed: exhaustive, no violation in 96 states — two racing markers account the object once and push it only when it has references"
+          "negative": "[PASS] A30_MarkObject/neg:ignore_set_result: rejected, counterexample \u2014 live count 2, expected 1; choices=[1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]",
+          "positive": "[PASS] A30_MarkObject/fixed: exhaustive, no violation in 96 states \u2014 two racing markers account the object once and push it only when it has references"
         },
         "A30_MethodResolveGeneric": {
-          "negative": "[PASS] A30_MethodResolveGeneric/neg:view_sum_wraps: z3 SAT counterexample — arrayLen=1099511627775, gCnt=0, idx=57344, inlineComponent=True, j=0, length=18437737011893776252, start=9007199254687872",
-          "positive": "[PASS] A30_MethodResolveGeneric/fixed: z3 UNSAT — generic-argument reads stay inside the array view and the single inline component slot"
+          "negative": "[PASS] A30_MethodResolveGeneric/neg:view_sum_wraps: z3 SAT counterexample \u2014 arrayLen=1099511627775, gCnt=0, idx=57344, inlineComponent=True, j=0, length=18437737011893776252, start=9007199254687872",
+          "positive": "[PASS] A30_MethodResolveGeneric/fixed: z3 UNSAT \u2014 generic-argument reads stay inside the array view and the single inline component slot"
         },
         "A30_NewAndInitEnumTuple": {
-          "negative": "[PASS] A30_NewAndInitEnumTuple/neg:sum_check_wraps: z3 SAT counterexample — count=549755813888, fieldNum=32768, i=0, instSize=0, len=9223372275972468634, start=9223372036854775812",
-          "positive": "[PASS] A30_NewAndInitEnumTuple/fixed: z3 UNSAT — argument slots and field tables stay in range and the 32-bit allocation size is not truncated"
+          "negative": "[PASS] A30_NewAndInitEnumTuple/neg:sum_check_wraps: z3 SAT counterexample \u2014 count=549755813888, fieldNum=32768, i=0, instSize=0, len=9223372275972468634, start=9223372036854775812",
+          "positive": "[PASS] A30_NewAndInitEnumTuple/fixed: z3 UNSAT \u2014 argument slots and field tables stay in range and the 32-bit allocation size is not truncated"
         },
         "A30_NewArrayGeneric": {
-          "negative": "[PASS] A30_NewArrayGeneric/neg:weakref_omitted: z3 SAT counterexample — kind=133",
-          "positive": "[PASS] A30_NewArrayGeneric/fixed: z3 UNSAT — source-parsed dispatch equals the independent element-width table for all 256 kinds"
+          "negative": "[PASS] A30_NewArrayGeneric/neg:weakref_omitted: z3 SAT counterexample \u2014 kind=133",
+          "positive": "[PASS] A30_NewArrayGeneric/fixed: z3 UNSAT \u2014 source-parsed dispatch equals the independent element-width table for all 256 kinds"
         },
         "A30_ParseCpuMax": {
-          "negative": "[PASS] A30_ParseCpuMax/neg:zero_period_accepted: rejected, counterexample — input=(b'max', b' ', b'0') got (0, 0) want (0, 100000)",
-          "positive": "[PASS] A30_ParseCpuMax/fixed: exhaustive, no violation in 111110 states — token strings up to length 5 match a regular-expression reference including 64-bit overflow"
+          "negative": "[PASS] A30_ParseCpuMax/neg:zero_period_accepted: rejected, counterexample \u2014 input=(b'max', b' ', b'0') got (0, 0) want (0, 100000)",
+          "positive": "[PASS] A30_ParseCpuMax/fixed: exhaustive, no violation in 111110 states \u2014 token strings up to length 5 match a regular-expression reference including 64-bit overflow"
         },
         "A30_ParseEnumInfo": {
-          "negative": "[PASS] A30_ParseEnumInfo/neg:offset_not_rebased: z3 SAT counterexample — base=0, ctorNum=0, dstField=137438953472, instM=0, offset=0, srcField=18446743936270598143, statM=0, target=18446743936270598143",
-          "positive": "[PASS] A30_ParseEnumInfo/fixed: z3 UNSAT — self-relative constructor names resolve to the same address after relocation (allocation-success path)"
+          "negative": "[PASS] A30_ParseEnumInfo/neg:offset_not_rebased: z3 SAT counterexample \u2014 base=0, ctorNum=0, dstField=137438953472, instM=0, offset=0, srcField=18446743936270598143, statM=0, target=18446743936270598143",
+          "positive": "[PASS] A30_ParseEnumInfo/fixed: z3 UNSAT \u2014 self-relative constructor names resolve to the same address after relocation (allocation-success path)"
         },
         "A30_ParsePsi": {
-          "negative": "[PASS] A30_ParsePsi/neg:single_digit_not_scaled: rejected, counterexample — input=(b'some avg10=', b'7', b'.', b'7') got 707 want 770",
-          "positive": "[PASS] A30_ParsePsi/fixed: exhaustive, no violation in 22221 states — token strings match a split-and-regex reference, including saturation at 10000"
+          "negative": "[PASS] A30_ParsePsi/neg:single_digit_not_scaled: rejected, counterexample \u2014 input=(b'some avg10=', b'7', b'.', b'7') got 707 want 770",
+          "positive": "[PASS] A30_ParsePsi/fixed: exhaustive, no violation in 22221 states \u2014 token strings match a split-and-regex reference, including saturation at 10000"
         },
         "A30_ResolveCgroupDir": {
-          "negative": "[PASS] A30_ResolveCgroupDir/neg:dotdot_accepted: rejected, counterexample — input=(47, 46, 46) escapes the cgroup root: b'/..'",
-          "positive": "[PASS] A30_ResolveCgroupDir/fixed: exhaustive, no violation in 55987 states — membership paths up to 6 bytes over a 6-byte alphabet match a split-based reference and never climb"
+          "negative": "[PASS] A30_ResolveCgroupDir/neg:dotdot_accepted: rejected, counterexample \u2014 input=(47, 46, 46) escapes the cgroup root: b'/..'",
+          "positive": "[PASS] A30_ResolveCgroupDir/fixed: exhaustive, no violation in 55987 states \u2014 membership paths up to 6 bytes over a 6-byte alphabet match a split-based reference and never climb"
         },
         "A30_SockAccept": {
-          "negative": "[PASS] A30_SockAccept/neg:error_keeps_lock: rejected, counterexample — returned with the read lock held; choices=[0, 0, 0, 1, 0, 3, 2, 3, 2, 2]",
-          "positive": "[PASS] A30_SockAccept/fixed: exhaustive, no violation in 2246 states — paths of up to 3 iterations release the lock and close unreturned descriptors"
+          "negative": "[PASS] A30_SockAccept/neg:error_keeps_lock: rejected, counterexample \u2014 returned with the read lock held; choices=[0, 0, 0, 1, 0, 3, 2, 3, 2, 2]",
+          "positive": "[PASS] A30_SockAccept/fixed: exhaustive, no violation in 2246 states \u2014 paths of up to 3 iterations release the lock and close unreturned descriptors"
         },
         "A30_SockConnect": {
-          "negative": "[PASS] A30_SockConnect/neg:bind_error_keeps_lock: rejected, counterexample — write lock balance 1 after bind error; choices=[0, 1, 1]",
-          "positive": "[PASS] A30_SockConnect/fixed: exhaustive, no violation in 20 states — bounded control-flow walk; SO_ERROR decides the asynchronous result"
+          "negative": "[PASS] A30_SockConnect/neg:bind_error_keeps_lock: rejected, counterexample \u2014 write lock balance 1 after bind error; choices=[0, 1, 1]",
+          "positive": "[PASS] A30_SockConnect/fixed: exhaustive, no violation in 20 states \u2014 bounded control-flow walk; SO_ERROR decides the asynchronous result"
         },
         "A30_SockRecv": {
-          "negative": "[PASS] A30_SockRecv/neg:wait_error_keeps_lock: rejected, counterexample — lock balance 1 at wait return; choices=[0, 0, 1, 3, 2, 0, 0, 3, 2, 0, 0, 3, 2, 0, 0, 1, 1]",
-          "positive": "[PASS] A30_SockRecv/fixed: exhaustive, no violation in 524 states — paths of up to 4 iterations release the lock once; expired deadlines stop after EINTR and EAGAIN"
+          "negative": "[PASS] A30_SockRecv/neg:wait_error_keeps_lock: rejected, counterexample \u2014 lock balance 1 at wait return; choices=[0, 0, 1, 3, 2, 0, 0, 3, 2, 0, 0, 3, 2, 0, 0, 1, 1]",
+          "positive": "[PASS] A30_SockRecv/fixed: exhaustive, no violation in 524 states \u2014 paths of up to 4 iterations release the lock once; expired deadlines stop after EINTR and EAGAIN"
         },
         "A30_SocketCompletion": {
-          "negative": "[PASS] A30_SocketCompletion/neg:slot_leak: rejected, counterexample — operation slot leaked on enqueue failure; choices=[0, 0]",
-          "positive": "[PASS] A30_SocketCompletion/fixed: exhaustive, no violation in 18 states — enqueue failure releases the slot; retryable results fall back; cancellation reports its reason"
+          "negative": "[PASS] A30_SocketCompletion/neg:slot_leak: rejected, counterexample \u2014 operation slot leaked on enqueue failure; choices=[0, 0]",
+          "positive": "[PASS] A30_SocketCompletion/fixed: exhaustive, no violation in 18 states \u2014 enqueue failure releases the slot; retryable results fall back; cancellation reports its reason"
         },
         "A30_StdPkg": {
-          "negative": "[PASS] A30_StdPkg/neg:byte_flipped: rejected, counterexample — input=(0, 8, [110368552940659, 6], 'std.ad') bytes b'sud.ad\\x00\\x00' length 6 for 'std.ad'",
-          "positive": "[PASS] A30_StdPkg/fixed: exhaustive, no violation in 68 states — every literal in the source equals its documented package name, padding and length"
+          "negative": "[PASS] A30_StdPkg/neg:byte_flipped: rejected, counterexample \u2014 input=(0, 8, [110368552940659, 6], 'std.ad') bytes b'sud.ad\\x00\\x00' length 6 for 'std.ad'",
+          "positive": "[PASS] A30_StdPkg/fixed: exhaustive, no violation in 68 states \u2014 every literal in the source equals its documented package name, padding and length"
         },
         "A30_TryCopyFixed": {
-          "negative": "[PASS] A30_TryCopyFixed/neg:no_forward_overlap_guard: rejected, counterexample — input=(2, 1, 1) words differ from memmove",
-          "positive": "[PASS] A30_TryCopyFixed/fixed: exhaustive, no violation in 189 states — every accepted 8/16/24-byte shape equals memmove with barriers on all reference words"
+          "negative": "[PASS] A30_TryCopyFixed/neg:no_forward_overlap_guard: rejected, counterexample \u2014 input=(2, 1, 1) words differ from memmove",
+          "positive": "[PASS] A30_TryCopyFixed/fixed: exhaustive, no violation in 189 states \u2014 every accepted 8/16/24-byte shape equals memmove with barriers on all reference words"
         },
         "A30_TryStackGrow": {
-          "negative": "[PASS] A30_TryStackGrow/neg:guard_page_not_opened: z3 SAT counterexample — base=17592186048512, cur=179339264, protectAndExpanded=True, req=179666946, resv=863936512, x=17592006373376",
-          "positive": "[PASS] A30_TryStackGrow/fixed: z3 UNSAT — the whole new stack is accessible and mprotect stays inside the reservation plus guard page"
+          "negative": "[PASS] A30_TryStackGrow/neg:guard_page_not_opened: z3 SAT counterexample \u2014 base=17592186048512, cur=179339264, protectAndExpanded=True, req=179666946, resv=863936512, x=17592006373376",
+          "positive": "[PASS] A30_TryStackGrow/fixed: z3 UNSAT \u2014 the whole new stack is accessible and mprotect stays inside the reservation plus guard page"
         },
         "A30_TryUpdateExtData": {
-          "negative": "[PASS] A30_TryUpdateExtData/neg:outer_half_not_allocated: z3 SAT counterexample — ftSize=1, itfFtSize=3, outerFast=True, sourceSize=65535",
-          "positive": "[PASS] A30_TryUpdateExtData/fixed: z3 UNSAT — all three table copies stay inside the calloc block and the source table"
+          "negative": "[PASS] A30_TryUpdateExtData/neg:outer_half_not_allocated: z3 SAT counterexample \u2014 ftSize=1, itfFtSize=3, outerFast=True, sourceSize=65535",
+          "positive": "[PASS] A30_TryUpdateExtData/fixed: z3 UNSAT \u2014 all three table copies stay inside the calloc block and the source table"
         },
         "A30_UpdateVMT": {
-          "negative": "[PASS] A30_UpdateVMT/neg:store_instead_of_cas: rejected, counterexample — table built 2 times; choices=[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]",
-          "positive": "[PASS] A30_UpdateVMT/fixed: exhaustive, no violation in 170 states — two updaters build one table, publish it before UPDATED and release the lock on allocation failure"
+          "negative": "[PASS] A30_UpdateVMT/neg:store_instead_of_cas: rejected, counterexample \u2014 table built 2 times; choices=[0, 1, 0, 0, 0, 0, 0, 0, 0, 0]",
+          "positive": "[PASS] A30_UpdateVMT/fixed: exhaustive, no violation in 170 states \u2014 two updaters build one table, publish it before UPDATED and release the lock on allocation failure"
         },
         "A30_VisitRuntimeRoots": {
-          "negative": "[PASS] A30_VisitRuntimeRoots/neg:idx_less_than_tail: z3 SAT counterexample — head=3, tail=1",
-          "positive": "[PASS] A30_VisitRuntimeRoots/fixed: z3 UNSAT — pending ring (capacity 8) visits exactly tail-head entries for every head and tail"
+          "negative": "[PASS] A30_VisitRuntimeRoots/neg:idx_less_than_tail: z3 SAT counterexample \u2014 head=3, tail=1",
+          "positive": "[PASS] A30_VisitRuntimeRoots/fixed: z3 UNSAT \u2014 pending ring (capacity 8) visits exactly tail-head entries for every head and tail"
         }
       },
       "script": "tla/rt_top50_l0_symbols/run.py",
@@ -62219,164 +62219,164 @@
       "exit_code": 0,
       "models": {
         "Memory_01_rtResolveGenericType": {
-          "negative": "[PASS] Memory_01_rtResolveGenericType/neg:no_depth_guard: z3 SAT counterexample — cnt=6945165271961484805, dCnt=0, depth=64, gti=18446744073709551615, isBuiltin1=True, kind=1, tArgs=0",
-          "positive": "[PASS] Memory_01_rtResolveGenericType/fixed: z3 UNSAT — depth<=16 recursion cap, single-arg builtin tLimit<=1 clamp, and 256-slot VArray bound hold"
+          "negative": "[PASS] Memory_01_rtResolveGenericType/neg:no_depth_guard: z3 SAT counterexample \u2014 cnt=6945165271961484805, dCnt=0, depth=64, gti=18446744073709551615, isBuiltin1=True, kind=1, tArgs=0",
+          "positive": "[PASS] Memory_01_rtResolveGenericType/fixed: z3 UNSAT \u2014 depth<=16 recursion cap, single-arg builtin tLimit<=1 clamp, and 256-slot VArray bound hold"
         },
         "Memory_02_loaderGetOrCreateTypeInfoForReflect": {
-          "negative": "[PASS] Memory_02_loaderGetOrCreateTypeInfoForReflect/neg:drop_len_bound: z3 SAT counterexample — actualGeneric=False, arrLen=13845023780401376769, constraintOk=True, declArgNum=26805351089473089, isSingleArgKind=False, len=26805351089473089, rawPtr=18446744073709551615, start=",
-          "positive": "[PASS] Memory_02_loaderGetOrCreateTypeInfoForReflect/fixed: z3 UNSAT — array view bounds, 1..255 arity, single-arg kind len==1, and constraint satisfaction hold"
+          "negative": "[PASS] Memory_02_loaderGetOrCreateTypeInfoForReflect/neg:drop_len_bound: z3 SAT counterexample \u2014 actualGeneric=False, arrLen=13845023780401376769, constraintOk=True, declArgNum=26805351089473089, isSingleArgKind=False, len=26805351089473089, rawPtr=18446744073709551615, start=",
+          "positive": "[PASS] Memory_02_loaderGetOrCreateTypeInfoForReflect/fixed: z3 UNSAT \u2014 array view bounds, 1..255 arity, single-arg kind len==1, and constraint satisfaction hold"
         },
         "Memory_03_isTupleTypeOfImpl": {
-          "negative": "[PASS] Memory_03_isTupleTypeOfImpl/neg:omit_hdr_base: z3 SAT counterexample — typeInfo=0",
-          "positive": "[PASS] Memory_03_isTupleTypeOfImpl/fixed: z3 UNSAT — boxed 8-byte header offset and non-null field/offset table guards hold"
+          "negative": "[PASS] Memory_03_isTupleTypeOfImpl/neg:omit_hdr_base: z3 SAT counterexample \u2014 typeInfo=0",
+          "positive": "[PASS] Memory_03_isTupleTypeOfImpl/fixed: z3 UNSAT \u2014 boxed 8-byte header offset and non-null field/offset table guards hold"
         },
         "Memory_04_dcType": {
-          "negative": "[PASS] Memory_04_dcType/neg:leak_rec_on_k: z3 SAT counterexample — ch=107, idx=1048575, next_ch=151, rec=True, slen=1048576",
-          "positive": "[PASS] Memory_04_dcType/fixed: z3 UNSAT — rec stack depth restoration on 'k' and 'Dh' two-byte primitive lookahead hold"
+          "negative": "[PASS] Memory_04_dcType/neg:leak_rec_on_k: z3 SAT counterexample \u2014 ch=107, idx=1048575, next_ch=151, rec=True, slen=1048576",
+          "positive": "[PASS] Memory_04_dcType/fixed: z3 UNSAT \u2014 rec stack depth restoration on 'k' and 'Dh' two-byte primitive lookahead hold"
         },
         "Memory_05_dmNested": {
-          "negative": "[PASS] Memory_05_dmNested/neg:bad_rem_mod16: z3 SAT counterexample — n=48",
-          "positive": "[PASS] Memory_05_dmNested/fixed: z3 UNSAT — 16-slot ring buffer flush + remaining formula conserves all normal decl components"
+          "negative": "[PASS] Memory_05_dmNested/neg:bad_rem_mod16: z3 SAT counterexample \u2014 n=48",
+          "positive": "[PASS] Memory_05_dmNested/fixed: z3 UNSAT \u2014 16-slot ring buffer flush + remaining formula conserves all normal decl components"
         },
         "Memory_06_matchActionChain": {
-          "negative": "[PASS] Memory_06_matchActionChain/neg:drop_lower_bound: z3 SAT counterexample — curAddr=0, endAddr=18446744073709551615, nextIsZero=True, startAddr=1, typeIdx=18446744073709551615",
-          "positive": "[PASS] Memory_06_matchActionChain/fixed: z3 UNSAT — action table [startAddr, endAddr) bounds check and sawCleanup latch hold"
+          "negative": "[PASS] Memory_06_matchActionChain/neg:drop_lower_bound: z3 SAT counterexample \u2014 curAddr=0, endAddr=18446744073709551615, nextIsZero=True, startAddr=1, typeIdx=18446744073709551615",
+          "positive": "[PASS] Memory_06_matchActionChain/fixed: z3 UNSAT \u2014 action table [startAddr, endAddr) bounds check and sawCleanup latch hold"
         },
         "Memory_07_dmOperator": {
-          "negative": "[PASS] Memory_07_dmOperator/neg:shift_4: z3 SAT counterexample — a1=112, a2=113, b1=122, b2=106",
-          "positive": "[PASS] Memory_07_dmOperator/fixed: z3 UNSAT — dmPairKey ((a-97)<<5)+(b-97) is injective over [a..z]^2 and rejects non-lowercase"
+          "negative": "[PASS] Memory_07_dmOperator/neg:shift_4: z3 SAT counterexample \u2014 a1=112, a2=113, b1=122, b2=106",
+          "positive": "[PASS] Memory_07_dmOperator/fixed: z3 UNSAT \u2014 dmPairKey ((a-97)<<5)+(b-97) is injective over [a..z]^2 and rejects non-lowercase"
         },
         "Memory_08_rtEnumWord": {
-          "negative": "[PASS] Memory_08_rtEnumWord/neg:no_temp_bypass: z3 SAT counterexample — info=0, infoFlags=8192, instSize=4294967295, isTempEnum=True, obj=18446744004990074879, receiver=True, tagVal=18446744073709551615, zeroSized=False",
-          "positive": "[PASS] Memory_08_rtEnumWord/fixed: z3 UNSAT — temp-enum receiver fast path and zero-size tag-only enum guard hold"
+          "negative": "[PASS] Memory_08_rtEnumWord/neg:no_temp_bypass: z3 SAT counterexample \u2014 info=0, infoFlags=8192, instSize=4294967295, isTempEnum=True, obj=18446744004990074879, receiver=True, tagVal=18446744073709551615, zeroSized=False",
+          "positive": "[PASS] Memory_08_rtEnumWord/fixed: z3 UNSAT \u2014 temp-enum receiver fast path and zero-size tag-only enum guard hold"
         },
         "Memory_09_loaderIsTupleTypeOf": {
-          "negative": "[PASS] Memory_09_loaderIsTupleTypeOf/neg:omit_hdr_mask: z3 SAT counterexample — hdrWord=18446462598732840960, typeInfo=0, u1=0, u2=0",
-          "positive": "[PASS] Memory_09_loaderIsTupleTypeOf/fixed: z3 UNSAT — header address masking, boxed base=8 offset, and non-zero UUID fast-path guard hold"
+          "negative": "[PASS] Memory_09_loaderIsTupleTypeOf/neg:omit_hdr_mask: z3 SAT counterexample \u2014 hdrWord=18446462598732840960, typeInfo=0, u1=0, u2=0",
+          "positive": "[PASS] Memory_09_loaderIsTupleTypeOf/fixed: z3 UNSAT \u2014 header address masking, boxed base=8 offset, and non-zero UUID fast-path guard hold"
         },
         "Memory_10_loaderRegisterImagePrepared": {
-          "negative": "[PASS] Memory_10_loaderRegisterImagePrepared/neg:dup_inc_live: z3 SAT counterexample — codeBegin=3555042790701248285, codeEnd=9223372036854775808, hdr=18446744073709551615, hdrValid=True, isExisting=True, live_in=0, oldBegin=15571503034911580124, oldEnd=0, reg=184467",
-          "positive": "[PASS] Memory_10_loaderRegisterImagePrepared/fixed: z3 UNSAT — duplicate registration preserves live count and code ranges remain strictly non-empty"
+          "negative": "[PASS] Memory_10_loaderRegisterImagePrepared/neg:dup_inc_live: z3 SAT counterexample \u2014 codeBegin=3555042790701248285, codeEnd=9223372036854775808, hdr=18446744073709551615, hdrValid=True, isExisting=True, live_in=0, oldBegin=15571503034911580124, oldEnd=0, reg=184467",
+          "positive": "[PASS] Memory_10_loaderRegisterImagePrepared/fixed: z3 UNSAT \u2014 duplicate registration preserves live count and code ranges remain strictly non-empty"
         },
         "Memory_11_timRecordTiLocked": {
-          "negative": "[PASS] Memory_11_timRecordTiLocked/neg:no_cap_check: z3 SAT counterexample — count=262144, foundDup=False, freeIdx=262144",
-          "positive": "[PASS] Memory_11_timRecordTiLocked/fixed: z3 UNSAT — catalog hole reuse preserves count and 262144 capacity cap prevents OOB writes"
+          "negative": "[PASS] Memory_11_timRecordTiLocked/neg:no_cap_check: z3 SAT counterexample \u2014 count=262144, foundDup=False, freeIdx=262144",
+          "positive": "[PASS] Memory_11_timRecordTiLocked/fixed: z3 UNSAT \u2014 catalog hole reuse preserves count and 262144 capacity cap prevents OOB writes"
         },
         "Memory_12_typeInfoIsClassSubTypeEh": {
-          "negative": "[PASS] Memory_12_typeInfoIsClassSubTypeEh/neg:zero_uuid_match: z3 SAT counterexample — nameEq=False, sub=18446743798831644031, subIsClass=True, subKind=255, subUuid=0, superEqTgt=False, superKind=124, target=18446744073709551615, tgtIsClass=True, tgtUuid=0",
-          "positive": "[PASS] Memory_12_typeInfoIsClassSubTypeEh/fixed: z3 UNSAT — zero-UUID name fallback and TYPE_KIND_FUNC closure wrapper termination hold"
+          "negative": "[PASS] Memory_12_typeInfoIsClassSubTypeEh/neg:zero_uuid_match: z3 SAT counterexample \u2014 nameEq=False, sub=18446743798831644031, subIsClass=True, subKind=255, subUuid=0, superEqTgt=False, superKind=124, target=18446744073709551615, tgtIsClass=True, tgtUuid=0",
+          "positive": "[PASS] Memory_12_typeInfoIsClassSubTypeEh/fixed: z3 UNSAT \u2014 zero-UUID name fallback and TYPE_KIND_FUNC closure wrapper termination hold"
         },
         "Memory_13_pollOwned": {
-          "negative": "[PASS] Memory_13_pollOwned/neg:no_halving: z3 SAT counterexample — bufLen=1, nEvents=1, suspending=False",
-          "positive": "[PASS] Memory_13_pollOwned/fixed: z3 UNSAT — maxEv=min(bufLen>>1,128) ensures 2-waiter/event dispatch never overflows outBuf and honors suspend"
+          "negative": "[PASS] Memory_13_pollOwned/neg:no_halving: z3 SAT counterexample \u2014 bufLen=1, nEvents=1, suspending=False",
+          "positive": "[PASS] Memory_13_pollOwned/fixed: z3 UNSAT \u2014 maxEv=min(bufLen>>1,128) ensures 2-waiter/event dispatch never overflows outBuf and honors suspend"
         },
         "Memory_14_getMethodOuterTiLocked": {
-          "negative": "[PASS] Memory_14_getMethodOuterTiLocked/neg:drop_ft_bound: z3 SAT counterexample — ftSize=0, hasSuper=True, index=131070, sFtSize=0",
-          "positive": "[PASS] Memory_14_getMethodOuterTiLocked/fixed: z3 UNSAT — functable index < ftSize, outerSlot < 2*ftSize, and superclass index < sFtSize bounds hold"
+          "negative": "[PASS] Memory_14_getMethodOuterTiLocked/neg:drop_ft_bound: z3 SAT counterexample \u2014 ftSize=0, hasSuper=True, index=131070, sFtSize=0",
+          "positive": "[PASS] Memory_14_getMethodOuterTiLocked/fixed: z3 UNSAT \u2014 functable index < ftSize, outerSlot < 2*ftSize, and superclass index < sFtSize bounds hold"
         },
         "Memory_15_dmPrimitive": {
-          "negative": "[PASS] Memory_15_dmPrimitive/neg:collide_u_n: z3 SAT counterexample — c1=110, c2=117",
-          "positive": "[PASS] Memory_15_dmPrimitive/fixed: z3 UNSAT — 17-code primitive map is bijective on non-zero outputs and rejects 'v'"
+          "negative": "[PASS] Memory_15_dmPrimitive/neg:collide_u_n: z3 SAT counterexample \u2014 c1=110, c2=117",
+          "positive": "[PASS] Memory_15_dmPrimitive/fixed: z3 UNSAT \u2014 17-code primitive map is bijective on non-zero outputs and rejects 'v'"
         },
         "Memory_16_rtApiLiveGetTaskRetWithTimeout": {
-          "negative": "[PASS] Memory_16_rtApiLiveGetTaskRetWithTimeout/neg:leak_lock_done: z3 SAT counterexample — hasScratch=True, st0=1, timedMode=True, timedOut=True",
-          "positive": "[PASS] Memory_16_rtApiLiveGetTaskRetWithTimeout/fixed: z3 UNSAT — slot mutex unlocks on all fast paths and scratch buffer releases on every timed exit"
+          "negative": "[PASS] Memory_16_rtApiLiveGetTaskRetWithTimeout/neg:leak_lock_done: z3 SAT counterexample \u2014 hasScratch=True, st0=1, timedMode=True, timedOut=True",
+          "positive": "[PASS] Memory_16_rtApiLiveGetTaskRetWithTimeout/fixed: z3 UNSAT \u2014 slot mutex unlocks on all fast paths and scratch buffer releases on every timed exit"
         },
         "Memory_17_loaderGetTypeInfoAnnotations": {
-          "negative": "[PASS] Memory_17_loaderGetTypeInfoAnnotations/neg:drop_ver_check: z3 SAT counterexample — ctorUuid=0, ei=18446744073709551615, isEnum=True, isEnumCtor=True, reflectVer=0, selfUuid=0",
-          "positive": "[PASS] Memory_17_loaderGetTypeInfoAnnotations/fixed: z3 UNSAT — reflectVersion>=2 gate and non-zero UUID enum-ctor matching hold"
+          "negative": "[PASS] Memory_17_loaderGetTypeInfoAnnotations/neg:drop_ver_check: z3 SAT counterexample \u2014 ctorUuid=0, ei=18446744073709551615, isEnum=True, isEnumCtor=True, reflectVer=0, selfUuid=0",
+          "positive": "[PASS] Memory_17_loaderGetTypeInfoAnnotations/fixed: z3 UNSAT \u2014 reflectVersion>=2 gate and non-zero UUID enum-ctor matching hold"
         },
         "Memory_18_timFindExtensionDataAny": {
-          "negative": "[PASS] Memory_18_timFindExtensionDataAny/neg:walk_generic_super: z3 SAT counterexample — directFound=False, tiIsGeneric=True",
-          "positive": "[PASS] Memory_18_timFindExtensionDataAny/fixed: z3 UNSAT — generic non-walk, conditional whereCondFn gate, and unstable flag marking hold"
+          "negative": "[PASS] Memory_18_timFindExtensionDataAny/neg:walk_generic_super: z3 SAT counterexample \u2014 directFound=False, tiIsGeneric=True",
+          "positive": "[PASS] Memory_18_timFindExtensionDataAny/fixed: z3 UNSAT \u2014 generic non-walk, conditional whereCondFn gate, and unstable flag marking hold"
         },
         "Memory_19_netSockBind": {
-          "negative": "[PASS] Memory_19_netSockBind/neg:leak_lock_listen_err: z3 SAT counterexample — bindOk=True, listenOk=False, netType=0, soType=2",
-          "positive": "[PASS] Memory_19_netSockBind/fixed: z3 UNSAT — TCP bind/listen unlocks on error and DOMAIN DGRAM never invokes listen"
+          "negative": "[PASS] Memory_19_netSockBind/neg:leak_lock_listen_err: z3 SAT counterexample \u2014 bindOk=True, listenOk=False, netType=0, soType=2",
+          "positive": "[PASS] Memory_19_netSockBind/fixed: z3 UNSAT \u2014 TCP bind/listen unlocks on error and DOMAIN DGRAM never invokes listen"
         },
         "Memory_20___muloti4": {
-          "negative": "[PASS] Memory_20___muloti4/neg:drop_carry_check: z3 SAT counterexample — aNeg=True, ah=0, al=1, bNeg=False, bh=1, bl=1, hh=0, lp_hi=1, lp_lo=0, p1_hi=0, p1_lo=0, p2_hi=0, p2_lo=18446744073709551615",
-          "positive": "[PASS] Memory_20___muloti4/fixed: z3 UNSAT — 128-bit signed __muloti4 overflow flag is exact across all 2^256 pairs including -2^127"
+          "negative": "[PASS] Memory_20___muloti4/neg:drop_carry_check: z3 SAT counterexample \u2014 aNeg=True, ah=0, al=1, bNeg=False, bh=1, bl=1, hh=0, lp_hi=1, lp_lo=0, p1_hi=0, p1_lo=0, p2_hi=0, p2_lo=18446744073709551615",
+          "positive": "[PASS] Memory_20___muloti4/fixed: z3 UNSAT \u2014 128-bit signed __muloti4 overflow flag is exact across all 2^256 pairs including -2^127"
         },
         "Memory_21_typeSize": {
-          "negative": "[PASS] Memory_21_typeSize/neg:unit_nonzero: z3 SAT counterexample — k=1, rawTotal=0, tiAlign=1",
-          "positive": "[PASS] Memory_21_typeSize/fixed: z3 UNSAT — Nothing/Unit size is 0 and struct/tuple tail padding is an exact multiple of ti.align"
+          "negative": "[PASS] Memory_21_typeSize/neg:unit_nonzero: z3 SAT counterexample \u2014 k=1, rawTotal=0, tiAlign=1",
+          "positive": "[PASS] Memory_21_typeSize/fixed: z3 UNSAT \u2014 Nothing/Unit size is 0 and struct/tuple tail padding is an exact multiple of ti.align"
         },
         "Memory_22_rtSigCodeNameId": {
-          "negative": "[PASS] Memory_22_rtSigCodeNameId/neg:drop_neg_floor: z3 SAT counterexample — code=2147483649, sig=11",
-          "positive": "[PASS] Memory_22_rtSigCodeNameId/fixed: z3 UNSAT — output lies in [0..38] for every (Int32, Int32) pair with disjoint signal-code slots"
+          "negative": "[PASS] Memory_22_rtSigCodeNameId/neg:drop_neg_floor: z3 SAT counterexample \u2014 code=2147483649, sig=11",
+          "positive": "[PASS] Memory_22_rtSigCodeNameId/fixed: z3 UNSAT \u2014 output lies in [0..38] for every (Int32, Int32) pair with disjoint signal-code slots"
         },
         "Memory_23_dcIsPrimitiveType": {
-          "negative": "[PASS] Memory_23_dcIsPrimitiveType/neg:drop_D: z3 SAT counterexample — ch=68",
-          "positive": "[PASS] Memory_23_dcIsPrimitiveType/fixed: z3 UNSAT — 18-byte primitive set includes 'D' and is disjoint from all 17 structural mangling markers"
+          "negative": "[PASS] Memory_23_dcIsPrimitiveType/neg:drop_D: z3 SAT counterexample \u2014 ch=68",
+          "positive": "[PASS] Memory_23_dcIsPrimitiveType/fixed: z3 UNSAT \u2014 18-byte primitive set includes 'D' and is disjoint from all 17 structural mangling markers"
         },
         "Memory_24_dmByPrefix": {
-          "negative": "[PASS] Memory_24_dmByPrefix/neg:ignore_ovf: z3 SAT counterexample — ch=70, k=48, more=True, ovf=18446744073709551615",
-          "positive": "[PASS] Memory_24_dmByPrefix/fixed: z3 UNSAT — overflow flag forces rejection and 'F' prefix accepts only 'F0' or 'FC'"
+          "negative": "[PASS] Memory_24_dmByPrefix/neg:ignore_ovf: z3 SAT counterexample \u2014 ch=70, k=48, more=True, ovf=18446744073709551615",
+          "positive": "[PASS] Memory_24_dmByPrefix/fixed: z3 UNSAT \u2014 overflow flag forces rejection and 'F' prefix accepts only 'F0' or 'FC'"
         },
         "Memory_25_tiIsObject": {
-          "negative": "[PASS] Memory_25_tiIsObject/neg:omit_name_null: z3 SAT counterexample — b0=115, b10=98, b11=106, b12=101, b13=99, b14=116, b15=0, b1=116, b2=100, b3=46, b4=99, b5=111, b6=114, b7=101, b8=58, b9=79, name=0, ti=18446744073709551615",
-          "positive": "[PASS] Memory_25_tiIsObject/fixed: z3 UNSAT — tiIsObject matches iff ti!=0, name!=0, and bytes[0..15] == 'std.core:Object\\0'"
+          "negative": "[PASS] Memory_25_tiIsObject/neg:omit_name_null: z3 SAT counterexample \u2014 b0=115, b10=98, b11=106, b12=101, b13=99, b14=116, b15=0, b1=116, b2=100, b3=46, b4=99, b5=111, b6=114, b7=101, b8=58, b9=79, name=0, ti=18446744073709551615",
+          "positive": "[PASS] Memory_25_tiIsObject/fixed: z3 UNSAT \u2014 tiIsObject matches iff ti!=0, name!=0, and bytes[0..15] == 'std.core:Object\\0'"
         },
         "Memory_26_winWaitReady": {
-          "negative": "[PASS] Memory_26_winWaitReady/neg:ignore_closing: z3 SAT counterexample — left=2, ref=9223372036854775808",
-          "positive": "[PASS] Memory_26_winWaitReady/fixed: z3 UNSAT — closing bit aborts immediately and timer sleep is bounded by min(left, 1_000_000 ns)"
+          "negative": "[PASS] Memory_26_winWaitReady/neg:ignore_closing: z3 SAT counterexample \u2014 left=2, ref=9223372036854775808",
+          "positive": "[PASS] Memory_26_winWaitReady/fixed: z3 UNSAT \u2014 closing bit aborts immediately and timer sleep is bounded by min(left, 1_000_000 ns)"
         },
         "Memory_27_netSockRecvfromTimeout": {
-          "negative": "[PASS] Memory_27_netSockRecvfromTimeout/neg:null_plus_8: z3 SAT counterexample — dummyAddr=18446744073671802871, fromAddrPtr=0",
-          "positive": "[PASS] Memory_27_netSockRecvfromTimeout/fixed: z3 UNSAT — saLenPtr safely falls back to stack dummyLen when fromAddrPtr==0 and lock never leaks"
+          "negative": "[PASS] Memory_27_netSockRecvfromTimeout/neg:null_plus_8: z3 SAT counterexample \u2014 dummyAddr=18446744073671802871, fromAddrPtr=0",
+          "positive": "[PASS] Memory_27_netSockRecvfromTimeout/fixed: z3 UNSAT \u2014 saLenPtr safely falls back to stack dummyLen when fromAddrPtr==0 and lock never leaks"
         },
         "Memory_28_schedLiveSetCJCommandLineArgs": {
-          "negative": "[PASS] Memory_28_schedLiveSetCJCommandLineArgs/neg:omit_nul_slot: z3 SAT counterexample — n=1654, strTotal=524280",
-          "positive": "[PASS] Memory_28_schedLiveSetCJCommandLineArgs/fixed: z3 UNSAT — argv slab reserves trailing NULL pointer, page-aligns without under-alloc, and respects max cap"
+          "negative": "[PASS] Memory_28_schedLiveSetCJCommandLineArgs/neg:omit_nul_slot: z3 SAT counterexample \u2014 n=1654, strTotal=524280",
+          "positive": "[PASS] Memory_28_schedLiveSetCJCommandLineArgs/fixed: z3 UNSAT \u2014 argv slab reserves trailing NULL pointer, page-aligns without under-alloc, and respects max cap"
         },
         "Memory_29_cjw_finalizer_register": {
-          "negative": "[PASS] Memory_29_cjw_finalizer_register/neg:no_pending_reserve: z3 SAT counterexample — capPend=1048575, isDup=False, nfin=1048570, npend=5",
-          "positive": "[PASS] Memory_29_cjw_finalizer_register/fixed: z3 UNSAT — pending finalizer queue pre-reserves >= npend+nfin+1 slots and unlocks on duplicate"
+          "negative": "[PASS] Memory_29_cjw_finalizer_register/neg:no_pending_reserve: z3 SAT counterexample \u2014 capPend=1048575, isDup=False, nfin=1048570, npend=5",
+          "positive": "[PASS] Memory_29_cjw_finalizer_register/fixed: z3 UNSAT \u2014 pending finalizer queue pre-reserves >= npend+nfin+1 slots and unlocks on duplicate"
         },
         "Memory_30_zCopySlotStream": {
-          "negative": "[PASS] Memory_30_zCopySlotStream/neg:always_forward: z3 SAT counterexample — copyLen=16, dst=1, off1=0, off2=8, src=0",
-          "positive": "[PASS] Memory_30_zCopySlotStream/fixed: z3 UNSAT — reverse iteration on right-shift overlap prevents slot clobbering and covers [0, copyLen)"
+          "negative": "[PASS] Memory_30_zCopySlotStream/neg:always_forward: z3 SAT counterexample \u2014 copyLen=16, dst=1, off1=0, off2=8, src=0",
+          "positive": "[PASS] Memory_30_zCopySlotStream/fixed: z3 UNSAT \u2014 reverse iteration on right-shift overlap prevents slot clobbering and covers [0, copyLen)"
         },
         "Memory_31_zUpdateDynamicTenuring": {
-          "negative": "[PASS] Memory_31_zUpdateDynamicTenuring/neg:drop_lastage_cap: z3 SAT counterexample — lastAge=2, maxAges=4, raw=4",
-          "positive": "[PASS] Memory_31_zUpdateDynamicTenuring/fixed: z3 UNSAT — dynamic tenuring threshold always stays within [min(1,upper), min(lastPopulatedAge+1, maxAges)]"
+          "negative": "[PASS] Memory_31_zUpdateDynamicTenuring/neg:drop_lastage_cap: z3 SAT counterexample \u2014 lastAge=2, maxAges=4, raw=4",
+          "positive": "[PASS] Memory_31_zUpdateDynamicTenuring/fixed: z3 UNSAT \u2014 dynamic tenuring threshold always stays within [min(1,upper), min(lastPopulatedAge+1, maxAges)]"
         },
         "Memory_32_elfVdsoClockGettime": {
-          "negative": "[PASS] Memory_32_elfVdsoClockGettime/neg:drop_size_wrap: z3 SAT counterexample — base=10, page=65536, size=18446744073709528896, sym=8",
-          "positive": "[PASS] Memory_32_elfVdsoClockGettime/fixed: z3 UNSAT — vDSO page roundup never wraps and returned entry address lies strictly in (base, base+size)"
+          "negative": "[PASS] Memory_32_elfVdsoClockGettime/neg:drop_size_wrap: z3 SAT counterexample \u2014 base=10, page=65536, size=18446744073709528896, sym=8",
+          "positive": "[PASS] Memory_32_elfVdsoClockGettime/fixed: z3 UNSAT \u2014 vDSO page roundup never wraps and returned entry address lies strictly in (base, base+size)"
         },
         "Memory_33_loaderSlotContainsAddr": {
-          "negative": "[PASS] Memory_33_loaderSlotContainsAddr/neg:closed_upper_bound: z3 SAT counterexample — addr=18446744073172680703, cb=1, ce=18446744073172680703",
-          "positive": "[PASS] Memory_33_loaderSlotContainsAddr/fixed: z3 UNSAT — half-open [begin, end) containment rejects addr==end and unlocks mutex on every path"
+          "negative": "[PASS] Memory_33_loaderSlotContainsAddr/neg:closed_upper_bound: z3 SAT counterexample \u2014 addr=18446744073172680703, cb=1, ce=18446744073172680703",
+          "positive": "[PASS] Memory_33_loaderSlotContainsAddr/fixed: z3 UNSAT \u2014 half-open [begin, end) containment rejects addr==end and unlocks mutex on every path"
         },
         "Memory_34_machoContainsRange": {
-          "negative": "[PASS] Memory_34_machoContainsRange/neg:drop_seg_nowrap: z3 SAT counterexample — addr=2, initprot=1, size=1, start=2, vmsize=18446744073709551615",
-          "positive": "[PASS] Memory_34_machoContainsRange/fixed: z3 UNSAT — Mach-O half-open range check equals exact 65-bit containment in mapped (initprot!=0) segment"
+          "negative": "[PASS] Memory_34_machoContainsRange/neg:drop_seg_nowrap: z3 SAT counterexample \u2014 addr=2, initprot=1, size=1, start=2, vmsize=18446744073709551615",
+          "positive": "[PASS] Memory_34_machoContainsRange/fixed: z3 UNSAT \u2014 Mach-O half-open range check equals exact 65-bit containment in mapped (initprot!=0) segment"
         },
         "Memory_35_findDirectExtensionData": {
-          "negative": "[PASS] Memory_35_findDirectExtensionData/neg:drop_gen_target: z3 SAT counterexample — edArgNum=0, edItf=0, generic=True, itf=0, whereFn=0",
-          "positive": "[PASS] Memory_35_findDirectExtensionData/fixed: z3 UNSAT — direct lookup rejects conditional extensions (whereFn!=0) and mismatched generic targets"
+          "negative": "[PASS] Memory_35_findDirectExtensionData/neg:drop_gen_target: z3 SAT counterexample \u2014 edArgNum=0, edItf=0, generic=True, itf=0, whereFn=0",
+          "positive": "[PASS] Memory_35_findDirectExtensionData/fixed: z3 UNSAT \u2014 direct lookup rejects conditional extensions (whereFn!=0) and mismatched generic targets"
         },
         "Memory_36_netSockStrToNetType": {
-          "negative": "[PASS] Memory_36_netSockStrToNetType/neg:null_returns_tcp: z3 SAT counterexample — b0=117, b1=100, b2=112, b3=0, b4=105, b5=110, b6=0, netStr=0",
-          "positive": "[PASS] Memory_36_netSockStrToNetType/fixed: z3 UNSAT — null netStr yields NET_TYPE_BUTT and tcp/udp/raw/domain map disjointly into [0..3]"
+          "negative": "[PASS] Memory_36_netSockStrToNetType/neg:null_returns_tcp: z3 SAT counterexample \u2014 b0=117, b1=100, b2=112, b3=0, b4=105, b5=110, b6=0, netStr=0",
+          "positive": "[PASS] Memory_36_netSockStrToNetType/fixed: z3 UNSAT \u2014 null netStr yields NET_TYPE_BUTT and tcp/udp/raw/domain map disjointly into [0..3]"
         },
         "Memory_37_netSockSendTimeout": {
-          "negative": "[PASS] Memory_37_netSockSendTimeout/neg:drop_len_guard: z3 SAT counterexample — buf=18446744073709551615, len=0",
-          "positive": "[PASS] Memory_37_netSockSendTimeout/fixed: z3 UNSAT — zero-length send rejected and io_uring completion error path always unlocks SCHDFD_EV_WRITE"
+          "negative": "[PASS] Memory_37_netSockSendTimeout/neg:drop_len_guard: z3 SAT counterexample \u2014 buf=18446744073709551615, len=0",
+          "positive": "[PASS] Memory_37_netSockSendTimeout/fixed: z3 UNSAT \u2014 zero-length send rejected and io_uring completion error path always unlocks SCHDFD_EV_WRITE"
         },
         "Memory_38_netSockSendtoTimeout": {
-          "negative": "[PASS] Memory_38_netSockSendtoTimeout/neg:allow_tcp_sendto: z3 SAT counterexample — buf=18446744073709551615, len=0, netType=0, saPtr=18446744073709551615, toAddrPtr=18446744073709551615",
-          "positive": "[PASS] Memory_38_netSockSendtoTimeout/fixed: z3 UNSAT — sendto rejects TCP, allows 0-byte UDP datagrams, and unlocks on EINTR timeout"
+          "negative": "[PASS] Memory_38_netSockSendtoTimeout/neg:allow_tcp_sendto: z3 SAT counterexample \u2014 buf=18446744073709551615, len=0, netType=0, saPtr=18446744073709551615, toAddrPtr=18446744073709551615",
+          "positive": "[PASS] Memory_38_netSockSendtoTimeout/fixed: z3 UNSAT \u2014 sendto rejects TCP, allows 0-byte UDP datagrams, and unlocks on EINTR timeout"
         },
         "Memory_39_widthSampleHost": {
-          "negative": "[PASS] Memory_39_widthSampleHost/neg:allow_zero_cpus: z3 SAT counterexample — dirLen=3625522703, logicalCpus=0, sufLen=3240323257",
-          "positive": "[PASS] Memory_39_widthSampleHost/fixed: z3 UNSAT — logicalCpus>=1 floor, 384B cgroup path budget, and >= memory pressure threshold hold"
+          "negative": "[PASS] Memory_39_widthSampleHost/neg:allow_zero_cpus: z3 SAT counterexample \u2014 dirLen=3625522703, logicalCpus=0, sufLen=3240323257",
+          "positive": "[PASS] Memory_39_widthSampleHost/fixed: z3 UNSAT \u2014 logicalCpus>=1 floor, 384B cgroup path budget, and >= memory pressure threshold hold"
         },
         "Memory_40_darwinEpollCtlCompat": {
-          "negative": "[PASS] Memory_40_darwinEpollCtlCompat/neg:drop_ev_clear: z3 SAT counterexample — delErr=2, events=2147483648",
-          "positive": "[PASS] Memory_40_darwinEpollCtlCompat/fixed: z3 UNSAT — EPOLLET maps bijectively to EV_CLEAR and EPOLL_CTL_MOD tolerates ENOENT on absent filter"
+          "negative": "[PASS] Memory_40_darwinEpollCtlCompat/neg:drop_ev_clear: z3 SAT counterexample \u2014 delErr=2, events=2147483648",
+          "positive": "[PASS] Memory_40_darwinEpollCtlCompat/fixed: z3 UNSAT \u2014 EPOLLET maps bijectively to EV_CLEAR and EPOLL_CTL_MOD tolerates ENOENT on absent filter"
         }
       },
       "script": "tla/rt_top_l0_memory_lifecycle/run.py",
@@ -62831,8 +62831,8 @@
       "exit_code": 0,
       "models": {
         "SpecExcConcurrency": {
-          "negative": "[TLC] PASS in 1.01s — 328 states generated, 200 distinct states found, 0 states left on queue.; negative control caught InvFinallyOverride violation",
-          "positive": "[TLC] PASS in 1.01s — 328 states generated, 200 distinct states found, 0 states left on queue.; negative control caught InvFinallyOverride violation"
+          "negative": "[TLC] PASS in 1.01s \u2014 328 states generated, 200 distinct states found, 0 states left on queue.; negative control caught InvFinallyOverride violation",
+          "positive": "[TLC] PASS in 1.01s \u2014 328 states generated, 200 distinct states found, 0 states left on queue.; negative control caught InvFinallyOverride violation"
         }
       },
       "script": "tla/spec_ch12_ch15_exc_concurrency/run_spec_ch12_ch15_exc_concurrency.py",
@@ -63451,7 +63451,7 @@
         }
       },
       "script": "tla/spec_tools_lsp_cjpm_incremental/run_spec_tools_lsp_cjpm_incremental.py",
-      "suite_hash": "848aa7725fa12ce94e3e7972d82027b4b0bcdaf15ec240fd1a09858a92a3f60f"
+      "suite_hash": "b042c4c3860c2a7c2b98a04b9f74e63f79d623fbe7022d032b39408254e66f16"
     },
     "tla/stdlib_binary_convert_math": {
       "args": [],
