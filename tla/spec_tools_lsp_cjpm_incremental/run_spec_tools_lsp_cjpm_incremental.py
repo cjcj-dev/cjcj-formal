@@ -37,11 +37,18 @@ def sources(root):
             ["git", "--no-optional-locks", "-C", str(root), *args],
             env=dict(os.environ, GIT_NO_LAZY_FETCH="1"), text=True, timeout=5)
 
+    def has_commit(rev):
+        return subprocess.run(
+            ["git", "--no-optional-locks", "-C", str(root), "cat-file", "-e", rev + "^{commit}"],
+            env=dict(os.environ, GIT_NO_LAZY_FETCH="1"),
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5,
+        ).returncode == 0
+
     head = git("rev-parse", "HEAD").strip() if (root / ".git").exists() else ""
     # The supplied worktree can be at the parent of the requested change.
     # Never combine files from two revisions or switch the user's checkout.
     pinned = bool(head and head != pin and
-                  (root == Path(DEFAULT).resolve() or not (root / MAP).exists()))
+                  ((root == Path(DEFAULT).resolve() and has_commit(pin)) or not (root / MAP).exists()))
     print(f"[TOOLS] {root} HEAD={head[:8] or 'unversioned'} "
           f"source={'git:' + pin if pinned else 'working tree'}")
     if head != pin and not pinned:
