@@ -254,6 +254,32 @@ PASS example: 5 proofs UNSAT, 5 negative controls caught"""
 
 
 class Report(unittest.TestCase):
+    def test_standalone_witness_view(self):
+        from stdlib_layout import witness_root
+
+        with tempfile.TemporaryDirectory() as tmp:
+            checkout = Path(tmp)
+            source = checkout / "libs/std/core/a.cj"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"package std.core\n")
+            with witness_root(checkout) as root:
+                view = root / "stdlib/libs/std/core/a.cj"
+                self.assertTrue(view.resolve().is_relative_to(root))
+                self.assertEqual(view.read_bytes(), source.read_bytes())
+                self.assertTrue((root / "runtime/src/Heap/z/zBarrier.cpp").is_file())
+                self.assertFalse((checkout / "stdlib").exists())
+            self.assertFalse(root.exists())
+
+    def test_standalone_paths_keep_witness_keys(self):
+        for name, old, rel in (("cjcj-std", "cangjie-runtime", "libs/std/core/a.cj"),
+                               ("cjcj-stdx", "cangjie-stdx", "src/stdx/net/a.cj")):
+            key = sc.ALIASES[name]
+            self.assertEqual(sc.ALIASES[old], key)
+            receipt = "stdlib/" + rel if key == "stdlib" else rel
+            self.assertEqual(next(sc.entries(dict(repo=name, file=rel)))[:2], (key, receipt))
+            self.assertEqual(next(sc.entries(dict(repo=old, file=receipt)))[:2], (key, receipt))
+            self.assertEqual(sc.checkout_path(key, receipt), rel)
+
     def test_every_repo_reaches_98_percent(self):
         report = json.loads((sc.HERE / "coverage_summary.json").read_text())
         for name, repo in report["repos"].items():

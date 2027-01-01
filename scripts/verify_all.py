@@ -37,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_source_anchors import PAIRED_SUITES, SIBLING_PROBES  # noqa: E402
+from stdlib_layout import witness_root  # noqa: E402
 
 BFS_SCRIPTS = [
     ("tla:existing", ROOT / "tla/existing/verify_formal.py"),
@@ -438,8 +439,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Unified runner for all cjcj-formal suites.")
     parser.add_argument("--rt", type=Path, help="cjcj-runtime checkout")
     parser.add_argument("--cjcj", type=Path, help="cjcj compiler checkout")
-    parser.add_argument("--stdlib", type=Path, help="cangjie-runtime checkout")
-    parser.add_argument("--stdx", type=Path, help="cangjie-stdx checkout")
+    parser.add_argument("--stdlib", type=Path, help="cjcj-std checkout (contains libs/std)")
+    parser.add_argument("--stdx", type=Path, help="cjcj-stdx checkout")
     parser.add_argument("--tools", type=Path, help="cjcj-tools checkout")
     parser.add_argument("--llvm", type=Path, help="cjcj-llvm checkout")
     parser.add_argument("--no-siblings", action="store_true", help="disable sibling auto-discovery")
@@ -472,6 +473,11 @@ def main() -> int:
             parser.error(f"--{key}: {val} is not a directory")
 
     repos = resolve_repos(args)
+    with witness_root(repos.get("stdlib")) as stdlib:
+        return verify(args, repos, stdlib)
+
+
+def verify(args, repos, stdlib):
     repo_args: list[str] = []
     step_env = dict(os.environ)
     step_env["FORMAL_ROOT"] = str(ROOT)
@@ -487,8 +493,12 @@ def main() -> int:
     for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
         if key in repos:
             repo_args.extend([f"--{key}", str(repos[key])])
-            for env_name in ENV_MAP[key]:
-                step_env[env_name] = str(repos[key])
+    # Only frozen suites need the old paths. ABI and coverage take real roots.
+    if stdlib is not None:
+        repos["stdlib"] = stdlib
+    for key in repos:
+        for env_name in ENV_MAP[key]:
+            step_env[env_name] = str(repos[key])
 
     def forward_repo_flags(flags: set[str]) -> list[str]:
         out: list[str] = []

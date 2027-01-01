@@ -9,8 +9,8 @@ and extends it across all 6 cjcj-dev repositories:
                       IRBuilderTypeInfo.cj CreateZExt & never CreateSExt for ti.align,
                       EmitPrespecializedTypeInfoRecord copies global attributes via
                       LLVMSelfhostGlobalVariableCopyAttributes)
-  3. cangjie-runtime: guard4 abi:stdlib (std.reflect TypeInfo offsets across 64/32-bit arches)
-  4. cangjie-stdx   : guard5 stdx (sessions.c no self-recursion in CJ_TLS_DYN_SetSession/AddSession,
+  3. cjcj-std       : guard4 abi:stdlib (std.reflect TypeInfo offsets across 64/32-bit arches)
+  4. cjcj-stdx      : guard5 stdx (sessions.c no self-recursion in CJ_TLS_DYN_SetSession/AddSession,
                       provider_helper.c GetCertSha256Hex avoids OPENSSL_secure_malloc,
                       tls_socket.cj keylessCallback uses ConcurrentHashMap)
   5. cjcj-tools     : guard6 tools (cjpm canonical Wasm target triples & wasm_target.cj anchors)
@@ -613,7 +613,8 @@ def cjcj_contract(cjcj, findings):
 
 
 def stdlib_contract(stdlib, findings):
-    table = load(stdlib, "stdlib/libs/std/reflect/*.cj", findings)
+    root = stdlib if (stdlib / "libs/std").is_dir() else stdlib / "stdlib"
+    table = load(root, "libs/std/reflect/*.cj", findings)
     off64, _ = layout(8)
     off32, _ = layout(4)
     checks = [("UUID_OFFSET", off64["uuid"], off32["uuid"]),
@@ -642,7 +643,7 @@ def stdlib_contract(stdlib, findings):
     expect(table, "TYPE_KIND_TEMP_ENUM", TEMP_ENUM, "stdlib", findings, lambda v: v & 0xFF)
 
 
-# ---- Guard 5: cangjie-stdx TLS native & keyless safety -------------------------------
+# ---- Guard 5: cjcj-stdx TLS native & keyless safety -------------------------------
 
 def stdx_contract(stdx, findings):
     # 5a. sessions.c: no self-recursion in CJ_TLS_DYN_SetSession / CJ_TLS_DYN_AddSession
@@ -791,8 +792,8 @@ def main():
     parser.add_argument("--rt", "--root", dest="rt", type=Path,
                         help="cjcj-runtime checkout")
     parser.add_argument("--cjcj", type=Path, help="cjcj compiler checkout")
-    parser.add_argument("--stdlib", type=Path, help="cangjie-runtime (stdlib) checkout")
-    parser.add_argument("--stdx", type=Path, help="cangjie-stdx checkout")
+    parser.add_argument("--stdlib", type=Path, help="cjcj-std checkout (contains libs/std)")
+    parser.add_argument("--stdx", type=Path, help="cjcj-stdx checkout")
     parser.add_argument("--tools", type=Path, help="cjcj-tools checkout")
     parser.add_argument("--llvm", type=Path, help="cjcj-llvm checkout")
     parser.add_argument("--no-siblings", action="store_true", help="skip auto-discovered sibling repos")
@@ -833,9 +834,9 @@ def main():
     extra_repos = [
         ("cjcj", "guard4 abi:cjcj", args.cjcj, ("cjcj", "wt_009_cjcj"),
          "packages/codegen/src", cjcj_contract),
-        ("stdlib", "guard4 abi:stdlib", args.stdlib, ("cangjie-runtime", "stdlib", "wt_009_stdlib"),
-         "stdlib/libs/std/reflect", stdlib_contract),
-        ("stdx", "guard5 stdx", args.stdx, ("cangjie-stdx", "stdx"),
+        ("stdlib", "guard4 abi:stdlib", args.stdlib, ("cjcj-std", "stdlib"),
+         "libs/std/reflect", stdlib_contract),
+        ("stdx", "guard5 stdx", args.stdx, ("cjcj-stdx", "stdx"),
          "src/stdx/net/tls", stdx_contract),
         ("tools", "guard6 tools", args.tools, ("cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"),
          "packages/cjpm/src/config/wasm_target.cj", tools_contract),

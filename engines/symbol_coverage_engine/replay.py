@@ -15,6 +15,9 @@ from pathlib import Path
 
 from symbol_coverage import BUILD, FORMAL, HERE, REPOS, checkout, digest, fingerprint, sources
 
+sys.path.insert(0, str(FORMAL / "scripts"))
+from stdlib_layout import witness_root
+
 TMP = BUILD / ".tmp_work"
 ROOTS = {k: checkout(k) for k in REPOS}
 ROOTS["llvm"] = Path(os.environ.get("LLVM_ROOT", BUILD / "wt_010_fix_w25_llvm")).resolve()
@@ -95,6 +98,8 @@ def execute(task):
             stdout=log.decode(errors="replace"),
         )
         if label.startswith("cbmc"):
+            # native_profiles replays these compiler arguments after the view expires.
+            record["stdlib_root"] = str(ROOTS["stdlib"])
             record["commands"] = [json.loads(f.read_text()) for f in Path(td).glob("gcc-*.json")]
         target.write_text(json.dumps(record, ensure_ascii=False))
         print(label, rc, flush=True)
@@ -118,7 +123,7 @@ def jobs():
         yield str(file.parent.relative_to(FORMAL)), file, args
 
 
-if __name__ == "__main__":
+def main():
     (HERE / "runs").mkdir(exist_ok=True)
     index = HERE / "runs" / "sources.json"
     before = {k + "/" + rel: digest(p) for k, rel, p in sources()}
@@ -134,3 +139,9 @@ if __name__ == "__main__":
     if before != {k + "/" + rel: digest(p) for k, rel, p in sources()}:
         sys.exit("Sources changed during replay. Discard these results.")
     index.write_text(json.dumps(before, sort_keys=True))
+
+
+if __name__ == "__main__":
+    with witness_root(ROOTS["stdlib"]) as stdlib:
+        ROOTS["stdlib"] = stdlib
+        main()

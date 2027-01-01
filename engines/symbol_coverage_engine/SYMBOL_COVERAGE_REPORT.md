@@ -4,8 +4,8 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | cjcj-runtime | 14 | 142 | 4,840 | 5 | 0 | 4,835 | 0 | 99.90% | 13,434 | 0 |
 | cjcj | 24 | 802 | 25,186 | 75 | 0 | 25,096 | 15 | 99.70% | 94,381 | 0 |
-| cangjie-runtime | 49 | 568 | 14,084 | 223 | 8 | 13,668 | 185 | 98.36% | 24,186 | 0 |
-| cangjie-stdx | 48 | 358 | 8,843 | 76 | 1 | 8,434 | 332 | 99.13% | 19,520 | 0 |
+| cjcj-std | 49 | 568 | 14,084 | 223 | 8 | 13,668 | 185 | 98.36% | 24,186 | 0 |
+| cjcj-stdx | 48 | 358 | 8,843 | 76 | 1 | 8,434 | 332 | 99.13% | 19,520 | 0 |
 | cjcj-tools | 10 | 241 | 3,340 | 11 | 2 | 3,327 | 0 | 99.61% | 15,072 | 0 |
 | **合计** | 145 | 2,111 | 56,293 | 390 | 11 | 55,360 | 532 | 99.29% | 166,593 | 0 |
 
@@ -88,62 +88,62 @@
 | 49 | 0 | `CjoDiagnostics.GetSourceManager` | `packages/modules/src/CjoServices.cj:11:5` |
 | 50 | 0 | `CjoDiagnostics.GetErrorCount` | `packages/modules/src/CjoServices.cj:12:5` |
 
-## cangjie-runtime · L0 决策点最多的 50 个符号
+## cjcj-std · L0 决策点最多的 50 个符号
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 0 | `Node.toTokens` | `stdlib/libs/std/ast/nodes.cj:36:12` |
-| 2 | 0 | `ToBytes.toBytes` | `stdlib/libs/std/ast/to_bytes.cj:12:5` |
-| 3 | 0 | `SwapEndianOrder.swapBytes` | `stdlib/libs/std/binary/binary.cj:61:5` |
-| 4 | 0 | `ReadOnlyList.first` | `stdlib/libs/std/collection/list_interface.cj:17:5` |
-| 5 | 0 | `ReadOnlyList.last` | `stdlib/libs/std/collection/list_interface.cj:18:5` |
-| 6 | 0 | `List.clear` | `stdlib/libs/std/collection/list_interface.cj:78:5` |
-| 7 | 0 | `MapEntryView.key` | `stdlib/libs/std/collection/map_interface.cj:17:5` |
-| 8 | 0 | `MapEntryView.value` | `stdlib/libs/std/collection/map_interface.cj:18:9` |
-| 9 | 0 | `ReadOnlyMap.keys` | `stdlib/libs/std/collection/map_interface.cj:43:5` |
-| 10 | 0 | `ReadOnlyMap.values` | `stdlib/libs/std/collection/map_interface.cj:44:5` |
-| 11 | 0 | `Map.clear` | `stdlib/libs/std/collection/map_interface.cj:156:5` |
-| 12 | 0 | `OrderedMap.first` | `stdlib/libs/std/collection/map_interface.cj:321:5` |
-| 13 | 0 | `OrderedMap.last` | `stdlib/libs/std/collection/map_interface.cj:322:5` |
-| 14 | 0 | `OrderedMap.removeFirst` | `stdlib/libs/std/collection/map_interface.cj:323:5` |
-| 15 | 0 | `OrderedMap.removeLast` | `stdlib/libs/std/collection/map_interface.cj:324:5` |
-| 16 | 0 | `Deque.first` | `stdlib/libs/std/collection/queue.cj:28:5` |
-| 17 | 0 | `Deque.last` | `stdlib/libs/std/collection/queue.cj:35:5` |
-| 18 | 0 | `Queue.remove` | `stdlib/libs/std/collection/queue.cj:89:5` |
-| 19 | 0 | `Set.clear` | `stdlib/libs/std/collection/set_interface.cj:81:5` |
-| 20 | 0 | `OrderedSet.first` | `stdlib/libs/std/collection/set_interface.cj:94:5` |
-| 21 | 0 | `OrderedSet.last` | `stdlib/libs/std/collection/set_interface.cj:95:5` |
-| 22 | 0 | `OrderedSet.removeFirst` | `stdlib/libs/std/collection/set_interface.cj:96:5` |
-| 23 | 0 | `OrderedSet.removeLast` | `stdlib/libs/std/collection/set_interface.cj:97:5` |
-| 24 | 0 | `CJ_CORE_AtExitCallbackListLock` | `stdlib/libs/std/core/atexit.cj:15:9` |
-| 25 | 0 | `CJ_CORE_AtExitCallbackListUnlook` | `stdlib/libs/std/core/atexit.cj:18:9` |
-| 26 | 0 | `Collection.size` | `stdlib/libs/std/core/collection.cj:20:5` |
-| 27 | 0 | `Collection.isEmpty` | `stdlib/libs/std/core/collection.cj:23:5` |
-| 28 | 0 | `Countable.position` | `stdlib/libs/std/core/countable.cj:18:5` |
-| 29 | 0 | `CJ_CORE_PrintOomHint` | `stdlib/libs/std/core/future.cj:24:9` |
-| 30 | 0 | `ThreadContext.end` | `stdlib/libs/std/core/future.cj:204:5` |
-| 31 | 0 | `ThreadContext.hasEnded` | `stdlib/libs/std/core/future.cj:205:5` |
-| 32 | 0 | `Hashable.hashCode` | `stdlib/libs/std/core/hashable.cj:12:5` |
-| 33 | 0 | `Hasher.finish` | `stdlib/libs/std/core/hashable.cj:985:5` |
-| 34 | 0 | `Hasher.reset` | `stdlib/libs/std/core/hashable.cj:986:9` |
-| 35 | 0 | `Iterable.iterator` | `stdlib/libs/std/core/iterator.cj:16:5` |
-| 36 | 0 | `Iterator.next` | `stdlib/libs/std/core/iterator.cj:32:12` |
-| 37 | 0 | `sizeOfType` | `stdlib/libs/std/core/libc.cj:12:1` |
-| 38 | 0 | `alignOfType` | `stdlib/libs/std/core/libc.cj:15:1` |
-| 39 | 0 | `CJ_CONSOLE_ClearstdInerr` | `stdlib/libs/std/core/native.cj:21:9` |
-| 40 | 0 | `CJ_CORE_Abort` | `stdlib/libs/std/core/native.cj:56:9` |
-| 41 | 0 | `zeroValue` | `stdlib/libs/std/core/object.cj:48:15` |
-| 42 | 0 | `zeroValue2` | `stdlib/libs/std/core/object.cj:52:15` |
-| 43 | 0 | `referenceWaitPending` | `stdlib/libs/std/core/reference.cj:243:1` |
-| 44 | 0 | `referenceRuntimeRunning` | `stdlib/libs/std/core/reference.cj:245:1` |
-| 45 | 0 | `referenceNanoTime` | `stdlib/libs/std/core/reference.cj:247:1` |
-| 46 | 0 | `isThreadObjectInited` | `stdlib/libs/std/core/thread.cj:13:1` |
-| 47 | 0 | `getThreadObject` | `stdlib/libs/std/core/thread.cj:17:1` |
-| 48 | 0 | `dumpAllThreadsInfo` | `stdlib/libs/std/core/thread.cj:21:1` |
-| 49 | 0 | `dumpCurrentThreadInfo` | `stdlib/libs/std/core/thread.cj:25:1` |
-| 50 | 0 | `ToString.toString` | `stdlib/libs/std/core/to_string.cj:18:5` |
+| 1 | 0 | `Node.toTokens` | `libs/std/ast/nodes.cj:36:12` |
+| 2 | 0 | `ToBytes.toBytes` | `libs/std/ast/to_bytes.cj:12:5` |
+| 3 | 0 | `SwapEndianOrder.swapBytes` | `libs/std/binary/binary.cj:61:5` |
+| 4 | 0 | `ReadOnlyList.first` | `libs/std/collection/list_interface.cj:17:5` |
+| 5 | 0 | `ReadOnlyList.last` | `libs/std/collection/list_interface.cj:18:5` |
+| 6 | 0 | `List.clear` | `libs/std/collection/list_interface.cj:78:5` |
+| 7 | 0 | `MapEntryView.key` | `libs/std/collection/map_interface.cj:17:5` |
+| 8 | 0 | `MapEntryView.value` | `libs/std/collection/map_interface.cj:18:9` |
+| 9 | 0 | `ReadOnlyMap.keys` | `libs/std/collection/map_interface.cj:43:5` |
+| 10 | 0 | `ReadOnlyMap.values` | `libs/std/collection/map_interface.cj:44:5` |
+| 11 | 0 | `Map.clear` | `libs/std/collection/map_interface.cj:156:5` |
+| 12 | 0 | `OrderedMap.first` | `libs/std/collection/map_interface.cj:321:5` |
+| 13 | 0 | `OrderedMap.last` | `libs/std/collection/map_interface.cj:322:5` |
+| 14 | 0 | `OrderedMap.removeFirst` | `libs/std/collection/map_interface.cj:323:5` |
+| 15 | 0 | `OrderedMap.removeLast` | `libs/std/collection/map_interface.cj:324:5` |
+| 16 | 0 | `Deque.first` | `libs/std/collection/queue.cj:28:5` |
+| 17 | 0 | `Deque.last` | `libs/std/collection/queue.cj:35:5` |
+| 18 | 0 | `Queue.remove` | `libs/std/collection/queue.cj:89:5` |
+| 19 | 0 | `Set.clear` | `libs/std/collection/set_interface.cj:81:5` |
+| 20 | 0 | `OrderedSet.first` | `libs/std/collection/set_interface.cj:94:5` |
+| 21 | 0 | `OrderedSet.last` | `libs/std/collection/set_interface.cj:95:5` |
+| 22 | 0 | `OrderedSet.removeFirst` | `libs/std/collection/set_interface.cj:96:5` |
+| 23 | 0 | `OrderedSet.removeLast` | `libs/std/collection/set_interface.cj:97:5` |
+| 24 | 0 | `CJ_CORE_AtExitCallbackListLock` | `libs/std/core/atexit.cj:15:9` |
+| 25 | 0 | `CJ_CORE_AtExitCallbackListUnlook` | `libs/std/core/atexit.cj:18:9` |
+| 26 | 0 | `Collection.size` | `libs/std/core/collection.cj:20:5` |
+| 27 | 0 | `Collection.isEmpty` | `libs/std/core/collection.cj:23:5` |
+| 28 | 0 | `Countable.position` | `libs/std/core/countable.cj:18:5` |
+| 29 | 0 | `CJ_CORE_PrintOomHint` | `libs/std/core/future.cj:24:9` |
+| 30 | 0 | `ThreadContext.end` | `libs/std/core/future.cj:204:5` |
+| 31 | 0 | `ThreadContext.hasEnded` | `libs/std/core/future.cj:205:5` |
+| 32 | 0 | `Hashable.hashCode` | `libs/std/core/hashable.cj:12:5` |
+| 33 | 0 | `Hasher.finish` | `libs/std/core/hashable.cj:985:5` |
+| 34 | 0 | `Hasher.reset` | `libs/std/core/hashable.cj:986:9` |
+| 35 | 0 | `Iterable.iterator` | `libs/std/core/iterator.cj:16:5` |
+| 36 | 0 | `Iterator.next` | `libs/std/core/iterator.cj:32:12` |
+| 37 | 0 | `sizeOfType` | `libs/std/core/libc.cj:12:1` |
+| 38 | 0 | `alignOfType` | `libs/std/core/libc.cj:15:1` |
+| 39 | 0 | `CJ_CONSOLE_ClearstdInerr` | `libs/std/core/native.cj:21:9` |
+| 40 | 0 | `CJ_CORE_Abort` | `libs/std/core/native.cj:56:9` |
+| 41 | 0 | `zeroValue` | `libs/std/core/object.cj:48:15` |
+| 42 | 0 | `zeroValue2` | `libs/std/core/object.cj:52:15` |
+| 43 | 0 | `referenceWaitPending` | `libs/std/core/reference.cj:243:1` |
+| 44 | 0 | `referenceRuntimeRunning` | `libs/std/core/reference.cj:245:1` |
+| 45 | 0 | `referenceNanoTime` | `libs/std/core/reference.cj:247:1` |
+| 46 | 0 | `isThreadObjectInited` | `libs/std/core/thread.cj:13:1` |
+| 47 | 0 | `getThreadObject` | `libs/std/core/thread.cj:17:1` |
+| 48 | 0 | `dumpAllThreadsInfo` | `libs/std/core/thread.cj:21:1` |
+| 49 | 0 | `dumpCurrentThreadInfo` | `libs/std/core/thread.cj:25:1` |
+| 50 | 0 | `ToString.toString` | `libs/std/core/to_string.cj:18:5` |
 
-## cangjie-stdx · L0 决策点最多的 50 个符号
+## cjcj-stdx · L0 决策点最多的 50 个符号
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|

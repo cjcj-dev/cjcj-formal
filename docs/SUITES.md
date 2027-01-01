@@ -92,7 +92,7 @@
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
 | `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
-### `cangjie-runtime` 标准库（32 组 / 33 规约）
+### `cjcj-std` 标准库（32 组 / 33 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/stdlib_concurrent` | 并发哈希表条带锁、可重入读写锁等（3 规约） |
@@ -128,7 +128,7 @@
 | `tla/stdlib_top_l0_wave32` | Wave 32 Top-L0：`stdlib` 50 个高决策点符号（50 定理 + 50 反例，6 项见证） |
 | `tla/stdx_tools_top_l0_wave32` | Wave 32 Top-L0：`stdx`/`tools` 50 个高决策点符号（50 定理 + 50 反例，5 项见证） |
 
-### `cangjie-stdx`（26 组 / 29 规约）
+### `cjcj-stdx`（26 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/wasm_tls` | `TlsSessionWatchdog` 等 2 规约 |
@@ -295,8 +295,8 @@
 |---|---|
 | cjcj | `vcgen/vcgen_cjcj_frontend` 12,252、`vcgen/vcgen_cjcj_backend` 7,980、`vcgen/vcgen_cjcj_ext` 4,707 |
 | cjcj-runtime | `vcgen/vcgen_runtime` 1,962、`vcgen/vcgen_runtime_ext` 2,451 |
-| cangjie-runtime | `vcgen/vcgen_stdlib` 11,061、`vcgen/vcgen_stdlib_ext` 1,669 |
-| cangjie-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls`（W35）1,125 |
+| cjcj-std | `vcgen/vcgen_stdlib` 11,061、`vcgen/vcgen_stdlib_ext` 1,669 |
+| cjcj-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls`（W35）1,125 |
 | cjcj-tools | `vcgen/vcgen_tools` 2,495、`vcgen/vcgen_tools_ext` 637 |
 
 Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，Wave 37 新增 2,363 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
@@ -321,6 +321,6 @@ Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，W
 
 ## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
-- `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
+- `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cjcj-std`、`cjcj-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
 - `scripts/check_source_anchors.py`：扫描全部 252 份 `anchors.json`，验证 72,340 条文件锚点与其标注符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，142/142 文件 100%）与 `cjcj` 核心包（17/17，714/714 文件 100%）覆盖率门禁。

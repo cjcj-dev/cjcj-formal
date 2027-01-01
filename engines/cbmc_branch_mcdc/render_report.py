@@ -113,7 +113,7 @@ After the existing workflow installs CBMC and checks out the pinned dependencies
 
 ```sh
 COVERAGE_TMPDIR="$RUNNER_TEMP" python3 "$COVERAGE_DIR/run_cbmc_branch_coverage.py" \\
-  --mode=cbmc --formal "$PWD" --stdlib repos/cangjie-runtime --stdx repos/cangjie-stdx \\
+  --mode=cbmc --formal "$PWD" --stdlib repos/cjcj-std --stdx repos/cjcj-stdx \\
   --min-branch-pct 18 --output "$COVERAGE_DIR/cbmc_coverage.json"
 ```
 ''')

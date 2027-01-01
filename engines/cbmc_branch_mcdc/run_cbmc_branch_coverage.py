@@ -15,6 +15,9 @@ import tempfile
 
 from suite import DEFAULT, HERE, matrix, pinned
 
+sys.path.insert(0, str(HERE.parents[1] / 'scripts'))
+from stdlib_layout import witness_root
+
 os.environ['TMPDIR'] = os.environ.get('COVERAGE_TMPDIR', '/root/cj_build/.tmp_work')
 os.environ['LC_ALL'] = 'C'
 os.environ.pop('CJ_KEYLESS_DEBUG', None)
@@ -266,15 +269,15 @@ def gate(row, percent):
 
 def collect(opts):
     formal = opts.formal.resolve()
-    lib = pinned(formal, 'runtime', 'cangjie_runtime', 'stdlib/libs/std', opts.stdlib)
-    x = pinned(formal, 'stdx', 'cangjie_stdx', 'src/stdx', opts.stdx)
-    roots = dict(cbmc=formal/'cbmc', stdlib=lib, stdx=x)
+    lib = pinned(formal, 'std', 'cjcj-std', 'libs/std', opts.stdlib)
+    x = pinned(formal, 'stdx', 'cjcj-stdx', 'src/stdx', opts.stdx)
     native_mode = opts.mode == 'llvm-cov'
     tool = 'clang' if native_mode else opts.cbmc
     version = run([tool, '--version'], HERE).splitlines()[0]
-    with tempfile.TemporaryDirectory(dir=HERE, prefix='.profiles-') as tmp:
+    with tempfile.TemporaryDirectory(dir=HERE, prefix='.profiles-') as tmp, witness_root(lib) as view:
         work = Path(tmp)
-        builds = list(matrix(formal, lib, x, work))
+        roots = dict(cbmc=formal/'cbmc', stdlib=view/'stdlib', stdx=x)
+        builds = list(matrix(formal, view, x, work))
         sources = set((formal/'cbmc').glob('*/harness_*.c'))
         if len(sources) != 46 or sources != {b.source for b in builds}:
             raise ValueError('Harness inventory differs from the expected 46-source matrix')
@@ -285,6 +288,7 @@ def collect(opts):
             runs = [future.result() for future in futures]
     for build, row in zip(builds, runs):
         row['build_defines'] = [f for f in build.flags if f.startswith('-D') and '=' not in f]
+    roots['stdlib'] = lib
     report = dict(mode=opts.mode, tool=version, roots={k: str(v) for k, v in roots.items()},
                   harness_count=len(sources), configuration_count=len(builds), runs=runs,
                   **aggregate(runs, 'files'))
@@ -304,8 +308,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--mode', choices=['auto', 'cbmc', 'llvm-cov'], default='auto')
     p.add_argument('--formal', type=Path, default=DEFAULT)
-    p.add_argument('--stdlib', type=Path, help='cangjie-runtime checkout, defaults to archived pin')
-    p.add_argument('--stdx', type=Path, help='cangjie-stdx checkout, defaults to archived pin')
+    p.add_argument('--stdlib', type=Path, help='cjcj-std checkout, defaults to archived pin')
+    p.add_argument('--stdx', type=Path, help='cjcj-stdx checkout, defaults to archived pin')
     p.add_argument('--cbmc', default=shutil.which('cbmc'), help='path to CBMC 6.6.0')
     p.add_argument('--jobs', type=int, default=5)
     p.add_argument('--timeout', type=int, default=240, help='seconds per CBMC job')

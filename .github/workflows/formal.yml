@@ -49,21 +49,49 @@ jobs:
 
           with open("pins.json", encoding="utf-8") as f:
               pins = json.load(f)
-          repos = pins.get("repos", {})
-
-          mapping = {
-              "cjcj_sha": repos.get("cjcj", {}).get("sha", "master"),
-              "rt_sha": repos.get("cjcjRuntime", {}).get("sha", "master"),
-              "stdlib_sha": repos.get("runtime", {}).get("sha", "master"),
-              "stdx_sha": repos.get("stdx", {}).get("sha", "master"),
-              "tools_sha": repos.get("tools", {}).get("sha", "master"),
-              "llvm_sha": repos.get("llvm", {}).get("sha", "master"),
-          }
+          repos = pins["repos"]
+          # Never fall back to a moving branch for source-bound receipts.
+          keys = {"cjcj": "cjcj", "rt": "cjcjRuntime", "stdlib": "std",
+                  "stdx": "stdx", "tools": "tools", "llvm": "llvm"}
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              for k, v in mapping.items():
-                  out.write(f"{k}={v}\n")
-                  print(f"{k}={v}")
+              for name, key in keys.items():
+                  repo = repos[key]
+                  print(f"{name}_sha={repo['sha']}", file=out)
+                  print(f"{repo['url']} replay={repo['sha']}")
+                  if key in ("cjcjRuntime", "std", "stdx", "tools"):
+                      print(f"{name}_master={repo['masterSha']}", file=out)
           PY
+      # Check published master layouts independently of the frozen replay commits.
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-std
+          ref: ${{ steps.pins.outputs.stdlib_master }}
+          path: published/cjcj-std
+          sparse-checkout: libs/std/reflect
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-stdx
+          ref: ${{ steps.pins.outputs.stdx_master }}
+          path: published/cjcj-stdx
+          sparse-checkout: src/stdx/net/tls
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-runtime
+          ref: ${{ steps.pins.outputs.rt_master }}
+          path: published/cjcj-runtime
+          sparse-checkout: include
+      - uses: actions/checkout@v4
+        with:
+          repository: cjcj-dev/cjcj-tools
+          ref: ${{ steps.pins.outputs.tools_master }}
+          path: published/cjcj-tools
+          sparse-checkout: packages/cjpm
+      - name: Check standalone master snapshots
+        run: |
+          test -s published/cjcj-std/libs/std/reflect/constants.cj
+          test -s published/cjcj-stdx/src/stdx/net/tls/sessions.cj
+          test -s published/cjcj-runtime/include/Cangjie.h
+          test -s published/cjcj-tools/packages/cjpm/cjpm.toml
 
   verify-tla-bfs:
     name: Suite 1a — TLA+ BFS & Z3 (Shard ${{ matrix.shard }}/${{ matrix.total }})
@@ -91,15 +119,15 @@ jobs:
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: cjcj-dev/cangjie-runtime
+          repository: cjcj-dev/cjcj-std
           ref: ${{ needs.pins.outputs.stdlib_sha }}
-          path: repos/cangjie-runtime
+          path: repos/cjcj-std
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: cjcj-dev/cangjie-stdx
+          repository: cjcj-dev/cjcj-stdx
           ref: ${{ needs.pins.outputs.stdx_sha }}
-          path: repos/cangjie-stdx
+          path: repos/cjcj-stdx
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
@@ -259,8 +287,8 @@ jobs:
             --require-tlc \
             --rt repos/cjcj-runtime \
             --cjcj repos/cjcj \
-            --stdlib repos/cangjie-runtime \
-            --stdx repos/cangjie-stdx \
+            --stdlib repos/cjcj-std \
+            --stdx repos/cjcj-stdx \
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
             | tee formal_tla_bfs_${{ matrix.shard }}.log
@@ -338,15 +366,15 @@ jobs:
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: cjcj-dev/cangjie-runtime
+          repository: cjcj-dev/cjcj-std
           ref: ${{ needs.pins.outputs.stdlib_sha }}
-          path: repos/cangjie-runtime
+          path: repos/cjcj-std
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: cjcj-dev/cangjie-stdx
+          repository: cjcj-dev/cjcj-stdx
           ref: ${{ needs.pins.outputs.stdx_sha }}
-          path: repos/cangjie-stdx
+          path: repos/cjcj-stdx
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - name: Install GCC, Clang, Z3 & CBMC 6.6.0
         run: |
@@ -369,8 +397,8 @@ jobs:
             --no-siblings \
             --require-cbmc \
             --rt repos/cjcj-runtime \
-            --stdlib repos/cangjie-runtime \
-            --stdx repos/cangjie-stdx \
+            --stdlib repos/cjcj-std \
+            --stdx repos/cjcj-stdx \
             | tee formal_cbmc.log
       - name: Publish CBMC Summary
         if: always()
@@ -410,15 +438,15 @@ jobs:
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: cjcj-dev/cangjie-runtime
+          repository: cjcj-dev/cjcj-std
           ref: ${{ needs.pins.outputs.stdlib_sha }}
-          path: repos/cangjie-runtime
+          path: repos/cjcj-std
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
-          repository: cjcj-dev/cangjie-stdx
+          repository: cjcj-dev/cjcj-stdx
           ref: ${{ needs.pins.outputs.stdx_sha }}
-          path: repos/cangjie-stdx
+          path: repos/cjcj-stdx
           token: ${{ secrets.CJCJ_REPO_TOKEN || github.token }}
       - uses: actions/checkout@v4
         with:
@@ -576,8 +604,8 @@ jobs:
             --require-all-repos \
             --rt repos/cjcj-runtime \
             --cjcj repos/cjcj \
-            --stdlib repos/cangjie-runtime \
-            --stdx repos/cangjie-stdx \
+            --stdlib repos/cjcj-std \
+            --stdx repos/cjcj-stdx \
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
             ${EXTRA_FLAGS} \
@@ -590,8 +618,8 @@ jobs:
             --require-all-repos \
             --rt repos/cjcj-runtime \
             --cjcj repos/cjcj \
-            --stdlib repos/cangjie-runtime \
-            --stdx repos/cangjie-stdx \
+            --stdlib repos/cjcj-std \
+            --stdx repos/cjcj-stdx \
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
             | tee -a formal_llvm_abi.log
@@ -604,16 +632,16 @@ jobs:
             --coverage-md formal_coverage.md \
             --rt repos/cjcj-runtime \
             --cjcj repos/cjcj \
-            --stdlib repos/cangjie-runtime \
-            --stdx repos/cangjie-stdx \
+            --stdlib repos/cjcj-std \
+            --stdx repos/cjcj-stdx \
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
             | tee -a formal_llvm_abi.log
       - name: Verify Step A/B/C Offline Engines & Z3 SMT2 Replay
         run: |
           python3 -B engines/symbol_coverage_engine/symbol_coverage.py \
-            --rt repos/cjcj-runtime --cjcj repos/cjcj --stdlib repos/cangjie-runtime \
-            --stdx repos/cangjie-stdx --tools repos/cjcj-tools \
+            --rt repos/cjcj-runtime --cjcj repos/cjcj --stdlib repos/cjcj-std \
+            --stdx repos/cjcj-stdx --tools repos/cjcj-tools \
             --markdown "$RUNNER_TEMP/symbol-coverage.md"
           diff -u engines/symbol_coverage_engine/SYMBOL_COVERAGE_REPORT.md "$RUNNER_TEMP/symbol-coverage.md"
           (cd engines/symbol_coverage_engine && python3 -B -m unittest test_symbol_coverage)
@@ -646,8 +674,8 @@ jobs:
             echo "|---|---|"
             echo "| cjcj | \`${{ needs.pins.outputs.cjcj_sha }}\` |"
             echo "| cjcj-runtime | \`${{ needs.pins.outputs.rt_sha }}\` |"
-            echo "| cangjie-runtime | \`${{ needs.pins.outputs.stdlib_sha }}\` |"
-            echo "| cangjie-stdx | \`${{ needs.pins.outputs.stdx_sha }}\` |"
+            echo "| cjcj-std | \`${{ needs.pins.outputs.stdlib_sha }}\` |"
+            echo "| cjcj-stdx | \`${{ needs.pins.outputs.stdx_sha }}\` |"
             echo "| cjcj-tools | \`${{ needs.pins.outputs.tools_sha }}\` |"
             echo "| cjcj-llvm | \`${{ needs.pins.outputs.llvm_sha }}\` |"
             echo ""

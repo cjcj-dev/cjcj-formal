@@ -8,8 +8,8 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | cjcj-runtime | 142 | 4,840 | 5 | 0 | 4,835 | 0 | 4,835 | **99.90%** |
 | cjcj | 802 | 25,186 | 75 | 0 | 25,096 | 15 | 25,111 | **99.70%** |
-| cangjie-runtime | 568 | 14,084 | 223 | 8 | 13,668 | 185 | 13,853 | **98.36%** |
-| cangjie-stdx | 358 | 8,843 | 76 | 1 | 8,434 | 332 | 8,766 | **99.13%** |
+| cjcj-std | 568 | 14,084 | 223 | 8 | 13,668 | 185 | 13,853 | **98.36%** |
+| cjcj-stdx | 358 | 8,843 | 76 | 1 | 8,434 | 332 | 8,766 | **99.13%** |
 | cjcj-tools | 241 | 3,340 | 11 | 2 | 3,327 | 0 | 3,327 | **99.61%** |
 | **合计** | 2,111 | 56,293 | 390 | 11 | 55,360 | 532 | 55,892 | **99.29%** |
 
@@ -31,14 +31,18 @@
 
 ## 快速运行
 
+按 [pins.json](pins.json) 中各仓库的 `sha` 检出验证版本。[cjcj-std](https://github.com/cjcj-dev/cjcj-std/tree/master/libs/std) 和 [cjcj-stdx](https://github.com/cjcj-dev/cjcj-stdx/tree/master/src/stdx) 的开发分支均为 `master`。`--stdlib` 和 `--stdx` 分别传入包含 `libs/std/` 和 `src/stdx/` 的仓库根目录。CI 另用 `masterSha` 检查四个独立仓库的发布布局；上面的覆盖率只适用于 `sha` 对应的验证版本。
+
 ```bash
 TMPDIR=/tmp python3 scripts/verify_all.py \
   --require-tlc --require-cbmc --require-all-repos \
   --min-rt-pkg-pct 100 --min-compiler-pkg-pct 100 \
   --rt /path/to/cjcj-runtime --cjcj /path/to/cjcj \
-  --stdlib /path/to/cangjie-runtime --stdx /path/to/cangjie-stdx \
+  --stdlib /path/to/cjcj-std --stdx /path/to/cjcj-stdx \
   --tools /path/to/cjcj-tools --llvm /path/to/cjcj-llvm
 ```
+
+`cjcj-std@09843ee` 的根树与拆分前 `9343ef9:stdlib` 相同。运行器在临时目录中还原历史清单使用的 `stdlib/` 前缀，不修改检出目录或 Z3 收据。`ObjectPoolWeakRef` 还会检查旧运行时 `9343ef9:runtime/src/Heap/z/zBarrier.cpp` 的[原始快照](fixtures/9343ef9/zBarrier.cpp.txt)，由 [stdlib_layout.py](scripts/stdlib_layout.py) 校验 SHA-256；此项不验证当前运行时。
 
 ## 文档与报告
 

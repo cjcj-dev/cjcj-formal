@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from replay import FORMAL, HERE, ROOTS, TMP
+from replay import FORMAL, HERE, ROOTS, TMP, witness_root
 
 
 def commands(p, row):
@@ -41,6 +41,8 @@ def commands(p, row):
             )
     else:
         for cwd, args in row["commands"]:
+            if "stdlib_root" in row:
+                args = [a.replace(row["stdlib_root"], str(ROOTS["stdlib"])) for a in args]
             if any(a.startswith(("-DNEG", "-DFIND", "-DBUG", "-DMUTANT", "-DREACH")) for a in args):
                 continue
             if "-o" not in args:
@@ -118,7 +120,9 @@ def main():
 
 if __name__ == "__main__":
     if "--inside" in sys.argv:
-        main()
+        with witness_root(ROOTS["stdlib"]) as stdlib:
+            ROOTS["stdlib"] = stdlib
+            main()
     else:
         with tempfile.TemporaryDirectory(dir=HERE) as work:
             out = subprocess.check_output(

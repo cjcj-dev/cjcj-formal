@@ -26,8 +26,9 @@ FORMAL = HERE.parents[1] if HERE.parent.name == "engines" else (HERE.parent if H
 REPOS = {
     "rt": ("cjcj-runtime", "wt_010_int_rt", "packages"),
     "cjcj": ("cjcj", "wt_010_int_cjcj", "packages"),
-    "stdlib": ("cangjie-runtime", "wt_010_int_stdlib", "stdlib/libs/std"),
-    "stdx": ("cangjie-stdx", "wt_010_perf_stdx_v2", "src/stdx"),
+    # The third field is a receipt key, also used by the frozen VCGen inventories.
+    "stdlib": ("cjcj-std", "wt_010_int_stdlib", "stdlib/libs/std"),
+    "stdx": ("cjcj-stdx", "wt_010_perf_stdx_v2", "src/stdx"),
     "tools": ("cjcj-tools", "wt_010_int_tools", "packages"),
 }
 LEVELS = ("L0", "L1", "L2", "L3")
@@ -339,15 +340,28 @@ def production(path):
 
 
 def checkout(key):
-    return Path(os.environ.get(key.upper() + "_ROOT", BUILD / REPOS[key][1])).resolve()
+    name, fallback, _ = REPOS[key]
+    if root := os.environ.get(key.upper() + "_ROOT"):
+        return Path(root).resolve()
+    for candidate in (FORMAL / "repos" / name, FORMAL.parent / name):
+        if candidate.is_dir():
+            return candidate.resolve()
+    return (BUILD / fallback).resolve()
+
+
+def checkout_path(key, rel):
+    return rel.removeprefix("stdlib/") if key == "stdlib" else rel
 
 
 def sources(args=None):
     for key, (_, wt, prefix) in REPOS.items():
         root = getattr(args, key, checkout(key)).resolve()
-        tree = root / prefix if (root / prefix).is_dir() else root
-        if not tree.is_dir() or (tree == root and not root.as_posix().endswith("/" + prefix)):
-            raise ValueError(f"Expected checkout or {prefix} at {root}")
+        physical = checkout_path(key, prefix)
+        tree = root / physical if (root / physical).is_dir() else root / prefix
+        if not tree.is_dir() and root.as_posix().endswith("/" + physical):
+            tree = root
+        if not tree.is_dir():
+            raise ValueError(f"Expected checkout or {physical} at {root}")
         for path in sorted(tree.rglob("*")):
             rel = Path(prefix) / path.relative_to(tree)
             if production(rel) and path.is_file():
@@ -358,6 +372,7 @@ ALIASES = {k: k for k in REPOS}
 ALIASES.update({v[0]: k for k, v in REPOS.items()})
 ALIASES.update(compiler="cjcj", runtime="stdlib", cjcjruntime="rt")
 ALIASES["cangjie-compiler"] = "cjcj"
+ALIASES.update({"cangjie-runtime": "stdlib", "cangjie-stdx": "stdx", "std": "stdlib"})
 
 
 def entries(item, scope="", repo=""):
@@ -379,7 +394,10 @@ def entries(item, scope="", repo=""):
     )
     rel = item.get("file") or item.get("path")
     if rel:
-        yield ALIASES.get(repo, repo), str(Path(rel)), scope, item
+        key = ALIASES.get(repo, repo)
+        if key == "stdlib" and rel.startswith("libs/std/"):
+            rel = "stdlib/" + rel
+        yield key, str(Path(rel)), scope, item
         return
     for name, rows in item.get("models", {}).items():
         yield from entries(rows, name, repo)
@@ -777,7 +795,7 @@ def analyze(args):
             stats = aggregate(row["symbols"])
             stats["files"] = 1
             row.update(stats)
-            tree[rel] = row
+            tree[checkout_path(key, rel)] = row
             groups[row["package"]].append(row)
         if not tree:
             raise ValueError(f"No production files for {name}")
@@ -786,7 +804,7 @@ def analyze(args):
         if totals != aggregate(tree.values()):
             raise ValueError(f"Package roll-up mismatch in {name}")
         repos[name] = dict(
-            totals, source=str(getattr(args, key)), prefix=prefix, packages=packages, by_file=tree
+            totals, source=str(getattr(args, key)), prefix=checkout_path(key, prefix), packages=packages, by_file=tree
         )
     return dict(schema_version=1, totals=aggregate(repos.values()), repos=repos, audit=audit)
 

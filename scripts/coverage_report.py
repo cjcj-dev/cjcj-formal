@@ -16,8 +16,8 @@ Usage:
   python3 scripts/coverage_report.py \
     --rt /path/to/cjcj-runtime \
     --cjcj /path/to/cjcj \
-    --stdlib /path/to/cangjie-runtime \
-    --stdx /path/to/cangjie-stdx \
+    --stdlib /path/to/cjcj-std \
+    --stdx /path/to/cjcj-stdx \
     --tools /path/to/cjcj-tools \
     --llvm /path/to/cjcj-llvm \
     [--markdown /path/to/out.md] [--json /path/to/out.json] \
@@ -171,8 +171,10 @@ def extract_package(repo_key: str, rel_file: str) -> str:
     parts = Path(rel_file).parts
     if repo_key in ("rt", "cjcj", "tools") and len(parts) >= 2 and parts[0] == "packages":
         return parts[1]
-    if repo_key == "stdlib" and len(parts) >= 4 and parts[0] == "stdlib" and parts[1] == "libs":
-        return f"{parts[2]}.{parts[3]}"
+    if repo_key == "stdlib":
+        parts = Path(rel_file.removeprefix("stdlib/")).parts
+        if len(parts) >= 3 and parts[:2] == ("libs", "std"):
+            return f"std.{parts[2]}"
     if repo_key == "stdx" and len(parts) >= 4 and parts[0] == "src" and parts[1] == "stdx":
         return f"stdx.{parts[2]}.{parts[3]}"
     if repo_key == "llvm" and len(parts) >= 3:

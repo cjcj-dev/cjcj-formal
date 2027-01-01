@@ -67,10 +67,13 @@ REPO_ALIASES = {
     "cjcj": "cjcj",
     "compiler": "cjcj",
     "cangjie-compiler": "cjcj",
-    "cangjie-runtime": "stdlib",
+    "cjcj-std": "stdlib",
+    "std": "stdlib",
+    "cangjie-runtime": "stdlib",  # Historical manifest IDs are part of suite fingerprints.
     "cangjie_runtime": "stdlib",
     "stdlib": "stdlib",
     "runtime": "stdlib",
+    "cjcj-stdx": "stdx",
     "cangjie-stdx": "stdx",
     "cangjie_stdx": "stdx",
     "stdx": "stdx",
@@ -85,8 +88,8 @@ REPO_ALIASES = {
 SIBLING_PROBES = {
     "rt": (("wt_010_int_rt", "cjcj-runtime", "wt_009_rt"), "packages/rt_loader/src"),
     "cjcj": (("wt_010_int_cjcj", "cjcj", "wt_009_cjcj"), "packages/codegen/src"),
-    "stdlib": (("wt_010_int_stdlib", "cangjie-runtime", "stdlib", "wt_009_stdlib"), "stdlib/libs/std/reflect"),
-    "stdx": (("wt_010_perf_stdx_v2", "cangjie-stdx", "stdx"), "src/stdx/net/tls"),
+    "stdlib": (("cjcj-std", "stdlib"), "libs/std/reflect"),
+    "stdx": (("cjcj-stdx", "wt_010_perf_stdx_v2", "stdx"), "src/stdx/net/tls"),
     "tools": (("wt_010_int_tools", "cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"), "packages/cjpm/src/config/wasm_target.cj"),
     "llvm": (("wt_010_fix_w25_llvm", "cjcj-llvm", "llvm", "wt_cjcj_llvm_009"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
 }
@@ -253,8 +256,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Verify model-to-source anchors across pinned repos.")
     parser.add_argument("--rt", type=Path, help="cjcj-runtime checkout")
     parser.add_argument("--cjcj", type=Path, help="cjcj compiler checkout")
-    parser.add_argument("--stdlib", type=Path, help="cangjie-runtime checkout")
-    parser.add_argument("--stdx", type=Path, help="cangjie-stdx checkout")
+    parser.add_argument("--stdlib", type=Path, help="cjcj-std checkout (contains libs/std)")
+    parser.add_argument("--stdx", type=Path, help="cjcj-stdx checkout")
     parser.add_argument("--tools", type=Path, help="cjcj-tools checkout")
     parser.add_argument("--llvm", type=Path, help="cjcj-llvm checkout")
     parser.add_argument("--no-siblings", action="store_true", help="disable sibling auto-discovery")
@@ -286,6 +289,14 @@ def main() -> int:
                 parser.error(f"--{key}: {path} is not a directory")
             repos[key] = path.resolve()
 
+    from stdlib_layout import witness_root
+    with witness_root(repos.get("stdlib")) as stdlib:
+        if stdlib is not None:
+            repos["stdlib"] = stdlib
+        return check(args, repos)
+
+
+def check(args, repos):
     anchor_files: list[Path] = []
     for sub in SCAN_DIRS:
         sub_dir = ROOT / sub
@@ -334,7 +345,10 @@ def main() -> int:
                     skipped += 1
                 continue
 
-            target = repo_dir / entry["file"]
+            rel = entry["file"]
+            if repo_key == "stdlib" and rel.startswith("libs/std/"):
+                rel = "stdlib/" + rel
+            target = repo_dir / rel
             if not target.is_file():
                 print(f"[FAIL] {scope}: missing file {entry['raw_repo']}/{entry['file']} (at {target})")
                 failed += 1
