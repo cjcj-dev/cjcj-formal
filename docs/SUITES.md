@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-`scripts/verify_all.py` 注册了 **254 个验证套件**，共 **258 个执行步骤**：142 组 TLA+、全量 TLC、14 组 CBMC、85 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
+`scripts/verify_all.py` 注册了 **254 个验证套件**，共 **262 个执行步骤**：142 组 TLA+、全量 TLC、14 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、85 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -180,7 +180,7 @@
 
 | 套件目录 | 桩数 | 验证目标 |
 |---|---:|---|
-| `cbmc/harnesses` (`cbmc:core`) | 5 | `tls_sessions`、`json_escape`、`sockbuf_refcnt`、`tls_provider`、`eh_leb128` |
+| `cbmc/harnesses` (`cbmc:core_*`) | 5 | `tls_sessions`、`json_escape`、`sockbuf_refcnt`、`tls_provider`、`eh_leb128` |
 | `cbmc/ext` | 5 | `utf8_fix.c`、`json/stream/native/utils.c`、`array_blocking_queue_ffi.c`、`std/net/native/utils.c` |
 | `cbmc/ext_ffi` | 4 | `stdx/net/tls`（ALPN、Hostname、BIO）与 `stdx/compress/zlib` 原生包装 |
 | `cbmc/binary_parsers` | 4 | `elf_parser`、`macho_parser`、`pe_parser`、`stackmap_demangle` |

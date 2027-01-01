@@ -25,6 +25,7 @@ exit:  0 all executed suites pass, 1 on any failure
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import json
 import os
 import re
 import subprocess
@@ -34,7 +35,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.append(str(ROOT))
+from cbmc.run_cbmc import HARNESSES  # noqa: E402
 from check_source_anchors import PAIRED_SUITES, SIBLING_PROBES  # noqa: E402
+from shards import partition  # noqa: E402
 from stdlib_layout import witness_root  # noqa: E402
 from tlc_runner import Status, check_tlc  # noqa: E402
 
@@ -183,8 +187,11 @@ BFS_SCRIPTS = [
     ("tla:deep_zgc_sched_bmc", ROOT / "tla/deep_zgc_sched_bmc/run.py"),
 ]
 
+# One step per core harness. Together they take longer than any other CBMC suite.
+CORE_HARNESSES = {f"cbmc:core_{harness.name}": harness.name for harness in HARNESSES}
+
 CBMC_SCRIPTS = [
-    ("cbmc:core", ROOT / "cbmc/run_cbmc.py"),
+    *((name, ROOT / "cbmc/run_cbmc.py") for name in CORE_HARNESSES),
     ("cbmc:ext", ROOT / "cbmc/ext/run_cbmc_ext.py"),
     ("cbmc:ext_ffi", ROOT / "cbmc/ext_ffi/run_cbmc_ext_ffi.py"),
     ("cbmc:binary_parsers", ROOT / "cbmc/binary_parsers/run_cbmc_binary_parsers.py"),
@@ -372,6 +379,18 @@ def run_tlc_on_new_specs(require_tlc: bool) -> tuple[str, float]:
     return ("SKIP" if Status.SKIP in outcomes else "PASS"), time.time() - start
 
 
+ABI_STEPS = ("abi_6repos", "source_anchors", "coverage_gate")
+SHARDED_SUITES = ("cbmc", "tla-bfs", "llvm", "vcgen")
+
+
+def registered_specs(suite):
+    """Names of the steps that an unsharded run of `suite` reports."""
+    scripts = {"cbmc": CBMC_SCRIPTS, "tla-bfs": BFS_SCRIPTS, "llvm": SMT_SCRIPTS, "vcgen": VCGEN_SCRIPTS}
+    if suite in scripts:
+        return [name for name, _ in scripts[suite]]
+    return {"tla-tlc": ["tla:tlc-specs"], "abi": list(ABI_STEPS)}[suite]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Unified runner for all cjcj-formal suites.")
     parser.add_argument("--rt", type=Path, help="cjcj-runtime checkout")
@@ -395,14 +414,23 @@ def main() -> int:
         help="run only a specific suite (default: all)",
     )
     parser.add_argument("--jobs", type=int, default=1, help="parallel verification steps (default: 1)")
-    parser.add_argument("--shard-index", type=int, default=0, help="0-based shard index for --suite tla-bfs")
-    parser.add_argument("--shard-count", type=int, default=1, help="total shards for --suite tla-bfs")
+    parser.add_argument("--shard-index", type=int, default=0, help="0-based shard index of --suite")
+    parser.add_argument("--shard-count", type=int, default=1, help=f"total shards of --suite ({', '.join(SHARDED_SUITES)})")
+    parser.add_argument("--list", action="store_true", help="print the specs of the selected shard and exit")
+    parser.add_argument("--manifest", type=Path, help="write the executed specs and their results as JSON")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     if not 0 <= args.shard_index < args.shard_count:
         parser.error("expected 0 <= shard-index < shard-count")
+    if args.shard_count > 1 and args.suite not in SHARDED_SUITES:
+        parser.error(f"--suite {args.suite} cannot be sharded")
+    if (args.list or args.manifest) and args.suite in ("all", "tla"):
+        parser.error("--list and --manifest need a single suite")
+    if args.list:
+        print("\n".join(partition(registered_specs(args.suite), args.shard_count)[args.shard_index]))
+        return 0
 
     for key in ("rt", "cjcj", "stdlib", "stdx", "tools", "llvm"):
         val = getattr(args, key)
@@ -460,6 +488,8 @@ def verify(args, repos, stdlib):
             print(f"\n>>> [{name}] FAIL ({script.relative_to(ROOT)} not present)", flush=True)
             return "FAIL", 0.0
         cmd = [sys.executable, str(script)]
+        if name in CORE_HARNESSES:
+            cmd.extend(["--only", CORE_HARNESSES[name]])
         # VCGen and paired-proof runners read roots from step_env. Some execute
         # unconditionally on import, so never invoke them to probe --help.
         if not (name.startswith("vcgen:") or name.split(":")[-1] in PAIRED_SUITES):
@@ -479,6 +509,10 @@ def verify(args, repos, stdlib):
             cmd.extend(forward_repo_flags(flags))
         return run_step(name, cmd, env=step_env)
 
+    def shard(scripts):
+        owned = set(partition([name for name, _ in scripts], args.shard_count)[args.shard_index])
+        return [item for item in scripts if item[0] in owned]
+
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         pending = []
         if args.suite in ("all", "tla", "tla-tlc"):
@@ -490,9 +524,7 @@ def verify(args, repos, stdlib):
         ):
             if args.suite not in ("all", family) and not (args.suite == "tla" and family == "tla-bfs"):
                 continue
-            for index, item in enumerate(scripts):
-                if args.suite == "tla-bfs" and index % args.shard_count != args.shard_index:
-                    continue
+            for item in shard(scripts):
                 pending.append((item[0], pool.submit(run_script, item)))
                 # Finish the FFI length sweep (30s per query) before starting
                 # the CBMC drivers that each allocate a pool of their own.
@@ -504,7 +536,7 @@ def verify(args, repos, stdlib):
     # VCGen starts its own process pools. Run these serially after the
     # time-budgeted CBMC and TLC checks, even with --jobs.
     if args.suite in ("all", "vcgen"):
-        for item in VCGEN_SCRIPTS:
+        for item in shard(VCGEN_SCRIPTS):
             summary.append((item[0], *run_script(item)))
 
     # ---- Suite 4: Cross-Repo ABI Matrix, Source Anchors & Coverage Gate ----
@@ -549,6 +581,14 @@ def verify(args, repos, stdlib):
     n_skip = sum(1 for _, s, _ in summary if s == "SKIP")
     print(f"Total: {n_pass} passed, {n_fail} failed, {n_skip} skipped in {total_dt:.2f}s")
     print("==================================================================")
+    if args.manifest:
+        args.manifest.parent.mkdir(parents=True, exist_ok=True)
+        args.manifest.write_text(json.dumps({
+            "suite": args.suite,
+            "shard_index": args.shard_index,
+            "shard_count": args.shard_count,
+            "results": [{"name": n, "status": st, "seconds": round(dt, 2)} for n, st, dt in summary],
+        }, indent=2) + "\n")
     return 1 if n_fail else 0
 
 

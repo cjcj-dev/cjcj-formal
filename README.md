@@ -15,7 +15,7 @@ python3 scripts/verify_all.py --no-siblings \
   --stdlib repos/cjcj-std --stdx repos/cjcj-stdx --tools repos/cjcj-tools
 ```
 
-用 `--suite` 单独运行 `tla-bfs`、`tla-tlc`、`cbmc`、`llvm`、`vcgen` 或 `abi`。CI 的分组和离线重放命令见 [formal.yml](.github/workflows/formal.yml)。
+用 `--suite` 单独运行 `tla-bfs`、`tla-tlc`、`cbmc`、`llvm`、`vcgen` 或 `abi`。CI 的分组和离线重放命令见 [formal.yml](.github/workflows/formal.yml)。`--shard-index` 和 `--shard-count` 选择一个分片，`--list` 列出其中的规格。CI 用 `scripts/check_shards.py` 合并各分片的 `--manifest` 输出，确认每个规格恰好运行一次且通过。增删规格时要同步修改其中的 `EXPECTED`。
 
 `--stdlib` 指向含 `libs/std/` 的仓库根目录。[布局适配器](scripts/stdlib_layout.py) 在临时目录中还原旧清单的 `stdlib/` 前缀。`ObjectPoolWeakRef` 使用校验过的 [历史快照](fixtures/9343ef9/zBarrier.cpp.txt)，不验证当前运行时。
 

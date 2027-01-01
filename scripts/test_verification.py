@@ -1,5 +1,6 @@
 """Failure controls for the verification runners. Run from the repository root."""
 import contextlib
+import copy
 import io
 import json
 import os
@@ -12,7 +13,8 @@ import unittest
 from unittest.mock import patch
 
 from cbmc import run_cbmc as cbmc
-from scripts import verify_all
+from scripts import check_shards, verify_all
+from scripts.shards import partition
 from tla.compiler_sema_generics_coherence import run_compiler_sema_generics_coherence as coherence
 from tla.spec_ch12_ch15_exc_concurrency import check_spec_exc_concurrency_smt as exc
 import tlc_runner
@@ -133,6 +135,73 @@ class MutantResults(unittest.TestCase):
         self.assertFalse(result([failure, dict(failure, status="UNKNOWN")]))
         error = subprocess.CompletedProcess([], 10, "VERIFICATION FAILED", "initialization error")
         self.assertFalse(cbmc.check_results(error, control)[0])
+
+
+class SuiteShards(unittest.TestCase):
+    SUITE = "cbmc"
+    COUNT = 3
+
+    def setUp(self):
+        self.names = verify_all.registered_specs(self.SUITE)
+        self.manifests = [
+            {"suite": self.SUITE, "shard_index": index, "shard_count": self.COUNT,
+             "results": [{"name": name, "status": "PASS"} for name in names]}
+            for index, names in enumerate(partition(self.names, self.COUNT))]
+
+    def problems(self, manifests, names=None):
+        return check_shards.check_suite(self.SUITE, names or self.names, len(self.names), manifests)
+
+    def test_partition_covers_every_registry(self):
+        for suite, expected in check_shards.EXPECTED.items():
+            names = verify_all.registered_specs(suite)
+            self.assertEqual(len(names), expected, suite)
+            for count in range(1, 9):
+                shards = partition(names, count)
+                self.assertEqual(len(shards), count)
+                self.assertEqual(sorted(sum(shards, [])), sorted(names), (suite, count))
+
+    def test_partition_ignores_registry_order(self):
+        shards = partition(self.names, self.COUNT)
+        reordered = partition(self.names[::-1], self.COUNT)
+        self.assertEqual([set(s) for s in shards], [set(s) for s in reordered])
+        with self.assertRaises(ValueError):
+            partition(self.names + self.names[:1], self.COUNT)
+
+    def test_complete_run_passes(self):
+        self.assertEqual(self.problems(self.manifests), [])
+
+    def test_incomplete_runs_name_the_spec(self):
+        victim = self.manifests[1]["results"][0]["name"]
+
+        def dropped(shards):
+            del shards[1]["results"][0]
+
+        def duplicated(shards):
+            shards[0]["results"].append(dict(shards[1]["results"][0]))
+
+        def failed(shards):
+            shards[1]["results"][0]["status"] = "FAIL"
+
+        def skipped(shards):
+            shards[1]["results"][0]["status"] = "SKIP"
+
+        def missing_shard(shards):
+            del shards[1]
+
+        for mutate, message in ((dropped, "was not run by any shard"), (duplicated, "ran 2 times"),
+                                (failed, "is FAIL"), (skipped, "is SKIP"),
+                                (missing_shard, "was not run by any shard")):
+            with self.subTest(mutate=mutate.__name__):
+                shards = copy.deepcopy(self.manifests)
+                mutate(shards)
+                found = [p for p in self.problems(shards) if victim in p and message in p]
+                self.assertEqual(len(found), 1, self.problems(shards))
+
+    def test_removed_registration_fails(self):
+        self.assertIn("17 specs registered, expected 18", self.problems(self.manifests, self.names[1:])[0])
+
+    def test_no_manifest_fails(self):
+        self.assertEqual(self.problems([]), ["cbmc: no shard manifest"])
 
 
 if __name__ == "__main__":

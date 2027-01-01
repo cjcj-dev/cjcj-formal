@@ -101,8 +101,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
-        total: [2]
+        shard: [0, 1, 2, 3]
+        total: [4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -283,6 +283,7 @@ jobs:
             --suite tla-bfs \
             --shard-index ${{ matrix.shard }} \
             --shard-count ${{ matrix.total }} \
+            --manifest manifest.json \
             --no-siblings \
             --require-tlc \
             --rt repos/cjcj-runtime \
@@ -308,6 +309,13 @@ jobs:
           name: formal-tla-bfs-${{ matrix.shard }}-log
           path: formal_tla_bfs_${{ matrix.shard }}.log
           retention-days: 14
+      - name: Upload shard manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-manifest-tla-bfs-${{ matrix.shard }}
+          path: manifest.json
+          retention-days: 14
 
   verify-tla-tlc:
     name: Suite 1b — TLA+ TLC Model Checker (All Specs)
@@ -331,6 +339,7 @@ jobs:
           set -o pipefail
           python3 scripts/verify_all.py \
             --suite tla-tlc \
+            --manifest manifest.json \
             --no-siblings \
             --require-tlc \
             | tee formal_tla_tlc.log
@@ -350,12 +359,24 @@ jobs:
           name: formal-tla-tlc-log
           path: formal_tla_tlc.log
           retention-days: 14
+      - name: Upload shard manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-manifest-tla-tlc-0
+          path: manifest.json
+          retention-days: 14
 
   verify-cbmc:
-    name: Suite 2 — CBMC 6.6.0 & ASan/UBSan
+    name: Suite 2 — CBMC 6.6.0 & ASan/UBSan (Shard ${{ matrix.shard }}/${{ matrix.total }})
     needs: pins
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+        total: [4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -389,39 +410,58 @@ jobs:
             sudo apt-get install -y --no-install-recommends cbmc
           fi
           cbmc --version
-      - name: Run all CBMC suites
+      - name: Run CBMC shard ${{ matrix.shard }}/${{ matrix.total }}
         run: |
           set -o pipefail
           python3 scripts/verify_all.py \
             --suite cbmc \
+            --shard-index ${{ matrix.shard }} \
+            --shard-count ${{ matrix.total }} \
+            --manifest manifest.json \
             --no-siblings \
             --require-cbmc \
             --rt repos/cjcj-runtime \
             --stdlib repos/cjcj-std \
             --stdx repos/cjcj-stdx \
-            | tee formal_cbmc.log
+            | tee formal_cbmc_${{ matrix.shard }}.log
       - name: Publish CBMC Summary
         if: always()
         run: |
           {
-            echo "## CBMC Verification Summary"
+            echo "## CBMC Shard ${{ matrix.shard }}/${{ matrix.total }} Summary"
             echo '```text'
-            tail -n 30 formal_cbmc.log || true
+            tail -n 30 formal_cbmc_${{ matrix.shard }}.log || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload CBMC log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: formal-cbmc-log
-          path: formal_cbmc.log
+          name: formal-cbmc-${{ matrix.shard }}-log
+          path: formal_cbmc_${{ matrix.shard }}.log
+          retention-days: 14
+      - name: Upload shard manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-manifest-cbmc-${{ matrix.shard }}
+          path: manifest.json
           retention-days: 14
 
   verify-llvm-abi:
-    name: Suites 3 & 4 — LLVM/SMT, VCGen, 6-Repo ABI, Anchors & 100% Coverage
+    name: Suites 3 & 4 — ${{ matrix.suite }} (Shard ${{ matrix.shard }}/${{ matrix.total }})
     needs: pins
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {suite: llvm, shard: 0, total: 2}
+          - {suite: llvm, shard: 1, total: 2}
+          - {suite: vcgen, shard: 0, total: 2}
+          - {suite: vcgen, shard: 1, total: 2}
+          - {suite: abi, shard: 0, total: 1}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -591,15 +631,21 @@ jobs:
           llvm-as --version || true
           z3 -version || true
           python3 -c "import z3; print('z3', z3.get_version_string())"
-      - name: Run LLVM/SMT, VCGen, ABI, Anchors & Coverage Gate
+      - name: Run ${{ matrix.suite }} shard ${{ matrix.shard }}/${{ matrix.total }}
         run: |
           set -o pipefail
-          EXTRA_FLAGS=""
-          if [ "${{ inputs.require_alive2 }}" = "true" ]; then
-            EXTRA_FLAGS="--require-alive2"
+          EXTRA_FLAGS=()
+          if [ "${{ matrix.suite }}" = "llvm" ] && [ "${{ inputs.require_alive2 }}" = "true" ]; then
+            EXTRA_FLAGS+=(--require-alive2)
+          fi
+          if [ "${{ matrix.suite }}" = "abi" ]; then
+            EXTRA_FLAGS+=(--min-rt-pkg-pct 100 --min-compiler-pkg-pct 100 --coverage-md formal_coverage.md)
           fi
           python3 scripts/verify_all.py \
-            --suite llvm \
+            --suite ${{ matrix.suite }} \
+            --shard-index ${{ matrix.shard }} \
+            --shard-count ${{ matrix.total }} \
+            --manifest manifest.json \
             --no-siblings \
             --require-all-repos \
             --rt repos/cjcj-runtime \
@@ -608,38 +654,15 @@ jobs:
             --stdx repos/cjcj-stdx \
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
-            ${EXTRA_FLAGS} \
-            | tee formal_llvm_abi.log
+            "${EXTRA_FLAGS[@]}" \
+            | tee formal_${{ matrix.suite }}_${{ matrix.shard }}.log
           # Replays must not overwrite tracked inputs to the symbol coverage fingerprints.
-          git diff --exit-code -- llvm_smt
-          python3 scripts/verify_all.py \
-            --suite vcgen \
-            --no-siblings \
-            --require-all-repos \
-            --rt repos/cjcj-runtime \
-            --cjcj repos/cjcj \
-            --stdlib repos/cjcj-std \
-            --stdx repos/cjcj-stdx \
-            --tools repos/cjcj-tools \
-            --llvm repos/cjcj-llvm \
-            | tee -a formal_llvm_abi.log
-          python3 scripts/verify_all.py \
-            --suite abi \
-            --no-siblings \
-            --require-all-repos \
-            --min-rt-pkg-pct 100 \
-            --min-compiler-pkg-pct 100 \
-            --coverage-md formal_coverage.md \
-            --rt repos/cjcj-runtime \
-            --cjcj repos/cjcj \
-            --stdlib repos/cjcj-std \
-            --stdx repos/cjcj-stdx \
-            --tools repos/cjcj-tools \
-            --llvm repos/cjcj-llvm \
-            | tee -a formal_llvm_abi.log
+          git diff --exit-code -- llvm_smt vcgen
       - name: Test verification failure controls
+        if: matrix.suite == 'abi'
         run: python3 -B -m unittest scripts.test_verification
       - name: Verify offline engines and Z3 replay
+        if: matrix.suite == 'abi'
         run: |
           python3 -B engines/symbol_coverage_engine/symbol_coverage.py \
             --rt repos/cjcj-runtime --cjcj repos/cjcj --stdlib repos/cjcj-std \
@@ -670,7 +693,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "## LLVM/SMT, 6-Repo ABI & Coverage Summary"
+            echo "## ${{ matrix.suite }} Shard ${{ matrix.shard }}/${{ matrix.total }} Summary"
             echo ""
             echo "| Repo | Pinned Ref |"
             echo "|---|---|"
@@ -682,7 +705,7 @@ jobs:
             echo "| cjcj-llvm | \`${{ needs.pins.outputs.llvm_sha }}\` |"
             echo ""
             echo '```text'
-            tail -n 45 formal_llvm_abi.log || true
+            tail -n 45 formal_${{ matrix.suite }}_${{ matrix.shard }}.log || true
             echo '```'
             if [ -f formal_coverage.md ]; then
               echo ""
@@ -693,6 +716,35 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: formal-llvm-abi-log
-          path: formal_llvm_abi.log
+          name: formal-${{ matrix.suite }}-${{ matrix.shard }}-log
+          path: formal_${{ matrix.suite }}_${{ matrix.shard }}.log
           retention-days: 14
+      - name: Upload shard manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-manifest-${{ matrix.suite }}-${{ matrix.shard }}
+          path: manifest.json
+          retention-days: 14
+
+  check-shards:
+    name: Check every spec ran once and passed
+    needs: [verify-tla-bfs, verify-tla-tlc, verify-cbmc, verify-llvm-abi]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: formal-manifest-*
+          path: manifests
+      - name: Merge shard manifests
+        run: |
+          set -o pipefail
+          python3 scripts/check_shards.py manifests | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Require every shard job to succeed
+        if: always()
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<<"$NEEDS"

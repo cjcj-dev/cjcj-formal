@@ -108,7 +108,8 @@ def execute(task):
 def jobs():
     registry = runpy.run_path(str(FORMAL / "scripts/verify_all.py"))
     groups = ("BFS_SCRIPTS", "CBMC_SCRIPTS", "SMT_SCRIPTS", "VCGEN_SCRIPTS")
-    for _, file in chain.from_iterable(registry[group] for group in groups):
+    # Several steps can share one script.
+    for file in dict.fromkeys(file for _, file in chain.from_iterable(registry[group] for group in groups)):
         rel = file.relative_to(FORMAL).as_posix()
         if not (file.parent / "anchors.json").is_file() and "existing" not in rel:
             continue
