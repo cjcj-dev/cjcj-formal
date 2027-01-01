@@ -5,15 +5,15 @@
 | cjcj-runtime | 14 | 142 | 4,840 | 5 | 0 | 4,835 | 0 | 99.90% | 13,434 | 0 |
 | cjcj | 24 | 802 | 25,186 | 75 | 0 | 25,096 | 15 | 99.70% | 94,381 | 0 |
 | cangjie-runtime | 49 | 568 | 14,084 | 223 | 8 | 13,668 | 185 | 98.36% | 24,186 | 0 |
-| cangjie-stdx | 48 | 358 | 8,843 | 111 | 27 | 8,373 | 332 | 98.44% | 19,520 | 9 |
+| cangjie-stdx | 48 | 358 | 8,843 | 76 | 1 | 8,434 | 332 | 99.13% | 19,520 | 0 |
 | cjcj-tools | 10 | 241 | 3,340 | 11 | 2 | 3,327 | 0 | 99.61% | 15,072 | 0 |
-| **合计** | 145 | 2,111 | 56,293 | 425 | 37 | 55,299 | 532 | 99.18% | 166,593 | 9 |
+| **合计** | 145 | 2,111 | 56,293 | 390 | 11 | 55,360 | 532 | 99.29% | 166,593 | 0 |
 
-仅统计有函数体的实现时，共 53,345 个，其中 L0 35 个、L1 26 个、L2 52,752 个、L3 532 个。
+仅统计有函数体的实现时，共 53,345 个，其中 L0 0 个、L1 0 个、L2 52,813 个、L3 532 个。
 
 ## 统计口径
 
-- 按声明位置去重，每个符号只计最高等级。共读取 251 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。202 个套件有可定位的正向验证与负对照记录。
+- 按声明位置去重，每个符号只计最高等级。共读取 252 份锚点清单，另查 ABI 守卫与早期 TLA+ 模型。203 个套件有可定位的正向验证与负对照记录。
 - **L0** 暂无可唯一归属的引用。仅文件命中、类型名、普通代码片段和无法区分的重载均不加分。
 - **L1** 有明确声明锚点或结构、ABI、MC 检查。未通过、超时或缺少对应负对照证据的模型最多计入此级。
 - **L2** 声明明确关联到形式模型，回放成功且有相应负对照被拒绝的记录。模型只覆盖选定性质。
@@ -147,56 +147,56 @@
 
 | 排名 | 决策点 | 符号 | 源文件与行列 |
 |---:|---:|---|---|
-| 1 | 8 | `ContextKey.init` | `src/stdx/net/tls/context_cache.cj:32:5` |
-| 2 | 1 | `CipherSuite.init` | `src/stdx/net/tls/cipher_suite.cj:14:5` |
-| 3 | 0 | `CHIRAnno.defaultValue` | `src/stdx/chir/chir_anno.cj:46:12` |
-| 4 | 0 | `CHIRAnno.get` | `src/stdx/chir/chir_anno.cj:48:5` |
-| 5 | 0 | `FuncCall.getArgs` | `src/stdx/chir/expression.cj:1658:12` |
-| 6 | 0 | `Value.calculateHashCode` | `src/stdx/chir/value.cj:261:20` |
-| 7 | 0 | `CryptoKit.getRandomGen` | `src/stdx/crypto/common/crypto_kit.cj:12:5` |
-| 8 | 0 | `Key.encodeToDer` | `src/stdx/crypto/common/keys.cj:19:5` |
-| 9 | 0 | `Key.encodeToPem` | `src/stdx/crypto/common/keys.cj:25:5` |
-| 10 | 0 | `Pem.init` | `src/stdx/crypto/common/pem.cj:12:12` |
-| 11 | 0 | `ArrayBuilder.init` | `src/stdx/crypto/common/utils.cj:15:15` |
-| 12 | 0 | `DerParser.init` | `src/stdx/crypto/x509/der_parser.cj:19:5` |
-| 13 | 0 | `X500Principal.init` | `src/stdx/crypto/x509/der_principal.cj:17:5` |
-| 14 | 0 | `DerType.init` | `src/stdx/crypto/x509/der_type.cj:12:5` |
-| 15 | 0 | `CertPublicKey.init` | `src/stdx/crypto/x509/key_info.cj:35:5` |
-| 16 | 0 | `CertRequestPublicKey.init` | `src/stdx/crypto/x509/key_info.cj:71:5` |
-| 17 | 0 | `GeneralDHParameters.init` | `src/stdx/crypto/x509/keys.cj:15:5` |
-| 18 | 0 | `Option.missing` | `src/stdx/crypto/x509/utils.cj:39:5` |
-| 19 | 0 | `Singleton` | `src/stdx/dynamicLoader/opensslSymbols.c:703:35` |
-| 20 | 0 | `DYN_SSL_CTX_set_tlsext_servername_callback` | `src/stdx/dynamicLoader/opensslSymbols.c:994:6` |
-| 21 | 0 | `JsonValue.toString` | `src/stdx/encoding/json/json_value.cj:39:12` |
-| 22 | 0 | `JsonValue.toJsonString` | `src/stdx/encoding/json/json_value.cj:50:12` |
-| 23 | 0 | `JsonValue.toStringWithoutEscaping` | `src/stdx/encoding/json/json_value.cj:59:12` |
-| 24 | 0 | `JsonValue.toJsonStringWithoutEscaping` | `src/stdx/encoding/json/json_value.cj:68:12` |
-| 25 | 0 | `JsonValue.kind` | `src/stdx/encoding/json/json_value.cj:92:12` |
-| 26 | 0 | `JsonValue.calculateCapacity` | `src/stdx/encoding/json/json_value.cj:101:15` |
-| 27 | 0 | `JsonValue.calculateCapacity` | `src/stdx/encoding/json/json_value.cj:279:15` |
-| 28 | 0 | `ToJson.toJson` | `src/stdx/encoding/json/to_json.cj:32:5` |
-| 29 | 0 | `IReportable.report` | `src/stdx/fuzz/report.cj:18:5` |
-| 30 | 0 | `LogWriter.writeNone` | `src/stdx/log/log_writer.cj:14:12` |
-| 31 | 0 | `LogWriter.startArray` | `src/stdx/log/log_writer.cj:24:12` |
-| 32 | 0 | `LogWriter.endArray` | `src/stdx/log/log_writer.cj:25:12` |
-| 33 | 0 | `CookieJar.rejectPublicSuffixes` | `src/stdx/net/http/cookie_jar.cj:59:5` |
-| 34 | 0 | `CookieJar.isHttp` | `src/stdx/net/http/cookie_jar.cj:60:5` |
-| 35 | 0 | `CookieJar.clear` | `src/stdx/net/http/cookie_jar.cj:64:5` |
-| 36 | 0 | `Task.run` | `src/stdx/net/http/coroutine_pool.cj:22:5` |
-| 37 | 0 | `Task.close` | `src/stdx/net/http/coroutine_pool.cj:23:5` |
-| 38 | 0 | `Task.closeGracefully` | `src/stdx/net/http/coroutine_pool.cj:24:5` |
-| 39 | 0 | `BodyProviderConn.isReadTimeout` | `src/stdx/net/http/http_body.cj:20:5` |
-| 40 | 0 | `BodyProviderConn.getBufferConn` | `src/stdx/net/http/http_body.cj:21:5` |
-| 41 | 0 | `BodyProviderConn.returnConn` | `src/stdx/net/http/http_body.cj:22:5` |
-| 42 | 0 | `BodyProviderConn.closeConn` | `src/stdx/net/http/http_body.cj:23:5` |
-| 43 | 0 | `HttpEngineConn.isClosed` | `src/stdx/net/http/http_engine_conn.cj:68:15` |
-| 44 | 0 | `HttpEngineConn.clientCertificate` | `src/stdx/net/http/http_engine_conn.cj:70:15` |
-| 45 | 0 | `HttpEngineConn.getSocket` | `src/stdx/net/http/http_engine_conn.cj:72:15` |
-| 46 | 0 | `Pool.get` | `src/stdx/net/http/pool.cj:15:5` |
-| 47 | 0 | `ProtocolService.serve` | `src/stdx/net/http/protocol_service.cj:122:15` |
-| 48 | 0 | `WebSocketConn.close` | `src/stdx/net/http/websocket_conn.cj:16:5` |
-| 49 | 0 | `WebSocketConn.drainForClose` | `src/stdx/net/http/websocket_conn.cj:24:5` |
-| 50 | 0 | `Bridge.init` | `src/stdx/net/tls/bridge.cj:24:5` |
+| 1 | 0 | `CHIRAnno.defaultValue` | `src/stdx/chir/chir_anno.cj:46:12` |
+| 2 | 0 | `CHIRAnno.get` | `src/stdx/chir/chir_anno.cj:48:5` |
+| 3 | 0 | `FuncCall.getArgs` | `src/stdx/chir/expression.cj:1658:12` |
+| 4 | 0 | `Value.calculateHashCode` | `src/stdx/chir/value.cj:261:20` |
+| 5 | 0 | `CryptoKit.getRandomGen` | `src/stdx/crypto/common/crypto_kit.cj:12:5` |
+| 6 | 0 | `Key.encodeToDer` | `src/stdx/crypto/common/keys.cj:19:5` |
+| 7 | 0 | `Key.encodeToPem` | `src/stdx/crypto/common/keys.cj:25:5` |
+| 8 | 0 | `JsonValue.toString` | `src/stdx/encoding/json/json_value.cj:39:12` |
+| 9 | 0 | `JsonValue.toJsonString` | `src/stdx/encoding/json/json_value.cj:50:12` |
+| 10 | 0 | `JsonValue.toStringWithoutEscaping` | `src/stdx/encoding/json/json_value.cj:59:12` |
+| 11 | 0 | `JsonValue.toJsonStringWithoutEscaping` | `src/stdx/encoding/json/json_value.cj:68:12` |
+| 12 | 0 | `JsonValue.kind` | `src/stdx/encoding/json/json_value.cj:92:12` |
+| 13 | 0 | `JsonValue.calculateCapacity` | `src/stdx/encoding/json/json_value.cj:101:15` |
+| 14 | 0 | `JsonValue.calculateCapacity` | `src/stdx/encoding/json/json_value.cj:279:15` |
+| 15 | 0 | `ToJson.toJson` | `src/stdx/encoding/json/to_json.cj:32:5` |
+| 16 | 0 | `IReportable.report` | `src/stdx/fuzz/report.cj:18:5` |
+| 17 | 0 | `LogWriter.writeNone` | `src/stdx/log/log_writer.cj:14:12` |
+| 18 | 0 | `LogWriter.startArray` | `src/stdx/log/log_writer.cj:24:12` |
+| 19 | 0 | `LogWriter.endArray` | `src/stdx/log/log_writer.cj:25:12` |
+| 20 | 0 | `CookieJar.rejectPublicSuffixes` | `src/stdx/net/http/cookie_jar.cj:59:5` |
+| 21 | 0 | `CookieJar.isHttp` | `src/stdx/net/http/cookie_jar.cj:60:5` |
+| 22 | 0 | `CookieJar.clear` | `src/stdx/net/http/cookie_jar.cj:64:5` |
+| 23 | 0 | `Task.run` | `src/stdx/net/http/coroutine_pool.cj:22:5` |
+| 24 | 0 | `Task.close` | `src/stdx/net/http/coroutine_pool.cj:23:5` |
+| 25 | 0 | `Task.closeGracefully` | `src/stdx/net/http/coroutine_pool.cj:24:5` |
+| 26 | 0 | `BodyProviderConn.isReadTimeout` | `src/stdx/net/http/http_body.cj:20:5` |
+| 27 | 0 | `BodyProviderConn.getBufferConn` | `src/stdx/net/http/http_body.cj:21:5` |
+| 28 | 0 | `BodyProviderConn.returnConn` | `src/stdx/net/http/http_body.cj:22:5` |
+| 29 | 0 | `BodyProviderConn.closeConn` | `src/stdx/net/http/http_body.cj:23:5` |
+| 30 | 0 | `HttpEngineConn.isClosed` | `src/stdx/net/http/http_engine_conn.cj:68:15` |
+| 31 | 0 | `HttpEngineConn.clientCertificate` | `src/stdx/net/http/http_engine_conn.cj:70:15` |
+| 32 | 0 | `HttpEngineConn.getSocket` | `src/stdx/net/http/http_engine_conn.cj:72:15` |
+| 33 | 0 | `Pool.get` | `src/stdx/net/http/pool.cj:15:5` |
+| 34 | 0 | `ProtocolService.serve` | `src/stdx/net/http/protocol_service.cj:122:15` |
+| 35 | 0 | `WebSocketConn.close` | `src/stdx/net/http/websocket_conn.cj:16:5` |
+| 36 | 0 | `WebSocketConn.drainForClose` | `src/stdx/net/http/websocket_conn.cj:24:5` |
+| 37 | 0 | `TlsConfig.verifyMode` | `src/stdx/net/tls/common/tls_common.cj:36:9` |
+| 38 | 0 | `TlsConfig.supportedAlpnProtocols` | `src/stdx/net/tls/common/tls_common.cj:37:9` |
+| 39 | 0 | `TlsConfig.supportedVersions` | `src/stdx/net/tls/common/tls_common.cj:38:9` |
+| 40 | 0 | `TlsConfig.supportedCipherSuites` | `src/stdx/net/tls/common/tls_common.cj:39:9` |
+| 41 | 0 | `TlsConfig.certificate` | `src/stdx/net/tls/common/tls_common.cj:40:9` |
+| 42 | 0 | `TlsConnection.handshakeResult` | `src/stdx/net/tls/common/tls_common.cj:45:5` |
+| 43 | 0 | `TlsHandshakeResult.version` | `src/stdx/net/tls/common/tls_common.cj:49:5` |
+| 44 | 0 | `TlsHandshakeResult.cipherSuite` | `src/stdx/net/tls/common/tls_common.cj:50:5` |
+| 45 | 0 | `TlsHandshakeResult.peerCertificate` | `src/stdx/net/tls/common/tls_common.cj:51:5` |
+| 46 | 0 | `TlsHandshakeResult.session` | `src/stdx/net/tls/common/tls_common.cj:52:5` |
+| 47 | 0 | `TlsHandshakeResult.alpnProtocol` | `src/stdx/net/tls/common/tls_common.cj:53:5` |
+| 48 | 0 | `TlsHandshakeResult.serverName` | `src/stdx/net/tls/common/tls_common.cj:54:5` |
+| 49 | 0 | `TlsSocketState.close` | `src/stdx/net/tls/tls_socket_state.cj:18:12` |
+| 50 | 0 | `Serializable.serialize` | `src/stdx/serialization/serialization/serializable.cj:49:5` |
 
 ## cjcj-tools · L0 决策点最多的 50 个符号
 

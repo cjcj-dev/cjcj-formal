@@ -1,0 +1,661 @@
+{
+  "anchors": [
+    {
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/native/tar_native_win.c",
+      "line": 32,
+      "column": 12,
+      "symbol": "CJ_TAR_SetModificationTime",
+      "signature": "CJ_TAR_SetModificationTime(const char *path, int64_t timestamp)",
+      "branches": 3,
+      "model": "CJ_TAR_SetModificationTime",
+      "integration_line": 35
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/compress/tar/native/tar_native_win.c",
+      "line": 52,
+      "column": 12,
+      "symbol": "CJ_TAR_SetAccessTime",
+      "signature": "CJ_TAR_SetAccessTime(const char *path, int64_t timestamp)",
+      "branches": 3,
+      "model": "CJ_TAR_SetAccessTime",
+      "integration_line": 55
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/common/pem.cj",
+      "line": 12,
+      "column": 12,
+      "symbol": "Pem.init",
+      "signature": "Pem(private let items: Array<PemEntry>)",
+      "branches": 0,
+      "model": "Pem.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/common/utils.cj",
+      "line": 15,
+      "column": 15,
+      "symbol": "ArrayBuilder.init",
+      "signature": "init(capacity: Int64)",
+      "branches": 0,
+      "model": "crypto.ArrayBuilder.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/crypto/native/crypto_wasm.c",
+      "line": 891,
+      "column": 5,
+      "symbol": "DYN_EVP_EncryptInit_ex",
+      "signature": "DYN_EVP_EncryptInit_ex(void* ctx, const void* cipher, void* impl, const unsigned char* key, const unsigned char* iv, DynMsg* dynMsg)",
+      "branches": 0,
+      "model": "DYN_EVP_EncryptInit_ex"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/digest/sha256.cj",
+      "line": 29,
+      "column": 12,
+      "symbol": "SHA256.blockSize",
+      "signature": "prop blockSize: Int64",
+      "branches": 0,
+      "model": "SHA256.blockSize"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/digest/sha512.cj",
+      "line": 29,
+      "column": 12,
+      "symbol": "SHA512.blockSize",
+      "signature": "prop blockSize: Int64",
+      "branches": 0,
+      "model": "SHA512.blockSize"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 160,
+      "column": 12,
+      "symbol": "X509Certificate.dnsNames",
+      "signature": "prop dnsNames: Array<String>",
+      "branches": 0,
+      "model": "X509Certificate.dnsNames"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 172,
+      "column": 12,
+      "symbol": "X509Certificate.IPAddresses",
+      "signature": "prop IPAddresses: Array<IP>",
+      "branches": 0,
+      "model": "X509Certificate.IPAddresses"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 178,
+      "column": 12,
+      "symbol": "X509Certificate.keyUsage",
+      "signature": "prop keyUsage: KeyUsage",
+      "branches": 0,
+      "model": "X509Certificate.keyUsage"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 184,
+      "column": 12,
+      "symbol": "X509Certificate.extKeyUsage",
+      "signature": "prop extKeyUsage: ExtKeyUsage",
+      "branches": 0,
+      "model": "X509Certificate.extKeyUsage"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 230,
+      "column": 12,
+      "symbol": "X509Certificate.verify",
+      "signature": "func verify(verifyOption: VerifyOption): Bool",
+      "branches": 8,
+      "model": "X509Certificate.verify"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 318,
+      "column": 13,
+      "symbol": "X509Certificate.matchDnsName",
+      "signature": "func matchDnsName(dnsName: String): Bool",
+      "branches": 11,
+      "model": "X509Certificate.matchDnsName"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 342,
+      "column": 21,
+      "symbol": "X509Certificate.matchWildcard",
+      "signature": "func matchWildcard(pattern: String, dnsName: String): Bool",
+      "branches": 11,
+      "model": "X509Certificate.matchWildcard",
+      "integration_line": 343
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/certificate.cj",
+      "line": 607,
+      "column": 1,
+      "symbol": "verifyCertChain",
+      "signature": "func verifyCertChain(cert: DerBlob, roots: Array<DerBlob>, intermediates: Array<DerBlob>, verifyTimeSec: Int64): Int32",
+      "branches": 3,
+      "model": "verifyCertChain",
+      "integration_line": 608
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/der_cert.cj",
+      "line": 569,
+      "column": 12,
+      "symbol": "ExtKeyUsage.fromNative",
+      "signature": "func fromNative(keys: Array<UInt16>): ExtKeyUsage",
+      "branches": 0,
+      "model": "ExtKeyUsage.fromNative"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/der_parser.cj",
+      "line": 19,
+      "column": 5,
+      "symbol": "DerParser.init",
+      "signature": "DerParser(private let body: Array<Byte>)",
+      "branches": 0,
+      "model": "DerParser.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/der_principal.cj",
+      "line": 17,
+      "column": 5,
+      "symbol": "X500Principal.init",
+      "signature": "X500Principal(seq: DerField)",
+      "branches": 0,
+      "model": "X500Principal.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/der_type.cj",
+      "line": 12,
+      "column": 5,
+      "symbol": "DerType.init",
+      "signature": "DerType( public let derClass: DerClass, public let typeIdentifier: UInt64, public let primitive!: Bool = true )",
+      "branches": 0,
+      "model": "DerType.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/key_info.cj",
+      "line": 35,
+      "column": 5,
+      "symbol": "CertPublicKey.init",
+      "signature": "CertPublicKey(private let blob: X509Blob)",
+      "branches": 0,
+      "model": "CertPublicKey.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/key_info.cj",
+      "line": 71,
+      "column": 5,
+      "symbol": "CertRequestPublicKey.init",
+      "signature": "CertRequestPublicKey(private let blob: X509CsrBlob)",
+      "branches": 0,
+      "model": "CertRequestPublicKey.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/keys.cj",
+      "line": 15,
+      "column": 5,
+      "symbol": "GeneralDHParameters.init",
+      "signature": "GeneralDHParameters(private let blob: DerBlob)",
+      "branches": 0,
+      "model": "GeneralDHParameters.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/crypto/x509/utils.cj",
+      "line": 39,
+      "column": 5,
+      "symbol": "Option.missing",
+      "signature": "func missing()",
+      "branches": 0,
+      "model": "crypto.Option.missing"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+      "line": 336,
+      "column": 14,
+      "symbol": "TryDlopenOne",
+      "signature": "TryDlopenOne(const char* path)",
+      "branches": 1,
+      "model": "TryDlopenOne"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+      "line": 344,
+      "column": 14,
+      "symbol": "TryDlopen",
+      "signature": "TryDlopen(const char* const* candidates, size_t count)",
+      "branches": 2,
+      "model": "TryDlopen"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+      "line": 425,
+      "column": 13,
+      "symbol": "MainImageBackendAvailable",
+      "signature": "MainImageBackendAvailable(void)",
+      "branches": 3,
+      "model": "MainImageBackendAvailable"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+      "line": 703,
+      "column": 35,
+      "symbol": "Singleton",
+      "signature": "Singleton(void)",
+      "branches": 0,
+      "model": "Singleton"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/dynamicLoader/opensslSymbols.c",
+      "line": 994,
+      "column": 6,
+      "symbol": "DYN_SSL_CTX_set_tlsext_servername_callback",
+      "signature": "DYN_SSL_CTX_set_tlsext_servername_callback(SSL_CTX* ctx, int (*cb)(void* s, int* al, void* arg), DynMsg* dynMsg)",
+      "branches": 0,
+      "model": "DYN_SSL_CTX_set_tlsext_servername_callback"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/bridge.cj",
+      "line": 24,
+      "column": 5,
+      "symbol": "Bridge.init",
+      "signature": "Bridge( let socket: TlsSocket, private let ssl: CPointer<Ssl>, private let context: CPointer<Ctx>, let sessionStore: ?SessionStore, let keylogCalback: ?KeylogCallbackFunction, let certificateVerifyCallback: ?CertificateVerifyCallbackFunction, let server: Bool )",
+      "branches": 0,
+      "model": "Bridge.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/bridge.cj",
+      "line": 71,
+      "column": 12,
+      "symbol": "Bridge.storeForContext",
+      "signature": "func storeForContext(context: CPointer<Ctx>): ?SessionStore",
+      "branches": 0,
+      "model": "Bridge.storeForContext"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/buffer.cj",
+      "line": 17,
+      "column": 5,
+      "symbol": "TransportBuffer.view",
+      "signature": "func view(size: Int64): Array<Byte>",
+      "branches": 1,
+      "model": "TransportBuffer.view"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/certificate.cj",
+      "line": 24,
+      "column": 5,
+      "symbol": "Option.missing",
+      "signature": "func missing()",
+      "branches": 0,
+      "model": "tls.Option.missing"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/certificate.cj",
+      "line": 30,
+      "column": 5,
+      "symbol": "TlsRawSocket.getPeerCertificate",
+      "signature": "func getPeerCertificate(): ?Array<X509Certificate>",
+      "branches": 0,
+      "model": "TlsRawSocket.getPeerCertificate"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/cipher_suite.cj",
+      "line": 14,
+      "column": 5,
+      "symbol": "CipherSuite.init",
+      "signature": "CipherSuite(let name: String)",
+      "branches": 1,
+      "model": "CipherSuite.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/cipher_suite.cj",
+      "line": 73,
+      "column": 1,
+      "symbol": "freeTlsCipherSuite",
+      "signature": "func freeTlsCipherSuite(suite: CPointer<TlsCipherSuite>): Unit",
+      "branches": 0,
+      "model": "freeTlsCipherSuite"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/cipher_suite.cj",
+      "line": 203,
+      "column": 1,
+      "symbol": "CJ_TLS_GetAllCipherSuites",
+      "signature": "func CJ_TLS_GetAllCipherSuites(): CPointer<CPointer<TlsCipherSuite>>",
+      "branches": 0,
+      "model": "CJ_TLS_GetAllCipherSuites",
+      "integration_line": 227
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/context_cache.cj",
+      "line": 32,
+      "column": 5,
+      "symbol": "ContextKey.init",
+      "signature": "ContextKey(cfg: TlsConfig, certs: Array<X509Certificate>, key: Array<Byte>, let level: Int32, let keylog: Bool, let identity: ?TlsClientIdentificationMode, let session: ?TlsServerSession, let dh: ?DerBlob, let signatures: ?Array<SignatureAlgorithm>)",
+      "branches": 8,
+      "model": "ContextKey.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/context_cache.cj",
+      "line": 127,
+      "column": 5,
+      "symbol": "CachedContext.init",
+      "signature": "CachedContext(let key: ContextKey, let context: TlsContext)",
+      "branches": 0,
+      "model": "CachedContext.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/lazy.cj",
+      "line": 39,
+      "column": 5,
+      "symbol": "Lazy.configure",
+      "signature": "func configure(producer: () -> T)",
+      "branches": 4,
+      "model": "Lazy.configure"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/lazy.cj",
+      "line": 51,
+      "column": 13,
+      "symbol": "Lazy.compute",
+      "signature": "func compute(): T",
+      "branches": 7,
+      "model": "Lazy.compute"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/sessions.cj",
+      "line": 489,
+      "column": 5,
+      "symbol": "WaitQueueEntry.age",
+      "signature": "prop age: Duration",
+      "branches": 0,
+      "model": "WaitQueueEntry.age"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/sessions.cj",
+      "line": 495,
+      "column": 5,
+      "symbol": "WaitQueueEntry.remaining",
+      "signature": "func remaining(timeout: Duration): Duration",
+      "branches": 0,
+      "model": "WaitQueueEntry.remaining"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/stream.cj",
+      "line": 607,
+      "column": 13,
+      "symbol": "TlsRawSocket.commitIO",
+      "signature": "func commitIO()",
+      "branches": 0,
+      "model": "TlsRawSocket.commitIO"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_client_config.cj",
+      "line": 29,
+      "column": 12,
+      "symbol": "TlsClientConfig.init",
+      "signature": "init()",
+      "branches": 0,
+      "model": "TlsClientConfig.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_socket_state.cj",
+      "line": 23,
+      "column": 5,
+      "symbol": "SocketReady.init",
+      "signature": "SocketReady( let socket: StreamingSocket, let config: HandshakeConfig )",
+      "branches": 0,
+      "model": "SocketReady.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_socket_state.cj",
+      "line": 39,
+      "column": 5,
+      "symbol": "SocketInHandshake.init",
+      "signature": "SocketInHandshake(let socket: StreamingSocket)",
+      "branches": 0,
+      "model": "SocketInHandshake.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_socket_state.cj",
+      "line": 54,
+      "column": 5,
+      "symbol": "SocketConnected.init",
+      "signature": "SocketConnected( let stream: TlsRawSocket, let socket: StreamingSocket, let myCertificate: ?Array<X509Certificate>, let isClient: Bool, let bridge: Bridge )",
+      "branches": 0,
+      "model": "SocketConnected.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_socket_state.cj",
+      "line": 120,
+      "column": 13,
+      "symbol": "SocketClosed.init",
+      "signature": "SocketClosed(let selfClosed: Bool // whether it has been closed but user or by TLS socket itself )",
+      "branches": 0,
+      "model": "SocketClosed.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_socket_state.cj",
+      "line": 145,
+      "column": 21,
+      "symbol": "SocketClosed.close",
+      "signature": "func close(): Unit",
+      "branches": 0,
+      "model": "SocketClosed.close"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 37,
+      "column": 1,
+      "symbol": "isVersionEnabled",
+      "signature": "func isVersionEnabled(supportedVersions: Array<TlsVersion>, version: TlsVersion): Bool",
+      "branches": 1,
+      "model": "isVersionEnabled"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 45,
+      "column": 1,
+      "symbol": "setProtoVersions",
+      "signature": "func setProtoVersions(ctx: CPointer<Ctx>, supportedVersions: Array<TlsVersion>): Unit",
+      "branches": 7,
+      "model": "setProtoVersions"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 64,
+      "column": 1,
+      "symbol": "checkString",
+      "signature": "func checkString(str: String, sourceProperty: String): Unit",
+      "branches": 1,
+      "model": "checkString"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 75,
+      "column": 1,
+      "symbol": "isIpLiteral",
+      "signature": "func isIpLiteral(host: String): Bool",
+      "branches": 5,
+      "model": "isIpLiteral"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 301,
+      "column": 5,
+      "symbol": "ArrayBuilder.init",
+      "signature": "init(capacity: Int64)",
+      "branches": 0,
+      "model": "tls.ArrayBuilder.init"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/net/tls/tls_utils.cj",
+      "line": 328,
+      "column": 13,
+      "symbol": "ArrayBuilder.grow",
+      "signature": "func grow(): Unit",
+      "branches": 0,
+      "model": "ArrayBuilder.grow"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/syntax/native/NodeWriter.h",
+      "line": 81,
+      "column": 60,
+      "symbol": "builder",
+      "signature": "builder(INITIAL_FILE_SIZE)",
+      "branches": 0,
+      "model": "builder"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/syntax/native/NodeWriter.h",
+      "line": 84,
+      "column": 6,
+      "symbol": "NodeWriter",
+      "signature": "NodeWriter()",
+      "branches": 0,
+      "model": "NodeWriter"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/syntax/native/ParserSyntax.cpp",
+      "line": 35,
+      "column": 7,
+      "symbol": "implSyntax",
+      "signature": "implSyntax(std::make_unique<ParserSyntaxImpl>(input, diag, sm, pos, attachComment))",
+      "branches": 0,
+      "model": "ParserSyntax.text"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/syntax/native/ParserSyntax.cpp",
+      "line": 41,
+      "column": 7,
+      "symbol": "implSyntax",
+      "signature": "implSyntax(std::make_unique<ParserSyntaxImpl>(inputTokens, diag, sm, attachComment))",
+      "branches": 0,
+      "model": "ParserSyntax.tokens"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/syntax/native/ParserSyntax.cpp",
+      "line": 45,
+      "column": 16,
+      "symbol": "ParserSyntax",
+      "signature": "ParserSyntax()",
+      "branches": 0,
+      "model": "ParserSyntax"
+    },
+    {
+      "repo": "stdx",
+      "file": "src/stdx/syntax/native/ParserSyntaxImpl.cpp",
+      "line": 36,
+      "column": 20,
+      "symbol": "ParserSyntaxImpl",
+      "signature": "ParserSyntaxImpl()",
+      "branches": 0,
+      "model": "ParserSyntaxImpl"
+    }
+  ],
+  "pinned": {
+    "src/stdx/compress/tar/native/tar_native_win.c": "c088d5ab3f3cbcd85e7f271168cfb15ef96731097f4ce80d7772cda2685fcbb9",
+    "src/stdx/crypto/common/pem.cj": "5957544b0f8ad5541b87a198eb55df75cefa2746671f9f55e0c894f66489c5bd",
+    "src/stdx/crypto/common/utils.cj": "440468ba39bfebadb9da99e6f559088db7819d9a22c1ce1d72feb190403d60f1",
+    "src/stdx/crypto/crypto/native/crypto_wasm.c": "1403cde4747cecafdcfba70ffa23326a328341d6ad278fef8162b98350fabe23",
+    "src/stdx/crypto/digest/native.cj": "9ed42bff85737b14dcd925f7da2ae0c5d38af5def3ff1860980612ed9573b74e",
+    "src/stdx/crypto/digest/sha256.cj": "8910fddf768caf53ef4d206ee897720409c61c4c8bd006a93650540cbcd58056",
+    "src/stdx/crypto/digest/sha512.cj": "48e894578777b404caea73182b700616b2684edfd1985ac375bd734c1ab4b3d3",
+    "src/stdx/crypto/x509/certificate.cj": "02d876903dac96064d96775c712f8028255f8700a77bbd5cbbe3fa666f6c8f2b",
+    "src/stdx/crypto/x509/der_cert.cj": "d2e7889211d6be7513971f2b3ee15fac359a8eb3b4f7c48ac7245014ff608f8c",
+    "src/stdx/crypto/x509/der_parser.cj": "cc0c0f942af4e8cae70489ccc2a7639685a49a6cf9e45e7c6cec82e3893b5ed0",
+    "src/stdx/crypto/x509/der_principal.cj": "896fa0cbc76130718565cedb9e93a66576b8f31470530aad4afea7684add0866",
+    "src/stdx/crypto/x509/der_type.cj": "b9c957cb8b96782c09b88f4ac573e4d9b32238559c46b97bae54fae996f9ad31",
+    "src/stdx/crypto/x509/key_info.cj": "360ec2828f154120c42b7a78cbee841aaaadd8ae13dc0cb7eb9debcd2f8e4e7c",
+    "src/stdx/crypto/x509/keys.cj": "c01ea1bb1bac8877dbb15226b05fa79b7b9e429d5797f9db00e3d8b4e6dc3062",
+    "src/stdx/crypto/x509/utils.cj": "3e8830a4f458e66d32fdc9657dd3fcfd2e7fa5e830c08fb65c6c1c79da7a67ab",
+    "src/stdx/dynamicLoader/opensslSymbols.c": "b85fd7cf8463478fcb26a324c38f57c73deb8b4f7c4d4d1233b461a4b02da134",
+    "src/stdx/net/tls/bridge.cj": "51c093962af4823014da4008641195454a7f8d06bab0f9e2bcfb4e8ec08661e8",
+    "src/stdx/net/tls/buffer.cj": "7f144bd2b3ab5cda7217fae0f5226e7bf354a1d13d34a5c1fa44ab25a745fd08",
+    "src/stdx/net/tls/certificate.cj": "0320707a5de19c5329e8c8065fb6127d3393973f229107944377ef72d4697c48",
+    "src/stdx/net/tls/cipher_suite.cj": "0bd3fa93b8ac48787a95dbaf993b4841f1ba01c76af037dfbd026a57f6ca6538",
+    "src/stdx/net/tls/context_cache.cj": "a3921a22b89148d5b2d5a6ea57408901cec9e45f5cb0b456c6378842afe294c2",
+    "src/stdx/net/tls/lazy.cj": "d782da910c09b0bacba66b58b345a22ac917df16d17179581b8c9e3392e94364",
+    "src/stdx/net/tls/sessions.cj": "e528b717b89a9340d9118195402d9160b350a3c3b6032b6c31d2591604332548",
+    "src/stdx/net/tls/stream.cj": "9def863178a425099cfce61118c1fd97db8250f040d6f5399c2b2ab9c8227a04",
+    "src/stdx/net/tls/tls_client_config.cj": "e74a0049dc57d88bfc5cc43c5c95ccd37e09d8778732b4c1defd4e56ab830d9c",
+    "src/stdx/net/tls/tls_socket_state.cj": "f24f33413ae8784e724571186a0f149272fa112197cef4ec870e0809a2e386de",
+    "src/stdx/net/tls/tls_utils.cj": "266f3e824430ef045eeb1c6c4af963d074bb290f25552aacac017330b204a687",
+    "src/stdx/syntax/native/NodeWriter.h": "89785da8571323d7d21a93aeb30ff29823fc80a7ee3b402d223676a06d7eb39b",
+    "src/stdx/syntax/native/ParserSyntax.cpp": "21eeeb23d5de41ad2f37144d52e7052a2daddd28e438107d6de6f4de9f6acfab",
+    "src/stdx/syntax/native/ParserSyntax.h": "9c0552b6c3906dec61928dfbdeb012f3cf829fe80e5cbbac41610a0784cde44d",
+    "src/stdx/syntax/native/ParserSyntaxImpl.cpp": "45759893bc61fe214a4adb3574fed65d34f68cb1fa0f112ea11e7d3eb93c9021",
+    "src/stdx/syntax/native/ParserSyntaxImpl.h": "ec3070a5de869f023074ea736410bcf8fc0072ff429014477f2532470e937cd8"
+  },
+  "integration": {
+    "src/stdx/compress/tar/native/tar_native_win.c": "088c10262bda9a5267023dafe493628e2cd9e08e3f81b58615a590969c097dad",
+    "src/stdx/crypto/x509/certificate.cj": "62d2c159941117fb414858845f83751ba2ec48c944e0a4dd72ef3d490a63f6bd",
+    "src/stdx/crypto/x509/der_parser.cj": "039ff14fed88155d1e8bcfd2700dc7819a3712b329741d50a853d1bd4c416da8",
+    "src/stdx/crypto/x509/utils.cj": "a6cb451c268e3ad8e47a36daa918ca1389c7a1f47a5290b3a58d5d74ca03100b",
+    "src/stdx/net/tls/cipher_suite.cj": "51adf4844dc003dbfd712077b998ca7047e6a5463f27d91616f97221e93a7a6d",
+    "src/stdx/net/tls/lazy.cj": "19895b3ab7bcef4467c35f9f72506026991948ce13e552b89c40efab22e21f2c"
+  }
+}

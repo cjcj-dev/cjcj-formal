@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-`scripts/verify_all.py` 注册了 **253 个验证套件**，共 **257 个执行步骤**：142 组 TLA+、全量 TLC、14 组 CBMC、84 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
+`scripts/verify_all.py` 注册了 **254 个验证套件**，共 **258 个执行步骤**：142 组 TLA+、全量 TLC、14 组 CBMC、85 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -197,7 +197,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（84 组 / 29 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（85 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -284,6 +284,7 @@
 | `llvm_smt/deep_cjcj_sema_expr_flow_w37` | W37 | 表达式类型检查、初始化与控制流分析（335 对） |
 | `llvm_smt/deep_stdlib_fs_sync_random_w37` | W37 | 标准库文件系统、同步、队列、随机采样与数据库（439 对） |
 | `llvm_smt/declaration_calls` | 声明 | SysV 标量调用 1,588 对、定长参数绑定 753 对、整数与浮点比较 66 对 |
+| `llvm_smt/stdx_body_contracts` | stdx | TLS、X.509、原生适配和对象生命周期（61 对，80 个静态决策点）；[版本与证明边界](../llvm_smt/stdx_body_contracts/README.md) |
 | `llvm_smt/v011_contracts` | v0.0.11 | 构建脚本 13 对、线程 ID 与 CGProfilePass 10 对；[快照与适用条件](../llvm_smt/v011_contracts/README.md) |
 
 ### Wave 34–35 自动验证条件生成（13 组）
@@ -306,7 +307,7 @@ Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，W
 
 | 引擎目录 | 定位 | 核心成果与运行方式 |
 |---|---|---|
-| `engines/symbol_coverage_engine` | Step A1 | 五仓符号覆盖率（2,111 文件 / 56,293 符号 / 166,593 决策点，L2+L3 **99.18%**，`cjcj-runtime` **99.90%**） |
+| `engines/symbol_coverage_engine` | Step A1 | 五仓符号覆盖率（2,111 文件 / 56,293 符号 / 166,593 决策点，L2+L3 **99.29%**，`cjcj-runtime` **99.90%**） |
 | `engines/cbmc_branch_mcdc` | Step A2 | 46 个 CBMC 桩真实 C 分支（**90.74%**）与 LLVM MC/DC（**79.11%**）覆盖率采集与门禁，含 30 个原生扩展驱动与单测 |
 | `engines/rt_branch_mutation` | Step B1 | `cjcj-runtime` 真实源码分支变异引擎与存活变异体分类台账（本地需预编译 `cjc` SDK 运行实时活动） |
 | `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
@@ -321,5 +322,5 @@ Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，W
 ## 5. 6 仓 ABI 守卫、源码锚点与覆盖率门禁
 
 - `abi_matrix/check_abi_6repos.py`：跨 `cjcj`、`cjcj-runtime`、`cangjie-runtime`、`cangjie-stdx`、`cjcj-tools`、`cjcj-llvm` 的 `TypeInfo`、ZGC 常量、Wasm 结构体 RMW 与 5 架构汇编守卫。
-- `scripts/check_source_anchors.py`：扫描全部 251 份 `anchors.json`，验证 72,279 条文件锚点与其标注符号未发生漂移。
+- `scripts/check_source_anchors.py`：扫描全部 252 份 `anchors.json`，验证 72,340 条文件锚点与其标注符号未发生漂移。
 - `scripts/coverage_report.py`：强制校验 `cjcj-runtime`（14/14，142/142 文件 100%）与 `cjcj` 核心包（17/17，714/714 文件 100%）覆盖率门禁。

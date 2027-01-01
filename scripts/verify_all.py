@@ -284,6 +284,7 @@ SMT_SCRIPTS = [
     ("llvm_smt:deep_cjcj_sema_expr_flow_w37", ROOT / "llvm_smt/deep_cjcj_sema_expr_flow_w37/run.py"),
     ("llvm_smt:deep_stdlib_fs_sync_random_w37", ROOT / "llvm_smt/deep_stdlib_fs_sync_random_w37/run.py"),
     ("llvm_smt:declaration_calls", ROOT / "llvm_smt/declaration_calls/run.py"),
+    ("llvm_smt:stdx_body_contracts", ROOT / "llvm_smt/stdx_body_contracts/run.py"),
     ("llvm_smt:v011_contracts", ROOT / "llvm_smt/v011_contracts/run.py"),
 ]
 

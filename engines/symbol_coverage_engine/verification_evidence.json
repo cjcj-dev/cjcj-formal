@@ -5867,8 +5867,8 @@
           "positive": "[PASS] zgc_read_barrier_mask/fixed: z3 UNSAT — 3-insn ZGC fast-path (and badMask, icmp eq 0, lshr 16) matches reference for all 64-bit colored ptrs"
         }
       },
-      "script": "/root/cj_build/wt_014_formal_98/llvm_smt/run_alive2.py",
-      "suite_hash": "2af056b15156f1f5ac6adc94ba88ceabb965c30cacf5661209f491744b14adc1"
+      "script": "/root/cj_build/wt_018_formal_hunt/llvm_smt/run_alive2.py",
+      "suite_hash": "ab0005deda700417817022013700f105bffc3045992f19e0e227471cdd004ae9"
     },
     "llvm_smt/browser_reentrancy_and_index_refinement": {
       "args": [],
@@ -58768,6 +58768,258 @@
       "models": {},
       "script": "/root/cj_build/cjcj-formal/llvm_smt/stdlib_core_math/run_stdlib_core_math.py",
       "suite_hash": "f690c9310ff01b3970782ea491b01570d926e8500fddd732ec65dcaf48e9f605"
+    },
+    "llvm_smt/stdx_body_contracts": {
+      "args": [],
+      "exit_code": 0,
+      "models": {
+        "ArrayBuilder.grow": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "Bridge.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "Bridge.storeForContext": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CJ_TAR_SetAccessTime": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CJ_TAR_SetModificationTime": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CJ_TLS_GetAllCipherSuites": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CachedContext.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CertPublicKey.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CertRequestPublicKey.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "CipherSuite.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "ContextKey.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "DYN_EVP_EncryptInit_ex": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "DYN_SSL_CTX_set_tlsext_servername_callback": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "DerParser.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "DerType.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "ExtKeyUsage.fromNative": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "GeneralDHParameters.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "Lazy.compute": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "Lazy.configure": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "MainImageBackendAvailable": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "NodeWriter": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "ParserSyntax": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "ParserSyntax.text": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "ParserSyntax.tokens": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "ParserSyntaxImpl": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "Pem.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SHA256.blockSize": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SHA512.blockSize": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "Singleton": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SocketClosed.close": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SocketClosed.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SocketConnected.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SocketInHandshake.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "SocketReady.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "TlsClientConfig.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "TlsRawSocket.commitIO": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "TlsRawSocket.getPeerCertificate": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "TransportBuffer.view": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "TryDlopen": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "TryDlopenOne": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "WaitQueueEntry.age": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "WaitQueueEntry.remaining": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X500Principal.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.IPAddresses": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.dnsNames": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.extKeyUsage": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.keyUsage": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.matchDnsName": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.matchWildcard": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "X509Certificate.verify": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "builder": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "checkString": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "crypto.ArrayBuilder.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "crypto.Option.missing": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "freeTlsCipherSuite": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "isIpLiteral": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "isVersionEnabled": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "setProtoVersions": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "tls.ArrayBuilder.init": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "tls.Option.missing": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        },
+        "verifyCertChain": {
+          "negative": "z3 SAT",
+          "positive": "z3 UNSAT"
+        }
+      },
+      "script": "/root/cj_build/wt_018_formal_hunt/llvm_smt/stdx_body_contracts/run.py",
+      "suite_hash": "71cf3957127caf8056cc07ee9722c0c9147215c4d78a8909637e902686f18632"
     },
     "llvm_smt/tools_deep_wave34": {
       "args": [],
