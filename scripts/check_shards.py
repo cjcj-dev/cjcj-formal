@@ -21,7 +21,7 @@ EXPECTED = {
     "tla-bfs": 142,
     "tla-tlc": 1,
     "cbmc": 18,
-    "llvm": 85,
+    "llvm": 86,
     "vcgen": 13,
     "abi": 3,
 }

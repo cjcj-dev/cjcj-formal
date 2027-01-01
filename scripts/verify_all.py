@@ -293,6 +293,7 @@ SMT_SCRIPTS = [
     ("llvm_smt:declaration_calls", ROOT / "llvm_smt/declaration_calls/run.py"),
     ("llvm_smt:stdx_body_contracts", ROOT / "llvm_smt/stdx_body_contracts/run.py"),
     ("llvm_smt:v011_contracts", ROOT / "llvm_smt/v011_contracts/run.py"),
+    ("llvm_smt:fail_closed_contracts", ROOT / "llvm_smt/fail_closed_contracts/run.py"),
 ]
 
 VCGEN_SCRIPTS = [
