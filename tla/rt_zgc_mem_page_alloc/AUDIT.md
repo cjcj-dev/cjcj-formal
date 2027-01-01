@@ -1,6 +1,6 @@
 # ZGC page allocator / virtual-memory mapper: audit notes
 
-Source: `/root/cj_build/wt_009_rt` at 450f72d (read-only). Paths are under `packages/`.
+Source: `repos/cjcj-runtime` at 450f72d (read-only). Paths are under `packages/`.
 Run: `python3 run_rt_zgc_mem_page_alloc.py [--rt DIR]`.
 
 ## Findings (non-blocking)

@@ -46,10 +46,10 @@ def check_anchors(tree: Path):
 
 
 def main():
-    default_root = os.environ.get("CJCJ_ROOT", "/tmp/wt_cjcj_integrated")
+    default_root = os.environ.get("CJCJ_ROOT", "repos/cjcj")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cjcj", "--cjcj-root", dest="cjcj_root", type=Path, default=Path(default_root),
-                        help="cjcj compiler checkout (default: $CJCJ_ROOT or /tmp/wt_cjcj_integrated)")
+                        help="cjcj compiler checkout (default: $CJCJ_ROOT or repos/cjcj)")
     args = parser.parse_args()
     start = time.time()
 

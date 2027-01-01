@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave10reverseSumHl reverseSum
+; CHIR translation chir @_CN6corpus10reverseSumHl reverseSum
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -42,6 +42,6 @@
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert
  (let (($x625 (= dst.class (_ bv0 2))))
-(let (($x650 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x650 $x625 (and (distinct src.value dst.value) true))))))
+(let (($x363 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x363 $x625 (and (distinct src.value dst.value) true))))))
 (check-sat)

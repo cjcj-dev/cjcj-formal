@@ -5,7 +5,7 @@ from z3 import *
 
 HERE = Path(__file__).resolve().parent
 import os
-ROOT = Path(os.environ.get('CJCJ_ROOT', '/root/cj_build/wt_010_cjcj'))
+ROOT = Path(os.environ.get('CJCJ_ROOT', 'repos/cjcj'))
 SRC = ROOT / 'packages/chir/src'
 counts = Counter()
 labels = set()

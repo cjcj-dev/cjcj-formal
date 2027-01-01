@@ -22,7 +22,7 @@ from check_http1_ws_smt import main as check_smt
 
 HERE = Path(__file__).resolve().parent
 MODEL = "Http1WsProtocol"
-DEFAULT_STDX_ROOT = "/tmp/wt_stdx_enc_log"
+DEFAULT_STDX_ROOT = "repos/cjcj-stdx"
 
 
 def verify_anchors(root: Path):
@@ -161,7 +161,7 @@ def tlc_command():
     jar = os.getenv("TLA2TOOLS_JAR")
     candidates = [
         HERE / "tla2tools.jar",
-        Path("/tmp/npt_tlc_dl/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
         Path("/usr/local/lib/tla2tools.jar"),
         Path("/usr/share/java/tla2tools.jar"),
         Path("/opt/tla2tools.jar"),

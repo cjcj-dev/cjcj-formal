@@ -18,7 +18,7 @@ from sort_checks import check_sort, check_pivot_threshold
 from unicode_checks import check_unicode, SOURCE
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = '/root/cj_build/wt_010_stdlib'
+DEFAULT = 'repos/cjcj-std'
 PREFIX = 'stdlib/libs/std/'
 MODEL = 'SortUnicodeBinary'
 

@@ -199,7 +199,7 @@ def bfs(config):
 
 
 def tlc(config, counts):
-    tools = Path("/tmp/npt_tlc_dl")
+    tools = Path(os.getenv("TLC_HOME", ".tools/tla"))
     jar = next((p.resolve() for p in (
         Path(os.getenv("TLA2TOOLS_JAR") or os.getenv("TLC_JAR") or "tla2tools.jar"),
         HERE/"tla2tools.jar", Path("/opt/tla2tools.jar"), tools/"tla2tools.jar")
@@ -398,7 +398,7 @@ def json_checks(files):
 def main():
     start = time.monotonic()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stdx", type=Path, default=os.environ.get("STDX_ROOT", "/tmp/wt_stdx_enc_log"))
+    ap.add_argument("--stdx", type=Path, default=os.environ.get("STDX_ROOT", "repos/cjcj-stdx"))
     root = ap.parse_args().stdx.resolve()
     files = sources(root)
     boundary_findings(files)

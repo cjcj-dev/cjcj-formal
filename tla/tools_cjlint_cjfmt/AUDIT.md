@@ -6,7 +6,7 @@ The report tie order is now a reversal of raw emissions followed by a stable sor
 
 The block formatter reached a fixed point after one pass in both models. A separate multiline comment search found **eight input and line-ending combinations that need a second pass**. The lint model also found a case where the diagnostic language changes suppression.
 
-These pure logic checks use synthetic inputs. They do not run the Cangjie compiler or either tool. Source paths are relative to `packages/` in `/tmp/wt_tools_009_lsp` at `3ae7f9fddb918f5ca9e46c512bd18443931cb1c8`. Both source directories have identical Git tree IDs at this checkout and the tools pin `e48eb1be331c42bc75a2b0bd6d42eb46c82cce69`.
+These pure logic checks use synthetic inputs. They do not run the Cangjie compiler or either tool. Source paths are relative to `packages/` in `repos/cjcj-tools` at `3ae7f9fddb918f5ca9e46c512bd18443931cb1c8`. Both source directories have identical Git tree IDs at this checkout and the tools pin `e48eb1be331c42bc75a2b0bd6d42eb46c82cce69`.
 
 ## Verified bounds
 
@@ -62,15 +62,15 @@ Run from the formal repository root. The subshell confines TLC metadata and Java
 
 ```sh
 python3 tla/tools_cjlint_cjfmt/bfs_tools_cjlint_cjfmt.py
-python3 scripts/check_source_anchors.py --tools /tmp/wt_tools_009_lsp --no-siblings
+python3 scripts/check_source_anchors.py --tools repos/cjcj-tools --no-siblings
 (
   set -e
   cd tla/tools_cjlint_cjfmt
   mkdir .check
   export HOME="$PWD/.check" TMPDIR="$PWD/.check"
-  /tmp/npt_tlc_dl/jre/bin/java -XX:-UsePerfData -XX:+UseParallelGC -Xmx768m \
+  TLC_HOME/jre/bin/java -XX:-UsePerfData -XX:+UseParallelGC -Xmx768m \
     -Djava.io.tmpdir="$TMPDIR" -Duser.home="$HOME" \
-    -cp /tmp/npt_tlc_dl/tla2tools.jar tlc2.TLC -workers 1 \
+    -cp TLA2TOOLS_JAR tlc2.TLC -workers 1 \
     -metadir .check/states -config FormatterIdempotence.cfg FormatterIdempotence.tla
   rmdir .check/tlc-* .check/states .check
 )

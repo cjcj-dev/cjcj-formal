@@ -33,8 +33,8 @@ has none. Termination is proved from cycle marks instead, and the missing size l
 
 ## Findings
 
-Binary: `/tmp/wt_cjcj_fix_target/release/bin/cjc` (built 2026-12-30, reports `1.2.0-alpha.20260721165458
-(cjcj)`), with the runtime from `/root/verify_each_work/sdk`. Its exact commit is unknown. `TypeManager.cj`,
+Binary: `repos/cjcj/release/bin/cjc` (built 2026-12-30, reports `1.2.0-alpha.20260721165458
+(cjcj)`), with the runtime from `$CANGJIE_HOME`. Its exact commit is unknown. `TypeManager.cj`,
 `TypeCheck.cj` and `InheritanceChecker/` last changed in the audited tree on 2026-12-29. "Official" is
 cjc LTS 1.0.5. Reproduce with `repro/run_repro.sh`.
 

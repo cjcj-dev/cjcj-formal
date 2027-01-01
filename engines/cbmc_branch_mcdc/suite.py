@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-DEFAULT = Path('/root/cj_build/cjcj-formal')
+DEFAULT = HERE.parents[1]
 
 
 def pinned(formal, key, repo, prefix, override):

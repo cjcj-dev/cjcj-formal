@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave9labelCodeHRNY_5LabelE labelCode
+; Wasm translation wasm32-js llvm @_CN6corpus9labelCodeHRNY_5LabelE labelCode
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -22,8 +22,8 @@
  (= src.class ?x296)))
 (assert
  (let ((?x124 ((_ extract 159 128) arg0.image)))
- (let ((?x165 (ite true ?x124 (_ bv0 32))))
- (= src.value ?x165))))
+ (let ((?x146 (ite true ?x124 (_ bv0 32))))
+ (= src.value ?x146))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -31,8 +31,8 @@
  (= dst.class ?x296)))
 (assert
  (let ((?x124 ((_ extract 159 128) arg0.image)))
- (let ((?x165 (ite true ?x124 (_ bv0 32))))
- (= dst.value ?x165))))
+ (let ((?x146 (ite true ?x124 (_ bv0 32))))
+ (= dst.value ?x146))))
 (assert
  (let (($x359 (and true false)))
  (let (($x300 (and true (and (distinct (bvand (bvadd arg0.base (_ bv16 32)) (_ bv0 32)) (_ bv0 32)) true))))

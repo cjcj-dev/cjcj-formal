@@ -24,7 +24,7 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 MODEL = "ChirBchirEval"
-DEFAULT_CJCJ = Path("/root/cj_build/wt_010_cjcj")
+DEFAULT_CJCJ = Path("repos/cjcj")
 FAULTS = (
     "fuel_reset",
     "unwind_skip_restore",
@@ -373,7 +373,7 @@ def tlc_command():
         Path("/usr/local/lib/tla2tools.jar"),
         Path("/opt/tla2tools.jar"),
     ]
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     if (
         cache.is_dir()
         and not cache.is_symlink()

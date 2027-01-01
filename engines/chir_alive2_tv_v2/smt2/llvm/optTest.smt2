@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave7optTestHNNat6OptionIsE optTest
+; CHIR translation llvm @_CN6corpus7optTestHNNat6OptionIsE optTest
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -25,8 +25,8 @@
  (let (($x189 (= ?x936 (_ bv0 1))))
  (let (($x208 (not $x189)))
  (let (($x329 (and $x208 $x681)))
- (let ((?x516 (ite $x189 (_ bv0 2) (ite $x329 (_ bv0 2) (_ bv3 2)))))
- (= src.class ?x516))))))))
+ (let ((?x632 (ite $x189 (_ bv0 2) (ite $x329 (_ bv0 2) (_ bv3 2)))))
+ (= src.class ?x632))))))))
 (assert
  (let ((?x936 ((_ extract 0 0) arg0.image)))
  (let (($x681 (= ?x936 (_ bv1 1))))
@@ -89,6 +89,6 @@
  (= dst.invalid $x852))))))))))))))))))))
 (assert
  (let (($x180 (= dst.class (_ bv0 2))))
-(let (($x393 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x393 $x180 (and (distinct src.value dst.value) true))))))
+(let (($x307 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x307 $x180 (and (distinct src.value dst.value) true))))))
 (check-sat)

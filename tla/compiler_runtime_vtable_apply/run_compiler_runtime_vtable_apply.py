@@ -16,7 +16,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-VENV = "/tmp/cjcj_ext_tools/v"
+VENV = ".venv"
 
 
 def locate_z3():
@@ -26,7 +26,7 @@ def locate_z3():
     except ImportError:
         pass
     candidates = [os.environ.get("Z3_PYTHONPATH", "")]
-    for base in (*HERE.parents[:3], Path("/root/cj_build/cjcj-formal")):
+    for base in (*HERE.parents[:3], Path(".")):
         candidates += glob.glob(str(base / ".tools" / "**" / "site-packages"), recursive=True)
     candidates += glob.glob(f"{VENV}/lib/python3*/site-packages")
     for path in filter(None, candidates):
@@ -62,8 +62,8 @@ def check_anchors(roots):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--rt", default=os.environ.get("RT_ROOT") or "/root/cj_build/wt_009_rt")
-    parser.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT") or "/tmp/wt_cjcj_integrated")
+    parser.add_argument("--rt", default=os.environ.get("RT_ROOT") or "repos/cjcj-runtime")
+    parser.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT") or "repos/cjcj")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
     start = time.time()

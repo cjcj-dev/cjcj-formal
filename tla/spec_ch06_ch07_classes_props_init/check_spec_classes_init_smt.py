@@ -2,8 +2,8 @@
 """
 SPEC-DRIVEN Bidirectional (Soundness + Completeness) Z3 SMT Verification Suite
 for Cangjie Official Language Specification:
-  - Chapter 06: Classes and Interfaces (/tmp/cangjie_spec/docs/Chapter_06_Classes.md)
-  - Chapter 07: Properties (/tmp/cangjie_spec/docs/Chapter_07_Properties.md)
+  - Chapter 06: Classes and Interfaces (repos/cangjie-spec/docs/Chapter_06_Classes.md)
+  - Chapter 07: Properties (repos/cangjie-spec/docs/Chapter_07_Properties.md)
 
 Design goals:
   - Pure QF_LIA / Boolean finite-domain constraints (no unbounded quantifiers)

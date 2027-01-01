@@ -1,10 +1,10 @@
 # Constant evaluation and annotations
 
-Run `python3 run_spec_ch16_ch17_const_eval_anno.py` from this directory with Python 3 and `z3-solver` (tested with 4.13.3). The checkout is selected by `--cjcj PATH`, then `CJCJ_ROOT`, then `/root/cj_build/wt_010_cjcj`. The runner reads the checkout. It uses the JRE and jar under `/tmp/npt_tlc_dl` when present and reports a skip if Java or the jar is unavailable. TLC, including its trace files, runs in disposable directories under this suite. No compiler build is required. The saved run in [verification.txt](verification.txt) includes all findings and proof outcomes with Z3 4.13.3.
+Run `python3 run_spec_ch16_ch17_const_eval_anno.py` from this directory with Python 3 and `z3-solver` (tested with 4.13.3). The checkout is selected by `--cjcj PATH`, then `CJCJ_ROOT`, then `repos/cjcj`. The runner reads the checkout. It uses the JRE and jar under `TLC_HOME` when present and reports a skip if Java or the jar is unavailable. TLC, including its trace files, runs in disposable directories under this suite. No compiler build is required. The saved run in [verification.txt](verification.txt) includes all findings and proof outcomes with Z3 4.13.3.
 
 ## Rule ledger
 
-Line numbers are one-based in the bilingual Markdown files under `/tmp/cangjie_spec/docs`. Section names follow their English headings. Chapter 16 and Chapter 17 are the primary sources. Arithmetic details have their own source. The rules below are the basis for the reference predicates, including where the checkout behaves differently.
+Line numbers are one-based in the bilingual Markdown files under `repos/cangjie-spec/docs`. Section names follow their English headings. Chapter 16 and Chapter 17 are the primary sources. Arithmetic details have their own source. The rules below are the basis for the reference predicates, including where the checkout behaves differently.
 
 ### Chapter 16 · Chapter_16_Constant_Evaluation.md
 
@@ -81,8 +81,8 @@ The runner lists the locations for each discrepancy. The following notes explain
 The optional `probes.py` contains 61 small programs and a baseline of actual compiler decisions, with 22 accepted and 39 rejected. It checks for changes against that baseline, including existing discrepancies. It uses a separate temporary directory per compilation and runs outside the fast proof command. To reproduce selected observations with the inspected environment, run
 
 ```sh
-export CJC=/root/cj_build/wt_010_cjcj/target/release/bin/cjc
-export CANGJIE_HOME=/root/verify_each_work/sdk
+export CJC=repos/cjcj/target/release/bin/cjc
+export CANGJIE_HOME=/path/to/sdk
 export LD_LIBRARY_PATH="$CANGJIE_HOME/runtime/lib/linux_x86_64_cjnative:$CANGJIE_HOME/lib/linux_x86_64_cjnative"
 python3 probes.py bad-regular-param bad-param-anno empty-target wrong-target
 ```

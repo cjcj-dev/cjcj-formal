@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 32D: alignment and pointer-width invariant for llvm_passes/ and codegen.
+"""alignment and pointer-width invariant for llvm_passes/ and codegen.
 
   A. Z3 proofs of the alignment rule on wasm32 and x86_64 DataLayouts, plus
      concrete counterexamples for hardcoded Align(8).
@@ -11,7 +11,7 @@ usage: run.py [--strict] [--inventory]
   default   exit 1 on a failed proof, surviving mutant, drift or NEW finding;
             findings listed in KNOWN_OPEN are printed but tolerated
   --strict  additionally exit 1 while any finding, known or not, is open
-env: CJCJ_ROOT (default /root/cj_build/wt_010_int_cjcj). Read-only on the repo.
+env: CJCJ_ROOT (default repos/cjcj). Read-only on the repo.
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ sys.dont_write_bytecode = True
 import z3
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_int_cjcj"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 LIB = ROOT / "llvm_passes" / "lib"
 CODEGEN = ROOT / "packages" / "codegen" / "src"
 TIMEOUT_MS = 5000

@@ -39,7 +39,7 @@ if z3 is None:
 from z3 import (And, BitVec, BitVecVal, Bool, BoolVal, Concat, Extract, If, Implies, Int, LShR, Not, Or,
                 SignExt, Solver, UDiv, UGE, UGT, ULE, ULT, URem, ZeroExt, sat, unsat)
 
-ROOT = os.environ.get("CJCJ_ROOT", "/tmp/wt_cjcj_integrated")
+ROOT = os.environ.get("CJCJ_ROOT", "repos/cjcj")
 FB = "packages/flatbuffers/src/"
 MO = "packages/modules/src/"
 AST = "packages/ast/src/"

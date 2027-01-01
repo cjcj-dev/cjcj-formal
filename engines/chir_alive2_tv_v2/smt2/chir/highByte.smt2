@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave8highByteHj highByte
+; CHIR translation chir @_CN6corpus8highByteHj highByte
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

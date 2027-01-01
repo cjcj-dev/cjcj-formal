@@ -34,7 +34,7 @@ def obligation(inputs, src, dst, result, description, control):
         # or missing target exit is not a mutation witness. LLVM poison is.
         s.add(z.Not(bad_a), b != 3)
         s.add(*inputs.witness())
-    text = ('; Wave 32 wasm32-js ' + description + '\n'
+    text = ('; Wasm translation wasm32-js ' + description + '\n'
             '; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete\n'
             '(set-logic QF_UFBV)\n' + s.to_smt2())
     # Older Z3 printers expose internal nonzero-divisor operator names.

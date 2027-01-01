@@ -87,7 +87,7 @@ def tlc_command():
     if not os.environ.get("TLA2TOOLS_JAR") and (tlc := shutil.which("tlc")):
         return [tlc]
     # Standard installations, followed by the shared build host's unpacked tools.
-    unpacked = Path("/tmp/npt_tlc_dl")
+    unpacked = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.environ.get("JAVA") or shutil.which("java") or str(unpacked / "jre/bin/java")
     configured = os.environ.get("TLA2TOOLS_JAR")
     roots = [HERE, HERE.parent / "existing", HERE.parents[1], Path("/opt"),
@@ -147,7 +147,7 @@ def main():
         raise RuntimeError("Run without -O so assertions are checked")
     start = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"))
+    parser.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"))
     parser.add_argument("--require-tlc", action="store_true")
     args = parser.parse_args()
     sources = anchors(args.stdx)

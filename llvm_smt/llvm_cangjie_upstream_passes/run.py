@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 25. Check the fork, prove finite-width contracts, test real lowering."""
+"""Check the fork, prove finite-width contracts, test real lowering."""
 import json
 import os
 import re
@@ -12,8 +12,8 @@ sys.dont_write_bytecode = True
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.getenv("LLVM_ROOT", os.getenv("CJ_LLVM_SRC", "/root/cj_build/wt_cjcj_llvm_009")))
-BIN = Path(os.getenv("CJ_LLVM_BIN", "/root/cj_build/build_wt_cjcj_llvm_009/bin"))
+ROOT = Path(os.getenv("LLVM_ROOT", os.getenv("CJ_LLVM_SRC", "repos/cjcj-llvm")))
+BIN = Path(os.getenv("CJ_LLVM_BIN", "repos/cjcj-llvm/build/bin"))
 FORMAL = Path(os.getenv("FORMAL_ROOT", str(HERE.parents[1])))
 sys.path.insert(0, str(FORMAL / "scripts"))
 import check_source_anchors as csa
@@ -345,10 +345,10 @@ if __name__ == "__main__":
           f"{len(rejected)} mutants with SAT counterexamples", flush=True)
     if (BIN / "opt").is_file() and (BIN / "llc").is_file():
         n_compiler_neg = exercise(HERE, ROOT, BIN)
-        print(f"PASS Wave 25 ({len(proofs)} Z3 proofs, {len(rejected)} Z3 mutants + "
+        print(f"PASS ({len(proofs)} Z3 proofs, {len(rejected)} Z3 mutants + "
               f"{n_compiler_neg} compiler negative controls rejected; "
               f"known discrepancies tracked separately in FINDINGS.md)")
     else:
         print(f"[SKIP] custom cjcj-llvm binaries not present at {BIN}; Z3 proofs and source anchors verified")
-        print(f"PASS Wave 25 ({len(proofs)} Z3 proofs, {len(rejected)} Z3 mutants; "
+        print(f"PASS ({len(proofs)} Z3 proofs, {len(rejected)} Z3 mutants; "
               f"known discrepancies tracked separately in FINDINGS.md)")

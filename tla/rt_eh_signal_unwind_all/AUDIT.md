@@ -1,6 +1,6 @@
 # rt_eh: exception, LSDA, signal and unwind audit
 
-Source: `/root/cj_build/wt_009_rt` at 450f72d. Paths below are relative to it. Runtime files were only read.
+Source: `repos/cjcj-runtime` at 450f72d. Paths below are relative to it. Runtime files were only read.
 
 Run: `python3 -B run_rt_eh_signal_unwind_all.py`. The BFS always runs. TLC needs `tlc`, or `java` (or `$JAVA`)
 plus `$TLA2TOOLS_JAR`; the Z3 lemmas need `z3-solver`. Missing tools print `[SKIP]` and do not fail the run.

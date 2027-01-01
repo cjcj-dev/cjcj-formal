@@ -6,8 +6,8 @@
 \*   - Chapter 07: Properties (mut vs non-mut, immutable-type prohibition)
 \*
 \* Ground truth:
-\*   /tmp/cangjie_spec/docs/Chapter_06_Classes.md
-\*   /tmp/cangjie_spec/docs/Chapter_07_Properties.md
+\*   repos/cangjie-spec/docs/Chapter_06_Classes.md
+\*   repos/cangjie-spec/docs/Chapter_07_Properties.md
 
 EXTENDS Naturals
 

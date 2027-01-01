@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave8leftWideHll leftWide
+; Wasm translation wasm32-js llvm @_CN6corpus8leftWideHll leftWide
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API

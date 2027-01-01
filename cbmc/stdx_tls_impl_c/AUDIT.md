@@ -12,7 +12,7 @@ The harnesses `#include` the production files from the stdx checkout and replace
 `crypto/x509/native/rootca.c` is entirely inside `#ifdef _WIN32`, so on Linux it is an empty unit. **It is not verified here.**
 
 Run `python3 cbmc/stdx_tls_impl_c/run_cbmc_stdx_tls_impl_c.py`. It uses gcc and clang with ASan+UBSan, and CBMC from `$PATH`
-or `/tmp/cjcj_ext_tools`. A missing CBMC is an error, not a skip.
+or `.tools`. A missing CBMC is an error, not a skip.
 
 ## Verified properties
 

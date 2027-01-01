@@ -11,9 +11,9 @@ from pathlib import Path
 from z3 import *
 HERE = Path(__file__).resolve().parent
 NAME = HERE.name
-ROOTS = {"cjcj-runtime": Path(os.environ.get("RT_ROOT", "/root/cj_build/wt_010_int_rt")),
-         "cjcj": Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_int_cjcj")),
-         "cangjie-runtime": Path(os.environ.get("STDLIB_ROOT", "/root/cj_build/wt_010_int_stdlib"))}
+ROOTS = {"cjcj-runtime": Path(os.environ.get("RT_ROOT", "repos/cjcj-runtime")),
+         "cjcj": Path(os.environ.get("CJCJ_ROOT", "repos/cjcj")),
+         "cangjie-runtime": Path(os.environ.get("STDLIB_ROOT", "repos/cjcj-std"))}
 FORMAL = HERE.parents[1]
 sys.path[:0] = [str(FORMAL / "engines/symbol_coverage_engine"), str(FORMAL / "scripts")]
 import symbol_coverage as sc

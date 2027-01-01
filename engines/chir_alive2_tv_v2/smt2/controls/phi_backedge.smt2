@@ -1,4 +1,4 @@
-; Wave 31 ssa @_CN4wave7coupledHll phi_backedge
+; CHIR translation ssa @_CN6corpus7coupledHll phi_backedge
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave8nicheTwoHNNat6OptionICNat6ObjectEEY2_ nicheTwo
+; CHIR translation chir @_CN6corpus8nicheTwoHNNat6OptionICNat6ObjectEEY2_ nicheTwo
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -24,9 +24,9 @@
  (let (($x496 (= arg1.none (_ bv0 1))))
  (let (($x207 (= arg1.none (_ bv1 1))))
  (let (($x312 (not $x207)))
- (let (($x500 (and $x312 $x496 $x163 $x155)))
+ (let (($x546 (and $x312 $x496 $x163 $x155)))
  (let (($x681 (and $x312 $x496 $x664)))
- (let ((?x22 (ite $x207 (_ bv0 2) (ite $x681 (_ bv0 2) (ite $x500 (_ bv0 2) (_ bv3 2))))))
+ (let ((?x22 (ite $x207 (_ bv0 2) (ite $x681 (_ bv0 2) (ite $x546 (_ bv0 2) (_ bv3 2))))))
  (= src.class ?x22)))))))))))
 (assert
  (let (($x155 (= arg0.none (_ bv0 1))))
@@ -35,9 +35,9 @@
  (let (($x496 (= arg1.none (_ bv0 1))))
  (let (($x207 (= arg1.none (_ bv1 1))))
  (let (($x312 (not $x207)))
- (let (($x500 (and $x312 $x496 $x163 $x155)))
+ (let (($x546 (and $x312 $x496 $x163 $x155)))
  (let (($x681 (and $x312 $x496 $x664)))
- (let ((?x219 (ite $x207 (_ bv0 32) (ite $x681 (_ bv1 32) (ite $x500 (_ bv2 32) (_ bv0 32))))))
+ (let ((?x219 (ite $x207 (_ bv0 32) (ite $x681 (_ bv1 32) (ite $x546 (_ bv2 32) (_ bv0 32))))))
  (= src.value ?x219)))))))))))
 (assert
  (let (($x664 (= arg0.none (_ bv1 1))))
@@ -45,8 +45,8 @@
  (let (($x496 (= arg1.none (_ bv0 1))))
  (let (($x207 (= arg1.none (_ bv1 1))))
  (let (($x312 (not $x207)))
- (let (($x319 (and $x312 $x496 $x163 (not (= arg0.none (_ bv0 1))))))
- (let (($x497 (and $x319 true)))
+ (let (($x537 (and $x312 $x496 $x163 (not (= arg0.none (_ bv0 1))))))
+ (let (($x497 (and $x537 true)))
  (let (($x417 (and $x312 (not $x496))))
  (let (($x685 (and $x417 true)))
  (let (($x42 (= src.class (_ bv3 2))))
@@ -58,9 +58,9 @@
  (let (($x496 (= arg1.none (_ bv0 1))))
  (let (($x207 (= arg1.none (_ bv1 1))))
  (let (($x312 (not $x207)))
- (let (($x500 (and $x312 $x496 $x163 $x155)))
+ (let (($x546 (and $x312 $x496 $x163 $x155)))
  (let (($x681 (and $x312 $x496 $x664)))
- (let ((?x22 (ite $x207 (_ bv0 2) (ite $x681 (_ bv0 2) (ite $x500 (_ bv0 2) (_ bv3 2))))))
+ (let ((?x22 (ite $x207 (_ bv0 2) (ite $x681 (_ bv0 2) (ite $x546 (_ bv0 2) (_ bv3 2))))))
  (= dst.class ?x22)))))))))))
 (assert
  (let (($x155 (= arg0.none (_ bv0 1))))
@@ -69,9 +69,9 @@
  (let (($x496 (= arg1.none (_ bv0 1))))
  (let (($x207 (= arg1.none (_ bv1 1))))
  (let (($x312 (not $x207)))
- (let (($x500 (and $x312 $x496 $x163 $x155)))
+ (let (($x546 (and $x312 $x496 $x163 $x155)))
  (let (($x681 (and $x312 $x496 $x664)))
- (let ((?x219 (ite $x207 (_ bv0 32) (ite $x681 (_ bv1 32) (ite $x500 (_ bv2 32) (_ bv0 32))))))
+ (let ((?x219 (ite $x207 (_ bv0 32) (ite $x681 (_ bv1 32) (ite $x546 (_ bv2 32) (_ bv0 32))))))
  (= dst.value ?x219)))))))))))
 (assert
  (let (($x664 (= arg0.none (_ bv1 1))))
@@ -79,8 +79,8 @@
  (let (($x496 (= arg1.none (_ bv0 1))))
  (let (($x207 (= arg1.none (_ bv1 1))))
  (let (($x312 (not $x207)))
- (let (($x319 (and $x312 $x496 $x163 (not (= arg0.none (_ bv0 1))))))
- (let (($x497 (and $x319 true)))
+ (let (($x537 (and $x312 $x496 $x163 (not (= arg0.none (_ bv0 1))))))
+ (let (($x497 (and $x537 true)))
  (let (($x417 (and $x312 (not $x496))))
  (let (($x685 (and $x417 true)))
  (let (($x213 (= dst.class (_ bv3 2))))

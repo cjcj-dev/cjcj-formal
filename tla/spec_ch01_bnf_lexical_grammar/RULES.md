@@ -7,20 +7,20 @@ python3 run_spec_ch01_bnf_lexical_grammar.py
 python3 check_spec_lex_bnf_smt.py
 ```
 
-`--cjcj DIR` overrides `CJCJ_ROOT`, which overrides `/root/cj_build/wt_010_cjcj`.
-The outer runner uses `/tmp/npt_tlc_dl/{jre/bin/java,tla2tools.jar}`,
+`--cjcj DIR` overrides `CJCJ_ROOT`, which overrides `repos/cjcj`.
+The outer runner uses `TLC_HOME/{jre/bin/java,tla2tools.jar}`,
 falling back to Java on PATH. It puts TLC metadata, negative-control traces,
 compiler output and caches in a temporary subdirectory here. The checkout
 supplies read-only source files and prebuilt release libraries. The probe
 uses the checkout compiler or the SDK compiler and the runtime under
-`CANGJIE_HOME` (default `/root/verify_each_work/sdk`). A missing TLC installation
+`CANGJIE_HOME` (default `$CANGJIE_HOME`). A missing TLC installation
 or missing checkout build artifacts produces an explicit skip for that part.
 Source checks, BFS and SMT remain required. No project build runs.
 
 ## Normative extraction
 
-**C1** means `/tmp/cangjie_spec/docs/Chapter_01_Lexical_Structure.md`.
-**B** means `/tmp/cangjie_spec/docs/Chapter_Appendix_BNF.md`. References use
+**C1** means `repos/cangjie-spec/docs/Chapter_01_Lexical_Structure.md`.
+**B** means `repos/cangjie-spec/docs/Chapter_Appendix_BNF.md`. References use
 one-based Markdown lines. `grammar.py` records the complete keyword sets,
 numeric suffixes, token regexes and infix layers. The runner checks document
 hashes, reads C1 tables and suffixes, and walks B's production references

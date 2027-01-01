@@ -12,7 +12,7 @@ from pathlib import Path
 from stdx_source import HERE, capture, require
 
 MODEL = "SpecStdxActorsSyntaxLog"
-TLC = Path("/tmp/npt_tlc_dl")
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 ACTOR = (0, 0, 0)
 
 

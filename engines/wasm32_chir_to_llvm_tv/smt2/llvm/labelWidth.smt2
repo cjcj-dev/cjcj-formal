@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave10labelWidthHRNY_5LabelE labelWidth
+; Wasm translation wasm32-js llvm @_CN6corpus10labelWidthHRNY_5LabelE labelWidth
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -40,11 +40,11 @@
  (let (($x216 (and true (and (distinct (bvand (bvadd arg0.base (_ bv12 32)) (_ bv0 32)) (_ bv0 32)) true))))
  (let (($x357 (and true (bvult (bvadd arg0.base (_ bv12 32)) arg0.base))))
  (let (($x111 (and true (and (distinct (bvand (bvadd arg0.base (_ bv8 32)) (_ bv0 32)) (_ bv0 32)) true))))
- (let (($x50 (and true (bvult (bvadd arg0.base (_ bv8 32)) arg0.base))))
+ (let (($x186 (and true (bvult (bvadd arg0.base (_ bv8 32)) arg0.base))))
  (let (($x39 (and true (and (distinct (bvand (bvadd arg0.base (_ bv4 32)) (_ bv0 32)) (_ bv0 32)) true))))
  (let (($x56 (and true (bvult (bvadd arg0.base (_ bv4 32)) arg0.base))))
  (let (($x31 (= dst.class (_ bv3 2))))
- (let (($x29 (or $x31 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x56 $x359 $x359 $x359 $x56 $x359 $x359 $x359 $x39 $x359 $x359 $x359 $x359 $x359 $x50 $x359 $x359 $x359 $x111 $x359 $x359 $x359 $x359 $x359 $x357 $x359 $x359 $x359 $x216 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x55 $x296 $x359 $x359 $x359 $x359)))
+ (let (($x29 (or $x31 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x56 $x359 $x359 $x359 $x56 $x359 $x359 $x359 $x39 $x359 $x359 $x359 $x359 $x359 $x186 $x359 $x359 $x359 $x111 $x359 $x359 $x359 $x359 $x359 $x357 $x359 $x359 $x359 $x216 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x55 $x296 $x359 $x359 $x359 $x359)))
  (= dst.invalid $x29)))))))))))))
 (assert
  (let (($x303 (= dst.class (_ bv0 2))))

@@ -1,7 +1,7 @@
-# Wave 24 Formal Suite 6 — Findings & Verification Report
+# Findings & Verification Report
 
-- **Suite directory**: `/tmp/wave24_codex_formal/stdlib_io_regex_reflect_math/`
-- **Target tree**: `/root/cj_build/wt_010_stdlib/stdlib/libs/std/` (read-only audit; zero modifications)
+- **Suite directory**: `tla/stdlib_io_regex_reflect_math/`
+- **Target tree**: `repos/cjcj-std/stdlib/libs/std/` (read-only audit; zero modifications)
 - **Anchor repo**: `cangjie-runtime`
 - **Verification engine**: Z3 5.5.0 SMT (BV8/BV32/BV64 + LIA) + executable state-machine / property checks
 - **Anchored coverage**: **99 `.cj` files** (**50 brand-new** relative to existing `cjcj-formal/tla/*/anchors.json`), **813 verified symbols**, **287 verified source patterns**

@@ -3,13 +3,13 @@
 Run from any directory with Python 3 and the Z3 Python bindings.
 
 ~~~sh
-python3 /tmp/wave18_formal/compiler_frontend_lltext/run_compiler_frontend_lltext.py
+python3 tla/compiler_frontend_lltext/run_compiler_frontend_lltext.py
 ~~~
 
-The compiler root defaults to `/root/cj_build/wt_010_cjcj`. Use CJCJ_ROOT or pass
+The compiler root defaults to `repos/cjcj`. Use CJCJ_ROOT or pass
 --cjcj PATH to override it. The flag takes precedence. The suite only reads
 source text. It runs no compiler, plugin, assembler or backend. TLC uses the
-cached JRE and jar under /tmp/npt_tlc_dl when available. JAVA and TLA2TOOLS_JAR
+cached JRE and jar under TLC_HOME when available. JAVA and TLA2TOOLS_JAR
 can select installed tools. Each TLC run uses a private directory here which is
 removed on exit. If TLC is unavailable, the runner prints a skip and still
 requires BFS, source checks and SMT.

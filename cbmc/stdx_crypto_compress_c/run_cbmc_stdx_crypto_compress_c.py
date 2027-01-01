@@ -22,7 +22,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 COMMON = HERE.parent / "harnesses"
-CBMC_PREFERRED = "/tmp/cjcj_ext_tools/cbmc/usr/bin/cbmc"
 CBMC_BUDGET_S = 120
 TOTAL_BUDGET_S = 300
 RELEASED = "every object released exactly once"
@@ -191,8 +190,8 @@ def check_anchors(stdx):
 
 def main():
     ap = argparse.ArgumentParser(description="Run the stdx zlib, tar and X.509 native CBMC and sanitizer harnesses.")
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"), help="cangjie-stdx checkout")
-    ap.add_argument("--cbmc", default=os.environ.get("CBMC") or shutil.which(CBMC_PREFERRED) or "cbmc", help=f"cbmc binary ($CBMC, {CBMC_PREFERRED}, then $PATH)")
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"), help="cangjie-stdx checkout")
+    ap.add_argument("--cbmc", default=os.environ.get("CBMC") or "cbmc", help="cbmc binary ($CBMC or PATH)")
     ap.add_argument("--require-cbmc", action="store_true", help="accepted for parity with the other suites; cbmc is always required")
     ap.add_argument("--only", choices=[s.name for s in SPECS], help="run a single harness")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="parallel processes")

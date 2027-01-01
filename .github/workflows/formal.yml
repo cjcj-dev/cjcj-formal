@@ -382,9 +382,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends gcc clang curl python3-z3
           if curl -fsSL \
             "https://github.com/diffblue/cbmc/releases/download/cbmc-6.6.0/ubuntu-24.04-cbmc-6.6.0-Linux.deb" \
-            -o /tmp/cbmc-6.6.0.deb; then
-            sudo dpkg -i /tmp/cbmc-6.6.0.deb || sudo apt-get install -f -y --no-install-recommends
-            rm -f /tmp/cbmc-6.6.0.deb
+            -o "$RUNNER_TEMP/cbmc-6.6.0.deb"; then
+            sudo dpkg -i "$RUNNER_TEMP/cbmc-6.6.0.deb" || sudo apt-get install -f -y --no-install-recommends
+            rm -f "$RUNNER_TEMP/cbmc-6.6.0.deb"
           else
             sudo apt-get install -y --no-install-recommends cbmc
           fi
@@ -637,7 +637,9 @@ jobs:
             --tools repos/cjcj-tools \
             --llvm repos/cjcj-llvm \
             | tee -a formal_llvm_abi.log
-      - name: Verify Step A/B/C Offline Engines & Z3 SMT2 Replay
+      - name: Test verification failure controls
+        run: python3 -B -m unittest scripts.test_verification
+      - name: Verify offline engines and Z3 replay
         run: |
           python3 -B engines/symbol_coverage_engine/symbol_coverage.py \
             --rt repos/cjcj-runtime --cjcj repos/cjcj --stdlib repos/cjcj-std \

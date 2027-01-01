@@ -5,7 +5,7 @@ Pure-algorithmic verification (never compiles or executes stdlib):
   1. Validates source anchors in anchors.json against --stdlib / STDLIB_ROOT.
   2. Runs exhaustive Python BFS of StdlibSyncConc (clean + 8 negative controls).
   3. Runs Z3 SMT proofs and counterexample witnesses (check_stdlib_sync_conc_smt.py).
-  4. Runs real TLC via /tmp/npt_tlc_dl (when available), cross-checking exact BFS
+  4. Runs real TLC via TLC_HOME (when available), cross-checking exact BFS
      distinct state count and all 8 negative controls.
   5. Reports verified stdlib concurrency/safety defects as non-blocking [FIND]
      entries with exact file:line anchors.
@@ -25,7 +25,7 @@ from time import monotonic
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_STDLIB = "/root/cj_build/wt_010_stdlib"
+DEFAULT_STDLIB = "repos/cjcj-std"
 MODEL = "StdlibSyncConc"
 
 CONTROLS = {
@@ -355,17 +355,17 @@ def run_bfs(mutant=None):
 
 
 # =============================================================================
-# Real TLC runner (uses /tmp/npt_tlc_dl if available)
+# Real TLC runner (uses TLC_HOME if available)
 # =============================================================================
 def find_tlc_tools():
     jar_env = os.environ.get("TLA2TOOLS_JAR")
     candidates = [Path(jar_env)] if jar_env else [
-        Path("/tmp/npt_tlc_dl/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
         HERE / "tla2tools.jar",
         Path("/usr/local/lib/tla2tools.jar"),
         Path("/usr/share/java/tla2tools.jar"),
         Path("/opt/tla2tools.jar"),
-        Path("/tmp/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
     ]
     jar = next((p.resolve() for p in candidates if p.is_file()), None)
     if jar is None:
@@ -377,7 +377,7 @@ def find_tlc_tools():
                 str(p)
                 for p in (
                     jar.parent / "jre/bin/java",
-                    Path("/tmp/npt_tlc_dl/jre/bin/java"),
+                    Path((os.getenv("JAVA") or shutil.which("java") or "java")),
                     Path(os.environ.get("JAVA_HOME", "/usr/lib/jvm/default-java")) / "bin/java",
                 )
                 if os.access(p, os.X_OK)
@@ -616,7 +616,7 @@ def main():
         for switch, expected_inv in CONTROLS.items():
             run_tlc(tools, bfs_count, mutant=switch, expected_inv=expected_inv)
     else:
-        print("[SKIP] TLC unavailable (set TLA2TOOLS_JAR / JAVA or install /tmp/npt_tlc_dl)", flush=True)
+        print("[SKIP] TLC unavailable (set TLA2TOOLS_JAR / JAVA or install TLC_HOME)", flush=True)
 
     # 5. Non-blocking source defect findings
     audit_findings(sources)

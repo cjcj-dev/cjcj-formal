@@ -4,13 +4,13 @@ Run the complete fast suite from this directory with Python 3 and the Z3 Python 
 
 ```sh
 python3 run_spec_tools_cjfmt_cjlint_cov_prof.py
-python3 run_spec_tools_cjfmt_cjlint_cov_prof.py --tools /root/cj_build/wt_010_tools
-TOOLS_ROOT=/root/cj_build/wt_010_tools python3 run_spec_tools_cjfmt_cjlint_cov_prof.py
+python3 run_spec_tools_cjfmt_cjlint_cov_prof.py --tools repos/cjcj-tools
+TOOLS_ROOT=repos/cjcj-tools python3 run_spec_tools_cjfmt_cjlint_cov_prof.py
 ```
 
-The command-line path takes precedence. The default checkout is `/root/cj_build/wt_010_tools`. Its observed HEAD was `985f9bad`, which lacks the two new cjlint modules. When HEAD differs, the suite reads **all** anchored files with Git at `6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96`. Line numbers refer to that revision. For a checkout at the pin or an exported tree it reads the files directly. It checks 100 declarations and 55 patterns across 19 files, then compares source and fixture hashes with the native record. Missing Git objects, changed inputs, proof failures, solver unknowns, surviving mutants and state mismatches fail the run. Reported source findings leave the exit status unchanged.
+The command-line path takes precedence. The default checkout is `repos/cjcj-tools`. Its observed HEAD was `985f9bad`, which lacks the two new cjlint modules. When HEAD differs, the suite reads **all** anchored files with Git at `6ec7cd576a8ce07c1e1dde414445d4a1e1cc2a96`. Line numbers refer to that revision. For a checkout at the pin or an exported tree it reads the files directly. It checks 100 declarations and 55 patterns across 19 files, then compares source and fixture hashes with the native record. Missing Git objects, changed inputs, proof failures, solver unknowns, surviving mutants and state mismatches fail the run. Reported source findings leave the exit status unchanged.
 
-The default Java and TLC locations are `/tmp/npt_tlc_dl/jre/bin/java` and `/tmp/npt_tlc_dl/tla2tools.jar`. Override them with `JAVA` and `TLA2TOOLS_JAR`. Each TLC process uses a private temporary directory inside the suite. Run `python3 check_spec_tools_quality_smt.py` or `python3 bfs.py` for individual checks.
+The default Java and TLC locations are `TLC_HOME/jre/bin/java` and `TLA2TOOLS_JAR`. Override them with `JAVA` and `TLA2TOOLS_JAR`. Each TLC process uses a private temporary directory inside the suite. Run `python3 check_spec_tools_quality_smt.py` or `python3 bfs.py` for individual checks.
 
 ## Meaning of a pass
 
@@ -37,7 +37,7 @@ The fast path reads `native.json`. To rebuild the pinned programs and compare th
 python3 replay_native.py
 ```
 
-This optional Linux replay needs Git objects, Bubblewrap, a compatible Cangjie SDK (default `/root/verify_each_work/sdk`) and built frontend libraries (default `/tmp/wt_cjcj_integrated`, tested at `5c5686f4`). Paths can be changed with `--sdk`, `--frontend` and `--tools`. Only `--record` replaces the local transcript. The compiler and test programs run with read-only system mounts and a writable temporary build directory under this suite.
+This optional Linux replay needs Git objects, Bubblewrap, a compatible Cangjie SDK (default `$CANGJIE_HOME`) and built frontend libraries (default `repos/cjcj`, tested at `5c5686f4`). Paths can be changed with `--sdk`, `--frontend` and `--tools`. Only `--record` replaces the local transcript. The compiler and test programs run with read-only system mounts and a writable temporary build directory under this suite.
 
 - The replay builds cjlint and cjfmt from the pinned package sources. It stages cjtrace-recover with a package declaration for CJPM. It records rule IDs and test names, gate summaries and exit codes, both formatter passes and trace input/output.
 - `aggregation_probe.cj` runs the pinned cjcov parser, merger and coverage methods alongside cjprof classes. The replay extracts the relevant declarations verbatim to avoid building unrelated reporting dependencies. It simulates map replacement and feeds an overlapping symbol table directly. It exercises neither live process sampling nor the full reporting CLIs.

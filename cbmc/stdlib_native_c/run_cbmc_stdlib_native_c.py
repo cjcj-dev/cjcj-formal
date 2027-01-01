@@ -184,7 +184,7 @@ class Suite:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stdlib", type=Path, default=Path("/root/cj_build/wt_009_stdlib"))
+    ap.add_argument("--stdlib", type=Path, default=Path("repos/cjcj-std"))
     ap.add_argument("--require-cbmc", action="store_true", help="fail when cbmc is unavailable")
     ap.add_argument("--cbmc", default=os.environ.get("CBMC", "cbmc"), help="cbmc binary (or $CBMC)")
     ap.add_argument("--only", choices=[h.name for h in HARNESSES])

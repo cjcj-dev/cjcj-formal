@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave7duoPickHRNY_3DuoIiEb duoPick
+; Wasm translation wasm32-js llvm @_CN6corpus7duoPickHRNY_3DuoIiEb duoPick
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -48,23 +48,23 @@
  (= dst.value ?x43)))))))))
 (assert
  (let (($x273 (= arg1 (_ bv1 1))))
- (let (($x207 (and $x273 false)))
+ (let (($x117 (and $x273 false)))
  (let (($x334 (and (distinct (bvand (bvadd arg0.base (_ bv0 32)) (_ bv0 32)) (_ bv0 32)) true)))
  (let (($x363 (and $x273 $x334)))
  (let ((?x342 (bvadd arg0.base (_ bv0 32))))
- (let (($x50 (bvult ?x342 arg0.base)))
- (let (($x338 (and $x273 $x50)))
+ (let (($x186 (bvult ?x342 arg0.base)))
+ (let (($x338 (and $x273 $x186)))
  (let (($x36 (not $x273)))
  (let (($x211 (and $x36 false)))
  (let (($x313 (and $x36 $x334)))
- (let (($x354 (and $x36 $x50)))
- (let (($x279 (and $x36 (and (distinct (bvand (bvadd arg0.base (_ bv4 32)) (_ bv0 32)) (_ bv0 32)) true))))
+ (let (($x354 (and $x36 $x186)))
+ (let (($x165 (and $x36 (and (distinct (bvand (bvadd arg0.base (_ bv4 32)) (_ bv0 32)) (_ bv0 32)) true))))
  (let (($x111 (and $x36 (bvult (bvadd arg0.base (_ bv4 32)) arg0.base))))
  (let (($x89 (= dst.class (_ bv3 2))))
- (let (($x61 (or $x89 $x211 $x211 $x211 $x111 $x279 $x211 $x211 $x211 $x211 $x211 $x211 $x211 $x354 $x313 $x211 $x211 $x211 $x211 $x207 $x207 $x207 $x338 $x363 $x207 $x207 $x207 $x207 $x207 $x207 $x207 $x338 $x363 $x207 $x207 $x207 $x207)))
+ (let (($x61 (or $x89 $x211 $x211 $x211 $x111 $x165 $x211 $x211 $x211 $x211 $x211 $x211 $x211 $x354 $x313 $x211 $x211 $x211 $x211 $x117 $x117 $x117 $x338 $x363 $x117 $x117 $x117 $x117 $x117 $x117 $x117 $x338 $x363 $x117 $x117 $x117 $x117)))
  (= dst.invalid $x61)))))))))))))))))
 (assert
  (let (($x298 (= dst.class (_ bv0 2))))
-(let (($x274 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x274 $x298 (and (distinct src.value dst.value) true))))))
+(let (($x147 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x147 $x298 (and (distinct src.value dst.value) true))))))
 (check-sat)

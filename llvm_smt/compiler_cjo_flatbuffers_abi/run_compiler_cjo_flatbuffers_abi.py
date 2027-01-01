@@ -131,7 +131,7 @@ def check_anchors(root):
 def main():
     began = time.time()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cjcj", "--cjcj-root", dest="cjcj_root", default=os.environ.get("CJCJ_ROOT", "/tmp/wt_cjcj_integrated"))
+    ap.add_argument("--cjcj", "--cjcj-root", dest="cjcj_root", default=os.environ.get("CJCJ_ROOT", "repos/cjcj"))
     ap.add_argument("-v", "--verbose", action="store_true", help="print every counterexample")
     args = ap.parse_args()
     os.environ["CJCJ_ROOT"] = args.cjcj_root

@@ -28,10 +28,10 @@ import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_stdlib"
+DEFAULT = "repos/cjcj-std"
 PIN = "46d54b403971e542b4b195b7a75364a9ee703507"
 MODULE = "SpecStdlibNetIoFs"
-TOOLS = Path("/tmp/npt_tlc_dl")
+TOOLS = Path(os.getenv("TLC_HOME", ".tools/tla"))
 
 
 def require(ok, message):

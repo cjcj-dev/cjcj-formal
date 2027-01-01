@@ -1,0 +1,999 @@
+{
+  "repo": "cangjie-runtime",
+  "report_sha256": "d88ca1e7c4bb1bb69e5822cb2a4412896550e24c7a5c613d6971528aeebaa873",
+  "evidence_sha256": "4131c4f9f406af7320a3e61935b41c2618c45aa1822e9528809cf1d215c7baf5",
+  "anchors": [
+    {
+      "rank": 1,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "qualified": "HashMap.[]",
+      "line": 4108,
+      "column": 12,
+      "end_line": 4204,
+      "decisions": 30,
+      "symbols": [
+        "operator func [](key: K): V"
+      ],
+      "sha256": "c2a716061ad323fa25d86e031ebb7332f0a0a630029b2424d9123ff4a37adc55",
+      "model": "lookup_snapshot",
+      "report_line": 4108,
+      "source_decisions": 30,
+      "level": "L0",
+      "signature": "public operator func [](key: K): V {"
+    },
+    {
+      "rank": 2,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_builder.cj",
+      "qualified": "StringBuilder.append",
+      "line": 589,
+      "column": 12,
+      "end_line": 690,
+      "decisions": 28,
+      "symbols": [
+        "StringBuilder.append"
+      ],
+      "sha256": "461c0190a06d7a3fad063ae2206692d67e1743de08ffd38152e53d94601112d0",
+      "model": "builder_round_even",
+      "report_line": 559,
+      "source_decisions": 28,
+      "level": "L0",
+      "signature": "public func append(n: Float64): Unit {"
+    },
+    {
+      "rank": 3,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/native/wasi_realpath.h",
+      "qualified": "CJ_WasiRealPath",
+      "line": 26,
+      "column": 21,
+      "end_line": 109,
+      "decisions": 28,
+      "symbols": [
+        "CJ_WasiRealPath"
+      ],
+      "sha256": "d85d79d0e8263a990329b4c872c83b6af45c34dfb0e46dcec9b55cce0cacbc95",
+      "model": "wasi_append",
+      "report_line": 26,
+      "source_decisions": 28,
+      "level": "L0",
+      "signature": "static inline char* CJ_WasiRealPath(const char* path, char* resolved)"
+    },
+    {
+      "rank": 4,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "qualified": "HashMap.add",
+      "line": 1828,
+      "column": 20,
+      "end_line": 1964,
+      "decisions": 27,
+      "symbols": [
+        "HashMap.add"
+      ],
+      "sha256": "c2a716061ad323fa25d86e031ebb7332f0a0a630029b2424d9123ff4a37adc55",
+      "model": "map_add",
+      "report_line": 1828,
+      "source_decisions": 27,
+      "level": "L0",
+      "signature": "public exclave func add(this @local!, key: K @local!, value: V @local!): Option<V> @local! {"
+    },
+    {
+      "rank": 5,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "qualified": "HashMap.addIfAbsent",
+      "line": 2739,
+      "column": 20,
+      "end_line": 2872,
+      "decisions": 27,
+      "symbols": [
+        "HashMap.addIfAbsent"
+      ],
+      "sha256": "c2a716061ad323fa25d86e031ebb7332f0a0a630029b2424d9123ff4a37adc55",
+      "model": "map_add_absent",
+      "report_line": 2739,
+      "source_decisions": 27,
+      "level": "L0",
+      "signature": "public exclave func addIfAbsent(this @local!, key: K @local!, value: V @local!): ?V @local! {"
+    },
+    {
+      "rank": 6,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "qualified": "FormatSpecifier.fmtInteger",
+      "line": 694,
+      "column": 5,
+      "end_line": 744,
+      "decisions": 26,
+      "symbols": [
+        "FormatSpecifier.fmtInteger"
+      ],
+      "sha256": "40f29a9f00a90d0b1837c9c2c4c760e1af6fc5e089f6aabfff000a51e50b5ff0",
+      "model": "integer_field",
+      "report_line": 694,
+      "source_decisions": 26,
+      "level": "L0",
+      "signature": "func fmtInteger(arg: UInt64, isSigned: Bool): String {"
+    },
+    {
+      "rank": 7,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/parse_decl.cj",
+      "qualified": "createFuncParam",
+      "line": 402,
+      "column": 1,
+      "end_line": 471,
+      "decisions": 25,
+      "symbols": [
+        "createFuncParam"
+      ],
+      "sha256": "15f46c3e9e2d6562e2dcdd1bf6f07aa57cb6b75cce0b8276b9006019e12daa4f",
+      "model": "param_tokens",
+      "report_line": 402,
+      "source_decisions": 25,
+      "level": "L0",
+      "signature": "func createFuncParam(param: Option<ASTFormat_FuncParam>, index: Int64, length: Int64): FuncParam {"
+    },
+    {
+      "rank": 8,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/io/string_writer.cj",
+      "qualified": "StringWriter.write",
+      "line": 291,
+      "column": 12,
+      "end_line": 376,
+      "decisions": 25,
+      "symbols": [
+        "StringWriter.write"
+      ],
+      "sha256": "64266d02b7ac1d49e8a72de532e46c2d314d2cd1a7dd97a24d8072f58c3275f5",
+      "model": "writer_sticky",
+      "report_line": 291,
+      "source_decisions": 25,
+      "level": "L0",
+      "signature": "public func write(v: Float64): Unit {"
+    },
+    {
+      "rank": 9,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "qualified": "Array.getPartition",
+      "line": 150,
+      "column": 13,
+      "end_line": 278,
+      "decisions": 25,
+      "symbols": [
+        "Array.getPartition"
+      ],
+      "sha256": "d95b8c47a3a86feec23fad2f70ce702d7f795d8e1f33ba0f863525dfa4338afe",
+      "model": "partition_exchange",
+      "report_line": 150,
+      "source_decisions": 25,
+      "level": "L0",
+      "signature": "private func getPartition(begin: Int64, end: Int64): (Int64, Int64) {"
+    },
+    {
+      "rank": 10,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "qualified": "floatComparatorIsDescending",
+      "line": 2413,
+      "column": 1,
+      "end_line": 2452,
+      "decisions": 24,
+      "symbols": [
+        "floatComparatorIsDescending"
+      ],
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8",
+      "model": "comparator_probe",
+      "report_line": 2413,
+      "source_decisions": 24,
+      "level": "L0",
+      "signature": "func floatComparatorIsDescending<T>(data: Array<T>, comparator: (T, T) -> Ordering, smallIdx: Int64, largeIdx: Int64): Option<Bool> {"
+    },
+    {
+      "rank": 11,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "qualified": "HashMap.replaceReentrant",
+      "line": 2352,
+      "column": 13,
+      "end_line": 2456,
+      "decisions": 24,
+      "symbols": [
+        "HashMap.replaceReentrant"
+      ],
+      "sha256": "c2a716061ad323fa25d86e031ebb7332f0a0a630029b2424d9123ff4a37adc55",
+      "model": "replace_restart",
+      "report_line": 2352,
+      "source_decisions": 24,
+      "level": "L0",
+      "signature": "private func replaceReentrant(h: Int64, key: K, value: V): ?V {"
+    },
+    {
+      "rank": 12,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "qualified": "pow",
+      "line": 744,
+      "column": 8,
+      "end_line": 804,
+      "decisions": 24,
+      "symbols": [
+        "pow"
+      ],
+      "sha256": "475306f2f34a103121fe890db6048eb2c649e2e90b65260cfa6d11727a1e7d65",
+      "model": "power_mask",
+      "report_line": 744,
+      "source_decisions": 24,
+      "level": "L0",
+      "signature": "public func pow(base: Float64, exponent: Int64): Float64 {"
+    },
+    {
+      "rank": 13,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/parse_node.cj",
+      "qualified": "createConstructor",
+      "line": 698,
+      "column": 1,
+      "end_line": 750,
+      "decisions": 23,
+      "symbols": [
+        "createConstructor"
+      ],
+      "sha256": "fba48a9075b342fd2762b07271d643cf0206d5692a58cbfb24305bd38f1fa96d",
+      "model": "ctor_dispatch",
+      "report_line": 700,
+      "source_decisions": 23,
+      "level": "L0",
+      "signature": "func createConstructor(decl: Option<ASTFormat_Decl>): Constructor {"
+    },
+    {
+      "rank": 14,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "qualified": "getOperaterKindOrIdentTokens",
+      "line": 40,
+      "column": 1,
+      "end_line": 67,
+      "decisions": 22,
+      "symbols": [
+        "getOperaterKindOrIdentTokens"
+      ],
+      "sha256": "e89b6b549928ef2186109e71b6428daf75d6df0d5ca879105e75e9f3dfc35232",
+      "model": "operator_tokens",
+      "report_line": 40,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "func getOperaterKindOrIdentTokens(opKind: Int32, pos: ASTFormat_Position, ident: Tokens): Tokens {"
+    },
+    {
+      "rank": 15,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/common.cj",
+      "qualified": "skipInterpolationHole",
+      "line": 210,
+      "column": 1,
+      "end_line": 248,
+      "decisions": 22,
+      "symbols": [
+        "skipInterpolationHole"
+      ],
+      "sha256": "e89b6b549928ef2186109e71b6428daf75d6df0d5ca879105e75e9f3dfc35232",
+      "model": "hole_step",
+      "report_line": 210,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "func skipInterpolationHole(runes: Array<Rune>, start: Int64, allowNewline: Bool): Int64 {"
+    },
+    {
+      "rank": 16,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/decls.cj",
+      "qualified": "ThisParam.init",
+      "line": 1835,
+      "column": 12,
+      "end_line": 1892,
+      "decisions": 22,
+      "symbols": [
+        "ThisParam.init"
+      ],
+      "sha256": "e17a2e5513fb7fd1316bca6fcc8b57e2b7869451713467b843de2c4aafc1178a",
+      "model": "receiver_tokens",
+      "report_line": 1835,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "public init(inputs: Tokens) {"
+    },
+    {
+      "rank": 17,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/math.c",
+      "qualified": "CJ_CORE_FastPowerDoubleInt64",
+      "line": 13,
+      "column": 15,
+      "end_line": 48,
+      "decisions": 22,
+      "symbols": [
+        "CJ_CORE_FastPowerDoubleInt64"
+      ],
+      "sha256": "b22f218df2198a17b4570add8c43d2e65334666c62fb17e1d43d7737fc205dea",
+      "model": "double_power_step",
+      "report_line": 13,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "extern double CJ_CORE_FastPowerDoubleInt64(double x, int64_t y)"
+    },
+    {
+      "rank": 18,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/math.c",
+      "qualified": "CJ_CORE_FastPowerFloatInt32",
+      "line": 50,
+      "column": 14,
+      "end_line": 84,
+      "decisions": 22,
+      "symbols": [
+        "CJ_CORE_FastPowerFloatInt32"
+      ],
+      "sha256": "b22f218df2198a17b4570add8c43d2e65334666c62fb17e1d43d7737fc205dea",
+      "model": "float_power_step",
+      "report_line": 50,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "extern float CJ_CORE_FastPowerFloatInt32(float x, int32_t y)"
+    },
+    {
+      "rank": 19,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/string_SIMD.c",
+      "qualified": "FastStrstr",
+      "line": 287,
+      "column": 9,
+      "end_line": 354,
+      "decisions": 22,
+      "symbols": [
+        "FastStrstr"
+      ],
+      "sha256": "d952f57f8f8c30c4cf28087b58570bdcab6c5a5164e5f17f114fe722f6e86a1c",
+      "model": "search_extent",
+      "report_line": 287,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "int64_t FastStrstr(const uint8_t* org, int64_t ol, const uint8_t* sub, int64_t sl)"
+    },
+    {
+      "rank": 20,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/deriving/resolve/blocks.cj",
+      "qualified": "bodyDecl",
+      "line": 81,
+      "column": 8,
+      "end_line": 122,
+      "decisions": 22,
+      "symbols": [
+        "bodyDecl"
+      ],
+      "sha256": "881039fe615db152976bc9d9c286c842ed0bee2514d380d76ae93e0bc82e03c6",
+      "model": "resolver_passes",
+      "report_line": 81,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "public func bodyDecl(body: Body, classScope: Scope): Unit {"
+    },
+    {
+      "rank": 21,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "qualified": "countUncRootSegments",
+      "line": 357,
+      "column": 1,
+      "end_line": 400,
+      "decisions": 22,
+      "symbols": [
+        "countUncRootSegments"
+      ],
+      "sha256": "eff50323690baf3b89c697f8fbd9afc7bf9c4a7274deda1242b580de3b259d05",
+      "model": "unc_local",
+      "report_line": 357,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "func countUncRootSegments(raw: Array<Byte> @local?, start: Int64): Int64 {"
+    },
+    {
+      "rank": 22,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "qualified": "countUncRootSegments",
+      "line": 403,
+      "column": 1,
+      "end_line": 446,
+      "decisions": 22,
+      "symbols": [
+        "countUncRootSegments"
+      ],
+      "sha256": "eff50323690baf3b89c697f8fbd9afc7bf9c4a7274deda1242b580de3b259d05",
+      "model": "unc_owned",
+      "report_line": 403,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "func countUncRootSegments(raw: Array<Byte>, start: Int64): Int64 {"
+    },
+    {
+      "rank": 23,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "qualified": "String.trimInternal",
+      "line": 3916,
+      "column": 13,
+      "end_line": 3967,
+      "decisions": 22,
+      "symbols": [
+        "String.trimInternal"
+      ],
+      "sha256": "515437405076ec7cf6e58f55edb665f2e558b829ac4dd44d7d312a1824e6e1cf",
+      "model": "trim_step",
+      "report_line": 3916,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "private func trimInternal(left: Bool, right: Bool): String {"
+    },
+    {
+      "rank": 24,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/common/unicode.cj",
+      "qualified": "isFullWidth",
+      "line": 16,
+      "column": 9,
+      "end_line": 33,
+      "decisions": 22,
+      "symbols": [
+        "isFullWidth"
+      ],
+      "sha256": "dee637462275c157d38554cf010e1317abfb35d8d9e8e2949f89d84c019d342f",
+      "model": "wide_ranges",
+      "report_line": 16,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "private func isFullWidth(r: Rune): Bool {"
+    },
+    {
+      "rank": 25,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/mock/verify_ordered.cj",
+      "qualified": "verifyExhaustiveOrderedIteration",
+      "line": 71,
+      "column": 1,
+      "end_line": 126,
+      "decisions": 22,
+      "symbols": [
+        "verifyExhaustiveOrderedIteration"
+      ],
+      "sha256": "7b11777a84b674f538ae3af91e98851b9494066a6ab15d767bdeebd182d90216",
+      "model": "ordered_overlap",
+      "report_line": 71,
+      "source_decisions": 22,
+      "level": "L0",
+      "signature": "func verifyExhaustiveOrderedIteration(iterator: VerifyIterator): ?VerificationResult {"
+    },
+    {
+      "rank": 26,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "qualified": "HashMap.containsReentrant",
+      "line": 3529,
+      "column": 13,
+      "end_line": 3609,
+      "decisions": 21,
+      "symbols": [
+        "HashMap.containsReentrant"
+      ],
+      "sha256": "c2a716061ad323fa25d86e031ebb7332f0a0a630029b2424d9123ff4a37adc55",
+      "model": "contains_restart",
+      "report_line": 3529,
+      "source_decisions": 21,
+      "level": "L0",
+      "signature": "private func containsReentrant(h: Int64, key: K): Bool {"
+    },
+    {
+      "rank": 27,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "qualified": "getRootLen",
+      "line": 449,
+      "column": 1,
+      "end_line": 503,
+      "decisions": 21,
+      "symbols": [
+        "getRootLen"
+      ],
+      "sha256": "eff50323690baf3b89c697f8fbd9afc7bf9c4a7274deda1242b580de3b259d05",
+      "model": "root_local",
+      "report_line": 449,
+      "source_decisions": 21,
+      "level": "L0",
+      "signature": "func getRootLen(path: String @local?): Int64 {"
+    },
+    {
+      "rank": 28,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/utils.cj",
+      "qualified": "getRootLen",
+      "line": 506,
+      "column": 1,
+      "end_line": 560,
+      "decisions": 21,
+      "symbols": [
+        "getRootLen"
+      ],
+      "sha256": "eff50323690baf3b89c697f8fbd9afc7bf9c4a7274deda1242b580de3b259d05",
+      "model": "root_owned",
+      "report_line": 506,
+      "source_decisions": 21,
+      "level": "L0",
+      "signature": "func getRootLen(path: String): Int64 {"
+    },
+    {
+      "rank": 29,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/net/native/net_wasip2.c",
+      "qualified": "optionLevel",
+      "line": 478,
+      "column": 12,
+      "end_line": 511,
+      "decisions": 21,
+      "symbols": [
+        "optionLevel"
+      ],
+      "sha256": "a6a73b89e6efc33886c94e97a61cc1991eedd3fcc741337ea93e9eac7198af24",
+      "model": "socket_levels",
+      "report_line": 478,
+      "source_decisions": 21,
+      "level": "L0",
+      "signature": "static int optionLevel(int level, int option)"
+    },
+    {
+      "rank": 30,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/token_kind.cj",
+      "qualified": "TokenKind.opPrecedence",
+      "line": 1041,
+      "column": 5,
+      "end_line": 1063,
+      "decisions": 20,
+      "symbols": [
+        "TokenKind.opPrecedence"
+      ],
+      "sha256": "9d0d9261c8107759da43561270c1f763411a61a14fe74aaa48eadf68f6b10b97",
+      "model": "precedence",
+      "report_line": 1041,
+      "source_decisions": 20,
+      "level": "L0",
+      "signature": "func opPrecedence() {"
+    },
+    {
+      "rank": 31,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "qualified": "FormatSpecifier.fmtFloat",
+      "line": 755,
+      "column": 5,
+      "end_line": 794,
+      "decisions": 20,
+      "symbols": [
+        "FormatSpecifier.fmtFloat"
+      ],
+      "sha256": "40f29a9f00a90d0b1837c9c2c4c760e1af6fc5e089f6aabfff000a51e50b5ff0",
+      "model": "float_sign",
+      "report_line": 755,
+      "source_decisions": 20,
+      "level": "L0",
+      "signature": "func fmtFloat(arg: Float64): String {"
+    },
+    {
+      "rank": 32,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/native/process_ffi_win.c",
+      "qualified": "InitHandle",
+      "line": 306,
+      "column": 13,
+      "end_line": 410,
+      "decisions": 20,
+      "symbols": [
+        "InitHandle"
+      ],
+      "sha256": "7de2051748b811998c92e56ad3c1ecc8f5528a89d808bbdd9b66105ac5d994a9",
+      "model": "duplicate_handles",
+      "report_line": 306,
+      "source_decisions": 20,
+      "level": "L0",
+      "signature": "static bool InitHandle(ProcessStartInfo* info, HANDLE stdIOE[STD_COUNT][WR_COUNT], HANDLE pipe[STD_COUNT][WR_COUNT])"
+    },
+    {
+      "rank": 33,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/process/process.cj",
+      "qualified": "escapeArgument",
+      "line": 752,
+      "column": 1,
+      "end_line": 824,
+      "decisions": 20,
+      "symbols": [
+        "escapeArgument"
+      ],
+      "sha256": "e2a1d0eb6825d55335d025c6aa39f5aa2e94926d0b386cf66c658a43c2f0775a",
+      "model": "slash_quoting",
+      "report_line": 752,
+      "source_decisions": 20,
+      "level": "L0",
+      "signature": "func escapeArgument(arg: String): String {"
+    },
+    {
+      "rank": 34,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/parse_node.cj",
+      "qualified": "createMacroExpand",
+      "line": 384,
+      "column": 1,
+      "end_line": 449,
+      "decisions": 19,
+      "symbols": [
+        "createMacroExpand"
+      ],
+      "sha256": "fba48a9075b342fd2762b07271d643cf0206d5692a58cbfb24305bd38f1fa96d",
+      "model": "macro_dispatch",
+      "report_line": 386,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func createMacroExpand(nodeInvocation: Option<ASTFormat_MacroInvocation>, isDecl!: Bool = false,"
+    },
+    {
+      "rank": 35,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "qualified": "Array.queryGT",
+      "line": 3593,
+      "column": 5,
+      "end_line": 3643,
+      "decisions": 19,
+      "symbols": [
+        "Array.queryGT"
+      ],
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8",
+      "model": "upper_gallop",
+      "report_line": 3588,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func queryGT(candidate: T, start: Int64, span: Int64, compare: (T, T) -> Ordering, rightBound: Bool) {"
+    },
+    {
+      "rank": 36,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "qualified": "Array.queryLT",
+      "line": 3647,
+      "column": 5,
+      "end_line": 3697,
+      "decisions": 19,
+      "symbols": [
+        "Array.queryLT"
+      ],
+      "sha256": "a45ea5a12e121199cd332354d0369b528b9dfa9074f2ed6c94657315c70530d8",
+      "model": "lower_gallop",
+      "report_line": 3642,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func queryLT(candidate: T, start: Int64, span: Int64, compare: (T, T) -> Ordering, rightBound: Bool) {"
+    },
+    {
+      "rank": 37,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/formattable.cj",
+      "qualified": "formatFixedFromUInt64",
+      "line": 1399,
+      "column": 9,
+      "end_line": 1468,
+      "decisions": 19,
+      "symbols": [
+        "formatFixedFromUInt64"
+      ],
+      "sha256": "40f29a9f00a90d0b1837c9c2c4c760e1af6fc5e089f6aabfff000a51e50b5ff0",
+      "model": "fixed_point_layout",
+      "report_line": 1399,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "private func formatFixedFromUInt64("
+    },
+    {
+      "rank": 38,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/fs/native/file_system_win.c",
+      "qualified": "DeleteTree",
+      "line": 825,
+      "column": 17,
+      "end_line": 910,
+      "decisions": 19,
+      "symbols": [
+        "DeleteTree"
+      ],
+      "sha256": "85fff4642b0dcc34d7f98f247aca1cddaf25d9fb18fd4a936f8ee42aa64804d8",
+      "model": "tree_dispatch",
+      "report_line": 825,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "static FsError* DeleteTree(wchar_t* wPath)"
+    },
+    {
+      "rank": 39,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/type_info_cjnative.cj",
+      "qualified": "TypeInfo.parseGeneric",
+      "line": 379,
+      "column": 20,
+      "end_line": 427,
+      "decisions": 19,
+      "symbols": [
+        "TypeInfo.parseGeneric"
+      ],
+      "sha256": "b9f8996dc81d42fa9d95bd7ed2a3d654e7b6f4f511cb4c845d15eb4b5f1a4a18",
+      "model": "generic_prefix",
+      "report_line": 379,
+      "source_decisions": 21,
+      "level": "L0",
+      "signature": "private static func parseGeneric(qualifiedName: String): String {"
+    },
+    {
+      "rank": 40,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/regex/regex.cj",
+      "qualified": "BytePattern.next",
+      "line": 123,
+      "column": 5,
+      "end_line": 161,
+      "decisions": 19,
+      "symbols": [
+        "BytePattern.next"
+      ],
+      "sha256": "81c505d59cf761872ec35c0e3feee8a83f1afb7e2d6433f734b17ab49989638e",
+      "model": "byte_suffix",
+      "report_line": 123,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func next(input: String, offset: Int64): ?Position {"
+    },
+    {
+      "rank": 41,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "qualified": "Array.mergeFromLeft",
+      "line": 916,
+      "column": 13,
+      "end_line": 1026,
+      "decisions": 19,
+      "symbols": [
+        "Array.mergeFromLeft"
+      ],
+      "sha256": "db992c7936659d19dcc16668f9437358aa884ee0502f64cba76bbb437e252dea",
+      "model": "merge_left",
+      "report_line": 916,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "private func mergeFromLeft("
+    },
+    {
+      "rank": 42,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "qualified": "Array.mergeFromRight",
+      "line": 1029,
+      "column": 13,
+      "end_line": 1140,
+      "decisions": 19,
+      "symbols": [
+        "Array.mergeFromRight"
+      ],
+      "sha256": "db992c7936659d19dcc16668f9437358aa884ee0502f64cba76bbb437e252dea",
+      "model": "merge_right",
+      "report_line": 1029,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "private func mergeFromRight("
+    },
+    {
+      "rank": 43,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/time/format.cj",
+      "qualified": "FormatType.checkLength",
+      "line": 75,
+      "column": 5,
+      "end_line": 96,
+      "decisions": 19,
+      "symbols": [
+        "FormatType.checkLength"
+      ],
+      "sha256": "59eac3b990bdaa62666290fd7d8f7c5a14918986bdbe4850b48705f793fdbcc2",
+      "model": "time_limits",
+      "report_line": 75,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func checkLength(): Unit {"
+    },
+    {
+      "rank": 44,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/measurements.cj",
+      "qualified": "PerfCounter.asRaw",
+      "line": 366,
+      "column": 5,
+      "end_line": 387,
+      "decisions": 19,
+      "symbols": [
+        "PerfCounter.asRaw"
+      ],
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
+      "model": "counter_id",
+      "report_line": 366,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func asRaw(): Int32 {"
+    },
+    {
+      "rank": 45,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/measurements.cj",
+      "qualified": "PerfCounter.unit",
+      "line": 389,
+      "column": 5,
+      "end_line": 410,
+      "decisions": 19,
+      "symbols": [
+        "PerfCounter.unit"
+      ],
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
+      "model": "counter_unit",
+      "report_line": 389,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func unit(): String {"
+    },
+    {
+      "rank": 46,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/measurements.cj",
+      "qualified": "PerfCounter.toString",
+      "line": 412,
+      "column": 12,
+      "end_line": 433,
+      "decisions": 19,
+      "symbols": [
+        "PerfCounter.toString"
+      ],
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
+      "model": "counter_name",
+      "report_line": 412,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "public func toString(): String {"
+    },
+    {
+      "rank": 47,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/measurements.cj",
+      "qualified": "PerfCounter.description",
+      "line": 435,
+      "column": 5,
+      "end_line": 456,
+      "decisions": 19,
+      "symbols": [
+        "PerfCounter.description"
+      ],
+      "sha256": "b63973e305fe67cd6804de5df8635b32d689d013f551116e8ff291122cfe3d56",
+      "model": "counter_description",
+      "report_line": 435,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func description(): String {"
+    },
+    {
+      "rank": 48,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/mock/mockmacro/parse_stub.cj",
+      "qualified": "parseStubCall",
+      "line": 32,
+      "column": 1,
+      "end_line": 126,
+      "decisions": 19,
+      "symbols": [
+        "parseStubCall"
+      ],
+      "sha256": "3eb1776de3e4c7daa0408e680411ba752d99adbfec6215e1f91903093e13d91b",
+      "model": "stub_arity",
+      "report_line": 32,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func parseStubCall(inputTokens: Tokens, stubExpr: Expr): ParseResult<Stub> {"
+    },
+    {
+      "rank": 49,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/mock/verify_unordered.cj",
+      "qualified": "verifyUnordered",
+      "line": 12,
+      "column": 1,
+      "end_line": 59,
+      "decisions": 19,
+      "symbols": [
+        "verifyUnordered"
+      ],
+      "sha256": "a4a0385d62d0b179cc885c10eb82417b8f4ea6399441a742eabdc5ad167773fa",
+      "model": "unordered_checks",
+      "report_line": 12,
+      "source_decisions": 19,
+      "level": "L0",
+      "signature": "func verifyUnordered("
+    },
+    {
+      "rank": 50,
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/ast/totokens.cj",
+      "qualified": "String.toTokens",
+      "line": 171,
+      "column": 12,
+      "end_line": 205,
+      "decisions": 18,
+      "symbols": [
+        "String.toTokens"
+      ],
+      "sha256": "3ded66e94e275aa9860a486d8f7010b9f18e81f4c664f3734886db9de8f0996d",
+      "model": "literal_bounds",
+      "report_line": 171,
+      "source_decisions": 18,
+      "level": "L0",
+      "signature": "public func toTokens(): Tokens {"
+    }
+  ],
+  "support": [
+    {
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unittest/native/cpu_counters.c",
+      "symbols": [
+        "COUNTER_MAP",
+        "MapType"
+      ],
+      "sha256": "9ecd3d76fe5f80ce08db61686469161acb59036a4c4a003b7a81f2f32a857987"
+    },
+    {
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/SIMD_support.c",
+      "symbols": [
+        "CJ_CORE_CanUseSIMD"
+      ],
+      "sha256": "36d02aade971cf307215523a322f89a13140c73f0e34fbb92521ef7d32490ec3"
+    },
+    {
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/string.c",
+      "symbols": [
+        "CJ_CORE_IndexOfString",
+        "CJ_CORE_CountAndIndexString"
+      ],
+      "sha256": "ec42c1a70426aedbb5afaf8a3f65daa5fca0dba3dd7c3af2812ff7534bf9676b"
+    },
+    {
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/native/CMakeLists.txt",
+      "symbols": [],
+      "sha256": "81d5fdac667bc1634924cbd1287347b9ace5c2c0488b15d932f40527fcbdd3d1"
+    },
+    {
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/reflect/primitive_type_info_cjnative.cj",
+      "symbols": [
+        "checkPrimitive"
+      ],
+      "sha256": "9ddc2145a559ecd9872bc270e11bffb792eb60271507b5955d5f803c8ace8318"
+    }
+  ]
+}

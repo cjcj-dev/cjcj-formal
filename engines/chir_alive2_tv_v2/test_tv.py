@@ -78,7 +78,7 @@ class ValidationTests(unittest.TestCase):
     def test_offline_integrity(self):
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
-            for name in ['run.py','report.json','controls.py','wave.cj']:
+            for name in ['run.py','report.json','controls.py','corpus.cj']:
                 shutil.copy(ROOT/name, tmp/name)
             shutil.copytree(ROOT/'smt2', tmp/'smt2')
             query = tmp/'smt2/chir/steps.smt2'

@@ -223,7 +223,7 @@ Run from this directory with a Java runtime and the TLC jar available for
 the second command. The Python checker uses only the standard library.
 
 ```sh
-python3 bfs_cjpm_resolver.py --tools /tmp/wt_tools_009_lsp
+python3 bfs_cjpm_resolver.py --tools repos/cjcj-tools
 java -Xmx768m -XX:+UseParallelGC -cp "$TLA2TOOLS_JAR" tlc2.TLC -workers 1 -config CjpmBuildGraph.cfg CjpmBuildGraph.tla
 ```
 

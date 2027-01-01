@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-source branch coverage and branch mutation testing for the cjcj-runtime core.
 
-All builds happen under /root/cj_build/.tmp_work/rt_mut_work. The source worktree is only read.
+Set RT_MUT_WORK to resume cached stages. By default builds use a new temporary directory.
 Each mutant is a real source edit, rebuilt with the shipping LTO pipeline in a private overlayfs
 view of one warm build tree, so mutants run in parallel without sharing any file.
 
@@ -9,14 +9,20 @@ usage: run_rt_branch_mutation.py [--fresh] [--jobs N] [--stage base,cov,mut,repo
 Results are cached per stage and per mutant. --fresh discards the cache.
 exit: 0 measurement finished (surviving mutants are a result, not an error), 1 infrastructure failure.
 """
+import shlex
+import tempfile
 import argparse, hashlib, json, os, random, re, shutil, signal, struct, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-RT = Path("/root/cj_build/wt_010_perf_rt_v10")
-SDK = Path("/tmp/final_stack_v5/sdk/cangjie")
-W = Path("/root/cj_build/.tmp_work/rt_mut_work")
 OUT = Path(__file__).resolve().parent
+RT = Path(os.getenv("RT_ROOT", OUT.parents[1] / "repos/cjcj-runtime")).resolve()
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk")).resolve()
+# Share the selected workspace with isolated workers and allow staged resumes.
+if not os.getenv("RT_MUT_WORK"):
+    os.environ["RT_MUT_WORK"] = tempfile.mkdtemp(prefix="rt_mut_")
+W = Path(os.environ["RT_MUT_WORK"]).resolve()
+os.environ.update(RT_MUT_WORK=str(W), RT_ROOT=str(RT), CANGJIE_HOME=str(SDK))
 BASE, COV, RES = W / "base", W / "cov", W / "results"
 LLVM = SDK / "third_party/llvm/bin"
 PKGS = {"rt_zgc": 16, "rt_zgc_cycle": 28, "rt_sched": 22, "rt_sync": 14,
@@ -463,8 +469,10 @@ def spawn(m):
     shutil.rmtree(d, ignore_errors=True)
     (d / "u").mkdir(parents=True)
     (d / "w").mkdir()
-    sh = (f"mount -t overlay overlay -o lowerdir={BASE},upperdir={d}/u,workdir={d}/w {BASE} && "
-          f"ip link set lo up && exec {sys.executable} {Path(__file__).resolve()} --one {mid}")
+    mount = shlex.join(["mount", "-t", "overlay", "overlay", "-o",
+                        f"lowerdir={BASE},upperdir={d}/u,workdir={d}/w", str(BASE)])
+    worker = shlex.join([sys.executable, str(Path(__file__).resolve()), "--one", mid])
+    sh = f"{mount} && ip link set lo up && exec {worker}"
     p = subprocess.run(["unshare", "-m", "-n", "bash", "-c", sh], capture_output=True, text=True, cwd="/")
     try:
         r = json.loads(p.stdout.splitlines()[-1])

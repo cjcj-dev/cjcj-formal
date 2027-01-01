@@ -5,8 +5,8 @@ system libz3, the z3 command or the z3-solver Python package, in that order.
 
 ```sh
 python3 run_stdlib_sort_unicode_binary.py
-python3 run_stdlib_sort_unicode_binary.py --stdlib /root/cj_build/wt_010_stdlib
-STDLIB_ROOT=/root/cj_build/wt_010_stdlib python3 run_stdlib_sort_unicode_binary.py
+python3 run_stdlib_sort_unicode_binary.py --stdlib repos/cjcj-std
+STDLIB_ROOT=repos/cjcj-std python3 run_stdlib_sort_unicode_binary.py
 python3 check_sort_unicode_binary_smt.py
 ```
 

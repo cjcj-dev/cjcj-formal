@@ -970,7 +970,7 @@ def z3_checks():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated", metavar="DIR", help="cjcj source tree")
+    ap.add_argument("--cjcj", default="repos/cjcj", metavar="DIR", help="cjcj source tree")
     cjcj = ap.parse_args().cjcj
     check_anchors(cjcj)
     if FAILS:

@@ -5,7 +5,9 @@ STDX_ROOT=/path/to/cangjie-stdx python3 llvm_smt/stdx_body_contracts/run.py
 STDX_ROOT=/path/to/cangjie-stdx python3 -m pytest -q llvm_smt/stdx_body_contracts
 ```
 
-`anchors.json` 对应 C254 `after.tsv` 中全部 `body=True` 行（29 个文件，61 个符号，80 个静态决策点）。覆盖引擎使用 `pins.json` 的 `dcdb1b6e` 行列。独立回放还接受 `4d69c052` 的文件摘要和行号；不混用两版源码。重新生成清单时运行 `python3 llvm_smt/stdx_body_contracts/inventory.py after.tsv PINNED_STDX INTEGRATION_STDX`。
+`anchors.json` 记录 29 个文件中的 61 个有函数体的符号及其 80 个静态决策点。覆盖引擎使用 `pins.json` 中 `dcdb1b6e` 的行列。独立回放还接受 `4d69c052` 的文件摘要和行号，不混用两版源码。上面的回放命令会校验清单，无需重新生成。
+
+维护者可用 `python3 llvm_smt/stdx_body_contracts/inventory.py SYMBOLS.tsv PINNED_STDX INTEGRATION_STDX` 从外部符号清单重建锚点。输入表须包含 `repo`、`file`、`qualified`、`line`、`column`、`signature`、`branches` 和 `body` 列，仅导入 `body=True` 的行。
 
 每个符号单独求解：`live` 为 SAT 可达样例，`fixed` 为违反不变量的 UNSAT 查询，`neg` 要求变异模型给出 SAT 反例。样例不限制证明域。模型是手工转写的局部性质，文件摘要和签名防止源码漂移，不代表执行过这些函数或证明了所有分支。
 

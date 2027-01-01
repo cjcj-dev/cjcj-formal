@@ -285,7 +285,7 @@ def tlc(stem, tool):
 
 
 def check_anchors(rt_arg=None):
-    root = Path(rt_arg or os.environ.get("CJCJ_RT") or HERE.parents[2] / "wt_009_rt")
+    root = Path(rt_arg or os.environ.get("CJCJ_RT") or HERE.parents[2] / "cjcj-runtime")
     if not root.is_dir():
         return None
     missing = []

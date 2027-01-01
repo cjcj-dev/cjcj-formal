@@ -1,6 +1,6 @@
 # Bounded audit of stdx effects, serialization and logging
 
-The checkout at `/tmp/wt_stdx_enc_log` was at `6fdc0db8bfeedc1b2132bd5f17722f527ab3874f`.
+The checkout at `repos/cjcj-stdx` was at `6fdc0db8bfeedc1b2132bd5f17722f527ab3874f`.
 The modeled files matched the stdx pin `1d65f0dedd8ab43916be029aa5b9d33a8655f8d3`.
 Source paths below are relative to that checkout. The checks run pure logic
 models. They do not execute Cangjie, the compiler or the runtime.
@@ -145,7 +145,7 @@ makes the runner fail.
 ## Reproduce from the formal repository root
 
 ```sh
-python3 scripts/check_source_anchors.py --stdx /tmp/wt_stdx_enc_log --no-siblings
+python3 scripts/check_source_anchors.py --stdx repos/cjcj-stdx --no-siblings
 cd tla/stdx_log_serialization_effect
 time python3 bfs_stdx_log_serialization_effect.py
 python3 - <<'CHECK'
@@ -157,9 +157,9 @@ from tempfile import TemporaryDirectory
 with TemporaryDirectory(dir=Path.cwd(), prefix=".check.") as work:
     for filename in ("EffectHandlerStack.tla", "EffectHandlerStack.cfg"):
         copy(filename, work)
-    run(["/tmp/npt_tlc_dl/jre/bin/java", "-XX:-UsePerfData", "-XX:+UseParallelGC",
+    run(["TLC_HOME/jre/bin/java", "-XX:-UsePerfData", "-XX:+UseParallelGC",
          "-Xmx512m", f"-Djava.io.tmpdir={work}", f"-Duser.home={work}",
-         "-cp", "/tmp/npt_tlc_dl/tla2tools.jar", "tlc2.TLC", "-workers", "1",
+         "-cp", "TLA2TOOLS_JAR", "tlc2.TLC", "-workers", "1",
          "-metadir", f"{work}/states", "-config", "EffectHandlerStack.cfg",
          "EffectHandlerStack.tla"], cwd=work, check=True)
 CHECK

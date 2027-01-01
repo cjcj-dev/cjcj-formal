@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 35 deep cjcj-llvm backend suite.  Usage: run.py [--anchors] [--only SUBSTR]"""
+"""deep cjcj-llvm backend suite.  Usage: run.py [--anchors] [--only SUBSTR]"""
 import sys, os, json, time, multiprocessing as mp, traceback
 from paired_smt import check_z3
 sys.dont_write_bytecode = True

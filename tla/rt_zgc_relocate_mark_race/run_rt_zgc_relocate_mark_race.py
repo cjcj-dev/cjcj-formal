@@ -2,7 +2,7 @@
 """Run the ZGC relocate/mark race formal verification suite.
 
 Exits 0 in <20s. Supports --runtime and RUNTIME_ROOT env var with default
-/root/cj_build/wt_010_rt. Reports real concurrency defects found by static
+repos/cjcj-runtime. Reports real concurrency defects found by static
 source audit as non-blocking [FIND] with exact file:line.
 
 Verifies:
@@ -34,7 +34,7 @@ DEFAULT_MAX_EPOCH = 2
 def find_runtime(args):
     if args and args.runtime:
         return args.runtime
-    return os.environ.get("RUNTIME_ROOT", "/root/cj_build/wt_010_rt")
+    return os.environ.get("RUNTIME_ROOT", "repos/cjcj-runtime")
 
 
 def check_anchors(runtime_root):
@@ -579,8 +579,8 @@ def run_bfs(checker, expected_violation=None, max_states=100000):
 
 
 def run_tlc(suite_dir, overrides=None, timeout=120):
-    java = "/tmp/npt_tlc_dl/jre/bin/java"
-    jar = "/tmp/npt_tlc_dl/tla2tools.jar"
+    java = (os.getenv("JAVA") or shutil.which("java") or "java")
+    jar = (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")
     if not os.path.exists(java) or not os.path.exists(jar):
         return None, "SKIP: TLC not available", None, None
 

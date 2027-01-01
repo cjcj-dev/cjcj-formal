@@ -1,22 +1,21 @@
-# Wave 30 · Symbol & Branch Formal Suite 3
+# Symbol & Branch Formal Suite 3
 
-The local coverage engine scored **14 of 14 declarations at L2**. They account for **1,725 source decision points** in the Wave 29 inventory. The suite discharged **539 Z3 obligations**, visited **16,712 finite states** across its machines, and **rejected 32 negative controls**. The 27 additional SAT witnesses include expected exclusions and conditional cases. They do not represent 27 confirmed defects.
+The local coverage engine scored **14 of 14 declarations at L2**. They account for **1,725 source decision points** in the source inventory. The suite discharged **539 Z3 obligations**, visited **16,712 finite states** across its machines, and **rejected 32 negative controls**. The 27 additional SAT witnesses include expected exclusions and conditional cases. They do not represent 27 confirmed defects.
 
 The most actionable results are the missing function-entry flags in clones, a macro parameter lost on a specialized clone path, unobserved AST children, conflicting explicit assembly registers, and differences between Wasm casts and the CHIR interpreter. No compiler sources were changed.
 
 ## Replay and evidence
 
-Run from any directory with Python 3 and z3-solver. The verified run used Z3 5.5.0 and checkout `224797475024658c3b0921d0011720694ea41111`. Paths below are relative to `/root/cj_build/wt_010_cjcj`. The manifest binds exact declaration lines and file digests, including supporting definitions.
+Run from any directory with Python 3 and z3-solver. The verified run used Z3 5.5.0 and checkout `224797475024658c3b0921d0011720694ea41111`. Paths below are relative to `repos/cjcj`. The manifest binds exact declaration lines and file digests, including supporting definitions.
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave29_step_abc/sema_wasm_top_l0_symbols/run.py
-python3 /tmp/wave29_step_abc/sema_wasm_top_l0_symbols/verify_coverage.py
+python3 engines/sema_wasm_top_l0_symbols/run.py
+python3 engines/sema_wasm_top_l0_symbols/verify_coverage.py
 ```
 
 The first command is read-only. A failed invariant, missing SAT witness, surviving control, solver timeout, unknown result, changed source or incomplete model fails the run. Each `MODEL` block has its own positive and negative evidence. `[FIND]` marks expected SAT witnesses for the audited snapshot. `REJECT` marks counterexamples to deliberately faulty behavior.
 
-The second command runs the first in a subprocess and uses the sibling engine's `build_evidence.paired`, `extract_symbols`, `resolve`, `fingerprint` and `score`. It refreshes [replay.log](replay.log) and [replay_evidence.txt](replay_evidence.txt), a JSON receipt book. It checks the 12 target files with initial level L0 and verifies the exact decision counts and 14 L2 hits. The engine discovers external suites through Wave 24 and Wave 25 roots. This check passes the suite's parent through the Wave 25 input slot, hence the receipt key `wave25/sema_wasm_top_l0_symbols`. The shared engine, inventory and global evidence book are unchanged. Default scans require a configured discovery root and matching receipts to credit a new suite.
+The second command runs the first in a subprocess and uses the sibling engine's `build_evidence.paired`, `extract_symbols`, `resolve`, `fingerprint` and `score`. It refreshes `replay.log` and [replay_evidence.txt](replay_evidence.txt), a JSON receipt book. It checks the 12 target files with initial level L0 and verifies the exact decision counts and 14 L2 hits. The extra suite inventory uses the receipt key `external/sema_wasm_top_l0_symbols`. The shared engine, inventory and global evidence book are unchanged. Default scans require a configured discovery root and matching receipts to credit a new suite.
 
 L2 measures properties of source-linked models. Decision counts describe the size of the source functions. They are neither executed-branch counts nor a claim of equivalence for arbitrary Cangjie programs. The suite extracts dispatch tables, guarded visits, field lists, builder instructions and runtime signatures. Priority rules, semantic helper contracts and numeric semantics also use hand-written models bound to the reviewed sources. It does not run a compiler, instantiate Wasm or link a runtime. Model states are summed across independent explorations. All solver input and witnesses are in the local Python files and log.
 

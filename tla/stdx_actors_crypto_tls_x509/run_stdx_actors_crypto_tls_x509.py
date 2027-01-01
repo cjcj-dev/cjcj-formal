@@ -6,7 +6,7 @@ Runs:
 2. Source defect audit emitting non-blocking [FIND] items with exact file:line.
 3. Exact Python BFS model checking of StdxActorsTlsX509 + 6 negative control faults.
 4. Z3 SMT verification (check_stdx_actors_tls_x509_smt.py, timeout=15000).
-5. TLC verification (via /tmp/npt_tlc_dl or JAVA+TLA2TOOLS_JAR or tlc) matching BFS counts.
+5. TLC verification (via TLC_HOME or JAVA+TLA2TOOLS_JAR or tlc) matching BFS counts.
 """
 import argparse
 from collections import deque
@@ -23,7 +23,7 @@ import time
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_STDX = "/root/cj_build/wt_010_stdx"
+DEFAULT_STDX = "repos/cjcj-stdx"
 MODEL = "StdxActorsTlsX509"
 CFG = (HERE / (MODEL + ".cfg")).read_text()
 
@@ -427,7 +427,7 @@ def bfs(fault="none"):
 
 
 def tlc_command():
-    local = Path("/tmp/npt_tlc_dl")
+    local = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.getenv("JAVA") or shutil.which("java")
     if not java and (local / "jre/bin/java").is_file():
         java = str(local / "jre/bin/java")

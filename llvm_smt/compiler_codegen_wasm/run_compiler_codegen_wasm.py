@@ -620,7 +620,7 @@ def check_anchors():
 def main():
     global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated", metavar="DIR")
+    parser.add_argument("--cjcj", default="repos/cjcj", metavar="DIR")
     ROOT = parser.parse_args().cjcj
     for step in (check_anchors, proof1, proof2, proof3, proof4):
         try:

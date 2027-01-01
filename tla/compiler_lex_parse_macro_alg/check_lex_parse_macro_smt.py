@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/tmp/wt_cjcj_integrated"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 TIMEOUT = 15000
 RIGHT = {"EXP", "COALESCING"}
 NONASSOC = {0, 9, 10, 11}

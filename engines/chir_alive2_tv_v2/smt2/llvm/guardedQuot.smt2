@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave11guardedQuotHaa guardedQuot
+; CHIR translation llvm @_CN6corpus11guardedQuotHaa guardedQuot
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -18,19 +18,19 @@
  (let (($x434 (and $x478 $x391)))
  (let ((?x432 (ite $x434 (_ bv1 2) (_ bv3 2))))
  (let (($x333 (not $x391)))
- (let (($x284 (and $x478 $x333)))
- (let ((?x634 (ite $x71 (_ bv0 2) (ite $x284 (_ bv0 2) ?x432))))
+ (let (($x467 (and $x478 $x333)))
+ (let ((?x634 (ite $x71 (_ bv0 2) (ite $x467 (_ bv0 2) ?x432))))
  (= src.class ?x634))))))))))
 (assert
- (let ((?x505 (bvsdiv arg0 arg1)))
+ (let ((?x7 (bvsdiv arg0 arg1)))
  (let (($x391 (= arg1 (_ bv0 8))))
  (let (($x333 (not $x391)))
  (let (($x71 (= arg1 (_ bv255 8))))
  (let (($x478 (not $x71)))
- (let (($x284 (and $x478 $x333)))
+ (let (($x467 (and $x478 $x333)))
  (let ((?x436 (bvneg arg0)))
- (let ((?x342 (ite $x71 ?x436 (ite $x284 ?x505 (_ bv0 8)))))
- (= src.value ?x342))))))))))
+ (let ((?x643 (ite $x71 ?x436 (ite $x467 ?x7 (_ bv0 8)))))
+ (= src.value ?x643))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -46,7 +46,7 @@
  (let ((?x282 (ite $x71 (_ bv0 2) (ite $x664 (_ bv0 2) ?x597))))
  (= dst.class ?x282))))))))))))
 (assert
- (let ((?x505 (bvsdiv arg0 arg1)))
+ (let ((?x7 (bvsdiv arg0 arg1)))
  (let (($x391 (= arg1 (_ bv0 8))))
  (let (($x333 (not $x391)))
  (let (($x71 (= arg1 (_ bv255 8))))
@@ -55,14 +55,14 @@
  (let (($x727 (and $x478 $x78 $x333)))
  (let (($x664 (and $x478 (not $x78))))
  (let ((?x665 (bvsub (_ bv0 8) arg0)))
- (let ((?x645 (ite $x71 ?x665 (ite $x664 (_ bv128 8) (ite $x727 ?x505 (_ bv0 8))))))
+ (let ((?x645 (ite $x71 ?x665 (ite $x664 (_ bv128 8) (ite $x727 ?x7 (_ bv0 8))))))
  (= dst.value ?x645))))))))))))
 (assert
  (let (($x71 (= arg1 (_ bv255 8))))
  (let (($x80 (and $x71 false)))
  (let (($x478 (not $x71)))
  (let (($x664 (and $x478 (not (or (not (= arg0 (_ bv128 8))) $x478)))))
- (let (($x514 (and $x664 false)))
+ (let (($x336 (and $x664 false)))
  (let (($x391 (= arg1 (_ bv0 8))))
  (let (($x333 (not $x391)))
  (let (($x78 (or (not (= arg0 (_ bv128 8))) $x478)))
@@ -71,7 +71,7 @@
  (let (($x9 (and $x727 (and (= arg0 (_ bv128 8)) $x71))))
  (let (($x408 (and $x727 $x391)))
  (let (($x10 (= dst.class (_ bv3 2))))
- (let (($x417 (or $x10 $x408 $x9 $x280 $x280 $x280 $x280 $x280 $x280 $x514 $x514 $x514 $x514 $x514 $x514 $x80 $x80 $x80 $x80)))
+ (let (($x417 (or $x10 $x408 $x9 $x280 $x280 $x280 $x280 $x280 $x280 $x336 $x336 $x336 $x336 $x336 $x336 $x80 $x80 $x80 $x80)))
  (= dst.invalid $x417))))))))))))))))
 (assert
  (let (($x656 (= dst.class (_ bv0 2))))

@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave10phaseScoreHNNY_5PhaseE phaseScore
+; CHIR translation chir @_CN6corpus10phaseScoreHNNY_5PhaseE phaseScore
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -47,8 +47,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let (($x437 (and $x426 true)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let (($x437 (and $x555 true)))
  (let (($x263 (= src.class (_ bv3 2))))
  (= src.invalid (or $x263 $x437))))))))))))))
 (assert
@@ -72,8 +72,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let (($x437 (and $x426 true)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let (($x437 (and $x555 true)))
  (let (($x362 (= dst.class (_ bv3 2))))
  (= dst.invalid (or $x362 $x437))))))))))))))
 (assert

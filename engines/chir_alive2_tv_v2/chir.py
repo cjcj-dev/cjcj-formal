@@ -1,4 +1,4 @@
-"""Path-sensitive CR01 execution, extending chir_alive2_tv for Wave 31."""
+"""Path-sensitive CR01 execution, extending chir_alive2_tv for CHIR translation."""
 import operator
 import z3 as z
 from abi import Variant

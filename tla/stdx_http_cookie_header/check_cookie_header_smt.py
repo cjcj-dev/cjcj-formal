@@ -15,7 +15,7 @@ try:
 except ModuleNotFoundError:
     # The formal verification host provides z3-solver in a separate venv.
     site = f"python{sys.version_info.major}.{sys.version_info.minor}/site-packages"
-    sys.path.append(str(Path("/tmp/cjcj_ext_tools/v/lib") / site))
+    sys.path.append(str(Path(".venv/lib") / site))
     import z3 as z
 
 LIMIT = 100 * 365 * 86400

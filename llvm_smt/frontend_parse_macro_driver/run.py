@@ -14,7 +14,7 @@ from pathlib import Path
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 SRC = {}
 COUNTS = Counter()
 GROUPS = set()

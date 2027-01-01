@@ -9,11 +9,7 @@ Proves:
 """
 import sys
 
-try:
-    import z3
-except ImportError:
-    print("[SKIP] z3 not available")
-    sys.exit(0)
+import z3
 
 TIMEOUT = 15000
 results = {"pass": 0, "fail": 0, "find": 0}

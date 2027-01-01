@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 31 external translation validation and standalone Z3 replay."""
+"""CHIR, LLVM and SSA translation validation and standalone Z3 replay."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -19,7 +19,7 @@ from controls import CHIR, LLVM, SSA, LOOPS
 CONTROL_COUNT = len(CHIR)+len(LLVM)+len(SSA)
 
 ROOT = Path(__file__).resolve().parent
-SDK = Path(os.getenv('CANGJIE_HOME') or '/tmp/final_stack_v5/sdk/cangjie').resolve()
+SDK = Path(os.getenv('CANGJIE_HOME', 'sdk')).resolve()
 CJC = Path(os.getenv('CJC') or SDK/'bin/cjc').resolve()
 
 
@@ -115,7 +115,7 @@ def replay(base, report, names):
 
 
 def findings(report):
-    lines = ['# Wave 31 findings', '',
+    lines = ['# CHIR translation findings', '',
              f"Compiler `{report['compiler'].splitlines()[0]}`", '',
              f"SHA-256 `{report['compiler_sha256']}`", '',
              f"Z3 proved {report['refinements_proved']} of {2*report['functions_validated']+len(LOOPS)} "
@@ -150,11 +150,11 @@ def main():
                        help='require cjc and regenerate proofs before replay')
     group.add_argument('--mode', choices=['offline','live'])
     mode = cli.parse_args().mode or ('live' if CJC.is_file() else 'offline')
-    print(f'Wave 31 {mode}', flush=True)
-    source = ROOT/'wave.cj'
+    print(f'CHIR translation {mode}', flush=True)
+    source = ROOT/'corpus.cj'
     names = {m[1]:n for n, line in enumerate(source.read_text().splitlines(),1)
              if (m := re.match(r'^public func (\w+)\(', line))}
-    print(f'{len(names)} new functions across both translations')
+    print(f'{len(names)} functions across both translations')
     hashes = {p.name:digest(p) for p in (source, ROOT/'controls.py')}
     if mode == 'offline':
         report = json.loads((ROOT/'report.json').read_text())
@@ -163,7 +163,7 @@ def main():
         failures = replay(ROOT, report, names)
     else:
         from generate import generate
-        with tempfile.TemporaryDirectory(prefix='.wave-', dir=ROOT) as tmp:
+        with tempfile.TemporaryDirectory(prefix='.case-', dir=ROOT) as tmp:
             work = Path(tmp)
             output = work/'suite'
             output.mkdir()

@@ -1,7 +1,7 @@
 # std.time, std.io and std.fs algorithm checks
 
 Run `python3 run_stdlib_time_io_fs_alg.py` from this directory. The runner
-reads the sibling `wt_009_stdlib` checkout or `STDLIB_ROOT`. It uses the Z3
+reads the sibling `cjcj-std` checkout or `STDLIB_ROOT`. It uses the Z3
 executable, Python bindings or shared library. TLC runs when a launcher or
 Java and `tla2tools.jar` are available. `JAVA` and `TLA2TOOLS_JAR` select
 explicit installations. All TLC state and counterexample files are temporary.

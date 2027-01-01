@@ -1,10 +1,9 @@
-# Wave 26 mathematical verification of stdx
+# Mathematical verification of stdx
 
 ## Reproduce
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/stdx_remaining_100pct/run.py
+python3 tla/stdx_remaining_100pct/run.py
 ```
 
 The run used Python 3 and Z3 5.5.0. It passed 40 SMT obligations, rejected 19 deliberately broken variants and exhausted 11 finite transition systems covering 10,288 states and 76,473 edges. The runner also counted 27,561 enumerated examples in its case groups.
@@ -13,9 +12,9 @@ A pass requires a satisfiable domain followed by an unsatisfiable negated invari
 
 ## Coverage
 
-The checkout is `/root/cj_build/wt_010_perf_stdx` at `653bf585dcad6b2ffefadc3166d8816c0b7ac142`. Source paths below are relative to that root.
+The checkout is `repos/cjcj-stdx` at `653bf585dcad6b2ffefadc3166d8816c0b7ac142`. Source paths below are relative to that root.
 
-The runner scans all `anchors.json` files under `/root/cj_build/cjcj-formal` (revision `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`) and `/tmp/wave24_codex_formal/stdx_protocols_codecs_actors/anchors.json`. Their 145 and 93 distinct stdx source paths overlap by 57, giving 181 previously covered files. Each manifest entry records its model, file hash, symbols, declaration lines and whether it is absent from both inventories.
+The runner scans all `anchors.json` files under `.` (revision `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`) and `tla/stdx_protocols_codecs_actors/anchors.json`. Their 145 and 93 distinct stdx source paths overlap by 57, giving 181 previously covered files. Each manifest entry records its model, file hash, symbols, declaration lines and whether it is absent from both inventories.
 
 | Source area | Newly anchored files | Supporting files |
 |---|---:|---:|

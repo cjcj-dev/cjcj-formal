@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9strideMixHi iv_inclusive
+; CHIR translation llvm @_CN6corpus9strideMixHi iv_inclusive
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -22,8 +22,8 @@
  (let ((?x657 (bvadd ?x436 (_ bv2 32))))
  (let ((?x697 ((_ extract 31 0) (_ bv1 64))))
  (let ((?x280 (bvshl (bvxor (bvshl (bvxor (bvshl arg0 ?x697) (_ bv1 32)) ?x697) ?x765) ?x697)))
- (let ((?x426 (bvxor (bvshl (bvxor (bvshl (bvxor ?x280 ?x444) ?x697) ?x436) ?x697) ?x657)))
- (let ((?x576 (ite true ?x426 (_ bv0 32))))
+ (let ((?x555 (bvxor (bvshl (bvxor (bvshl (bvxor ?x280 ?x444) ?x697) ?x436) ?x697) ?x657)))
+ (let ((?x576 (ite true ?x555 (_ bv0 32))))
  (= src.value ?x576))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
@@ -42,8 +42,8 @@
  (let (($x494 (and true false)))
  (let (($x527 (and true (bvuge (_ bv1 32) (_ bv32 32)))))
  (let (($x622 (= dst.class (_ bv3 2))))
- (let (($x388 (or $x622 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x494 $x494)))
- (= dst.invalid $x388))))))
+ (let (($x503 (or $x622 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x527 $x494 $x494 $x494 $x494 $x494 $x494)))
+ (= dst.invalid $x503))))))
 (assert
  (let (($x766 (= dst.class (_ bv0 2))))
  (let (($x856 (= src.class (_ bv0 2))))

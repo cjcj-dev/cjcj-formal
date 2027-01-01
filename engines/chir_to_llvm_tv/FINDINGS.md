@@ -46,9 +46,8 @@ runtime check is separate from the SMT run. To repeat it from this
 directory in a shell with the SDK loaded, use the following commands.
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-source /tmp/final_stack_v5/sdk/cangjie/envsetup.sh
-CJC=/root/cj_build/wt_010_cjcj/target/release/bin/cjc
+source $CANGJIE_HOME/envsetup.sh
+CJC=repos/cjcj/target/release/bin/cjc
 (
     work=$(mktemp -d "$PWD/replay-XXXXXXXX") || exit 1
     cd "$work" || exit 1
@@ -63,7 +62,7 @@ CJC=/root/cj_build/wt_010_cjcj/target/release/bin/cjc
 Run the following command from any working directory on this host.
 
 ```sh
-TMPDIR=/root/cj_build/.tmp_work python3 /tmp/wave29_step_abc/chir_to_llvm_tv/run.py
+python3 engines/chir_to_llvm_tv/run.py
 ```
 
 The runner uses the requested release compiler and SDK directly, builds in

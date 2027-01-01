@@ -1,4 +1,4 @@
-"""Adapted from Wave 34 vcgen_cjcj_ext/cjparse.py. Cangjie lexer and precedence parser. Produces a plain-tuple AST; every node carries a unique id and line."""
+"""Adapted from vcgen_cjcj_ext/cjparse.py. Cangjie lexer and precedence parser. Produces a plain-tuple AST; every node carries a unique id and line."""
 
 import re
 

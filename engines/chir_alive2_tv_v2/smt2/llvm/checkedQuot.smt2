@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave11checkedQuotHss checkedQuot
+; CHIR translation llvm @_CN6corpus11checkedQuotHss checkedQuot
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

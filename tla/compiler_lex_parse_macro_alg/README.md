@@ -2,7 +2,7 @@
 
 Run `python3 run_compiler_lex_parse_macro_alg.py` from this directory. The script
 also accepts an absolute invocation from any working directory. It reads the
-checkout at `/tmp/wt_cjcj_integrated` or `CJCJ_ROOT`. It never invokes the compiler.
+checkout at `repos/cjcj` or `CJCJ_ROOT`. It never invokes the compiler.
 
 Z3 is required as an executable, Python package or shared library. Run
 `python3 check_lex_parse_macro_smt.py` for the proofs alone. Each solver check has

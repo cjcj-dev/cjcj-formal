@@ -3,7 +3,7 @@
 Exits 0 in < 30s when every available check passes. TLC and z3 are optional
 tools and reported as [SKIP] when absent. [FIND] lines report real source
 defects and do not affect the exit code.
-Env: RT_ROOT (default /root/cj_build/wt_009_rt), TLA2TOOLS_JAR, JAVA."""
+Env: RT_ROOT (default repos/cjcj-runtime), TLA2TOOLS_JAR, JAVA."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +18,7 @@ import time
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-RT = os.environ.get("RT_ROOT", "/root/cj_build/wt_009_rt")
+RT = os.environ.get("RT_ROOT", "repos/cjcj-runtime")
 FORMAL_TLA = os.path.join(HERE, "..")
 
 CFGS = {  # cfg basename -> expected violated invariant (None = clean)
@@ -75,10 +75,10 @@ def run_script(name):
 def find_tlc():
     jars = [
         os.environ.get("TLA2TOOLS_JAR"),
-        "/tmp/npt_tlc_dl/tla2tools.jar",
+        (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"),
         os.path.join(FORMAL_TLA, "existing", "tla2tools.jar"),
         os.path.join(FORMAL_TLA, "stdx_json_url_ser", ".tools", "tla2tools.jar"),
-        "/root/cj_build/cjcj-formal/tla/existing/tla2tools.jar",
+        "tla/existing/tla2tools.jar",
         "/usr/local/lib/tla2tools.jar",
         "/usr/share/java/tla2tools.jar",
         "/opt/tla2tools.jar",
@@ -86,7 +86,7 @@ def find_tlc():
     javas = [
         os.environ.get("JAVA"),
         shutil.which("java"),
-        "/tmp/npt_tlc_dl/jre/bin/java",
+        (os.getenv("JAVA") or shutil.which("java") or "java"),
         os.path.join(FORMAL_TLA, "stdx_json_url_ser", ".tools", "jdk4py", "java-runtime", "bin", "java"),
     ]
     pick = lambda xs: next((x for x in xs if x and os.path.exists(x)), None)

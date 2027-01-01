@@ -4,7 +4,7 @@ Run `python3 run_stdlib_math_numeric_bigint.py` from this directory. The runner
 requires Python 3 and `z3-solver`. For TLC, provide a `tlc` launcher or Java
 and `TLA2TOOLS_JAR`. All TLC scratch files are temporary and local to this
 directory. Set `STDLIB_ROOT` to select the repository containing
-`stdlib/libs/std`. The default checkout is `wt_009_stdlib` beside this repo.
+`stdlib/libs/std`. The default checkout is `cjcj-std` beside this repo.
 
 The reviewed stdlib revision was `114939eb29a9d00899ced18572c54f5220076701`.
 The checks operate on arithmetic models. Anchors check source names, selected

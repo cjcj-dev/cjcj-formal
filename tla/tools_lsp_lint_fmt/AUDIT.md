@@ -67,8 +67,8 @@ python3 tla/tools_lsp_lint_fmt/bfs_tools_lsp_lint_fmt.py
     -Djava.io.tmpdir="$tmp" -Duser.home="$tmp" -cp "$TLA2TOOLS_JAR" \
     tlc2.TLC -workers 2 -metadir "$tmp/meta" LspDocumentSync
 )
-python3 scripts/check_source_anchors.py --tools /tmp/wt_tools_009_lsp
-python3 scripts/check_source_anchors.py --tools /tmp/wt_tools_009_lsp --no-siblings -v
+python3 scripts/check_source_anchors.py --tools repos/cjcj-tools
+python3 scripts/check_source_anchors.py --tools repos/cjcj-tools --no-siblings -v
 ```
 
 The default anchor command also discovered mismatched compiler and runtime siblings and exited 1 with 93 failures outside this suite. The tools-only run exited 0 with all tools entries passing. The checker verifies symbol and pattern presence. It cannot establish semantic equivalence.

@@ -53,7 +53,7 @@ def tlc(spec, flag, prop, count):
             str(HERE / ".tlc.jar"),
             "/usr/local/lib/tla2tools.jar",
             "/usr/share/java/tla2tools.jar",
-            "/tmp/npt_tlc_dl/tla2tools.jar",
+            (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"),
         ) if p and Path(p).is_file()),
         None,
     )

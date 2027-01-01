@@ -9,7 +9,7 @@ Usage:
 
 Verifies:
   1. Source anchors (`anchors.json`) against `--cjcj` / `CJCJ_ROOT`.
-  2. TLA+ model (`SpecScopeExprPat.tla` + `.cfg`) via TLC (when `/tmp/npt_tlc_dl`
+  2. TLA+ model (`SpecScopeExprPat.tla` + `.cfg`) via TLC (when `TLC_HOME`
      is available) including a TLC negative-control run.
   3. Independent Python BFS state-space verifier of `SpecScopeExprPat` in
      `"SOUND"` mode plus all 4 negative-control modes (`NEG_IF_UNION`,
@@ -343,13 +343,13 @@ def run_python_bfs():
 
 
 def run_tlc():
-    tlc_jar = Path("/tmp/npt_tlc_dl/tla2tools.jar")
-    java_bin = Path("/tmp/npt_tlc_dl/jre/bin/java")
+    tlc_jar = Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
+    java_bin = Path((os.getenv("JAVA") or shutil.which("java") or "java"))
     if not java_bin.is_file():
         found = shutil.which("java")
         java_bin = Path(found) if found else None
     if not tlc_jar.is_file() or java_bin is None:
-        print("[SKIP]  TLC unavailable (/tmp/npt_tlc_dl/tla2tools.jar or java missing); covered by Python BFS")
+        print("[SKIP]  TLC unavailable (TLA2TOOLS_JAR or java missing); covered by Python BFS")
         return []
 
     errs = []
@@ -397,11 +397,11 @@ def run_tlc():
 
 
 def main():
-    default_root = os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")
+    default_root = os.environ.get("CJCJ_ROOT", "repos/cjcj")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--cjcj", "--cjcj-root", dest="cjcj_root", type=Path, default=Path(default_root),
-        help="cjcj compiler checkout (default: $CJCJ_ROOT or /root/cj_build/wt_010_cjcj)",
+        help="cjcj compiler checkout (default: $CJCJ_ROOT or repos/cjcj)",
     )
     args = parser.parse_args()
     t0 = time.time()

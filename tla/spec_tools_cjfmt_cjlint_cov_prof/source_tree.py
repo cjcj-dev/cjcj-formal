@@ -7,7 +7,7 @@ import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = '/root/cj_build/wt_010_tools'
+DEFAULT = 'repos/cjcj-tools'
 PIN = 'dfb2f15e2f50b857ee8a7caacef53fad6a7d6baa'
 MODEL = 'SpecToolsQuality'
 

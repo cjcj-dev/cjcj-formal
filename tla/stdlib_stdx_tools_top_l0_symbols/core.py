@@ -4,18 +4,16 @@ import json, os, re, hashlib
 from z3 import *
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path('/root/cj_build')
+ROOT = Path(__file__).resolve().parents[2] / 'repos'
 REPOS = dict(
-    stdlib=Path(os.environ.get('STDLIB_ROOT', str(ROOT / 'wt_010_stdlib'))),
-    stdx=Path(os.environ.get('STDX_ROOT', str(ROOT / 'wt_010_perf_stdx'))),
-    tools=Path(os.environ.get('TOOLS_ROOT', os.environ.get('CJCJ_TOOLS_ROOT', str(ROOT / 'wt_010_tools')))),
+    stdlib=Path(os.environ.get('STDLIB_ROOT', str(ROOT / 'cjcj-std'))),
+    stdx=Path(os.environ.get('STDX_ROOT', str(ROOT / 'cjcj-stdx'))),
+    tools=Path(os.environ.get('TOOLS_ROOT', os.environ.get('CJCJ_TOOLS_ROOT', str(ROOT / 'cjcj-tools')))),
 )
 DEP_PREFIXES = {
-    'wt_010_stdlib/': REPOS['stdlib'],
-    'wt_010_perf_stdlib/': REPOS['stdlib'],
-    'wt_010_perf_stdx/': REPOS['stdx'],
-    'wt_010_tools/': REPOS['tools'],
-    'wt_010_fix_tools/': REPOS['tools'],
+    'cjcj-std/': REPOS['stdlib'],
+    'cjcj-stdx/': REPOS['stdx'],
+    'cjcj-tools/': REPOS['tools'],
 }
 ROWS = json.loads((HERE/'anchors.json').read_text())['anchors']
 SRC, BODY, MODELS = {}, {}, {}

@@ -135,8 +135,8 @@ path to the v1.8.0 jar. This checkout has no `tla/run_tla.py`. Discovery is in
 `.github/workflows/formal.yml:27-28`.
 
 ```sh
-python3 scripts/check_source_anchors.py --stdlib /root/cj_build/wt_009_stdlib
-python3 scripts/check_source_anchors.py --stdlib /root/cj_build/wt_009_stdlib --no-siblings -v
+python3 scripts/check_source_anchors.py --stdlib repos/cjcj-std
+python3 scripts/check_source_anchors.py --stdlib repos/cjcj-std --no-siblings -v
 cd tla/stdlib_regex_sort
 timeout 30s python3 bfs_stdlib_regex_sort.py
 (

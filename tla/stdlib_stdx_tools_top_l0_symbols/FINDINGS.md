@@ -1,4 +1,4 @@
-# Wave 30 · Symbol & Branch Formal Suite 4
+# Symbol & Branch Formal Suite 4
 
 The suite covers **29 distinct report L0 declarations with 2,113 source decision points**. Sorting the three requested sections together gives 26 entries at or above 38 decisions, including the entire tie at the cutoff. All 26 are included. The other three are the deriving resolver, the formatter's argument parser and the lint JSON reader.
 
@@ -13,17 +13,16 @@ The replay produced **90 UNSAT proof queries, 72 rejected controls and 8 SAT sou
 ## Reproduce
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-cd /tmp/wave29_step_abc/stdlib_stdx_tools_top_l0_symbols
+cd engines/stdlib_stdx_tools_top_l0_symbols
 python3 run.py
 python3 verify.py
 ```
 
-Python 3 with z3-solver is required. The tested Z3 version was 5.5.0. The runner checks the exact SHA-256 of each target file and the supporting files listed in `dependencies.sha256`. It uses absolute checkout paths under `/root/cj_build`. The model run is read-only. A failed source lock, empty proof domain, unknown solver response, surviving mutant, missing expected witness or failed FSM assertion stops the run.
+Python 3 with z3-solver is required. The tested Z3 version was 5.5.0. The runner checks the exact SHA-256 of each target file and the supporting files listed in `dependencies.sha256`. It uses absolute checkout paths under `.`. The model run is read-only. A failed source lock, empty proof domain, unknown solver response, surviving mutant, missing expected witness or failed FSM assertion stops the run.
 
 `verify.py` runs a fresh subprocess and records its actual exit status and output in the suite. It uses the adjacent engine's `extract_symbols`, `resolve`, `build_evidence.paired`, `fingerprint` and `score`. It checks the qualified name, location and decision count against the report, verifies that every declaration has a model-specific UNSAT line and REJECT line, and scores the selected files. All 29 resolve to L1 without evidence. Removing the controls and aggregate summary gives zero paired receipts. Including the replay gives 29 L2 matches.
 
-The existing engine scans two external wave directories. This local check passes the suite's parent through its `wave25` slot, hence the compatibility key `wave25/stdlib_stdx_tools_top_l0_symbols`. The results are in [coverage.txt](coverage.txt), [replay.log](replay.log) and [verification_evidence.txt](verification_evidence.txt). The last file is JSON with a text extension so the engine's suite fingerprint excludes its own receipt. The shared report, engine, shared evidence and production repositories were left unchanged. A default engine run does not discover Wave 30 automatically.
+This local check passes the parent as an extra suite directory, hence the compatibility key `external/stdlib_stdx_tools_top_l0_symbols`. The results are in [coverage.txt](coverage.txt), `replay.log` and [verification_evidence.txt](verification_evidence.txt). The last file is JSON with a text extension so the engine's suite fingerprint excludes its own receipt. The shared report, engine, shared evidence and production repositories were left unchanged.
 
 ## Source findings and counterexamples
 
@@ -73,7 +72,7 @@ The writer sites are `src/stdx/chir/serialize.cj:265` and `src/stdx/chir/seriali
 
 Each row identifies the declaration's first line, the audited decisions and any finding. A dash means no defect was established within the stated model. Full paths, model names and coordinates are also listed in [coverage.txt](coverage.txt).
 
-### stdlib · wt_010_stdlib
+### stdlib · cjcj-std
 
 | Symbol and file under stdlib/libs/std | Decision model | Finding |
 |---|---|---|
@@ -85,7 +84,7 @@ Each row identifies the declaration's first line, the audited decisions and any 
 | CJ_FS_Rename · fs/native/file_system_win.c:1238 | Allocation and attribute failures, move eligibility, root trimming, prefix capacity, 64 backup attempts, rollback, reparse, tree and readonly cleanup. | F5 |
 | constExprType · deriving/resolve/exprs.cj:26 | 33 expression kinds, resource-dependent try type, return and assignment side effects, unknown None. | — |
 
-### stdx · wt_010_perf_stdx
+### stdx · cjcj-stdx
 
 | Symbol and file under src/stdx | Decision model | Finding |
 |---|---|---|
@@ -100,7 +99,7 @@ Each row identifies the declaration's first line, the audited decisions and any 
 | SyntaxNodeImplCreator.createFuncDeclImpl · syntax/syntax_node_impl_creator.cj:445 | All six kinds, invalid kind, identifier and generic checks, operator rules, annotation and modifier prefixes, parameter and optional suffix layout. | — |
 | CHIRSerializerImpl.serializeBase · chir/serialize.cj:191 | 15 annotation arms, unknown skip, five linkages, four skip kinds, paired vectors, validity, optional references, indices and location offsets. | F6 |
 
-### tools · wt_010_tools
+### tools · cjcj-tools
 
 | Symbol and file under packages | Decision model | Finding |
 |---|---|---|

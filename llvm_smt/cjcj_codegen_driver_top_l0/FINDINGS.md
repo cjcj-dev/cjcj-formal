@@ -1,4 +1,4 @@
-# Wave 31 · cjcj code generation, driver and frontend
+# Cjcj code generation, driver and frontend
 
 Four source-level defects produced six SAT witnesses. The runner reports them as
 `[FIND]` separately from the 43 proved properties and 76 rejected mutants. A
@@ -93,7 +93,7 @@ comparison and compare numeric sizes.
 
 ## Evidence and limits
 
-The compiler source root was `/root/cj_build/wt_010_cjcj`. For the isolated
+The compiler source root was `repos/cjcj`. For the isolated
 checks I compiled the unchanged archive predicate and magic helper with a
 small filesystem adapter, and the unchanged option, VArray and primitive
 match arms with minimal syntax and semantic type stand-ins. The probes used
@@ -111,7 +111,7 @@ implementations in `packages/driver/src/ToolFuture.cj:543` and
 `packages/driver/src/ToolFuture.cj:688` share a signature and have distinct
 line anchors and model names.
 
-Run `python3 /tmp/wave31_formal/cjcj_codegen_driver_top_l0/run.py` with
+Run `python3 llvm_smt/cjcj_codegen_driver_top_l0/run.py` with
 Python and `z3-solver`. Each declaration has a SHA-256 digest of its source
 line range in `anchors.json`. Dispatch models read selected tables and
 constants directly. Other models transcribe selected branches, using

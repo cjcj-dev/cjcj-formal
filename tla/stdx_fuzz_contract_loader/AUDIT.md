@@ -1,6 +1,6 @@
 # Bounded Audit of `stdx.fuzz`, `stdx.dynamicLoader`, `stdx.contract`, `stdx.net.http` & `stdx.encoding.url.Form`
 
-Source revision `6fdc0db8bfeedc1b2132bd5f17722f527ab3874f` in `/tmp/wt_stdx_enc_log` (`cangjie-stdx`). Citations are relative to `src/stdx/`. These are pure finite-state and logic models with zero native library dependencies; `anchors.json` verifies symbol/pattern alignment against production sources.
+Source revision `6fdc0db8bfeedc1b2132bd5f17722f527ab3874f` in `repos/cjcj-stdx` (`cangjie-stdx`). Citations are relative to `src/stdx/`. These are pure finite-state and logic models with zero native library dependencies; `anchors.json` verifies symbol/pattern alignment against production sources.
 
 | Check | Observed result |
 | --- | --- |
@@ -33,6 +33,6 @@ These three witnesses execute directly in `bfs_stdx_fuzz_contract_loader.py` wit
 ## Reproduction
 
 ```bash
-python3 scripts/check_source_anchors.py --stdx /tmp/wt_stdx_enc_log --no-siblings
+python3 scripts/check_source_anchors.py --stdx repos/cjcj-stdx --no-siblings
 python3 tla/stdx_fuzz_contract_loader/bfs_stdx_fuzz_contract_loader.py
 ```

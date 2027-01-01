@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Wave 24 Formal Suite 6: std.io, std.regex, std.reflect, std.unicode, std.sort,
+std.io, std.regex, std.reflect, std.unicode, std.sort,
 std.math, std.argopt, std.convert, std.database.sql (+ std.console, std.overflow, std.core).
 
 Combines:
-  1. Source-anchor verification against /root/cj_build/wt_010_stdlib (99 .cj files)
+  1. Source-anchor verification against repos/cjcj-std (99 .cj files)
   2. Z3 SMT bit-vector & integer inductive proofs
   3. Property-based & state-machine verification
   4. Formal bug-witness proofs for 12 real stdlib bugs (documented in FINDINGS.md)
@@ -25,7 +25,7 @@ import z3
 
 SUITE_DIR = os.path.dirname(os.path.abspath(__file__))
 ANCHORS_PATH = os.path.join(SUITE_DIR, "anchors.json")
-STDLIB_ROOT = os.environ.get("STDLIB_ROOT", "/root/cj_build/wt_010_stdlib")
+STDLIB_ROOT = os.environ.get("STDLIB_ROOT", "repos/cjcj-std")
 
 PASS_COUNT = 0
 FAIL_COUNT = 0
@@ -1235,7 +1235,7 @@ def verify_domain4() -> None:
 def main() -> int:
     t0 = time.monotonic()
     print("========================================================================")
-    print("Wave 24 Formal Suite 6: stdlib_io_regex_reflect_math")
+    print("stdlib_io_regex_reflect_math")
     print(f"Z3 version: {z3.get_version_string()} | STDLIB_ROOT: {STDLIB_ROOT}")
     print("========================================================================")
 

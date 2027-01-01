@@ -23,7 +23,7 @@ from time import monotonic
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-DEFAULT_CJCJ = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")).resolve()
+DEFAULT_CJCJ = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj")).resolve()
 
 
 def require(ok, message):
@@ -339,7 +339,7 @@ def tlc_launcher():
         Path("/opt/tla2tools.jar"),
         Path("/usr/local/lib/tla2tools.jar"),
     ]
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     if (
         cache.is_dir()
         and not cache.is_symlink()

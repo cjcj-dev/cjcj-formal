@@ -22,7 +22,7 @@ from typing import NamedTuple
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_009_stdlib"
+DEFAULT = "repos/cjcj-std"
 PREFIX = "stdlib/libs/std/"
 
 

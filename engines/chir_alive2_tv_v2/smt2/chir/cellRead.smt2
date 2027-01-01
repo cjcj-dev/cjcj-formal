@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave8cellReadHCNY_4CellIlE cellRead
+; CHIR translation chir @_CN6corpus8cellReadHCNY_4CellIlE cellRead
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Run the suite and check its local L2 delta using the unmodified Wave 29 engine."""
+"""Run the suite and check its local L2 delta using the coverage engine."""
 import sys, os, subprocess, json
 from pathlib import Path
 from types import SimpleNamespace
 sys.dont_write_bytecode=True
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 from core import HERE, ROOT, REPOS, ROWS, require
-engine=HERE.parent/'symbol_coverage_engine'
+engine=HERE.parents[1]/'engines/symbol_coverage_engine'
 sys.path.insert(0,str(engine))
 import symbol_coverage as sc
 from build_evidence import paired
 
 def verify():
-    label='wave25/'+HERE.name  # the existing engine has only two external manifest slots
+    label='external/'+HERE.name
     evidence=HERE/'verification_evidence.txt'  # ignored by fingerprint()
-    args=SimpleNamespace(formal=HERE/'empty',wave24=HERE/'empty',wave25=HERE.parent,evidence=evidence)
+    args=SimpleNamespace(formal=HERE/'empty',extra_suites=HERE.parent,evidence=evidence)
     before=sc.fingerprint(HERE)
     proc=subprocess.run([sys.executable,str(HERE/'run.py')],capture_output=True,text=True)
     (HERE/'replay.log').write_text(proc.stdout+proc.stderr)

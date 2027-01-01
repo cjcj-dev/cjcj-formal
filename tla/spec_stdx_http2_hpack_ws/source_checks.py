@@ -9,7 +9,7 @@ import subprocess
 from string import ascii_letters, digits
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_stdx"
+DEFAULT = "repos/cjcj-stdx"
 PIN = "653bf585dcad6b2ffefadc3166d8816c0b7ac142"
 PREFIX = "src/stdx/net/http/"
 ALNUM = ascii_letters + digits

@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9nicheFlipHNNat6OptionICNat6ObjectEEb nicheFlip
+; CHIR translation llvm @_CN6corpus9nicheFlipHNNat6OptionICNat6ObjectEEb nicheFlip
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

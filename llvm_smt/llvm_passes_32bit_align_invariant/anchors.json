@@ -1,5 +1,5 @@
 {
-  "model": "Wave 32D llvm_passes_32bit_align_invariant",
+  "model": "llvm_passes_32bit_align_invariant",
   "anchors": [
     {"repo": "cjcj", "file": "llvm_passes/lib/CJSupport.cpp", "symbols": ["getBarrierCopyAlign", "getKnownAlignment"]},
     {"repo": "cjcj", "file": "llvm_passes/lib/CJBarrierOpt.cpp", "symbols": ["createStoreOrMems", "replaceBarrier", "CreateMemCpy", "CreateMemMove"]},

@@ -271,11 +271,11 @@ def tlc(counts):
     java = shutil.which("java")
     if os.environ.get("JAVA_HOME"):
         java = str(Path(os.environ["JAVA_HOME"]) / "bin/java")
-    java = java or "/tmp/npt_tlc_dl/jre/bin/java"
+    java = java or (os.getenv("JAVA") or shutil.which("java") or "java")
     candidates = [
         HERE / "tla2tools.jar",
         Path("/usr/share/java/tla2tools.jar"),
-        Path("/tmp/npt_tlc_dl/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
     ]
     jar = os.environ.get("TLA2TOOLS_JAR") or os.environ.get("TLA2TOOLS")
     if not jar:

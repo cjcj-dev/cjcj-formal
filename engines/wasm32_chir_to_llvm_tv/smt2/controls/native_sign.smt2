@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave10nativeHighHq native_sign
+; Wasm translation wasm32-js llvm @_CN6corpus10nativeHighHq native_sign
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -31,9 +31,9 @@
  (let (($x1036 (= dst.class (_ bv3 2))))
  (= dst.invalid (or $x1036 $x359 $x359 $x359 $x359)))))
 (assert
- (let (($x195 (= dst.class (_ bv0 2))))
+ (let (($x207 (= dst.class (_ bv0 2))))
  (let (($x1048 (= src.class (_ bv0 2))))
- (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x1048 $x195 (and (distinct src.value dst.value) true))))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x1048 $x207 (and (distinct src.value dst.value) true))))))
 (assert
  (not src.invalid))
 (assert

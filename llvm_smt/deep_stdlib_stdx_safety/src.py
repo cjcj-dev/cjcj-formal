@@ -7,8 +7,8 @@ sys.path.insert(0, str(FORMAL / 'engines/symbol_coverage_engine'))
 import symbol_coverage as cov
 import front
 
-ROOT = {'cangjie-runtime': Path(os.environ.get('STDLIB_ROOT', '/root/cj_build/wt_010_int_stdlib')),
-        'cangjie-stdx': Path(os.environ.get('STDX_ROOT', '/root/cj_build/wt_010_perf_stdx_v2'))}
+ROOT = {'cangjie-runtime': Path(os.environ.get('STDLIB_ROOT', 'repos/cjcj-std')),
+        'cangjie-stdx': Path(os.environ.get('STDX_ROOT', 'repos/cjcj-stdx'))}
 _c = {}
 
 

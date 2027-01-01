@@ -1,4 +1,4 @@
-"""Live opt / llc / llvm-readobj probes and compiler negative controls for Wave 25."""
+"""Live opt / llc / llvm-readobj probes and compiler negative controls for source checks."""
 import re
 import subprocess
 import tempfile
@@ -48,7 +48,7 @@ def _probe_roots(here, llc):
 
 def _probe_mixed_stackmaps(here, llc, readobj):
     ir = (here / "mixed.ll").read_text()
-    with tempfile.TemporaryDirectory(prefix="w25_mixed_") as td:
+    with tempfile.TemporaryDirectory(prefix="formal_mixed_") as td:
         for triple in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"):
             asm = _run([llc, f"-mtriple={triple}", "-O2", "-filetype=asm", "-o", "-"], ir).stdout
             _require(".section\t.llvm_stackmaps" in asm, f"mixed.ll ({triple}) missing .llvm_stackmaps")
@@ -261,7 +261,7 @@ define ptr addrspace(1) @id5(ptr addrspace(1) %p) gc "statepoint-example" {
   ret ptr addrspace(1) %r
 }
 """
-    with tempfile.TemporaryDirectory(prefix="w25_id5_") as td:
+    with tempfile.TemporaryDirectory(prefix="formal_id5_") as td:
         obj = Path(td) / "id5.o"
         _run([llc, "-mtriple=x86_64-unknown-linux-gnu", "-O2",
               "-max-registers-for-gc-values=4", "-filetype=obj", "-o", str(obj)], ir_id5)

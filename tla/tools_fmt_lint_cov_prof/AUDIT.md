@@ -8,12 +8,12 @@ Run the complete suite from this directory.
 
 ```sh
 python3 run_tools_fmt_lint_cov_prof.py
-python3 run_tools_fmt_lint_cov_prof.py --tools /tmp/neon_formal_wave15/_tools_src
+python3 run_tools_fmt_lint_cov_prof.py --tools repos/cjcj-tools
 ```
 
 The runner resolves the checkout from `--tools`, then `TOOLS_ROOT`, then the path above. It reads the source anchors and computes each finding's line number from a unique fragment. Missing anchors and failed checks are fatal. The models use synthetic data and never invoke the four tools. Source anchors check correspondence at selected sites. They cannot establish equivalence with the compiled implementations.
 
-Python needs `z3-solver`. The SMT script also searches the shared environment in `/tmp/cjcj_ext_tools/v`. For TLC, set `JAVA` and `TLA2TOOLS_JAR` if necessary. The runner also recognizes the JRE and jar in `/tmp/npt_tlc_dl`. It runs TLC on private copies inside this directory and deletes the copies, traces and state files on exit. Without Java or the jar, it prints a TLC skip. Run `python3 check_tools_fmt_cov_smt.py` for just the symbolic obligations.
+Python needs `z3-solver`. The SMT script also searches the shared environment in `.venv`. For TLC, set `JAVA` and `TLA2TOOLS_JAR` if necessary. The runner also recognizes the JRE and jar in `TLC_HOME`. It runs TLC on private copies inside this directory and deletes the copies, traces and state files on exit. Without Java or the jar, it prints a TLC skip. Run `python3 check_tools_fmt_cov_smt.py` for just the symbolic obligations.
 
 ## Verified bounds
 

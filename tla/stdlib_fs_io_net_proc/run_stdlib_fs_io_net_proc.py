@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 from algorithm_checks import concrete_checks, require
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_stdlib"
+DEFAULT = "repos/cjcj-std"
 BOUND = 4
 SPAN = range(BOUND + 1)
 CAP = 2
@@ -232,7 +232,7 @@ def bfs():
 
 def tlc(expected):
     # Use a self-contained scratch directory even for TLC's trace dumps.
-    local = Path("/tmp/npt_tlc_dl")
+    local = Path(os.getenv("TLC_HOME", ".tools/tla"))
     jar = next((p for p in (HERE/"tla2tools.jar", Path("/usr/share/java/tla2tools.jar"),
                             local/"tla2tools.jar") if p.is_file()), None)
     if os.getenv("TLA2TOOLS_JAR"):

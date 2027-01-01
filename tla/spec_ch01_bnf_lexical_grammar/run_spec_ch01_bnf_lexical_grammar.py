@@ -18,8 +18,8 @@ from comparison import HERE, Audit
 from grammar import CONTEXT, FLT_SUFFIX, HARD, INT_SUFFIX, LAYERS, ONCE
 from model_bfs import bfs
 
-DEFAULT = "/root/cj_build/wt_010_cjcj"
-DOCS = Path("/tmp/cangjie_spec/docs")
+DEFAULT = "repos/cjcj"
+DOCS = Path(os.getenv('CANGJIE_SPEC_DOCS', 'repos/cangjie-spec/docs'))
 PINS = {
     "Chapter_01_Lexical_Structure.md": "19828c17542d9520e7548321a3539b0b1bbf98ed135d605930cf33d912e3d3e7",
     "Chapter_Appendix_BNF.md": "e1da90956ebe86d3a12e4e5be819e749385ac4124c1f8e736c2fcc8acb39d914",
@@ -67,7 +67,7 @@ def check_transcription():
 
 
 def run_tlc(tmp, env, count):
-    tools = Path("/tmp/npt_tlc_dl")
+    tools = Path(os.getenv("TLC_HOME", ".tools/tla"))
     jar_env = os.getenv("TLA2TOOLS_JAR")
     jar = next((Path(p) for p in (jar_env, tools / "tla2tools.jar", Path("/usr/local/lib/tla2tools.jar"), Path("/usr/share/java/tla2tools.jar")) if p and Path(p).is_file()), None)
     java = os.getenv("JAVA") or (str(tools / "jre/bin/java") if (tools / "jre/bin/java").is_file() else shutil.which("java"))
@@ -124,7 +124,7 @@ def run_tlc(tmp, env, count):
 def compiler_probe(root, tmp, env):
     libs = ("parse", "ast", "lex", "basic", "option", "utils", "flatbuffers")
     release = root / "target/release"
-    sdk = Path(os.getenv("CANGJIE_HOME") or "/root/verify_each_work/sdk")
+    sdk = Path(os.getenv("CANGJIE_HOME") or os.getenv("CANGJIE_HOME", "sdk"))
     if not sdk.is_dir():
         print(f"[SKIP] runtime comparison requires SDK at {sdk}, source audit remains active")
         return None

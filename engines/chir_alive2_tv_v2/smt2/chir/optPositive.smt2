@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave11optPositiveHNNat6OptionIlE optPositive
+; CHIR translation chir @_CN6corpus11optPositiveHNNat6OptionIlE optPositive
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -45,9 +45,9 @@
  (let (($x565 (and $x554 (and (distinct ?x930 (_ bv0 1)) true))))
  (let (($x575 (not $x492)))
  (let (($x664 (and $x291 $x575)))
- (let (($x13 (and $x664 true)))
+ (let (($x526 (and $x664 true)))
  (let (($x865 (= src.class (_ bv3 2))))
- (= src.invalid (or $x865 $x13 $x565)))))))))))))
+ (= src.invalid (or $x865 $x526 $x565)))))))))))))
 (assert
  (let ((?x930 ((_ extract 0 0) arg0.image)))
  (let (($x492 (= ?x930 (_ bv0 1))))
@@ -74,9 +74,9 @@
  (let (($x565 (and $x554 (and (distinct ?x930 (_ bv0 1)) true))))
  (let (($x575 (not $x492)))
  (let (($x664 (and $x291 $x575)))
- (let (($x13 (and $x664 true)))
+ (let (($x526 (and $x664 true)))
  (let (($x574 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x574 $x13 $x565)))))))))))))
+ (= dst.invalid (or $x574 $x526 $x565)))))))))))))
 (assert
  (let (($x889 (= dst.class (_ bv0 2))))
 (let (($x746 (= src.class (_ bv0 2))))

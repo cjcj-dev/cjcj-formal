@@ -35,8 +35,8 @@ def _import_z3():
         pass
     candidates = [
         os.path.join(HERE, "..", "stdx_json_url_ser", ".deps"),
-        "/root/cj_build/cjcj-formal/tla/stdx_json_url_ser/.deps",
-    ] + sorted(glob.glob("/tmp/cjcj_ext_tools/v/lib/python*/site-packages"))
+        "tla/stdx_json_url_ser/.deps",
+    ] + sorted(glob.glob(".venv/lib/python*/site-packages"))
     for p in candidates:
         if os.path.isdir(p) and p not in sys.path:
             sys.path.insert(0, p)

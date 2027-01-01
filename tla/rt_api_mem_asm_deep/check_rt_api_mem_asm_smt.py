@@ -16,7 +16,7 @@ from pathlib import Path
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_rt"
+DEFAULT = "repos/cjcj-runtime"
 U64 = 2**64 - 1
 U32 = 2**32 - 1
 TIMEOUT = 15000

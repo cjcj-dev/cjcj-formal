@@ -29,7 +29,7 @@ def locate_z3():
         for pattern in ("*/*/.deps", "*/*/.tools"):
             candidates.extend(sorted(str(p) for p in formal.glob(pattern)))
     # Check local formal toolchain venvs
-    candidates.extend(sorted(glob.glob("/tmp/cjcj_ext_tools/v/lib/python*/site-packages")))
+    candidates.extend(sorted(glob.glob(".venv/lib/python*/site-packages")))
     for place in candidates:
         if place and (Path(place) / "z3").is_dir():
             if place not in sys.path:

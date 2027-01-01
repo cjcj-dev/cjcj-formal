@@ -18,9 +18,9 @@ import interop_bfs
 from interop_probes import ACCEPTED, REJECTED, BODY, PARSER, HEADER
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_cjcj"
-TLC = Path("/tmp/npt_tlc_dl")
-CHAPTER = Path("/tmp/cangjie_spec/docs/Chapter_13_Interop.md")
+DEFAULT = "repos/cjcj"
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
+CHAPTER = Path(os.getenv('CANGJIE_SPEC_DOCS', 'repos/cangjie-spec/docs')) / 'Chapter_13_Interop.md'
 SPEC_HASH = "6a622db822ffb08c9b39d34def39a1c9d87db6ca65e0920124b2edb61e9f2869"
 SOURCE_HASH = "ac0846636e459ee2da49bf0ea368082be94f294bfcb83d0307ec13c0dcee039f"
 BATCHES = (ACCEPTED, REJECTED, BODY, PARSER)
@@ -130,7 +130,7 @@ def compiler_batch(binary, sdk, folder, batch, deadline):
 
 def compare(root, files, same, work, deadline):
     binary = root / "target/release/bin/cjc"
-    sdk = Path(os.environ.get("CANGJIE_HOME") or "/root/verify_each_work/sdk").resolve()
+    sdk = Path(os.environ.get("CANGJIE_HOME") or os.getenv("CANGJIE_HOME", "sdk")).resolve()
     live = binary.is_file() and sdk.is_dir()
     if not live and not same:
         print("[cjcj SKIP] no local compiler binary/SDK and anchored source differs from recorded hash")

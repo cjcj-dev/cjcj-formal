@@ -1,7 +1,7 @@
 # HTTP/2 stream flow and HPACK checks
 
 Run `python3 run_stdx_http2_hpack_deep.py` from this directory. The default
-source root is `/tmp/wt_stdx_enc_log`. Use `--stdx PATH` for another checkout.
+source root is `repos/cjcj-stdx`. Use `--stdx PATH` for another checkout.
 The runner reads the sources and needs Z3 via its CLI, Python bindings or
 shared library. Run `python3 check_http2_hpack_smt.py` for just the proofs.
 

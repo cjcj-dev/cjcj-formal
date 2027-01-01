@@ -8,7 +8,7 @@
 	.file	"0-default"
 	.file	1 "std.core" "option.cj"
 	.file	2 "std.core" "comparable.cj"
-	.file	3 "/tmp/wave24_codex_formal/codegen_abi_rtti_dwarf/probe" "abi.cj"
+	.file	3 "llvm_smt/codegen_abi_rtti_dwarf/probe" "abi.cj"
 	.def	_CGP7defaultfiHv;
 	.scl	3;
 	.type	32;
@@ -4951,7 +4951,7 @@ __cj.fixed_load_shift_16.abi:
 .Ltmp312:
 	.short	4353                            # Record kind: S_OBJNAME
 	.long	0                               # Signature
-	.asciz	"/tmp/wave24_codex_formal/codegen_abi_rtti_dwarf/probe/x86_64-w64-mingw32/abi.s" # Object name
+	.asciz	"llvm_smt/codegen_abi_rtti_dwarf/probe/x86_64-w64-mingw32/abi.s" # Object name
 	.p2align	2, 0x0
 .Ltmp313:
 	.short	.Ltmp315-.Ltmp314               # Record length
@@ -15578,8 +15578,8 @@ __cj.fixed_load_shift_16.abi:
 	.ascii	"10Misaligned,"
 	.ascii	"6<init>,"
 	.ascii	"Hv,"
-	.ascii	"/tmp/wave,"
-	.ascii	"24_codex_formal/codegen_ab,"
+	.ascii	"llvm_smt/,"
+	.ascii	"codegen_ab,"
 	.ascii	"i_rtti_dwarf/probe,"
 	.ascii	"abi.cj,"
 	.ascii	"3Duo,"

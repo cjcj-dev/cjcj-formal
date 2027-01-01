@@ -1,4 +1,4 @@
-# Wave 32 · BrowserCompiler Re-entrancy & ArenaMethodIndex Refinement Findings
+# BrowserCompiler Re-entrancy & ArenaMethodIndex Refinement Findings
 
 > **pins（v0.0.9）对账说明**：本套件最初基于 v0.0.10 集成树编写，正文的符号数量与源码行号沿用原稿；
 > `anchors.json` 与 `run.py` 已逐条重绑到 `pins.json` 的 v0.0.9 源码，以二者为准。`OptRemarks.cj` 在 v0.0.9 不存在，已移入 `deferred_v0_0_10`，相关见证不再涉及它（实际 36 个锚点）。

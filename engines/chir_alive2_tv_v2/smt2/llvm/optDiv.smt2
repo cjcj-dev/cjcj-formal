@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave6optDivHNNat6OptionIaEa optDiv
+; CHIR translation llvm @_CN6corpus6optDivHNNat6OptionIaEa optDiv
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -45,8 +45,8 @@
  (let (($x471 (= ?x525 (_ bv0 8))))
  (let (($x315 (not $x471)))
  (let (($x297 (and $x282 $x315)))
- (let ((?x643 (ite $x297 ?x533 ?x312)))
- (= src.value ?x643))))))))))))))
+ (let ((?x342 (ite $x297 ?x533 ?x312)))
+ (= src.value ?x342))))))))))))))
 (assert
  (let ((?x356 ((_ extract 0 0) arg0.image)))
  (let (($x282 (= ?x356 (_ bv0 1))))
@@ -98,7 +98,7 @@
  (let (($x471 (= ?x525 (_ bv0 8))))
  (let (($x315 (not $x471)))
  (let (($x568 (and $x282 $x573 $x315)))
- (let (($x338 (and $x568 false)))
+ (let (($x500 (and $x568 false)))
  (let (($x291 (and $x568 (and (= arg1 (_ bv128 8)) (= ?x525 (_ bv255 8))))))
  (let (($x493 (and $x568 $x471)))
  (let (($x400 (and $x282 (and (distinct (bvand (bvadd arg0.base (_ bv1 64)) (_ bv0 64)) (_ bv0 64)) true))))
@@ -116,7 +116,7 @@
  (let (($x153 (and true $x151)))
  (let (($x290 (and true false)))
  (let (($x461 (= dst.class (_ bv3 2))))
- (let (($x532 (or $x461 $x290 $x153 $x585 $x422 $x502 $x331 $x502 $x502 $x156 $x156 $x156 $x156 $x158 $x400 $x493 $x291 $x338 $x338 $x338 $x338 $x338 $x338 $x12 $x12 $x12 $x12 $x12 $x12)))
+ (let (($x532 (or $x461 $x290 $x153 $x585 $x422 $x502 $x331 $x502 $x502 $x156 $x156 $x156 $x156 $x158 $x400 $x493 $x291 $x500 $x500 $x500 $x500 $x500 $x500 $x12 $x12 $x12 $x12 $x12 $x12)))
  (= dst.invalid $x532))))))))))))))))))))))))))))))
 (assert
  (let (($x177 (= dst.class (_ bv0 2))))

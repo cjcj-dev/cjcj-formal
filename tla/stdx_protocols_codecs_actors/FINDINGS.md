@@ -9,11 +9,10 @@ The requested core implementations already had substantial anchor coverage. The 
 Run from any directory with Python 3.10+, the Python `z3-solver` package, a C compiler named `cc`, and the zlib development headers and library.
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave24_codex_formal/stdx_protocols_codecs_actors/run.py
+python3 tla/stdx_protocols_codecs_actors/run.py
 ```
 
-The default source root is `/root/cj_build/wt_010_perf_stdx`. Set `STDX_ROOT` to another copy of the same revision if needed. Every run verifies the recorded file digests, symbols and line numbers. The baseline count is a recorded comparison, so running the proofs does not require the separate formal repository.
+The default source root is `repos/cjcj-stdx`. Set `STDX_ROOT` to another copy of the same revision if needed. Every run verifies the recorded file digests, symbols and line numbers. The baseline count is a recorded comparison, so running the proofs does not require the separate formal repository.
 
 Each positive SMT obligation first requires satisfiable premises and then requires the negated claim to be unsatisfiable. Each negative check requires a satisfiable counterexample and evaluates the failed invariant in that model. Unknown results, missing witnesses, source drift, failed graph invariants and failed native tests cause a nonzero exit. The fixed-point searches exhaust their stated finite abstractions.
 

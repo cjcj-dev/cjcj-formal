@@ -779,7 +779,7 @@ def check_anchors(rt):
 def main():
     ap = argparse.ArgumentParser(
         description="BFS checks for the io_uring and IOCP close protocols.")
-    ap.add_argument("--rt", default="/root/cj_build/wt_009_rt", metavar="DIR",
+    ap.add_argument("--rt", default="repos/cjcj-runtime", metavar="DIR",
                     help="cjcj-runtime checkout for the source anchors")
     args = ap.parse_args()
     failures = 0

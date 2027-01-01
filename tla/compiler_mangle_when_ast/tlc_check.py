@@ -10,7 +10,7 @@ from compiler_model import HERE, require
 
 
 def command():
-    bundle = Path('/tmp/npt_tlc_dl')
+    bundle = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.environ.get('JAVA') or shutil.which('java')
     if not java and os.getenv('JAVA_HOME'):
         java = str(Path(os.environ['JAVA_HOME']) / 'bin/java')

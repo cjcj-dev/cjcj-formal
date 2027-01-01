@@ -1,6 +1,6 @@
 # Audit: std time / convert / core native C helpers
 
-Source: `/root/cj_build/wt_009_stdlib` at `58b58b32f2`. Paths are relative to that repository.
+Source: `repos/cjcj-std` at `58b58b32f2`. Paths are relative to that repository.
 Every harness `#include`s the unmodified production `.c` file.
 
 ## Scope: three files are not what the task brief described

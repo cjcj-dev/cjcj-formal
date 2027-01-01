@@ -3,19 +3,19 @@
 
 Verifies:
   1. Source anchors against cjcj-tools (via --tools DIR or TOOLS_ROOT env var,
-     default /root/cj_build/wt_010_tools).
+     default repos/cjcj-tools).
   2. Live source-level structural invariants and non-blocking [FIND] algorithmic
      defect reports with exact file:line locations.
   3. Exact-isomorphic Python BFS model checking of CjpmWorkspaceLock (clean + 9
      negative controls).
-  4. Real TLC model checking (via /tmp/npt_tlc_dl or PATH when available), verifying
+  4. Real TLC model checking (via TLC_HOME or PATH when available), verifying
      exact distinct-state-count agreement with Python BFS on Fault="none" and
      confirming TLC catches all 9 negative controls.
   5. Z3 SMT formal verification (check_cjpm_workspace_lock_smt.py, timeout=15000).
 
 Usage:
   python3 run_tools_cjpm_workspace_lock.py
-  python3 run_tools_cjpm_workspace_lock.py --tools /root/cj_build/wt_010_tools
+  python3 run_tools_cjpm_workspace_lock.py --tools repos/cjcj-tools
   TOOLS_ROOT=/path/to/cjcj-tools python3 run_tools_cjpm_workspace_lock.py
 Exit: 0 on pass (< 30s), non-zero on failure.
 """
@@ -55,12 +55,12 @@ def default_tools_root() -> Path:
     if env:
         return Path(env).resolve()
     for cand in (
-        Path("/root/cj_build/wt_010_tools"),
-        Path("/root/cj_build/cjcj-tools"),
+        Path("repos/cjcj-tools"),
+        Path("repos/cjcj-tools"),
     ):
         if (cand / "packages/cjpm/src/config/workspace.cj").is_file():
             return cand.resolve()
-    return Path("/root/cj_build/wt_010_tools")
+    return Path("repos/cjcj-tools")
 
 
 def require(ok: bool, msg: object) -> None:
@@ -522,8 +522,8 @@ def run_bfs_suite() -> int:
 # 4. Real TLC Execution (when Java + tla2tools.jar or tlc is available)
 # ---------------------------------------------------------------------------
 def find_tlc_cmd() -> list[str] | None:
-    dl_java = Path("/tmp/npt_tlc_dl/jre/bin/java")
-    dl_jar = Path("/tmp/npt_tlc_dl/tla2tools.jar")
+    dl_java = Path((os.getenv("JAVA") or shutil.which("java") or "java"))
+    dl_jar = Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
     if dl_java.is_file() and dl_jar.is_file():
         return [str(dl_java), "-XX:+UseParallelGC", "-cp", str(dl_jar), "tlc2.TLC"]
     tlc_bin = shutil.which("tlc")
@@ -553,7 +553,7 @@ def run_tlc_once(tlc_cmd: list[str], cfg_path: Path) -> tuple[int, str]:
 def run_tlc_suite(expected_clean_states: int) -> None:
     tlc_cmd = find_tlc_cmd()
     if tlc_cmd is None:
-        print("[SKIP] TLC not found (neither /tmp/npt_tlc_dl nor tlc in PATH)")
+        print("[SKIP] TLC not found (neither TLC_HOME nor tlc in PATH)")
         return
     rc, out = run_tlc_once(tlc_cmd, HERE / "CjpmWorkspaceLock.cfg")
     require(rc == 0 and "No error has been found" in out, f"TLC clean run failed (rc={rc}):\n{out}")

@@ -34,7 +34,7 @@ def tlc_tools():
         HERE / "tla2tools.jar", HERE.parent / "existing/tla2tools.jar",
         HERE.parents[1] / "tla2tools.jar", Path("/usr/local/lib/tla2tools.jar"),
         Path("/usr/share/java/tla2tools.jar"), Path("/opt/tla2tools.jar"),
-        Path("/tmp/tla2tools.jar"), Path("/tmp/npt_tlc_dl/tla2tools.jar"),
+        Path(os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"),
     ]
     path = next((p.resolve() for p in candidates if p.is_file()), None)
     if path is None:
@@ -45,7 +45,7 @@ def tlc_tools():
     if not java:
         java = next((str(p) for p in (
             Path(os.environ.get("JAVA_HOME", "/usr/lib/jvm/default-java")) / "bin/java",
-            path.parent / "jre/bin/java", Path("/tmp/npt_tlc_dl/jre/bin/java"),
+            path.parent / "jre/bin/java", Path((os.getenv("JAVA") or shutil.which("java") or "java")),
         ) if os.access(p, os.X_OK)), None)
     if not java or not shutil.which(java):
         raise RuntimeError(f"Found {path} but no Java runtime. Set JAVA.")

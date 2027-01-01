@@ -17,8 +17,8 @@ from bfs_roundtrip import CONTROLS, explore
 
 HERE = Path(__file__).resolve().parent
 MODEL = "SpecChirCjoRoundtrip"
-DEFAULT = "/root/cj_build/wt_010_cjcj"
-TLC = Path("/tmp/npt_tlc_dl")
+DEFAULT = "repos/cjcj"
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 REV = "1f4868f626de75f5fd4a7fce0c2055cd6af5b94e"
 
 

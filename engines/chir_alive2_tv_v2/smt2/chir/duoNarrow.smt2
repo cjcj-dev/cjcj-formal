@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave9duoNarrowHRNY_3DuoIlE duoNarrow
+; CHIR translation chir @_CN6corpus9duoNarrowHRNY_3DuoIlE duoNarrow
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -40,7 +40,7 @@
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert
- (let (($x551 (= dst.class (_ bv0 2))))
-(let (($x313 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x313 $x551 (and (distinct src.value dst.value) true))))))
+ (let (($x513 (= dst.class (_ bv0 2))))
+(let (($x388 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x388 $x513 (and (distinct src.value dst.value) true))))))
 (check-sat)

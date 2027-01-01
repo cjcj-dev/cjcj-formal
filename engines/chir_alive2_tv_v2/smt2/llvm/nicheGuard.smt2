@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave10nicheGuardHNNat6OptionICNat6ObjectEEss nicheGuard
+; CHIR translation llvm @_CN6corpus10nicheGuardHNNat6OptionICNat6ObjectEEss nicheGuard
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -52,9 +52,9 @@
  (let (($x187 (not $x179)))
  (let (($x364 (and $x187 $x384 $x495)))
  (let (($x532 (and $x187 $x384 $x675)))
- (let ((?x503 (ite $x532 (_ bv1 2) (ite $x364 (_ bv0 2) (_ bv3 2)))))
+ (let ((?x284 (ite $x532 (_ bv1 2) (ite $x364 (_ bv0 2) (_ bv3 2)))))
  (let (($x214 (and $x187 (not $x384))))
- (let ((?x627 (ite $x179 (_ bv0 2) (ite $x214 (_ bv0 2) ?x503))))
+ (let ((?x627 (ite $x179 (_ bv0 2) (ite $x214 (_ bv0 2) ?x284))))
  (= dst.class ?x627))))))))))))))
 (assert
  (let ((?x186 (bvsdiv arg1 arg2)))

@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-SDK = Path('/root/cj_build/v3_build_work/wave3_cjcj/sdk/cangjie')
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk"))
 
 def confine():
     # Linux x86-64 Landlock. Restrict all filesystem writes to the temporary cwd.

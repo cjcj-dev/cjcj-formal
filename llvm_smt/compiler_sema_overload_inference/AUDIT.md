@@ -2,13 +2,13 @@
 
     python3 run_compiler_sema_overload_inference.py [--cjcj DIR]
 
-Sources: cjcj `5c5686f4f7` in `/tmp/wt_cjcj_integrated`. The models are hand transcriptions; the run checks
+Sources: cjcj `5c5686f4f7` in `repos/cjcj`. The models are hand transcriptions; the run checks
 the anchors and the solver results, and never calls the compiler.
 
 ## Findings
 
 All three were reproduced with the programs in `repro/` on two cjcj builds (the integrated tree and the SDK
-in `/root/verify_each_work/sdk`, which reports `0.0.9 (cjcj)`). The official C++ compiler has the same code
+in `$CANGJIE_HOME`, which reports `0.0.9 (cjcj)`). The official C++ compiler has the same code
 (`cangjie_compiler/src/Sema`, 1.2.0 sources), but no C++ binary was run.
 
 **F1. `packages/sema/src/TypeCheckCall.cj:1742`: a valid call loses both candidates.**

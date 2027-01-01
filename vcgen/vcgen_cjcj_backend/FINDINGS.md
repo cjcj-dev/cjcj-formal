@@ -1,4 +1,4 @@
-# Wave 34 compiler backend findings
+# Compiler backend findings
 
 The replay against `CJCJ_ROOT` passed 7,980 proofs (UNSAT) and caught 7,980 mutants (SAT). Both anchor checks resolved 7,980/7,980 distinct declarations in 298 files. This covers 74.72% of the 10,680 declarations with bodies in the scanned backend trees.
 

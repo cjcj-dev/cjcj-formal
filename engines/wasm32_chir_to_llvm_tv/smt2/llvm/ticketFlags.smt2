@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave11ticketFlagsHRNY_6TicketE ticketFlags
+; Wasm translation wasm32-js llvm @_CN6corpus11ticketFlagsHRNY_6TicketE ticketFlags
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -18,29 +18,29 @@
 (assert
  (bvule arg0.base (_ bv4294967272 32)))
 (assert
- (let ((?x1142 (ite true (_ bv0 2) (_ bv3 2))))
- (= src.class ?x1142)))
+ (let ((?x431 (ite true (_ bv0 2) (_ bv3 2))))
+ (= src.class ?x431)))
 (assert
- (let ((?x613 ((_ extract 143 128) arg0.image)))
- (let ((?x786 (ite true ?x613 (_ bv0 16))))
- (= src.value ?x786))))
+ (let ((?x764 ((_ extract 143 128) arg0.image)))
+ (let ((?x1714 (ite true ?x764 (_ bv0 16))))
+ (= src.value ?x1714))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
- (let ((?x1142 (ite true (_ bv0 2) (_ bv3 2))))
- (= dst.class ?x1142)))
+ (let ((?x431 (ite true (_ bv0 2) (_ bv3 2))))
+ (= dst.class ?x431)))
 (assert
- (let ((?x613 ((_ extract 143 128) arg0.image)))
- (let ((?x786 (ite true ?x613 (_ bv0 16))))
- (= dst.value ?x786))))
+ (let ((?x764 ((_ extract 143 128) arg0.image)))
+ (let ((?x1714 (ite true ?x764 (_ bv0 16))))
+ (= dst.value ?x1714))))
 (assert
  (let (($x365 (and true false)))
  (let (($x476 (and true (and (distinct (bvand (bvadd arg0.base (_ bv16 32)) (_ bv0 32)) (_ bv0 32)) true))))
  (let (($x517 (and true (bvult (bvadd arg0.base (_ bv16 32)) arg0.base))))
- (let (($x632 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x632 $x365 $x365 $x365 $x517 $x476 $x365 $x365 $x365 $x365)))))))
+ (let (($x688 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x688 $x365 $x365 $x365 $x517 $x476 $x365 $x365 $x365 $x365)))))))
 (assert
- (let (($x638 (= dst.class (_ bv0 2))))
-(let (($x908 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x908 $x638 (and (distinct src.value dst.value) true))))))
+ (let (($x745 (= dst.class (_ bv0 2))))
+(let (($x766 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x766 $x745 (and (distinct src.value dst.value) true))))))
 (check-sat)

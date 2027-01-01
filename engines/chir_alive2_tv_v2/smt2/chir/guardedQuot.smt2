@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave11guardedQuotHaa guardedQuot
+; CHIR translation chir @_CN6corpus11guardedQuotHaa guardedQuot
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -18,18 +18,18 @@
  (let (($x434 (and $x478 $x391)))
  (let ((?x592 (ite $x434 (_ bv1 2) (_ bv3 2))))
  (let (($x333 (not $x391)))
- (let (($x284 (and $x478 $x333)))
- (let ((?x407 (ite $x71 (_ bv0 2) (ite $x284 (_ bv0 2) ?x592))))
- (= src.class ?x407))))))))))
+ (let (($x467 (and $x478 $x333)))
+ (let ((?x313 (ite $x71 (_ bv0 2) (ite $x467 (_ bv0 2) ?x592))))
+ (= src.class ?x313))))))))))
 (assert
- (let ((?x505 (bvsdiv arg0 arg1)))
+ (let ((?x7 (bvsdiv arg0 arg1)))
  (let (($x391 (= arg1 (_ bv0 8))))
  (let (($x333 (not $x391)))
  (let (($x71 (= arg1 (_ bv255 8))))
  (let (($x478 (not $x71)))
- (let (($x284 (and $x478 $x333)))
+ (let (($x467 (and $x478 $x333)))
  (let ((?x436 (bvneg arg0)))
- (let ((?x633 (ite $x71 ?x436 (ite $x284 ?x505 (_ bv0 8)))))
+ (let ((?x633 (ite $x71 ?x436 (ite $x467 ?x7 (_ bv0 8)))))
  (= src.value ?x633))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
@@ -40,18 +40,18 @@
  (let (($x434 (and $x478 $x391)))
  (let ((?x592 (ite $x434 (_ bv1 2) (_ bv3 2))))
  (let (($x333 (not $x391)))
- (let (($x284 (and $x478 $x333)))
- (let ((?x407 (ite $x71 (_ bv0 2) (ite $x284 (_ bv0 2) ?x592))))
- (= dst.class ?x407))))))))))
+ (let (($x467 (and $x478 $x333)))
+ (let ((?x313 (ite $x71 (_ bv0 2) (ite $x467 (_ bv0 2) ?x592))))
+ (= dst.class ?x313))))))))))
 (assert
- (let ((?x505 (bvsdiv arg0 arg1)))
+ (let ((?x7 (bvsdiv arg0 arg1)))
  (let (($x391 (= arg1 (_ bv0 8))))
  (let (($x333 (not $x391)))
  (let (($x71 (= arg1 (_ bv255 8))))
  (let (($x478 (not $x71)))
- (let (($x284 (and $x478 $x333)))
+ (let (($x467 (and $x478 $x333)))
  (let ((?x436 (bvneg arg0)))
- (let ((?x633 (ite $x71 ?x436 (ite $x284 ?x505 (_ bv0 8)))))
+ (let ((?x633 (ite $x71 ?x436 (ite $x467 ?x7 (_ bv0 8)))))
  (= dst.value ?x633))))))))))
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))

@@ -23,7 +23,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COMMON = HERE.parent / "harnesses"
 NATIVE = "src/stdx/net/tls/native/"
-CBMC_FALLBACK = "/tmp/cjcj_ext_tools/cbmc/usr/bin/cbmc"
 CBMC_BUDGET_S = 120
 TOTAL_BUDGET_S = 300
 RELEASED = "every object released exactly once"
@@ -171,8 +170,8 @@ def check_anchors(stdx):
 
 def main():
     ap = argparse.ArgumentParser(description="Run the stdx TLS native CBMC and sanitizer harnesses.")
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"), help="cangjie-stdx checkout")
-    ap.add_argument("--cbmc", default=shutil.which("cbmc") or CBMC_FALLBACK, help="cbmc binary (default: $PATH, then %(default)s)")
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"), help="cangjie-stdx checkout")
+    ap.add_argument("--cbmc", default=os.getenv("CBMC", "cbmc"), help="cbmc binary (default: $PATH, then %(default)s)")
     ap.add_argument("--require-cbmc", action="store_true", help="accepted for parity with the other suites; cbmc is always required")
     ap.add_argument("--only", choices=[s.name for s in SPECS], help="run a single harness")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="parallel processes")

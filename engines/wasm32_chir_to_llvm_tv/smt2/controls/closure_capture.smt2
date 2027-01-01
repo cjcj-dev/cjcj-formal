@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave11maskClosureHmmm closure_capture
+; Wasm translation wasm32-js llvm @_CN6corpus11maskClosureHmmm closure_capture
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -17,8 +17,8 @@
  (= src.class ?x1714)))
 (assert
  (let ((?x300 (bvand arg0 arg1)))
- (let ((?x164 (bvxor ?x300 arg2)))
- (let ((?x1264 (ite true ?x164 (_ bv0 64))))
+ (let ((?x195 (bvxor ?x300 arg2)))
+ (let ((?x1264 (ite true ?x195 (_ bv0 64))))
  (= src.value ?x1264)))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))

@@ -18,8 +18,8 @@ import check_spec_tools_lsp_cjpm_smt as smt
 
 HERE = Path(__file__).resolve().parent
 MODEL = "SpecToolsLspCjpm"
-DEFAULT = "/root/cj_build/wt_010_tools"
-TLC = Path("/tmp/npt_tlc_dl")
+DEFAULT = "repos/cjcj-tools"
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 BUILD = "packages/cjpm/src/implement/build_parallel.cj"
 MAP = "packages/cjpm/src/implement/map.cj"
 WORKER = "packages/lsp/server/src/Worker.cj"

@@ -196,7 +196,7 @@ def check_anchors(roots):
 
 def main():
     ap = argparse.ArgumentParser(description="Run the stdx crypto CBMC and sanitizer harnesses.")
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"), help="cangjie-stdx checkout")
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"), help="cangjie-stdx checkout")
     ap.add_argument("--require-cbmc", action="store_true", help="fail when cbmc is not on $PATH")
     ap.add_argument("--cc", help="C compiler (default: first of gcc, clang, cc)")
     ap.add_argument("--only", choices=[s.name for s in SPECS], help="run a single harness")

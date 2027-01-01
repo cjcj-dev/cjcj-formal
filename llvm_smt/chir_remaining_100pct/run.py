@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 25. Executable CHIR abstractions, finite-state exploration and source checks."""
+"""Executable CHIR abstractions, finite-state exploration and source checks."""
 import os
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-REPO = Path(os.getenv("CJCJ", "/root/cj_build/wt_010_cjcj"))
+REPO = Path(os.getenv("CJCJ", "repos/cjcj"))
 PREFIX = "packages/chir/src/"
 proofs, rejected, explored = [], [], Counter()
 BITS = (False, True)

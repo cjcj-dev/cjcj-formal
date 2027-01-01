@@ -16,7 +16,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_RT = "/root/cj_build/wt_009_rt"
+DEFAULT_RT = "repos/cjcj-runtime"
 
 
 # --------------------------------------------------------------------------

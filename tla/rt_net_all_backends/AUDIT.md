@@ -1,6 +1,6 @@
 # rt_net poller backends: model and source audit
 
-Source: `/root/cj_build/wt_009_rt` at 4c46e5a. Run `python3 run_rt_net_all_backends.py`.
+Source: `repos/cjcj-runtime` at 4c46e5a. Run `python3 run_rt_net_all_backends.py`.
 
 ## Findings (non-blocking)
 

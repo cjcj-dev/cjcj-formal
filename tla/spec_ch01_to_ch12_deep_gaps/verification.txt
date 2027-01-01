@@ -58,22 +58,22 @@ UNSAT 02 nested tuple operator eligibility
 UNSAT 04 ordinary vs compound assignment, throwing RHS
   SAT control setter_lhs_first [compound=False, present=True, rhs_throws=False]
 Z3 5.5.0 20 UNSAT proofs, 38 SAT controls
-/root/cj_build/wt_010_cjcj/target/release/bin/cjc Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)
+repos/cjcj/target/release/bin/cjc Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)
 Target: x86_64-unknown-linux-gnu
 EXEC numeric 36/36 lines conform
 EXEC options 14/16 lines conform
-XFAIL W25-01 options line 14 spec=RCVIS. cjcj=RCIVS.
-XFAIL W25-01 options line 16 spec=RCVIS. cjcj=RCIVS.
+XFAIL trace-mismatch options line 14 spec=RCVIS. cjcj=RCIVS.
+XFAIL trace-mismatch options line 16 spec=RCVIS. cjcj=RCIVS.
 EXEC members 6/6 lines conform
 EXEC resources 256/256 lines conform
 EXEC locks 12/12 lines conform
 EXEC values 26/26 lines conform
 EXEC order 7/12 lines conform
-XFAIL W25-01 order line 1 spec=VBIS. cjcj=BIVS.
-XFAIL W25-01 order line 3 spec=VBS. cjcj=BVS.
-XFAIL W25-01 order line 5 spec=VI. cjcj=IV.
-XFAIL W25-01 order line 7 spec=V! cjcj=BIV!
-XFAIL W25-01 order line 8 spec=V! cjcj=IV!
+XFAIL trace-mismatch order line 1 spec=VBIS. cjcj=BIVS.
+XFAIL trace-mismatch order line 3 spec=VBS. cjcj=BVS.
+XFAIL trace-mismatch order line 5 spec=VI. cjcj=IV.
+XFAIL trace-mismatch order line 7 spec=V! cjcj=BIV!
+XFAIL trace-mismatch order line 8 spec=V! cjcj=IV!
 REJECT shift_bound error: shift operation overflow
 REJECT shift_negative error: shift operation overflow
 REJECT shift_wrap error: shift operation overflow
@@ -109,4 +109,4 @@ REJECT extension_capture error: 'n' cannot be captured in the mutable function '
 ACCEPT extension_shadow
 REJECT extension_private error: can not access field 'p'
 ACCEPT tuple_widen
-PASS regression suite, 20 proofs, 38 controls, 35 compile probes (including one observation), 7 executables, 364 trace lines, 7 XFAIL (W25-01)
+PASS regression suite, 20 proofs, 38 controls, 35 compile probes (including one observation), 7 executables, 364 trace lines, 7 XFAIL (trace-mismatch)

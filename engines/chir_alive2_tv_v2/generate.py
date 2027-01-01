@@ -43,10 +43,10 @@ def generate(work, output, source, names, sdk, compiler, digest):
         require(p.returncode == 0, f'{cmd} exited {p.returncode}\n{p.stdout}')
         return p.stdout.strip()
 
-    common = [str(compiler), 'wave.cj', '-j', '2', '--output-type=staticlib', '--int-overflow', 'wrapping']
+    common = [str(compiler), 'corpus.cj', '-j', '2', '--output-type=staticlib', '--int-overflow', 'wrapping']
     commands = {
-        'raw': common + ['-O0', '--emit-chir=raw', '-o', 'wave.chir'],
-        'opt': common + ['-O2', '--emit-chir=opt', '-o', 'wave.chir'],
+        'raw': common + ['-O0', '--emit-chir=raw', '-o', 'corpus.chir'],
+        'opt': common + ['-O2', '--emit-chir=opt', '-o', 'corpus.chir'],
         'llvm': common + ['-O2', '--dump-ir', '--apc-split-num', '1'],
     }
     compiler_hash = digest(compiler)
@@ -54,19 +54,19 @@ def generate(work, output, source, names, sdk, compiler, digest):
     def build(key):
         cwd = work/key
         cwd.mkdir()
-        (cwd/'wave.cj').write_bytes(source)
+        (cwd/'corpus.cj').write_bytes(source)
         run(commands[key], cwd)
         if key == 'llvm':
-            path, = (cwd/'wave_IR/0_FinalizedIR').glob('*.ll')
+            path, = (cwd/'corpus_IR/0_FinalizedIR').glob('*.ll')
             run([assembler, path, '-o', os.devnull])
             return path
-        return cwd/'wave.chir'
+        return cwd/'corpus.chir'
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         raw, opt, llvm = pool.map(build, commands)
     require(compiler_hash == digest(compiler), 'compiler changed during build')
     pre, post = Package(raw), Package(opt)
-    require((pre.phase, post.phase, pre.name, post.name) == (0, 1, 'wave', 'wave'), 'phase/package')
+    require((pre.phase, post.phase, pre.name, post.name) == (0, 1, 'corpus', 'corpus'), 'phase/package')
     text = llvm.read_text()
     module = Module(text)
     promotion = [str(assembler.with_name('opt')), '-passes=mem2reg', '-S', 'final.ll', '-o', 'ssa.ll']
@@ -160,7 +160,8 @@ def generate(work, output, source, names, sdk, compiler, digest):
     require(sum(bool(r['calls']) for r in rows.values()) >= 12, 'missing generic calls')
     require(sum(bool(r['llvm_landingpads']) for r in rows.values()) >= 9, 'missing handlers')
     return dict(compiler=run([compiler, '--version']), compiler_sha256=compiler_hash,
-                sdk=str(sdk), commands=commands, promotion=promotion, z3_python=z3.get_version_string(),
+                commands={k: ['cjc', *cmd[1:]] for k, cmd in commands.items()},
+                promotion=['opt', *promotion[1:]], z3_python=z3.get_version_string(),
                 assembler=run([assembler, '--version']), functions=rows, layouts=layouts,
                 dumps={'raw.chir':digest(raw), 'opt.chir':digest(opt), 'final.ll':digest(llvm), 'ssa.ll':digest(ssa)},
                 queries=queries)

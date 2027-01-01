@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave7stopBitHl stopBit
+; CHIR translation chir @_CN6corpus7stopBitHl stopBit
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -16,9 +16,9 @@
  (let ((?x349 (ite $x607 (_ bv0 2) (ite (and true (bvuge (_ bv0 64) (_ bv64 64))) (_ bv1 2) (_ bv3 2)))))
  (let ((?x99 (bvadd (_ bv0 64) (_ bv1 64))))
  (let (($x54 (bvuge ?x99 (_ bv64 64))))
- (let (($x50 (and $x582 $x54)))
+ (let (($x516 (and $x582 $x54)))
  (let (($x289 (and $x582 (not (= ((_ extract 1 1) arg0) (_ bv0 1))))))
- (let ((?x60 (ite $x289 (_ bv0 2) (ite $x50 (_ bv1 2) ?x349))))
+ (let ((?x60 (ite $x289 (_ bv0 2) (ite $x516 (_ bv1 2) ?x349))))
  (let ((?x553 (bvadd ?x99 (_ bv1 64))))
  (let (($x540 (bvuge ?x553 (_ bv64 64))))
  (let (($x920 (= ((_ extract 1 1) arg0) (_ bv0 1))))
@@ -80,9 +80,9 @@
  (let ((?x349 (ite $x607 (_ bv0 2) (ite (and true (bvuge (_ bv0 64) (_ bv64 64))) (_ bv1 2) (_ bv3 2)))))
  (let ((?x99 (bvadd (_ bv0 64) (_ bv1 64))))
  (let (($x54 (bvuge ?x99 (_ bv64 64))))
- (let (($x50 (and $x582 $x54)))
+ (let (($x516 (and $x582 $x54)))
  (let (($x289 (and $x582 (not (= ((_ extract 1 1) arg0) (_ bv0 1))))))
- (let ((?x60 (ite $x289 (_ bv0 2) (ite $x50 (_ bv1 2) ?x349))))
+ (let ((?x60 (ite $x289 (_ bv0 2) (ite $x516 (_ bv1 2) ?x349))))
  (let ((?x553 (bvadd ?x99 (_ bv1 64))))
  (let (($x540 (bvuge ?x553 (_ bv64 64))))
  (let (($x920 (= ((_ extract 1 1) arg0) (_ bv0 1))))
@@ -140,6 +140,6 @@
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert
  (let (($x779 (= dst.class (_ bv0 2))))
-(let (($x488 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x488 $x779 (and (distinct src.value dst.value) true))))))
+(let (($x508 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x508 $x779 (and (distinct src.value dst.value) true))))))
 (check-sat)

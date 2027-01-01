@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave11containsKeyHCNac7HashMapIliEl containsKey
+; Wasm translation wasm32-js llvm @_CN6corpus11containsKeyHCNac7HashMapIliEl containsKey
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API

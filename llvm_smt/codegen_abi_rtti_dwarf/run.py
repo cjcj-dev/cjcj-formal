@@ -13,7 +13,7 @@ from evidence import replay
 from models import Suite, abi, debug, eh, layout, require, rtti
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 
 
 def sources():

@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def run_native(root, files, mode):
-    sdk = Path(os.environ.get("CJCJ_PROBE_SDK", "/root/verify_each_work/sdk")).resolve()
+    sdk = Path(os.environ.get("CJCJ_PROBE_SDK", os.getenv("CANGJIE_HOME", "sdk"))).resolve()
     target = root / "target/release"
     packages = "mangle chir basic lex utils option ast flatbuffers incremental_compilation".split()
     libs = [target / f"{p}@cjcj/lib{p}@cjcj.a" for p in packages]

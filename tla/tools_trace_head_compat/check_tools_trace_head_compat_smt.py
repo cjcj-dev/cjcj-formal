@@ -11,12 +11,12 @@ try:
     import z3 as z
 except ModuleNotFoundError:
     # The formal workspace also provides Z3Py in a separate virtualenv.
-    for site in Path("/tmp/cjcj_ext_tools/v/lib").glob("python*/site-packages"):
+    for site in Path(".venv/lib").glob("python*/site-packages"):
         if (site / "z3/z3.py").is_file():
             sys.path.append(str(site))
     import z3 as z
 
-DEFAULT = "/root/cj_build/wt_010_tools"
+DEFAULT = "repos/cjcj-tools"
 TIMEOUT = 15000
 
 

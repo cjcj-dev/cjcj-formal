@@ -18,7 +18,7 @@ from model import CONTROLS, bfs, require
 
 HERE = Path(__file__).resolve().parent
 NAME = "FrontendLltext"
-CACHE = Path("/tmp/npt_tlc_dl")
+CACHE = Path(os.getenv("TLC_HOME", ".tools/tla"))
 
 
 def sources(root):
@@ -92,7 +92,7 @@ def main():
     start = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cjcj", type=Path,
-                        default=os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"),
+                        default=os.environ.get("CJCJ_ROOT", "repos/cjcj"),
                         help="read-only compiler root (overrides CJCJ_ROOT)")
     args = parser.parse_args()
     files = sources(args.cjcj.resolve())

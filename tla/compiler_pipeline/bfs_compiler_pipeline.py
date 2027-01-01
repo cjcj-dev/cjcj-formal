@@ -19,7 +19,7 @@ import time
 from collections import deque, namedtuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_CJCJ = "/tmp/wt_cjcj_integrated"
+DEFAULT_CJCJ = "repos/cjcj"
 FAILURES = []
 
 

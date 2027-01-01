@@ -21,7 +21,7 @@ from findings import audit
 
 
 def verify_tlc(states):
-    base = Path('/tmp/npt_tlc_dl')
+    base = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java_cand = os.environ.get('JAVA') or (str(base/'jre/bin/java') if (base/'jre/bin/java').is_file() else shutil.which('java'))
     jar_cand = next((p for p in (os.environ.get('TLA2TOOLS_JAR'), str(base/'tla2tools.jar'), '/usr/local/lib/tla2tools.jar', '/usr/share/java/tla2tools.jar') if p and Path(p).is_file()), None)
     if not java_cand or not jar_cand:

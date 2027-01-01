@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-rt = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/root/cj_build/wt_009_rt")
+rt = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "repos/cjcj-runtime")
 source = (rt / "packages/rt_wasm/asm/wasm_eh_jspi.cj").read_text()
 blocks = re.findall(r'globalAsm\(#"\n(.*?)"#', source, re.S)
 legacy = next(b for b in blocks if "catch_all\n" in b and "try_table" not in b)

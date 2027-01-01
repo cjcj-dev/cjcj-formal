@@ -164,7 +164,7 @@ def bfs(fault):
 
 
 def tlc(counts):
-    tools = Path("/tmp/npt_tlc_dl")
+    tools = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.environ.get("JAVA") or shutil.which("java") or (str(tools / "jre/bin/java") if (tools / "jre/bin/java").exists() else None)
     jar_candidates = [os.environ.get("TLA2TOOLS_JAR"), "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar", "/opt/tla2tools.jar", str(tools / "tla2tools.jar")]
     jar = next((Path(j) for j in jar_candidates if j and Path(j).is_file()), None)

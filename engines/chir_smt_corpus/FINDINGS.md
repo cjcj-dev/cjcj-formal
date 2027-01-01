@@ -1,8 +1,8 @@
 # Step C3: Live Real-CHIR Corpus Z3 Branch & VC Prover — Findings Report
 
-**Workspace:** `/tmp/wave29_step_abc/chir_smt_corpus/` (zero repository files modified)
-**Runner:** `TMPDIR=/root/cj_build/.tmp_work python3 /tmp/wave29_step_abc/chir_smt_corpus/run.py` (`exit 0`, 9.623s)
-**Report JSON:** `/tmp/wave29_step_abc/chir_smt_corpus/report.json`
+**Workspace:** `engines/chir_smt_corpus/` (zero repository files modified)
+**Runner:** `python3 engines/chir_smt_corpus/run.py` (`exit 0`, 9.623s)
+**Report JSON:** `engines/chir_smt_corpus/report.json`
 **Solver:** Z3 `QF_ABV` (`z3.SolverFor('QF_ABV')`), exact bit-vector + array semantics on raw pre-optimization CHIR (`ToCHIRPhase: raw`, `cjc --dump-chir -O0 --lto=full --output-type=staticlib`).
 
 ---
@@ -62,7 +62,7 @@
 ## 3. Detailed Triage of All 8 Production Z3 Counterexamples
 
 ### F-01 — `rt_sched::stealStride` (`division_by_zero`)
-- **Location:** `/root/cj_build/wt_010_rt/packages/rt_sched/sched_live.cj:3369`
+- **Location:** `repos/cjcj-runtime/packages/rt_sched/sched_live.cj:3369`
 - **Symbol:** `@_CN8rt_sched11stealStrideHmm` (package-internal `func stealStride(seed: UInt64, n: UInt64): UInt64`, `@OverflowWrapping`)
 - **CHIR SSA:** `%10: UInt64 = Mod %0, %9` (blocks `[0, 1]`, arms `[]`)
 - **Z3 Counterexample Model:** `{'seed': 0, 'n': 1}` -> `operands = [0, 0]` (`n - 1u64 == 0u64`)
@@ -78,8 +78,8 @@
 
 ### F-02 & F-03 — `std.collection::HashMapTable.position` (`bounds`)
 - **Locations:**
-  - `F-02`: `/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:206` (`%7: UInt32 = Apply @_CNat5ArrayIG_E12getUncheckedHl, %6, %1`, blocks `[0, 1, 2]`, arms `[]`)
-  - `F-03`: `/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:210` (`%24: UInt32 = Apply @_CNat5ArrayIG_E12getUncheckedHl, %20, %23`, blocks `[0, 1, 2, 3, 6]`, arms `['#2/false']`)
+  - `F-02`: `repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:206` (`%7: UInt32 = Apply @_CNat5ArrayIG_E12getUncheckedHl, %6, %1`, blocks `[0, 1, 2]`, arms `[]`)
+  - `F-03`: `repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:210` (`%24: UInt32 = Apply @_CNat5ArrayIG_E12getUncheckedHl, %20, %23`, blocks `[0, 1, 2, 3, 6]`, arms `['#2/false']`)
 - **Symbol:** `@_CNac12HashMapTableIG_G0_E8positionHl` (package-internal method on internal `HashMapTable<K, V>`)
 - **Solver Assumptions:** `HashMapTable` capacity `this.size` is a power of two in `[8, 2^62)`, with `this.buckets.size == (size if size <= 2^24 else size * 2)`.
 - **Z3 Counterexample Models:**
@@ -101,7 +101,7 @@
 ---
 
 ### F-04 — `std.math.numeric::arrIndexAndU32Index` (`wrap`)
-- **Location:** `/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:2552`
+- **Location:** `repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:2552`
 - **Symbol:** `@_CNco19arrIndexAndU32IndexHl` (package-internal `func arrIndexAndU32Index(index: Int64): (Int64, Int64)`, checked arithmetic)
 - **CHIR SSA:** `%4: Int64 = Sub %0, %3` (blocks `[0, 1]`, arms `[]`)
 - **Z3 Counterexample Model:** `{'index': -9223372036854775808}` -> `operands = [-9223372036854775808, 64]` (signed `Int64` subtraction underflow when `index < Int64.Min + 64`)
@@ -118,9 +118,9 @@
 
 ### F-05, F-06, F-07 — `std.math.numeric::shiftLeftUInt64` (`shift_range`)
 - **Locations:**
-  - `F-05`: `/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:2565` (`%15: UInt64 = RShift %0, %14`, blocks `[0, 1, 3]`, arms `['#1/true']`)
-  - `F-06`: `/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:2568` (`%30: UInt32 = LShift %27, %29`, blocks `[0, 1, 3]`, arms `['#1/true']`)
-  - `F-07`: `/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:2575` (`%44: UInt64 = LShift %0, %1`, blocks `[0, 1, 4, 7, 5]`, arms `['#1/false', '#4/false']`)
+  - `F-05`: `repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:2565` (`%15: UInt64 = RShift %0, %14`, blocks `[0, 1, 3]`, arms `['#1/true']`)
+  - `F-06`: `repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:2568` (`%30: UInt32 = LShift %27, %29`, blocks `[0, 1, 3]`, arms `['#1/true']`)
+  - `F-07`: `repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:2575` (`%44: UInt64 = LShift %0, %1`, blocks `[0, 1, 4, 7, 5]`, arms `['#1/false', '#4/false']`)
 - **Symbol:** `@_CNco15shiftLeftUInt64Hml` (package-internal `func shiftLeftUInt64(int: UInt64, shift64: Int64): (UInt32, UInt32, UInt32)`)
 - **Z3 Counterexample Models:**
   - `F-05` (`big_int.cj:2565`): `{'int': 0, 'shift64': 4323455642275676190}` -> `64 - shift64 = -4323455642275676126` (negative shift count when `shift64 > 64`)
@@ -144,7 +144,7 @@
 ---
 
 ### F-08 — `std.math.numeric::getAbsBit` (`shift_range`)
-- **Location:** `/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:3735`
+- **Location:** `repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:3735`
 - **Symbol:** `@_CNcoUbig_int$9getAbsBitHmRNat5ArrayIjEl` (`private func getAbsBit(vInt: UInt64, vArr: Array<UInt32>, bit: Int64): Bool`, `@OverflowWrapping`)
 - **CHIR SSA:** `%10: UInt64 = RShift %0, %9` (blocks `[0, 1, 3]`, arms `['#1/true']`)
 - **Z3 Counterexample Model:** `{'vInt': 0, 'vArr.size': 3, 'bit': -9223372036854775808}` -> `UInt64(bit) = 9223372036854775808 >= 64`
@@ -172,7 +172,7 @@
 
 ## 4. Negative & Positive Control Calibration (13 Real Cangjie Programs)
 
-Every control program in `/tmp/wave29_step_abc/chir_smt_corpus/controls/` was compiled through `cjc --dump-chir -O0` and analyzed with the exact same `checker.py` engine.
+Every control program in `engines/chir_smt_corpus/controls/` was compiled through `cjc --dump-chir -O0` and analyzed with the exact same `checker.py` engine.
 
 | Control | Type | Expected Defect | Result | Concrete Z3 Counterexample / Proof |
 |---|---|---|---|---|

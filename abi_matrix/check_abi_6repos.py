@@ -810,11 +810,9 @@ def main():
     rt_dir = args.rt.resolve() if args.rt else None
     if rt_dir is None and not args.no_siblings:
         here_parent = Path(__file__).resolve().parents[2]
-        for cand_name in ("cjcj-runtime", "wt_009_rt"):
-            cand = here_parent / cand_name
-            if (cand / "packages/rt_loader/src").is_dir():
-                rt_dir = cand
-                break
+        cand = here_parent / "cjcj-runtime"
+        if (cand / "packages/rt_loader/src").is_dir():
+            rt_dir = cand
 
     report = Report()
     if rt_dir is None:
@@ -832,15 +830,15 @@ def main():
 
     anchor_root = rt_dir if rt_dir is not None else Path(__file__).resolve().parents[1]
     extra_repos = [
-        ("cjcj", "guard4 abi:cjcj", args.cjcj, ("cjcj", "wt_009_cjcj"),
+        ("cjcj", "guard4 abi:cjcj", args.cjcj, ("cjcj",),
          "packages/codegen/src", cjcj_contract),
         ("stdlib", "guard4 abi:stdlib", args.stdlib, ("cjcj-std", "stdlib"),
          "libs/std/reflect", stdlib_contract),
         ("stdx", "guard5 stdx", args.stdx, ("cjcj-stdx", "stdx"),
          "src/stdx/net/tls", stdx_contract),
-        ("tools", "guard6 tools", args.tools, ("cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"),
+        ("tools", "guard6 tools", args.tools, ("cjcj-tools", "tools"),
          "packages/cjpm/src/config/wasm_target.cj", tools_contract),
-        ("llvm", "guard7 llvm", args.llvm, ("cjcj-llvm", "llvm", "wt_cjcj_llvm_009"),
+        ("llvm", "guard7 llvm", args.llvm, ("cjcj-llvm", "llvm"),
          "llvm/lib/CodeGen/CJBarrierLowering.cpp", llvm_contract),
     ]
 

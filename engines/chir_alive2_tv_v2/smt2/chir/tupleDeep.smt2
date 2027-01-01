@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave9tupleDeepHT1_T1_alET1_siEE tupleDeep
+; CHIR translation chir @_CN6corpus9tupleDeepHT1_T1_alET1_siEE tupleDeep
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -38,7 +38,7 @@
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert
- (let (($x432 (= dst.class (_ bv0 2))))
+ (let (($x459 (= dst.class (_ bv0 2))))
 (let (($x431 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x431 $x432 (and (distinct src.value dst.value) true))))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x431 $x459 (and (distinct src.value dst.value) true))))))
 (check-sat)

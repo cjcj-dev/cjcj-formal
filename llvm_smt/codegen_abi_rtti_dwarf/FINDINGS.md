@@ -5,13 +5,12 @@ The clearest discrepancies are a byte-versus-bit error in debug alignment and th
 ## Reproduction and coverage
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave24_codex_formal/codegen_abi_rtti_dwarf/run.py
+python3 llvm_smt/codegen_abi_rtti_dwarf/run.py
 ```
 
-The run uses Python 3.10+, z3-solver, llvm-objdump and, when installed, llvm-dwarfdump. It reads the checkout at `/root/cj_build/wt_010_cjcj` or `CJCJ_ROOT`. The source snapshot is `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Source locations below are relative to this checkout. Fixture locations are relative to the suite.
+The run uses Python 3.10+, z3-solver, llvm-objdump and, when installed, llvm-dwarfdump. It reads the checkout at `repos/cjcj` or `CJCJ_ROOT`. The source snapshot is `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Source locations below are relative to this checkout. Fixture locations are relative to the suite.
 
-The 50 production files contain 104 anchored declarations and 228 checked lines. Of those files, 33 were absent from the existing `cjcj` entries in `/root/cj_build/cjcj-formal/**/anchors.json` at assessment time. The other 17 provide shared implementation details. Each manifest entry records this baseline and names the associated model group.
+The 50 production files contain 104 anchored declarations and 228 checked lines. Of those files, 33 were absent from the existing `cjcj` entries in `**/anchors.json` at assessment time. The other 17 provide shared implementation details. Each manifest entry records this baseline and names the associated model group.
 
 `models.py` checks that each premise is satisfiable before looking for a counterexample. The expected results are 64 UNSAT negations and 17 SAT violations. The latter include 12 deliberately broken rules, three boundary cases and two observed metadata discrepancies. Unexpected solver answers, source drift or changed fixture expectations fail the run. A successful run means the documented discrepancies are reproducible.
 

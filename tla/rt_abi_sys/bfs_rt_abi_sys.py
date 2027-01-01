@@ -7,7 +7,7 @@ Python 3 standard library only.  Output lines:
   [FIND]   what cjcj-runtime HEAD 1e9787ce does; reported, never fatal
   [FAIL]   anything unexpected; the exit status is then 1
 
-usage: bfs_rt_abi_sys.py [--rt DIR]      (default /root/cj_build/wt_009_rt)
+usage: bfs_rt_abi_sys.py [--rt DIR]      (default repos/cjcj-runtime)
 """
 import argparse
 import json
@@ -611,7 +611,7 @@ def source_shows(rt):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--rt", type=Path, default=Path("/root/cj_build/wt_009_rt"),
+    ap.add_argument("--rt", type=Path, default=Path("repos/cjcj-runtime"),
                     help="cjcj-runtime checkout")
     rt = ap.parse_args().rt
     start = time.time()

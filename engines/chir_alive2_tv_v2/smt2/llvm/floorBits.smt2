@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9floorBitsHsl floorBits
+; CHIR translation llvm @_CN6corpus9floorBitsHsl floorBits
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -12,11 +12,11 @@
 (declare-fun dst.value () (_ BitVec 16))
 (declare-fun dst.invalid () Bool)
 (assert
- (let (($x467 (bvuge arg1 (_ bv16 64))))
- (let (($x282 (and true $x467)))
+ (let (($x488 (bvuge arg1 (_ bv16 64))))
+ (let (($x282 (and true $x488)))
  (let ((?x395 (ite $x282 (_ bv1 2) (_ bv3 2))))
  (let (($x541 (bvuge (_ bv15 64) (_ bv16 64))))
- (let (($x456 (and true (not $x467))))
+ (let (($x456 (and true (not $x488))))
  (let (($x588 (and $x456 $x541)))
  (let (($x373 (and $x456 (not $x541))))
  (let ((?x10 (ite $x373 (_ bv0 2) (ite $x588 (_ bv1 2) ?x395))))
@@ -24,16 +24,16 @@
 (assert
  (let ((?x356 ((_ extract 15 0) arg1)))
  (let ((?x275 (bvashr arg0 ?x356)))
- (let ((?x342 (bvxor ?x275 (bvashr arg0 ((_ extract 15 0) (_ bv15 64))))))
+ (let ((?x643 (bvxor ?x275 (bvashr arg0 ((_ extract 15 0) (_ bv15 64))))))
  (let (($x456 (and true (not (bvuge arg1 (_ bv16 64))))))
  (let (($x373 (and $x456 (not (bvuge (_ bv15 64) (_ bv16 64))))))
- (let ((?x508 (ite $x373 ?x342 (_ bv0 16))))
- (= src.value ?x508))))))))
+ (let ((?x517 (ite $x373 ?x643 (_ bv0 16))))
+ (= src.value ?x517))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
- (let ((?x510 ((_ extract 4 0) arg1)))
- (let (($x46 (bvule (_ bv16 5) ?x510)))
+ (let ((?x407 ((_ extract 4 0) arg1)))
+ (let (($x46 (bvule (_ bv16 5) ?x407)))
  (let (($x472 (or (not (= ((_ extract 63 5) arg1) (_ bv0 59))) $x46)))
  (let (($x628 (not $x472)))
  (let (($x42 (bvsle (_ bv0 64) arg1)))
@@ -46,15 +46,15 @@
  (let ((?x356 ((_ extract 15 0) arg1)))
  (let ((?x275 (bvashr arg0 ?x356)))
  (let ((?x637 (bvxor ?x275 ?x59)))
- (let ((?x510 ((_ extract 4 0) arg1)))
- (let (($x46 (bvule (_ bv16 5) ?x510)))
+ (let ((?x407 ((_ extract 4 0) arg1)))
+ (let (($x46 (bvule (_ bv16 5) ?x407)))
  (let (($x472 (or (not (= ((_ extract 63 5) arg1) (_ bv0 59))) $x46)))
  (let (($x628 (not $x472)))
  (let ((?x685 (ite $x628 ?x637 (_ bv0 16))))
  (= dst.value ?x685)))))))))))
 (assert
- (let ((?x510 ((_ extract 4 0) arg1)))
- (let (($x46 (bvule (_ bv16 5) ?x510)))
+ (let ((?x407 ((_ extract 4 0) arg1)))
+ (let (($x46 (bvule (_ bv16 5) ?x407)))
  (let (($x472 (or (not (= ((_ extract 63 5) arg1) (_ bv0 59))) $x46)))
  (let (($x628 (not $x472)))
  (let (($x688 (and $x628 false)))

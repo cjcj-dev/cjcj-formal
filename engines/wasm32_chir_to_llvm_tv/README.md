@@ -1,6 +1,6 @@
-# Wave 32 external wasm32-js translation validation
+# CHIR-to-LLVM translation validation for wasm32-js
 
-[wave.cj](wave.cj) has 63 public functions. The suite compares each optimized CHIR body with the corresponding finalized LLVM definition. It adds three checks starting at raw closure bodies and one for the compiler-emitted specialization of `HashMap.contains`. [FINDINGS.md](FINDINGS.md) records the results.
+[corpus.cj](corpus.cj) has 63 public functions. The suite compares each optimized CHIR body with the corresponding finalized LLVM definition. It adds three checks starting at raw closure bodies and one for the compiler-emitted specialization of `HashMap.contains`. [FINDINGS.md](FINDINGS.md) records the results.
 
 ## Run
 

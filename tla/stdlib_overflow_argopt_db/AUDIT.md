@@ -89,7 +89,7 @@ arithmetic exception path in every policy.
 The stdlib declares these intrinsics in `overflow/checked_op_cjnative.cj:20-24`,
 `overflow/throwing_op.cj:20-24` and `overflow/wrapping_op.cj:20-24`.
 See also `overflow/carrying_op.cj:41-47`. For this boundary the model uses
-the local compiler checkout `wt_009_cjcj` at
+the local compiler checkout `cjcj` at
 `cbad7d193414e80fed3b2ac9b74fe966a2eab9b6`,
 `packages/codegen/src/OverflowDispatcher.cj:551-587,625-645,663-675`.
 Compiler behavior is an explicit assumption outside the stdlib-only manifest.
@@ -199,7 +199,7 @@ manifest was skipped. The scratch directory confines TLC state and JVM
 temporary files to the model directory.
 
 ```sh
-python3 scripts/check_source_anchors.py --stdlib /root/cj_build/wt_009_stdlib --no-siblings
+python3 scripts/check_source_anchors.py --stdlib repos/cjcj-std --no-siblings
 cd tla/stdlib_overflow_argopt_db
 python3 bfs_stdlib_overflow_argopt_db.py
 (
@@ -208,9 +208,9 @@ python3 bfs_stdlib_overflow_argopt_db.py
   trap 'find "$scratch" -depth -delete' EXIT
   cp SqlPoolTransaction.tla SqlPoolTransaction.cfg "$scratch/"
   cd "$scratch"
-  TMPDIR="$PWD" HOME="$PWD" /tmp/npt_tlc_dl/jre/bin/java \
+  TMPDIR="$PWD" HOME="$PWD" TLC_HOME/jre/bin/java \
     -XX:-UsePerfData -XX:+UseParallelGC -Xmx512m \
     -Djava.io.tmpdir="$PWD" -Duser.home="$PWD" \
-    -cp /tmp/npt_tlc_dl/tla2tools.jar tlc2.TLC -workers 1 SqlPoolTransaction
+    -cp TLA2TOOLS_JAR tlc2.TLC -workers 1 SqlPoolTransaction
 )
 ```

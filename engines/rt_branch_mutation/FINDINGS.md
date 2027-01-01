@@ -160,7 +160,7 @@ The reason is from reading the source; no new tests were written to confirm it.
 | rt_sched-16 | packages/rt_sched/netpoll_live.cj:346 | equality | callbackReap |
 | rt_sched-17 | packages/rt_sched/sched_live.cj:3558 | logical | live:n2c_stack_grow, live:stack_slot_args, live:reflected_big_sret_gc, live:sleep_unsigned_clamp |
 | rt_sched-18 | packages/rt_sched/sched_live.cj:2733 | invert | retireProbe |
-| rt_sync-01 | packages/rt_sync/src/sync_saferegion.cj:438 | equality | syncWave15FormalFixes |
+| rt_sync-01 | packages/rt_sync/src/sync_saferegion.cj:438 | equality | synchronization regressions |
 | rt_sync-02 | packages/rt_sync/src/sync_live.cj:375 | logical | spinnerWake |
 | rt_sync-03 | packages/rt_sync/src/sync_primitives.cj:613 | invert | live:stack_slot_args |
 | rt_sync-12 | packages/rt_sync/src/sync_primitives.cj:137 | logical | syncStarvingHandoffNoSteal |
@@ -190,5 +190,5 @@ rt_zgc_cycle-15 (packages/rt_zgc_cycle/src/z_relocate.cj:720), rt_sched-15 (pack
 - Coverage counts true and false outcomes of `if` and `while` conditions, not the parts of `&&` and `||`. The freestanding link of `cjc --coverage` fails, so counters were added to the source of a private copy.
 - The mutants are a seeded sample from critical functions, not all branches, so the kill rate describes this sample.
 - TLC and CBMC are not installed; `verify_formal.py` skipped those two checks.
-- `run_rt_branch_mutation.py` reuses cached stages in `/root/cj_build/.tmp_work/rt_mut_work`. The final run was cached. `--fresh` rebuilds everything; that mode was not run end to end.
+- Set `RT_MUT_WORK` to a dedicated directory to reuse cached stages. The final run was cached. `--fresh` rebuilds everything; that mode was not run end to end.
 - Protected tree: HEAD `414c05369f74d798db4bd0d84efdccf93ade3dba`, git status empty.

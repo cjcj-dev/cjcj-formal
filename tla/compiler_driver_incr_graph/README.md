@@ -2,7 +2,7 @@
 
 Run `python3 run_compiler_driver_incr_graph.py` from this directory or invoke
 the script by absolute path. The default source root is
-`/tmp/wt_cjcj_integrated`. Set `CJCJ_ROOT` to check a different checkout.
+`repos/cjcj`. Set `CJCJ_ROOT` to check a different checkout.
 The runner reads source declarations and control-flow patterns, including
 the ordered frontend stages and both sides of the plugin stage mask.
 It never builds the compiler, loads plugins or mutates a compiler cache.

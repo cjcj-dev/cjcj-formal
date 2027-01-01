@@ -21,8 +21,10 @@ from itertools import product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from tlc_runner import find_java_jar
 MODEL = "StdxSyntaxAspectDynload"
-DEFAULT_ROOT = "/root/cj_build/wt_010_stdx"
+DEFAULT_ROOT = "repos/cjcj-stdx"
 BOOL = (False, True)
 
 
@@ -580,12 +582,9 @@ def findings(sources):
 
 
 def tlc(work):
-    kit = Path("/tmp/npt_tlc_dl")
-    jar = kit / "tla2tools.jar"
-    bundled = kit / "jre/bin/java"
-    java = str(bundled) if bundled.is_file() else shutil.which("java")
-    if not jar.is_file() or not java:
-        print("[SKIP] TLC requires tla2tools.jar in /tmp/npt_tlc_dl and a Java runtime")
+    java, jar = find_java_jar()
+    if not java:
+        print("[SKIP] TLC requires Java and TLC_JAR or TLA2TOOLS_JAR")
         return
     cfg = (HERE / f"{MODEL}.cfg").read_text()
     for fault, invariant in (("none", None), ("alias", "Ownership"), ("gap", "TriviaCoverage")):

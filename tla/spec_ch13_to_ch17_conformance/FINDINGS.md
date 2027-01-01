@@ -6,7 +6,7 @@ The workspace compiler accepts ordering comparisons on custom compilation variab
 
 ## Scope and provenance
 
-The chapter numbers follow the files under `/tmp/cangjie_spec/docs`. Chapters 13–17 cover interop, metaprogramming (including `@When`), concurrency, constant evaluation and annotations. Package visibility comes from Chapter 11, included to cover the requested topic. All compiler paths below are relative to `/root/cj_build/wt_010_cjcj`.
+The chapter numbers follow the files under `repos/cangjie-spec/docs`. Chapters 13–17 cover interop, metaprogramming (including `@When`), concurrency, constant evaluation and annotations. Package visibility comes from Chapter 11, included to cover the requested topic. All compiler paths below are relative to `repos/cjcj`.
 
 `anchors.json` contains the literal bilingual Markdown headings, English clauses, line numbers, compiler symbols and SHA-256 digests of the cited source ranges. The runner checks all 64 clauses against their enclosing headings and all 45 source ranges before solving. Heading names below reproduce the English part of the respective heading.
 
@@ -70,11 +70,10 @@ Z3 compares a presence flag and ten-bit set with the CHIR set predicate. For val
 ## Reproduction and proof boundaries
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave24_codex_formal/spec_ch13_to_ch17_conformance/run.py
+python3 tla/spec_ch13_to_ch17_conformance/run.py
 ```
 
-The runner requires Python 3 with `z3-solver`. It uses the existing `target/release/bin/cjc` (cjcj 1.2.0-alpha.20260721165458, x86_64 Linux) for both compiler entry points. It links the libraries and tools from `/tmp/final_stack_v5/sdk/cangjie` into a temporary SDK view. Each probe has a fresh working directory under `TMPDIR`. The harness deletes the temporary tree on completion. It does not rebuild the compiler or establish binary reproducibility.
+The runner requires Python 3 with `z3-solver`. It uses the existing `target/release/bin/cjc` (cjcj 1.2.0-alpha.20260721165458, x86_64 Linux) for both compiler entry points. It links the libraries and tools from `$CANGJIE_HOME` into a temporary SDK view. Each probe has a fresh working directory under `TMPDIR`. The harness deletes the temporary tree on completion. It does not rebuild the compiler or establish binary reproducibility.
 
 `models.py` extracts the visibility predicates, macro arity limit, condition names and operator table from source. It uses hand-written abstractions for other branches. `machines.py` reads the frontend phase sequence, checks the CHIR future identity and counts unlock calls in the desugared finally block. It proves macro readiness and two-thread lock safety by induction, with unbounded child counts and lock depths. The future model covers four events, a successful untimed get and a four-node memory-order graph. The arithmetic model uses signed 32-bit leaves and Int64 intermediate results. These abstractions cover selected clauses. They do not establish whole-compiler correctness, scheduler fairness or runtime memory ordering.
 

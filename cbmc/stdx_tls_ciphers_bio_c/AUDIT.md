@@ -14,7 +14,7 @@ No other `cbmc/stdx_*` suite includes these files. `ciphers.c` is not here becau
 id-context functions of `sessions.c` are new.
 
 Run `python3 cbmc/stdx_tls_ciphers_bio_c/run_cbmc_stdx_tls_ciphers_bio_c.py`. It uses gcc and clang with ASan+UBSan and CBMC
-from `/tmp/cjcj_ext_tools`, then `$PATH`. A missing CBMC is an error, not a skip. Limits: 15 s per proof, 40 s in total.
+from `.tools`, then `$PATH`. A missing CBMC is an error, not a skip. Limits: 15 s per proof, 40 s in total.
 
 ## Verified properties
 

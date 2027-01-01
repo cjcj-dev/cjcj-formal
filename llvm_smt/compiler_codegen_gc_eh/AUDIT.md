@@ -69,6 +69,6 @@ None of these fails the run.
 From the `cjcj-formal` root:
 
 ```
-python3 llvm_smt/compiler_codegen_gc_eh/run_compiler_codegen_gc_eh.py --cjcj /tmp/wt_cjcj_integrated
-python3 scripts/check_source_anchors.py --cjcj /tmp/wt_cjcj_integrated --no-siblings
+python3 llvm_smt/compiler_codegen_gc_eh/run_compiler_codegen_gc_eh.py --cjcj repos/cjcj
+python3 scripts/check_source_anchors.py --cjcj repos/cjcj --no-siblings
 ```

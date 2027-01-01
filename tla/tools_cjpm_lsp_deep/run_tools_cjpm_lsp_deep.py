@@ -36,15 +36,15 @@ def default_tools_root() -> Path:
     if env:
         return Path(env).resolve()
     for cand in (
-        Path("/tmp/neon_formal_wave15/_tools_src"),
+        Path("repos/cjcj-tools"),
         HERE.parents[2] / "cjcj-tools",
-        HERE.parents[2] / "wt_009_tools_r2",
-        Path("/root/cj_build/cjcj-tools"),
-        Path("/root/cj_build/wt_009_tools_r2"),
+        HERE.parents[2] / "cjcj-tools",
+        Path("repos/cjcj-tools"),
+        Path("repos/cjcj-tools"),
     ):
         if (cand / "packages/cjpm/src/implement/build_parallel.cj").is_file():
             return cand.resolve()
-    return Path("/tmp/neon_formal_wave15/_tools_src")
+    return Path("repos/cjcj-tools")
 
 
 def require(ok, msg):
@@ -184,7 +184,7 @@ def find_tlc():
         Path("/opt/tla2tools.jar"),
         Path("/usr/local/lib/tla2tools.jar"),
     ]
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     if cache.is_dir() and not cache.is_symlink():
         jars.append(cache / "tla2tools.jar")
         if not java and os.access(cache / "jre/bin/java", os.X_OK):

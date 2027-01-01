@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 26. Source-pinned, hand-translated contracts for the Cangjie standard library."""
+"""Source-pinned, hand-translated contracts for the Cangjie standard library."""
 
 import hashlib
 import json
@@ -14,11 +14,11 @@ os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("STDLIB_ROOT", "/root/cj_build/wt_010_stdlib"))
+ROOT = Path(os.environ.get("STDLIB_ROOT", "repos/cjcj-std"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
 sys.path.insert(0, str(FORMAL / "scripts"))
 import check_source_anchors as csa
-W24 = FORMAL / "tla/stdlib_io_regex_reflect_math/anchors.json"
+PRIOR_MANIFEST = FORMAL / "tla/stdlib_io_regex_reflect_math/anchors.json"
 PREFIX = "stdlib/libs/std/"
 LO, HI, NS = -(1 << 63), (1 << 63) - 1, 10**9
 stats = Counter()
@@ -49,10 +49,10 @@ def anchors():
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
     baseline = list(csa.file_baseline(FORMAL, skip))
-    if baseline and W24.is_file():
+    if baseline and PRIOR_MANIFEST.is_file():
         for path in baseline:
             previous.update(re.findall(r'stdlib/libs/std/[^"\s]+\.cj', path.read_text()))
-        print(f"Baseline: {len(baseline)} formal manifests (incl. Wave 24), {len(previous)} std files")
+        print(f"Baseline: {len(baseline)} formal manifests (incl. source checks), {len(previous)} std files")
     else:
         print("Baseline unavailable. Using recorded new flags only.")
     total = fresh = 0
@@ -1376,7 +1376,7 @@ def environment():
 
 
 def main():
-    print("Wave 26 | Z3", z.get_version_string())
+    print("source checks | Z3", z.get_version_string())
     anchors()
     for name, fn in models.items():
         print(f"[{name}]")

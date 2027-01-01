@@ -622,7 +622,7 @@ def check_findings(rep, llvm, pairs):
 
 def main():
     ap = argparse.ArgumentParser(description="Verify the cjcj-llvm GC and stack map pass models.")
-    ap.add_argument("--llvm", type=Path, default=Path("/root/cj_build/wt_cjcj_llvm_009"), help="cjcj-llvm checkout")
+    ap.add_argument("--llvm", type=Path, default=Path("repos/cjcj-llvm"), help="cjcj-llvm checkout")
     ap.add_argument("--no-z3", action="store_true", help="force the pure-Python backend")
     ap.add_argument("--require-alive2", action="store_true", help="fail if alive-tv is missing or inconclusive")
     ap.add_argument("--require-llvm-as", action="store_true", help="fail if llvm-as is missing")

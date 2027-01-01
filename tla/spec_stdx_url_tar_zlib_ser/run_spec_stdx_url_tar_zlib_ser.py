@@ -18,10 +18,10 @@ import bfs_formats as bfs
 
 HERE = Path(__file__).resolve().parent
 PIN = "dcdb1b6ea822827579028bf3c037e45c2eef8064"
-DEFAULT = "/root/cj_build/wt_010_stdx"
+DEFAULT = "repos/cjcj-stdx"
 MODEL = "SpecStdxFormats"
-TOOLS = Path("/tmp/npt_tlc_dl")
-SDK = Path("/root/playground-cj-sts-1.2.0-20260929/sdk-native/cangjie")
+TOOLS = Path(os.getenv("TLC_HOME", ".tools/tla"))
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk"))
 
 
 def sources(root):

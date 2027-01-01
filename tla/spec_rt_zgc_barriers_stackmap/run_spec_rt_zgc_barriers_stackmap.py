@@ -4,8 +4,8 @@ concurrent suspended-cjthread stack scanning / StackMap roots, and lock-free
 relocation forwarding table CAS protocol.
 
 Usage:
-    python3 run_spec_rt_zgc_barriers_stackmap.py [--rt /path/to/wt_010_rt]
-    RT_ROOT=/path/to/wt_010_rt python3 run_spec_rt_zgc_barriers_stackmap.py
+    python3 run_spec_rt_zgc_barriers_stackmap.py [--rt /path/to/cjcj-runtime]
+    RT_ROOT=/path/to/cjcj-runtime python3 run_spec_rt_zgc_barriers_stackmap.py
 
 Exits 0 in <30s on pass; reports real source defects as non-blocking
 [FIND-UNSOUND] or [FIND-FP] lines with exact file:line anchors.
@@ -22,7 +22,7 @@ import time
 from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_RT = "/root/cj_build/wt_010_rt"
+DEFAULT_RT = "repos/cjcj-runtime"
 DEFAULT_MAX_CYCLES = 2
 
 
@@ -555,12 +555,12 @@ def run_bfs(checker, expected_violation=None):
 
 
 # =============================================================================
-# 4. TLC Model Checker via /tmp/npt_tlc_dl
+# 4. TLC Model Checker via TLC_HOME
 # =============================================================================
 
 def run_tlc(suite_dir, overrides=None, timeout=120):
-    java = os.environ.get("JAVA") or ("/tmp/npt_tlc_dl/jre/bin/java" if os.path.exists("/tmp/npt_tlc_dl/jre/bin/java") else shutil.which("java"))
-    jar = next((p for p in (os.environ.get("TLA2TOOLS_JAR"), "/tmp/npt_tlc_dl/tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and os.path.exists(p)), None)
+    java = os.environ.get("JAVA") or ((os.getenv("JAVA") or shutil.which("java") or "java") if os.path.exists((os.getenv("JAVA") or shutil.which("java") or "java")) else shutil.which("java"))
+    jar = next((p for p in (os.getenv("TLC_JAR"), os.getenv("TLA2TOOLS_JAR"), "tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and os.path.exists(p)), None)
     if not java or not jar:
         return None, "SKIP: TLC not available (java / tla2tools.jar)", None, None
 
@@ -638,7 +638,7 @@ def run_tlc(suite_dir, overrides=None, timeout=120):
 
 def main():
     parser = argparse.ArgumentParser(description="ZGC Barriers, StateWord & StackMap Formal Suite")
-    parser.add_argument("--rt", default=None, help="Path to runtime repo (default: $RT_ROOT or /root/cj_build/wt_010_rt)")
+    parser.add_argument("--rt", default=None, help="Path to runtime repo (default: $RT_ROOT or repos/cjcj-runtime)")
     args = parser.parse_args()
     rt_root = resolve_rt_root(args)
 
@@ -708,8 +708,8 @@ def main():
             print(f"  FAIL  BFS negative control {name} missed {expected_invs} (got={got}, {states} states)")
             all_ok = False
 
-    # 5. TLC model checking via /tmp/npt_tlc_dl
-    print("\n--- 5. TLC Model Checking (/tmp/npt_tlc_dl) ---")
+    # 5. TLC model checking via TLC_HOME
+    print("\n--- 5. TLC Model Checking (TLC_HOME) ---")
     rc, output, tlc_distinct, tlc_left = run_tlc(HERE)
     tlc_available = not (rc is None and output.startswith("SKIP:"))
     if not tlc_available:

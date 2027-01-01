@@ -7,7 +7,7 @@ import re
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.getenv("RT_ROOT", "/root/cj_build/wt_010_perf_rt_v10"))
+ROOT = Path(os.getenv("RT_ROOT", "repos/cjcj-runtime"))
 sources = {}
 proofs, machines, mutants, findings = [], {}, [], []
 

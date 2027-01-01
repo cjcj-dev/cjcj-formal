@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9phaseMaskHNNY_5PhaseEi phaseMask
+; CHIR translation llvm @_CN6corpus9phaseMaskHNNY_5PhaseEi phaseMask
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -28,8 +28,8 @@
  (let ((?x455 (ite $x825 arg1 (ite $x581 ?x474 (ite (= arg0 (_ bv3 32)) (bvneg arg1) (_ bv0 32))))))
  (let ((?x200 (bvashr arg1 ((_ extract 31 0) (_ bv1 64)))))
  (let (($x144 (= arg0 (_ bv0 32))))
- (let ((?x513 (ite $x144 ?x200 ?x455)))
- (= src.value ?x513)))))))))
+ (let ((?x393 (ite $x144 ?x200 ?x455)))
+ (= src.value ?x393)))))))))
 (assert
  (let (($x130 (= arg0 (_ bv3 32))))
  (let (($x74 (not $x130)))
@@ -39,8 +39,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let (($x437 (and $x426 true)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let (($x437 (and $x555 true)))
  (let (($x164 (= src.class (_ bv3 2))))
  (= src.invalid (or $x164 $x437))))))))))))))
 (assert
@@ -52,8 +52,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let ((?x263 (ite $x144 (_ bv0 2) (ite $x825 (_ bv0 2) (ite $x581 (_ bv0 2) (ite $x130 (_ bv0 2) (ite $x426 (_ bv0 2) (_ bv3 2))))))))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let ((?x263 (ite $x144 (_ bv0 2) (ite $x825 (_ bv0 2) (ite $x581 (_ bv0 2) (ite $x130 (_ bv0 2) (ite $x555 (_ bv0 2) (_ bv3 2))))))))
  (= dst.class ?x263))))))))))))
 (assert
  (let (($x130 (= arg0 (_ bv3 32))))
@@ -64,11 +64,11 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
  (let ((?x826 (bvsub (_ bv0 32) arg1)))
  (let ((?x474 (bvand arg1 (_ bv15 32))))
  (let ((?x547 (bvashr arg1 (_ bv1 32))))
- (let ((?x264 (ite $x144 ?x547 (ite $x825 arg1 (ite $x581 ?x474 (ite $x130 ?x826 (ite $x426 (_ bv0 32) (_ bv0 32))))))))
+ (let ((?x264 (ite $x144 ?x547 (ite $x825 arg1 (ite $x581 ?x474 (ite $x130 ?x826 (ite $x555 (_ bv0 32) (_ bv0 32))))))))
  (= dst.value ?x264)))))))))))))))
 (assert
  (let (($x144 (= arg0 (_ bv0 32))))
@@ -84,9 +84,9 @@
  (let (($x82 (not $x581)))
  (let (($x195 (not $x825)))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let (($x437 (and $x426 true)))
- (let (($x317 (and $x426 false)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let (($x437 (and $x555 true)))
+ (let (($x317 (and $x555 false)))
  (let (($x205 (= dst.class (_ bv3 2))))
  (let (($x484 (or $x205 $x317 $x437 $x116 $x116 $x116 $x116 $x226 $x226 $x226 $x226 $x227 $x227 $x227 $x227 $x346 $x20 $x20 $x20 $x20)))
  (= dst.invalid $x484))))))))))))))))))))

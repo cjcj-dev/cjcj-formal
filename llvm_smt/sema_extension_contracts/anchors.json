@@ -1,0 +1,1406 @@
+{
+  "suite": "sema_extension_contracts",
+  "repo": "cjcj",
+  "anchors": [
+    {
+      "model": "subst_normal_form",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4639,
+      "symbol": "TypeManager.getInstantiatedGenericTy",
+      "pattern": "private func getInstantiatedGenericTy(ty: GenericsTy, typeMapping: TypeSubst): Ty {"
+    },
+    {
+      "model": "subst_ground_fastpath",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4639,
+      "symbol": "TypeManager.getInstantiatedGenericTy",
+      "pattern": "private func getInstantiatedGenericTy(ty: GenericsTy, typeMapping: TypeSubst): Ty {"
+    },
+    {
+      "model": "subst_cycle_cut",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4639,
+      "symbol": "TypeManager.getInstantiatedGenericTy",
+      "pattern": "private func getInstantiatedGenericTy(ty: GenericsTy, typeMapping: TypeSubst): Ty {"
+    },
+    {
+      "model": "subst_pack_composition",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1595,
+      "symbol": "TypeManager.ApplySubstPack",
+      "pattern": "public func ApplySubstPack(declaredTy: Ty, maps: SubstPack, ignoreUnsolved!: Bool = fals"
+    },
+    {
+      "model": "subst_dispatch",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1461,
+      "symbol": "TypeManager.GetInstantiatedTy",
+      "pattern": "public func GetInstantiatedTy(ty: Ty, typeMapping: TypeSubst): Ty {"
+    },
+    {
+      "model": "subst_function_product",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1461,
+      "symbol": "TypeManager.GetInstantiatedTy",
+      "pattern": "public func GetInstantiatedTy(ty: Ty, typeMapping: TypeSubst): Ty {"
+    },
+    {
+      "model": "subst_depth_fallback",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1439,
+      "symbol": "TypeManager.needsInstantiation",
+      "pattern": "private static func needsInstantiation(ty: Ty, depth: Int64, visited: Option<HashSet<Int"
+    },
+    {
+      "model": "mapping_shape",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 246,
+      "symbol": "generateTypeMappingByArgs",
+      "pattern": "private func generateTypeMappingByArgs(srcArgs: ArrayList<Ty>, instantiateArgs: ArrayLis"
+    },
+    {
+      "model": "mapping_zip_total",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 246,
+      "symbol": "generateTypeMappingByArgs",
+      "pattern": "private func generateTypeMappingByArgs(srcArgs: ArrayList<Ty>, instantiateArgs: ArrayLis"
+    },
+    {
+      "model": "mapping_nonself",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 430,
+      "symbol": "GetMappedTy",
+      "pattern": "public func GetMappedTy(mts: MultiTypeSubst, tyVar: GenericsTy): Ty {"
+    },
+    {
+      "model": "inverse_first_preimage",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 530,
+      "symbol": "InverseMapping",
+      "pattern": "public func InverseMapping(typeMapping: TypeSubst): TypeSubst {"
+    },
+    {
+      "model": "occurs_proper",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 574,
+      "symbol": "HaveCyclicSubstitution",
+      "pattern": "public func HaveCyclicSubstitution(typeManager: TypeManager, typeMapping: TypeSubst): Bo"
+    },
+    {
+      "model": "constraint_concrete_strengthening",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4940,
+      "symbol": "TypeManager.CheckGenericConstraints",
+      "pattern": "private func CheckGenericConstraints(decl: Decl, instantiateMap: TypeSubst): Bool {"
+    },
+    {
+      "model": "constraint_assumption_growth",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4940,
+      "symbol": "TypeManager.CheckGenericConstraints",
+      "pattern": "private func CheckGenericConstraints(decl: Decl, instantiateMap: TypeSubst): Bool {"
+    },
+    {
+      "model": "constraint_bound_intersection",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckGeneric.cj",
+      "line": 372,
+      "symbol": "CheckInstTyWithUpperbound",
+      "pattern": "public func CheckInstTyWithUpperbound(typeManager: TypeManager, typeMapping: TypeSubst):"
+    },
+    {
+      "model": "subtype_id_pair",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 349,
+      "symbol": "SubtypeIdKey.init",
+      "pattern": "public init(leaf: TyId, root: TyId, leafArg0Id: TyId, rootArg0Id: TyId, implicitBoxed: B"
+    },
+    {
+      "model": "subtype_flag_partition",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 349,
+      "symbol": "SubtypeIdKey.init",
+      "pattern": "public init(leaf: TyId, root: TyId, leafArg0Id: TyId, rootArg0Id: TyId, implicitBoxed: B"
+    },
+    {
+      "model": "mono_local_key_injective",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 420,
+      "symbol": "MonoCollector.LocalFuncOrdinal",
+      "pattern": "private func LocalFuncOrdinal(fn: FuncDecl, active: TypeSubst): Int64 {"
+    },
+    {
+      "model": "mono_ordinal_fresh",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 420,
+      "symbol": "MonoCollector.LocalFuncOrdinal",
+      "pattern": "private func LocalFuncOrdinal(fn: FuncDecl, active: TypeSubst): Int64 {"
+    },
+    {
+      "model": "mono_lexical_projection",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 407,
+      "symbol": "MonoCollector.CopyScopeBindings",
+      "pattern": "private func CopyScopeBindings(scope: Decl, active: TypeSubst, into: TypeSubst): Unit {"
+    },
+    {
+      "model": "mono_admission",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 329,
+      "symbol": "MonoCollector.Register",
+      "pattern": "private func Register(decl: Decl, ctx: MonoBindings, owner: Option<MonoItem>): Option<Mo"
+    },
+    {
+      "model": "mono_closed_only",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 329,
+      "symbol": "MonoCollector.Register",
+      "pattern": "private func Register(decl: Decl, ctx: MonoBindings, owner: Option<MonoItem>): Option<Mo"
+    },
+    {
+      "model": "mono_recursion_rank",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 329,
+      "symbol": "MonoCollector.Register",
+      "pattern": "private func Register(decl: Decl, ctx: MonoBindings, owner: Option<MonoItem>): Option<Mo"
+    },
+    {
+      "model": "mono_recursive_publication",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 329,
+      "symbol": "MonoCollector.Register",
+      "pattern": "private func Register(decl: Decl, ctx: MonoBindings, owner: Option<MonoItem>): Option<Mo"
+    },
+    {
+      "model": "mono_leave_balance",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 257,
+      "symbol": "MonoCollector.Drain",
+      "pattern": "private func Drain(): Unit {"
+    },
+    {
+      "model": "worklist_reverse_rank",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 245,
+      "symbol": "MonoCollector.ReverseSteps",
+      "pattern": "private func ReverseSteps(start: Int64): Unit {"
+    },
+    {
+      "model": "layout_high_water",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 599,
+      "symbol": "MonoCollector.CollectType",
+      "pattern": "private func CollectType(ty: Ty): Unit {"
+    },
+    {
+      "model": "mono_complete_mapping",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 377,
+      "symbol": "MonoCollector.Instantiate",
+      "pattern": "private func Instantiate(decl: Decl, args: ArrayList<Ty>, owner!: Option<MonoItem> = Non"
+    },
+    {
+      "model": "mono_normalize_partition",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 290,
+      "symbol": "MonoCollector.Normalize",
+      "pattern": "private func Normalize(ty: Ty): Ty {"
+    },
+    {
+      "model": "mono_signature_rebuild",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 298,
+      "symbol": "MonoCollector.NormalizeComposite",
+      "pattern": "private func NormalizeComposite(ty: Ty): Ty {"
+    },
+    {
+      "model": "memo_read_after_write",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "line": 67,
+      "symbol": "InstantiationPolicy.RequireInstantiation",
+      "pattern": "public func RequireInstantiation(decl: Decl, eager!: Bool = false): Bool {"
+    },
+    {
+      "model": "memo_disjoint_updates",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "line": 67,
+      "symbol": "InstantiationPolicy.RequireInstantiation",
+      "pattern": "public func RequireInstantiation(decl: Decl, eager!: Bool = false): Bool {"
+    },
+    {
+      "model": "memo_overwrite",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "line": 67,
+      "symbol": "InstantiationPolicy.RequireInstantiation",
+      "pattern": "public func RequireInstantiation(decl: Decl, eager!: Bool = false): Bool {"
+    },
+    {
+      "model": "mono_optimization_gate",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "line": 86,
+      "symbol": "InstantiationPolicy.computeRequireInstantiation",
+      "pattern": "private func computeRequireInstantiation(decl: Decl, eager: Bool): Bool {"
+    },
+    {
+      "model": "mono_defer_local",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/InstantiationPolicy.cj",
+      "line": 53,
+      "symbol": "InstantiationPolicy.IsDeferredLocalFrozenMember",
+      "pattern": "public func IsDeferredLocalFrozenMember(decl: Decl): Bool {"
+    },
+    {
+      "model": "extend_receiver_recheck",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 2300,
+      "symbol": "TypeManager.CheckGenericDeclInstantiation",
+      "pattern": "public func CheckGenericDeclInstantiation(d: Option<Decl>, typeArgs: ArrayList<Ty>): Boo"
+    },
+    {
+      "model": "subst_candidate_elimination",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1392,
+      "symbol": "TypeManager.GetInstantiatedTys",
+      "pattern": "public func GetInstantiatedTys(ty: Ty, mts: MultiTypeSubst): TySet {"
+    },
+    {
+      "model": "substitution_cartesian_product",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 201,
+      "symbol": "ExpandFilteredMultiTypeSubst",
+      "pattern": "private func ExpandFilteredMultiTypeSubst(mts: MultiTypeSubst): ArrayList<TypeSubst> {"
+    },
+    {
+      "model": "mono_virtual_dispatch",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 680,
+      "symbol": "MonoCollector.CollectReference",
+      "pattern": "private func CollectReference(ref: NameReferenceExpr, ctx: MonoBindings, context: Option"
+    },
+    {
+      "model": "mono_default_uniqueness",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 734,
+      "symbol": "MonoCollector.CollectInterfaceDefaultMethod",
+      "pattern": "private func CollectInterfaceDefaultMethod(ref: NameReferenceExpr, fn: FuncDecl, outer: "
+    },
+    {
+      "model": "mono_receiver_concreteness",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 723,
+      "symbol": "MonoCollector.IsClosedConcreteReceiver",
+      "pattern": "private func IsClosedConcreteReceiver(ty: Ty): Bool {"
+    },
+    {
+      "model": "mono_owner_locality",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 116,
+      "symbol": "MonoNames.Symbol",
+      "pattern": "func Symbol(decl: Decl, subst: TypeSubst, index: Option<Int64>, concrete: Ty, owner: Opt"
+    },
+    {
+      "model": "varray_substitution_invariance",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4236,
+      "symbol": "TypeManager.isVArraySubtype",
+      "pattern": "private func isVArraySubtype(leaf: Ty, root: Ty): Bool {"
+    },
+    {
+      "model": "subst_independent_commutation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/MultiTypeSubstUtils.cj",
+      "line": 444,
+      "symbol": "GetMappedTy",
+      "pattern": "public func GetMappedTy(typeMapping: TypeSubst, tyVar: GenericsTy): Ty {"
+    },
+    {
+      "model": "mono_catalog_entry_separation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/GenericInstantiation/MonoCollector.cj",
+      "line": 329,
+      "symbol": "MonoCollector.Register",
+      "pattern": "private func Register(decl: Decl, ctx: MonoBindings, owner: Option<MonoItem>): Option<Mo"
+    },
+    {
+      "model": "nominal_transitivity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4494,
+      "symbol": "TypeManager.collectNominalSuperTys",
+      "pattern": "private func collectNominalSuperTys(ty: Ty, typeMapping: TypeSubst, withExtended: Bool, "
+    },
+    {
+      "model": "nominal_antisymmetry",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 4508,
+      "symbol": "TypeManager.hasNominalSuperTy",
+      "pattern": "private func hasNominalSuperTy(ty: Ty, superTy: Ty, typeMapping: TypeSubst, withExtended"
+    },
+    {
+      "model": "nominal_reflexivity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1850,
+      "symbol": "TypeManager.ReadAllSuperTys",
+      "pattern": "private func ReadAllSuperTys(ty: Ty, typeMapping!: TypeSubst = TypeSubst(), withExtended"
+    },
+    {
+      "model": "extension_query_monotone",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 1892,
+      "symbol": "TypeManager.HasSuperTy",
+      "pattern": "public func HasSuperTy(ty: Ty, superTy: Ty, typeMapping: TypeSubst, withExtended!: Bool "
+    },
+    {
+      "model": "function_contravariance",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 2159,
+      "symbol": "TypeManager.IsFuncParametersSubtype",
+      "pattern": "public func IsFuncParametersSubtype(leaf: FuncTy, root: FuncTy,"
+    },
+    {
+      "model": "abi_compatibility",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 2159,
+      "symbol": "TypeManager.IsFuncParametersSubtype",
+      "pattern": "public func IsFuncParametersSubtype(leaf: FuncTy, root: FuncTy,"
+    },
+    {
+      "model": "tuple_product_order",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeManager.cj",
+      "line": 2175,
+      "symbol": "TypeManager.IsTupleSubtype",
+      "pattern": "public func IsTupleSubtype(leaf: Ty, root: Ty,"
+    },
+    {
+      "model": "sealed_import_boundary",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "line": 120,
+      "symbol": "TypeCheckClassLikeCheckSealedInheritance",
+      "pattern": "public func TypeCheckClassLikeCheckSealedInheritance("
+    },
+    {
+      "model": "sealed_common_origin",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "line": 120,
+      "symbol": "TypeCheckClassLikeCheckSealedInheritance",
+      "pattern": "public func TypeCheckClassLikeCheckSealedInheritance("
+    },
+    {
+      "model": "class_inheritance_gate",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckClassLike.cj",
+      "line": 222,
+      "symbol": "TypeCheckClassLikeCheckAndAddSubDecls",
+      "pattern": "public func TypeCheckClassLikeCheckAndAddSubDecls("
+    },
+    {
+      "model": "interface_strict_edge",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 30,
+      "symbol": "InheritsInterface",
+      "pattern": "private func InheritsInterface(sub: InheritableDecl, sup: InheritableDecl): Bool {"
+    },
+    {
+      "model": "modal_override_domain",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 51,
+      "symbol": "IsOverriddenModalDefault",
+      "pattern": "private func IsOverriddenModalDefault(general: Decl, specific: Decl): Bool {"
+    },
+    {
+      "model": "diamond_modal_maxima",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 76,
+      "symbol": "MergeModalDefaults",
+      "pattern": "private func MergeModalDefaults(parent: MemberSignature, child: MemberSignature): ArrayL"
+    },
+    {
+      "model": "diamond_duplicate",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 76,
+      "symbol": "MergeModalDefaults",
+      "pattern": "private func MergeModalDefaults(parent: MemberSignature, child: MemberSignature): ArrayL"
+    },
+    {
+      "model": "diamond_plain_conflict",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1248,
+      "symbol": "StructInheritanceChecker.UpdateInheritedMemberIfNeeded",
+      "pattern": "public func UpdateInheritedMemberIfNeeded("
+    },
+    {
+      "model": "abstract_replacement",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1248,
+      "symbol": "StructInheritanceChecker.UpdateInheritedMemberIfNeeded",
+      "pattern": "public func UpdateInheritedMemberIfNeeded("
+    },
+    {
+      "model": "override_redef",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1894,
+      "symbol": "StructInheritanceChecker.CheckInheritanceAttributes",
+      "pattern": "private func CheckInheritanceAttributes(parent: MemberSignature, child: Decl): Unit {"
+    },
+    {
+      "model": "override_open",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1894,
+      "symbol": "StructInheritanceChecker.CheckInheritanceAttributes",
+      "pattern": "private func CheckInheritanceAttributes(parent: MemberSignature, child: Decl): Unit {"
+    },
+    {
+      "model": "override_abstract_partition",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1894,
+      "symbol": "StructInheritanceChecker.CheckInheritanceAttributes",
+      "pattern": "private func CheckInheritanceAttributes(parent: MemberSignature, child: Decl): Unit {"
+    },
+    {
+      "model": "override_covariant_meet",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1449,
+      "symbol": "StructInheritanceChecker.AreReturnTypesCompatible",
+      "pattern": "private func AreReturnTypesCompatible(parentTy: FuncTy, childTy: FuncTy, inconsistentTyp"
+    },
+    {
+      "model": "override_const_transitive",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1230,
+      "symbol": "StructInheritanceChecker.AcceptsConstraints",
+      "pattern": "private func AcceptsConstraints(required: MemberSignature, candidate: MemberSignature): "
+    },
+    {
+      "model": "override_bounds_variance",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 1230,
+      "symbol": "StructInheritanceChecker.AcceptsConstraints",
+      "pattern": "private func AcceptsConstraints(required: MemberSignature, candidate: MemberSignature): "
+    },
+    {
+      "model": "override_visibility_order",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 2246,
+      "symbol": "StructInheritanceChecker.CheckAccessVisibility",
+      "pattern": "private func CheckAccessVisibility(parent: Decl, child: Decl, diagNode: Decl): Unit {"
+    },
+    {
+      "model": "extend_access_meet",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 40,
+      "symbol": "TypeCheckExtendMinAccess",
+      "pattern": "private func TypeCheckExtendMinAccess(left: AccessLevel, right: AccessLevel): AccessLeve"
+    },
+    {
+      "model": "extend_interface_join",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 47,
+      "symbol": "TypeCheckExtendMaxAccess",
+      "pattern": "private func TypeCheckExtendMaxAccess(left: AccessLevel, right: AccessLevel): AccessLeve"
+    },
+    {
+      "model": "extend_empty_external",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 874,
+      "symbol": "SetExtendExternalAttr",
+      "pattern": "public func SetExtendExternalAttr(ctx: ASTContext, extendDecl: ExtendDecl): Unit {"
+    },
+    {
+      "model": "orphan_external_delta",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 388,
+      "symbol": "CheckExtendOrphanRule",
+      "pattern": "public func CheckExtendOrphanRule("
+    },
+    {
+      "model": "orphan_coherence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 388,
+      "symbol": "CheckExtendOrphanRule",
+      "pattern": "public func CheckExtendOrphanRule("
+    },
+    {
+      "model": "orphan_no_self_justification",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 388,
+      "symbol": "CheckExtendOrphanRule",
+      "pattern": "public func CheckExtendOrphanRule("
+    },
+    {
+      "model": "extend_mapping_consistency",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExtend.cj",
+      "line": 558,
+      "symbol": "TypeCheckExtendMergeTypeSubstNoConflict",
+      "pattern": "private func TypeCheckExtendMergeTypeSubstNoConflict(target: TypeSubst, source: TypeSubs"
+    },
+    {
+      "model": "modal_default_associativity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/InheritanceChecker/StructInheritanceChecker.cj",
+      "line": 76,
+      "symbol": "MergeModalDefaults",
+      "pattern": "private func MergeModalDefaults(parent: MemberSignature, child: MemberSignature): ArrayL"
+    },
+    {
+      "model": "specificity_asymmetry",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1730,
+      "symbol": "CompareExplicitParamTypes",
+      "pattern": "private func CompareExplicitParamTypes(typeManager: TypeManager, left: FunctionMatchingU"
+    },
+    {
+      "model": "specificity_transitive",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1730,
+      "symbol": "CompareExplicitParamTypes",
+      "pattern": "private func CompareExplicitParamTypes(typeManager: TypeManager, left: FunctionMatchingU"
+    },
+    {
+      "model": "specificity_mode_pareto",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1614,
+      "symbol": "MoreSpecificModes",
+      "pattern": "private func MoreSpecificModes(typeManager: TypeManager, left: FuncDecl, right: FuncDecl"
+    },
+    {
+      "model": "modal_copy_exemption",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1172,
+      "symbol": "HasWorseParameterMode",
+      "pattern": "private func HasWorseParameterMode(typeManager: TypeManager, left: FunctionMatchingUnit,"
+    },
+    {
+      "model": "overload_pointwise",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1127,
+      "symbol": "CompareParamTys",
+      "pattern": "private func CompareParamTys(typeManager: TypeManager, leftTys: ArrayList<Ty>, rightTys:"
+    },
+    {
+      "model": "arity_default_interval",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 677,
+      "symbol": "FilterIncompatibleCandidatesForCall",
+      "pattern": "private func FilterIncompatibleCandidatesForCall(typeManager: TypeManager, diag: Option<"
+    },
+    {
+      "model": "arity_candidate_intersection",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 677,
+      "symbol": "FilterIncompatibleCandidatesForCall",
+      "pattern": "private func FilterIncompatibleCandidatesForCall(typeManager: TypeManager, diag: Option<"
+    },
+    {
+      "model": "arity_variadic_floor",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 431,
+      "symbol": "AreFuncDeclAndCallExprFullfillVariadicInequality",
+      "pattern": "private func AreFuncDeclAndCallExprFullfillVariadicInequality(fd: FuncDecl, ce: CallExpr"
+    },
+    {
+      "model": "arity_prefix_suffix",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 333,
+      "symbol": "GetPositionalParamSize",
+      "pattern": "private func GetPositionalParamSize(fd: FuncDecl): Int64 {"
+    },
+    {
+      "model": "arity_tail_dynamic_program",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CandidateSignatureCache.cj",
+      "line": 102,
+      "symbol": "CandidateFuncSignature.init",
+      "pattern": "internal init(key: CandidateFuncSigKey, fd: FuncDecl, fdTy: FuncTy, source: ArrayList<Fu"
+    },
+    {
+      "model": "arity_cached_position",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CandidateSignatureCache.cj",
+      "line": 102,
+      "symbol": "CandidateFuncSignature.init",
+      "pattern": "internal init(key: CandidateFuncSigKey, fd: FuncDecl, fdTy: FuncTy, source: ArrayList<Fu"
+    },
+    {
+      "model": "named_first_index",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CandidateSignatureCache.cj",
+      "line": 102,
+      "symbol": "CandidateFuncSignature.init",
+      "pattern": "internal init(key: CandidateFuncSigKey, fd: FuncDecl, fdTy: FuncTy, source: ArrayList<Fu"
+    },
+    {
+      "model": "implicit_last_argument",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CandidateSignatureCache.cj",
+      "line": 178,
+      "symbol": "CandidateFuncSignature.HasSamePositionalArgs",
+      "pattern": "public func HasSamePositionalArgs(callCtx: CallSiteSigContext): Bool {"
+    },
+    {
+      "model": "named_initial_coverage",
+      "repo": "cjcj",
+      "file": "packages/sema/src/CandidateSignatureCache.cj",
+      "line": 188,
+      "symbol": "CandidateFuncSignature.CopyParamTysInArgsOrder",
+      "pattern": "public func CopyParamTysInArgsOrder(typeManager: TypeManager, ce: CallExpr,"
+    },
+    {
+      "model": "named_permutation_unique",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 223,
+      "symbol": "CheckNameArgInParams",
+      "pattern": "private func CheckNameArgInParams(diag: Option<BasicDiagnosticEngine>, arg: FuncArg, arg"
+    },
+    {
+      "model": "named_duplicate_safety",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 223,
+      "symbol": "CheckNameArgInParams",
+      "pattern": "private func CheckNameArgInParams(diag: Option<BasicDiagnosticEngine>, arg: FuncArg, arg"
+    },
+    {
+      "model": "named_sort_commutes",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1832,
+      "symbol": "SortCallArgumentByParamOrder",
+      "pattern": "private func SortCallArgumentByParamOrder(fd: FuncDecl, ce: CallExpr, out: ArrayList<Opt"
+    },
+    {
+      "model": "named_mode_alignment",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 1532,
+      "symbol": "ModeArgumentIndex",
+      "pattern": "private func ModeArgumentIndex(fd: FuncDecl, call: CallExpr, i: Int64): Int64 {"
+    },
+    {
+      "model": "positional_fast_path",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 268,
+      "symbol": "CheckArgsWithParamName",
+      "pattern": "private func CheckArgsWithParamName(typeManager: TypeManager, diag: Option<BasicDiagnost"
+    },
+    {
+      "model": "cached_arity_boundary",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 3725,
+      "symbol": "CheckArgsWithParamNameWithSig",
+      "pattern": "private func CheckArgsWithParamNameWithSig(typeManager: TypeManager, diag: Option<BasicD"
+    },
+    {
+      "model": "cached_defaults_marks",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 3725,
+      "symbol": "CheckArgsWithParamNameWithSig",
+      "pattern": "private func CheckArgsWithParamNameWithSig(typeManager: TypeManager, diag: Option<BasicD"
+    },
+    {
+      "model": "lambda_cache_invalidation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 197,
+      "symbol": "ClearInvalidTypeCheckCache",
+      "pattern": "private func ClearInvalidTypeCheckCache(ctx: ASTContext, le: LambdaExpr, target: Ty): Un"
+    },
+    {
+      "model": "lambda_incompatible",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 35,
+      "symbol": "IsLambdaIncompatible",
+      "pattern": "private func IsLambdaIncompatible(le: LambdaExpr, paramsMismatched: Bool): Bool {"
+    },
+    {
+      "model": "lambda_arity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 554,
+      "symbol": "TypeChecker.ChkLamParamTys",
+      "pattern": "private func ChkLamParamTys(ctx: ASTContext, le: LambdaExpr, formal: FuncTy,"
+    },
+    {
+      "model": "lambda_parameter_variance",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 554,
+      "symbol": "TypeChecker.ChkLamParamTys",
+      "pattern": "private func ChkLamParamTys(ctx: ASTContext, le: LambdaExpr, formal: FuncTy,"
+    },
+    {
+      "model": "lambda_mode_inference",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 554,
+      "symbol": "TypeChecker.ChkLamParamTys",
+      "pattern": "private func ChkLamParamTys(ctx: ASTContext, le: LambdaExpr, formal: FuncTy,"
+    },
+    {
+      "model": "lambda_body_validity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 601,
+      "symbol": "TypeChecker.ChkLamBody",
+      "pattern": "private func ChkLamBody(ctx: ASTContext, funcBody: FuncBody): Bool {"
+    },
+    {
+      "model": "lambda_bidirectional_commit",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 614,
+      "symbol": "TypeChecker.ChkLamExpr",
+      "pattern": "internal func ChkLamExpr(ctx: ASTContext, target: Ty, le: LambdaExpr): Bool {"
+    },
+    {
+      "model": "lambda_result_refinement",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 614,
+      "symbol": "TypeChecker.ChkLamExpr",
+      "pattern": "internal func ChkLamExpr(ctx: ASTContext, target: Ty, le: LambdaExpr): Bool {"
+    },
+    {
+      "model": "inout_target_domain",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/CallArguments.cj",
+      "line": 72,
+      "symbol": "TypeChecker.ChkFuncArgWithInout",
+      "pattern": "private func ChkFuncArgWithInout(ctx: ASTContext, target: Ty, arg: FuncArg): Bool {"
+    },
+    {
+      "model": "lambda_reinference_frame",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/LambdaExpr.cj",
+      "line": 237,
+      "symbol": "TypeChecker.ResetLambdaForReinfer",
+      "pattern": "private func ResetLambdaForReinfer(ctx: ASTContext, le: LambdaExpr): Unit {"
+    },
+    {
+      "model": "context_cache_separation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeCheckCache.cj",
+      "line": 225,
+      "symbol": "TypeChecker.CheckWithEffectiveCache",
+      "pattern": "internal func CheckWithEffectiveCache(ctx: ASTContext, target: Ty, arg: FuncArg,"
+    },
+    {
+      "model": "unsolved_negative_cache",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckExpr/TypeCheckCache.cj",
+      "line": 209,
+      "symbol": "TypeChecker.CheckWithNegCache",
+      "pattern": "internal func CheckWithNegCache(ctx: ASTContext, target: Ty, expr: Expr): Bool {"
+    },
+    {
+      "model": "named_defaults_trace",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckCall.cj",
+      "line": 3725,
+      "symbol": "CheckArgsWithParamNameWithSig",
+      "pattern": "private func CheckArgsWithParamNameWithSig(typeManager: TypeManager, diag: Option<BasicD"
+    },
+    {
+      "model": "enum_constructor_separation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 179,
+      "symbol": "PatternCtor.IsCoveredBy",
+      "pattern": "public func IsCoveredBy(typeManager: TypeManager, other: PatternCtor): Bool {"
+    },
+    {
+      "model": "enum_shape_equivalence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 179,
+      "symbol": "PatternCtor.IsCoveredBy",
+      "pattern": "public func IsCoveredBy(typeManager: TypeManager, other: PatternCtor): Bool {"
+    },
+    {
+      "model": "bool_exhaustiveness",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 179,
+      "symbol": "PatternCtor.IsCoveredBy",
+      "pattern": "public func IsCoveredBy(typeManager: TypeManager, other: PatternCtor): Bool {"
+    },
+    {
+      "model": "wildcard_precedence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 179,
+      "symbol": "PatternCtor.IsCoveredBy",
+      "pattern": "public func IsCoveredBy(typeManager: TypeManager, other: PatternCtor): Bool {"
+    },
+    {
+      "model": "open_enum_remainder",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 722,
+      "symbol": "UsefulnessChecker.SplitWildcard",
+      "pattern": "private static func SplitWildcard(typeManager: TypeManager, ty: Ty, matrix: PatternMatri"
+    },
+    {
+      "model": "wildcard_boolean_partition",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 722,
+      "symbol": "UsefulnessChecker.SplitWildcard",
+      "pattern": "private static func SplitWildcard(typeManager: TypeManager, ty: Ty, matrix: PatternMatri"
+    },
+    {
+      "model": "integer_literal_equivalence",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 938,
+      "symbol": "LitConstExprEq",
+      "pattern": "private func LitConstExprEq(left: LitConstExpr, right: LitConstExpr): Bool {"
+    },
+    {
+      "model": "integer_typed_distinction",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 938,
+      "symbol": "LitConstExprEq",
+      "pattern": "private func LitConstExprEq(left: LitConstExpr, right: LitConstExpr): Bool {"
+    },
+    {
+      "model": "pattern_disjointness",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 321,
+      "symbol": "DestructedPattern.IsUnreachableTypePattern",
+      "pattern": "public func IsUnreachableTypePattern(typeManager: TypeManager): Bool {"
+    },
+    {
+      "model": "generic_pattern_conservative",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 321,
+      "symbol": "DestructedPattern.IsUnreachableTypePattern",
+      "pattern": "public func IsUnreachableTypePattern(typeManager: TypeManager): Bool {"
+    },
+    {
+      "model": "nested_irrefutability",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 342,
+      "symbol": "DestructedPattern.AllWildcard",
+      "pattern": "public func AllWildcard(): Bool {"
+    },
+    {
+      "model": "tuple_column_elimination",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 360,
+      "symbol": "DestructedPattern.CanSpecialize",
+      "pattern": "public func CanSpecialize(typeManager: TypeManager, otherCtor: PatternCtor): Bool {"
+    },
+    {
+      "model": "tuple_field_zip",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 389,
+      "symbol": "DestructedPattern.FromTuplePattern",
+      "pattern": "private static func FromTuplePattern(typeManager: TypeManager, pattern: TuplePattern): D"
+    },
+    {
+      "model": "enum_field_arity",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 402,
+      "symbol": "DestructedPattern.FromEnumPattern",
+      "pattern": "private static func FromEnumPattern(typeManager: TypeManager, pattern: EnumPattern): Des"
+    },
+    {
+      "model": "wildcard_expansion",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 458,
+      "symbol": "DestructedPattern.SpecializeWildcard",
+      "pattern": "private static func SpecializeWildcard(ty: Ty, ctor: PatternCtor): ArrayList<DestructedP"
+    },
+    {
+      "model": "replace_head_frame",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 521,
+      "symbol": "PatternStack.ReplaceHead",
+      "pattern": "public func ReplaceHead(newHead: DestructedPattern): PatternStack {"
+    },
+    {
+      "model": "specialize_apply_inverse",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 533,
+      "symbol": "PatternStack.Specialize",
+      "pattern": "public func Specialize(ctor: PatternCtor): PatternStack {"
+    },
+    {
+      "model": "apply_stack_conservation",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 549,
+      "symbol": "PatternStack.Apply",
+      "pattern": "public func Apply(ctor: PatternCtor, ty: Ty): PatternStack {"
+    },
+    {
+      "model": "apply_read_bounds",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 549,
+      "symbol": "PatternStack.Apply",
+      "pattern": "public func Apply(ctor: PatternCtor, ty: Ty): PatternStack {"
+    },
+    {
+      "model": "matrix_wildcard_rows",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 609,
+      "symbol": "PatternMatrix.HeadsAllWildcard",
+      "pattern": "public func HeadsAllWildcard(): Bool {"
+    },
+    {
+      "model": "matrix_specialization",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 621,
+      "symbol": "PatternMatrix.Specialize",
+      "pattern": "public func Specialize(typeManager: TypeManager, ctor: PatternCtor): PatternMatrix {"
+    },
+    {
+      "model": "matrix_empty_vector",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 687,
+      "symbol": "UsefulnessChecker.FindWitnesses",
+      "pattern": "public func FindWitnesses(vec: PatternStack): ArrayList<PatternStack> {"
+    },
+    {
+      "model": "guarded_rows",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 972,
+      "symbol": "CheckMatchExprHasSelectorExhaustivenessAndReachability",
+      "pattern": "public func CheckMatchExprHasSelectorExhaustivenessAndReachability("
+    },
+    {
+      "model": "sealed_leaf_closed",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 905,
+      "symbol": "IsClosedSealedLeaf",
+      "pattern": "private func IsClosedSealedLeaf(ty: ClassLikeTy, decl: ClassLikeDecl): Bool {"
+    },
+    {
+      "model": "sealed_root_closed",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 898,
+      "symbol": "IsClosedSealedRoot",
+      "pattern": "private func IsClosedSealedRoot(ty: ClassLikeTy, decl: ClassLikeDecl): Bool {"
+    },
+    {
+      "model": "sealed_hierarchy_scope",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 909,
+      "symbol": "IsClosedSealedHierarchy",
+      "pattern": "private func IsClosedSealedHierarchy(ty: ClassLikeTy, currentPackage: Package, isRoot: B"
+    },
+    {
+      "model": "interval_split",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/ForInExpr.cj",
+      "line": 554,
+      "symbol": "ReArrangeForInRangeExpr",
+      "pattern": "private func ReArrangeForInRangeExpr(forInExpr: ForInExpr, rangeExpr: RangeExpr,"
+    },
+    {
+      "model": "interval_merge",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/ForInExpr.cj",
+      "line": 554,
+      "symbol": "ReArrangeForInRangeExpr",
+      "pattern": "private func ReArrangeForInRangeExpr(forInExpr: ForInExpr, rangeExpr: RangeExpr,"
+    },
+    {
+      "model": "interval_descending",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/ForInExpr.cj",
+      "line": 554,
+      "symbol": "ReArrangeForInRangeExpr",
+      "pattern": "private func ReArrangeForInRangeExpr(forInExpr: ForInExpr, rangeExpr: RangeExpr,"
+    },
+    {
+      "model": "interval_closed_endpoint",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/ForInExpr.cj",
+      "line": 554,
+      "symbol": "ReArrangeForInRangeExpr",
+      "pattern": "private func ReArrangeForInRangeExpr(forInExpr: ForInExpr, rangeExpr: RangeExpr,"
+    },
+    {
+      "model": "range_unit_stride",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/ForInExpr.cj",
+      "line": 323,
+      "symbol": "IsStepOne",
+      "pattern": "private func IsStepOne(rangeExpr: RangeExpr): Bool {"
+    },
+    {
+      "model": "enum_candidate_refinement",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckPattern.cj",
+      "line": 475,
+      "symbol": "CandidateMatchesEnumPattern",
+      "pattern": "private func CandidateMatchesEnumPattern(decl: Decl, pattern: EnumPattern): Bool {"
+    },
+    {
+      "model": "tuple_typing_specialization",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckPattern.cj",
+      "line": 1016,
+      "symbol": "ChkTuplePattern",
+      "pattern": "public func ChkTuplePattern(typeManager: TypeManager, ctx: ASTContext, target: Ty,"
+    },
+    {
+      "model": "private_constructor_visibility",
+      "repo": "cjcj",
+      "file": "packages/sema/src/TypeCheckPattern.cj",
+      "line": 927,
+      "symbol": "IsEnumConstructorVisibleAt",
+      "pattern": "private func IsEnumConstructorVisibleAt(ctx: ASTContext, decl: Decl, node: Node,"
+    },
+    {
+      "model": "nested_product_witness",
+      "repo": "cjcj",
+      "file": "packages/sema/src/PatternUsefulness.cj",
+      "line": 621,
+      "symbol": "PatternMatrix.Specialize",
+      "pattern": "public func Specialize(typeManager: TypeManager, ctor: PatternCtor): PatternMatrix {"
+    },
+    {
+      "model": "token_slice_clipping",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 24,
+      "symbol": "tokenListFromRange",
+      "pattern": "private func tokenListFromRange(input: ArrayList<Token>, start: Int64, finish: Int64): A"
+    },
+    {
+      "model": "token_splice_frontier",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 34,
+      "symbol": "replaceTokenSpan",
+      "pattern": "private func replaceTokenSpan(tokens: ArrayList<Token>, start: Int64, count: Int64, repl"
+    },
+    {
+      "model": "escape_lookahead",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 50,
+      "symbol": "preprocessTokens",
+      "pattern": "private func preprocessTokens(inputTokens: ArrayList<Token>, escapePosVec: ArrayList<Pos"
+    },
+    {
+      "model": "escape_locality",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 68,
+      "symbol": "isEscapedAt",
+      "pattern": "private func isEscapedAt(pos: Position, escapePosVec: ArrayList<Position>): Bool {"
+    },
+    {
+      "model": "macro_invocation_head",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 77,
+      "symbol": "hasMacroCallToEval",
+      "pattern": "func hasMacroCallToEval(moduleName: String, inputTokens: ArrayList<Token>, curIndex: Int"
+    },
+    {
+      "model": "bracket_depth_stop",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 121,
+      "symbol": "skipBracketedTokens",
+      "pattern": "private func skipBracketedTokens(tokens: ArrayList<Token>, startIndex: Int64, openKind: "
+    },
+    {
+      "model": "token_end_boundary",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 164,
+      "symbol": "calculateEndIdx",
+      "pattern": "private func calculateEndIdx(tokens: ArrayList<Token>, targetPos: Position): Int64 {"
+    },
+    {
+      "model": "parser_scope_injection",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 195,
+      "symbol": "toEvaluationParsedScopeKind",
+      "pattern": "private func toEvaluationParsedScopeKind(scope: ScopeKind): EvalParsedScopeKind {"
+    },
+    {
+      "model": "scope_phase_agreement",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansion.cj",
+      "line": 124,
+      "symbol": "toParsedScopeKind",
+      "pattern": "private func toParsedScopeKind(scope: ScopeKind): ParsedScopeKind {"
+    },
+    {
+      "model": "primary_parameter_hygiene",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 216,
+      "symbol": "isInPrimaryFuncParam",
+      "pattern": "private func isInPrimaryFuncParam(decl: Decl, mcPos: Position): Bool {"
+    },
+    {
+      "model": "interpolation_parent",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 141,
+      "symbol": "macroContextParent",
+      "pattern": "internal func macroContextParent(call: MacroCall): Option<MacroCall> {"
+    },
+    {
+      "model": "ancestor_context",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCall.cj",
+      "line": 642,
+      "symbol": "TraverseParentMacroNode",
+      "pattern": "public func TraverseParentMacroNode(mcNode: MacroCall, parentName: String): Bool {"
+    },
+    {
+      "model": "modal_pair_lookahead",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCommon.cj",
+      "line": 202,
+      "symbol": "isModalAfterAt",
+      "pattern": "internal func isModalAfterAt(tokens: ArrayList<Token>, at: Int64, requireAdjacent: Bool)"
+    },
+    {
+      "model": "modal_adjacency",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCommon.cj",
+      "line": 202,
+      "symbol": "isModalAfterAt",
+      "pattern": "internal func isModalAfterAt(tokens: ArrayList<Token>, at: Int64, requireAdjacent: Bool)"
+    },
+    {
+      "model": "retokenization_gap",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 667,
+      "symbol": "refreshNewTokensPosition",
+      "pattern": "private func refreshNewTokensPosition(originPos: ArrayList<Position>, tokensToParse: Arr"
+    },
+    {
+      "model": "combined_span_partition",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroEvaluation.cj",
+      "line": 1563,
+      "symbol": "ProcessCombinedToken",
+      "pattern": "public func ProcessCombinedToken(newTokens: ArrayList<Token>, token: Token, diag: Diagno"
+    },
+    {
+      "model": "interpolation_translation",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroProcess.cj",
+      "line": 116,
+      "symbol": "shiftedPosition",
+      "pattern": "private func shiftedPosition(pos: Position, start: Position, tokenBegin: Position): Posi"
+    },
+    {
+      "model": "position_map_first_writer",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroProcess.cj",
+      "line": 188,
+      "symbol": "RefreshNewTokensPos",
+      "pattern": "public func RefreshNewTokensPos(node: Node, sm: SourceManager, ci: MacroHost): Unit {"
+    },
+    {
+      "model": "expanded_span_chain",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroProcess.cj",
+      "line": 188,
+      "symbol": "RefreshNewTokensPos",
+      "pattern": "public func RefreshNewTokensPos(node: Node, sm: SourceManager, ci: MacroHost): Unit {"
+    },
+    {
+      "model": "raw_delimiter_width",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroCommon.cj",
+      "line": 87,
+      "symbol": "GetTokenLenth",
+      "pattern": "public func GetTokenLenth(originalSize: Int64, kind: TokenKind, delimiterNum: UInt32): I"
+    },
+    {
+      "model": "wire_position_domain",
+      "repo": "cjcj",
+      "file": "packages/macro/src/TokenSerialization.cj",
+      "line": 21,
+      "symbol": "appendPosition",
+      "pattern": "func appendPosition(out: ArrayList<UInt8>, file: UInt64, line: Int64, column: Int64): Un"
+    },
+    {
+      "model": "macro_cache_isolation",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansionCache.cj",
+      "line": 81,
+      "symbol": "independentExpansion",
+      "pattern": "func independentExpansion(call: MacroCall): Bool {"
+    },
+    {
+      "model": "library_cache_epoch",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansionCache.cj",
+      "line": 101,
+      "symbol": "MacroExpansionCache.Lookup",
+      "pattern": "func Lookup(call: MacroCall, remote: Bool, pure: Array<String>): Bool {"
+    },
+    {
+      "model": "macro_clear_barrier",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansionCache.cj",
+      "line": 127,
+      "symbol": "MacroExpansionCache.Store",
+      "pattern": "func Store(call: MacroCall): Unit {"
+    },
+    {
+      "model": "cache_token_span_identity",
+      "repo": "cjcj",
+      "file": "packages/macro/src/MacroExpansionCache.cj",
+      "line": 52,
+      "symbol": "keyTokens",
+      "pattern": "private func keyTokens(key: StringBuilder, tokens: ArrayList<Token>): Unit {"
+    },
+    {
+      "model": "coalesce_first_match",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+      "line": 54,
+      "symbol": "ConstructOptionMatch",
+      "pattern": "public func ConstructOptionMatch(selector: Expr, someExpr: Block, otherExpr: Block, some"
+    },
+    {
+      "model": "coalesce_lowering_domain",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/Coalescing.cj",
+      "line": 93,
+      "symbol": "DesugarForCoalescing",
+      "pattern": "public func DesugarForCoalescing(typeManager: TypeManager, expr: BinaryExpr): Unit {"
+    },
+    {
+      "model": "unit_insertion_idempotent",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/IfExpr.cj",
+      "line": 6,
+      "symbol": "InsertUnitForIfExpr",
+      "pattern": "private func InsertUnitForIfExpr(typeManager: TypeManager, expr: IfExpr): Unit {"
+    },
+    {
+      "model": "range_lowering_flags",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/RangeExpr.cj",
+      "line": 13,
+      "symbol": "CreateRangeExprArgs",
+      "pattern": "private func CreateRangeExprArgs(expr: RangeExpr, rangeTy: Ty): Option<ArrayList<FuncArg"
+    },
+    {
+      "model": "pipeline_evaluation_order",
+      "repo": "cjcj",
+      "file": "packages/sema/src/Desugar/AfterTypeCheck/BinaryExpr.cj",
+      "line": 33,
+      "symbol": "BlockifyFlowExpr",
+      "pattern": "private func BlockifyFlowExpr(expr: BinaryExpr): Unit {"
+    }
+  ]
+}

@@ -12,9 +12,9 @@ from chir_tv import BRANCHES, Package, symbols, validate
 from controls import CASES, mutate
 
 ROOT = Path(__file__).resolve().parent
-CJC = Path('/root/cj_build/wt_010_cjcj/target/release/bin/cjc')
-HOME = Path('/tmp/final_stack_v5/sdk/cangjie')
-ENV = dict(os.environ, TMPDIR='/root/cj_build/.tmp_work', CANGJIE_HOME=str(HOME))
+HOME = Path(os.getenv("CANGJIE_HOME", "sdk")).resolve()
+CJC = Path(os.getenv("CJC", HOME / "bin/cjc")).resolve()
+ENV = dict(os.environ, CANGJIE_HOME=str(HOME))
 ENV['LD_LIBRARY_PATH'] = ':'.join(filter(None, [
     str(HOME/'runtime/lib/linux_x86_64_cjnative'), str(HOME/'tools/lib'),
     ENV.get('LD_LIBRARY_PATH')]))

@@ -1,6 +1,6 @@
 # .cjo FlatBuffers serialization: proofs and source audit
 
-Source: `/tmp/wt_cjcj_integrated` at `5c5686f4f`. Run `python3 run_compiler_cjo_flatbuffers_abi.py`
+Source: `repos/cjcj` at `5c5686f4f`. Run `python3 run_compiler_cjo_flatbuffers_abi.py`
 (`-v` prints counterexamples, `--cjcj-root` selects another tree).
 
 ## What is proved

@@ -5,9 +5,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get('CJCJ_ROOT', '/root/cj_build/wt_010_cjcj'))
-SPEC = Path(os.environ.get('CANGJIE_SPEC_DOCS', '/tmp/cangjie_spec/docs'))
-SDK = Path(os.environ.get('CANGJIE_SDK', '/tmp/final_stack_v5/sdk/cangjie'))
+ROOT = Path(os.environ.get('CJCJ_ROOT', 'repos/cjcj'))
+SPEC = Path(os.environ.get('CANGJIE_SPEC_DOCS', 'repos/cangjie-spec/docs'))
+SDK = Path(os.environ.get('CANGJIE_SDK', os.getenv("CANGJIE_HOME", "sdk")))
 TMP = Path(os.environ.get('TMPDIR', tempfile.gettempdir()))
 CJC = ROOT/'target/release/bin/cjc'
 os.environ.setdefault('TMPDIR', str(TMP))

@@ -1,25 +1,24 @@
-# Wave 28 · cjcj-tools
+# Cjcj-tools
 
 **100 newly anchored files close the file-level gap.** The merged inventory covers 223/223 files in `packages/*/src/**`, 231/231 including nested LSP source roots, and 233/233 production Cangjie files across `packages/`. The seven discrepancies below are reproducible counterexamples to stronger claims. A successful run requires each witness to remain observable at this revision.
 
 ## Reproduce
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/tools_final_100pct/run.py
+python3 tla/tools_final_100pct/run.py
 ```
 
-The runner uses Python 3 and Z3 (tested with 5.5.0). It reads `/root/cj_build/wt_010_tools` at revision `985f9bad987f898278bec15630207dc1d09b08fa`. Set `CJCJ_TOOLS_ROOT` for another checkout of the same sources. It also reads the two baseline locations below. The default run makes no native builds.
+The runner uses Python 3 and Z3 (tested with 5.5.0). It reads `repos/cjcj-tools` at revision `985f9bad987f898278bec15630207dc1d09b08fa`. Set `CJCJ_TOOLS_ROOT` for another checkout of the same sources. It also reads the two baseline locations below. The default run makes no native builds.
 
-The verified run exited 0 with **88 models, 61 SMT proofs, 11 finite state machines, 6,689 enumerated cases, 39 rejected controls and 7 discrepancy witnesses**. All 139 new file/symbol pairs passed declaration checks. The repository's `check_source_anchors.py`, run separately on a temporary copy of the Wave 28 manifest alone with `--no-siblings --require-all --tools /root/cj_build/wt_010_tools`, reported 100 passed, 0 failed and 0 skipped.
+The verified run exited 0 with **88 models, 61 SMT proofs, 11 finite state machines, 6,689 enumerated cases, 39 rejected controls and 7 discrepancy witnesses**. All 139 new file/symbol pairs passed declaration checks. The repository's `check_source_anchors.py`, run separately on a temporary copy of this suite’s manifest alone with `--no-siblings --require-all --tools repos/cjcj-tools`, reported 100 passed, 0 failed and 0 skipped.
 
 ## Exact inventory
 
-The runner uses `scripts/coverage_report.py` from `/root/cj_build/cjcj-formal` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. It selects production `.cj` paths under `packages/`, excluding directories named `test`, `tests` or `unittest`, names starting with `test_` and names ending in `_test.cj`. Both implementations of the production `test.cj` command count.
+The runner uses `scripts/coverage_report.py` from `.` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. It selects production `.cj` paths under `packages/`, excluding directories named `test`, `tests` or `unittest`, names starting with `test_` and names ending in `_test.cj`. Both implementations of the production `test.cj` command count.
 
-It normalizes all 158 formal manifests through `check_source_anchors.extract_entries`, including repository aliases, and separately reads `/tmp/wave24_codex_formal/tools_cjpm_lint_fmt_cov_prof/anchors.json`. Intersecting with existing production paths yields 66 files from formal and 93 from Wave 24. They share 26. This leaves 233 − (66 + 93 − 26) = 100. The sorted `anchors.json` entries are the exact set difference. The runner rejects missing, duplicate or extra paths.
+It normalizes all 158 formal manifests through `check_source_anchors.extract_entries`, including repository aliases, and separately reads `tla/tools_cjpm_lint_fmt_cov_prof/anchors.json`. Intersecting with existing production paths yields 66 files from formal and 93 from They share 26. This leaves 233 − (66 + 93 − 26) = 100. The sorted `anchors.json` entries are the exact set difference. The runner rejects missing, duplicate or extra paths.
 
-| Package | Formal | Wave 24 additions | Wave 28 additions | Total |
+| Package | Formal | Prior additions | This suite | Total |
 |---|---:|---:|---:|---:|
 | cjcompat | 9 | 0 | 2 | 11 |
 | cjcov | 4 | 2 | 2 | 8 |
@@ -45,7 +44,7 @@ The feature model tests all 512 directed graphs on three features against all ei
 
 ## Discrepancies
 
-I checked the following cases with Cangjie 0.0.9 (cjcj), x86_64 Linux, using the SDK at `/root/verify_each_work/sdk` and temporary source copies under `TMPDIR`. F2, F3 and F7 used extracted function bodies with the dependencies described below. The automated witnesses in `run.py` use the pinned source and Python models. No production code was changed.
+I checked the following cases with Cangjie 0.0.9 (cjcj), x86_64 Linux, using the SDK at `$CANGJIE_HOME` and temporary source copies under `TMPDIR`. F2, F3 and F7 used extracted function bodies with the dependencies described below. The automated witnesses in `run.py` use the pinned source and Python models. No production code was changed.
 
 ### F1 · A failed pre-build child yields a successful hook
 
@@ -77,7 +76,7 @@ At `packages/cjpm/src/util/result.cj:130` the fold appends error elements. It de
 
 ## Baseline drift
 
-All 635 distinct prior file/symbol pairs on present production paths pass the formal repository's symbol-presence check. The 139 newly declared pairs bring that total to 774. The baseline also contains ten unmatched regular expressions on four present files. These affect earlier pattern checks independently of the file-set calculation. The runner reports them separately and requires all Wave 28 patterns to match.
+All 635 distinct prior file/symbol pairs on present production paths pass the formal repository's symbol-presence check. The 139 newly declared pairs bring that total to 774. The baseline also contains ten unmatched regular expressions on four present files. These affect earlier pattern checks independently of the file-set calculation. The runner reports them separately and requires all of this suite’s patterns to match.
 
 | Present source location | Earlier pattern mismatch |
 |---|---|

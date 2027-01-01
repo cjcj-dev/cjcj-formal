@@ -1,4 +1,4 @@
-[cjcj] /root/cj_build/wt_010_cjcj
+[cjcj] repos/cjcj
 [anchors] 88 declarations in 22 cjcj files
 [FIND-FP] cangjie_spec Ch16 §const init L337 | cjcj packages/sema/src/ConstEvaluationChecker.cj:502 | class const init rejects a static var  probes=static-field  [static = True, variableIsVar = True]
 [FIND-UNSOUND] cangjie_spec Ch16 §Const Expressions L194 | cjcj packages/sema/src/ConstEvaluationChecker.cj:893 | indexing admits VArray as well as tuple  probes=varray-index varray-bad-arg  [operands = True, tuple = False, VArray = True]

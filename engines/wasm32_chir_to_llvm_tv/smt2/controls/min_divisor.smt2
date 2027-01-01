@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave7divTestHaa min_divisor
+; Wasm translation wasm32-js llvm @_CN6corpus7divTestHaa min_divisor
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -22,8 +22,8 @@
  (let (($x355 (= arg1 (_ bv0 8))))
  (let (($x362 (not $x355)))
  (let (($x228 (and true $x362)))
- (let ((?x274 (ite $x228 ?x357 (_ bv0 8))))
- (= src.value ?x274)))))))
+ (let ((?x147 (ite $x228 ?x357 (_ bv0 8))))
+ (= src.value ?x147)))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert

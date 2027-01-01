@@ -1253,7 +1253,7 @@ def check_anchors(stdx):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"),
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"),
                     help="cangjie-stdx checkout")
     args = ap.parse_args()
     stdx = args.stdx if args.stdx.is_dir() else None

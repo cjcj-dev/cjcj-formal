@@ -1,4 +1,4 @@
-; Wave 31 ssa @_CN4wave5stepsHii phi_start
+; CHIR translation ssa @_CN6corpus5stepsHii phi_start
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -36,8 +36,8 @@
 (assert
  (let (($x556 (bvsle arg1 (_ bv0 32))))
  (let ((?x377 (ite $x556 arg0 (_ bv0 32))))
- (let ((?x543 (bvmul arg0 (_ bv3 32))))
- (let ((?x166 (bvadd ?x543 (_ bv0 32))))
+ (let ((?x489 (bvmul arg0 (_ bv3 32))))
+ (let ((?x166 (bvadd ?x489 (_ bv0 32))))
  (let (($x621 (bvsle arg1 (_ bv1 32))))
  (let (($x746 (not $x556)))
  (let (($x684 (and $x746 $x621)))
@@ -90,8 +90,8 @@
 (assert
  (let (($x621 (bvsle arg1 (_ bv1 32))))
  (let ((?x585 (ite $x621 arg0 (_ bv0 32))))
- (let ((?x543 (bvmul arg0 (_ bv3 32))))
- (let ((?x481 (bvadd ?x543 (_ bv1 32))))
+ (let ((?x489 (bvmul arg0 (_ bv3 32))))
+ (let ((?x481 (bvadd ?x489 (_ bv1 32))))
  (let (($x575 (bvsle arg1 (_ bv2 32))))
  (let (($x39 (not $x621)))
  (let (($x533 (and $x39 $x575)))

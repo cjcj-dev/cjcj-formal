@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave8sameSizeHRNat6StringEY2_ sameSize
+; Wasm translation wasm32-js llvm @_CN6corpus8sameSizeHRNat6StringEY2_ sameSize
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -53,12 +53,12 @@
  (let (($x1061 (and true $x1063)))
  (let (($x1062 (and true (bvult (bvadd arg1.base (_ bv8 32)) arg1.base))))
  (let (($x52 (and (distinct (bvand (bvadd arg0.base (_ bv8 32)) (_ bv0 32)) (_ bv0 32)) true)))
- (let (($x122 (and true $x52)))
+ (let (($x138 (and true $x52)))
  (let ((?x88 (bvadd arg0.base (_ bv8 32))))
  (let (($x97 (bvult ?x88 arg0.base)))
  (let (($x106 (and true $x97)))
  (let (($x1172 (= dst.class (_ bv3 2))))
- (let (($x412 (or $x1172 $x101 $x101 $x101 $x106 $x122 $x101 $x101 $x101 $x1062 $x1061 $x101 $x101 $x101 $x101)))
+ (let (($x412 (or $x1172 $x101 $x101 $x101 $x106 $x138 $x101 $x101 $x101 $x1062 $x1061 $x101 $x101 $x101 $x101)))
  (= dst.invalid $x412)))))))))))))
 (assert
  (let (($x479 (= dst.class (_ bv0 2))))

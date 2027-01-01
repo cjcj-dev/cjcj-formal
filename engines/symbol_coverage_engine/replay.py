@@ -13,14 +13,14 @@ import tempfile
 from itertools import chain
 from pathlib import Path
 
-from symbol_coverage import BUILD, FORMAL, HERE, REPOS, checkout, digest, fingerprint, sources
+from symbol_coverage import FORMAL, HERE, REPOS, checkout, digest, fingerprint, sources
 
 sys.path.insert(0, str(FORMAL / "scripts"))
 from stdlib_layout import witness_root
 
-TMP = BUILD / ".tmp_work"
+TMP = HERE / "runs"
 ROOTS = {k: checkout(k) for k in REPOS}
-ROOTS["llvm"] = Path(os.environ.get("LLVM_ROOT", BUILD / "wt_010_fix_w25_llvm")).resolve()
+ROOTS["llvm"] = Path(os.environ.get("LLVM_ROOT", FORMAL / "repos/cjcj-llvm")).resolve()
 
 
 def execute(task):

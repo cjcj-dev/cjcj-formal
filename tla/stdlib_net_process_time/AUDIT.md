@@ -1,6 +1,6 @@
 # std.net, std.process and std.time audit
 
-Source: `/root/cj_build/wt_009_stdlib` at `114939eb29`. The three packages are
+Source: `repos/cjcj-std` at `114939eb29`. The three packages are
 identical at `87eeeb9761`. Paths below are relative to `stdlib/libs/std/`.
 
 TLC and Python check bounded models of the source, not the compiled code. The
@@ -30,7 +30,7 @@ one finding also run on a real SDK is TIME-1. No stdlib file was changed.
 5. Line 991 uses `offset`. The result is 00:30 UTC, which prints as
    `02:30+02:00`.
 
-Confirmed with the SDK in `/tmp/final_stack_v5` (cjc 1.2.0-alpha.20260721165458;
+Confirmed with the SDK in `the SDK` (cjc 1.2.0-alpha.20260721165458;
 not shown to be built from this checkout):
 
     of(2026-10-25 01:30, Berlin)          -> 2026-10-25T02:30:00+02:00

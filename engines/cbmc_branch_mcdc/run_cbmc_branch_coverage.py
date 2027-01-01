@@ -18,7 +18,7 @@ from suite import DEFAULT, HERE, matrix, pinned
 sys.path.insert(0, str(HERE.parents[1] / 'scripts'))
 from stdlib_layout import witness_root
 
-os.environ['TMPDIR'] = os.environ.get('COVERAGE_TMPDIR', '/root/cj_build/.tmp_work')
+os.environ['TMPDIR'] = os.environ.get('COVERAGE_TMPDIR', tempfile.gettempdir())
 os.environ['LC_ALL'] = 'C'
 os.environ.pop('CJ_KEYLESS_DEBUG', None)
 os.environ['ASAN_OPTIONS'] = 'detect_leaks=0:halt_on_error=1'

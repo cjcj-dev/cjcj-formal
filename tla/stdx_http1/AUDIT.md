@@ -8,7 +8,7 @@ Source: cangjie-stdx `1d65f0de`, `src/stdx/net/http`. Four bugs are open.
 
 Each one was found by reading the source, is a counterexample in the model, and
 was reproduced over raw sockets on 2026-12-31 with the prebuilt SDK and stdx in
-`/tmp/final_stack_v5` (built 2026-12-30 17:04). The client, server, body and
+`the SDK` (built 2026-12-30 17:04). The client, server, body and
 buffered-connection files last changed in `46286475`, at 16:24 that day, so that
 build should match HEAD for this code. HEAD itself was not rebuilt.
 
@@ -122,7 +122,7 @@ The shipped `.cfg` sets all of them to TRUE, so a passing run describes the fixe
 protocol, not HEAD. TLC 2.19 and the Python checker both find 32,517 distinct
 states there and 131,496 with the four missing protections off.
 
-    python3 bfs_stdx_http1.py --stdx /tmp/wt_stdx_enc_log
+    python3 bfs_stdx_http1.py --stdx repos/cjcj-stdx
 
 Exit status 0 means the checks passed. Bugs still in the source are printed as
 `[FIND]` and do not change it.

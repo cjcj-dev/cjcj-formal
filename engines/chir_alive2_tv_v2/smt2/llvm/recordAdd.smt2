@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9recordAddHRNY_6RecordE recordAdd
+; CHIR translation llvm @_CN6corpus9recordAddHRNY_6RecordE recordAdd
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

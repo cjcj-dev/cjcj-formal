@@ -1,15 +1,14 @@
-# Wave 26 compiler verification
+# Compiler verification
 
 The runner verifies **65 newly anchored implementation files** plus 18 newly anchored test fixtures. It also uses 27 previously anchored implementation dependencies. The 110 files contain 250 pinned symbol locations at cjcj revision `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`.
 
 ## Reproduce
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/codegen_driver_remaining_100pct/run.py
+python3 llvm_smt/codegen_driver_remaining_100pct/run.py
 ```
 
-Python 3 and the `z3` module are required. The default read-only checkout is `/root/cj_build/wt_010_cjcj`. Set `CJCJ_ROOT` to check an identical tree elsewhere. The runner verifies file digests and declaration lines before evaluating any proof. The reference run exited 0 with 61 SMT proofs, five finite state machines and 34 rejected controls.
+Python 3 and the `z3` module are required. The default read-only checkout is `repos/cjcj`. Set `CJCJ_ROOT` to check an identical tree elsewhere. The runner verifies file digests and declaration lines before evaluating any proof. The reference run exited 0 with 61 SMT proofs, five finite state machines and 34 rejected controls.
 
 ## Discrepancies
 
@@ -35,7 +34,7 @@ These three observations have explicit checks. A source change requires reviewin
 
 ## Coverage and evidence
 
-The inventory used `check_source_anchors.extract_entries` and a conservative scan for literal package source paths in the 158 manifests under `/root/cj_build/cjcj-formal` and 10 under `/tmp/wave24_codex_formal`. Other available Wave 25 manifests were also excluded from new coverage. The runner uses the recorded baseline classification so it can run independently after integration.
+The inventory used `check_source_anchors.extract_entries` and a conservative scan for literal package source paths in the existing manifests. Other available manifests were also excluded from new coverage. The runner uses the recorded baseline classification so it can run independently after integration.
 
 | Package | New implementation | New fixtures | Prior dependencies |
 |---|---:|---:|---:|

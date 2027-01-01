@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Source-level Cangjie and native formal coverage. No imports from the scanned trees.
 
-Run without flags on the wave29 host. --rt/--cjcj/--stdlib/--stdx/--tools
+The --rt/--cjcj/--stdlib/--stdx/--tools options
 accept either checkouts or scan directories. --formal selects the suite tree.
 Evidence is read-only. Without matching replay receipts only L0/L1 are possible.
 """
@@ -20,18 +20,18 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BUILD = Path("/root/cj_build")
-os.environ.setdefault("TMPDIR", tempfile.gettempdir())
-FORMAL = HERE.parents[1] if HERE.parent.name == "engines" else (HERE.parent if HERE.name == "scripts" else BUILD / "cjcj-formal")
+FORMAL = HERE.parents[1]
 REPOS = {
-    "rt": ("cjcj-runtime", "wt_010_int_rt", "packages"),
-    "cjcj": ("cjcj", "wt_010_int_cjcj", "packages"),
+    "rt": ("cjcj-runtime", "RT_ROOT", "packages"),
+    "cjcj": ("cjcj", "CJCJ_ROOT", "packages"),
     # The third field is a receipt key, also used by the frozen VCGen inventories.
-    "stdlib": ("cjcj-std", "wt_010_int_stdlib", "stdlib/libs/std"),
-    "stdx": ("cjcj-stdx", "wt_010_perf_stdx_v2", "src/stdx"),
-    "tools": ("cjcj-tools", "wt_010_int_tools", "packages"),
+    "stdlib": ("cjcj-std", "STDLIB_ROOT", "stdlib/libs/std"),
+    "stdx": ("cjcj-stdx", "STDX_ROOT", "src/stdx"),
+    "tools": ("cjcj-tools", "TOOLS_ROOT", "packages"),
 }
 LEVELS = ("L0", "L1", "L2", "L3")
+# A BFS summary and a satisfiable type equality do not witness the same property.
+UNPAIRED_SUITES = {"tla/compiler_sema_generics_coherence"}
 CJ_DECISIONS = frozenset("if match case while for && || ??".split())
 C_DECISIONS = frozenset("if switch case while for && || ?".split())
 TOKEN = re.compile(r'''//[^\n]*|/\*|\#+["']|"""|'{3}|["']|`[^`\n]+`|\w+|&&|\|\||\?\?|::|=>|<:|\S''')
@@ -340,13 +340,13 @@ def production(path):
 
 
 def checkout(key):
-    name, fallback, _ = REPOS[key]
-    if root := os.environ.get(key.upper() + "_ROOT"):
+    name, variable, _ = REPOS[key]
+    if root := os.environ.get(variable):
         return Path(root).resolve()
     for candidate in (FORMAL / "repos" / name, FORMAL.parent / name):
         if candidate.is_dir():
             return candidate.resolve()
-    return (BUILD / fallback).resolve()
+    return FORMAL / "repos" / name
 
 
 def checkout_path(key, rel):
@@ -491,14 +491,13 @@ def resolve(rows, ref, lines):
     return candidates, "matched"
 
 
-def manifests(formal, wave24=None, wave25=None):
+def manifests(formal, extra_suites=None):
     for sub in ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix"):
         for path in sorted((formal / sub).rglob("anchors.json")):
             yield path.parent.relative_to(formal).as_posix(), path
-    for label, root in [("wave24", wave24), ("wave25", wave25)]:
-        if root and Path(root).is_dir():
-            for path in sorted(Path(root).glob("*/**/anchors.json")):
-                yield label + "/" + path.parent.relative_to(root).as_posix(), path
+    if extra_suites:
+        for path in sorted(extra_suites.glob("*/anchors.json")):
+            yield "external/" + path.parent.name, path
 
 
 def digest(path):
@@ -576,7 +575,7 @@ def score(files, args):
     def current(key, rel):
         return checks.get(key + "/" + rel) == files[key, rel]["sha256"]
 
-    for suite, path in manifests(args.formal, args.wave24, args.wave25):
+    for suite, path in manifests(args.formal, args.extra_suites):
         run = runs.get(suite, {})
         valid = bool(run) and run.get("suite_hash") == fingerprint(path.parent)
         models = (
@@ -584,6 +583,7 @@ def score(files, args):
             if (
                 valid
                 and run.get("exit_code") == 0
+                and suite not in UNPAIRED_SUITES
                 and not suite.startswith(("cbmc", "abi_matrix"))
                 and "mc_binary_lowering" not in suite
             )
@@ -909,8 +909,7 @@ def main(argv=None):
     for key, (_, wt, _) in REPOS.items():
         parser.add_argument("--" + key, type=Path, default=checkout(key))
     parser.add_argument("--formal", type=Path, default=FORMAL)
-    for n in (24, 25):
-        parser.add_argument(f"--wave{n}", type=Path, default=None)
+    parser.add_argument("--extra-suites", type=Path)
     parser.add_argument("--json", type=Path, default=HERE / "coverage_summary.json")
     parser.add_argument("--markdown", type=Path, default=HERE / "SYMBOL_COVERAGE_REPORT.md")
     parser.add_argument("--evidence", type=Path, default=HERE / "verification_evidence.json")

@@ -4,19 +4,19 @@ Run the suite with Python 3.10+ and the z3-solver Python package.
 
 ```sh
 ./run_stdlib_convert_reflect_rt.py
-./run_stdlib_convert_reflect_rt.py --stdlib /root/cj_build/wt_010_stdlib
-STDLIB_ROOT=/root/cj_build/wt_010_stdlib ./run_stdlib_convert_reflect_rt.py
+./run_stdlib_convert_reflect_rt.py --stdlib repos/cjcj-std
+STDLIB_ROOT=repos/cjcj-std ./run_stdlib_convert_reflect_rt.py
 ```
 
 The argument overrides the environment variable. Both name the repository checkout.
-The default is `/root/cj_build/wt_010_stdlib`. Source paths in the report are relative to this checkout.
+The default is `repos/cjcj-std`. Source paths in the report are relative to this checkout.
 This tree uses flat package directories. Timer lives in `std/sync`, ThreadGroup in
 `std/concurrent`, and the decimal and Bool renderers in `std/core`.
 
 The runner reads the anchored files and checks symbols, guard expressions and
 selected constants and tables. It never builds the stdlib, calls its native
-functions or starts real timers. TLC uses the JRE and jar in `/tmp/npt_tlc_dl`,
-with a PATH fallback for Java. The runner creates and removes a private scratch
+functions or starts real timers. TLC uses Java and `TLC_JAR` or `TLA2TOOLS_JAR`.
+The runner creates and removes a private scratch
 directory here for each TLC run. Missing TLC tools produce an explicit skip.
 Source drift, a failed invariant, a missed mutation or an unexpected solver
 result (including unknown) fails the run. A `[FIND]` is informational.

@@ -5,7 +5,7 @@
 (* cross-compilation host-macro vs target artifact isolation, incremental  *)
 (* fingerprint cutoff, and parallel build DAG topological scheduling.      *)
 (*                                                                         *)
-(* Anchored to /root/cj_build/wt_010_tools/packages/cjpm/src/:             *)
+(* Anchored to repos/cjcj-tools/packages/cjpm/src/:             *)
 (*   - config/workspace.cj (verifyMembers/verifyBuildMembers/TestMembers)  *)
 (*   - config/lock.cj & config/dependencies.cj (ModuleLock, isAlternative) *)
 (*   - implement/dep_engine.cj & dep_model.cj & update.cj                  *)

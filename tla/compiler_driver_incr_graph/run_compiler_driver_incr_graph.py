@@ -13,7 +13,7 @@ from time import monotonic
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/tmp/wt_cjcj_integrated")).resolve()
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj")).resolve()
 
 
 def require(ok, message):
@@ -46,7 +46,7 @@ def launcher():
     jars = [HERE / "tla2tools.jar", HERE.parents[1] / "tla2tools.jar",
             Path("/usr/share/java/tla2tools.jar"), Path("/opt/tla2tools.jar"),
             Path("/usr/local/lib/tla2tools.jar")]
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     if (cache.is_dir() and not cache.is_symlink() and cache.stat().st_uid == os.getuid()
             and not cache.stat().st_mode & 0o022):
         jars.append(cache / "tla2tools.jar")

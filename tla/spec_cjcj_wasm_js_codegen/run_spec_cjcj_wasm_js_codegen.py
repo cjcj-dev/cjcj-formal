@@ -181,7 +181,7 @@ def parse_dump(file):
 
 
 def check_tlc(seen):
-    dist = Path(os.getenv("TLC_HOME", "/tmp/npt_tlc_dl")).resolve()
+    dist = Path(os.getenv("TLC_HOME", ".tools/tla")).resolve()
     java = os.getenv("JAVA") or (str(dist / "jre/bin/java") if (dist / "jre/bin/java").is_file() else shutil.which("java") or "java")
     jar = next((p for p in (os.getenv("TLA2TOOLS_JAR"), str(dist / "tla2tools.jar"), "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), None)
     require(bool(jar), "tla2tools.jar not found")
@@ -252,7 +252,7 @@ def check_tlc(seen):
 def main():
     start = time.monotonic()
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--cjcj", type=Path, default=os.getenv("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+    p.add_argument("--cjcj", type=Path, default=os.getenv("CJCJ_ROOT", "repos/cjcj"))
     p.add_argument(
         "--native",
         choices=("auto", "on", "off"),

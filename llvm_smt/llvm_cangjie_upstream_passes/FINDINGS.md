@@ -1,7 +1,7 @@
-# Wave 25 Audit Findings — `llvm_cangjie_upstream_passes`
+# Audit Findings — `llvm_cangjie_upstream_passes`
 
-- **Repository**: `cjcj-llvm` (`/root/cj_build/wt_cjcj_llvm_009`, HEAD `f9cdabdf87147eb786b62c9c3b05a5f84d4fef0e`, upstream `llvmorg-23.1.8`)
-- **Tooling**: `/root/cj_build/build_wt_cjcj_llvm_009/bin/{opt,llc,llvm-readobj}` + Z3 SMT (`run.py` / `probes.py`)
+- **Repository**: `cjcj-llvm` (`repos/cjcj-llvm`, HEAD `f9cdabdf87147eb786b62c9c3b05a5f84d4fef0e`, upstream `llvmorg-23.1.8`)
+- **Tooling**: `repos/cjcj-llvm/build/bin/{opt,llc,llvm-readobj}` + Z3 SMT (`run.py` / `probes.py`)
 - **Summary**: **6 real defects / discrepancies** identified and reproduced against the pinned fork (5 functional/lowering defects, 1 low-severity debug-info ID guard omission).
 
 ---

@@ -1,6 +1,6 @@
 # Audit Report: `cjcj` Sema Definite Init, Visibility/Sealed, Extend Coherence & Const Eval
 
-This directory contains Z3 SMT formal models, proofs, negative controls, and bug-finding witnesses auditing four core subsystems of `cjcj` semantic analysis and compile-time constant evaluation against `/tmp/wt_cjcj_integrated`.
+This directory contains Z3 SMT formal models, proofs, negative controls, and bug-finding witnesses auditing four core subsystems of `cjcj` semantic analysis and compile-time constant evaluation against `repos/cjcj`.
 
 ## Formal Proofs Summary
 

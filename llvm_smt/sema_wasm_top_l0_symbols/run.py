@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Wave 30 replay. Requires Python 3 and z3-solver."""
+"""Read-only symbol replay. Requires Python 3 and z3-solver."""
 
 import os
 import sys
@@ -7,7 +7,7 @@ import sys
 sys.dont_write_bytecode = True
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import sema
-import tables30
+import symbol_tables
 import trees
 import wasm
 from core import bind, counts, require, rows, run_model
@@ -16,11 +16,11 @@ from core import bind, counts, require, rows, run_model
 def main():
     bind()
     models = [
-        tables30.encode,
-        tables30.decode,
-        tables30.ids,
-        tables30.runtime,
-        tables30.reflect,
+        symbol_tables.encode,
+        symbol_tables.decode,
+        symbol_tables.ids,
+        symbol_tables.runtime,
+        symbol_tables.reflect,
         trees.make,
         trees.copying,
         trees.hashing,

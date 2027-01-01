@@ -17,6 +17,8 @@ from pathlib import Path
 import check_rt_api_mem_asm_smt as smt
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from tlc_runner import find_java_jar
 MODEL = "RtApiMemAsm"
 FAULTS = ("baseline", "busy shutdown", "stale CAS", "lost link", "wrong context", "guard floor")
 COLD = ("api", "off", 0, frozenset(), False, 0, 0, (0, 0), 0)
@@ -177,11 +179,8 @@ def bfs(fault):
 
 
 def tlc(expected):
-    cache = Path("/tmp/npt_tlc_dl")
-    java = cache / "jre/bin/java"
-    jar = cache / "tla2tools.jar"
-    exe = str(java) if java.is_file() else shutil.which("java")
-    if not exe or not jar.is_file():
+    exe, jar = find_java_jar()
+    if not exe:
         print("[SKIP] TLC unavailable, checked Python BFS and mutants")
         return
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:

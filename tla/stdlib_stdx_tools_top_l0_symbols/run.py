@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 30 suite 4. Read-only replay, independent of the working directory."""
+"""Read-only replay, independent of the working directory."""
 import os
 import sys
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())

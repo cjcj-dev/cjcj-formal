@@ -1,11 +1,11 @@
 # Wasm and JS codegen verification
 
-The reference checkout is cjcj `a406e35d394dde2082eaf6bf903c325e34c054ae`. Run from this directory with Python 3.10+, z3-solver 4.13.3 or newer, Node with Wasm EH support, and the Java/TLC bundle at `/tmp/npt_tlc_dl`.
+The reference checkout is cjcj `a406e35d394dde2082eaf6bf903c325e34c054ae`. Run from this directory with Python 3.10+, z3-solver 4.13.3 or newer, Node with Wasm EH support, and the Java/TLC bundle at `TLC_HOME`.
 
 ```sh
 python3 run_spec_cjcj_wasm_js_codegen.py
-python3 run_spec_cjcj_wasm_js_codegen.py --cjcj /root/cj_build/wt_010_cjcj --native on
-CJCJ_ROOT=/root/cj_build/wt_010_cjcj python3 run_spec_cjcj_wasm_js_codegen.py --native off
+python3 run_spec_cjcj_wasm_js_codegen.py --cjcj repos/cjcj --native on
+CJCJ_ROOT=repos/cjcj python3 run_spec_cjcj_wasm_js_codegen.py --native off
 python3 check_spec_wasm_js_codegen_smt.py
 ```
 
@@ -21,7 +21,7 @@ For a reference relation R and a modeled lowering L, soundness excludes any inpu
 * Python replays the straight-line Wasm builder calls in the 27 runtime bodies with independent module and LEB encoders. V8 validates their instruction and stack types, compares every valid scalar against Node UTF-8, checks all surrogate traps, and exercises allocation, page growth and malformed modules. The EH modules are independent witnesses for the dialect rules.
 * Native mode compiles the three wasmemit sources, browser token scanner and glue, frontend length helpers and P3 encoder/checker together with `native_probe.cj`. It uses the checkout's existing CHIR, lexer and supporting archives and two runtime shims. It exercises verified CHIR fixtures and actual Wasm outputs, including the wrapper with and without initialization. It also checks all 12 WIT scalar mappings against all four core scalar parameter types. This is a focused harness, without a full browser build or LLVM pipeline run.
 
-Native mode defaults to auto. It requires `cc`, a compatible Linux x86-64 SDK (`CJCJ_PROBE_SDK`, default `/root/verify_each_work/sdk`) and the checkout's `target/release` archives. Auto skips native compilation when the SDK or archives are absent. Use `--native on` to require it or `--native off` for a source-only checkout. Native mode builds and runs code from the selected checkout.
+Native mode defaults to auto. It requires `cc`, a compatible Linux x86-64 SDK (`CJCJ_PROBE_SDK`, default `$CANGJIE_HOME`) and the checkout's `target/release` archives. Auto skips native compilation when the SDK or archives are absent. Use `--native on` to require it or `--native off` for a source-only checkout. Native mode builds and runs code from the selected checkout.
 
 ## Scope and limits
 

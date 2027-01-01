@@ -1,4 +1,4 @@
-# Wave 31 · cjcj parser, macro, module and AST verification
+# Cjcj parser, macro, module and AST verification
 
 The suite checks 35 properties and rejects 35 implementation mutants. **Five independent defect witnesses** also reproduce against the prebuilt compiler libraries in the pinned worktree. The probe below exercises parser and AST APIs directly. It does not compile a user program through all compiler phases.
 
@@ -56,9 +56,9 @@ Set the invocation full name on a new `MacroExpandParam` to M and call `PrintNod
 
 ## Scope and replay
 
-Run `python3 /tmp/wave31_formal/cjcj_parse_macro_meta_top_l0/run.py` with Python 3 and z3-solver. The executable reads the manifest alongside itself and compiler files only from `/root/cj_build/wt_010_cjcj`. It checks source digests and declaration locations before replay.
+Run `python3 llvm_smt/cjcj_parse_macro_meta_top_l0/run.py` with Python 3 and z3-solver. The executable reads the manifest alongside itself and compiler files only from `repos/cjcj`. It checks source digests and declaration locations before replay.
 
-The compiler-wide top 50 in `cjcj-formal/engines/symbol_coverage_engine/SYMBOL_COVERAGE_REPORT.md` contains only ten entries from these packages. The matching `/root/cj_build/.tmp_work/coverage_summary.json` reports 25,054 cjcj symbols, 21,950 at L0. Filtering that inventory to L0 in the four packages and sorting by descending decision count, then path, line, column and qualified name, yields 15 AST, 9 modules, 8 parse and 3 macro declarations in 25 files. Rank 35 has 29 decisions. Rank 36 has 28. The selected symbols contain 1,621 decision points, a ranking measure only.
+The compiler-wide top 50 in `cjcj-formal/engines/symbol_coverage_engine/SYMBOL_COVERAGE_REPORT.md` contains only ten entries from these packages. The matching `$TMPDIR/coverage_summary.json` reports 25,054 cjcj symbols, 21,950 at L0. Filtering that inventory to L0 in the four packages and sorting by descending decision count, then path, line, column and qualified name, yields 15 AST, 9 modules, 8 parse and 3 macro declarations in 25 files. Rank 35 has 29 decisions. Rank 36 has 28. The selected symbols contain 1,621 decision points, a ranking measure only.
 
 Each model requires a satisfiable domain, an UNSAT negated property and a SAT violation under a named mutation with the same domain and postcondition. Any mismatch or unknown result fails replay. Each solver gets 5,000 ms. The five SAT findings are separate checks of observed defects, excluded from the mutant count.
 
@@ -118,10 +118,10 @@ main() {
 
 ```bash
 set -eu
-export CANGJIE_HOME=/root/verify_each_work/sdk
+export CANGJIE_HOME=/path/to/sdk
 export LD_LIBRARY_PATH=$CANGJIE_HOME/runtime/lib/linux_x86_64_cjnative:$CANGJIE_HOME/tools/lib:$CANGJIE_HOME/lib/linux_x86_64_cjnative
 export TMPDIR=$PWD
-rel=/root/cj_build/wt_010_cjcj/target/release
+rel=repos/cjcj/target/release
 args=()
 for pkg in macro_pkg modules mangle conditional_compilation parse ast lex option basic utils flatbuffers; do
   args+=(--import-path "$rel/$pkg@cjcj" -L "$rel/$pkg@cjcj" -l"$pkg@cjcj")

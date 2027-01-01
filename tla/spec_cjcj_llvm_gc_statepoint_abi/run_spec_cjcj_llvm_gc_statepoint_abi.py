@@ -19,8 +19,8 @@ from typing import NamedTuple
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 MODEL = "SpecLlvmAbiGc"
-JAVA = os.environ.get("TLC_JAVA") or os.environ.get("JAVA") or ("/tmp/npt_tlc_dl/jre/bin/java" if Path("/tmp/npt_tlc_dl/jre/bin/java").is_file() else shutil.which("java") or "java")
-JAR = next((p for p in (os.environ.get("TLA2TOOLS_JAR"), "/tmp/npt_tlc_dl/tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), "/tmp/npt_tlc_dl/tla2tools.jar")
+JAVA = os.environ.get("TLC_JAVA") or os.environ.get("JAVA") or shutil.which("java") or "java"
+JAR = next((p for p in (os.getenv("TLC_JAR"), os.getenv("TLA2TOOLS_JAR"), "tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
 MAX_ARGS = 3
 
 # --- Python transliteration of SpecLlvmAbiGc.tla ---------------------------
@@ -334,8 +334,8 @@ def findings(roots):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--llvm", default=os.environ.get("LLVM_ROOT", "/root/cj_build/wt_010_llvm"))
-    ap.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+    ap.add_argument("--llvm", default=os.environ.get("LLVM_ROOT", "repos/cjcj-llvm"))
+    ap.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT", "repos/cjcj"))
     opt = ap.parse_args()
     roots = {"cjcj-llvm": Path(opt.llvm), "cjcj": Path(opt.cjcj)}
     t0 = time.time()

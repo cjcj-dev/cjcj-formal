@@ -1,6 +1,6 @@
 # Audit: cjcj x86-64 SysV/Win64 ABI, 3-Instruction ZGC Read Barrier, Carrier TLS, and EH Lowering
 
-Audited against `/tmp/wt_cjcj_integrated` (`packages/codegen/src/` and `packages/driver/src/ToolOptions.cj`).
+Audited against `repos/cjcj` (`packages/codegen/src/` and `packages/driver/src/ToolOptions.cj`).
 Run via `python3 run_compiler_codegen_x86_64_barrier.py` (supports `CJCJ_ROOT` env var or `--cjcj DIR`).
 
 ## Verified Properties (Z3 SMT + Live Clang/LLC/OPT Oracle)

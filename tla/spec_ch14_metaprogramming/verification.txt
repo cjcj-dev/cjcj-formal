@@ -30,5 +30,5 @@
 [FIND-UNSOUND] cangjie_spec/docs/Chapter_14_Metaprogramming.md:873,895-900 §14.2.4 Macro Scope and Package Imports | cjcj/packages/modules/src/ImportDiagnostics.cj:362 CheckImports | The one-way guard misses macro package C publicly importing ordinary B.* (example at 899).
 [FIND-UNSOUND] cangjie_spec/docs/Chapter_14_Metaprogramming.md:291-296,305-314 §14.1.2 Evaluation Rules for `quote` Expressions | cjcj/packages/macro/src/MacroEvaluation.cj:1003 ProcessTokensInQuoteExpr | In @O(quote($(quote(@I(x))))) a single interpolation flag can schedule the inner quoted @I prematurely.
 [FIND-UNSOUND] cangjie_spec/docs/Chapter_14_Metaprogramming.md:928,951-969 §14.2.5 Nested and Recursive Macros | cjcj/packages/macro/src/MacroCall.cj:662 TraverseMacroNode | Local @M(@M(x)) traversal starts at the caller. GetChildMessages("M") can include the outer map as its own child.
-[SOURCE] /root/cj_build/wt_010_cjcj  13 files, 63 functions, 0 anchor/trace warnings, 11 non-blocking findings
+[SOURCE] repos/cjcj  13 files, 63 functions, 0 anchor/trace warnings, 11 non-blocking findings
 [PASS] Chapter 14 reference checks in 4.01s. Source findings are advisory.

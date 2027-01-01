@@ -1,12 +1,14 @@
 """Build the actual package under test with selected upstream tests and bounded probes."""
 from pathlib import Path
+import os
 import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
-SDK = Path('/tmp/final_stack_v5/sdk/cangjie')
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk")).resolve()
 LLVM = SDK/'third_party/llvm'
-CHECKOUT = Path('/root/cj_build/wt_010_cjcj')
-TMP = Path('/root/cj_build/.tmp_work')
+CHECKOUT = Path(os.getenv('CJCJ_ROOT', ROOT.parents[1] / 'repos/cjcj')).resolve()
+TMP = Path(tempfile.gettempdir())
 WORK = TMP/'cjcj_mut'
 
 # Source directory and selected upstream test files, without _test.cj.
@@ -14,7 +16,7 @@ SUITES = {
     'sema.LegalityOfUsage': ('sema/src/LegalityOfUsage', 'CheckInternalTypeUse CjmpInitialization'),
     'sema': ('sema/src', 'CjmpDeclCheck TypeCheckOverflow'),
     'chir': ('chir/src', 'ChirArena'),
-    'chir.opt': ('chir/src/opt', 'ArenaOptTestHelper ArenaPhase5C ArenaRangeBits ArenaWave22Soundness'),
+    'chir.opt': ('chir/src/opt', 'ArenaOptTestHelper ArenaPhase5C ArenaRangeBits'),
     'codegen': ('codegen/src', 'ArenaCodeGenTestHelper CGPkgContext CHIRSplitterPerf CHIRSplitterCache'),
 }
 
@@ -23,8 +25,14 @@ def stage(snapshot, pkg, dest):
     src, tests = SUITES[pkg]
     directory = snapshot/'packages'/src
     dest.mkdir(parents=True)
+    selected = set(tests.split())
+    if pkg == 'chir.opt':
+        # Match the fixture by its helper, and reject missing or ambiguous selections.
+        fixture, = [f for f in directory.glob('*Soundness_test.cj')
+                    if 'func RunRangeReachability(' in f.read_text()]
+        selected.add(fixture.stem.removesuffix('_test'))
     for f in directory.glob('*.cj'):
-        if not f.name.endswith('_test.cj') or f.stem[:-5] in tests.split():
+        if not f.name.endswith('_test.cj') or f.stem[:-5] in selected:
             shutil.copyfile(f, dest/f.name)
 
     def probe(name):
@@ -46,7 +54,7 @@ def stage(snapshot, pkg, dest):
         extend('CHIRSplitterPerf', 'split')
     if pkg in ('chir', 'chir.opt'):
         opt = snapshot/'packages/chir/src/opt'
-        # Bring only self-contained Phase5B fixture methods and cases into the
+        # Bring only self-contained loop lowering methods and cases into the
         # target package. Other cases require test-only serialization exports.
         lines = (opt/'ArenaPhase5B_test.cj').read_text().splitlines(True)
 
@@ -63,7 +71,7 @@ def stage(snapshot, pkg, dest):
             text = (section(1, 3) + section(6, 8) + section(10, 10) + section(14, 14)
                     + fixture + section(2434, 2457) + section(2820, 2867))
             (dest/'Contract_test.cj').write_text(probe('opt'))
-        (dest/'Phase5BSubset_test.cj').write_text(text + '\n}\n')
+        (dest/'LoopLowering_test.cj').write_text(text + '\n}\n')
 
 
 def command(pkg, snapshot, coverage=False):
@@ -108,10 +116,8 @@ PLAN = {
 import concurrent.futures
 import hashlib
 import json
-import os
 import re
 import subprocess
-import tempfile
 import time
 
 TRACE = """

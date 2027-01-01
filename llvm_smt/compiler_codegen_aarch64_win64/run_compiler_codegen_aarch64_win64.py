@@ -232,9 +232,9 @@ def findings(rep, root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated")
-    ap.add_argument("--llvm", default="/root/cj_build/wt_cjcj_llvm_009")
-    ap.add_argument("--rt", "--runtime", dest="runtime", default="/root/cj_build/cjcj-runtime")
+    ap.add_argument("--cjcj", default="repos/cjcj")
+    ap.add_argument("--llvm", default="repos/cjcj-llvm")
+    ap.add_argument("--rt", "--runtime", dest="runtime", default="repos/cjcj-runtime")
     opt, rep, start = ap.parse_args(), Report(), time.time()
     print("== Z3 proofs")
     try:

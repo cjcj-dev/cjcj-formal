@@ -172,12 +172,12 @@ references but cannot establish semantic equivalence.
 Run from the formal repository root. The subshell keeps TLC output local.
 
 ```sh
-python3 scripts/check_source_anchors.py --stdlib /root/cj_build/wt_009_stdlib --no-siblings
+python3 scripts/check_source_anchors.py --stdlib repos/cjcj-std --no-siblings
 (
   set -e
   cd tla/stdlib_binary_convert_math
   python3 -B bfs_stdlib_binary_convert_math.py
-  tools=/tmp/npt_tlc_dl
+  tools=TLC_HOME
   tmp=$(mktemp -d "$PWD/.check.XXXXXX")
   trap 'find "$tmp" -depth -delete' EXIT
   HOME="$tmp" TMPDIR="$tmp" "$tools/jre/bin/java" -XX:-UsePerfData -XX:+UseParallelGC \

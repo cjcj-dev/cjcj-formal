@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave5stepsHii steps
+; CHIR translation llvm @_CN6corpus5stepsHii steps
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -61,8 +61,8 @@
  (let (($x501 (and $x746 $x39 $x753 $x682 $x165 $x191)))
  (let ((?x819 (ite $x501 ?x838 (ite $x506 ?x286 (ite $x331 ?x764 (ite $x432 ?x547 (ite $x684 ?x166 ?x534)))))))
  (let (($x384 (and $x746 $x39 $x753 $x682 $x165 (not $x191))))
- (let ((?x407 (ite $x384 ?x838 ?x819)))
- (= src.value ?x407)))))))))))))))))))))))))))))))
+ (let ((?x313 (ite $x384 ?x838 ?x819)))
+ (= src.value ?x313)))))))))))))))))))))))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -115,8 +115,8 @@
  (let (($x501 (and $x746 $x39 $x753 $x682 $x165 $x191)))
  (let ((?x819 (ite $x501 ?x838 (ite $x506 ?x286 (ite $x331 ?x764 (ite $x432 ?x547 (ite $x684 ?x166 ?x534)))))))
  (let (($x384 (and $x746 $x39 $x753 $x682 $x165 (not $x191))))
- (let ((?x407 (ite $x384 ?x838 ?x819)))
- (= dst.value ?x407)))))))))))))))))))))))))))))))
+ (let ((?x313 (ite $x384 ?x838 ?x819)))
+ (= dst.value ?x313)))))))))))))))))))))))))))))))
 (assert
  (let (($x957 (bvsle arg1 (_ bv4 32))))
  (let (($x165 (not $x957)))
@@ -150,10 +150,10 @@
  (let (($x684 (and $x746 $x621)))
  (let (($x275 (and $x684 false)))
  (let (($x163 (and $x746 false)))
- (let (($x307 (and $x556 false)))
+ (let (($x535 (and $x556 false)))
  (let (($x494 (and true false)))
  (let (($x75 (= dst.class (_ bv3 2))))
- (let (($x328 (or $x75 $x494 $x494 $x494 $x307 $x307 $x307 $x307 $x307 $x163 $x163 $x163 $x163 $x163 $x163 $x275 $x275 $x275 $x275 $x275 $x156 $x156 $x156 $x156 $x156 $x156 $x220 $x220 $x220 $x220 $x220 $x580 $x580 $x580 $x580 $x580 $x580 $x592 $x592 $x592 $x592 $x592 $x567 $x567 $x567 $x567 $x567 $x567 $x12 $x12 $x12 $x12 $x12 $x465 $x465 $x465 $x465 $x465 $x465 $x569 $x569 $x569 $x569 $x569 $x645 $x645 $x645 $x645 $x645)))
+ (let (($x328 (or $x75 $x494 $x494 $x494 $x535 $x535 $x535 $x535 $x535 $x163 $x163 $x163 $x163 $x163 $x163 $x275 $x275 $x275 $x275 $x275 $x156 $x156 $x156 $x156 $x156 $x156 $x220 $x220 $x220 $x220 $x220 $x580 $x580 $x580 $x580 $x580 $x580 $x592 $x592 $x592 $x592 $x592 $x567 $x567 $x567 $x567 $x567 $x567 $x12 $x12 $x12 $x12 $x12 $x465 $x465 $x465 $x465 $x465 $x465 $x569 $x569 $x569 $x569 $x569 $x645 $x645 $x645 $x645 $x645)))
  (= dst.invalid $x328))))))))))))))))))))))))))))))))))))))
 (assert
  (let (($x850 (= dst.class (_ bv0 2))))

@@ -1,4 +1,4 @@
-# Wave 32 · Wasm host import ABI contract
+# Wasm host import ABI contract
 
 ## Status at v0.0.10
 
@@ -23,7 +23,7 @@ Run from any directory with Python 3.10+, the Python Z3 bindings (`z3-solver`) a
 python3 llvm_smt/wasm_host_import_abi_contract/run.py
 ```
 
-The defaults select `wt_010_int_cjcj` and `wt_010_int_rt`. Set `CJCJ_ROOT` and `RT_ROOT` to the **checkout roots** to relocate both. The two supporting sema files listed in `anchors.json` supply the symbols behind dynamic codegen attributes. The manifest uses the `cjcj-formal/scripts/check_source_anchors.py` schema.
+The defaults select `cjcj` and `cjcj-runtime`. Set `CJCJ_ROOT` and `RT_ROOT` to the **checkout roots** to relocate both. The two supporting sema files listed in `anchors.json` supply the symbols behind dynamic codegen attributes. The manifest uses the `cjcj-formal/scripts/check_source_anchors.py` schema.
 
 - The default run exits 0 on the audited checkout, prints the known SAT witness and requires all controls to pass. Only the exact SDK file fingerprint in `run.py` qualifies for the expected missing `standaloneWasi.poll_oneoff`. An edited SDK must provide the function. A corrected SDK passes without changing the model.
 - Use `--strict` to fail on the existing defect too. Use this for continuing enforcement after the SDK is fixed. Strict mode still respects target selection.

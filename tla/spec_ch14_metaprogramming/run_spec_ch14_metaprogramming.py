@@ -16,7 +16,7 @@ import check_spec_metaprogramming_smt as smt
 from model_bfs import FAULTS, verify
 
 HERE = Path(__file__).resolve().parent
-TLC = Path("/tmp/npt_tlc_dl")
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 MODULE = "SpecMetaprogramming"
 
 
@@ -61,7 +61,7 @@ def main():
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cjcj", type=Path, metavar="DIR",
-                        default=os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"),
+                        default=os.environ.get("CJCJ_ROOT", "repos/cjcj"),
                         help="source checkout (overrides CJCJ_ROOT)")
     args = parser.parse_args()
     root = args.cjcj.expanduser().resolve()

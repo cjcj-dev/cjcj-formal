@@ -1,4 +1,4 @@
-# Wave 32D: llvm_passes alignment on 32-bit targets
+# llvm_passes alignment on 32-bit targets
 
 ## Status at v0.0.10
 
@@ -13,7 +13,7 @@ Checked against cjcj `cc2b1bf7f3` with `--strict`: 39 of 39 negative controls re
 
 Line numbers and results below refer to the revision audited at the time.
 
-Audited tree: `/root/cj_build/wt_010_int_cjcj` at `fbaf9bd5c7`. Nothing in it was modified.
+Audited tree: `repos/cjcj` at `fbaf9bd5c7`. Nothing in it was modified.
 
 ### Open defect: `CJBarrierOpt.cpp` hardcodes `Align(8)`
 

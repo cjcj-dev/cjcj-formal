@@ -1,4 +1,4 @@
-"""Cangjie half: Wave 34 front end, applied to the crypto and net/tls trees it excluded."""
+"""Cangjie half: front end, applied to the crypto and net/tls trees it excluded."""
 
 import sys
 

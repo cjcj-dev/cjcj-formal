@@ -114,7 +114,7 @@ def source_check(root):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cjcj", type=Path, default=Path("/tmp/wt_cjcj_integrated"))
+    parser.add_argument("--cjcj", type=Path, default=Path("repos/cjcj"))
     parser.add_argument("--write-anchors", action="store_true")
     args = parser.parse_args()
     if args.write_anchors:

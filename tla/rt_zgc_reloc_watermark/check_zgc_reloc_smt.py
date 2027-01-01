@@ -15,7 +15,7 @@ try:
                     Solver, UGE, UGT, ULE, ULT, ZeroExt, sat, unsat)
 except ImportError:
     for _p in [os.environ.get("Z3_PYTHONPATH"), os.environ.get("Z3_SITE_PACKAGES")] + sorted(
-        glob.glob("/tmp/cjcj_ext_tools/v/lib/python3*/site-packages")
+        glob.glob(".venv/lib/python*/site-packages")
     ):
         if _p and os.path.isdir(_p) and _p not in sys.path:
             sys.path.append(_p)

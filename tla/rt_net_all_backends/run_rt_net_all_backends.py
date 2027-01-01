@@ -7,7 +7,7 @@ import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-RT = os.environ.get("RT_ROOT", "/root/cj_build/wt_009_rt")
+RT = os.environ.get("RT_ROOT", "repos/cjcj-runtime")
 TOOLS = os.path.join(HERE, "..", "stdx_json_url_ser", ".tools")
 CFGS = {  # expected violation, None = clean
     "MnNetPollerBackends": None, "Fix_WaitOnlyTimeout": None,

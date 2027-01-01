@@ -19,8 +19,10 @@ import time
 import check_llvm_cj_struct_gc_meta_smt as smt
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from tlc_runner import find_java_jar
 MODEL = 'LlvmCjStructGcMeta'
-DEFAULT = '/root/cj_build/wt_010_llvm'
+DEFAULT = 'repos/cjcj-llvm'
 ABIS = ('xELF', 'xCOFF', 'xMach', 'aELF', 'aMach')
 BODIES = frozenset(range(1, 5))
 MUTANTS = {'round': 'RootExact', 'native': 'RootExact', 'spill': 'FrameOK',
@@ -175,12 +177,8 @@ def bfs(fault='none'):
 
 
 def tlc(counts):
-    dl = Path('/tmp/npt_tlc_dl')
-    jar = dl/'tla2tools.jar'
-    java = dl/'jre/bin/java'
-    if not java.is_file():
-        java = shutil.which('java')
-    if not jar.is_file() or not java:
+    java, jar = find_java_jar()
+    if not java:
         print('[SKIP] TLC jar or Java missing, Python BFS completed')
         return
     # TLC may generate trace modules next to its input. Run isolated copies

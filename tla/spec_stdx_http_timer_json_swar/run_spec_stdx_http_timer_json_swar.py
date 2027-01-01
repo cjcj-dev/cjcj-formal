@@ -7,7 +7,7 @@ D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import bfs_spec_stdx_http_timer_json as B
 REF = "653bf585"
 ap = argparse.ArgumentParser()
-ap.add_argument("--stdx", default=os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_stdx"))
+ap.add_argument("--stdx", default=os.environ.get("STDX_ROOT", "repos/cjcj-stdx"))
 A = ap.parse_args(); T0 = time.time(); fails = []; W = None
 MARK = {"timer_wheel.cj": "class TimerWheel", "json_string_escape.c": "swar_json_str_stop", "stream/native/utils.c": "swar_ascii_str_stop",
         "str.cj": "HTTP_CHAR_LUT", "buffered_conn.cj": "parseRequestHeadBytes", "http_header.cj": "headerMask", "json/native.cj": "findJsonStringStop",
@@ -27,8 +27,8 @@ def say(ok, m):
     print(f"[{'PASS' if ok else 'FAIL'}] {m}", flush=True)
     if not ok: fails.append(m)
 
-JAVA = os.environ.get("JAVA") or ("/tmp/npt_tlc_dl/jre/bin/java" if os.path.isfile("/tmp/npt_tlc_dl/jre/bin/java") else shutil.which("java") or "java")
-JAR = next((p for p in (os.environ.get("TLA2TOOLS_JAR"), "/tmp/npt_tlc_dl/tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and os.path.isfile(p)), "/tmp/npt_tlc_dl/tla2tools.jar")
+JAVA = os.environ.get("JAVA") or ((os.getenv("JAVA") or shutil.which("java") or "java") if os.path.isfile((os.getenv("JAVA") or shutil.which("java") or "java")) else shutil.which("java") or "java")
+JAR = next((p for p in (os.getenv("TLC_JAR"), os.getenv("TLA2TOOLS_JAR"), "tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and os.path.isfile(p)), (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
 def tlc(name, workers, sub=None, inv=None):
     c = open(f"{D}/SpecStdxHttpTimerJson.cfg").read()
     for k, v in (sub or {}).items(): c = re.sub(rf"(?m)^  {k} = .*", f"  {k} = {v}", c)

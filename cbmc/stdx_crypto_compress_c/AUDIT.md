@@ -10,7 +10,7 @@ and OpenSSL behind `dynamicLoader`. No other `cbmc/stdx_*` suite includes these 
 | `harness_der_cert.c` | `src/stdx/crypto/x509/native/der_cert.c` | 29 |
 
 Run `python3 cbmc/stdx_crypto_compress_c/run_cbmc_stdx_crypto_compress_c.py`. It uses gcc and clang with ASan+UBSan and CBMC from
-`/tmp/cjcj_ext_tools`, then `$PATH`. Each proof also has a reachability run that must fail, so that it cannot pass vacuously.
+`.tools`, then `$PATH`. Each proof also has a reachability run that must fail, so that it cannot pass vacuously.
 Limits: 15 s per proof, 40 s in total.
 
 ## Verified properties

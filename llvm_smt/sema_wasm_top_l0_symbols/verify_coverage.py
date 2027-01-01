@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Optional, isolated real replay and engine scoring on the 14 anchored declarations.
 
-The engine knows wave24/wave25 roots. Use its wave25 input slot for the local
-suite root. Only receipt and transcript files in this directory are written.
+Use the extra suite directory to score the local manifest. Only receipt and transcript files in this directory are written.
 """
 
 import json
@@ -15,13 +14,13 @@ sys.dont_write_bytecode = True
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 from core import HERE, ROOT, manifest, require, rows
 
-sys.path.insert(0, str(HERE.parent / "symbol_coverage_engine"))
+sys.path.insert(0, str(HERE.parents[1] / "engines/symbol_coverage_engine"))
 import symbol_coverage as engine
 from build_evidence import paired
 
 
 def main():
-    key = "wave25/" + HERE.name
+    key = "external/" + HERE.name
     before = engine.fingerprint(HERE)
     result = subprocess.run(
         [sys.executable, str(HERE / "run.py")],
@@ -61,7 +60,7 @@ def main():
     evidence.write_text(json.dumps(receipt, indent=2) + "\n")
     (HERE / "replay.log").write_text(result.stdout)
     args = SimpleNamespace(
-        wave25=HERE.parent, wave24=HERE / "unused", formal=HERE / "unused", evidence=evidence
+        extra_suites=HERE.parent, formal=HERE / "unused", evidence=evidence
     )
     audit = engine.score(files, args)
     detail = audit["suites"][key]

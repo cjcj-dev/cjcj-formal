@@ -611,7 +611,7 @@ def find(src, name, probe, m, invariant, text):
 def main():
     global VERBOSE
     ap = argparse.ArgumentParser(description="EH and signal protocol model checks")
-    ap.add_argument("--rt", default="/root/cj_build/wt_009_rt", help="cjcj-runtime checkout")
+    ap.add_argument("--rt", default="repos/cjcj-runtime", help="cjcj-runtime checkout")
     ap.add_argument("-v", action="store_true", help="print the traces of the negative controls")
     args = ap.parse_args()
     VERBOSE = args.v

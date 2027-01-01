@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave7duoCellHRNY_3DuoIiECNY_4CellIiEb duoCell
+; CHIR translation chir @_CN6corpus7duoCellHRNY_3DuoIiECNY_4CellIiEb duoCell
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

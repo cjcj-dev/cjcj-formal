@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run from any directory with Python 3, z3-solver and /tmp/npt_tlc_dl.
+"""Run from any directory with Python 3, z3-solver and TLC_HOME.
 
 Read-only source anchors bind the manually transcribed branches to the target.
 This is refinement of abstractions, not execution or verification of Cangjie
@@ -26,8 +26,8 @@ import time
 
 HERE = Path(__file__).resolve().parent
 MODEL = "SpecStdlibTimeSortSync"
-TOOLS = Path("/tmp/npt_tlc_dl")
-DEFAULT = "/root/cj_build/wt_010_stdlib"
+TOOLS = Path(os.getenv("TLC_HOME", ".tools/tla"))
+DEFAULT = "repos/cjcj-std"
 HEAD = "931bcd90a48d12a71897afc0dde7ee9d049ff8cb"
 PREFIX = "stdlib/libs/std/"
 EMPTY = (0, 0, 0, 0)

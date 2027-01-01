@@ -2,12 +2,12 @@
 
 Run `./run_spec_tools_lsp_cjpm_incremental.py` with Python 3.10+ and
 `z3-solver` 4.13.3 or newer. The runner uses the JRE and `tla2tools.jar`
-in `/tmp/npt_tlc_dl`. Each TLC process has a private temporary directory
+in `TLC_HOME`. Each TLC process has a private temporary directory
 inside this suite. Run `python3 bfs.py` or
 `./check_spec_tools_lsp_cjpm_smt.py` for individual checks.
 
 `--tools DIR` takes priority over `TOOLS_ROOT`. The default is
-`/root/cj_build/wt_010_tools`. The supplied checkout was at `985f9bad`,
+`repos/cjcj-tools`. The supplied checkout was at `985f9bad`,
 the parent of `6ec7cd57`. The runner reads all ten anchored files from the
 requested commit via `git show` when the default HEAD differs. A complete
 alternate source tree is read from disk. An alternate Git checkout missing

@@ -1,11 +1,12 @@
 """Compile selected Cangjie bodies in an isolated fixture, with no project writes."""
 
+import shutil
 from pathlib import Path
 import os
 import re
 import subprocess
 
-SDK = Path("/root/verify_each_work/sdk")
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk"))
 
 
 def pipeline_fixture():

@@ -7,7 +7,7 @@
 
 Usage:
   python3 run_compiler_codegen_x86_64_barrier.py [--cjcj DIR]
-  CJCJ_ROOT=/tmp/wt_cjcj_integrated python3 run_compiler_codegen_x86_64_barrier.py
+  CJCJ_ROOT=repos/cjcj python3 run_compiler_codegen_x86_64_barrier.py
 
 Exit 0: all proofs pass, all negative controls are caught, all anchors verify.
 Non-blocking [FIND] entries report real soundness/ABI bugs discovered in source.
@@ -26,7 +26,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-DEFAULT_CJCJ_ROOT = "/tmp/wt_cjcj_integrated"
+DEFAULT_CJCJ_ROOT = "repos/cjcj"
 
 
 def locate_z3():
@@ -38,7 +38,7 @@ def locate_z3():
     candidates = [
         os.environ.get("Z3_PYTHONPATH", ""),
         str(HERE / ".deps"),
-        "/tmp/cjcj_ext_tools/v/lib/python3.13/site-packages",
+        ".venv/lib/python*/site-packages",
     ]
     # Also scan sibling formal .deps / .tools if hosted inside cjcj-formal
     if len(HERE.parents) >= 2:
@@ -117,7 +117,7 @@ def check_anchors(rep: Report, cjcj_root: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="cjcj x86-64 SysV/Win64 & ZGC read barrier formal verifier")
     ap.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT", DEFAULT_CJCJ_ROOT),
-                    help="Path to cjcj repository root (default: $CJCJ_ROOT or /tmp/wt_cjcj_integrated)")
+                    help="Path to cjcj repository root (default: $CJCJ_ROOT or repos/cjcj)")
     args = ap.parse_args()
     cjcj_root = Path(args.cjcj).resolve()
 

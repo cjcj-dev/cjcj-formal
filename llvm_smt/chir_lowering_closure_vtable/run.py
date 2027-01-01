@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Wave 24 Formal Suite 3: CHIR Lowering, Closure Conversion, VTable & BCHIR Semantics.
+"""CHIR Lowering, Closure Conversion, VTable & BCHIR Semantics.
 
 Formally verifies 56 CHIR source files (53 previously uncovered) in
-`/root/cj_build/wt_010_cjcj/packages/chir/src/` using:
+`repos/cjcj/packages/chir/src/` using:
   - Z3 SMT proofs (BitVec64, IEEE-754 FP, integer/boolean/quantifier theories)
   - Exhaustive finite-state-machine & CFG/dataflow model checks
   - 10 negative-control mutants (every mutant MUST be caught)
-  - Live anchor verification of `anchors.json` against `wt_010_cjcj`
+  - Live anchor verification of `anchors.json` against `cjcj`
 
 Exits 0 iff all formal proofs pass, all 10 negative-control mutants are caught,
 all real-bug counterexamples are synthesized, and all source anchors verify.
@@ -26,7 +26,7 @@ from typing import Dict, List, Optional, Set, Tuple
 import z3
 
 SUITE_DIR = Path(__file__).resolve().parent
-CJCJ_ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+CJCJ_ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 ANCHORS_PATH = SUITE_DIR / "anchors.json"
 
 
@@ -964,7 +964,7 @@ def proof_14_float_double_rounding_and_const_eval(mutant: Optional[str] = None) 
         assert dr_bits == 0x5A800000 and dr_bits != direct_bits
 
         # 3. Verify `IsTypecastOverflowForFloat` (`BCHIRInterpreter.cj:1550-1567`) vs runtime truncation!
-        #    Runtime (`f2i_rt.cj` verified on wt_010_cjcj cjc):
+        #    Runtime (`f2i_rt.cj` verified on cjcj cjc):
         #      Int8(127.5) == 127, Int8(-128.5) == -128, UInt8(-0.5) == 0, UInt8(255.5) == 255
         #    Buggy BCHIRInterpreter check: `value < -128.0 || value > 127.0` -> rejects 127.5, -128.5!
         fv = z3.FP("fv", f64)
@@ -1106,7 +1106,7 @@ MUTANTS = [
 
 
 def main() -> int:
-    print("=== Wave 24 Formal Suite 3: chir_lowering_closure_vtable ===")
+    print("=== chir_lowering_closure_vtable ===")
     n_files, n_syms = verify_anchors()
     print(f"[PASS] anchors: {n_files} CHIR source files, {n_syms} verified symbols in {CJCJ_ROOT}")
 

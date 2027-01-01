@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave5stepsHii steps
+; CHIR translation chir @_CN6corpus5stepsHii steps
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -61,8 +61,8 @@
  (let (($x501 (and $x746 $x39 $x753 $x682 $x165 $x191)))
  (let ((?x447 (ite $x501 ?x838 (ite $x506 ?x286 (ite $x331 ?x764 (ite $x432 ?x547 (ite $x684 ?x166 ?x59)))))))
  (let (($x384 (and $x746 $x39 $x753 $x682 $x165 (not $x191))))
- (let ((?x50 (ite $x384 ?x838 ?x447)))
- (= src.value ?x50)))))))))))))))))))))))))))))))
+ (let ((?x516 (ite $x384 ?x838 ?x447)))
+ (= src.value ?x516)))))))))))))))))))))))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -115,8 +115,8 @@
  (let (($x501 (and $x746 $x39 $x753 $x682 $x165 $x191)))
  (let ((?x447 (ite $x501 ?x838 (ite $x506 ?x286 (ite $x331 ?x764 (ite $x432 ?x547 (ite $x684 ?x166 ?x59)))))))
  (let (($x384 (and $x746 $x39 $x753 $x682 $x165 (not $x191))))
- (let ((?x50 (ite $x384 ?x838 ?x447)))
- (= dst.value ?x50)))))))))))))))))))))))))))))))
+ (let ((?x516 (ite $x384 ?x838 ?x447)))
+ (= dst.value ?x516)))))))))))))))))))))))))))))))
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert

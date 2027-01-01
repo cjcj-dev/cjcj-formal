@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Wave 28. Source-backed contracts for the remaining std production files."""
+"""Source-backed contracts for the remaining std production files."""
 
+import tempfile
 import os, sys, re, json, hashlib, argparse
 from itertools import product
 from collections import Counter, deque
@@ -11,7 +12,7 @@ sys.dont_write_bytecode = True
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("STDLIB_ROOT", "/root/cj_build/wt_010_stdlib"))
+ROOT = Path(os.environ.get("STDLIB_ROOT", "repos/cjcj-std"))
 BASE = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
 PREFIX = "stdlib/libs/std/"
 sys.path.insert(0, str(BASE / "scripts"))
@@ -102,7 +103,7 @@ def manifest():
 def audit():
     prod, prior = inventory()
     data = json.loads((HERE / "anchors.json").read_text())
-    entries = csa.extract_entries(data, "wave28")
+    entries = csa.extract_entries(data, HERE.name)
     files = {e["file"] for e in entries}
     needed = prod - prior
     must(
@@ -1563,7 +1564,7 @@ def probes():
     """Exercise public SDK behavior and compile selected pinned helper bodies in a temporary package."""
     import subprocess, tempfile
 
-    sdk = Path("/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie")
+    sdk = Path(os.getenv("CANGJIE_HOME", "sdk"))
     env = dict(
         os.environ,
         CANGJIE_HOME=str(sdk),

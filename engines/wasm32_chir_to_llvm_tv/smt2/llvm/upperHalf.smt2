@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave9upperHalfHm upperHalf
+; Wasm translation wasm32-js llvm @_CN6corpus9upperHalfHm upperHalf
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -11,31 +11,31 @@
 (declare-fun dst.value () (_ BitVec 32))
 (declare-fun dst.invalid () Bool)
 (assert
- (let (($x452 (and true (not (bvuge (_ bv32 64) (_ bv64 64))))))
- (let ((?x1038 (ite $x452 (_ bv0 2) (ite (and true (bvuge (_ bv32 64) (_ bv64 64))) (_ bv1 2) (_ bv3 2)))))
- (= src.class ?x1038))))
+ (let (($x649 (and true (not (bvuge (_ bv32 64) (_ bv64 64))))))
+ (let ((?x732 (ite $x649 (_ bv0 2) (ite (and true (bvuge (_ bv32 64) (_ bv64 64))) (_ bv1 2) (_ bv3 2)))))
+ (= src.class ?x732))))
 (assert
- (let ((?x453 ((_ extract 31 0) (bvlshr arg0 (_ bv32 64)))))
- (let (($x452 (and true (not (bvuge (_ bv32 64) (_ bv64 64))))))
- (let ((?x62 (ite $x452 ?x453 (_ bv0 32))))
- (= src.value ?x62)))))
+ (let ((?x758 ((_ extract 31 0) (bvlshr arg0 (_ bv32 64)))))
+ (let (($x649 (and true (not (bvuge (_ bv32 64) (_ bv64 64))))))
+ (let ((?x720 (ite $x649 ?x758 (_ bv0 32))))
+ (= src.value ?x720)))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
- (let ((?x753 (ite true (_ bv0 2) (_ bv3 2))))
- (= dst.class ?x753)))
+ (let ((?x1175 (ite true (_ bv0 2) (_ bv3 2))))
+ (= dst.class ?x1175)))
 (assert
- (let ((?x453 ((_ extract 31 0) (bvlshr arg0 (_ bv32 64)))))
- (let ((?x1927 (ite true ?x453 (_ bv0 32))))
- (= dst.value ?x1927))))
+ (let ((?x758 ((_ extract 31 0) (bvlshr arg0 (_ bv32 64)))))
+ (let ((?x1076 (ite true ?x758 (_ bv0 32))))
+ (= dst.value ?x1076))))
 (assert
- (let (($x771 (and true false)))
- (let (($x623 (bvuge (_ bv32 64) (_ bv64 64))))
- (let (($x786 (and true $x623)))
- (let (($x701 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x701 $x786 $x771 $x771 $x771 $x771)))))))
+ (let (($x535 (and true false)))
+ (let (($x415 (bvuge (_ bv32 64) (_ bv64 64))))
+ (let (($x139 (and true $x415)))
+ (let (($x1037 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x1037 $x139 $x535 $x535 $x535 $x535)))))))
 (assert
- (let (($x385 (= dst.class (_ bv0 2))))
-(let (($x797 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x797 $x385 (and (distinct src.value dst.value) true))))))
+ (let (($x459 (= dst.class (_ bv0 2))))
+(let (($x1584 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x1584 $x459 (and (distinct src.value dst.value) true))))))
 (check-sat)

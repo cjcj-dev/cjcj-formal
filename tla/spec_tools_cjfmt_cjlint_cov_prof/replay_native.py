@@ -15,8 +15,8 @@ from source_tree import HERE, DEFAULT, PIN, git, hashes, snapshot
 
 DEPS = ('basic utils lex option ast parse flatbuffers conditional_compilation modules '
         'macro_pkg meta_transformation mangle sema chir codegen incremental_compilation frontend')
-SDK = Path('/root/verify_each_work/sdk')
-FRONT = Path('/tmp/wt_cjcj_integrated')
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk"))
+FRONT = Path('repos/cjcj')
 
 
 def build(root, work, run, sdk, front):

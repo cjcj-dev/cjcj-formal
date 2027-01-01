@@ -1,6 +1,6 @@
 # Local Mode, Option null-niche and pattern exhaustiveness
 
-Audited tree: `/tmp/wt_cjcj_integrated`, HEAD `3ee59075d3`. Paths are relative to `packages/`.
+Audited tree: `repos/cjcj`, HEAD `3ee59075d3`. Paths are relative to `packages/`.
 
 Run: `python3 run_compiler_sema_modal_niche.py [--cjcj DIR]` (about 1 s). Z3 is required. The
 runner uses an installed module, `Z3_PYTHONPATH`, or a `.tools` directory of a sibling suite.

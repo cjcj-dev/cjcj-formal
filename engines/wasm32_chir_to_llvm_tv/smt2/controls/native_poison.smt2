@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave7wordSumHrr native_poison
+; Wasm translation wasm32-js llvm @_CN6corpus7wordSumHrr native_poison
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -12,31 +12,31 @@
 (declare-fun dst.value () (_ BitVec 32))
 (declare-fun dst.invalid () Bool)
 (assert
- (let ((?x1045 (ite true (_ bv0 2) (_ bv3 2))))
- (= src.class ?x1045)))
+ (let ((?x292 (ite true (_ bv0 2) (_ bv3 2))))
+ (= src.class ?x292)))
 (assert
- (let ((?x811 (bvadd arg0 arg1)))
- (let ((?x1159 (ite true ?x811 (_ bv0 32))))
- (= src.value ?x1159))))
+ (let ((?x769 (bvadd arg0 arg1)))
+ (let ((?x721 (ite true ?x769 (_ bv0 32))))
+ (= src.value ?x721))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
- (let ((?x1045 (ite true (_ bv0 2) (_ bv3 2))))
- (= dst.class ?x1045)))
+ (let ((?x292 (ite true (_ bv0 2) (_ bv3 2))))
+ (= dst.class ?x292)))
 (assert
- (let ((?x811 (bvadd arg0 arg1)))
- (let ((?x1159 (ite true ?x811 (_ bv0 32))))
- (= dst.value ?x1159))))
+ (let ((?x769 (bvadd arg0 arg1)))
+ (let ((?x721 (ite true ?x769 (_ bv0 32))))
+ (= dst.value ?x721))))
 (assert
- (let (($x255 (and true false)))
- (let ((?x517 (bvadd ((_ zero_extend 32) arg0) ((_ zero_extend 32) arg1))))
- (let (($x1061 (and true (and (distinct ?x517 ((_ zero_extend 32) ((_ extract 31 0) ?x517))) true))))
- (let (($x757 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x757 $x1061 $x255 $x255 $x255 $x255)))))))
+ (let (($x795 (and true false)))
+ (let ((?x1059 (bvadd ((_ zero_extend 32) arg0) ((_ zero_extend 32) arg1))))
+ (let (($x1146 (and true (and (distinct ?x1059 ((_ zero_extend 32) ((_ extract 31 0) ?x1059))) true))))
+ (let (($x415 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x415 $x1146 $x795 $x795 $x795 $x795)))))))
 (assert
- (let (($x1353 (= dst.class (_ bv0 2))))
- (let (($x724 (= src.class (_ bv0 2))))
- (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x724 $x1353 (and (distinct src.value dst.value) true))))))
+ (let (($x555 (= dst.class (_ bv0 2))))
+ (let (($x1714 (= src.class (_ bv0 2))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x1714 $x555 (and (distinct src.value dst.value) true))))))
 (assert
  (not src.invalid))
 (assert

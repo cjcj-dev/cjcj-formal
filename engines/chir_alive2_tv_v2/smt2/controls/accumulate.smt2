@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave5stepsHii accumulate
+; CHIR translation llvm @_CN6corpus5stepsHii accumulate
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -59,9 +59,9 @@
  (let (($x191 (bvsle arg1 (_ bv5 32))))
  (let (($x165 (not $x957)))
  (let (($x501 (and $x746 $x39 $x753 $x682 $x165 $x191)))
- (let ((?x50 (ite $x501 ?x838 (ite $x506 ?x286 (ite $x331 ?x764 (ite $x432 ?x547 (ite $x684 ?x166 ?x321)))))))
+ (let ((?x516 (ite $x501 ?x838 (ite $x506 ?x286 (ite $x331 ?x764 (ite $x432 ?x547 (ite $x684 ?x166 ?x321)))))))
  (let (($x384 (and $x746 $x39 $x753 $x682 $x165 (not $x191))))
- (let ((?x152 (ite $x384 ?x838 ?x50)))
+ (let ((?x152 (ite $x384 ?x838 ?x516)))
  (= src.value ?x152)))))))))))))))))))))))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
@@ -150,10 +150,10 @@
  (let (($x684 (and $x746 $x621)))
  (let (($x275 (and $x684 false)))
  (let (($x163 (and $x746 false)))
- (let (($x307 (and $x556 false)))
+ (let (($x535 (and $x556 false)))
  (let (($x494 (and true false)))
  (let (($x509 (= dst.class (_ bv3 2))))
- (let (($x819 (or $x509 $x494 $x494 $x494 $x307 $x307 $x307 $x307 $x307 $x163 $x163 $x163 $x163 $x163 $x163 $x275 $x275 $x275 $x275 $x275 $x156 $x156 $x156 $x156 $x156 $x156 $x220 $x220 $x220 $x220 $x220 $x580 $x580 $x580 $x580 $x580 $x580 $x592 $x592 $x592 $x592 $x592 $x567 $x567 $x567 $x567 $x567 $x567 $x12 $x12 $x12 $x12 $x12 $x465 $x465 $x465 $x465 $x465 $x465 $x569 $x569 $x569 $x569 $x569 $x645 $x645 $x645 $x645 $x645)))
+ (let (($x819 (or $x509 $x494 $x494 $x494 $x535 $x535 $x535 $x535 $x535 $x163 $x163 $x163 $x163 $x163 $x163 $x275 $x275 $x275 $x275 $x275 $x156 $x156 $x156 $x156 $x156 $x156 $x220 $x220 $x220 $x220 $x220 $x580 $x580 $x580 $x580 $x580 $x580 $x592 $x592 $x592 $x592 $x592 $x567 $x567 $x567 $x567 $x567 $x567 $x12 $x12 $x12 $x12 $x12 $x465 $x465 $x465 $x465 $x465 $x465 $x569 $x569 $x569 $x569 $x569 $x645 $x645 $x645 $x645 $x645)))
  (= dst.invalid $x819))))))))))))))))))))))))))))))))))))))
 (assert
  (let (($x824 (= dst.class (_ bv0 2))))

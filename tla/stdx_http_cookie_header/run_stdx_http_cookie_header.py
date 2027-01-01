@@ -133,7 +133,7 @@ def bfs(fault="none"):
 
 
 def tlc_command():
-    local = Path("/tmp/npt_tlc_dl")
+    local = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.getenv("JAVA") or shutil.which("java")
     if not java and (local / "jre/bin/java").is_file():
         java = str(local / "jre/bin/java")
@@ -186,7 +186,7 @@ def tlc(counts, deadline):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stdx", type=Path, default=os.getenv("STDX_ROOT", "/tmp/wt_stdx_enc_log"))
+    parser.add_argument("--stdx", type=Path, default=os.getenv("STDX_ROOT", "repos/cjcj-stdx"))
     args = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled")

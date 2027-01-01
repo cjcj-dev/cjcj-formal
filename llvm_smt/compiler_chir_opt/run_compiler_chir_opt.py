@@ -666,7 +666,7 @@ def level_probe(cjcj):
             " Origins(w) = {D()} and Origins(r) = {}.\n"
             "       The store of q is dropped and IsNonCapturing(q) is true, although the returned o holds q.\n"
             "       SetEscapeAttributes (packages/codegen/src/ArenaCGModuleDeclarations.cj) then emits captures(none) for q.\n"
-            "       Seen in real output: cjcj 1.2.0-alpha.20260721165458 from /tmp/final_stack_v5 (built 12-30, revision unknown)"
+            "       Seen in real output: cjcj 1.2.0-alpha.20260721165458 from the SDK (built 12-30, revision unknown)"
             " at -O2 marks q captures(none)\n"
             "       in a private function of this shape, and not in the direct or one-struct variants. No wrong program"
             " result was observed.")
@@ -801,7 +801,7 @@ def z3_part():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated", help="cjcj source tree")
+    ap.add_argument("--cjcj", default="repos/cjcj", help="cjcj source tree")
     cjcj = pathlib.Path(ap.parse_args().cjcj)
     proof1()
     proof2()

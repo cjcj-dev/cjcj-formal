@@ -10,7 +10,7 @@
   "commands": {
     "raw": [
       "cjc",
-      "wave.cj",
+      "corpus.cj",
       "--target=wasm32-js",
       "-j",
       "2",
@@ -20,11 +20,11 @@
       "-O0",
       "--emit-chir=raw",
       "-o",
-      "wave.chir"
+      "corpus.chir"
     ],
     "opt": [
       "cjc",
-      "wave.cj",
+      "corpus.cj",
       "--target=wasm32-js",
       "-j",
       "2",
@@ -34,11 +34,11 @@
       "-O2",
       "--emit-chir=opt",
       "-o",
-      "wave.chir"
+      "corpus.chir"
     ],
     "llvm": [
       "cjc",
-      "wave.cj",
+      "corpus.cj",
       "--target=wasm32-js",
       "-j",
       "2",
@@ -55,7 +55,7 @@
   "assembler": "LLVM (http://llvm.org/):\n  LLVM version 23.1.8\n  Optimized build.",
   "functions": {
     "blendWide": {
-      "symbol": "@_CN4wave9blendWideHmmm",
+      "symbol": "@_CN6corpus9blendWideHmmm",
       "signature": [
         "UInt64",
         "UInt64",
@@ -87,7 +87,7 @@
       "line": 112
     },
     "byteFold": {
-      "symbol": "@_CN4wave8byteFoldHj",
+      "symbol": "@_CN6corpus8byteFoldHj",
       "signature": [
         "UInt32",
         "UInt32"
@@ -122,7 +122,7 @@
       "line": 127
     },
     "byteLength": {
-      "symbol": "@_CN4wave10byteLengthHRNat6StringE",
+      "symbol": "@_CN6corpus10byteLengthHRNat6StringE",
       "signature": [
         "@_CNat6StringE",
         "Int64"
@@ -151,7 +151,7 @@
       "line": 4
     },
     "capture": {
-      "symbol": "@_CN4wave7captureHii",
+      "symbol": "@_CN6corpus7captureHii",
       "signature": [
         "Int32",
         "Int32",
@@ -194,9 +194,9 @@
       }
     },
     "cellRead": {
-      "symbol": "@_CN4wave8cellReadHCNY_4CellIlE",
+      "symbol": "@_CN6corpus8cellReadHCNY_4CellIlE",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int64>>",
+        "Ref<@_CN6corpus4CellIG_E<Int64>>",
         "Int64"
       ],
       "opt": {
@@ -225,9 +225,9 @@
       "line": 46
     },
     "cellSelect": {
-      "symbol": "@_CN4wave10cellSelectHCNY_4CellIiEbi",
+      "symbol": "@_CN6corpus10cellSelectHCNY_4CellIiEbi",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int32>>",
+        "Ref<@_CN6corpus4CellIG_E<Int32>>",
         "Bool",
         "Int32",
         "Int32"
@@ -258,7 +258,7 @@
       "line": 47
     },
     "checkedDelta": {
-      "symbol": "@_CN4wave12checkedDeltaHaa",
+      "symbol": "@_CN6corpus12checkedDeltaHaa",
       "signature": [
         "Int8",
         "Int8",
@@ -288,7 +288,7 @@
       "line": 173
     },
     "checkedQuot": {
-      "symbol": "@_CN4wave11checkedQuotHss",
+      "symbol": "@_CN6corpus11checkedQuotHss",
       "signature": [
         "Int16",
         "Int16",
@@ -317,7 +317,7 @@
       "line": 171
     },
     "containsKey": {
-      "symbol": "@_CN4wave11containsKeyHCNac7HashMapIliEl",
+      "symbol": "@_CN6corpus11containsKeyHCNac7HashMapIliEl",
       "signature": [
         "Ref<@_CNac7HashMapIG_G0_E<Int64,Int32>>",
         "Int64",
@@ -348,7 +348,7 @@
       "line": 12
     },
     "coupled": {
-      "symbol": "@_CN4wave7coupledHll",
+      "symbol": "@_CN6corpus7coupledHll",
       "signature": [
         "Int64",
         "Int64",
@@ -383,7 +383,7 @@
       "line": 122
     },
     "defaultWord": {
-      "symbol": "@_CN4wave11defaultWordHl",
+      "symbol": "@_CN6corpus11defaultWordHl",
       "signature": [
         "Int64",
         "Int64"
@@ -417,7 +417,7 @@
       "line": 7
     },
     "divTest": {
-      "symbol": "@_CN4wave7divTestHaa",
+      "symbol": "@_CN6corpus7divTestHaa",
       "signature": [
         "Int8",
         "Int8",
@@ -446,9 +446,9 @@
       "line": 58
     },
     "duoPick": {
-      "symbol": "@_CN4wave7duoPickHRNY_3DuoIiEb",
+      "symbol": "@_CN6corpus7duoPickHRNY_3DuoIiEb",
       "signature": [
-        "@_CN4wave3DuoIG_E<Int32>",
+        "@_CN6corpus3DuoIG_E<Int32>",
         "Bool",
         "Int32"
       ],
@@ -479,7 +479,7 @@
       "line": 45
     },
     "hashPair": {
-      "symbol": "@_CN4wave8hashPairHll",
+      "symbol": "@_CN6corpus8hashPairHll",
       "signature": [
         "Int64",
         "Int64",
@@ -515,7 +515,7 @@
       "line": 89
     },
     "hashWord": {
-      "symbol": "@_CN4wave8hashWordHl",
+      "symbol": "@_CN6corpus8hashWordHl",
       "signature": [
         "Int64",
         "Int64"
@@ -542,7 +542,7 @@
       "line": 6
     },
     "joinHalves": {
-      "symbol": "@_CN4wave10joinHalvesHjj",
+      "symbol": "@_CN6corpus10joinHalvesHjj",
       "signature": [
         "UInt32",
         "UInt32",
@@ -574,9 +574,9 @@
       "line": 109
     },
     "labelCode": {
-      "symbol": "@_CN4wave9labelCodeHRNY_5LabelE",
+      "symbol": "@_CN6corpus9labelCodeHRNY_5LabelE",
       "signature": [
-        "@_CN4wave5LabelE",
+        "@_CN6corpus5LabelE",
         "Int32"
       ],
       "opt": {
@@ -602,9 +602,9 @@
       "line": 78
     },
     "labelWidth": {
-      "symbol": "@_CN4wave10labelWidthHRNY_5LabelE",
+      "symbol": "@_CN6corpus10labelWidthHRNY_5LabelE",
       "signature": [
-        "@_CN4wave5LabelE",
+        "@_CN6corpus5LabelE",
         "Int64"
       ],
       "opt": {
@@ -632,7 +632,7 @@
       "line": 79
     },
     "leftWide": {
-      "symbol": "@_CN4wave8leftWideHll",
+      "symbol": "@_CN6corpus8leftWideHll",
       "signature": [
         "Int64",
         "Int64",
@@ -661,7 +661,7 @@
       "line": 110
     },
     "lookupKey": {
-      "symbol": "@_CN4wave9lookupKeyHCNac7HashMapIliEl",
+      "symbol": "@_CN6corpus9lookupKeyHCNac7HashMapIliEl",
       "signature": [
         "Ref<@_CNac7HashMapIG_G0_E<Int64,Int32>>",
         "Int64",
@@ -699,7 +699,7 @@
       "line": 13
     },
     "lookupNext": {
-      "symbol": "@_CN4wave10lookupNextHCNac7HashMapIliEli",
+      "symbol": "@_CN6corpus10lookupNextHCNac7HashMapIliEli",
       "signature": [
         "Ref<@_CNac7HashMapIG_G0_E<Int64,Int32>>",
         "Int64",
@@ -740,7 +740,7 @@
       "line": 86
     },
     "maskClosure": {
-      "symbol": "@_CN4wave11maskClosureHmmm",
+      "symbol": "@_CN6corpus11maskClosureHmmm",
       "signature": [
         "UInt64",
         "UInt64",
@@ -785,7 +785,7 @@
       }
     },
     "nativeHigh": {
-      "symbol": "@_CN4wave10nativeHighHq",
+      "symbol": "@_CN6corpus10nativeHighHq",
       "signature": [
         "IntNative",
         "Int64"
@@ -813,7 +813,7 @@
       "line": 80
     },
     "nativeUnsigned": {
-      "symbol": "@_CN4wave14nativeUnsignedHr",
+      "symbol": "@_CN6corpus14nativeUnsignedHr",
       "signature": [
         "UIntNative",
         "UInt64"
@@ -841,7 +841,7 @@
       "line": 81
     },
     "nextWord": {
-      "symbol": "@_CN4wave8nextWordHj",
+      "symbol": "@_CN6corpus8nextWordHj",
       "signature": [
         "UInt32",
         "UInt64"
@@ -871,7 +871,7 @@
       "line": 115
     },
     "niche": {
-      "symbol": "@_CN4wave5nicheHNNat6OptionICNat6ObjectEEi",
+      "symbol": "@_CN6corpus5nicheHNNat6OptionICNat6ObjectEEi",
       "signature": [
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
         "Int32",
@@ -905,7 +905,7 @@
       "line": 54
     },
     "nicheFlip": {
-      "symbol": "@_CN4wave9nicheFlipHNNat6OptionICNat6ObjectEEb",
+      "symbol": "@_CN6corpus9nicheFlipHNNat6OptionICNat6ObjectEEb",
       "signature": [
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
         "Bool",
@@ -940,7 +940,7 @@
       "line": 148
     },
     "optMask": {
-      "symbol": "@_CN4wave7optMaskHNNat6OptionIjEj",
+      "symbol": "@_CN6corpus7optMaskHNNat6OptionIjEj",
       "signature": [
         "@_CNat6OptionIG_E<UInt32>",
         "UInt32",
@@ -977,7 +977,7 @@
       "line": 146
     },
     "optPositive": {
-      "symbol": "@_CN4wave11optPositiveHNNat6OptionIlE",
+      "symbol": "@_CN6corpus11optPositiveHNNat6OptionIlE",
       "signature": [
         "@_CNat6OptionIG_E<Int64>",
         "Bool"
@@ -1012,7 +1012,7 @@
       "line": 147
     },
     "optTest": {
-      "symbol": "@_CN4wave7optTestHNNat6OptionIsE",
+      "symbol": "@_CN6corpus7optTestHNNat6OptionIsE",
       "signature": [
         "@_CNat6OptionIG_E<Int16>",
         "Int16"
@@ -1047,9 +1047,9 @@
       "line": 55
     },
     "phaseMask": {
-      "symbol": "@_CN4wave9phaseMaskHNNY_5PhaseEi",
+      "symbol": "@_CN6corpus9phaseMaskHNNY_5PhaseEi",
       "signature": [
-        "@_CN4wave5PhaseE",
+        "@_CN6corpus5PhaseE",
         "Int32",
         "Int32"
       ],
@@ -1083,9 +1083,9 @@
       "line": 144
     },
     "phaseScore": {
-      "symbol": "@_CN4wave10phaseScoreHNNY_5PhaseE",
+      "symbol": "@_CN6corpus10phaseScoreHNNY_5PhaseE",
       "signature": [
-        "@_CN4wave5PhaseE",
+        "@_CN6corpus5PhaseE",
         "Int32"
       ],
       "opt": {
@@ -1115,9 +1115,9 @@
       "line": 143
     },
     "recordAdd": {
-      "symbol": "@_CN4wave9recordAddHRNY_6RecordE",
+      "symbol": "@_CN6corpus9recordAddHRNY_6RecordE",
       "signature": [
-        "@_CN4wave6RecordE",
+        "@_CN6corpus6RecordE",
         "Int64"
       ],
       "opt": {
@@ -1145,7 +1145,7 @@
       "line": 56
     },
     "rightMask": {
-      "symbol": "@_CN4wave9rightMaskHms",
+      "symbol": "@_CN6corpus9rightMaskHms",
       "signature": [
         "UInt64",
         "Int16",
@@ -1176,7 +1176,7 @@
       "line": 169
     },
     "sameBytes": {
-      "symbol": "@_CN4wave9sameBytesHRNat6StringEY2_",
+      "symbol": "@_CN6corpus9sameBytesHRNat6StringEY2_",
       "signature": [
         "@_CNat6StringE",
         "@_CNat6StringE",
@@ -1215,10 +1215,10 @@
       "line": 5
     },
     "sameLane": {
-      "symbol": "@_CN4wave8sameLaneHRNY_6TicketEY2_",
+      "symbol": "@_CN6corpus8sameLaneHRNY_6TicketEY2_",
       "signature": [
-        "@_CN4wave6TicketE",
-        "@_CN4wave6TicketE",
+        "@_CN6corpus6TicketE",
+        "@_CN6corpus6TicketE",
         "Bool"
       ],
       "opt": {
@@ -1245,7 +1245,7 @@
       "line": 71
     },
     "sameSize": {
-      "symbol": "@_CN4wave8sameSizeHRNat6StringEY2_",
+      "symbol": "@_CN6corpus8sameSizeHRNat6StringEY2_",
       "signature": [
         "@_CNat6StringE",
         "@_CNat6StringE",
@@ -1276,9 +1276,9 @@
       "line": 85
     },
     "sigOk": {
-      "symbol": "@_CN4wave5sigOkHNNY_6SignalE",
+      "symbol": "@_CN6corpus5sigOkHNNY_6SignalE",
       "signature": [
-        "@_CN4wave6SignalE",
+        "@_CN6corpus6SignalE",
         "Bool"
       ],
       "opt": {
@@ -1311,9 +1311,9 @@
       "line": 145
     },
     "sigValue": {
-      "symbol": "@_CN4wave8sigValueHNNY_6SignalE",
+      "symbol": "@_CN6corpus8sigValueHNNY_6SignalE",
       "signature": [
-        "@_CN4wave6SignalE",
+        "@_CN6corpus6SignalE",
         "Int32"
       ],
       "opt": {
@@ -1346,7 +1346,7 @@
       "line": 53
     },
     "signedHigh": {
-      "symbol": "@_CN4wave10signedHighHli",
+      "symbol": "@_CN6corpus10signedHighHli",
       "signature": [
         "Int64",
         "Int32",
@@ -1375,7 +1375,7 @@
       "line": 106
     },
     "splitSign": {
-      "symbol": "@_CN4wave9splitSignHl",
+      "symbol": "@_CN6corpus9splitSignHl",
       "signature": [
         "Int64",
         "Int64"
@@ -1405,7 +1405,7 @@
       "line": 113
     },
     "steps": {
-      "symbol": "@_CN4wave5stepsHii",
+      "symbol": "@_CN6corpus5stepsHii",
       "signature": [
         "Int32",
         "Int32",
@@ -1440,7 +1440,7 @@
       "line": 39
     },
     "stopBit": {
-      "symbol": "@_CN4wave7stopBitHl",
+      "symbol": "@_CN6corpus7stopBitHl",
       "signature": [
         "Int64",
         "Int64"
@@ -1476,7 +1476,7 @@
       "line": 132
     },
     "strideMix": {
-      "symbol": "@_CN4wave9strideMixHi",
+      "symbol": "@_CN6corpus9strideMixHi",
       "signature": [
         "Int32",
         "Int32"
@@ -1511,9 +1511,9 @@
       "line": 117
     },
     "ticketFlags": {
-      "symbol": "@_CN4wave11ticketFlagsHRNY_6TicketE",
+      "symbol": "@_CN6corpus11ticketFlagsHRNY_6TicketE",
       "signature": [
-        "@_CN4wave6TicketE",
+        "@_CN6corpus6TicketE",
         "UInt16"
       ],
       "opt": {
@@ -1539,9 +1539,9 @@
       "line": 70
     },
     "ticketHash": {
-      "symbol": "@_CN4wave10ticketHashHRNY_6TicketE",
+      "symbol": "@_CN6corpus10ticketHashHRNY_6TicketE",
       "signature": [
-        "@_CN4wave6TicketE",
+        "@_CN6corpus6TicketE",
         "Int64"
       ],
       "opt": {
@@ -1571,9 +1571,9 @@
       "line": 68
     },
     "ticketId": {
-      "symbol": "@_CN4wave8ticketIdHRNY_6TicketE",
+      "symbol": "@_CN6corpus8ticketIdHRNY_6TicketE",
       "signature": [
-        "@_CN4wave6TicketE",
+        "@_CN6corpus6TicketE",
         "UIntNative"
       ],
       "opt": {
@@ -1599,7 +1599,7 @@
       "line": 69
     },
     "toggleWide": {
-      "symbol": "@_CN4wave10toggleWideHmh",
+      "symbol": "@_CN6corpus10toggleWideHmh",
       "signature": [
         "UInt64",
         "UInt8",
@@ -1630,7 +1630,7 @@
       "line": 111
     },
     "topBits": {
-      "symbol": "@_CN4wave7topBitsHll",
+      "symbol": "@_CN6corpus7topBitsHll",
       "signature": [
         "Int64",
         "Int64",
@@ -1661,7 +1661,7 @@
       "line": 114
     },
     "tryLeft": {
-      "symbol": "@_CN4wave7tryLeftHil",
+      "symbol": "@_CN6corpus7tryLeftHil",
       "signature": [
         "Int32",
         "Int64",
@@ -1699,7 +1699,7 @@
       "line": 149
     },
     "tryMod": {
-      "symbol": "@_CN4wave6tryModHss",
+      "symbol": "@_CN6corpus6tryModHss",
       "signature": [
         "Int16",
         "Int16",
@@ -1737,7 +1737,7 @@
       "line": 154
     },
     "tryQuot": {
-      "symbol": "@_CN4wave7tryQuotHii",
+      "symbol": "@_CN6corpus7tryQuotHii",
       "signature": [
         "Int32",
         "Int32",
@@ -1775,7 +1775,7 @@
       "line": 48
     },
     "tryTwice": {
-      "symbol": "@_CN4wave8tryTwiceHaaa",
+      "symbol": "@_CN6corpus8tryTwiceHaaa",
       "signature": [
         "Int8",
         "Int8",
@@ -1814,7 +1814,7 @@
       "line": 164
     },
     "tryUnsigned": {
-      "symbol": "@_CN4wave11tryUnsignedHjj",
+      "symbol": "@_CN6corpus11tryUnsignedHjj",
       "signature": [
         "UInt32",
         "UInt32",
@@ -1852,7 +1852,7 @@
       "line": 159
     },
     "tupleDeep": {
-      "symbol": "@_CN4wave9tupleDeepHT1_T1_alET1_siEE",
+      "symbol": "@_CN6corpus9tupleDeepHT1_T1_alET1_siEE",
       "signature": [
         "Tuple<Tuple<Int8,Int64>,Tuple<Int16,Int32>>",
         "Int64"
@@ -1882,7 +1882,7 @@
       "line": 174
     },
     "tupleMix": {
-      "symbol": "@_CN4wave8tupleMixHT1_iT1_siEE",
+      "symbol": "@_CN6corpus8tupleMixHT1_iT1_siEE",
       "signature": [
         "Tuple<Int32,Tuple<Int16,Int32>>",
         "Int32"
@@ -1911,7 +1911,7 @@
       "line": 57
     },
     "twice": {
-      "symbol": "@_CN4wave5twiceHll",
+      "symbol": "@_CN6corpus5twiceHll",
       "signature": [
         "Int64",
         "Int64",
@@ -1956,7 +1956,7 @@
       }
     },
     "unsignedHigh": {
-      "symbol": "@_CN4wave12unsignedHighHmm",
+      "symbol": "@_CN6corpus12unsignedHighHmm",
       "signature": [
         "UInt64",
         "UInt64",
@@ -1985,7 +1985,7 @@
       "line": 107
     },
     "unsignedSteps": {
-      "symbol": "@_CN4wave13unsignedStepsHhh",
+      "symbol": "@_CN6corpus13unsignedStepsHhh",
       "signature": [
         "UInt8",
         "UInt8",
@@ -2020,7 +2020,7 @@
       "line": 137
     },
     "upperHalf": {
-      "symbol": "@_CN4wave9upperHalfHm",
+      "symbol": "@_CN6corpus9upperHalfHm",
       "signature": [
         "UInt64",
         "UInt32"
@@ -2050,7 +2050,7 @@
       "line": 108
     },
     "wordIndex": {
-      "symbol": "@_CN4wave9wordIndexHqi",
+      "symbol": "@_CN6corpus9wordIndexHqi",
       "signature": [
         "IntNative",
         "Int32",
@@ -2079,7 +2079,7 @@
       "line": 84
     },
     "wordLow": {
-      "symbol": "@_CN4wave7wordLowHm",
+      "symbol": "@_CN6corpus7wordLowHm",
       "signature": [
         "UInt64",
         "UIntNative"
@@ -2107,7 +2107,7 @@
       "line": 82
     },
     "wordSum": {
-      "symbol": "@_CN4wave7wordSumHrr",
+      "symbol": "@_CN6corpus7wordSumHrr",
       "signature": [
         "UIntNative",
         "UIntNative",
@@ -2247,7 +2247,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<Int64>": {
+    "ObjLayout.corpus:Cell<Int64>": {
       "bytes": 8,
       "alignment": 8,
       "bits": 0,
@@ -2261,7 +2261,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<Int32>": {
+    "ObjLayout.corpus:Cell<Int32>": {
       "bytes": 4,
       "alignment": 4,
       "bits": 0,
@@ -2275,7 +2275,7 @@
         }
       ]
     },
-    "record.wave:Duo<Int32>": {
+    "record.corpus:Duo<Int32>": {
       "bytes": 8,
       "alignment": 4,
       "bits": 0,
@@ -2296,7 +2296,7 @@
         }
       ]
     },
-    "record.wave:Label": {
+    "record.corpus:Label": {
       "bytes": 20,
       "alignment": 4,
       "bits": 0,
@@ -2543,7 +2543,7 @@
         }
       ]
     },
-    "record.wave:Record": {
+    "record.corpus:Record": {
       "bytes": 24,
       "alignment": 8,
       "bits": 0,
@@ -2571,7 +2571,7 @@
         }
       ]
     },
-    "record.wave:Ticket": {
+    "record.corpus:Ticket": {
       "bytes": 24,
       "alignment": 8,
       "bits": 0,
@@ -2599,7 +2599,7 @@
         }
       ]
     },
-    "enum.wave:Signal": {
+    "enum.corpus:Signal": {
       "bytes": 8,
       "alignment": 1,
       "bits": 0,
@@ -2744,36 +2744,36 @@
     }
   },
   "dumps": {
-    "raw.chir": "9d2ad4c575b9c1c93735601019063efc6906bd5fba9a35f274679f9811facf03",
-    "opt.chir": "80d5b0590cc4c88afb68d5f1bba5c60930ba3ff290a814b60cbf5bf61db46bcc",
-    "final.ll": "518b670facd1c3081937f740349a992f4a6d0f2ff571ee70598f0194c87c1d19"
+    "raw.chir": "e9d33477486e29738b068021671ae8f662e3e5038469fd6c9184c9dff9539b2d",
+    "opt.chir": "792583318344f76ba79a648005cc552ea7157d70efa5747ddfd247a55a5957ab",
+    "final.ll": "9e8a8bf3abf6247c7058c7a0d9d1ebfb8ff75021d34e77a6f8a17de9b0e787f9"
   },
   "queries": {
     "smt2/llvm/blendWide.smt2": {
       "function": "blendWide",
       "stage": "llvm",
-      "sha256": "ec2078db22d011dcb3f22d5b9ab05cd3b1d42417ab01beb5291101561889e2bc",
+      "sha256": "59ef7c7b21cb4d6be7a7d94a637dd0ac2a5a7416d9af5bd83beb8ad518e78948",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/byteFold.smt2": {
       "function": "byteFold",
       "stage": "llvm",
-      "sha256": "01435d281af049de04cce5e06bb22103b8cdc03f5db47c6d961126d8f59c3b9d",
+      "sha256": "21a8f8c19ee02e0e2b6e9403e31ec67b075b191110de112d14b0449b07c9d0b5",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/byteLength.smt2": {
       "function": "byteLength",
       "stage": "llvm",
-      "sha256": "ecc172a9123db64585189dbd2b9bfc1e4d6f01d1918ed26b2c50f1dd6fe5eef1",
+      "sha256": "1e09ee6f85d0bda71987cc59093d7bbe3f070090ffc351c98f62c77a4f5d79e4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/string_start.smt2": {
       "function": "byteLength",
       "stage": "llvm",
-      "sha256": "fe3235e978bd3da0b7bb0f932a093347953068375633218f3b9b107153714648",
+      "sha256": "a443d6cddde0971b724b5da34a974554959a37660ee9f6a53817ba99dd97df8c",
       "expected": "sat",
       "mutation": {
         "before": "ptr %s, i32 0, i32 2",
@@ -2786,28 +2786,28 @@
     "smt2/llvm/capture.smt2": {
       "function": "capture",
       "stage": "llvm",
-      "sha256": "514011e895f4a44e45c669caf7c0b74a7a67399ddb619001c82578cde4691d36",
+      "sha256": "88cba7c9df1cf8f3656e39e44ddbad57b6b57ea788b8e40f30bff41ee219e4c8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/closures/capture.smt2": {
       "function": "capture",
       "stage": "closures",
-      "sha256": "248b019e9332de8932b1724347c55d5c67ce542a2150a99bba2b6d515500eb88",
+      "sha256": "3b24a3bb3a4776b35399fc21539f5b78b560777c5ab6ad7914b0dd671ca78afb",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellRead.smt2": {
       "function": "cellRead",
       "stage": "llvm",
-      "sha256": "b41ef5a48a148c2b521779f7c4c5d0e6e8e1067319aa96e9666717f489bed53c",
+      "sha256": "b36739f5f9f14ef2f0aef006ff2157d62ed9ed221226723be1008463e320a6a4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/object_header.smt2": {
       "function": "cellRead",
       "stage": "llvm",
-      "sha256": "40a6272f0a1522afcd8beee7ee363331dc70a1c21459540e14a9a461fa8f4419",
+      "sha256": "0302093a014c92dd260fe82698dd0418ee7786de4a4951c27ce3dcea6a1931cd",
       "expected": "sat",
       "mutation": {
         "before": "ptr addrspace(1) %x, i32 2",
@@ -2820,7 +2820,7 @@
     "smt2/controls/object_overrun.smt2": {
       "function": "cellRead",
       "stage": "llvm",
-      "sha256": "bcdbba6da945519b02ec500793bfbe5a3fc9a7a898912cc50c8841b654a0721b",
+      "sha256": "e477753443698e2c63d40a8cf08c8f0bc66a9607012c504e0f6d65a756c47b0f",
       "expected": "sat",
       "mutation": {
         "before": "ptr addrspace(1) %x, i32 2",
@@ -2833,56 +2833,56 @@
     "smt2/llvm/cellSelect.smt2": {
       "function": "cellSelect",
       "stage": "llvm",
-      "sha256": "1d940a639052e46e7087426ae0c72981ebe52fb3bb906e90ad8b9d4020553f08",
+      "sha256": "56c4c270cc65d6dfaf63e6af63def67d03e663324432c0c91d3417a2912ee0d2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/checkedDelta.smt2": {
       "function": "checkedDelta",
       "stage": "llvm",
-      "sha256": "0635de4081533a9428921bb358e325e779a61a23120980419809c16fdb737c38",
+      "sha256": "96034b8514c229d59e39993d9b64cc42069ecba0de60ceeb6ac284275e66ba5b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/checkedQuot.smt2": {
       "function": "checkedQuot",
       "stage": "llvm",
-      "sha256": "f0b98b511659e1ad0f313318aba49caf0aa165cda285b37c656a77d4bf908a6b",
+      "sha256": "eccd952c52a88418bd524a26e0e625cf9f2c07ce4e264a16dc0377e6f2090eec",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/containsKey.smt2": {
       "function": "containsKey",
       "stage": "llvm",
-      "sha256": "bcc9b7d2c3e67f483fbabc7752d11e1b8775ccb1a093e9488d79dae1402baa5e",
+      "sha256": "ed90d8a1b2f653c5480880b7f5bba1b8db8f43e78904e4e0277807efccf4b3bd",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/coupled.smt2": {
       "function": "coupled",
       "stage": "llvm",
-      "sha256": "b84b42fcf4af68e3835deb7cf91d899e730587f97e435a64309fb500741e5df7",
+      "sha256": "c8a617799fd00041e4a4a6d45ab7acba519940e7e3586827bfdc8724861c341c",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/defaultWord.smt2": {
       "function": "defaultWord",
       "stage": "llvm",
-      "sha256": "a8c6fdd7f28a77576b774fb06393a4e6801335f7544bfbcbd900c0dd722b1f6b",
+      "sha256": "7eabf9d56624473062929474f3ebe84fabeb5c83cc0c5d5546099f3966031f0b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/divTest.smt2": {
       "function": "divTest",
       "stage": "llvm",
-      "sha256": "122795a6e27e16020e5b61af4a739f9a34df27cda8a64d01d34b9d0e0699c1d2",
+      "sha256": "10cefc1d7bcd7f9854e739c8bb18a40d41e62d45d7efa28e1fd3325ac4256528",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/min_divisor.smt2": {
       "function": "divTest",
       "stage": "llvm",
-      "sha256": "d9cf014f6804574dd8fa1f1e34a3f50bf89566c36de8bee967c7b49fe2d7709c",
+      "sha256": "fd642531c3a7c51ed48b63efc0ed0030e547de9a3f293f07f0158dd8e685afb3",
       "expected": "sat",
       "mutation": {
         "before": "store i8 -128,",
@@ -2895,21 +2895,21 @@
     "smt2/llvm/duoPick.smt2": {
       "function": "duoPick",
       "stage": "llvm",
-      "sha256": "85b37048f4376586b9b5196eefac5793a79f7a2c19cff8b5910434a570e484b2",
+      "sha256": "4584eed9b8978a9c52c76a314bfd0bcc8777a3dfaef2a8e4a17501efb7412d37",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/hashPair.smt2": {
       "function": "hashPair",
       "stage": "llvm",
-      "sha256": "57be59b4458c77bce8b340b9d20a9e2dcfe2185713c6b22b3e7778de7241cd9b",
+      "sha256": "d7a4aa14d73da8a31c38c655e9548743c33801cc79b2e7bf2bb33f21da1e70e7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/hasher_word.smt2": {
       "function": "hashPair",
       "stage": "llvm",
-      "sha256": "b1ae1f9df697464204d7aea02a8a52165415274ede50f398983de5f0aa41f2e9",
+      "sha256": "0b8268d71554eb9079878a0d8148eb362870ae5d5ec8911314e7a4a8d4ce6a2d",
       "expected": "sat",
       "mutation": {
         "before": "null, i64 %y, ptr",
@@ -2922,28 +2922,28 @@
     "smt2/llvm/hashWord.smt2": {
       "function": "hashWord",
       "stage": "llvm",
-      "sha256": "2f879e93badbbcdedfda08f498a44429174b659930ab2db8db5022d6a44c3055",
+      "sha256": "882b3c03a48a39d3e90aa3c4b133d9e1e06e0d3dd2b3a8a9d902386e7c25a8ce",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/joinHalves.smt2": {
       "function": "joinHalves",
       "stage": "llvm",
-      "sha256": "b876f516eadc41592431a37ecb658c4504854d5efe979babce072a578216e0dd",
+      "sha256": "7ac5d13418cf3688b17b3524d6e15511224b327e4090af999c4c5c481c8bddbc",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/labelCode.smt2": {
       "function": "labelCode",
       "stage": "llvm",
-      "sha256": "ae5db350aa603da0c5f95c06a38f23caf473a93a50c323e94661c797f4e2ae74",
+      "sha256": "c476b116714e3b163e4e763b395e39a57569028df9900b2303f5ae2c8ccfdf10",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/label_field.smt2": {
       "function": "labelCode",
       "stage": "llvm",
-      "sha256": "bc2a3023c7659cee9a494fa02b237a56fcfd163f3c10d44c30121adba4233f70",
+      "sha256": "86676c97d1da717500171a639861516fea5ca78b7eed5e7f6927a90ecabc344a",
       "expected": "sat",
       "mutation": {
         "before": "ptr %x, i32 0, i32 2",
@@ -2956,28 +2956,28 @@
     "smt2/llvm/labelWidth.smt2": {
       "function": "labelWidth",
       "stage": "llvm",
-      "sha256": "238330e7cde9f80f8d6206035a2440cc1dec507ebfd9d62ac38ddfe855688694",
+      "sha256": "aa75a0e07e3fd17e86cce1bb6c827c150c91358ef42da608d527b599cdd45478",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/leftWide.smt2": {
       "function": "leftWide",
       "stage": "llvm",
-      "sha256": "b86cb44615906a4b3244289db6fe509d04f59417d881123f8880514566b77e2a",
+      "sha256": "f1a3978ba4dc13b5a45c656e9552d61789823345e17606bbfca8f47ce9af06cb",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/lookupKey.smt2": {
       "function": "lookupKey",
       "stage": "llvm",
-      "sha256": "defb329258b8be64699ed1444447309adec59997504809669c79316526bf4d39",
+      "sha256": "6d70f0f3d451fc0029304b5e9f84745fb012c3c23ec191bb8efcc01461270cff",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/lookup_fallback.smt2": {
       "function": "lookupKey",
       "stage": "llvm",
-      "sha256": "f44b067306b86344abbb5869de70244945aadcce8ae76e704963a7aaeb5bc25b",
+      "sha256": "992246bda7cef9920873bd72374b3d7525f73798421652c21bbb0b17c66eba12",
       "expected": "sat",
       "mutation": {
         "before": "store i32 -1,",
@@ -2990,7 +2990,7 @@
     "smt2/controls/lookup_payload.smt2": {
       "function": "lookupKey",
       "stage": "llvm",
-      "sha256": "ba4e83f955d5261a5ac6fcf33bd1cd91e8dc86a0d94fb308c1322b982142acce",
+      "sha256": "f9303e8b4f294f31568ac7659e1297c1aa983dc4e5505020243df976fb61edee",
       "expected": "sat",
       "mutation": {
         "before": "ptr %call.sret, i32 0, i32 1",
@@ -3003,14 +3003,14 @@
     "smt2/llvm/lookupNext.smt2": {
       "function": "lookupNext",
       "stage": "llvm",
-      "sha256": "89bf14fe09eac957b851f81f77446f57b97123c62d5c5d75121c2f58ebfe452d",
+      "sha256": "a83fba237cb1f9454da8e43484d9994a20e7b82c3497a5897cb4706815b1d6c5",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/lookup_key.smt2": {
       "function": "lookupNext",
       "stage": "llvm",
-      "sha256": "dfcc34155ca8138a34033e6978a4220953e2f6f416484994fc3e2b4371f17606",
+      "sha256": "2b633484651ffb5a123a6077840e2be404c263377bbe24185dd8169ff593049d",
       "expected": "sat",
       "mutation": {
         "before": "add i64 %k, 1",
@@ -3023,14 +3023,14 @@
     "smt2/library/mapProbe.smt2": {
       "function": "mapProbe",
       "stage": "library",
-      "sha256": "7f04f5ca4ef4dbdc568e8913a078a2809ee45cedce7f0370032ffd4ba14b7e41",
+      "sha256": "995f353200289b5322548653114547b0439ffc2f1fe4353e7d11fda0cdd0063e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/probe_compare.smt2": {
       "function": "mapProbe",
       "stage": "library",
-      "sha256": "c0c8a34b5950d2aca12ba94409e78536e0fafe79512cb434c48af387309112a6",
+      "sha256": "fe3338f422c0fc88d8e6cfee39e0752210a7daee7357e5ab97bda5bd523984d3",
       "expected": "sat",
       "mutation": {
         "before": "icmp eq i64 %key, %15",
@@ -3043,7 +3043,7 @@
     "smt2/controls/probe_hash.smt2": {
       "function": "mapProbe",
       "stage": "library",
-      "sha256": "979c6037922ec4f05b58891a002240668333b5a7ad73f051e74ba3a918b0e826",
+      "sha256": "fb5acf59ea2e6d506295c88f780b5ec5e0a3900226ac5d4085e98a3ec0478940",
       "expected": "sat",
       "mutation": {
         "before": "lshr i64 %key, 32",
@@ -3056,21 +3056,21 @@
     "smt2/llvm/maskClosure.smt2": {
       "function": "maskClosure",
       "stage": "llvm",
-      "sha256": "5265d7521c72d6757005c8d09cc87a6906434fd1148d7a14c6a5dcf8837394c1",
+      "sha256": "7b2a47079d9b6f8decc349cdc8eb60d3df8a276947d49aa52847a57c9505d91e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/closures/maskClosure.smt2": {
       "function": "maskClosure",
       "stage": "closures",
-      "sha256": "a0431b7fd2c567e98e580a2aafe1f05aa9901fb97daf133132aeb6f65722a118",
+      "sha256": "810e53fa6998180c24f90d788e0664be5ba430081093f1972f605ef96ca9b394",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/closure_capture.smt2": {
       "function": "maskClosure",
       "stage": "llvm",
-      "sha256": "021c152121489f22b81cafaa33a8ecc442d64b70fbdccd93fcb6e997d11af3a5",
+      "sha256": "0f3b3dcc369cfe0a5614ef608eb7b721abbedf79001f9c9413e7030445254e99",
       "expected": "sat",
       "mutation": {
         "before": "xor i64 %and, %b",
@@ -3083,14 +3083,14 @@
     "smt2/llvm/nativeHigh.smt2": {
       "function": "nativeHigh",
       "stage": "llvm",
-      "sha256": "8b19b1728e50260810ab00fc1c538852a14d75b616f56b933eb9a5959dbbc11d",
+      "sha256": "98125e495c95325e8c1b8b866296ff00135cdd4222fee67ca036821d7eea48a9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/native_sign.smt2": {
       "function": "nativeHigh",
       "stage": "llvm",
-      "sha256": "82699ba9eabd0b20996fdf3864eea3b7d290d13d735609ff01ddf412f94647ba",
+      "sha256": "25558d65d5317718e6b109af3e833ee33791db312f214fcd656454017f8ba570",
       "expected": "sat",
       "mutation": {
         "before": "sext i32",
@@ -3103,14 +3103,14 @@
     "smt2/llvm/nativeUnsigned.smt2": {
       "function": "nativeUnsigned",
       "stage": "llvm",
-      "sha256": "8b32cad5192d9cdc8de6e9ac5f211812d75e168e8baf1e01eec876251710eb6a",
+      "sha256": "6ca0fdc0dc242f09cf697d6776f237fc15d893f499b9eea4a5d7626c89c24ef9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/native_zero.smt2": {
       "function": "nativeUnsigned",
       "stage": "llvm",
-      "sha256": "a248c95809c83681ea5c68eb14e7bb957b8c47dadb55ff8da1bfcadb5edf1fe5",
+      "sha256": "7f1a830e80ed711f14274f540018f1e02d186c30787b162a5e3a881df55a676a",
       "expected": "sat",
       "mutation": {
         "before": "zext i32",
@@ -3123,28 +3123,28 @@
     "smt2/llvm/nextWord.smt2": {
       "function": "nextWord",
       "stage": "llvm",
-      "sha256": "53b434221fdd7fd22f79a969e3c8667361c6cc1aec2ab360ca6fafaa40e3770d",
+      "sha256": "bcbe4b8383d863dbf7996981180ff3edc3ca1ce4ce350e0a61dc5f34f301a4a4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/niche.smt2": {
       "function": "niche",
       "stage": "llvm",
-      "sha256": "561cae84adfb77120c41aaed990e15a4412e34a13c734888d7e6f6b3a0cb2e90",
+      "sha256": "4c35bc11ad2b4a87b40af54ffe8a8f3f1746592642ac02e7d89ab57b93bb28ac",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/nicheFlip.smt2": {
       "function": "nicheFlip",
       "stage": "llvm",
-      "sha256": "4c68290b1178c831c3964cd152a64a8edf01e541642416102191fadd2e029003",
+      "sha256": "af28835224b3604f01225ae29dd94ca128ff6a948d66215eabd9f8a823358210",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/niche_null.smt2": {
       "function": "nicheFlip",
       "stage": "llvm",
-      "sha256": "57eda09c4614b93607c3368da1c7ddf4eb149a66d8da750613ef2f5067808400",
+      "sha256": "a374314d46849291d4af158ef7e280926b360154342ad16d8f69f5194e5001f3",
       "expected": "sat",
       "mutation": {
         "before": "%0 = icmp eq ptr addrspace(1)",
@@ -3157,14 +3157,14 @@
     "smt2/llvm/optMask.smt2": {
       "function": "optMask",
       "stage": "llvm",
-      "sha256": "9bb159988baa3ae0fb4bf4c8c6cd64fb1921f2cf855157760c6f4c9285b8bef1",
+      "sha256": "6638402c4b820defa879181bcd338febe1167dcd547f9eb5d31c1c8cda9d6a25",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/option_offset.smt2": {
       "function": "optMask",
       "stage": "llvm",
-      "sha256": "55f4a3859e89c2afd78f1a76760cb488e0f506f7761368b13e9cfcd89bbb0328",
+      "sha256": "32e3645dceb4dd1046938799b8040596a4d974925d2cbd7973b9196f2f74388a",
       "expected": "sat",
       "mutation": {
         "before": "ptr %x, i32 0, i32 1",
@@ -3177,35 +3177,35 @@
     "smt2/llvm/optPositive.smt2": {
       "function": "optPositive",
       "stage": "llvm",
-      "sha256": "7889728808c2d379a5f02cb500895d62f0840d77f11063dcd223f042a97bb514",
+      "sha256": "ccac014ab7fb19f9efd29490d865234f08699f57571da26715727abcab3f9ade",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/optTest.smt2": {
       "function": "optTest",
       "stage": "llvm",
-      "sha256": "ee20dfbef10bbc1b3a3b078a207e6af5fde26ec939b6a075377cca3c55b03cab",
+      "sha256": "e6cf63699799b01b869afc6e9ea40cb29f29488dc8bf7d298a1d56d0170fe030",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/phaseMask.smt2": {
       "function": "phaseMask",
       "stage": "llvm",
-      "sha256": "c7b9590ae2ba7a13fd7849e30f27aefab627e319546e4465deb5b32828be85a1",
+      "sha256": "968705f0da5bc2ccaf7c532e10bb30baee656b68b322fe422dff14aacf4408b8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/phaseScore.smt2": {
       "function": "phaseScore",
       "stage": "llvm",
-      "sha256": "b85b678a05ff76952f7d8cad735c16daf41a6103a1f3d2eac6018b6e213f5787",
+      "sha256": "d669a917c96186d7f23afd34a4aa097d958759eee2a05f78d003931e5af31dab",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/enum_case.smt2": {
       "function": "phaseScore",
       "stage": "llvm",
-      "sha256": "4a343aa4a0ebea59ddaf9890bebe5867ce8cbace08ddf7430e0416b7415d5d64",
+      "sha256": "2be4fd920e23a7c05d6632c02e178bc0e223efc31c845801c42ea33e8f3a4f2d",
       "expected": "sat",
       "mutation": {
         "before": "i32 2, label %bb5",
@@ -3218,14 +3218,14 @@
     "smt2/llvm/recordAdd.smt2": {
       "function": "recordAdd",
       "stage": "llvm",
-      "sha256": "0b4b45e8618094a9c54d32ae447b04a928005a10ce51a1f7be83c46b176e0e2b",
+      "sha256": "f9e73bbce12585382d74f5d7387c06a35d52843441ae73461fd10a1a6f6e43d8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/alignment.smt2": {
       "function": "recordAdd",
       "stage": "llvm",
-      "sha256": "b24702e7cda86f612c66d6f4f650147e0aa61ab7eb1fb4d8bfc3926dece901a8",
+      "sha256": "10ce5e49e34d45f1a8eb68ccce59699582bacf917d4722d1edf014a46f822e7a",
       "expected": "sat",
       "mutation": {
         "before": "load i64, ptr %field, align 1",
@@ -3238,14 +3238,14 @@
     "smt2/llvm/rightMask.smt2": {
       "function": "rightMask",
       "stage": "llvm",
-      "sha256": "f912f3249ce1d61232f304e23d13fb6176781e289e53677c556cc903b86cbd82",
+      "sha256": "356ae6e73bebae3348ec28574b7da6da4cd52c57d5fbe3bd78c22b04a8bb0e53",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/wide_guard.smt2": {
       "function": "rightMask",
       "stage": "llvm",
-      "sha256": "7085badf1ebf07ea04db8c1217df01110d3b3d132c403a8f4f257358bf96c303",
+      "sha256": "cf20a1ffb3828c371292e480e384840e127faff5e893329001dae738eb9ac94f",
       "expected": "sat",
       "mutation": {
         "before": "icmp uge i16 %n, 64",
@@ -3258,14 +3258,14 @@
     "smt2/llvm/sameBytes.smt2": {
       "function": "sameBytes",
       "stage": "llvm",
-      "sha256": "8dc494f281d776ae57e67424e2a803f4864af3c874233ca943831a7b1ec7fd59",
+      "sha256": "3021db748a1fa6890c1820d4aab2ab7420973dfa0aaacd1ebef8691176a69c6b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/string_mismatch.smt2": {
       "function": "sameBytes",
       "stage": "llvm",
-      "sha256": "90789d8c9e8d97c1a76eb188225101707f5ef57f885cf42ed2512a29a5f0c11b",
+      "sha256": "a9e70862efc6ccf2e1d8a2976ce2b51850d77cdee267416f764b76c5e14ed92f",
       "expected": "sat",
       "mutation": {
         "before": "icmp ne i32 %0, %1",
@@ -3278,35 +3278,35 @@
     "smt2/llvm/sameLane.smt2": {
       "function": "sameLane",
       "stage": "llvm",
-      "sha256": "3d0b7197b382140caa9a3ff8c2675f7e2f6750a93e1c4de51d1d03f30534832b",
+      "sha256": "be7d66768ed9d42ee5131a2d01ba3e6c01141f905d4b2c4bb0575a18f2229063",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/sameSize.smt2": {
       "function": "sameSize",
       "stage": "llvm",
-      "sha256": "2e3b97aca8a1d0d16ecb78638fd64cfac513e1eb6797e6bef9742cca355ce50c",
+      "sha256": "9c9d54efb2f32bfd326f1ccdd1604896348a3a8e0f113a5f153fcb014f2ed74b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/sigOk.smt2": {
       "function": "sigOk",
       "stage": "llvm",
-      "sha256": "c9305edfe8600860c1e24f1c81287282935157ee059f4e1b5762730c2d1c7d66",
+      "sha256": "327909b347587e9299b47b9258d550a51070523b8d19a3ca67c53c4fb6460889",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/sigValue.smt2": {
       "function": "sigValue",
       "stage": "llvm",
-      "sha256": "b3b60dda471eee3c3083d27f38bbce8e119182771303ad180e823e474895ed99",
+      "sha256": "865a1e160680f6a9ca991f99446fb5f329dcbf2ec31071c4c0da3ac55f34b4b8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/union_offset.smt2": {
       "function": "sigValue",
       "stage": "llvm",
-      "sha256": "29f83573111eaba455a4651bfc781c61f0f363faf6a4a1205074efddbf3a6de0",
+      "sha256": "bbb629288079c547738e077d481714ad4d92f97900983a1b5ba9f79b3af0b55f",
       "expected": "sat",
       "mutation": {
         "before": "%enum.field.ptr = getelementptr inbounds i8, ptr %x, i32 4",
@@ -3319,14 +3319,14 @@
     "smt2/llvm/signedHigh.smt2": {
       "function": "signedHigh",
       "stage": "llvm",
-      "sha256": "2cf98ac72ded8d213fd79df613f19195e5afdde6fbf55496442d2c0d0cb7109a",
+      "sha256": "779b56f5bab45651d2862a39336aaba37adb3643227961e997354ec2656cdbcf",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/signed_shift.smt2": {
       "function": "signedHigh",
       "stage": "llvm",
-      "sha256": "30c85ef9da231390aed195568e1408f486d7bbbd2fbb8b7071044f0767955b33",
+      "sha256": "e6a94aa66ef2d1389ec5715dbca17c386b4586ebf6f3a6f97479b1e07f873b9c",
       "expected": "sat",
       "mutation": {
         "before": "ashr i64",
@@ -3339,21 +3339,21 @@
     "smt2/llvm/splitSign.smt2": {
       "function": "splitSign",
       "stage": "llvm",
-      "sha256": "8c185263cf35764c66b2de61d96974798430e9bcd31b662a0cefca82abf3c59a",
+      "sha256": "b28ab5df44973775ae39cd136573523ed2c3f07116f54d6317984638b4ec0d1f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/steps.smt2": {
       "function": "steps",
       "stage": "llvm",
-      "sha256": "991922166605498418009516fcb403a68d08379b1e92af1d5553c72936d93499",
+      "sha256": "0f98fb783d5a8a5195673bbea7d5c47f611f97eaa9e3d6899ede396395462a81",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/loop_product.smt2": {
       "function": "steps",
       "stage": "llvm",
-      "sha256": "3e314824884f9ff94aeb3e12ccd21cd47a932fc92895e217da0678914bb9829f",
+      "sha256": "105aaa4acec60298bcc817555d7c85c0d904a13f956fbbcc2897006896ed03cc",
       "expected": "sat",
       "mutation": {
         "before": "mul i32 %2, 3",
@@ -3366,21 +3366,21 @@
     "smt2/llvm/stopBit.smt2": {
       "function": "stopBit",
       "stage": "llvm",
-      "sha256": "427966b7e3a308d2efdd57a9df3f4406684896e4dabc03f9d9ac546acfe85f05",
+      "sha256": "42b046c60e1436d555a2d9cc3b2680b771ffe25506a2b81899f27a4f1772d1d9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/strideMix.smt2": {
       "function": "strideMix",
       "stage": "llvm",
-      "sha256": "22868e011ae490de84b003334da93cff20bff3f729e4748200739b582dd5cf5e",
+      "sha256": "a9a1c73810d581900345e9626a0006f7e271b1680f7043d253313248c5791910",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/loop_stride.smt2": {
       "function": "strideMix",
       "stage": "llvm",
-      "sha256": "c8037f45b4823ad9dedcdabf4d31147bd20a7551af45d0736abab6687d142e6e",
+      "sha256": "9f006c2678b42faeb14ea71eefb02974335a0b758deb94dde62c277228a57f1d",
       "expected": "sat",
       "mutation": {
         "before": "icmp sle i32",
@@ -3393,14 +3393,14 @@
     "smt2/llvm/ticketFlags.smt2": {
       "function": "ticketFlags",
       "stage": "llvm",
-      "sha256": "3c884004f425b8ce80489d7bcaab51fd8aa4fdaf552763c01fc2fb32cac3d239",
+      "sha256": "333fe7d9718c8c81c892aec9947f4cbe406eb8ebf8c1938ebd27abfa9ade15a2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/ticket_padding.smt2": {
       "function": "ticketFlags",
       "stage": "llvm",
-      "sha256": "94f08a325d7bd283eacee4e85b618507e829144c0769345cd19e9da452157e63",
+      "sha256": "69709f5d618d569d0f51fbfe47415e9a3d2d38bc3455eb89db6a300ec1080149",
       "expected": "sat",
       "mutation": {
         "before": "ptr %t, i32 0, i32 2",
@@ -3413,14 +3413,14 @@
     "smt2/llvm/ticketHash.smt2": {
       "function": "ticketHash",
       "stage": "llvm",
-      "sha256": "d70e27890121cb520b7165c1f659b0d18c08f824c9fb1b1214a31bf2c25a989e",
+      "sha256": "2ec6144ca694ce5c4c26867a28a79b52ed407b5ac3500259535ce13467238d09",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/hash_lane.smt2": {
       "function": "ticketHash",
       "stage": "llvm",
-      "sha256": "780fa5b3e6304e7e9bcfd974cc19bd8d3a9484412abca487bf7b36503fbd4b3d",
+      "sha256": "e6421048e713ba3247c7420861f5ebb6a7ec7e1b04c343a20c7d88cbea315304",
       "expected": "sat",
       "mutation": {
         "before": "shl i64 %zextortrunc, 32",
@@ -3433,35 +3433,35 @@
     "smt2/llvm/ticketId.smt2": {
       "function": "ticketId",
       "stage": "llvm",
-      "sha256": "c794bcfc08fd504240a1d1e8db7535773ecf0d682b607d79830c77ebe3be31d2",
+      "sha256": "c90a22d952034ea50859a8c5649d7b327e10b5cec9f51a11cc96f3e340389e35",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/toggleWide.smt2": {
       "function": "toggleWide",
       "stage": "llvm",
-      "sha256": "d94aabed2c94d43eb0d3040f0921b9529821bf86bdddadab74441cbefd800230",
+      "sha256": "e9b37b93616db95a182433fb275b81d582c699a8b9b428d2e4b886fe81d45c4b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/topBits.smt2": {
       "function": "topBits",
       "stage": "llvm",
-      "sha256": "472d8e561d1f7f5e8f009c846e42e1a02dfc3f8eab4257bdeaf34d13afcc3c94",
+      "sha256": "79a1bf470dfad549038ab3a30afdf579c8e48c0e60c801a756f7074e9d1b5030",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryLeft.smt2": {
       "function": "tryLeft",
       "stage": "llvm",
-      "sha256": "132209f8ac9b42c01c9ff77fe1f0c67cc641ea19f9514667f5a017224ae9a836",
+      "sha256": "0c04b904c3fa22962aafbb24ff98e6dd7ad4a9f9bd83244868ac3a32a3e5a1fc",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/catch_value.smt2": {
       "function": "tryLeft",
       "stage": "llvm",
-      "sha256": "8024ff242aa6fe752764c86964a7c0d3689f0e1f782c4a27ecb5b1bf0ff1928e",
+      "sha256": "85171e473f93e1879d36fc48052237fd44a28f070441af9ca624131346615ca6",
       "expected": "sat",
       "mutation": {
         "before": "store i32 -8,",
@@ -3474,21 +3474,21 @@
     "smt2/llvm/tryMod.smt2": {
       "function": "tryMod",
       "stage": "llvm",
-      "sha256": "3cf7273e3dabb293d0022d3486626cc387ac20cbc0d8db622cee0d30ed7dc819",
+      "sha256": "8bfb077f0607d0fb7363c526e26c487daeae0338b5f51d2311f928fd571dddf7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryQuot.smt2": {
       "function": "tryQuot",
       "stage": "llvm",
-      "sha256": "be5e388f500807272449841a82c5674b5f8323fd2c8ed647221550552529d4e3",
+      "sha256": "eedb43ff45e2f0afcab3a27567163dd626aba2ec3c78a62bd1e068cd7084debf",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/handler_branch.smt2": {
       "function": "tryQuot",
       "stage": "llvm",
-      "sha256": "3de05a3c50b88ecf9a738ca5c6e078ae5567deffc18bd66cca855d74c37e7098",
+      "sha256": "da7af1f0d53eaedaadbdbd8ad3b3f57d0625b4144cb525ec376ad61902a66c43",
       "expected": "sat",
       "mutation": {
         "before": "label %bb10, label %bb9",
@@ -3501,14 +3501,14 @@
     "smt2/llvm/tryTwice.smt2": {
       "function": "tryTwice",
       "stage": "llvm",
-      "sha256": "1ff5529e948564a720c16510444a342ffedb2444c9609eb8337a1f927436d157",
+      "sha256": "1babd73f9d27085c8618da4c5eb5257b51bf52bbffdf9b591ca0aaea35e0a6ff",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/finally_update.smt2": {
       "function": "tryTwice",
       "stage": "llvm",
-      "sha256": "0335003cbfd12d9581da189178b07e2c142bcc2e0b07ee4f7f6cbd768096c20e",
+      "sha256": "4bb512bd4ef5b0c27de00faa98a71ad835ca6776b610ea3012fefe625a573ec7",
       "expected": "sat",
       "mutation": {
         "before": "add i8 %8, 3",
@@ -3521,42 +3521,42 @@
     "smt2/llvm/tryUnsigned.smt2": {
       "function": "tryUnsigned",
       "stage": "llvm",
-      "sha256": "81b850e25c9206c7005bd8418fb14f7f827d10207abdfadfd447cd7acd82e0a5",
+      "sha256": "231849442dcfe6f0a6b2e2ddad456afd59a0fd40846b630f414d3d04fea519d9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleDeep.smt2": {
       "function": "tupleDeep",
       "stage": "llvm",
-      "sha256": "5727baf8396d6347cd0f1e33e297e985578e851ae9180a145cbecd744e4f1c2f",
+      "sha256": "7177a01e774dd4e4a3854bb656c0032d2e7fb453a37a990d0a2aba9624a1042b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleMix.smt2": {
       "function": "tupleMix",
       "stage": "llvm",
-      "sha256": "eda482e51741bc27d3523307ef82da83e4022ada92b7656d22355ad13e1d3ca8",
+      "sha256": "ee8679121368d639be3b04f6c0566c988906ead42fd4ae25eaf3dd976e03b9f9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/twice.smt2": {
       "function": "twice",
       "stage": "llvm",
-      "sha256": "c25167bcd4863267125667bd07f3f5e0af42a72805d376a532416fb2d3c0f7d3",
+      "sha256": "99f0fffb76796a6016a31602a748fc3237af8a29d515dd7e233af43d5c65678a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/closures/twice.smt2": {
       "function": "twice",
       "stage": "closures",
-      "sha256": "a877abc737b361891eecf76ae591c77f6d1c66215a3d1b723984593bddc2b2bb",
+      "sha256": "2587ef6470e39e64c946b071b9116c73f1368eb6659c4e1c03e2f69352a886e2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/closure_apply.smt2": {
       "function": "twice",
       "stage": "llvm",
-      "sha256": "cba3d095646731b0e9aaad1a4b760ae2366b3ce22407dab7db9f540494b32f8a",
+      "sha256": "2771888530113534c1524fde7e1c7fecabe33553bee11c00e4455bad455b0afa",
       "expected": "sat",
       "mutation": {
         "before": "mul i64 %v1, 3",
@@ -3569,14 +3569,14 @@
     "smt2/llvm/unsignedHigh.smt2": {
       "function": "unsignedHigh",
       "stage": "llvm",
-      "sha256": "92b56b5403d07f5e17d1edf987f30eba16a1e5257f114e9ddaac386c098379d5",
+      "sha256": "a168eace18a6a01a5fde204e830eddb8862a83c17f5627198f7b85b7b43da1a9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/unsigned_shift.smt2": {
       "function": "unsignedHigh",
       "stage": "llvm",
-      "sha256": "80e95caa05a49ed5f84defa2d9f43271707aa96e688440a95bf12d14dd904720",
+      "sha256": "4eb8870b4987d6113e7c5a6964350a8bacd0018f3bc2301199031bb1d82a4669",
       "expected": "sat",
       "mutation": {
         "before": "lshr i64",
@@ -3589,21 +3589,21 @@
     "smt2/llvm/unsignedSteps.smt2": {
       "function": "unsignedSteps",
       "stage": "llvm",
-      "sha256": "6db0092fb728ec7259e4653de0f5338d7953d205a186b51cf7bf1b6760d78b0f",
+      "sha256": "082c1995f77acc59279e0bee617de5cacc6ee2136a4fb333c1299e08f77a1d89",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/upperHalf.smt2": {
       "function": "upperHalf",
       "stage": "llvm",
-      "sha256": "2e269088c78cf52f9b35bc97faac087ccf1b84f9ca8e574c1643f18040559397",
+      "sha256": "b01adf59362511ca9807ead205015698e1fe675cb10e403c8a6c8368a95de1e5",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/high_half.smt2": {
       "function": "upperHalf",
       "stage": "llvm",
-      "sha256": "d3f80b2e1a77cb67d18cbad0ae40fc7e46bd04c2024d0e0bed6581149a92e655",
+      "sha256": "45b03c667d16baf1616d5830d899b79b74dfba15acabd5034dfb29cb6d21fb4e",
       "expected": "sat",
       "mutation": {
         "before": "lshr i64 %x, 32",
@@ -3616,14 +3616,14 @@
     "smt2/llvm/wordIndex.smt2": {
       "function": "wordIndex",
       "stage": "llvm",
-      "sha256": "77b934d500577dc48bbc09317765f843a71d59a03072c0fbcc7e31de56ad4123",
+      "sha256": "af80b423b8aed1426f7bf0d43232dc46bd5692665c3c59eb93203427c4acc987",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/native_guard.smt2": {
       "function": "wordIndex",
       "stage": "llvm",
-      "sha256": "595fb786abb197c9967be3ce4462cc8cf7be4e46720e6fd7749f16624d36d6c4",
+      "sha256": "ad6bb46dd6d155c2198ee5e6adf5b7ee21db75a51c94f5e0a9e48b6569d8b507",
       "expected": "sat",
       "mutation": {
         "before": "icmp uge i32 %n, 32",
@@ -3636,21 +3636,21 @@
     "smt2/llvm/wordLow.smt2": {
       "function": "wordLow",
       "stage": "llvm",
-      "sha256": "f4a2c43cefde8e3bbb02577bc7c93ffc6d6a66d344a4573f23232b63ea583f10",
+      "sha256": "5ce5db0cf244ade9b7ade238108e717636238b20fdc022dcb497bfc0a6ffa620",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/wordSum.smt2": {
       "function": "wordSum",
       "stage": "llvm",
-      "sha256": "2f8ab5ba86276123673bdbd1814c61f96d556ae541fa69b74373cf40ce7fb1f6",
+      "sha256": "07991f5ab73b25b72bb1ebcadb630503808b2fbf0fc2adf3c2972ecad58fa613",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/native_poison.smt2": {
       "function": "wordSum",
       "stage": "llvm",
-      "sha256": "11f4e87176478df5cd9ba8d781d59b1a8e97eee718304f8b1805e967ebd4d7e4",
+      "sha256": "d2a0a0fe130cc37d8efd8dc7e2b8f7d55cd829cc6e74f24ea873bd6f551fbd68",
       "expected": "sat",
       "mutation": {
         "before": "add i32",
@@ -3662,7 +3662,7 @@
     }
   },
   "inputs": {
-    "wave.cj": "6c0ffe7298fc4f1b807fb3005a71218121f14969c2b27dea60098e6a10dd3d80",
+    "corpus.cj": "c78d4d8b792b3f09771412ed7975cee00d44c6e924d54237c3b5cb4fca71321b",
     "controls.py": "cee279c41638cb9b9c0e2a8bf72c64d9ac4e085a6f9df1e0bd9b099ea15d1317"
   },
   "functions_validated": 63,

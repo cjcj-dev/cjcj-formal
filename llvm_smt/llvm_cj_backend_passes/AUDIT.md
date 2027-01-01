@@ -1,6 +1,6 @@
 # Audit of the Cangjie backend passes
 
-Source: `/root/cj_build/wt_cjcj_llvm_009`. Paths below are under `llvm/lib/`.
+Source: `repos/cjcj-llvm`. Paths below are under `llvm/lib/`.
 Run `python3 run_llvm_cj_backend_passes.py` (`-v` lists every case).
 
 The proofs are about hand-written bit-vector models of the lowering, not about the C++ itself.
@@ -9,7 +9,7 @@ that the model matches the line. The audit read only part of the larger files (s
 
 ## Findings
 
-Reproduced with `build_wt_cjcj_llvm_009/bin/llc`. That binary is 47 s older than the HEAD commit,
+Reproduced with `llc`. That binary is 47 s older than the HEAD commit,
 so it may not match HEAD exactly.
 
 ### 1. `CodeGen/CJMetadata.cpp:621`, `742-743`: return-poll flag lost for `\01` names

@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave7remBiasHii remainder_sign
+; CHIR translation llvm @_CN6corpus7remBiasHii remainder_sign
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -54,10 +54,10 @@
  (let (($x266 (= arg1 (_ bv0 32))))
  (let (($x18 (not $x266)))
  (let (($x485 (and $x317 $x18)))
- (let (($x426 (and $x485 false)))
+ (let (($x555 (and $x485 false)))
  (let (($x492 (and $x485 $x266)))
  (let (($x481 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x481 $x492 $x426 $x426 $x426 $x426 $x33 $x33 $x33 $x33))))))))))))
+ (= dst.invalid (or $x481 $x492 $x555 $x555 $x555 $x555 $x33 $x33 $x33 $x33))))))))))))
 (assert
  (let (($x375 (= dst.class (_ bv0 2))))
  (let (($x507 (= src.class (_ bv0 2))))

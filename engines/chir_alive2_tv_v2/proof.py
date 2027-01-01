@@ -32,7 +32,7 @@ def obligation(inputs, src, dst, result, description, control):
         # A control must have a completed, safe reference execution. A cutoff
         # or missing target exit is not a mutation witness. LLVM poison is.
         s.add(z.Not(bad_a), b != 3)
-    text = ('; Wave 31 ' + description + '\n'
+    text = ('; CHIR translation ' + description + '\n'
             '; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete\n'
             '(set-logic QF_BV)\n' + s.to_smt2())
     return text + ('(get-model)\n' if control else '')

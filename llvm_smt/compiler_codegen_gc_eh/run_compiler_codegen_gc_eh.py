@@ -660,7 +660,7 @@ def anchors(cjcj):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cjcj", metavar="DIR", default="/tmp/wt_cjcj_integrated")
+    parser.add_argument("--cjcj", metavar="DIR", default="repos/cjcj")
     args = parser.parse_args()
     for proof in (proof1, proof2, proof3, proof4, proof5, proof6):
         proof()

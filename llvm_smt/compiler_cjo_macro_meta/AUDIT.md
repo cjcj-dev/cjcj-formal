@@ -1,6 +1,6 @@
 # CJO serialization, macro expansion, incremental compilation
 
-Audited against cjcj `624869487a` (`/tmp/wt_cjcj_integrated`). Paths below are relative to `packages/`.
+Audited against cjcj `624869487a` (`repos/cjcj`). Paths below are relative to `packages/`.
 The task names `packages/serialize` and `packages/incremental`; neither exists. The code lives in
 `modules/src` with `flatbuffers/src`, and in `incremental_compilation/src`.
 
@@ -12,7 +12,7 @@ Each guard has a negative control: removing it from the model must produce a cou
 `anchors.json` detects changes to the cited source text, not transcription errors.
 
     python3 llvm_smt/compiler_cjo_macro_meta/run_compiler_cjo_macro_meta.py
-    python3 scripts/check_source_anchors.py --cjcj /tmp/wt_cjcj_integrated --no-siblings
+    python3 scripts/check_source_anchors.py --cjcj repos/cjcj --no-siblings
 
 ## Invariants that held
 

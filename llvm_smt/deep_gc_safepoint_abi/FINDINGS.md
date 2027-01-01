@@ -1,6 +1,6 @@
-# Wave 35 `deep_gc_safepoint_abi` findings
+# `deep_gc_safepoint_abi` findings
 
-Trees (read-only): cjcj `f0dec73963`, cjcj-llvm `ec186bcc40e2` (`wt_010_fix_w25_llvm`), cjcj-runtime `c9732ff`.
+Trees (read-only): cjcj `f0dec73963`, cjcj-llvm `ec186bcc40e2` (`cjcj-llvm`), cjcj-runtime `c9732ff`.
 `run.py` parses the real function bodies and constants from these trees; every mutant is a textual edit of that same source.
 SAT witnesses for D1-D3 below are reproduced by `python3 discrepancies.py`.
 

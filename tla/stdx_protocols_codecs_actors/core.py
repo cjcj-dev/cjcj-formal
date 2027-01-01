@@ -10,7 +10,7 @@ from pathlib import Path
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_perf_stdx"))
+ROOT = Path(os.environ.get("STDX_ROOT", "repos/cjcj-stdx"))
 SRC = ROOT / "src/stdx"
 counts = {"proofs": 0, "graphs": 0, "violations": 0, "checks": 0}
 

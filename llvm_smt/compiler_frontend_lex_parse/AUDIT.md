@@ -1,6 +1,6 @@
 # Lexer and parser core: audit
 
-Source: `/tmp/wt_cjcj_integrated`, `packages/lex/src` and `packages/parse/src`.
+Source: `repos/cjcj`, `packages/lex/src` and `packages/parse/src`.
 
 Run `python3 llvm_smt/compiler_frontend_lex_parse/run_compiler_frontend_lex_parse.py` (about 3 s, no Z3).
 It exits 0 when every invariant holds and every negative control is caught. `[FIND]` lines never change the exit code.

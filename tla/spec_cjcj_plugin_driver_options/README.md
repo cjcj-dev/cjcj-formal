@@ -4,19 +4,19 @@ Run from this directory with Python 3 and z3-solver 4.13.3 or later.
 
 ```sh
 python3 run_spec_cjcj_plugin_driver_options.py
-python3 run_spec_cjcj_plugin_driver_options.py --cjcj /root/cj_build/wt_010_cjcj
-CJCJ_ROOT=/root/cj_build/wt_010_cjcj python3 run_spec_cjcj_plugin_driver_options.py
+python3 run_spec_cjcj_plugin_driver_options.py --cjcj repos/cjcj
+CJCJ_ROOT=repos/cjcj python3 run_spec_cjcj_plugin_driver_options.py
 python3 check_spec_plugin_driver_smt.py
 ```
 
 The flag takes precedence over the environment variable. The default checkout is
-`/root/cj_build/wt_010_cjcj`. The runner reads source from the selected checkout and
-runs TLC using `/tmp/npt_tlc_dl/{jre/bin/java,tla2tools.jar}`. All generated fixtures,
+`repos/cjcj`. The runner reads source from the selected checkout and
+runs TLC using `TLC_HOME/{jre/bin/java,tla2tools.jar}`. All generated fixtures,
 binaries, TLC dumps, and traces go into a temporary subdirectory here. Use a trusted
 checkout since the probes compile and run selected source bodies.
 
 The live probes use Node, wat2wasm, and the Linux x86-64 Cangjie SDK at
-`/root/verify_each_work/sdk` (override with `PROBE_SDK`). Missing probe tools
+`$CANGJIE_HOME` (override with `PROBE_SDK`). Missing probe tools
 produce an explicit skip. The formal checks and source anchors are mandatory.
 Unexpected solver results including unknown, surviving mutants, anchor drift and
 failed replay checks cause a nonzero exit. Source findings remain non-blocking.

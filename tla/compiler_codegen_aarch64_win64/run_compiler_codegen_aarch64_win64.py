@@ -4,7 +4,7 @@ and Windows x64 (Win64 ABI) codegen, EH unwind/cleanup pads, and GC statepoint/b
 
 Usage:
   python3 run_compiler_codegen_aarch64_win64.py [--cjcj DIR]
-  CJCJ_ROOT=/root/cj_build/wt_010_cjcj python3 run_compiler_codegen_aarch64_win64.py
+  CJCJ_ROOT=repos/cjcj python3 run_compiler_codegen_aarch64_win64.py
 
 Exit 0: all anchors, Python BFS + negative controls, TLC + negative controls,
 and Z3 SMT proofs + negative controls pass.
@@ -29,9 +29,9 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-DEFAULT_CJCJ_ROOT = "/root/cj_build/wt_010_cjcj"
+DEFAULT_CJCJ_ROOT = "repos/cjcj"
 TLA_NAME = "CodegenAarch64Win64"
-TLC_CACHE = Path("/tmp/npt_tlc_dl")
+TLC_CACHE = Path(os.getenv("TLC_HOME", ".tools/tla"))
 
 # Negative controls: Fault -> expected violated invariant name (must match .tla)
 CONTROLS: dict[str, str] = {
@@ -359,7 +359,7 @@ def run_bfs(fault: str = "none") -> tuple[int, set[str]]:
 
 
 # ---------------------------------------------------------------------------
-# 3. TLC invocation via /tmp/npt_tlc_dl (when available)
+# 3. TLC invocation via TLC_HOME (when available)
 # ---------------------------------------------------------------------------
 def locate_tlc() -> list[str] | None:
     java = os.getenv("JAVA") or str(TLC_CACHE / "jre/bin/java")
@@ -391,7 +391,7 @@ def locate_tlc() -> list[str] | None:
 def check_tlc(rep: Report, bfs_states: int, deadline: float) -> None:
     cmd = locate_tlc()
     if not cmd:
-        rep.skip("TLC not found (no /tmp/npt_tlc_dl or tlc in PATH); BFS & SMT remain mandatory")
+        rep.skip("TLC not found (no TLC_HOME or tlc in PATH); BFS & SMT remain mandatory")
         return
     cfg_text = (HERE / f"{TLA_NAME}.cfg").read_text(encoding="utf-8")
     assert cfg_text.count('"none"') == 1, "expected single Fault=\"none\" in .cfg"
@@ -582,7 +582,7 @@ def main() -> int:
     ap.add_argument(
         "--cjcj",
         default=os.environ.get("CJCJ_ROOT", DEFAULT_CJCJ_ROOT),
-        help="Read-only cjcj repository root (default: $CJCJ_ROOT or /root/cj_build/wt_010_cjcj)",
+        help="Read-only cjcj repository root (default: $CJCJ_ROOT or repos/cjcj)",
     )
     args = ap.parse_args()
     cjcj_root = Path(args.cjcj).resolve()

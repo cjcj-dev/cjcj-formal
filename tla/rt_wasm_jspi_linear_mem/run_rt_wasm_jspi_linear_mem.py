@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Unified formal verification runner for rt_wasm_jspi_linear_mem:
-  1. Verifies anchors.json against --runtime / RUNTIME_ROOT (default /root/cj_build/wt_010_rt).
+  1. Verifies anchors.json against --runtime / RUNTIME_ROOT (default repos/cjcj-runtime).
   2. Runs exhaustive Python BFS mirror of RtWasmJspiMem.tla + all 9 negative controls.
   3. Runs Z3 SMT bitvector/stack/futex verifier (check_rt_wasm_jspi_mem_smt.py, timeout=15000ms).
   4. Cross-checks exact distinct state count + all 9 negative controls with real TLC
-     (via /tmp/npt_tlc_dl or JAVA/TLA2TOOLS_JAR when available).
+     (via TLC_HOME or JAVA/TLA2TOOLS_JAR when available).
   5. Reports all real safety/concurrency defects discovered in packages/rt_wasm/ as
      non-blocking [FIND] entries with exact file:line anchors.
 
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bfs_rt_wasm_jspi_mem  # noqa: E402
 
-DEFAULT_RUNTIME_ROOT = "/root/cj_build/wt_010_rt"
+DEFAULT_RUNTIME_ROOT = "repos/cjcj-runtime"
 
 AUDIT_FINDS = [
     "[FIND] FIND-1 (packages/rt_wasm/wasm_atomics.cj:171-177, 187-189; impact packages/rt_wasm/wasm_gc.cj:972, 1084 & packages/rt_wasm/wasm_eh_reactor_jspi.cj:677): "
@@ -80,14 +80,14 @@ def verify_anchors(runtime_root: Path) -> int:
 def find_tlc():
     jar = os.environ.get("TLA2TOOLS_JAR")
     candidates = [Path(jar)] if jar else [
-        Path("/tmp/npt_tlc_dl/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
         HERE / "tla2tools.jar",
         HERE.parent / "existing/tla2tools.jar",
-        Path("/root/cj_build/cjcj-formal/tla/existing/tla2tools.jar"),
+        Path("tla/existing/tla2tools.jar"),
         Path("/usr/local/lib/tla2tools.jar"),
         Path("/usr/share/java/tla2tools.jar"),
         Path("/opt/tla2tools.jar"),
-        Path("/tmp/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
     ]
     jar_path = next((p.resolve() for p in candidates if p.is_file()), None)
     if jar_path is None:
@@ -95,7 +95,7 @@ def find_tlc():
     java = os.environ.get("JAVA") or shutil.which("java")
     if not java:
         java = next((str(p) for p in (
-            Path("/tmp/npt_tlc_dl/jre/bin/java"),
+            Path((os.getenv("JAVA") or shutil.which("java") or "java")),
             jar_path.parent / "jre/bin/java",
             Path(os.environ.get("JAVA_HOME", "/usr/lib/jvm/default-java")) / "bin/java",
         ) if os.access(p, os.X_OK)), None)
@@ -145,7 +145,7 @@ def main():
         "--runtime",
         type=Path,
         default=Path(os.environ.get("RUNTIME_ROOT", DEFAULT_RUNTIME_ROOT)),
-        help="Path to cjcj-runtime root (default: $RUNTIME_ROOT or /root/cj_build/wt_010_rt)",
+        help="Path to cjcj-runtime root (default: $RUNTIME_ROOT or repos/cjcj-runtime)",
     )
     args = ap.parse_args()
     t0 = monotonic()

@@ -13,7 +13,7 @@ and ZgcSafepointHandshake.tla action for action.
 
 usage: bfs_zgc.py [-v]        (-v prints the shortest counterexample traces)
 env:   CJCJ_RUNTIME_SRC       runtime checkout for anchor checks
-                              (default /root/cj_build/wt_009_rt; skipped if absent)
+                              (default repos/cjcj-runtime; skipped if absent)
 """
 import json
 import os
@@ -23,7 +23,7 @@ import time
 from collections import namedtuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.environ.get("CJCJ_RUNTIME_SRC", "/root/cj_build/wt_009_rt")
+SRC = os.environ.get("CJCJ_RUNTIME_SRC", "repos/cjcj-runtime")
 VERBOSE = "-v" in sys.argv[1:]
 MAX_STATES = 3_000_000
 results = {"PASS": 0, "FAIL": 0, "SKIP": 0, "FIND": 0}

@@ -412,7 +412,7 @@ def head_has_promotion_window(rt):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rt", default="/root/cj_build/wt_009_rt", metavar="DIR", help="cjcj-runtime checkout")
+    ap.add_argument("--rt", default="repos/cjcj-runtime", metavar="DIR", help="cjcj-runtime checkout")
     args = ap.parse_args()
     failures = []
 

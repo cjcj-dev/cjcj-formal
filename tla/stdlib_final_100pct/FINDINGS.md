@@ -1,28 +1,27 @@
-# Wave 28 · Cangjie standard library
+# Cangjie standard library
 
-**340 of 340 production Cangjie files have anchors.** Wave 28 adds exactly 108 files. The runner verified all 244 listed symbol sites, including two package declarations. The repository anchor checker independently accepted 108 entries with no failures or skips.
+**340 of 340 production Cangjie files have anchors.** This suite adds exactly 108 files. The runner verified all 244 listed symbol sites, including two package declarations. The repository anchor checker independently accepted 108 entries with no failures or skips.
 
 The percentage measures file-level coverage. Each new file has a model for selected behavior or a declaration contract. Symbol verification establishes that the referenced declarations exist at the pinned sites. Whole-program correctness and exhaustive verification of every function remain outside this measure.
 
 ## Reproduction
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/stdlib_final_100pct/run.py
-python3 /tmp/wave25_codex_formal/stdlib_final_100pct/run.py --list
-python3 /tmp/wave25_codex_formal/stdlib_final_100pct/run.py --probes
+python3 tla/stdlib_final_100pct/run.py
+python3 tla/stdlib_final_100pct/run.py --list
+python3 tla/stdlib_final_100pct/run.py --probes
 ```
 
-The default and compiled-probe runs both exited **0**. The default requires Python 3, Z3 Python bindings (tested with 5.5.0), the checkout and the three manifest sources below. The runner sets TMPDIR itself. The optional probes use the Linux x86-64 SDK at `/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie`. All compilation takes place under TMPDIR.
+The default and compiled-probe runs both exited **0**. The default requires Python 3, Z3 Python bindings (tested with 5.5.0), the checkout and the three manifest sources below. The runner sets TMPDIR itself. The optional probes use the Linux x86-64 SDK at `$CANGJIE_HOME`. All compilation takes place under TMPDIR.
 
-The source checkout was `/root/cj_build/wt_010_stdlib` at `46d54b403971e542b4b195b7a75364a9ee703507`. The runner uses `scripts/coverage_report.py::is_prod_source` and `scripts/check_source_anchors.py::extract_entries` from `/root/cj_build/cjcj-formal`. Of 512 files ending in `.cj` under `stdlib/libs/std/`, the production predicate excludes 172. It excludes directory components named `test`, `tests` or `unittest`, filenames starting with `test_` and names ending in `_test.cj`.
+The source checkout was `repos/cjcj-std` at `46d54b403971e542b4b195b7a75364a9ee703507`. The runner uses `scripts/coverage_report.py::is_prod_source` and `scripts/check_source_anchors.py::extract_entries` from `.`. Of 512 files ending in `.cj` under `stdlib/libs/std/`, the production predicate excludes 172. It excludes directory components named `test`, `tests` or `unittest`, filenames starting with `test_` and names ending in `_test.cj`.
 
 | Input in subtraction order | Production paths in input | Newly counted | Cumulative |
 |---|---:|---:|---:|
-| `/root/cj_build/cjcj-formal/**/anchors.json` | 124 | 124 | 124 |
-| `/tmp/wave24_codex_formal/*/anchors.json` | 99 | 47 | 171 |
-| `/tmp/wave25_codex_formal/*/anchors.json`, excluding this suite | 94 | 61 | 232 |
-| Wave 28 | 108 | 108 | 340 |
+| `**/anchors.json` | 124 | 124 | 124 |
+| `*/anchors.json` | 99 | 47 | 171 |
+| `*/anchors.json`, excluding this suite | 94 | 61 | 232 |
+| This suite | 108 | 108 | 340 |
 
 The exact difference is the sorted file list in `anchors.json`, also printed by `--list`. It comprises 40 deriving, 28 core, 22 AST, 9 collection, 3 crypto, 3 runtime and 2 interop files plus `std.cj`. Both `std.cj` and `crypto/crypto.cj` contain only package declarations. The runner compares the live difference against the manifest on every run and checks SHA-256, declaration patterns, lines and model bindings. Separate in-memory corruption tests rejected a missing entry, duplicate entry, changed path, changed symbol and changed hash.
 

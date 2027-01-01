@@ -4,7 +4,7 @@ import z3 as z
 from contracts import STRING, HASHER, MAP, abstract
 from llvm_ir import OPTION, PTR, Pointer, Layout, scalar, record, width, parts, parse, require, niche
 
-PREFIX = '@_CN4wave'
+PREFIX = '@_CN6corpus'
 
 
 @dataclass
@@ -57,11 +57,11 @@ class Types:
             if not size:
                 return scalar(32)
             expected = record([Layout(4 + size, 1)])
-            name = 'enum.wave:' + self.names[t]
+            name = 'enum.corpus:' + self.names[t]
         elif head in self.fields:
             kind, fields = self.fields[head]
             expected = record(child(arg if x == 'Generic' else x) for _, x in fields)
-            name = ('record' if kind == 2 else 'ObjLayout') + '.wave:' + self.names[head]
+            name = ('record' if kind == 2 else 'ObjLayout') + '.corpus:' + self.names[head]
             if t in (STRING, HASHER):
                 name = 'record.std.core:' + self.names[t]
             if arg:

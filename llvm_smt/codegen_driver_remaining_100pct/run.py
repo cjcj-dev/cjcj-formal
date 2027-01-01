@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 26. Run from any cwd with Python 3 and z3-solver. Read-only."""
+"""Run from any cwd with Python 3 and z3-solver. Read-only."""
 
 import ast
 import hashlib
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import z3 as z
 
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 MANIFEST = Path(__file__).with_name("anchors.json")
 MAX32 = 2**32 - 1
 sources, groups, used = {}, {}, set()
@@ -1951,7 +1951,7 @@ def main():
     check(used == set(sources), f"unused anchors {set(sources) - used}")
     check(len(controls) >= 34 and counts["proof"] >= 61 and counts["machines"] >= 5, "missing checks")
     print(
-        f"PASS Wave 26: {counts['proof']} SMT proofs, {counts['machines']} finite machines, "
+        f"PASS: {counts['proof']} SMT proofs, {counts['machines']} finite machines, "
         f"{len(controls)} violated-invariant controls rejected"
     )
 

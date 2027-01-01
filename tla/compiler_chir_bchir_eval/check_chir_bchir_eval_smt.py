@@ -11,7 +11,7 @@ from time import monotonic
 
 import z3
 
-ROOT = Path(os.getenv("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")).resolve()
+ROOT = Path(os.getenv("CJCJ_ROOT", "repos/cjcj")).resolve()
 TIMEOUT_MS = 15000
 
 

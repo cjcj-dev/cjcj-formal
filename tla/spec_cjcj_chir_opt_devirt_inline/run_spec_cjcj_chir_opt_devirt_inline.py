@@ -21,8 +21,8 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 MODEL = "SpecChirOptDeep"
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-TLC_DIR = Path("/tmp/npt_tlc_dl")
+DEFAULT_CJCJ = "repos/cjcj"
+TLC_DIR = Path(os.getenv("TLC_HOME", ".tools/tla"))
 REVIEWED_REV = "a406e35d394dde2082eaf6bf903c325e34c054ae"
 NONE_VAL = -99
 
@@ -434,7 +434,7 @@ def bfs_explore(fault: int):
 
 
 # ---------------------------------------------------------------------------
-# 4. TLC model checker driver (using /tmp/npt_tlc_dl)
+# 4. TLC model checker driver (using TLC_HOME)
 # ---------------------------------------------------------------------------
 
 def locate_tlc():
@@ -446,7 +446,7 @@ def locate_tlc():
         "/usr/local/lib/tla2tools.jar",
         "/usr/share/java/tla2tools.jar",
     ) if p and Path(p).is_file()), None)
-    require(bool(java) and bool(jar), "need java and tla2tools.jar (expected under /tmp/npt_tlc_dl)")
+    require(bool(java) and bool(jar), "need java and tla2tools.jar (expected under TLC_HOME)")
     return str(java), str(jar)
 
 

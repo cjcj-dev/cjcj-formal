@@ -17,7 +17,7 @@ try:
     import z3 as z
 except ModuleNotFoundError:
     # The verification image also provides a separate, read-only tools venv.
-    for site in Path("/tmp/cjcj_ext_tools/v/lib").glob("python*/site-packages"):
+    for site in Path(".venv/lib").glob("python*/site-packages"):
         if (site / "z3/z3.py").is_file():
             sys.path.append(str(site))
     import z3 as z
@@ -35,7 +35,7 @@ ATOM = PAR + "ParseAtom.cj"
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--cjcj", type=Path, default=os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")
+        "--cjcj", type=Path, default=os.environ.get("CJCJ_ROOT", "repos/cjcj")
     )
     return parser.parse_args().cjcj.resolve()
 

@@ -10,7 +10,7 @@ Usage:
 Phases:
   1. Anchor validation (`anchors.json`) against `--cjcj` / `CJCJ_ROOT`.
   2. TLC formal model checking (`SpecTypesGenerics.tla` + `.cfg`) via
-     `/tmp/npt_tlc_dl` (if available) — normative run + 6 negative-control runs.
+     `TLC_HOME` (if available) — normative run + 6 negative-control runs.
   3. Independent Python BFS state-space verifier mirroring `SpecTypesGenerics.tla`
      — normative run + 6 negative-control runs (cross-checking TLC state counts).
   4. Bidirectional Z3 SMT verification (`check_spec_types_generics_smt.py`,
@@ -24,6 +24,7 @@ Exits 0 on full pass in < 30s.
 
 from __future__ import annotations
 
+import shutil
 import argparse
 import collections
 import json
@@ -42,9 +43,9 @@ sys.path.insert(0, str(SUITE_DIR))
 
 import check_spec_types_generics_smt as smt_suite  # noqa: E402
 
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-TLC_JAVA = Path("/tmp/npt_tlc_dl/jre/bin/java")
-TLC_JAR = Path("/tmp/npt_tlc_dl/tla2tools.jar")
+DEFAULT_CJCJ = "repos/cjcj"
+TLC_JAVA = Path((os.getenv("JAVA") or shutil.which("java") or "java"))
+TLC_JAR = Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
 
 
 # =============================================================================
@@ -140,7 +141,7 @@ def verify_tlc() -> Dict[str, object]:
     print("[PHASE 2] TLC Formal Model Checking (SpecTypesGenerics.tla + 7 Negative Controls)")
     stats: Dict[str, object] = {"ran": False, "generated": 0, "distinct": 0, "neg_passed": 0}
     if not (TLC_JAVA.is_file() and TLC_JAR.is_file()):
-        print("  [SKIP] TLC runtime not found at /tmp/npt_tlc_dl; relying on Python BFS")
+        print("  [SKIP] TLC runtime not found at TLC_HOME; relying on Python BFS")
         return stats
 
     tla_file = SUITE_DIR / "SpecTypesGenerics.tla"

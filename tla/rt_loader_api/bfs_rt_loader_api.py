@@ -545,7 +545,7 @@ def body_has(rt, path, func, pattern):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rt", default="/root/cj_build/wt_009_rt", help="cjcj-runtime checkout")
+    ap.add_argument("--rt", default="repos/cjcj-runtime", help="cjcj-runtime checkout")
     rt = ap.parse_args().rt
     begin = time.time()
     models = (

@@ -1,4 +1,4 @@
-# Wave 32 · Wasm host import ABI
+# Wasm host import ABI
 
 ## Status at v0.0.10
 
@@ -19,7 +19,7 @@ Line numbers and results below refer to the revision audited at the time.
 
 The only missing **required** import in the four supported profiles is **`standaloneWasi → wasi_snapshot_preview1.poll_oneoff`**. A module retaining the sleep path can fail at instantiation before it ever sleeps. Both `cj` imports are present. The generated glue and the Node plugin runner cover the entire 14-function Preview 1 command profile.
 
-This audit used `wt_010_int_cjcj` at `fbaf9bd5c785` and `wt_010_int_rt` at `cf6c1e21b698`. Paths under `packages/rt_wasm/` are relative to `RT_ROOT`. Other source paths are relative to `CJCJ_ROOT`.
+This audit used `cjcj` at `fbaf9bd5c785` and `cjcj-runtime` at `cf6c1e21b698`. Paths under `packages/rt_wasm/` are relative to `RT_ROOT`. Other source paths are relative to `CJCJ_ROOT`.
 
 ### Reproduced defect
 

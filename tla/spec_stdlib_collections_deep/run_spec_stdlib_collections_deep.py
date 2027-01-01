@@ -18,9 +18,9 @@ import check_spec_stdlib_collections_smt as smt
 from replay import replay, SDK
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = '/root/cj_build/wt_010_stdlib'
+DEFAULT = 'repos/cjcj-std'
 BASE = Path('stdlib/libs/std/collection')
-TLC = Path('/tmp/npt_tlc_dl')
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 MODEL = 'SpecStdlibCollections'
 
 

@@ -15,7 +15,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -31,13 +33,21 @@ ANCHORS_PATH = CBMC_DIR / "anchors.json"
 
 
 @dataclass(frozen=True)
+class Control:
+    property_id: str
+    message: str
+    flag: str = "-DNEGATIVE_CONTROL"
+    companion: Optional[str] = None
+
+
+@dataclass(frozen=True)
 class HarnessSpec:
     name: str
     source: str
     unwind: int
     needs_stdx: bool
     needs_stdlib: bool
-    extra_defines: tuple[str, ...] = ()
+    controls: tuple[Control, ...]
     extra_includes_fn: Optional[str] = None
     extra_cflags: tuple[str, ...] = ()
 
@@ -45,6 +55,8 @@ class HarnessSpec:
 HARNESSES: tuple[HarnessSpec, ...] = (
     HarnessSpec(
         name="tls_sessions",
+        controls=(Control("CJ_TLS_DYN_SetSession_Buggy.assertion.1",
+                          "unbounded recursion in pre-fix CJ_TLS_DYN_SetSession"),),
         source="harness_tls_sessions.c",
         unwind=8,
         needs_stdx=True,
@@ -53,6 +65,9 @@ HARNESSES: tuple[HarnessSpec, ...] = (
     ),
     HarnessSpec(
         name="json_escape",
+        controls=(Control("verify_accumulator_width.assertion.1",
+                          "32-bit unsigned wrap in pre-fix JSON escape counter",
+                          companion="verify_accumulator_width.overflow.1"),),
         source="harness_json_escape.c",
         unwind=16,
         needs_stdx=True,
@@ -61,6 +76,8 @@ HARNESSES: tuple[HarnessSpec, ...] = (
     ),
     HarnessSpec(
         name="sockbuf_refcnt",
+        controls=(Control("run_scenario.assertion.5",
+                          "SocketBuffer leaked: closed && refcount == 0 must free all allocations"),),
         source="harness_sockbuf_refcnt.c",
         unwind=8,
         needs_stdx=False,
@@ -75,10 +92,18 @@ HARNESSES: tuple[HarnessSpec, ...] = (
         needs_stdx=True,
         needs_stdlib=False,
         extra_includes_fn="stdx_tls",
-        extra_defines=("-DNEGATIVE_CONTROL_ALLOC",),
+        controls=(
+            Control("assert_provider_ctx_cleared_before_destroy.assertion.1",
+                    "PROVIDER_CTX must be atomically cleared to NULL BEFORE pthread_rwlock_destroy"),
+            Control("track_free_libc.assertion.2",
+                    "allocator mismatch: libc free() called on OpenSSL secure/heap buffer",
+                    "-DNEGATIVE_CONTROL_ALLOC"),
+        ),
     ),
     HarnessSpec(
         name="eh_leb128",
+        controls=(Control("readUleb128_BuggyCpp.assertion.1",
+                          "32-bit signed left-shift UB in pre-fix C++ ReadULEB128"),),
         source="harness_eh_leb128.c",
         unwind=16,
         needs_stdx=False,
@@ -169,10 +194,9 @@ def run_sanitizer_check(
     spec: HarnessSpec,
     inc_flags: List[str],
     tmpdir: Path,
-    negative: bool,
-    neg_flag: str = "-DNEGATIVE_CONTROL",
+    control: Optional[Control] = None,
 ) -> tuple[bool, str]:
-    suffix = "neg_" + neg_flag.lstrip("-D").lower() if negative else "fix"
+    suffix = control.flag[2:].lower() if control else "fix"
     out_bin = tmpdir / f"{spec.name}_{suffix}"
     src_path = HARNESS_DIR / spec.source
 
@@ -189,7 +213,7 @@ def run_sanitizer_check(
         "-Wno-unused-function",
         *spec.extra_cflags,
         *inc_flags,
-        *([neg_flag] if negative else []),
+        *([control.flag] if control else []),
         str(src_path),
         "-o",
         str(out_bin),
@@ -199,23 +223,51 @@ def run_sanitizer_check(
         return False, f"COMPILE FAILED ({suffix}):\n{comp.stderr.strip()}"
 
     exe = run_cmd([str(out_bin)], timeout=120)
-    if not negative:
+    if not control:
         if exe.returncode != 0:
             return False, f"FIXED RUN FAILED (rc={exe.returncode}):\nstdout: {exe.stdout.strip()}\nstderr: {exe.stderr.strip()}"
         return True, exe.stdout.strip() or "PASS"
-    else:
-        if exe.returncode == 0:
-            return False, f"NEGATIVE CONTROL UNEXPECTEDLY PASSED (expected failure!):\nstdout: {exe.stdout.strip()}"
-        reason = (exe.stderr.strip() or exe.stdout.strip()).splitlines()
-        summary = reason[0] if reason else f"rc={exe.returncode}"
-        return True, f"CAUGHT (rc={exe.returncode}): {summary}"
+    assertion = rf"VERIFY_ASSERT FAILED at {re.escape(str(src_path))}:\d+: {re.escape(control.message)} \(.+\)"
+    if exe.returncode != -signal.SIGABRT or not re.fullmatch(assertion, exe.stderr.strip()):
+        return False, f"Expected {control.property_id}, got rc={exe.returncode}: {exe.stderr.strip()}"
+    return True, f"CAUGHT {control.property_id}: {control.message}"
+
+
+def check_results(res, control: Optional[Control]) -> tuple[bool, str]:
+    try:
+        events = json.loads(res.stdout)
+        properties, = [event["result"] for event in events if "result" in event]
+        verdict, = [event["cProverStatus"] for event in events if "cProverStatus" in event]
+        if any(event.get("messageType") == "ERROR" for event in events):
+            return False, "CBMC reported a tool error"
+        if not properties or any(p["status"] not in ("SUCCESS", "FAILURE") for p in properties):
+            return False, "Missing or incomplete CBMC results"
+        failed = [p for p in properties if p["status"] == "FAILURE"]
+        ids = [p["property"] for p in failed]
+        if not control and res.returncode == 0 and verdict == "success" and not failed:
+            return True, "VERIFICATION SUCCESSFUL"
+        if control and res.returncode == 10 and verdict == "failure":
+            expected = [control.property_id]
+            if control.companion:
+                expected.append(control.companion)
+            if sorted(ids) == sorted(expected):
+                for prop in failed:
+                    witness = prop["trace"][-1]
+                    if witness["stepType"] != "failure" or witness["property"] != prop["property"]:
+                        return False, f"Mismatched CBMC witness for {prop['property']}"
+                    if prop["property"] == control.property_id and prop["description"] != control.message:
+                        return False, "Wrong CBMC assertion description"
+                return True, f"CAUGHT {control.property_id}: {control.message}"
+        return False, f"Unexpected CBMC result: rc={res.returncode}, {verdict}, failures={ids} {res.stderr}"
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        return False, f"Invalid CBMC output (rc={res.returncode}): {exc} {res.stderr[-1000:]}"
 
 
 def run_cbmc_check(
     cbmc_bin: str,
     spec: HarnessSpec,
     inc_flags: List[str],
-    negative: bool,
+    control: Optional[Control] = None,
 ) -> tuple[bool, str]:
     src_path = HARNESS_DIR / spec.source
     cmd = [
@@ -230,24 +282,12 @@ def run_cbmc_check(
         str(spec.unwind),
         "--unwinding-assertions",
         *inc_flags,
-        # A single counterexample refutes the mutant. Check every property
-        # of the fixed harness, including all unwinding assertions.
-        *(["-DNEGATIVE_CONTROL", "--stop-on-fail"] if negative else []),
+        "--json-ui",
+        *([control.flag, "--trace"] if control else []),
         str(src_path),
     ]
     res = run_cmd(cmd, timeout=420 if spec.name == "eh_leb128" else 180)
-    combined = (res.stdout + "\n" + res.stderr).strip()
-    tail = combined.splitlines()[-1] if combined else f"rc={res.returncode}"
-    if not negative:
-        if res.returncode != 0 or "VERIFICATION SUCCESSFUL" not in combined:
-            fail_lines = [ln for ln in combined.splitlines() if "FAILURE" in ln or "ERROR" in ln]
-            diag = "\n".join(fail_lines[:20]) if fail_lines else combined[-1500:]
-            return False, f"CBMC FIXED FAILED (rc={res.returncode}): {tail}\n{diag}"
-        return True, "VERIFICATION SUCCESSFUL"
-    else:
-        if res.returncode == 0 or "VERIFICATION FAILED" not in combined:
-            return False, f"CBMC NEGATIVE CONTROL DID NOT FAIL AS EXPECTED (rc={res.returncode}): {tail}"
-        return True, "VERIFICATION FAILED (expected negative control caught)"
+    return check_results(res, control)
 
 
 def main() -> int:
@@ -257,13 +297,13 @@ def main() -> int:
     parser.add_argument(
         "--stdx",
         type=Path,
-        default=Path("/tmp/wt_stdx_enc_log"),
+        default=os.getenv("STDX_ROOT"),
         help="Path to cangjie-stdx checkout containing real TLS & JSON native C sources.",
     )
     parser.add_argument(
         "--stdlib",
         type=Path,
-        default=Path("/root/cj_build/wt_009_stdlib"),
+        default=os.getenv("STDLIB_ROOT"),
         help="Path to cangjie-runtime/stdlib checkout containing real socket_buffer.c.",
     )
     parser.add_argument(
@@ -318,31 +358,32 @@ def main() -> int:
             print(f"=== [{spec.name}] ({spec.source}) ===")
 
             total_checks += 1
-            ok_fix, msg_fix = run_sanitizer_check(cc, spec, inc_flags, tmpdir, negative=False)
+            ok_fix, msg_fix = run_sanitizer_check(cc, spec, inc_flags, tmpdir)
             print(f"  [ASan+UBSan fixed]            : {'PASS' if ok_fix else 'FAIL'} — {msg_fix}")
             if not ok_fix:
                 failures += 1
 
-            neg_flags = ("-DNEGATIVE_CONTROL",) + spec.extra_defines
-            for nf in neg_flags:
+            for control in spec.controls:
                 total_checks += 1
-                label = "negative_control" if nf == "-DNEGATIVE_CONTROL" else nf.lstrip("-D").lower()
-                ok_neg, msg_neg = run_sanitizer_check(cc, spec, inc_flags, tmpdir, negative=True, neg_flag=nf)
+                label = control.flag[2:].lower()
+                ok_neg, msg_neg = run_sanitizer_check(cc, spec, inc_flags, tmpdir, control)
                 print(f"  [ASan+UBSan {label:16s}] : {'PASS' if ok_neg else 'FAIL'} — {msg_neg}")
                 if not ok_neg:
                     failures += 1
 
             if cbmc_bin:
-                total_checks += 2
-                ok_cfix, msg_cfix = run_cbmc_check(cbmc_bin, spec, inc_flags, negative=False)
+                total_checks += 1
+                ok_cfix, msg_cfix = run_cbmc_check(cbmc_bin, spec, inc_flags)
                 print(f"  [CBMC fixed]                  : {'PASS' if ok_cfix else 'FAIL'} — {msg_cfix}")
                 if not ok_cfix:
                     failures += 1
 
-                ok_cneg, msg_cneg = run_cbmc_check(cbmc_bin, spec, inc_flags, negative=True)
-                print(f"  [CBMC negative_control]       : {'PASS' if ok_cneg else 'FAIL'} — {msg_cneg}")
-                if not ok_cneg:
-                    failures += 1
+                for control in spec.controls:
+                    total_checks += 1
+                    ok_cneg, msg_cneg = run_cbmc_check(cbmc_bin, spec, inc_flags, control)
+                    print(f"  [CBMC {control.flag[2:].lower()}] : {'PASS' if ok_cneg else 'FAIL'} — {msg_cneg}")
+                    if not ok_cneg:
+                        failures += 1
 
             print()
 

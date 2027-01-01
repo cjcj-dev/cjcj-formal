@@ -15,7 +15,7 @@ from collections import Counter, deque
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_STDLIB = Path("/root/cj_build/wt_009_stdlib")
+DEFAULT_STDLIB = Path("repos/cjcj-std")
 
 
 def require(cond, msg):

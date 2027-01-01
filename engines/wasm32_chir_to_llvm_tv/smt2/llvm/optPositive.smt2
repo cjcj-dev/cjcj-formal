@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave11optPositiveHNNat6OptionIlE optPositive
+; Wasm translation wasm32-js llvm @_CN6corpus11optPositiveHNNat6OptionIlE optPositive
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API

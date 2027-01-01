@@ -1,7 +1,7 @@
 # JSON, Base64, Hex and tar bounded audit
 
 Reviewed stdx `1d65f0dedd8ab43916be029aa5b9d33a8655f8d3` at
-`/tmp/wt_stdx_enc_log`. Source paths below are relative to `src/stdx/`
+`repos/cjcj-stdx`. Source paths below are relative to `src/stdx/`
 unless otherwise indicated. These checks run logic models in memory.
 The findings are source traces. They do not depend on running Cangjie,
 native code, archive extraction or filesystem operations.
@@ -155,8 +155,8 @@ From the formal repository root, set `JAVA` to the Java executable and
 `scripts/verify_all.py:85-100`. It has no `tla/run_tla.py`.
 
 ```sh
-python3 scripts/check_source_anchors.py --stdx /tmp/wt_stdx_enc_log
-python3 scripts/check_source_anchors.py --stdx /tmp/wt_stdx_enc_log --no-siblings -v
+python3 scripts/check_source_anchors.py --stdx repos/cjcj-stdx
+python3 scripts/check_source_anchors.py --stdx repos/cjcj-stdx --no-siblings -v
 cd tla/stdx_encoding_compress
 timeout 30 python3 -B bfs_stdx_encoding_compress.py
 (

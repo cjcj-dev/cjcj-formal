@@ -11,13 +11,13 @@
   "real_counterexamples": [],
   "compiler": "Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
   "compiler_sha256": "b03466b417b78d32db0d799cb01ffcfb0768c43b755ea780dfdd24725b0ca458",
-  "sdk": "/tmp/final_stack_v5/sdk/cangjie",
+  "sdk": "$CANGJIE_HOME",
   "source_sha256": "6bbe8703bb26d9d65eb064c26229d77b18039cfd2d217f62bf3a21ecbd39c8ed",
   "z3_python": "5.5.0",
   "z3_cli": "Z3 version 5.5.0 - 64 bit",
   "pre": {
     "command": [
-      "/root/cj_build/wt_010_cjcj/target/release/bin/cjc",
+      "repos/cjcj/target/release/bin/cjc",
       "--dump-chir",
       "--output-type=staticlib",
       "-O0",
@@ -36,7 +36,7 @@
   },
   "post": {
     "command": [
-      "/root/cj_build/wt_010_cjcj/target/release/bin/cjc",
+      "repos/cjcj/target/release/bin/cjc",
       "--dump-chir",
       "--output-type=staticlib",
       "-O2",

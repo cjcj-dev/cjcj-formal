@@ -16,7 +16,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 MODEL = "StdxEffectSerial"
-DEFAULT = "/root/cj_build/wt_010_stdx"
+DEFAULT = "repos/cjcj-stdx"
 
 
 def require(condition, why):
@@ -341,7 +341,7 @@ def findings(texts):
 
 
 def tlc(count):
-    fallback = Path("/tmp/npt_tlc_dl")
+    fallback = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = shutil.which("java")
     if not java:
         candidates = [fallback / "jre/bin/java"]

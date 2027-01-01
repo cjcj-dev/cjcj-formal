@@ -780,7 +780,7 @@ def lines():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(os.environ.get(
-        "CJCJ_TOOLS_ROOT", "/root/cj_build/wt_010_tools")))
+        "CJCJ_TOOLS_ROOT", "repos/cjcj-tools")))
     args = parser.parse_args()
     models = [resolution, locks, dag, incremental, publication, routing, lint, formatter, coverage, fold, lines]
     audit(args.repo, models)

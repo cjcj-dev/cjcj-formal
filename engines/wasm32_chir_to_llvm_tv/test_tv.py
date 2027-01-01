@@ -39,8 +39,8 @@ class Validation(unittest.TestCase):
         self.assertEqual(width('IntNative'), 32)
         self.assertEqual(self.module.layout('ptr addrspace(1)').size, 4)
         for t, size, offsets in [('record.std.core:String',12,[0,4,8]),
-                                 ('record.wave:Label',20,[0,4,16]),
-                                 ('record.wave:Ticket',24,[0,8,16])]:
+                                 ('record.corpus:Label',20,[0,4,16]),
+                                 ('record.corpus:Ticket',24,[0,8,16])]:
             layout = self.module.layout('%"'+t+'"')
             self.assertEqual((layout.size, [i for i,_ in layout.fields]), (size,offsets))
         with self.assertRaisesRegex(ValueError,'unsupported target'):

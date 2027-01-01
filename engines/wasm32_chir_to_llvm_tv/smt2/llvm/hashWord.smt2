@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave8hashWordHl hashWord
+; Wasm translation wasm32-js llvm @_CN6corpus8hashWordHl hashWord
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -29,7 +29,7 @@
  (let (($x273 (= dst.class (_ bv3 2))))
  (= dst.invalid (or $x273 $x359 $x359 $x359 $x359)))))
 (assert
- (let (($x274 (= dst.class (_ bv0 2))))
+ (let (($x147 (= dst.class (_ bv0 2))))
 (let (($x324 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x324 $x274 (and (distinct src.value dst.value) true))))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x324 $x147 (and (distinct src.value dst.value) true))))))
 (check-sat)

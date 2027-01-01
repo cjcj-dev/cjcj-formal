@@ -4,16 +4,16 @@ Run from this directory with Python 3 and `z3-solver`.
 
 ```sh
 ./run_llvm_cj_struct_gc_meta.py
-./run_llvm_cj_struct_gc_meta.py --llvm /root/cj_build/wt_010_llvm
-LLVM_ROOT=/root/cj_build/wt_010_llvm ./run_llvm_cj_struct_gc_meta.py
+./run_llvm_cj_struct_gc_meta.py --llvm repos/cjcj-llvm
+LLVM_ROOT=repos/cjcj-llvm ./run_llvm_cj_struct_gc_meta.py
 ./check_llvm_cj_struct_gc_meta_smt.py
 ```
 
 The command-line path takes priority over `LLVM_ROOT`. The default checkout is
-`/root/cj_build/wt_010_llvm`. The runner reads LLVM sources, validates anchors,
+`repos/cjcj-llvm`. The runner reads LLVM sources, validates anchors,
 and compares the DWARF register tables with the SMT model. It never builds
-LLVM or runs generated machine code. TLC uses the jar and JRE under
-`/tmp/npt_tlc_dl`, with system Java as a fallback. Temporary files stay in
+LLVM or runs generated machine code. TLC uses Java and a jar selected by
+`TLC_JAR` or `TLA2TOOLS_JAR`. Temporary files stay in
 this directory. A missing jar or Java produces an explicit `[SKIP]`.
 
 ## What a pass establishes

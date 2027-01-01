@@ -19,7 +19,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_009_stdlib"
+DEFAULT = "repos/cjcj-std"
 MODEL = "DequeListTreeOps"
 
 

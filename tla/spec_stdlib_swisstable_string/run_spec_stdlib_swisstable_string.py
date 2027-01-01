@@ -27,9 +27,9 @@ SUITE = Path(__file__).resolve().parent
 sys.path.insert(0, str(SUITE))
 import check_spec_stdlib_swiss_string_smt as smt  # noqa: E402
 
-DEFAULT_STDLIB = "/root/cj_build/wt_010_perf_stdlib"
-_JAVA_CAND = os.environ.get("JAVA") or ("/tmp/npt_tlc_dl/jre/bin/java" if Path("/tmp/npt_tlc_dl/jre/bin/java").is_file() else shutil.which("java"))
-_JAR_CAND = next((p for p in (os.environ.get("TLA2TOOLS_JAR"), "/tmp/npt_tlc_dl/tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), None)
+DEFAULT_STDLIB = "repos/cjcj-std"
+_JAVA_CAND = os.environ.get("JAVA") or shutil.which("java")
+_JAR_CAND = next((p for p in (os.getenv("TLC_JAR"), os.getenv("TLA2TOOLS_JAR"), "tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), None)
 JAVA = Path(_JAVA_CAND) if _JAVA_CAND else Path("/nonexistent/java")
 JAR = Path(_JAR_CAND) if _JAR_CAND else Path("/nonexistent/tla2tools.jar")
 MODEL = "SpecStdlibSwissString"

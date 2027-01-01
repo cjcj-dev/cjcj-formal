@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 30 suite 1: branch models for 33 cjcj-runtime functions. Writes nothing here."""
+"""branch models for 33 cjcj-runtime functions. Writes nothing here."""
 import os
 import sys
 sys.dont_write_bytecode = True

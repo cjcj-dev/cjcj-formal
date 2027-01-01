@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 25. Local semantic refinements, finite machines and source-linked checks."""
+"""Local semantic refinements, finite machines and source-linked checks."""
 
 import argparse
 import hashlib
@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 import z3 as z  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.getenv("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+ROOT = Path(os.getenv("CJCJ_ROOT", "repos/cjcj"))
 SRC = "packages/sema/src/"
 sources = {}
 proved, rejected, witnesses = set(), set(), set()
@@ -63,9 +63,9 @@ def anchors(audit):
                 if e["repo"] == "cjcj"
             } & prod
 
-        base, wave = paths(formal.rglob("anchors.json")), paths([previous])
-        require(old == base | wave, ("baseline changed", old ^ (base | wave)))
-        print(f"Baseline audit passed ({len(base)} formal, {len(wave - base)} additional in Wave 24)")
+        base, previous_files = paths(formal.rglob("anchors.json")), paths([previous])
+        require(old == base | previous_files, ("baseline changed", old ^ (base | previous_files)))
+        print(f"Baseline audit passed ({len(base)} formal, {len(previous_files - base)} additional in source checks)")
     files = set()
     total = 0
     for row in data["anchors"]:
@@ -1751,7 +1751,7 @@ func test(a: ?A): ?Int8 { a?.x }""",
 
 
 def probes():
-    sdk = Path(os.getenv("SEMA_SDK", "/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie"))
+    sdk = Path(os.getenv("SEMA_SDK", os.getenv("CANGJIE_HOME", "sdk")))
     compiler = ROOT / "target/release/bin/cjc"
     env = dict(
         os.environ,

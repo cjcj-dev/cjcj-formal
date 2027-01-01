@@ -1,4 +1,4 @@
-# Wave 34 tools and LLVM findings
+# Tools and LLVM findings
 
 The replay passed 60 proofs (UNSAT) and caught 60 mutants (SAT). Both anchor checks passed 60/60 across 38 files. The 45 tools models use `TOOLS_ROOT`. The 15 LLVM models use `LLVM_ROOT`.
 

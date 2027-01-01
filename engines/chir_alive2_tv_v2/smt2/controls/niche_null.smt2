@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9nicheFlipHNNat6OptionICNat6ObjectEEb niche_null
+; CHIR translation llvm @_CN6corpus9nicheFlipHNNat6OptionICNat6ObjectEEb niche_null
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -55,13 +55,13 @@
  (let (($x187 (not $x179)))
  (let (($x188 (and $x187 false)))
  (let (($x184 (and $x179 false)))
- (let (($x393 (and $x179 true)))
- (let (($x503 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x503 $x184 $x393 $x184 $x184 $x188 $x188 $x188 $x188)))))))))))
+ (let (($x307 (and $x179 true)))
+ (let (($x284 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x284 $x184 $x307 $x184 $x184 $x188 $x188 $x188 $x188)))))))))))
 (assert
  (let (($x475 (= dst.class (_ bv0 2))))
- (let (($x510 (= src.class (_ bv0 2))))
- (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x510 $x475 (and (distinct src.value dst.value) true))))))
+ (let (($x407 (= src.class (_ bv0 2))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x407 $x475 (and (distinct src.value dst.value) true))))))
 (assert
  (not src.invalid))
 (assert

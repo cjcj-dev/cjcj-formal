@@ -5,7 +5,7 @@ End-to-End Spec-Driven Bidirectional Formal Verification Runner for:
   in cjcj sema (packages/sema/src/) and CHIR (packages/chir/src/).
 
 Runs:
-  1. Anchors validation against --cjcj / CJCJ_ROOT (default /root/cj_build/wt_010_cjcj)
+  1. Anchors validation against --cjcj / CJCJ_ROOT (default repos/cjcj)
   2. TLC model checking on SpecLocalMode.tla + SpecLocalMode.cfg + 5 TLC negative controls
   3. Independent Python BFS model checker + 5 BFS negative controls
   4. Z3 SMT bidirectional verification (Soundness + Completeness + compiler bug witnesses)
@@ -27,9 +27,9 @@ import time
 from pathlib import Path
 
 SUITE_DIR = Path(__file__).resolve().parent
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-_JAVA_CAND = os.environ.get("JAVA") or ("/tmp/npt_tlc_dl/jre/bin/java" if Path("/tmp/npt_tlc_dl/jre/bin/java").is_file() else shutil.which("java"))
-_JAR_CAND = next((p for p in (os.environ.get("TLA2TOOLS_JAR"), "/tmp/npt_tlc_dl/tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), None)
+DEFAULT_CJCJ = "repos/cjcj"
+_JAVA_CAND = os.environ.get("JAVA") or shutil.which("java")
+_JAR_CAND = next((p for p in (os.getenv("TLC_JAR"), os.getenv("TLA2TOOLS_JAR"), "tla2tools.jar", "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar") if p and Path(p).is_file()), None)
 TLC_JAVA = Path(_JAVA_CAND) if _JAVA_CAND else Path("/nonexistent/java")
 TLC_JAR = Path(_JAR_CAND) if _JAR_CAND else Path("/nonexistent/tla2tools.jar")
 
@@ -95,7 +95,7 @@ def run_tlc_once(tla_file: Path, cfg_file: Path, metadir: Path) -> tuple[int, st
 def verify_tlc() -> tuple[int, int]:
     print("[PHASE 2] TLC Formal Model Checking (SpecLocalMode.tla + 5 Negative Controls)")
     if not (TLC_JAVA.is_file() and TLC_JAR.is_file()):
-        print("  [SKIP] TLC runtime not found at /tmp/npt_tlc_dl; relying on Python BFS")
+        print("  [SKIP] TLC runtime not found at TLC_HOME; relying on Python BFS")
         return 0, 0
 
     tla_file = SUITE_DIR / "SpecLocalMode.tla"

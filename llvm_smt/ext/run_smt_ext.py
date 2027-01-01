@@ -484,10 +484,10 @@ def main():
     ap.add_argument("--require-alive2", action="store_true", help="fail if alive-tv is missing or inconclusive")
     ap.add_argument("--require-llvm-as", action="store_true", help="fail if llvm-as is missing")
     ap.add_argument("--require-sources", action="store_true", help="fail if an anchored source file is missing")
-    ap.add_argument("--llvm", type=Path, default=Path("/root/cj_build/wt_cjcj_llvm_009"), help="cjcj-llvm checkout")
-    ap.add_argument("--runtime", "--rt", dest="runtime", type=Path, default=Path("/root/cj_build/wt_009_rt"), help="cjcj-runtime checkout")
-    ap.add_argument("--cjcj", type=Path, default=Path("/tmp/wt_cjcj_integrated"), help="cjcj checkout")
-    ap.add_argument("--cjcj-llc", default="/root/cj_build/build_wt_cjcj_llvm_009/bin/llc",
+    ap.add_argument("--llvm", type=Path, default=Path("repos/cjcj-llvm"), help="cjcj-llvm checkout")
+    ap.add_argument("--runtime", "--rt", dest="runtime", type=Path, default=Path("repos/cjcj-runtime"), help="cjcj-runtime checkout")
+    ap.add_argument("--cjcj", type=Path, default=Path("repos/cjcj"), help="cjcj checkout")
+    ap.add_argument("--cjcj-llc", default="llc",
                     help="llc built from cjcj-llvm, used to run the real pass when present")
     args = ap.parse_args()
     sys.setrecursionlimit(10000)

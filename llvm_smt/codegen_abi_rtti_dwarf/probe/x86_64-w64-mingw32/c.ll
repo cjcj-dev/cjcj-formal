@@ -113,7 +113,7 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 !llvm.ident = !{!6}
 
 !0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "clang version 23.1.8 (https://github.com/cjcj-dev/cjcj-llvm.git cf1391b47bedf8b667f5c9c71285f6394c250ee7)", isOptimized: false, runtimeVersion: 0, emissionKind: NoDebug, splitDebugInlining: false, nameTableKind: None)
-!1 = !DIFile(filename: "abi.c", directory: "/tmp/wave24_codex_formal/codegen_abi_rtti_dwarf/probe")
+!1 = !DIFile(filename: "abi.c", directory: "llvm_smt/codegen_abi_rtti_dwarf/probe")
 !2 = !{i32 2, !"Debug Info Version", i32 3}
 !3 = !{i32 8, !"PIC Level", i32 2}
 !4 = !{i32 7, !"uwtable", i32 2}

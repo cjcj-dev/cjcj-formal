@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave9tupleWideHT2_htjE tupleWide
+; CHIR translation chir @_CN6corpus9tupleWideHT2_htjE tupleWide
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -22,9 +22,9 @@
  (let ((?x276 (ite $x559 (_ bv0 2) (ite (and true (bvuge (_ bv32 64) (_ bv64 64))) (_ bv1 2) (_ bv3 2)))))
  (= src.class ?x276))))
 (assert
- (let ((?x604 (bvor (bvshl ((_ zero_extend 32) ((_ extract 63 32) arg0.image)) (_ bv32 64)) ((_ zero_extend 56) ((_ extract 7 0) arg0.image)))))
+ (let ((?x725 (bvor (bvshl ((_ zero_extend 32) ((_ extract 63 32) arg0.image)) (_ bv32 64)) ((_ zero_extend 56) ((_ extract 7 0) arg0.image)))))
  (let (($x559 (and true (not (bvuge (_ bv32 64) (_ bv64 64))))))
- (let ((?x599 (ite $x559 ?x604 (_ bv0 64))))
+ (let ((?x599 (ite $x559 ?x725 (_ bv0 64))))
  (= src.value ?x599)))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
@@ -33,14 +33,14 @@
  (let ((?x276 (ite $x559 (_ bv0 2) (ite (and true (bvuge (_ bv32 64) (_ bv64 64))) (_ bv1 2) (_ bv3 2)))))
  (= dst.class ?x276))))
 (assert
- (let ((?x604 (bvor (bvshl ((_ zero_extend 32) ((_ extract 63 32) arg0.image)) (_ bv32 64)) ((_ zero_extend 56) ((_ extract 7 0) arg0.image)))))
+ (let ((?x725 (bvor (bvshl ((_ zero_extend 32) ((_ extract 63 32) arg0.image)) (_ bv32 64)) ((_ zero_extend 56) ((_ extract 7 0) arg0.image)))))
  (let (($x559 (and true (not (bvuge (_ bv32 64) (_ bv64 64))))))
- (let ((?x599 (ite $x559 ?x604 (_ bv0 64))))
+ (let ((?x599 (ite $x559 ?x725 (_ bv0 64))))
  (= dst.value ?x599)))))
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert
- (let (($x273 (= dst.class (_ bv0 2))))
-(let (($x529 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x529 $x273 (and (distinct src.value dst.value) true))))))
+ (let (($x570 (= dst.class (_ bv0 2))))
+(let (($x161 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x161 $x570 (and (distinct src.value dst.value) true))))))
 (check-sat)

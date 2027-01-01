@@ -9,7 +9,7 @@ Usage:
 
 Verifies:
   1. Source anchors (`anchors.json`) against `--cjcj` / `CJCJ_ROOT`.
-  2. TLA+ model (`SpecExtendVis.tla` + `.cfg`) via TLC (when `/tmp/npt_tlc_dl`
+  2. TLA+ model (`SpecExtendVis.tla` + `.cfg`) via TLC (when `TLC_HOME`
      is available), including a TLC negative-control run (`SpecExtendVisNegControl.cfg`).
   3. Independent Python BFS state-space verifier of `SpecExtendVis` in
      `"SOUND"` mode plus all 4 negative-control modes (`NEG_VIS_LEAK`,
@@ -42,8 +42,9 @@ sys.path.insert(0, str(HERE))
 
 import check_spec_extend_vis_smt as smt_suite  # noqa: E402
 
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-TLC_DIR = Path("/tmp/npt_tlc_dl")
+DEFAULT_CJCJ = "repos/cjcj"
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from tlc_runner import find_java_jar
 
 # =============================================================================
 # 1. Source Anchor Verification
@@ -74,25 +75,8 @@ def check_anchors(tree: Path) -> list[str]:
 
 
 # =============================================================================
-# 2. TLC Runner (via /tmp/npt_tlc_dl when available)
+# 2. TLC Runner (via TLC_HOME when available)
 # =============================================================================
-
-
-def find_tlc() -> tuple[str | None, Path | None]:
-    jar = TLC_DIR / "tla2tools.jar"
-    if not jar.is_file():
-        return None, None
-    java_candidates = [
-        TLC_DIR / "jre" / "bin" / "java",
-        *(list(TLC_DIR.glob("jre*/bin/java"))),
-    ]
-    for cand in java_candidates:
-        if cand.is_file() and os.access(cand, os.X_OK):
-            return str(cand), jar
-    sys_java = shutil.which("java")
-    if sys_java:
-        return sys_java, jar
-    return None, None
 
 
 def run_tlc_single(java_bin: str, jar: Path, cfg_name: str, expect_violation: bool) -> tuple[bool, int, int, str]:
@@ -425,7 +409,7 @@ def main() -> int:
     parser.add_argument(
         "--cjcj",
         default=os.environ.get("CJCJ_ROOT", DEFAULT_CJCJ),
-        help="Path to cjcj compiler tree (default: CJCJ_ROOT or /root/cj_build/wt_010_cjcj)",
+        help="Path to cjcj compiler tree (default: CJCJ_ROOT or repos/cjcj)",
     )
     args = parser.parse_args()
     tree = Path(args.cjcj)
@@ -439,7 +423,7 @@ def main() -> int:
         ok = False
 
     # 2. TLC (if available)
-    java_bin, jar = find_tlc()
+    java_bin, jar = find_java_jar()
     if java_bin and jar:
         tlc_ok, gen_s, dist_s, _ = run_tlc_single(java_bin, jar, "SpecExtendVis.cfg", expect_violation=False)
         print(f"[{'PASS' if tlc_ok else 'FAIL'}] TLC SpecExtendVis (SOUND): {gen_s} generated, {dist_s} distinct states")
@@ -455,7 +439,7 @@ def main() -> int:
         if not neg_ok:
             ok = False
     else:
-        print("[SKIP] TLC not available at /tmp/npt_tlc_dl; relying on Python BFS verifier")
+        print("[SKIP] TLC unavailable; relying on Python BFS verifier")
 
     # 3. Independent Python BFS (SOUND + 4 negative controls)
     tr, st, viol = bfs_verify("SOUND")

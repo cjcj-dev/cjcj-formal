@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave9sameBytesHRNat6StringEY2_ sameBytes
+; Wasm translation wasm32-js llvm @_CN6corpus9sameBytesHRNat6StringEY2_ sameBytes
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -145,10 +145,10 @@
  (let (($x1061 (and true $x1063)))
  (let (($x1062 (and true (bvult (bvadd arg1.base (_ bv8 32)) arg1.base))))
  (let (($x101 (and true false)))
- (let (($x122 (and true $x52)))
+ (let (($x138 (and true $x52)))
  (let (($x106 (and true $x97)))
  (let (($x1152 (= dst.class (_ bv3 2))))
- (let (($x1153 (or $x1152 $x101 $x101 $x101 $x106 $x122 $x101 $x101 $x101 $x1062 $x1061 $x1060 $x1060 $x1060 $x1064 $x1065 $x1068 $x1074 $x1075 $x1080 $x1088 $x1090 $x1092 $x1092 $x1092 $x1092 $x1092 $x1092 $x1092 $x1092 $x1094 $x1093 $x1085 $x1086 $x1087 $x1089 $x1091 $x1091 $x1091 $x1091 $x1091 $x1091 $x1091 $x1091 $x1111 $x1125 $x1126 $x1105 $x1108 $x1095 $x1115 $x1115 $x1115 $x1115 $x1115 $x1115 $x1115 $x1115 $x1121 $x1121 $x1121 $x1121 $x1121 $x1121 $x1121 $x1121)))
+ (let (($x1153 (or $x1152 $x101 $x101 $x101 $x106 $x138 $x101 $x101 $x101 $x1062 $x1061 $x1060 $x1060 $x1060 $x1064 $x1065 $x1068 $x1074 $x1075 $x1080 $x1088 $x1090 $x1092 $x1092 $x1092 $x1092 $x1092 $x1092 $x1092 $x1092 $x1094 $x1093 $x1085 $x1086 $x1087 $x1089 $x1091 $x1091 $x1091 $x1091 $x1091 $x1091 $x1091 $x1091 $x1111 $x1125 $x1126 $x1105 $x1108 $x1095 $x1115 $x1115 $x1115 $x1115 $x1115 $x1115 $x1115 $x1115 $x1121 $x1121 $x1121 $x1121 $x1121 $x1121 $x1121 $x1121)))
  (= dst.invalid $x1153))))))))))))))))))))))))))))))))))))))))))))))))))))
 (assert
  (let (($x1210 (= dst.class (_ bv0 2))))

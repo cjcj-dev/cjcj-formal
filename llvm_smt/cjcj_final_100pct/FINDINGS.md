@@ -1,4 +1,4 @@
-# Wave 27 compiler verification
+# Compiler verification
 
 **91 new files bring production file anchoring from 706/797 (88.58%) to 797/797.** Two compiler defects were reproduced end to end, two more in compiled helper code. The checks also identified two profiling issues and one unreachable branch. The compiler checkout was left unchanged.
 
@@ -7,13 +7,12 @@ File coverage counts a source file once if a manifest anchors it. A proof concer
 ## Reproduce
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/cjcj_final_100pct/run.py
-python3 /tmp/wave25_codex_formal/cjcj_final_100pct/run.py --list
-python3 /tmp/wave25_codex_formal/cjcj_final_100pct/run.py --probes
+python3 llvm_smt/cjcj_final_100pct/run.py
+python3 llvm_smt/cjcj_final_100pct/run.py --list
+python3 llvm_smt/cjcj_final_100pct/run.py --probes
 ```
 
-The default run and the compiled probes exited **0**. The default needs Python 3.10+, z3-solver (tested with Z3 5.5.0), the source checkout and prior manifests at the paths below. The runner sets TMPDIR internally. It audits all file and symbol sites before running the models. The optional probes use the checkout's `target/release/bin/cjc` and the Linux x86-64 SDK at `/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie` (override with `WAVE27_SDK`). All probe writes go to a temporary directory. For helper probes, the runner copies three files into a common package and supplies the external `strtod` declaration used by an unrelated helper. The two compiler probes use the existing compiler binary directly.
+The default run and the compiled probes exited **0**. The default needs Python 3.10+, z3-solver (tested with Z3 5.5.0), the source checkout and prior manifests at the paths below. The runner sets TMPDIR internally. It audits all file and symbol sites before running the models. The optional probes use the checkout's `target/release/bin/cjc` and the Linux x86-64 SDK at `$CANGJIE_HOME` (override with `CANGJIE_SDK`). All probe writes go to a temporary directory. For helper probes, the runner copies three files into a common package and supplies the external `strtod` declaration used by an unrelated helper. The two compiler probes use the existing compiler binary directly.
 
 There are **22 model groups, 39 SMT proofs, 23 rejected controls, 94,291 finite checks and 14 finite state machines** covering 4,745 reachable states and 14,407 transitions. Every proof requires satisfiable premises and an unsatisfiable negation. Each control also requires a satisfying input that breaks the mutated contract, then checks that the original cannot produce the mutated output on replay. Unexpected solver results fail the run. The state explorer checks invariants and dead ends and, for terminating protocols, reverse reachability from completion. This checks the existence of completion paths without assuming scheduler fairness.
 
@@ -21,7 +20,7 @@ A discrepancy is recorded separately from a mutation. A successful run confirms 
 
 ## Findings
 
-Paths are relative to `/root/cj_build/wt_010_cjcj` at `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`.
+Paths are relative to `repos/cjcj` at `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`.
 
 ### 1. Float16 diagnostics disagree with emitted bits
 
@@ -65,22 +64,22 @@ The filter at `packages/sema/src/Test/MockUtils.cj:183`–184 admits only functi
 
 ## Coverage audit
 
-The baseline is a union of normalized `cjcj` file paths, intersected with existing production files. The runner uses `scripts/check_source_anchors.py` from `/root/cj_build/cjcj-formal` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. It recomputes the difference on every run and excludes its own manifest. Prior symbol proofs were not rerun.
+The baseline is a union of normalized `cjcj` file paths, intersected with existing production files. The runner uses `scripts/check_source_anchors.py` from `.` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. It recomputes the difference on every run and excludes its own manifest. Prior symbol proofs were not rerun.
 
 | Input | Manifests | Additional production paths |
 | --- | ---: | ---: |
-| `/root/cj_build/cjcj-formal/**/anchors.json` | 158 | 379 |
-| `/tmp/wave24_codex_formal/*/anchors.json` | 10 | 175 |
-| `/tmp/wave25_codex_formal/*/anchors.json` before this suite | 7 | 152 |
-| Wave 27 | 1 | 91 |
+| `**/anchors.json` | 158 | 379 |
+| `*/anchors.json` | 10 | 175 |
+| `*/anchors.json` before this suite | 7 | 152 |
+| This suite | 1 | 91 |
 
-The exact pre-wave gap is the sorted `anchors[].file` list in `anchors.json`, also printed by `--list`. All 91 paths are new. All **195/195 listed symbol sites** pass the repository symbol check and a line-specific check against SHA-256-pinned sources. They comprise 183 declarations, 10 public re-exports and two namespace declarations. `packages/plugin/src/Package.cj:2` and `packages/incremental_compilation/src/CachedASTFormatStructs.cj:1` contain only a package declaration and comments. They have structural checks against the plugin root and API, and the 13 matching cached AST reader/writer tables. No executable function is attributed to either file.
+The exact prior gap is the sorted `anchors[].file` list in `anchors.json`, also printed by `--list`. All 91 paths are new. All **195/195 listed symbol sites** pass the repository symbol check and a line-specific check against SHA-256-pinned sources. They comprise 183 declarations, 10 public re-exports and two namespace declarations. `packages/plugin/src/Package.cj:2` and `packages/incremental_compilation/src/CachedASTFormatStructs.cj:1` contain only a package declaration and comments. They have structural checks against the plugin root and API, and the 13 matching cached AST reader/writer tables. No executable function is attributed to either file.
 
 **Denominators.** Production means `packages/*/src/**/*.cj` passing the repository's `is_prod_source`, excluding the compiler unit-test package and three test-only CHIR support files gated by `@When[test]`. The compiler's mock implementation under capitalized `sema/src/Test` and the macro test-entry generator are production features. The 17 core packages defined in `coverage_report.py` move from **681/707 to 707/707** on that basis.
 
-Using the report's filename filter alone across all package directories gives **709/841 before and 800/841 after** (95.12%). Its core-only count for .cj files is **710/741** after this wave. The 41 remaining paths under the broader filter are 38 testdata fixtures, two compiler unit-test files and one generated plugin test runner. They are listed individually under `baseline.report_only_uncovered`. That filter also counts the three already anchored test-only CHIR files. No tests were added to inflate production coverage.
+Using the report's filename filter alone across all package directories gives **709/841 before and 800/841 after** (95.12%). Its core-only count for .cj files is **710/741** after this suite. The 41 remaining paths under the broader filter are 38 testdata fixtures, two compiler unit-test files and one generated plugin test runner. They are listed individually under `baseline.report_only_uncovered`. That filter also counts the three already anchored test-only CHIR files. No tests were added to inflate production coverage.
 
-| Package | Prior | Wave 27 | Production |
+| Package | Prior | This suite | Production |
 | --- | ---: | ---: | ---: |
 | ast | 47 | 0 | 47 |
 | basic | 4 | 30 | 34 |

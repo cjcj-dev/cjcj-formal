@@ -4,11 +4,11 @@ SPEC-DRIVEN Bidirectional Formal Verification Runner for Cangjie Ch06 (Classes &
 and Ch07 (Properties) vs real `cjcj` compiler implementation.
 
 Supports:
-  --cjcj <path>    or env var CJCJ_ROOT (default: /root/cj_build/wt_010_cjcj)
+  --cjcj <path>    or env var CJCJ_ROOT (default: repos/cjcj)
 
 Executes:
   1. anchors.json verification against live cjcj sources
-  2. TLC model checking of SpecClassesInit.tla + SpecClassesInit.cfg (via /tmp/npt_tlc_dl if available)
+  2. TLC model checking of SpecClassesInit.tla + SpecClassesInit.cfg (via TLC_HOME if available)
      plus 3 TLC negative-control mutations
   3. Independent Python BFS model checking of SpecClassesInit with exact state-count parity
      plus 3 BFS negative-control mutations
@@ -32,8 +32,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 SUITE_DIR = Path(__file__).resolve().parent
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-TLC_DIR = Path("/tmp/npt_tlc_dl")
+DEFAULT_CJCJ = "repos/cjcj"
+sys.path.insert(0, str(SUITE_DIR.parents[1] / "scripts"))
+from tlc_runner import find_java_jar
 
 sys.path.insert(0, str(SUITE_DIR))
 import check_spec_classes_init_smt as smt_suite
@@ -228,15 +229,7 @@ def bfs_model_check(
 # ==============================================================================
 # 3. TLC Model Checker Driver
 # ==============================================================================
-def find_tlc() -> Optional[Tuple[Path, Path]]:
-    jar = TLC_DIR / "tla2tools.jar"
-    java = TLC_DIR / "jre" / "bin" / "java"
-    if jar.is_file() and java.is_file():
-        return java, jar
-    return None
-
-
-def run_tlc_once(java: Path, jar: Path, cfg_path: Path) -> Tuple[int, Optional[int], Optional[int], str]:
+def run_tlc_once(java: str, jar: Path, cfg_path: Path) -> Tuple[int, Optional[int], Optional[int], str]:
     with tempfile.TemporaryDirectory(prefix="tlc_ch06_ch07_") as tmpdir:
         tmp_tla = Path(tmpdir) / "SpecClassesInit.tla"
         tmp_tla.write_text((SUITE_DIR / "SpecClassesInit.tla").read_text(encoding="utf-8"), encoding="utf-8")
@@ -260,10 +253,9 @@ def run_tlc_once(java: Path, jar: Path, cfg_path: Path) -> Tuple[int, Optional[i
 
 
 def run_tlc_suite() -> Tuple[bool, Optional[int], Optional[int], List[str]]:
-    tlc = find_tlc()
-    if tlc is None:
-        return False, None, None, ["TLC not found in /tmp/npt_tlc_dl; skipped (Python BFS verified)"]
-    java, jar = tlc
+    java, jar = find_java_jar()
+    if not java:
+        return False, None, None, ["TLC unavailable; skipped (Python BFS verified)"]
     logs: List[str] = []
     rc, gen, dist, out = run_tlc_once(java, jar, SUITE_DIR / "SpecClassesInit.cfg")
     if rc != 0 or dist is None:

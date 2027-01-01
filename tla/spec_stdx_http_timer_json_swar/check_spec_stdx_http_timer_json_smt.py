@@ -7,7 +7,7 @@ from z3 import *
 
 REF = "653bf585"
 ap = argparse.ArgumentParser()
-ap.add_argument("--stdx", default=os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_stdx"))
+ap.add_argument("--stdx", default=os.environ.get("STDX_ROOT", "repos/cjcj-stdx"))
 A = ap.parse_args()
 def src(path):
     try:

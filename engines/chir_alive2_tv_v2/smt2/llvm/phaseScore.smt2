@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave10phaseScoreHNNY_5PhaseE phaseScore
+; CHIR translation llvm @_CN6corpus10phaseScoreHNNY_5PhaseE phaseScore
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -33,8 +33,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let (($x437 (and $x426 true)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let (($x437 (and $x555 true)))
  (let (($x474 (= src.class (_ bv3 2))))
  (= src.invalid (or $x474 $x437))))))))))))))
 (assert
@@ -46,8 +46,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let ((?x231 (ite $x144 (_ bv0 2) (ite $x825 (_ bv0 2) (ite $x581 (_ bv0 2) (ite $x130 (_ bv0 2) (ite $x426 (_ bv0 2) (_ bv3 2))))))))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let ((?x231 (ite $x144 (_ bv0 2) (ite $x825 (_ bv0 2) (ite $x581 (_ bv0 2) (ite $x130 (_ bv0 2) (ite $x555 (_ bv0 2) (_ bv3 2))))))))
  (= dst.class ?x231))))))))))))
 (assert
  (let (($x130 (= arg0 (_ bv3 32))))
@@ -58,8 +58,8 @@
  (let (($x195 (not $x825)))
  (let (($x144 (= arg0 (_ bv0 32))))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let ((?x110 (ite $x144 (_ bv0 32) (ite $x825 (_ bv2 32) (ite $x581 (_ bv7 32) (ite $x130 (_ bv4294967295 32) (ite $x426 (_ bv0 32) (_ bv0 32))))))))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let ((?x110 (ite $x144 (_ bv0 32) (ite $x825 (_ bv2 32) (ite $x581 (_ bv7 32) (ite $x130 (_ bv4294967295 32) (ite $x555 (_ bv0 32) (_ bv0 32))))))))
  (= dst.value ?x110))))))))))))
 (assert
  (let (($x144 (= arg0 (_ bv0 32))))
@@ -74,9 +74,9 @@
  (let (($x82 (not $x581)))
  (let (($x195 (not $x825)))
  (let (($x136 (not $x144)))
- (let (($x426 (and $x136 $x195 $x82 $x74)))
- (let (($x437 (and $x426 true)))
- (let (($x317 (and $x426 false)))
+ (let (($x555 (and $x136 $x195 $x82 $x74)))
+ (let (($x437 (and $x555 true)))
+ (let (($x317 (and $x555 false)))
  (let (($x674 (= dst.class (_ bv3 2))))
  (let (($x936 (or $x674 $x317 $x437 $x116 $x116 $x116 $x116 $x226 $x226 $x226 $x226 $x227 $x227 $x227 $x227 $x20 $x20 $x20 $x20)))
  (= dst.invalid $x936)))))))))))))))))))

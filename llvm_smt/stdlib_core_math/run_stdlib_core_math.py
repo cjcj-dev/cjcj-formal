@@ -911,7 +911,7 @@ def proof_calendar():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stdlib", type=Path, metavar="DIR",
-                        default=Path("/root/cj_build/wt_009_stdlib"),
+                        default=Path("repos/cjcj-std"),
                         help="cangjie-runtime checkout containing stdlib/libs/std")
     args = parser.parse_args()
     sources(args.stdlib)

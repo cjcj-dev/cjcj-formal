@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave10reverseSumHl reverseSum
+; CHIR translation llvm @_CN6corpus10reverseSumHl reverseSum
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -21,8 +21,8 @@
  (let ((?x137 (bvsub ?x581 (_ bv1 64))))
  (let ((?x37 (bvadd (bvadd (bvadd arg0 (bvxor arg0 (_ bv6 64))) (bvxor arg0 ?x186)) (bvxor arg0 ?x115))))
  (let ((?x394 (bvadd (bvadd (bvadd ?x37 (bvxor arg0 ?x563)) (bvxor arg0 ?x581)) (bvxor arg0 ?x137))))
- (let ((?x650 (ite true ?x394 (_ bv0 64))))
- (= src.value ?x650))))))))))
+ (let ((?x363 (ite true ?x394 (_ bv0 64))))
+ (= src.value ?x363))))))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -36,8 +36,8 @@
  (let ((?x137 (bvsub ?x581 (_ bv1 64))))
  (let ((?x37 (bvadd (bvadd (bvadd arg0 (bvxor arg0 (_ bv6 64))) (bvxor arg0 ?x186)) (bvxor arg0 ?x115))))
  (let ((?x394 (bvadd (bvadd (bvadd ?x37 (bvxor arg0 ?x563)) (bvxor arg0 ?x581)) (bvxor arg0 ?x137))))
- (let ((?x650 (ite true ?x394 (_ bv0 64))))
- (= dst.value ?x650))))))))))
+ (let ((?x363 (ite true ?x394 (_ bv0 64))))
+ (= dst.value ?x363))))))))))
 (assert
  (let (($x545 (and true false)))
  (let (($x602 (= dst.class (_ bv3 2))))

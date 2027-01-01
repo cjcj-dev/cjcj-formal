@@ -29,7 +29,7 @@ import time
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_cjcj"
+DEFAULT = "repos/cjcj"
 EMPTY = frozenset()
 
 
@@ -535,7 +535,7 @@ def findings(files):
 
 def tlc_command():
     # The local formal-workbench installation is outside PATH on some images.
-    local = Path("/tmp/npt_tlc_dl")
+    local = Path(os.getenv("TLC_HOME", ".tools/tla"))
     jars = [Path(os.environ[k]).expanduser().resolve()
             for k in ("TLA2TOOLS_JAR", "TLA2TOOLS", "TLC_JAR") if os.getenv(k)]
     jars += [p / "tla2tools.jar" for p in

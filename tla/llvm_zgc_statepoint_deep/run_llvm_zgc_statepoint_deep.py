@@ -4,14 +4,13 @@ Formal verification runner for Cangjie LLVM ZGC statepoint passes.
 Runs TLA+ TLC model checking, Python BFS cross-check, and Z3 SMT proofs.
 Exits 0 on success. Supports --llvm and LLVM_ROOT env var.
 """
-import argparse, json, os, re, shutil, subprocess, sys, time, glob
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 SUITE_DIR = Path(__file__).resolve().parent
-DEFAULT_LLVM = "/root/cj_build/wt_010_llvm"
-TLC_DIR = Path("/tmp/npt_tlc_dl")
-JAVA = TLC_DIR / "jre" / "bin" / "java"
-TLA2TOOLS = TLC_DIR / "tla2tools.jar"
+DEFAULT_LLVM = "repos/cjcj-llvm"
+sys.path.insert(0, str(SUITE_DIR.parents[1] / "scripts"))
+from tlc_runner import find_tlc
 
 def parse_args():
     p = argparse.ArgumentParser()
@@ -124,32 +123,18 @@ def _meet(s1, b1, s2, b2):
     return 2, 0
 
 # ── TLC ───────────────────────────────────────────────────────────
-def run_tlc(cfg_name, cfg_content, label):
-    if not JAVA.exists() or not TLA2TOOLS.exists():
+def run_tlc(cfg_content):
+    command = find_tlc()
+    if not command:
         return None, "TLC not available"
-    cfg_path = SUITE_DIR / cfg_name
-    cfg_path.write_text(cfg_content)
-    metadir = SUITE_DIR / f"_tlc_meta_{label}"
-    metadir.mkdir(exist_ok=True)
-    cmd = [str(JAVA), "-cp", str(TLA2TOOLS), "tlc2.TLC",
-           "-config", str(cfg_path), "-metadir", str(metadir),
-           "-workers", "1", "-cleanup",
-           str(SUITE_DIR / "LlvmZgcStatepoint.tla")]
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120,
-                                cwd=str(SUITE_DIR))
-        shutil.rmtree(metadir, ignore_errors=True)
-        for f in SUITE_DIR.glob("*_TTrace_*.tla"):
-            f.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        model = "LlvmZgcStatepoint"
+        shutil.copy(SUITE_DIR / f"{model}.tla", tmp)
+        (Path(tmp) / f"{model}.cfg").write_text(cfg_content)
+        result = subprocess.run([*command, "-workers", "1", "-cleanup", model],
+                                capture_output=True, text=True, timeout=120, cwd=tmp)
         return result.returncode, result.stdout + result.stderr
-    except subprocess.TimeoutExpired:
-        shutil.rmtree(metadir, ignore_errors=True)
-        for f in SUITE_DIR.glob("*_TTrace_*.tla"):
-            f.unlink(missing_ok=True)
-        return None, "TLC timeout"
-    except Exception as e:
-        shutil.rmtree(metadir, ignore_errors=True)
-        return None, str(e)
+
 
 def run_tlc_checks():
     results = []
@@ -165,10 +150,10 @@ CONSTANTS
 INVARIANT Inv
 CHECK_DEADLOCK FALSE
 """
-    code, out = run_tlc("_pos.cfg", pos_cfg, "pos")
+    code, out = run_tlc(pos_cfg)
     if code is None:
         results.append(("TLC_positive", "SKIP", out))
-    elif code == 0 and "is violated" not in out:
+    elif code == 0 and "No error has been found" in out:
         m = re.search(r"(\d+) distinct states found, 0 states left", out)
         results.append(("TLC_positive", "PASS", f"{m.group(1) if m else '?'} states"))
     else:
@@ -193,20 +178,14 @@ CONSTANTS
 INVARIANT Inv
 CHECK_DEADLOCK FALSE
 """
-        code, out = run_tlc(f"_neg_{name}.cfg", neg_cfg, f"neg_{name}")
+        code, out = run_tlc(neg_cfg)
         if code is None:
             results.append((f"TLC_neg_{name}", "SKIP", out))
-        elif "is violated" in out or "Invariant" in out and "violated" in out:
+        elif code == 12 and "Invariant Inv is violated" in out:
             results.append((f"TLC_neg_{name}", "PASS", "invariant violated as expected"))
-        elif code in (12, 13):
-            results.append((f"TLC_neg_{name}", "PASS", "invariant violated (exit code)"))
-        elif code == 0:
-            results.append((f"TLC_neg_{name}", "FAIL", "invariant NOT violated"))
         else:
-            results.append((f"TLC_neg_{name}", "WARN", f"exit {code}"))
+            results.append((f"TLC_neg_{name}", "FAIL", f"exit {code}: {out[-300:]}"))
 
-    for f in SUITE_DIR.glob("_*.cfg"):
-        f.unlink(missing_ok=True)
     return results
 
 # ── Z3 SMT ────────────────────────────────────────────────────────

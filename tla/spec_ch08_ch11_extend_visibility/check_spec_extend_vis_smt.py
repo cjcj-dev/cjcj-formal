@@ -3,8 +3,8 @@
 for Cangjie Specification Chapter 08 (Extensions) & Chapter 11 (Packages & Modules).
 
 Ground truth:
-  - /tmp/cangjie_spec/docs/Chapter_08_Extend.md
-  - /tmp/cangjie_spec/docs/Chapter_11_Packages_and_Modules.md
+  - repos/cangjie-spec/docs/Chapter_08_Extend.md
+  - repos/cangjie-spec/docs/Chapter_11_Packages_and_Modules.md
 
 Compared against real cjcj compiler implementation:
   - packages/sema/src/TypeCheckAccess.cj

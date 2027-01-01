@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 import bfs_stdlib_regex_pool_random as models
 
 HERE = Path(__file__).resolve().parent
-STDLIB = Path(os.getenv("STDLIB_ROOT", HERE.parents[2] / "wt_009_stdlib"))
+STDLIB = Path(os.getenv("STDLIB_ROOT", HERE.parents[2] / "cjcj-std"))
 
 
 def anchors():
@@ -91,7 +91,7 @@ def tlc_command():
         java = shutil.which(str(Path(os.environ["JAVA_HOME"]) / "bin/java"))
     paths = [HERE, HERE.parent / "existing", HERE.parents[1],
              Path("/usr/local/lib"), Path("/usr/share/java"), Path("/opt")]
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     if (cache.is_dir() and not cache.is_symlink() and cache.stat().st_uid == os.getuid()
             and not cache.stat().st_mode & 0o022):
         paths.append(cache)

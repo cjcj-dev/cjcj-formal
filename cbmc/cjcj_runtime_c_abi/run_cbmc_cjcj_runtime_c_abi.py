@@ -2,7 +2,7 @@
 """
 Verification runner for Cangjie runtime C-ABI boundary.
 Runs: GCC ASan/UBSan, Clang ASan/UBSan, CBMC (if installed), Z3 SMT.
-Supports --runtime and RUNTIME_ROOT env var (default /root/cj_build/wt_010_rt).
+Supports --runtime and RUNTIME_ROOT env var (default repos/cjcj-runtime).
 Exits 0 on success (< 45s). Reports [FIND] for real ABI/safety defects.
 """
 import argparse
@@ -29,7 +29,7 @@ def get_runtime_root(args):
     env = os.environ.get("RUNTIME_ROOT")
     if env:
         return Path(env)
-    return Path("/root/cj_build/wt_010_rt")
+    return Path("repos/cjcj-runtime")
 
 def find_tool(name):
     return shutil.which(name)

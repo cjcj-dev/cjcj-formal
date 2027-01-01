@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 27. Audit the difference against the prior manifests and check the models."""
+"""Audit the difference against the prior manifests and check the models."""
 
 import hashlib
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
 sys.path.insert(0, str(FORMAL / "scripts"))
 import check_source_anchors as csa
@@ -22,7 +22,7 @@ from coverage_report import COMPILER_CORE_PACKAGES, is_prod_source
 
 
 def prior():
-    # Unified inside cjcj-formal: partition manifests excluding self & Wave 30 top-L0 overlap.
+    # Unified inside cjcj-formal: partition manifests excluding self & top-L0 overlap.
     skip = {HERE / "anchors.json", FORMAL / "llvm_smt/chir_top_l0_symbols/anchors.json", FORMAL / "llvm_smt/sema_wasm_top_l0_symbols/anchors.json"}
     files = set()
     manifests = list(csa.file_baseline(FORMAL, skip))
@@ -1494,7 +1494,7 @@ def probes():
     import subprocess
     from tempfile import TemporaryDirectory
 
-    sdk = Path(os.environ.get("WAVE27_SDK", "/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie"))
+    sdk = Path(os.environ.get("CANGJIE_SDK", os.getenv("CANGJIE_HOME", "sdk")))
     compiler = ROOT / "target/release/bin/cjc"
     env = dict(
         os.environ,
@@ -1561,7 +1561,7 @@ def main():
     parser.add_argument(
         "--probes", action="store_true", help="also compile and run local bug reproductions"
     )
-    parser.add_argument("--list", action="store_true", help="also print the complete pre-wave gap set")
+    parser.add_argument("--list", action="store_true", help="also print the complete prior gap set")
     args = parser.parse_args()
     baseline = audit()
     if args.list:

@@ -1,4 +1,4 @@
-"""Wave 32. Layout primitives and LLVM executor adapted from chir_to_llvm_tv."""
+"""Wasm translation. Layout primitives and LLVM executor adapted from chir_to_llvm_tv."""
 from collections import defaultdict
 from dataclasses import dataclass
 import operator

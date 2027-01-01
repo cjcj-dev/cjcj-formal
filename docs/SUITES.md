@@ -31,15 +31,15 @@
 | `tla/rt_abi_sys` | `AsmTransitionAbi`、`DarwinKqueueClose`（2 规约） |
 | `tla/rt_obj_diag_sys_deep` | `RtObjDiagSys`（对象头/StateWord、诊断采样与系统底层原语深度校验 + Z3） |
 | `tla/rt_api_mem_asm_deep` | `RtApiMemAsm`（运行时公开 API、页分配/链表与 5 架构汇编帧对齐/上下文切换 + Z3） |
-| `tla/spec_rt_schmon_width_iouring` | `SpecRtSchmonIoUring`（Wave 20 规范双向：`schmon` 空闲解臂、自适应 cgroup/PSI 宽度控制、128B 填充与 `io_uring` 排空/代际安全 + 活性与 Z3） |
-| `tla/spec_rt_zgc_barriers_stackmap` | `SpecRtZgcBarriers`（Wave 21 规范双向：ZGC 染色指针屏障、StateWord 位域、并发挂起栈扫描/StackMap 根与无锁转发 CAS + Z3） |
-| `tla/rt_remaining_100pct` | `Coordinator`、`Pending`（Wave 24：补齐 `cjcj-runtime` 剩余 22 份生产文件至 **138/138 = 100%** + 96 Z3 证明 + 6 TLC 运行） |
-| `tla/rt_top50_l0_symbols` | Wave 30 Top-L0：`cjcj-runtime` 33 个高决策点核心函数的分支级模型（36 正向证明 + 88 拒绝反例） |
-| `tla/rt_top_l0_wave31` | Wave 31 Top-L0：`cjcj-runtime` 次批 40 个高决策点核心函数分支级模型（40 正向定理 + 80 拒绝反例，覆盖 755 决策点） |
-| `tla/rt_top_l0_wave32` | Wave 32 Top-L0：`cjcj-runtime` 50 个高决策点函数（50 定理 + 65 反例，5 项见证） |
-| `tla/rt_top_l0_wave33` | Wave 33 运行时 Top-L0 符号模型 |
-| `tla/concurrency_bmc_wave34` | Wave 34 有界并发模型，覆盖调度器、GC、同步原语与 Actor（161 对） |
-| `tla/deep_zgc_sched_bmc` | Wave 35 有界并发模型，覆盖 ZGC、调度器、io_uring 与 wasm JS 宿主（189 对） |
+| `tla/spec_rt_schmon_width_iouring` | `SpecRtSchmonIoUring`（规范双向：`schmon` 空闲解臂、自适应 cgroup/PSI 宽度控制、128B 填充与 `io_uring` 排空/代际安全 + 活性与 Z3） |
+| `tla/spec_rt_zgc_barriers_stackmap` | `SpecRtZgcBarriers`（规范双向：ZGC 染色指针屏障、StateWord 位域、并发挂起栈扫描/StackMap 根与无锁转发 CAS + Z3） |
+| `tla/rt_remaining_100pct` | `Coordinator`、`Pending`（补齐 `cjcj-runtime` 剩余 22 份生产文件至 **138/138 = 100%** + 96 Z3 证明 + 6 TLC 运行） |
+| `tla/rt_top50_l0_symbols` | Top-L0：`cjcj-runtime` 33 个高决策点核心函数的分支级模型（36 正向证明 + 88 拒绝反例） |
+| `tla/rt_top_l0_memory_lifecycle` | Top-L0：`cjcj-runtime` 次批 40 个高决策点核心函数分支级模型（40 正向定理 + 80 拒绝反例，覆盖 755 决策点） |
+| `tla/rt_top_l0_types_demangling` | Top-L0：`cjcj-runtime` 50 个高决策点函数（50 定理 + 65 反例，5 项见证） |
+| `tla/rt_top_l0_loader_scheduler_io` | 运行时 Top-L0 符号模型 |
+| `tla/concurrency_bmc` | 有界并发模型，覆盖调度器、GC、同步原语与 Actor（161 对） |
+| `tla/deep_zgc_sched_bmc` | 有界并发模型，覆盖 ZGC、调度器、io_uring 与 wasm JS 宿主（189 对） |
 
 ### `cjcj` 编译器（24 组 / 26 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -62,14 +62,14 @@
 | `tla/compiler_codegen_aarch64_win64` | `CodegenAarch64Win64`（AArch64/Win64 调用约定、结构体聚合传递与栈帧生成状态机 + Z3） |
 | `tla/compiler_runtime_vtable_apply` | 编译器/运行时 vtable 接口分发与 5 架构 `rt_apply` 汇编桩 ABI Z3 证明 |
 | `tla/compiler_mangle_when_ast` | `MangleWhenModel`（符号修饰/反修饰、`@When` 15 目标配置、AST 克隆与位置比较 + Z3） |
-| `tla/spec_cjcj_local_mode_modal` | `SpecLocalMode`（Wave 21 规范双向：Local Mode `@~local`/`@local!`/`@local?`/`exclave`/`demode` 存储、闭包捕获、重载与 CHIR 区域平衡 + Z3） |
-| `tla/spec_cjcj_chir_cjo_roundtrip` | `SpecChirCjoRoundtrip`（Wave 21 规范双向：CHIR CR01 线格式与 `.cjo` FlatBuffers 往返、增量缓存提交/失效原子性 + Z3） |
-| `tla/spec_cjcj_chir_opt_devirt_inline` | `SpecChirOptDeep`（Wave 22 规范双向：CHIR 去虚化、内联、常量传播、DCE、RLE 与值域/BCE 异常边优化 + Z3） |
-| `tla/spec_cjcj_wasm_js_codegen` | `SpecWasmJsCodegen`（Wave 22 规范双向：Wasm/JS 代码生成、UTF-8 编码、WASI 内存布局、WIT 签名与 P3 组件 + V8 校验与 Z3） |
-| `tla/spec_cjcj_plugin_driver_options` | `SpecPluginDriver`（Wave 22 规范双向：编译器插件阶段调度、Wasm 插件主机帧协议、驱动选项与目标三元组解析 + Z3） |
-| `tla/spec_chir_llvm_wasm_refinement` | `SpecChirRefinement`（Wave 20 规范双向：Blood P0 CGU 分级调度、CHIR 2-hop 差分界传播与 Wasm 紧凑 Trap 表精化 + Z3） |
+| `tla/spec_cjcj_local_mode_modal` | `SpecLocalMode`（规范双向：Local Mode `@~local`/`@local!`/`@local?`/`exclave`/`demode` 存储、闭包捕获、重载与 CHIR 区域平衡 + Z3） |
+| `tla/spec_cjcj_chir_cjo_roundtrip` | `SpecChirCjoRoundtrip`（规范双向：CHIR CR01 线格式与 `.cjo` FlatBuffers 往返、增量缓存提交/失效原子性 + Z3） |
+| `tla/spec_cjcj_chir_opt_devirt_inline` | `SpecChirOptDeep`（规范双向：CHIR 去虚化、内联、常量传播、DCE、RLE 与值域/BCE 异常边优化 + Z3） |
+| `tla/spec_cjcj_wasm_js_codegen` | `SpecWasmJsCodegen`（规范双向：Wasm/JS 代码生成、UTF-8 编码、WASI 内存布局、WIT 签名与 P3 组件 + V8 校验与 Z3） |
+| `tla/spec_cjcj_plugin_driver_options` | `SpecPluginDriver`（规范双向：编译器插件阶段调度、Wasm 插件主机帧协议、驱动选项与目标三元组解析 + Z3） |
+| `tla/spec_chir_llvm_wasm_refinement` | `SpecChirRefinement`（规范双向：Blood P0 CGU 分级调度、CHIR 2-hop 差分界传播与 Wasm 紧凑 Trap 表精化 + Z3） |
 
-### `cjcj` 语言规范双向验证（Wave 19 + Wave 24–25 深度缺口，覆盖 `cangjie_spec` 全 18 章，12 组 / 10 规约）
+### `cjcj` 语言规范双向验证（覆盖 `cangjie_spec` 全 18 章，12 组 / 10 规约）
 | 套件目录 | 规约 / 覆盖章节与双向验证重点（Soundness + Completeness） |
 |---|---|
 | `tla/spec_ch01_bnf_lexical_grammar` | `SpecLexBnf`（Ch01 词法结构与附录 BNF 关键字、字面量后缀、运算符优先级阶梯） |
@@ -82,15 +82,15 @@
 | `tla/spec_ch13_interop_c_ffi` | `SpecInteropC`（Ch13 C 互操作、`@C` 结构体/函数、无捕获约束与 `CPointer`/`CString` ABI） |
 | `tla/spec_ch14_metaprogramming` | `SpecMetaprogramming`（Ch14 宏展开、Token 引用/插值、属性宏与上下文消息协议） |
 | `tla/spec_ch16_ch17_const_eval_anno` | `SpecConstAnno`（Ch16 编译期常量求值与 Ch17 注解目标、参数及校验规则） |
-| `tla/spec_ch01_to_ch12_deep_gaps` | Wave 25 Spec Ch01–Ch12 & Ch15 深度缺口（数值/Option/成员/资源/锁/值语义，20 Z3 证明 + 38 反例） |
-| `tla/spec_ch13_to_ch17_conformance` | Wave 24 Spec Ch13–Ch17 一致性（FFI/宏/并发/常量/注解，状态机 + Z3 证明与反例） |
+| `tla/spec_ch01_to_ch12_deep_gaps` | Spec Ch01–Ch12 & Ch15 深度缺口（数值/Option/成员/资源/锁/值语义，20 Z3 证明 + 38 反例） |
+| `tla/spec_ch13_to_ch17_conformance` | Spec Ch13–Ch17 一致性（FFI/宏/并发/常量/注解，状态机 + Z3 证明与反例） |
 
 ### `cjcj-llvm` 后端 Pass（3 组 / 3 规约）
 | 套件目录 | 规约 / 验证重点 |
 |---|---|
 | `tla/llvm_zgc_statepoint_deep` | `LlvmZgcStatepoint`（ZGC 屏障消除、BDV 格、StackMap 槽位对齐与 Spill/Reload 不变量 + Z3） |
 | `tla/llvm_cj_struct_gc_meta` | `LlvmCjStructGcMeta`（`CJStructTypeGCInfo` 位图、GC 元数据段与状态点编码 + Z3） |
-| `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（Wave 21 规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
+| `tla/spec_cjcj_llvm_gc_statepoint_abi` | `SpecLlvmAbiGc`（规范双向：5 平台 C ABI 分类含 Clang 实时预言机、GC 状态点派生指针重定位与 Wasm32 位图 + Z3） |
 
 ### `cjcj-std` 标准库（32 组 / 33 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -115,18 +115,18 @@
 | `tla/stdlib_format_math_sb` | `StringBuilderFormat`（`StringBuilder` 扩容、`format` 宽度精度与 `math` 常量表 + Z3） |
 | `tla/stdlib_reflect_random_unittest` | `RandomRangeSampling`（反射、随机采样与单元测试钩子，1 规约） |
 | `tla/stdlib_convert_reflect_rt` | `ConvertReflectRt`（数值字符串转换、反射元数据与运行时桥接深度验证 + Z3） |
-| `tla/spec_stdlib_net_io_fs_process` | `SpecStdlibNetIoFs`（Wave 21 规范双向：`std.net`/`io`/`fs`/`process` 缓冲流游标、符号链接环路与子进程管道回收 + Z3） |
-| `tla/spec_stdlib_math_convert_regex` | `SpecStdlibMathConvRegex`（Wave 21 规范双向：`BigInt`/`Decimal`/`convert` 651 项 5^q 幂表、原生浮点/PCRE2 差分与 251 对双向 Z3） |
-| `tla/spec_stdlib_time_sort_sync_pool` | `SpecStdlibTimeSortSync`（Wave 21 规范双向：`time` 400 年历法、`TimSort`/`IntroSort`、同步原语与 `ObjectPool` CAS + 205 项 Z3） |
-| `tla/spec_stdlib_collections_deep` | `SpecStdlibCollections`（Wave 22 规范双向：`TreeMap`/`TreeSet` 6 阶 B-树、`ArrayList`/`ArrayDeque`/`LinkedList`/`ConcurrentHashMap` 并发与边界 + Z3） |
-| `tla/spec_stdlib_swisstable_string` | `SpecStdlibSwissString`（Wave 20 规范双向：SwissTable 哈希表控制字节/扩容/探查链与重叠字 `String.==` 等价精化 + Z3） |
-| `tla/stdlib_io_regex_reflect_math` | Wave 24：`std.{io,regex,reflect,unicode,sort,convert,database.sql}` 99 份文件 Z3 证明与反例 |
-| `tla/stdlib_remaining_100pct` | Wave 26：`stdlib` 剩余 94 份文件（48 Z3 证明 + 23 闭图 + 23 反例） |
-| `tla/stdlib_final_100pct` | Wave 28：`stdlib` 最终 108 份文件封顶 **100%**（55 Z3 证明 + 86 FSM + 31 反例） |
-| `tla/stdlib_stdx_tools_top_l0_symbols` | Wave 30 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓 29 个最高决策点符号（90 Z3 证明 + 72 反例，覆盖 2,113 决策点） |
-| `tla/stdlib_stdx_tools_top_l0_wave31` | Wave 31 Top-L0：`stdlib`/`stdx`/`tools` 跨三仓次批 40 个高决策点符号（40 Z3 定理 + 40 反例，覆盖 1,327 决策点） |
-| `tla/stdlib_top_l0_wave32` | Wave 32 Top-L0：`stdlib` 50 个高决策点符号（50 定理 + 50 反例，6 项见证） |
-| `tla/stdx_tools_top_l0_wave32` | Wave 32 Top-L0：`stdx`/`tools` 50 个高决策点符号（50 定理 + 50 反例，5 项见证） |
+| `tla/spec_stdlib_net_io_fs_process` | `SpecStdlibNetIoFs`（规范双向：`std.net`/`io`/`fs`/`process` 缓冲流游标、符号链接环路与子进程管道回收 + Z3） |
+| `tla/spec_stdlib_math_convert_regex` | `SpecStdlibMathConvRegex`（规范双向：`BigInt`/`Decimal`/`convert` 651 项 5^q 幂表、原生浮点/PCRE2 差分与 251 对双向 Z3） |
+| `tla/spec_stdlib_time_sort_sync_pool` | `SpecStdlibTimeSortSync`（规范双向：`time` 400 年历法、`TimSort`/`IntroSort`、同步原语与 `ObjectPool` CAS + 205 项 Z3） |
+| `tla/spec_stdlib_collections_deep` | `SpecStdlibCollections`（规范双向：`TreeMap`/`TreeSet` 6 阶 B-树、`ArrayList`/`ArrayDeque`/`LinkedList`/`ConcurrentHashMap` 并发与边界 + Z3） |
+| `tla/spec_stdlib_swisstable_string` | `SpecStdlibSwissString`（规范双向：SwissTable 哈希表控制字节/扩容/探查链与重叠字 `String.==` 等价精化 + Z3） |
+| `tla/stdlib_io_regex_reflect_math` | `std.{io,regex,reflect,unicode,sort,convert,database.sql}` 99 份文件 Z3 证明与反例 |
+| `tla/stdlib_remaining_100pct` | `stdlib` 剩余 94 份文件（48 Z3 证明 + 23 闭图 + 23 反例） |
+| `tla/stdlib_final_100pct` | `stdlib` 最终 108 份文件封顶 **100%**（55 Z3 证明 + 86 FSM + 31 反例） |
+| `tla/stdlib_stdx_tools_top_l0_symbols` | Top-L0：`stdlib`/`stdx`/`tools` 跨三仓 29 个最高决策点符号（90 Z3 证明 + 72 反例，覆盖 2,113 决策点） |
+| `tla/stdlib_stdx_tools_top_l0_contracts` | Top-L0：`stdlib`/`stdx`/`tools` 跨三仓次批 40 个高决策点符号（40 Z3 定理 + 40 反例，覆盖 1,327 决策点） |
+| `tla/stdlib_top_l0_contracts` | Top-L0：`stdlib` 50 个高决策点符号（50 定理 + 50 反例，6 项见证） |
+| `tla/stdx_tools_top_l0_contracts` | Top-L0：`stdx`/`tools` 50 个高决策点符号（50 定理 + 50 反例，5 项见证） |
 
 ### `cjcj-stdx`（26 组 / 29 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -150,13 +150,13 @@
 | `tla/stdx_syntax_effect_serial` | `StdxEffectSerial`（效应处理器、序列化 `Option`/`DataModel`、驻留池与 Fuzz 数据提供器 + Z3） |
 | `tla/stdx_syntax_aspect_dynload` | `StdxSyntaxAspectDynload`（语法树遍历、切面拦截与动态库加载生命周期 + Z3） |
 | `tla/stdx_fuzz_contract_loader` | `FuzzDataProviderState`（Fuzz 输入消费、契约与动态加载，1 规约） |
-| `tla/spec_stdx_http_timer_json_swar` | `SpecStdxHttpTimerJson`（Wave 20 规范双向：HTTP/1.1 字节头解析、RFC 9110 日期、三级时间轮与 JSON SWAR 扫描器编译级 C 差分 + Z3） |
-| `tla/spec_stdx_url_tar_zlib_ser` | `SpecStdxFormats`（Wave 21 规范双向：URL 路径归一化、Tar/Zlib 流边界与序列化 `Option`/`DataModel` 往返 + Z3） |
-| `tla/spec_stdx_http2_hpack_ws` | `SpecStdxHttp2Ws`（Wave 22 规范双向：HTTP/2 帧长与错误码 RFC 9113/9218、HPACK、WebSocket 与 Multipart 边界 + Z3） |
-| `tla/spec_stdx_actors_syntax_log` | `SpecStdxActorsSyntaxLog`（Wave 22 规范双向：Actor 邮箱/Future 调度排空、语法树编解码与结构化日志管线 + Z3） |
-| `tla/stdx_protocols_codecs_actors` | Wave 24：`stdx` 协议/编解码/Actor 95 份文件（89 Z3 证明 + 14 状态图 + 13 反例） |
-| `tla/stdx_remaining_100pct` | Wave 26：`stdx` 剩余 98 份文件（40 Z3 证明 + 11 状态机 + 19 反例） |
-| `tla/stdx_final_100pct` | Wave 28：`stdx` 最终 56 份文件封顶 **297/297 = 100%**（11 状态机 + Z3 证明与反例） |
+| `tla/spec_stdx_http_timer_json_swar` | `SpecStdxHttpTimerJson`（规范双向：HTTP/1.1 字节头解析、RFC 9110 日期、三级时间轮与 JSON SWAR 扫描器编译级 C 差分 + Z3） |
+| `tla/spec_stdx_url_tar_zlib_ser` | `SpecStdxFormats`（规范双向：URL 路径归一化、Tar/Zlib 流边界与序列化 `Option`/`DataModel` 往返 + Z3） |
+| `tla/spec_stdx_http2_hpack_ws` | `SpecStdxHttp2Ws`（规范双向：HTTP/2 帧长与错误码 RFC 9113/9218、HPACK、WebSocket 与 Multipart 边界 + Z3） |
+| `tla/spec_stdx_actors_syntax_log` | `SpecStdxActorsSyntaxLog`（规范双向：Actor 邮箱/Future 调度排空、语法树编解码与结构化日志管线 + Z3） |
+| `tla/stdx_protocols_codecs_actors` | `stdx` 协议/编解码/Actor 95 份文件（89 Z3 证明 + 14 状态图 + 13 反例） |
+| `tla/stdx_remaining_100pct` | `stdx` 剩余 98 份文件（40 Z3 证明 + 11 状态机 + 19 反例） |
+| `tla/stdx_final_100pct` | `stdx` 最终 56 份文件封顶 **297/297 = 100%**（11 状态机 + Z3 证明与反例） |
 
 ### `cjcj-tools`（12 组 / 10 规约）
 | 套件目录 | 规约 / 验证重点 |
@@ -169,10 +169,10 @@
 | `tla/tools_prof_trace_compat` | `TraceRecoverModel`（性能剖析追踪恢复与兼容性判定） |
 | `tla/tools_fmt_lint_cov_prof` | `ToolsPipelineModel`（`cjfmt`/`cjlint`/`cjcov`/`cjprof` 端到端管线与边界统计 + Z3） |
 | `tla/tools_trace_head_compat` | `ToolsTraceHeadCompat`（追踪文件头解析、版本兼容性与多工具边界校验 + Z3） |
-| `tla/spec_tools_lsp_cjpm_incremental` | `SpecToolsLspCjpm`（Wave 21 规范双向：LSP 通知锁/代际取消、`cjpm` 并行构建缓存指纹与 `cjpm map` 工作区环检测 + Z3） |
-| `tla/spec_tools_cjfmt_cjlint_cov_prof` | `SpecToolsQuality`（Wave 22 规范双向：`cjfmt` 幂等性、`cjlint` 棘轮基线/抑制指令、`cjcov`/`cjprof` 聚合与 `cjtrace-recover` + Z3） |
-| `tla/tools_cjpm_lint_fmt_cov_prof` | Wave 24：`cjcj-tools` 95 份文件（47 Z3 证明 + 6 状态机 + 12 反例） |
-| `tla/tools_final_100pct` | Wave 28：`cjcj-tools` 最终 100 份文件封顶 **237/237 = 100%**（61 Z3 证明 + 11 状态机 + 39 反例） |
+| `tla/spec_tools_lsp_cjpm_incremental` | `SpecToolsLspCjpm`（规范双向：LSP 通知锁/代际取消、`cjpm` 并行构建缓存指纹与 `cjpm map` 工作区环检测 + Z3） |
+| `tla/spec_tools_cjfmt_cjlint_cov_prof` | `SpecToolsQuality`（规范双向：`cjfmt` 幂等性、`cjlint` 棘轮基线/抑制指令、`cjcov`/`cjprof` 聚合与 `cjtrace-recover` + Z3） |
+| `tla/tools_cjpm_lint_fmt_cov_prof` | `cjcj-tools` 95 份文件（47 Z3 证明 + 6 状态机 + 12 反例） |
+| `tla/tools_final_100pct` | `cjcj-tools` 最终 100 份文件封顶 **237/237 = 100%**（61 Z3 证明 + 11 状态机 + 39 反例） |
 
 ---
 
@@ -225,69 +225,69 @@
 | `llvm_smt/compiler_chir_closure_eh_cfg` | Compiler | CHIR 可变捕获装箱别名、异常边 SSA 支配性、常量折叠与无副作用 DCE |
 | `llvm_smt/stdlib_core_math` | Stdlib | UTF-8 扫描/切片、54 项溢出策略（`QF_BV` + `QF_LIA`）、`gcd`/`lcm`/`pow`/`sqrt`、日历与 `Duration` 算术 |
 | `llvm_smt/rt_asm_mc_binary_lowering` | Runtime MC | 5 平台（Linux/Darwin x86-64 & AArch64、Win64 COFF）统一汇编与 `atomics_and_hooks.ll` 经 Clang/LLVM-MC 降级逐指令解码与 6 项对抗反例验证 |
-| `llvm_smt/chir_lowering_closure_vtable` | Compiler W24 | CHIR 闭包/虚表/降级 56 份文件（15 Z3 证明 + 10 反例 + 307 符号） |
-| `llvm_smt/codegen_abi_rtti_dwarf` | Compiler W24 | SysV/Win64/AAPCS64 ABI、RTTI、EH LSDA 与 DWARF 50 份文件（64 Z3 证明 + 17 反例 + 8,400 布局校验） |
-| `llvm_smt/frontend_parse_macro_driver` | Compiler W24 | 前端词法/解析/宏/驱动 72 份文件（26 Z3 证明 + 7 状态机 + 14 反例） |
-| `llvm_smt/llvm_passes_cj_pipeline` | Compiler W24 | `cjcj/llvm_passes/` 仓颉专属 LLVM Pass 97 份文件（状态点/屏障/混淆/布局管线 Z3 证明） |
-| `llvm_smt/sema_flow_patterns_generics` | Compiler W24 | Sema 数据流/模式匹配/泛型 51 份文件（41 Z3 证明 + 25 反例） |
-| `llvm_smt/chir_remaining_100pct` | Compiler W25 | CHIR 剩余 59 份文件补齐（62 Z3 证明 + 33 反例） |
-| `llvm_smt/sema_remaining_100pct` | Compiler W25 | Sema 剩余 112 份文件补齐（64 Z3 证明 + 7 状态机 + 33 反例） |
-| `llvm_smt/codegen_driver_remaining_100pct` | Compiler W26 | CodeGen/Driver 剩余 110 份文件补齐（61 Z3 证明 + 5 状态机 + 34 反例） |
-| `llvm_smt/cjcj_final_100pct` | Compiler W27 | `cjcj` 最终 91 份文件封顶 **797/797 = 100%**（核心包 710/710 = 100%） |
-| `llvm_smt/llvm_cangjie_upstream_passes` | `cjcj-llvm` W25 | `cjcj-llvm` 98 份上游仓颉定制 Pass/IR/CodeGen 文件（25 Z3 证明 + 27 反例，与既有 48 文件合计覆盖 118 份 `cjcj-llvm` 源码） |
-| `llvm_smt/chir_top_l0_symbols` | Compiler W30 | CHIR 12 个最高决策点 Top-L0 符号分支级模型（覆盖 2,083 静态决策点，全部升格至 L2） |
-| `llvm_smt/sema_wasm_top_l0_symbols` | Compiler W30 | Sema/Parse/AST/Wasm 14 个 Top-L0 符号分支级模型（539 Z3 证明 + 16,712 状态 + 32 反例） |
-| `llvm_smt/cjcj_codegen_driver_top_l0` | Compiler W31 | CodeGen/Driver/Frontend 35 个 Top-L0 符号分支级模型（43 Z3 定理 + 76 反例，覆盖 1,370 决策点） |
-| `llvm_smt/cjcj_parse_macro_meta_top_l0` | Compiler W31 | Parse/Macro/AST/Modules 35 个 Top-L0 符号分支级模型（35 Z3 定理 + 35 反例） |
-| `llvm_smt/chir_sema_top_l0_wave32` | Wave 32 Top-L0：CHIR/Sema 50 个符号（69 定理 + 83 反例，6 项见证） |
-| `llvm_smt/codegen_wasm_top_l0_wave32` | Wave 32 Top-L0：CodeGen/Wasm 48 个符号（72 定理 + 87 反例，11 项见证）；另 2 个 v0.0.10 新符号延后 |
-| `llvm_smt/wasm_host_import_abi_contract` | Wasm 宿主导入 ABI 契约：四类宿主 × 导入签名 + 85 个反例对照（不计入符号级 L2） |
-| `llvm_smt/browser_reentrancy_and_index_refinement` | 浏览器编译器重入与 `ArenaMethodIndex` 精化（15 定理 + 32 反例，19 项见证；不计入符号级 L2） |
-| `llvm_smt/cjcj_top_l0_wave33` | Compiler W33 | 编译器 Top-L0 符号模型 |
+| `llvm_smt/chir_lowering_closure_vtable` | Compiler | CHIR 闭包/虚表/降级 56 份文件（15 Z3 证明 + 10 反例 + 307 符号） |
+| `llvm_smt/codegen_abi_rtti_dwarf` | Compiler | SysV/Win64/AAPCS64 ABI、RTTI、EH LSDA 与 DWARF 50 份文件（64 Z3 证明 + 17 反例 + 8,400 布局校验） |
+| `llvm_smt/frontend_parse_macro_driver` | Compiler | 前端词法/解析/宏/驱动 72 份文件（26 Z3 证明 + 7 状态机 + 14 反例） |
+| `llvm_smt/llvm_passes_cj_pipeline` | Compiler | `cjcj/llvm_passes/` 仓颉专属 LLVM Pass 97 份文件（状态点/屏障/混淆/布局管线 Z3 证明） |
+| `llvm_smt/sema_flow_patterns_generics` | Compiler | Sema 数据流/模式匹配/泛型 51 份文件（41 Z3 证明 + 25 反例） |
+| `llvm_smt/chir_remaining_100pct` | Compiler | CHIR 剩余 59 份文件补齐（62 Z3 证明 + 33 反例） |
+| `llvm_smt/sema_remaining_100pct` | Compiler | Sema 剩余 112 份文件补齐（64 Z3 证明 + 7 状态机 + 33 反例） |
+| `llvm_smt/codegen_driver_remaining_100pct` | Compiler | CodeGen/Driver 剩余 110 份文件补齐（61 Z3 证明 + 5 状态机 + 34 反例） |
+| `llvm_smt/cjcj_final_100pct` | Compiler | `cjcj` 最终 91 份文件封顶 **797/797 = 100%**（核心包 710/710 = 100%） |
+| `llvm_smt/llvm_cangjie_upstream_passes` | `cjcj-llvm` | `cjcj-llvm` 98 份上游仓颉定制 Pass/IR/CodeGen 文件（25 Z3 证明 + 27 反例，与既有 48 文件合计覆盖 118 份 `cjcj-llvm` 源码） |
+| `llvm_smt/chir_top_l0_symbols` | Compiler | CHIR 12 个最高决策点 Top-L0 符号分支级模型（覆盖 2,083 静态决策点，全部升格至 L2） |
+| `llvm_smt/sema_wasm_top_l0_symbols` | Compiler | Sema/Parse/AST/Wasm 14 个 Top-L0 符号分支级模型（539 Z3 证明 + 16,712 状态 + 32 反例） |
+| `llvm_smt/cjcj_codegen_driver_top_l0` | Compiler | CodeGen/Driver/Frontend 35 个 Top-L0 符号分支级模型（43 Z3 定理 + 76 反例，覆盖 1,370 决策点） |
+| `llvm_smt/cjcj_parse_macro_meta_top_l0` | Compiler | Parse/Macro/AST/Modules 35 个 Top-L0 符号分支级模型（35 Z3 定理 + 35 反例） |
+| `llvm_smt/chir_sema_top_l0_guards` | Compiler | Top-L0：CHIR/Sema 50 个符号（69 定理 + 83 反例，6 项见证） |
+| `llvm_smt/codegen_wasm_top_l0_contracts` | Compiler | Top-L0：CodeGen/Wasm 48 个符号（72 定理 + 87 反例，11 项见证）；另 2 个 v0.0.10 新符号延后 |
+| `llvm_smt/wasm_host_import_abi_contract` | Compiler | Wasm 宿主导入 ABI 契约：四类宿主 × 导入签名 + 85 个反例对照（不计入符号级 L2） |
+| `llvm_smt/browser_reentrancy_and_index_refinement` | Compiler | 浏览器编译器重入与 `ArenaMethodIndex` 精化（15 定理 + 32 反例，19 项见证；不计入符号级 L2） |
+| `llvm_smt/cjcj_top_l0_contracts` | Compiler | 编译器 Top-L0 符号模型 |
 | `llvm_smt/llvm_passes_32bit_align_invariant` | LLVM | 指针位宽与对齐不变量 |
-| `llvm_smt/chir_llvm_tv_wave34` | W34 | CHIR、LLVM、Wasm 翻译验证（258 对） |
-| `llvm_smt/deep_cjcj_chir_opt_wave34` | W34 | 常量求值、范围、优化与代码生成（184 对） |
-| `llvm_smt/deep_cjcj_frontend_wave34` | W34 | 词法、解析、名称修饰、模块与增量编译（140 对） |
-| `llvm_smt/deep_cjcj_sema_generics_wave34` | W34 | 泛型、重载、继承、模式与宏（175 对） |
-| `llvm_smt/deep_http_json_io_wave34` | W34 | HTTP、JSON、编解码与流（200 对） |
-| `llvm_smt/deep_stdlib_core_ast_regex_wave34` | W34 | 标准库核心、语法树、正则表达式、反射与平台接口（190 对） |
-| `llvm_smt/deep_tools_llvm` | W34 | 工具与 LLVM 状态点、屏障及栈槽（60 对） |
-| `llvm_smt/deep_wasm_plugin_ffi_wave34` | W34 | Wasm、浏览器宿主、插件与 FFI（183 对） |
-| `llvm_smt/spec_conformance_wave34` | W34 | 语言规范与编译器语义（164 对） |
-| `llvm_smt/stdlib_algo_numeric_wave34` | W34 | 集合、排序、数值与编码（163 对） |
-| `llvm_smt/tools_deep_wave34` | W34 | cjpm、cjlint、cjfmt、LSP、HLE 与计数器（187 对） |
-| `llvm_smt/deep_stdlib_stdx` | W35 | 标准库与 stdx 核心函数（61 对） |
-| `llvm_smt/deep_cjcj_llvm_backend` | W35 | cjcj-llvm 栈图编码与后端下降（132 对） |
-| `llvm_smt/chir_alive2_tv_wave35` | W35 | CHIR 原生/Wasm 下降、类型转换、分析与布局的翻译验证（518 对） |
-| `llvm_smt/deep_driver_build_wave35` | W35 | 编译器驱动的命令行、构建流水线与增量缓存（207 对） |
-| `llvm_smt/deep_wasm_browser_e2e` | W35 | Wasm 浏览器 ABI、VFS 与运行时宿主接口（182 对） |
-| `llvm_smt/deep_gc_safepoint_abi` | W35 | 编译器、cjcj-llvm 与运行时之间的 GC 安全点和布局 ABI（214 对） |
-| `llvm_smt/deep_stdlib_stdx_safety` | W35 | 标准库与 stdx 的内存、锁、索引与算术安全（383 对） |
-| `llvm_smt/deep_stdx_json_syntax_w36` | W36 | stdx JSON、编解码、日志与序列化（214 对） |
-| `llvm_smt/deep_cjcj_sema_macro_w36` | W36 | 语义分析、宏展开与编译器剩余函数（810 对） |
-| `llvm_smt/deep_stdlib_l0_w36` | W36 | 标准库原生函数与边界条件（211 项证明、236 项变异对照） |
-| `llvm_smt/deep_tools_w36` | W36 | cjpm、cjfmt、cjlint 与 LSP（226 对） |
-| `llvm_smt/deep_cjcj_sema_generics_w36` | W36 | 语义分析、泛型约束与宏（360 对） |
-| `llvm_smt/deep_cjcj_diag_macro_basic_w36` | W36 | 诊断、宏与基础数据结构（280 对） |
-| `llvm_smt/deep_cjcj_chir_algebra_w36` | W36 | CHIR 代数、区间、图与死代码消除（408 对） |
-| `llvm_smt/deep_cjcj_wasm_lltext_w36` | W36 | Wasm 二进制布局与 LLVM 文本输出（255 对） |
-| `llvm_smt/deep_stdlib_math_time_unicode_w36` | W36 | 标准库数学、时间与 Unicode（360 对） |
-| `llvm_smt/deep_cjcj_ast_parse_inc_w36` | W36 | AST、词法、语法与增量解析（332 对） |
-| `llvm_smt/deep_cjcj_modules_cjo_w36` | W36 | 模块导入、绑定与 CJO 序列化（337 对） |
-| `llvm_smt/deep_cjcj_bchir_ast2chir_w36` | W36 | BCHIR 解释、常量折叠与 AST 到 CHIR 转换（326 对） |
-| `llvm_smt/deep_stdlib_core_io_regex_w36` | W36 | 标准库核心、I/O 与正则表达式（332 对） |
-| `llvm_smt/deep_tools_l0_sweep_w37` | W37 | 工具链剩余函数、HLE 与 TOML（265 对） |
-| `llvm_smt/deep_cjcj_chir_mono_types_w37` | W37 | CHIR 单态化、类型布局与分派（339 对） |
-| `llvm_smt/deep_runtime_l0_bmc_w37` | W37 | 运行时剩余 121 个有函数体的符号与 132 项有界性质（253 对） |
-| `llvm_smt/deep_cjcj_codegen_llvm_w37` | W37 | 代码生成、ABI、运行时布局与 LLVM 优化（425 对） |
-| `llvm_smt/deep_cjcj_plugin_inc_w37` | W37 | 插件、条件编译、增量编译与宏展开（307 对） |
-| `llvm_smt/deep_cjcj_sema_expr_flow_w37` | W37 | 表达式类型检查、初始化与控制流分析（335 对） |
-| `llvm_smt/deep_stdlib_fs_sync_random_w37` | W37 | 标准库文件系统、同步、队列、随机采样与数据库（439 对） |
+| `llvm_smt/chir_llvm_tv` | SMT | CHIR、LLVM、Wasm 翻译验证（258 对） |
+| `llvm_smt/deep_cjcj_chir_opt` | SMT | 常量求值、范围、优化与代码生成（184 对） |
+| `llvm_smt/deep_cjcj_frontend` | SMT | 词法、解析、名称修饰、模块与增量编译（140 对） |
+| `llvm_smt/sema_extension_contracts` | SMT | 泛型、重载、继承、模式与宏（175 对） |
+| `llvm_smt/deep_http_json_io` | SMT | HTTP、JSON、编解码与流（200 对） |
+| `llvm_smt/deep_stdlib_core_ast_regex` | SMT | 标准库核心、语法树、正则表达式、反射与平台接口（190 对） |
+| `llvm_smt/deep_tools_llvm` | SMT | 工具与 LLVM 状态点、屏障及栈槽（60 对） |
+| `llvm_smt/deep_wasm_plugin_ffi` | SMT | Wasm、浏览器宿主、插件与 FFI（183 对） |
+| `llvm_smt/spec_conformance` | SMT | 语言规范与编译器语义（164 对） |
+| `llvm_smt/stdlib_algo_numeric` | SMT | 集合、排序、数值与编码（163 对） |
+| `llvm_smt/tools_deep` | SMT | cjpm、cjlint、cjfmt、LSP、HLE 与计数器（187 对） |
+| `llvm_smt/deep_stdlib_stdx` | SMT | 标准库与 stdx 核心函数（61 对） |
+| `llvm_smt/deep_cjcj_llvm_backend` | SMT | cjcj-llvm 栈图编码与后端下降（132 对） |
+| `llvm_smt/chir_alive2_tv` | SMT | CHIR 原生/Wasm 下降、类型转换、分析与布局的翻译验证（518 对） |
+| `llvm_smt/deep_driver_build` | SMT | 编译器驱动的命令行、构建流水线与增量缓存（207 对） |
+| `llvm_smt/deep_wasm_browser_e2e` | SMT | Wasm 浏览器 ABI、VFS 与运行时宿主接口（182 对） |
+| `llvm_smt/deep_gc_safepoint_abi` | SMT | 编译器、cjcj-llvm 与运行时之间的 GC 安全点和布局 ABI（214 对） |
+| `llvm_smt/deep_stdlib_stdx_safety` | SMT | 标准库与 stdx 的内存、锁、索引与算术安全（383 对） |
+| `llvm_smt/deep_stdx_json_syntax` | SMT | stdx JSON、编解码、日志与序列化（214 对） |
+| `llvm_smt/deep_cjcj_sema_macro` | SMT | 语义分析、宏展开与编译器剩余函数（810 对） |
+| `llvm_smt/deep_stdlib_l0` | SMT | 标准库原生函数与边界条件（211 项证明、236 项变异对照） |
+| `llvm_smt/deep_tools` | SMT | cjpm、cjfmt、cjlint 与 LSP（226 对） |
+| `llvm_smt/deep_cjcj_sema_generics` | SMT | 语义分析、泛型约束与宏（360 对） |
+| `llvm_smt/deep_cjcj_diag_macro_basic` | SMT | 诊断、宏与基础数据结构（280 对） |
+| `llvm_smt/deep_cjcj_chir_algebra` | SMT | CHIR 代数、区间、图与死代码消除（408 对） |
+| `llvm_smt/deep_cjcj_wasm_lltext` | SMT | Wasm 二进制布局与 LLVM 文本输出（255 对） |
+| `llvm_smt/deep_stdlib_math_time_unicode` | SMT | 标准库数学、时间与 Unicode（360 对） |
+| `llvm_smt/deep_cjcj_ast_parse_inc` | SMT | AST、词法、语法与增量解析（332 对） |
+| `llvm_smt/deep_cjcj_modules_cjo` | SMT | 模块导入、绑定与 CJO 序列化（337 对） |
+| `llvm_smt/deep_cjcj_bchir_ast2chir` | SMT | BCHIR 解释、常量折叠与 AST 到 CHIR 转换（326 对） |
+| `llvm_smt/deep_stdlib_core_io_regex` | SMT | 标准库核心、I/O 与正则表达式（332 对） |
+| `llvm_smt/deep_tools_l0_sweep` | SMT | 工具链剩余函数、HLE 与 TOML（265 对） |
+| `llvm_smt/deep_cjcj_chir_mono_types` | SMT | CHIR 单态化、类型布局与分派（339 对） |
+| `llvm_smt/deep_runtime_l0_bmc` | SMT | 运行时剩余 121 个有函数体的符号与 132 项有界性质（253 对） |
+| `llvm_smt/deep_cjcj_codegen_llvm` | SMT | 代码生成、ABI、运行时布局与 LLVM 优化（425 对） |
+| `llvm_smt/deep_cjcj_plugin_inc` | SMT | 插件、条件编译、增量编译与宏展开（307 对） |
+| `llvm_smt/deep_cjcj_sema_expr_flow` | SMT | 表达式类型检查、初始化与控制流分析（335 对） |
+| `llvm_smt/deep_stdlib_fs_sync_random` | SMT | 标准库文件系统、同步、队列、随机采样与数据库（439 对） |
 | `llvm_smt/declaration_calls` | 声明 | SysV 标量调用 1,588 对、定长参数绑定 753 对、整数与浮点比较 66 对 |
 | `llvm_smt/stdx_body_contracts` | stdx | TLS、X.509、原生适配和对象生命周期（61 对，80 个静态决策点）；[版本与证明边界](../llvm_smt/stdx_body_contracts/README.md) |
 | `llvm_smt/v011_contracts` | v0.0.11 | 构建脚本 13 对、线程 ID 与 CGProfilePass 10 对；[快照与适用条件](../llvm_smt/v011_contracts/README.md) |
 
-### Wave 34–35 自动验证条件生成（13 组）
+### 自动验证条件生成（13 组）
 
 `python3 scripts/verify_all.py --suite vcgen` 读取 `RT_ROOT`、`CJCJ_ROOT`、`STDLIB_ROOT`、`STDX_ROOT`、`TOOLS_ROOT`。也可使用统一入口的同名仓库参数。每组使用实时源码和清单，普通回放保留已审阅的契约。扩展组按声明位置扣除同仓基础组已选中的实现。
 
@@ -296,14 +296,14 @@
 | cjcj | `vcgen/vcgen_cjcj_frontend` 12,252、`vcgen/vcgen_cjcj_backend` 7,980、`vcgen/vcgen_cjcj_ext` 4,707 |
 | cjcj-runtime | `vcgen/vcgen_runtime` 1,962、`vcgen/vcgen_runtime_ext` 2,451 |
 | cjcj-std | `vcgen/vcgen_stdlib` 11,061、`vcgen/vcgen_stdlib_ext` 1,669 |
-| cjcj-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls`（W35）1,125 |
+| cjcj-stdx | `vcgen/vcgen_stdx` 1,421、`vcgen/vcgen_stdx_cj` 6,278、`vcgen/vcgen_stdx_ext` 221、`vcgen/vcgen_stdx_crypto_tls` 1,125 |
 | cjcj-tools | `vcgen/vcgen_tools` 2,495、`vcgen/vcgen_tools_ext` 637 |
 
-Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，Wave 37 新增 2,363 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
+共 55,199 对，新增 3,011 对，新增 4,451 对，新增 2,363 对。每对要求同一模型的正向反例查询返回 UNSAT，变异查询返回 SAT。部分模型证明边界、非空或算术性质，部分检查选定路径的行为与冻结契约一致。后者可能保留基线已有的缺陷。符号账本按声明去重，排除五仓统计范围外的 `llvm_passes/` 和 `cjcj-llvm`，仅在源码与套件摘要匹配时计入 L2。部分套件另有 `FINDINGS.md`，说明原始源码上的观察与适用条件。
 
 ---
 
-## 4. Step A/B/C 零侵入覆盖率、变异与翻译验证引擎（`engines/`，9 套）
+## 4. 覆盖率、变异与翻译验证引擎（`engines/`，9 套）
 
 | 引擎目录 | 定位 | 核心成果与运行方式 |
 |---|---|---|
@@ -312,7 +312,7 @@ Wave 34 共 55,199 对，Wave 35 新增 3,011 对，Wave 36 新增 4,451 对，W
 | `engines/rt_branch_mutation` | Step B1 | `cjcj-runtime` 真实源码分支变异引擎与存活变异体分类台账（本地需预编译 `cjc` SDK 运行实时活动） |
 | `engines/cjcj_branch_mutation` | Step B2 | `cjcj` 编译器真实源码分支变异引擎（`test_branch_mutator.py` 离线单测在 CI 中运行） |
 | `engines/chir_alive2_tv` | Step C1 (v1) | 外部零侵入 CHIR Alive2 风格翻译验证（59/59 函数证明 + 16/16 反例；75 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
-| `engines/chir_alive2_tv_v2` | Step C1 (v2) | Wave 31 外部 CHIR/LLVM/SSA 翻译验证（新增 77 复杂函数，与 v1 合计 136 函数；165/165 UNSAT 精化含 11 项 LLVM mem2reg SSA + 33/33 变异反例；198 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
+| `engines/chir_alive2_tv_v2` | Step C1 (v2) | 外部 CHIR/LLVM/SSA 翻译验证（新增 77 复杂函数，与 v1 合计 136 函数；165/165 UNSAT 精化含 11 项 LLVM mem2reg SSA + 33/33 变异反例；198 份 `.smt2` 离线 Z3 重放在 CI 中执行） |
 | `engines/wasm32_chir_to_llvm_tv` | Step C2 (wasm32) | wasm32 CHIR→LLVM 翻译验证；101 份 `.smt2` 离线 Z3 重放（67 UNSAT + 34 SAT）在 CI 中执行 |
 | `engines/chir_to_llvm_tv` | Step C2 | 外部零侵入 CHIR→LLVM 降级翻译验证（56 函数 / 583 UNSAT 义务 + 25/25 合法 LLVM 变异反例） |
 | `engines/chir_smt_corpus` | Step C3 | 真实生产包 CHIR SMT 语料提取与校验引擎（覆盖 `rt_*`、`stdlib`、`sema`/`chir` 语料） |

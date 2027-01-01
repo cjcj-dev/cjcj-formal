@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 34 deep_stdlib_stdx: extract guards from production bodies, prove, then mutate the source text and re-prove."""
+"""deep_stdlib_stdx: extract guards from production bodies, prove, then mutate the source text and re-prove."""
 import multiprocessing as mp
 import sys
 import time

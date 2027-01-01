@@ -1,4 +1,4 @@
-# Wave 32 findings
+# Wasm translation findings
 
 **No wasm32-js lowering discrepancy was found in the checked scope.** The unmodified compiler produced 67 UNSAT counterexample queries. All 34 independently assembled LLVM mutants produced SAT witnesses.
 

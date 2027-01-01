@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 28. Recompute stdx coverage, bind declarations, and check local models."""
+"""Recompute stdx coverage, bind declarations, and check local models."""
 import os
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import sys
@@ -16,7 +16,7 @@ import runpy
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_perf_stdx"))
+ROOT = Path(os.environ.get("STDX_ROOT", "repos/cjcj-stdx"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
 REPO = "cangjie-stdx"
 REV = "dcdb1b6ea822827579028bf3c037e45c2eef8064"
@@ -806,7 +806,7 @@ def build():
     require(gap == set(rows), {"missing": sorted(gap-set(rows)), "extra": sorted(set(rows)-gap)})
     require(len(gap) == 57 and len(paths) == 298, "production inventory changed")
     require(stats["rejected"] >= 10 and stats["machines"] >= 2, "insufficient controls or FSMs")
-    return dict(suite=HERE.name, wave=28, repo=REPO, revision=REV, baseline=summary,
+    return dict(suite=HERE.name, repo=REPO, revision=REV, baseline=summary,
                 production_files=len(paths), previously_anchored=len(previous),
                 new_files=len(rows), anchors=[rows[p] for p in sorted(rows)])
 

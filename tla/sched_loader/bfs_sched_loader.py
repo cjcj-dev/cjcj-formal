@@ -8,7 +8,7 @@ the TLA+ identifiers, and check_specs() enforces that.  Standard library only.
 Three kinds of run:
   FIXED    the intended protocol; every invariant holds, every witness is hit.
   CONTROL  one guard removed; the named invariant must be violated.
-  FINDING  one constant set to what wt_009_rt HEAD c7c74817 really does; the
+  FINDING  one constant set to what cjcj-runtime HEAD c7c74817 really does; the
            violation is a defect found by inspection of HEAD, not a control.
 A FIXED pass of LoaderDlopenUnload therefore does NOT mean HEAD is clean.
 
@@ -877,7 +877,7 @@ def main():
     except (OSError, ValueError, KeyError) as e:
         errs, note = [repr(e)], ""
     report(not errs, "ANCHORS " + note + "; ".join(errs))
-    print("\nFINDINGS in wt_009_rt HEAD c7c74817 (by inspection, not reproduced "
+    print("\nFINDINGS in cjcj-runtime HEAD c7c74817 (by inspection, not reproduced "
           "at runtime):")
     for name, inv, path in findings:
         print("  %s\n    violates %s; shortest trace: %s" % (

@@ -5,13 +5,13 @@ Reviewed against cjcj `1f4868f626de75f5fd4a7fce0c2055cd6af5b94e`. This revision 
 ## Run
 
 ```sh
-cd /tmp/wave21_formal/spec_cjcj_chir_cjo_roundtrip
+cd tla/spec_cjcj_chir_cjo_roundtrip
 python3 run_spec_cjcj_chir_cjo_roundtrip.py
-python3 run_spec_cjcj_chir_cjo_roundtrip.py --cjcj /root/cj_build/wt_010_cjcj
-CJCJ_ROOT=/root/cj_build/wt_010_cjcj python3 run_spec_cjcj_chir_cjo_roundtrip.py
+python3 run_spec_cjcj_chir_cjo_roundtrip.py --cjcj repos/cjcj
+CJCJ_ROOT=repos/cjcj python3 run_spec_cjcj_chir_cjo_roundtrip.py
 ```
 
-The CLI flag takes precedence over the environment variable. The default root is the path above. The runner uses Python 3.10+, z3-solver 4.13.3+ and the JRE and TLC jar under `/tmp/npt_tlc_dl`. It reads the checkout, checks the source anchors and runs TLC in temporary directories inside this suite. It removes those directories on completion. Run `python3 bfs_roundtrip.py` and `python3 check_spec_chir_cjo_roundtrip_smt.py` for the independent Python checks.
+The CLI flag takes precedence over the environment variable. The default root is the path above. The runner uses Python 3.10+, z3-solver 4.13.3+ and the JRE and TLC jar under `TLC_HOME`. It reads the checkout, checks the source anchors and runs TLC in temporary directories inside this suite. It removes those directories on completion. Run `python3 bfs_roundtrip.py` and `python3 check_spec_chir_cjo_roundtrip_smt.py` for the independent Python checks.
 
 A passing run requires clean baseline exploration, matching TLC and BFS generated counts, distinct counts and depth, and the expected invariant violation for each mutation in **both** engines. Each SMT counterexample query must be UNSAT and each feasibility or negative-control query must be SAT. Unknown, timeout, missing tools, failed source checks and surviving mutants fail the run. Source findings are advisory.
 

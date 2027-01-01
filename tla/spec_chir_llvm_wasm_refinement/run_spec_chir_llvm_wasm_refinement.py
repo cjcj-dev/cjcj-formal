@@ -106,8 +106,8 @@ def findings(root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_perf_cjcj"))
-    ap.add_argument("--tlc", default=os.environ.get("TLC_HOME", "/tmp/npt_tlc_dl"))
+    ap.add_argument("--cjcj", default=os.environ.get("CJCJ_ROOT", "repos/cjcj"))
+    ap.add_argument("--tlc", default=os.getenv("TLC_HOME", ".tools/tla"))
     args = ap.parse_args()
     root, tlc, t0, fails = Path(args.cjcj), Path(args.tlc), time.time(), []
 

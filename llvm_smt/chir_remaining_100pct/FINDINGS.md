@@ -1,14 +1,13 @@
-# Wave 25 · CHIR verification
+# CHIR verification
 
 At compiler revision `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`, the runner passed **62 Z3 obligations** and rejected **33 invalid cases** in nine groups. The two iterator witnesses and the text-list collision below are expected counterexamples. The runner requires their detection to pass. A pass does not certify the compiler as defect-free.
 
 ## Reproduce
 
-Use Python 3.10+ with `z3-solver` (tested with Z3 5.5.0). The default read-only source root is `/root/cj_build/wt_010_cjcj`. Set `CJCJ` to point at another checkout.
+Use Python 3.10+ with `z3-solver` (tested with Z3 5.5.0). The default read-only source root is `repos/cjcj`. Set `CJCJ` to point at another checkout.
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/chir_remaining_100pct/run.py
+python3 llvm_smt/chir_remaining_100pct/run.py
 ```
 
 The observed exit code was **0**. Each SMT obligation requires SAT for the premises and UNSAT for the premises with the negated conclusion. Unknown, timeout, missing source symbols, failed assertions or acceptance of an invalid case fail the run. Each rejection includes a positive control. The checks use explicit exceptions and remain active under Python optimization.
@@ -40,7 +39,7 @@ The runner detects the second cycle by revisiting the same program counter, curs
 
 ## Coverage audit
 
-The baseline came from `/root/cj_build/cjcj-formal/scripts/coverage_report.py` using `collect_anchors()`, repository `cjcj`, and `is_prod_source()` under `packages/chir/src/`. The companion `check_source_anchors.py` functions `extract_entries()` and `symbol_present()` validated 205 declarations and source fragments. The set difference between the filter and the baseline equals this manifest exactly.
+The baseline came from `scripts/coverage_report.py` using `collect_anchors()`, repository `cjcj`, and `is_prod_source()` under `packages/chir/src/`. The companion `check_source_anchors.py` functions `extract_entries()` and `symbol_present()` validated 205 declarations and source fragments. The set difference between the filter and the baseline equals this manifest exactly.
 
 | Measure | Files |
 | --- | ---: |

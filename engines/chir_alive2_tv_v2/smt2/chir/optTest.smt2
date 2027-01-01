@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave7optTestHNNat6OptionIsE optTest
+; CHIR translation chir @_CN6corpus7optTestHNNat6OptionIsE optTest
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -76,7 +76,7 @@
  (let (($x684 (= dst.class (_ bv3 2))))
  (= dst.invalid (or $x684 $x167 $x195))))))))))
 (assert
- (let (($x516 (= dst.class (_ bv0 2))))
+ (let (($x632 (= dst.class (_ bv0 2))))
 (let (($x18 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x18 $x516 (and (distinct src.value dst.value) true))))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x18 $x632 (and (distinct src.value dst.value) true))))))
 (check-sat)

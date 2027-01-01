@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave6lowBitHi lowBit
+; CHIR translation chir @_CN6corpus6lowBitHi lowBit
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -15,8 +15,8 @@
  (= src.class ?x506)))
 (assert
  (let ((?x475 (bvand arg0 (bvneg arg0))))
- (let ((?x34 (ite true ?x475 (_ bv0 32))))
- (= src.value ?x34))))
+ (let ((?x646 (ite true ?x475 (_ bv0 32))))
+ (= src.value ?x646))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -24,8 +24,8 @@
  (= dst.class ?x506)))
 (assert
  (let ((?x475 (bvand arg0 (bvneg arg0))))
- (let ((?x34 (ite true ?x475 (_ bv0 32))))
- (= dst.value ?x34))))
+ (let ((?x646 (ite true ?x475 (_ bv0 32))))
+ (= dst.value ?x646))))
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert

@@ -14,7 +14,7 @@ from collections import deque
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/tmp/neon_formal_wave15/_tools_src"
+DEFAULT = "repos/cjcj-tools"
 
 
 class Suite:
@@ -75,7 +75,7 @@ class Suite:
 
 
 def tlc():
-    local = Path("/tmp/npt_tlc_dl")
+    local = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.getenv("JAVA") or shutil.which("java")
     if not java and (local / "jre/bin/java").is_file():
         java = str(local / "jre/bin/java")

@@ -74,14 +74,14 @@ Python checks that each normal observation matches its oracle and the correspond
 Run from the formal repository root using Python 3.10+ and the local JRE. The temporary directory is scoped to this model.
 
 ```sh
-python3 scripts/check_source_anchors.py --tools /tmp/wt_tools_009_lsp --no-siblings
+python3 scripts/check_source_anchors.py --tools repos/cjcj-tools --no-siblings
 cd tla/tools_prof_trace_compat
 python3 bfs_tools_prof_trace_compat.py
 mkdir .check
-HOME="$PWD/.check" TMPDIR="$PWD/.check" /tmp/npt_tlc_dl/jre/bin/java \
+HOME="$PWD/.check" TMPDIR="$PWD/.check" TLC_HOME/jre/bin/java \
   -XX:-UsePerfData -XX:+UseParallelGC -Xmx768m \
   -Djava.io.tmpdir="$PWD/.check" -Duser.home="$PWD/.check" \
-  -cp /tmp/npt_tlc_dl/tla2tools.jar tlc2.TLC -metadir .check/states \
+  -cp TLA2TOOLS_JAR tlc2.TLC -metadir .check/states \
   -workers 2 -config TraceRecoverModel.cfg TraceRecoverModel.tla
 find .check -depth -type d -empty -delete
 ```

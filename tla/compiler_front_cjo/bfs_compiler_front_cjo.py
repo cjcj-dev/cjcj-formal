@@ -479,7 +479,7 @@ def find_probe(consts, root):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated", metavar="DIR")
+    ap.add_argument("--cjcj", default="repos/cjcj", metavar="DIR")
     root = ap.parse_args().cjcj
     suites = (("LexParseProgress", lex_model, LEX_VARS, (
         ("EofGuard", "MonotonicCursorProgress"), ("PopGuard", "BoundedNestingDepth"),

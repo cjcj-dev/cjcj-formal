@@ -12,6 +12,7 @@ little-endian readU32LE/readU64LE follow their source (byte i at bit 8*i).
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 import time
@@ -419,7 +420,7 @@ if __name__ == "__main__":
     import argparse
     import os
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stdlib", default=os.environ.get("STDLIB_ROOT", "/root/cj_build/wt_010_perf_stdlib"))
+    ap.add_argument("--stdlib", default=os.environ.get("STDLIB_ROOT", "repos/cjcj-std"))
     ap.add_argument("-v", action="store_true")
     ns = ap.parse_args()
     print(run(Path(ns.stdlib), ns.v))

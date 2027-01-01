@@ -1,2 +1,2 @@
 from bmc import cases
-import gc35, sched35, uring35, wasm35
+import gc_model, scheduler_model, uring_model, wasm_model

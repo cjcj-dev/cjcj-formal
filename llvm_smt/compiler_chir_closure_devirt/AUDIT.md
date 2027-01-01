@@ -1,6 +1,6 @@
 # CHIR closure / devirtualization / inline / fold audit
 
-Source: `/tmp/wt_cjcj_integrated` at `22ab17cb0b`, read-only. Paths are relative to
+Source: `repos/cjcj` at `22ab17cb0b`, read-only. Paths are relative to
 `packages/chir/src/opt/` unless noted.
 
 ## Result
@@ -72,7 +72,7 @@ model is faithful. The mutants change the models, not the compiler, which was no
   predecessor), not line by line.
 - The `targetPtrBits` defaults in `ArenaRangeAnalysis.cj` use the host width. That pass is outside
   this suite and its callers were not checked.
-- The repros ran on `/root/verify_each_work/sdk` (cjcj 0.0.9), which is not proven to be built from the
+- The repros ran on `$CANGJIE_HOME` (cjcj 0.0.9), which is not proven to be built from the
   audited commit. The two compilers named in the task were not present.
 - wasm32 -O2 was not run end to end: that SDK's `opt.real` crashed in `cangjie-o2`. The cause was not
   investigated and is not attributed to these passes.
@@ -81,6 +81,6 @@ model is faithful. The mutants change the models, not the compiler, which was no
 ## Run
 
     python3 llvm_smt/compiler_chir_closure_devirt/run_compiler_chir_closure_devirt.py
-    python3 scripts/check_source_anchors.py --cjcj /tmp/wt_cjcj_integrated
+    python3 scripts/check_source_anchors.py --cjcj repos/cjcj
 
 The second command currently exits 1 because of other suites' manifests; it reports nothing for this one.

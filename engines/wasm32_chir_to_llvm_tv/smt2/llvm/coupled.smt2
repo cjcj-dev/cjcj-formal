@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave7coupledHll coupled
+; Wasm translation wasm32-js llvm @_CN6corpus7coupledHll coupled
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -37,11 +37,11 @@
  (= dst.value ?x362))))))))
 (assert
  (let (($x17 (and true false)))
- (let (($x213 (= dst.class (_ bv3 2))))
- (let (($x147 (or $x213 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17)))
- (= dst.invalid $x147)))))
+ (let (($x279 (= dst.class (_ bv3 2))))
+ (let (($x213 (or $x279 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17 $x17)))
+ (= dst.invalid $x213)))))
 (assert
- (let (($x279 (= dst.class (_ bv0 2))))
+ (let (($x165 (= dst.class (_ bv0 2))))
 (let (($x332 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x332 $x279 (and (distinct src.value dst.value) true))))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x332 $x165 (and (distinct src.value dst.value) true))))))
 (check-sat)

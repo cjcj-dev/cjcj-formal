@@ -41,7 +41,7 @@ def first(*c):
 
 
 def find_z3_python():
-    for c in (os.environ.get("Z3_PYTHON"), sys.executable, "/tmp/cjcj_ext_tools/v/bin/python", "python3"):
+    for c in (os.environ.get("Z3_PYTHON"), sys.executable, "python3"):
         if c and subprocess.run([c, "-c", "import z3"], capture_output=True).returncode == 0:
             return c
     return None
@@ -84,7 +84,7 @@ def locate(rt, file, func, pat):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rt", default=os.environ.get("RT_ROOT", "/root/cj_build/wt_009_rt"))
+    ap.add_argument("--rt", default=os.environ.get("RT_ROOT", "repos/cjcj-runtime"))
     rt, t0, bad = Path(ap.parse_args().rt), time.time(), []
 
     def res(name, ok, detail):
@@ -95,10 +95,10 @@ def main():
     n, miss = check_anchors(rt)
     res("anchors", not miss, "%d symbols/patterns under %s%s" % (n, rt, "" if not miss else "; missing " + ", ".join(miss)))
 
-    java = first(os.environ.get("JAVA"), "/tmp/npt_tlc_dl/jre/bin/java", "java")
+    java = first(os.environ.get("JAVA"), (os.getenv("JAVA") or shutil.which("java") or "java"), "java")
     jar = first(os.environ.get("TLA2TOOLS_JAR"), os.environ.get("TLA2TOOLS"),
                 "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar",
-                "/opt/tla2tools.jar", "/tmp/npt_tlc_dl/tla2tools.jar")
+                "/opt/tla2tools.jar", (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
     z3py = find_z3_python()
     tmp = Path(tempfile.mkdtemp(prefix=".run_", dir=HERE))
     try:

@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9tupleDeepHT1_T1_alET1_siEE tupleDeep
+; CHIR translation llvm @_CN6corpus9tupleDeepHT1_T1_alET1_siEE tupleDeep
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -18,8 +18,8 @@
 (assert
  (bvule arg0.base (_ bv18446744073709551591 64)))
 (assert
- (let ((?x394 (ite true (_ bv0 2) (_ bv3 2))))
- (= src.class ?x394)))
+ (let ((?x61 (ite true (_ bv0 2) (_ bv3 2))))
+ (= src.class ?x61)))
 (assert
  (let ((?x544 ((_ extract 127 64) arg0.image)))
  (let ((?x264 (bvadd ?x544 ((_ sign_extend 48) ((_ extract 143 128) arg0.image)))))
@@ -28,8 +28,8 @@
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
- (let ((?x394 (ite true (_ bv0 2) (_ bv3 2))))
- (= dst.class ?x394)))
+ (let ((?x61 (ite true (_ bv0 2) (_ bv3 2))))
+ (= dst.class ?x61)))
 (assert
  (let ((?x544 ((_ extract 127 64) arg0.image)))
  (let ((?x264 (bvadd ?x544 ((_ sign_extend 48) ((_ extract 143 128) arg0.image)))))
@@ -39,8 +39,8 @@
  (let (($x494 (and true false)))
  (let (($x90 (and true (and (distinct (bvand (bvadd arg0.base (_ bv16 64)) (_ bv0 64)) (_ bv0 64)) true))))
  (let (($x760 (and true (and (distinct (bvand (bvadd arg0.base (_ bv8 64)) (_ bv0 64)) (_ bv0 64)) true))))
- (let (($x37 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x37 $x494 $x494 $x760 $x494 $x494 $x90 $x494 $x494)))))))
+ (let (($x404 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x404 $x494 $x494 $x760 $x494 $x494 $x90 $x494 $x494)))))))
 (assert
  (let (($x102 (= dst.class (_ bv0 2))))
 (let (($x397 (= src.class (_ bv0 2))))

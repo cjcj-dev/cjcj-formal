@@ -562,7 +562,7 @@ def find_probes(rt):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--rt", default="/root/cj_build/wt_009_rt", help="cjcj-runtime checkout")
+    ap.add_argument("--rt", default="repos/cjcj-runtime", help="cjcj-runtime checkout")
     args = ap.parse_args()
     start = time.time()
     for cls in (WasmGcShadowStack, WasmJspiSuspendEh):

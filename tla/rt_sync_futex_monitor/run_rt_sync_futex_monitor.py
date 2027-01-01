@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Unified runner for rt_sync_futex_monitor:
-  1. Verifies anchors.json against RT_ROOT (default /root/cj_build/wt_009_rt).
+  1. Verifies anchors.json against RT_ROOT (default repos/cjcj-runtime).
   2. Runs exhaustive Python BFS mirror of RtSyncPrimitives.tla + 9 controls.
   3. Cross-checks exact distinct state count + all 9 controls with real TLC (when available).
   4. Runs Z3 SMT bitvector/timeout/layout verifier (check_rt_sync_smt.py).
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bfs_rt_sync  # noqa: E402
 
-DEFAULT_RT_ROOT = "/root/cj_build/wt_009_rt"
+DEFAULT_RT_ROOT = "repos/cjcj-runtime"
 
 AUDIT_FINDS = [
     "[FIND] FIND-1 (packages/rt_sync/src/sync_primitives.cj:582, 1013): "
@@ -80,12 +80,12 @@ def find_tlc():
         HERE / "tla2tools.jar",
         HERE.parent / "existing/tla2tools.jar",
         HERE.parents[1] / "tla2tools.jar",
-        Path("/root/cj_build/cjcj-formal/tla/existing/tla2tools.jar"),
+        Path("tla/existing/tla2tools.jar"),
         Path("/usr/local/lib/tla2tools.jar"),
         Path("/usr/share/java/tla2tools.jar"),
         Path("/opt/tla2tools.jar"),
-        Path("/tmp/tla2tools.jar"),
-        Path("/tmp/npt_tlc_dl/tla2tools.jar"),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
+        Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar")),
     ]
     jar_path = next((p.resolve() for p in candidates if p.is_file()), None)
     if jar_path is None:
@@ -95,7 +95,7 @@ def find_tlc():
         java = next((str(p) for p in (
             Path(os.environ.get("JAVA_HOME", "/usr/lib/jvm/default-java")) / "bin/java",
             jar_path.parent / "jre/bin/java",
-            Path("/tmp/npt_tlc_dl/jre/bin/java"),
+            Path((os.getenv("JAVA") or shutil.which("java") or "java")),
         ) if os.access(p, os.X_OK)), None)
     if not java:
         return None

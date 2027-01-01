@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave8leftMaskHhj leftMask
+; CHIR translation llvm @_CN6corpus8leftMaskHhj leftMask
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -17,11 +17,11 @@
  (= src.class ?x283))))
 (assert
  (let ((?x305 (bvand arg1 (_ bv7 32))))
- (let ((?x643 ((_ extract 7 0) ?x305)))
- (let ((?x417 (bvshl arg0 ?x643)))
+ (let ((?x342 ((_ extract 7 0) ?x305)))
+ (let ((?x417 (bvshl arg0 ?x342)))
  (let (($x301 (and true (not (bvuge ?x305 (_ bv8 32))))))
- (let ((?x13 (ite $x301 ?x417 (_ bv0 8))))
- (= src.value ?x13)))))))
+ (let ((?x526 (ite $x301 ?x417 (_ bv0 8))))
+ (= src.value ?x526)))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
@@ -29,8 +29,8 @@
  (= dst.class ?x484)))
 (assert
  (let ((?x305 (bvand arg1 (_ bv7 32))))
- (let ((?x643 ((_ extract 7 0) ?x305)))
- (let ((?x417 (bvshl arg0 ?x643)))
+ (let ((?x342 ((_ extract 7 0) ?x305)))
+ (let ((?x417 (bvshl arg0 ?x342)))
  (let ((?x485 (ite true ?x417 (_ bv0 8))))
  (= dst.value ?x485))))))
 (assert

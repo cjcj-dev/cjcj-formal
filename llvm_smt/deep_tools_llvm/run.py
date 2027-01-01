@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 34 deep_tools_llvm: source-driven Z3 proofs + mutants."""
+"""deep_tools_llvm: source-driven Z3 proofs + mutants."""
 import importlib.util
 import json
 import multiprocessing as mp

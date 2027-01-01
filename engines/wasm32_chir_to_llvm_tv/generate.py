@@ -46,10 +46,10 @@ def generate(work, output, source, names, sdk, compiler, digest):
         require(p.returncode == 0, f'{cmd} exited {p.returncode}\n{p.stdout}')
         return p.stdout.strip()
 
-    common = [str(compiler), 'wave.cj', '--target=wasm32-js', '-j', '2', '--output-type=staticlib', '--int-overflow', 'wrapping']
+    common = [str(compiler), 'corpus.cj', '--target=wasm32-js', '-j', '2', '--output-type=staticlib', '--int-overflow', 'wrapping']
     commands = {
-        'raw': common + ['-O0', '--emit-chir=raw', '-o', 'wave.chir'],
-        'opt': common + ['-O2', '--emit-chir=opt', '-o', 'wave.chir'],
+        'raw': common + ['-O0', '--emit-chir=raw', '-o', 'corpus.chir'],
+        'opt': common + ['-O2', '--emit-chir=opt', '-o', 'corpus.chir'],
         'llvm': common + ['-O2', '--dump-ir', '--apc-split-num', '1'],
     }
     compiler_hash = digest(compiler)
@@ -57,19 +57,19 @@ def generate(work, output, source, names, sdk, compiler, digest):
     def build(key):
         cwd = work/key
         cwd.mkdir()
-        (cwd/'wave.cj').write_bytes(source)
+        (cwd/'corpus.cj').write_bytes(source)
         run(commands[key], cwd)
         if key == 'llvm':
-            path, = (cwd/'wave_IR/0_FinalizedIR').glob('*.ll')
+            path, = (cwd/'corpus_IR/0_FinalizedIR').glob('*.ll')
             run([assembler, path, '-o', os.devnull])
             return path
-        return cwd/'wave.chir'
+        return cwd/'corpus.chir'
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         raw, opt, llvm = pool.map(build, commands)
     require(compiler_hash == digest(compiler), 'compiler changed during build')
     pre, post = Package(raw), Package(opt)
-    require((pre.phase, post.phase, pre.name, post.name) == (0, 1, 'wave', 'wave'), 'phase/package')
+    require((pre.phase, post.phase, pre.name, post.name) == (0, 1, 'corpus', 'corpus'), 'phase/package')
     text = llvm.read_text()
     module = Module(text)
     index = symbols(post.bodies)

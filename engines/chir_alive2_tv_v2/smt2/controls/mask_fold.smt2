@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave8leftMaskHhj mask_fold
+; CHIR translation chir @_CN6corpus8leftMaskHhj mask_fold
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -17,8 +17,8 @@
  (= src.class ?x422))))
 (assert
  (let ((?x305 (bvand arg1 (_ bv7 32))))
- (let ((?x643 ((_ extract 7 0) ?x305)))
- (let ((?x417 (bvshl arg0 ?x643)))
+ (let ((?x342 ((_ extract 7 0) ?x305)))
+ (let ((?x417 (bvshl arg0 ?x342)))
  (let (($x301 (and true (not (bvuge ?x305 (_ bv8 32))))))
  (let ((?x400 (ite $x301 ?x417 (_ bv0 8))))
  (= src.value ?x400)))))))

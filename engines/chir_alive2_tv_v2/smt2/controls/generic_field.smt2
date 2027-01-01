@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave7duoMaskHRNY_3DuoItEb generic_field
+; CHIR translation llvm @_CN6corpus7duoMaskHRNY_3DuoItEb generic_field
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -48,13 +48,13 @@
  (let (($x390 (not $x634)))
  (let (($x474 (and $x390 false)))
  (let (($x686 (and $x390 $x680)))
- (let (($x336 (= dst.class (_ bv3 2))))
- (let (($x333 (or $x336 $x474 $x686 $x474 $x474 $x474 $x474 $x524 $x80 $x524 $x524 $x524 $x524)))
+ (let (($x519 (= dst.class (_ bv3 2))))
+ (let (($x333 (or $x519 $x474 $x686 $x474 $x474 $x474 $x474 $x524 $x80 $x524 $x524 $x524 $x524)))
  (= dst.invalid $x333)))))))))))
 (assert
  (let (($x746 (= dst.class (_ bv0 2))))
- (let (($x284 (= src.class (_ bv0 2))))
- (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x284 $x746 (and (distinct src.value dst.value) true))))))
+ (let (($x467 (= src.class (_ bv0 2))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x467 $x746 (and (distinct src.value dst.value) true))))))
 (assert
  (not src.invalid))
 (assert

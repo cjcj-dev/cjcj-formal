@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave10recordSignHRNY_6RecordE recordSign
+; CHIR translation chir @_CN6corpus10recordSignHRNY_6RecordE recordSign
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -25,8 +25,8 @@
  (let ((?x484 (ite $x54 (_ bv0 2) ?x263)))
  (= src.class ?x484)))))))
 (assert
- (let ((?x517 ((_ extract 143 128) arg0.image)))
- (let (($x82 (bvsle (_ bv0 16) ?x517)))
+ (let ((?x543 ((_ extract 143 128) arg0.image)))
+ (let (($x82 (bvsle (_ bv0 16) ?x543)))
  (let ((?x161 (ite $x82 (_ bv1 1) (_ bv0 1))))
  (let ((?x252 ((_ extract 7 0) arg0.image)))
  (let (($x185 (bvsle (_ bv0 8) ?x252)))
@@ -43,8 +43,8 @@
  (let ((?x484 (ite $x54 (_ bv0 2) ?x263)))
  (= dst.class ?x484)))))))
 (assert
- (let ((?x517 ((_ extract 143 128) arg0.image)))
- (let (($x82 (bvsle (_ bv0 16) ?x517)))
+ (let ((?x543 ((_ extract 143 128) arg0.image)))
+ (let (($x82 (bvsle (_ bv0 16) ?x543)))
  (let ((?x161 (ite $x82 (_ bv1 1) (_ bv0 1))))
  (let ((?x252 ((_ extract 7 0) arg0.image)))
  (let (($x185 (bvsle (_ bv0 8) ?x252)))

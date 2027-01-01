@@ -19,7 +19,7 @@ import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("STDLIB_ROOT", HERE.parents[2] / "wt_009_stdlib"))
+ROOT = Path(os.environ.get("STDLIB_ROOT", HERE.parents[2] / "cjcj-std"))
 MAX_SIZE = (1 << 32) - 1
 
 

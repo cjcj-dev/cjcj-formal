@@ -7,8 +7,8 @@ Suites:
        - tla/zgc/bfs_zgc.py
        - tla/sched_loader/bfs_sched_loader.py
        - tla/wasm_tls/bfs_wasm_tls.py
-       - TLC across all discovered `tla/**/*.tla` + `.cfg` pairs when `tlc` or
-         `TLA2TOOLS_JAR` is available (`--require-tlc` to make TLC mandatory)
+       - TLC across all discovered `tla/**/*.tla` + `.cfg` pairs via `tlc` or
+         Java and `TLC_JAR` / `TLA2TOOLS_JAR` (`--require-tlc` makes TLC mandatory)
   2. CBMC:
        - cbmc/run_cbmc.py (`--require-cbmc` to make CBMC mandatory)
   3. LLVM / SMT and source VCGen:
@@ -27,10 +27,8 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -38,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_source_anchors import PAIRED_SUITES, SIBLING_PROBES  # noqa: E402
 from stdlib_layout import witness_root  # noqa: E402
+from tlc_runner import Status, check_tlc  # noqa: E402
 
 BFS_SCRIPTS = [
     ("tla:existing", ROOT / "tla/existing/verify_formal.py"),
@@ -174,13 +173,13 @@ BFS_SCRIPTS = [
     ("tla:tools_final_100pct", ROOT / "tla/tools_final_100pct/run.py"),
     ("tla:rt_top50_l0_symbols", ROOT / "tla/rt_top50_l0_symbols/run.py"),
     ("tla:stdlib_stdx_tools_top_l0_symbols", ROOT / "tla/stdlib_stdx_tools_top_l0_symbols/run.py"),
-    ("tla:rt_top_l0_wave31", ROOT / "tla/rt_top_l0_wave31/run.py"),
-    ("tla:stdlib_stdx_tools_top_l0_wave31", ROOT / "tla/stdlib_stdx_tools_top_l0_wave31/run.py"),
-    ("tla:rt_top_l0_wave32", ROOT / "tla/rt_top_l0_wave32/run.py"),
-    ("tla:stdlib_top_l0_wave32", ROOT / "tla/stdlib_top_l0_wave32/run.py"),
-    ("tla:stdx_tools_top_l0_wave32", ROOT / "tla/stdx_tools_top_l0_wave32/run.py"),
-    ("tla:rt_top_l0_wave33", ROOT / "tla/rt_top_l0_wave33/run.py"),
-    ("tla:concurrency_bmc_wave34", ROOT / "tla/concurrency_bmc_wave34/run.py"),
+    ("tla:rt_top_l0_memory_lifecycle", ROOT / "tla/rt_top_l0_memory_lifecycle/run.py"),
+    ("tla:stdlib_stdx_tools_top_l0_contracts", ROOT / "tla/stdlib_stdx_tools_top_l0_contracts/run.py"),
+    ("tla:rt_top_l0_types_demangling", ROOT / "tla/rt_top_l0_types_demangling/run.py"),
+    ("tla:stdlib_top_l0_contracts", ROOT / "tla/stdlib_top_l0_contracts/run.py"),
+    ("tla:stdx_tools_top_l0_contracts", ROOT / "tla/stdx_tools_top_l0_contracts/run.py"),
+    ("tla:rt_top_l0_loader_scheduler_io", ROOT / "tla/rt_top_l0_loader_scheduler_io/run.py"),
+    ("tla:concurrency_bmc", ROOT / "tla/concurrency_bmc/run.py"),
     ("tla:deep_zgc_sched_bmc", ROOT / "tla/deep_zgc_sched_bmc/run.py"),
 ]
 
@@ -240,50 +239,50 @@ SMT_SCRIPTS = [
     ("llvm_smt:sema_wasm_top_l0_symbols", ROOT / "llvm_smt/sema_wasm_top_l0_symbols/run.py"),
     ("llvm_smt:cjcj_codegen_driver_top_l0", ROOT / "llvm_smt/cjcj_codegen_driver_top_l0/run.py"),
     ("llvm_smt:cjcj_parse_macro_meta_top_l0", ROOT / "llvm_smt/cjcj_parse_macro_meta_top_l0/run.py"),
-    ("llvm_smt:chir_sema_top_l0_wave32", ROOT / "llvm_smt/chir_sema_top_l0_wave32/run.py"),
-    ("llvm_smt:codegen_wasm_top_l0_wave32", ROOT / "llvm_smt/codegen_wasm_top_l0_wave32/run.py"),
-    ("llvm_smt:cjcj_top_l0_wave33", ROOT / "llvm_smt/cjcj_top_l0_wave33/run.py"),
+    ("llvm_smt:chir_sema_top_l0_guards", ROOT / "llvm_smt/chir_sema_top_l0_guards/run.py"),
+    ("llvm_smt:codegen_wasm_top_l0_contracts", ROOT / "llvm_smt/codegen_wasm_top_l0_contracts/run.py"),
+    ("llvm_smt:cjcj_top_l0_contracts", ROOT / "llvm_smt/cjcj_top_l0_contracts/run.py"),
     ("llvm_smt:llvm_passes_32bit_align_invariant", ROOT / "llvm_smt/llvm_passes_32bit_align_invariant/run.py"),
     ("llvm_smt:wasm_host_import_abi_contract", ROOT / "llvm_smt/wasm_host_import_abi_contract/run.py"),
     ("llvm_smt:browser_reentrancy_and_index_refinement", ROOT / "llvm_smt/browser_reentrancy_and_index_refinement/run.py"),
-    ("llvm_smt:chir_llvm_tv_wave34", ROOT / "llvm_smt/chir_llvm_tv_wave34/run.py"),
-    ("llvm_smt:deep_cjcj_chir_opt_wave34", ROOT / "llvm_smt/deep_cjcj_chir_opt_wave34/run.py"),
-    ("llvm_smt:deep_cjcj_frontend_wave34", ROOT / "llvm_smt/deep_cjcj_frontend_wave34/run.py"),
-    ("llvm_smt:deep_cjcj_sema_generics_wave34", ROOT / "llvm_smt/deep_cjcj_sema_generics_wave34/run.py"),
-    ("llvm_smt:deep_http_json_io_wave34", ROOT / "llvm_smt/deep_http_json_io_wave34/run.py"),
-    ("llvm_smt:deep_stdlib_core_ast_regex_wave34", ROOT / "llvm_smt/deep_stdlib_core_ast_regex_wave34/run.py"),
+    ("llvm_smt:chir_llvm_tv", ROOT / "llvm_smt/chir_llvm_tv/run.py"),
+    ("llvm_smt:deep_cjcj_chir_opt", ROOT / "llvm_smt/deep_cjcj_chir_opt/run.py"),
+    ("llvm_smt:deep_cjcj_frontend", ROOT / "llvm_smt/deep_cjcj_frontend/run.py"),
+    ("llvm_smt:sema_extension_contracts", ROOT / "llvm_smt/sema_extension_contracts/run.py"),
+    ("llvm_smt:deep_http_json_io", ROOT / "llvm_smt/deep_http_json_io/run.py"),
+    ("llvm_smt:deep_stdlib_core_ast_regex", ROOT / "llvm_smt/deep_stdlib_core_ast_regex/run.py"),
     ("llvm_smt:deep_tools_llvm", ROOT / "llvm_smt/deep_tools_llvm/run.py"),
-    ("llvm_smt:deep_wasm_plugin_ffi_wave34", ROOT / "llvm_smt/deep_wasm_plugin_ffi_wave34/run.py"),
-    ("llvm_smt:spec_conformance_wave34", ROOT / "llvm_smt/spec_conformance_wave34/run.py"),
-    ("llvm_smt:stdlib_algo_numeric_wave34", ROOT / "llvm_smt/stdlib_algo_numeric_wave34/run.py"),
-    ("llvm_smt:tools_deep_wave34", ROOT / "llvm_smt/tools_deep_wave34/run.py"),
+    ("llvm_smt:deep_wasm_plugin_ffi", ROOT / "llvm_smt/deep_wasm_plugin_ffi/run.py"),
+    ("llvm_smt:spec_conformance", ROOT / "llvm_smt/spec_conformance/run.py"),
+    ("llvm_smt:stdlib_algo_numeric", ROOT / "llvm_smt/stdlib_algo_numeric/run.py"),
+    ("llvm_smt:tools_deep", ROOT / "llvm_smt/tools_deep/run.py"),
     ("llvm_smt:deep_stdlib_stdx", ROOT / "llvm_smt/deep_stdlib_stdx/run.py"),
     ("llvm_smt:deep_cjcj_llvm_backend", ROOT / "llvm_smt/deep_cjcj_llvm_backend/run.py"),
-    ("llvm_smt:chir_alive2_tv_wave35", ROOT / "llvm_smt/chir_alive2_tv_wave35/run.py"),
-    ("llvm_smt:deep_driver_build_wave35", ROOT / "llvm_smt/deep_driver_build_wave35/run.py"),
+    ("llvm_smt:chir_alive2_tv", ROOT / "llvm_smt/chir_alive2_tv/run.py"),
+    ("llvm_smt:deep_driver_build", ROOT / "llvm_smt/deep_driver_build/run.py"),
     ("llvm_smt:deep_wasm_browser_e2e", ROOT / "llvm_smt/deep_wasm_browser_e2e/run.py"),
     ("llvm_smt:deep_gc_safepoint_abi", ROOT / "llvm_smt/deep_gc_safepoint_abi/run.py"),
     ("llvm_smt:deep_stdlib_stdx_safety", ROOT / "llvm_smt/deep_stdlib_stdx_safety/run.py"),
-    ("llvm_smt:deep_stdx_json_syntax_w36", ROOT / "llvm_smt/deep_stdx_json_syntax_w36/run.py"),
-    ("llvm_smt:deep_cjcj_sema_macro_w36", ROOT / "llvm_smt/deep_cjcj_sema_macro_w36/run.py"),
-    ("llvm_smt:deep_stdlib_l0_w36", ROOT / "llvm_smt/deep_stdlib_l0_w36/run.py"),
-    ("llvm_smt:deep_tools_w36", ROOT / "llvm_smt/deep_tools_w36/run.py"),
-    ("llvm_smt:deep_cjcj_sema_generics_w36", ROOT / "llvm_smt/deep_cjcj_sema_generics_w36/run.py"),
-    ("llvm_smt:deep_cjcj_diag_macro_basic_w36", ROOT / "llvm_smt/deep_cjcj_diag_macro_basic_w36/run.py"),
-    ("llvm_smt:deep_cjcj_chir_algebra_w36", ROOT / "llvm_smt/deep_cjcj_chir_algebra_w36/run.py"),
-    ("llvm_smt:deep_cjcj_wasm_lltext_w36", ROOT / "llvm_smt/deep_cjcj_wasm_lltext_w36/run.py"),
-    ("llvm_smt:deep_stdlib_math_time_unicode_w36", ROOT / "llvm_smt/deep_stdlib_math_time_unicode_w36/run.py"),
-    ("llvm_smt:deep_cjcj_ast_parse_inc_w36", ROOT / "llvm_smt/deep_cjcj_ast_parse_inc_w36/run.py"),
-    ("llvm_smt:deep_cjcj_modules_cjo_w36", ROOT / "llvm_smt/deep_cjcj_modules_cjo_w36/run.py"),
-    ("llvm_smt:deep_cjcj_bchir_ast2chir_w36", ROOT / "llvm_smt/deep_cjcj_bchir_ast2chir_w36/run.py"),
-    ("llvm_smt:deep_stdlib_core_io_regex_w36", ROOT / "llvm_smt/deep_stdlib_core_io_regex_w36/run.py"),
-    ("llvm_smt:deep_tools_l0_sweep_w37", ROOT / "llvm_smt/deep_tools_l0_sweep_w37/run.py"),
-    ("llvm_smt:deep_cjcj_chir_mono_types_w37", ROOT / "llvm_smt/deep_cjcj_chir_mono_types_w37/run.py"),
-    ("llvm_smt:deep_runtime_l0_bmc_w37", ROOT / "llvm_smt/deep_runtime_l0_bmc_w37/run.py"),
-    ("llvm_smt:deep_cjcj_codegen_llvm_w37", ROOT / "llvm_smt/deep_cjcj_codegen_llvm_w37/run.py"),
-    ("llvm_smt:deep_cjcj_plugin_inc_w37", ROOT / "llvm_smt/deep_cjcj_plugin_inc_w37/run.py"),
-    ("llvm_smt:deep_cjcj_sema_expr_flow_w37", ROOT / "llvm_smt/deep_cjcj_sema_expr_flow_w37/run.py"),
-    ("llvm_smt:deep_stdlib_fs_sync_random_w37", ROOT / "llvm_smt/deep_stdlib_fs_sync_random_w37/run.py"),
+    ("llvm_smt:deep_stdx_json_syntax", ROOT / "llvm_smt/deep_stdx_json_syntax/run.py"),
+    ("llvm_smt:deep_cjcj_sema_macro", ROOT / "llvm_smt/deep_cjcj_sema_macro/run.py"),
+    ("llvm_smt:deep_stdlib_l0", ROOT / "llvm_smt/deep_stdlib_l0/run.py"),
+    ("llvm_smt:deep_tools", ROOT / "llvm_smt/deep_tools/run.py"),
+    ("llvm_smt:deep_cjcj_sema_generics", ROOT / "llvm_smt/deep_cjcj_sema_generics/run.py"),
+    ("llvm_smt:deep_cjcj_diag_macro_basic", ROOT / "llvm_smt/deep_cjcj_diag_macro_basic/run.py"),
+    ("llvm_smt:deep_cjcj_chir_algebra", ROOT / "llvm_smt/deep_cjcj_chir_algebra/run.py"),
+    ("llvm_smt:deep_cjcj_wasm_lltext", ROOT / "llvm_smt/deep_cjcj_wasm_lltext/run.py"),
+    ("llvm_smt:deep_stdlib_math_time_unicode", ROOT / "llvm_smt/deep_stdlib_math_time_unicode/run.py"),
+    ("llvm_smt:deep_cjcj_ast_parse_inc", ROOT / "llvm_smt/deep_cjcj_ast_parse_inc/run.py"),
+    ("llvm_smt:deep_cjcj_modules_cjo", ROOT / "llvm_smt/deep_cjcj_modules_cjo/run.py"),
+    ("llvm_smt:deep_cjcj_bchir_ast2chir", ROOT / "llvm_smt/deep_cjcj_bchir_ast2chir/run.py"),
+    ("llvm_smt:deep_stdlib_core_io_regex", ROOT / "llvm_smt/deep_stdlib_core_io_regex/run.py"),
+    ("llvm_smt:deep_tools_l0_sweep", ROOT / "llvm_smt/deep_tools_l0_sweep/run.py"),
+    ("llvm_smt:deep_cjcj_chir_mono_types", ROOT / "llvm_smt/deep_cjcj_chir_mono_types/run.py"),
+    ("llvm_smt:deep_runtime_l0_bmc", ROOT / "llvm_smt/deep_runtime_l0_bmc/run.py"),
+    ("llvm_smt:deep_cjcj_codegen_llvm", ROOT / "llvm_smt/deep_cjcj_codegen_llvm/run.py"),
+    ("llvm_smt:deep_cjcj_plugin_inc", ROOT / "llvm_smt/deep_cjcj_plugin_inc/run.py"),
+    ("llvm_smt:deep_cjcj_sema_expr_flow", ROOT / "llvm_smt/deep_cjcj_sema_expr_flow/run.py"),
+    ("llvm_smt:deep_stdlib_fs_sync_random", ROOT / "llvm_smt/deep_stdlib_fs_sync_random/run.py"),
     ("llvm_smt:declaration_calls", ROOT / "llvm_smt/declaration_calls/run.py"),
     ("llvm_smt:stdx_body_contracts", ROOT / "llvm_smt/stdx_body_contracts/run.py"),
     ("llvm_smt:v011_contracts", ROOT / "llvm_smt/v011_contracts/run.py"),
@@ -304,24 +303,6 @@ VCGEN_SCRIPTS = [
     ("vcgen:vcgen_tools_ext", ROOT / "vcgen/vcgen_tools_ext/run.py"),
     ("vcgen:vcgen_stdx_crypto_tls", ROOT / "vcgen/vcgen_stdx_crypto_tls/run.py"),
 ]
-
-def find_tlc() -> list[str] | None:
-    tlc = shutil.which("tlc")
-    if tlc:
-        return [tlc]
-    java = os.environ.get("JAVA") or shutil.which("java")
-    for jar in (
-        os.environ.get("TLA2TOOLS_JAR"),
-        str(ROOT / "tla/existing/tla2tools.jar"),
-        str(ROOT / "tla2tools.jar"),
-        "/usr/local/lib/tla2tools.jar",
-        "/usr/share/java/tla2tools.jar",
-        "/opt/tla2tools.jar",
-    ):
-        if java and jar and os.path.isfile(jar):
-            return [java, "-XX:+UseParallelGC", "-cp", jar, "tlc2.TLC"]
-    return None
-
 
 def resolve_repos(args) -> dict[str, Path]:
     repos: dict[str, Path] = {}
@@ -377,62 +358,18 @@ def run_step(name: str, cmd: list[str], cwd: Path | None = None, env: dict[str, 
 
 
 def run_tlc_on_new_specs(require_tlc: bool) -> tuple[str, float]:
-    t0 = time.time()
-    specs = []
-    tla_root = ROOT / "tla"
-    if tla_root.is_dir():
-        for tla_file in sorted(tla_root.rglob("*.tla")):
-            # tla/existing/*.tla is already checked (with negative controls) by verify_formal.py
-            if tla_file.parent == tla_root / "existing":
-                continue
-            cfg = tla_file.with_suffix(".cfg")
-            if cfg.is_file():
-                specs.append((tla_file, cfg))
-
-    if not specs:
-        print("\n>>> [tla:tlc-specs] SKIP (no additional .tla/.cfg pairs outside tla/existing)", flush=True)
-        return "SKIP", time.time() - t0
-
-    tlc = find_tlc()
-    if not tlc:
-        status = "FAIL" if require_tlc else "SKIP"
-        print(
-            f"\n>>> [tla:tlc-specs] {status} (tlc/tla2tools.jar not installed; {len(specs)} spec(s) discovered)",
-            flush=True,
-        )
-        return status, time.time() - t0
-
-    failures = 0
-    print(f"\n>>> [tla:tlc-specs] running TLC on {len(specs)} spec(s)", flush=True)
-    for tla_file, cfg_file in specs:
-        rel = tla_file.relative_to(ROOT).as_posix()
-        with tempfile.TemporaryDirectory() as tmp:
-            # Copy all .tla/.cfg files from the spec directory in case of EXTENDS
-            for sibling in tla_file.parent.glob("*.tla"):
-                shutil.copy(sibling, tmp)
-            shutil.copy(cfg_file, tmp)
-            p = subprocess.run(
-                tlc + ["-workers", "auto", "-metadir", os.path.join(tmp, "meta"), tla_file.stem],
-                cwd=tmp,
-                text=True,
-                capture_output=True,
-                timeout=600,
-            )
-        out = p.stdout + p.stderr
-        ok = p.returncode == 0 and "No error has been found" in out
-        states = re.findall(r"(\d+) distinct states found", out)
-        detail = f"{states[-1]} distinct states" if states else f"exit={p.returncode}"
-        if ok:
-            print(f"[PASS] TLC {rel}: {detail}", flush=True)
-        else:
-            failures += 1
-            print(f"[FAIL] TLC {rel}: {detail}", flush=True)
-            for line in out.splitlines()[-20:]:
-                print("  " + line, flush=True)
-    dt = time.time() - t0
-    status = "FAIL" if failures else "PASS"
-    print(f"<<< [tla:tlc-specs] {status} ({dt:.2f}s)", flush=True)
-    return status, dt
+    start = time.time()
+    root = ROOT / "tla"
+    # Extra configurations include deliberate violations run by individual suites.
+    models = sorted(p for p in root.rglob("*.tla") if p.parent != root / "existing"
+                    and not re.fullmatch(r".+_TTrace_\d+\.tla", p.name))
+    if not models:
+        print("[FAIL] No TLC models discovered")
+        return "FAIL", time.time() - start
+    outcomes = {check_tlc(model, require_tlc) for model in models}
+    if Status.FAIL in outcomes:
+        return "FAIL", time.time() - start
+    return ("SKIP" if Status.SKIP in outcomes else "PASS"), time.time() - start
 
 
 def main() -> int:
@@ -482,6 +419,8 @@ def verify(args, repos, stdlib):
     step_env = dict(os.environ)
     step_env["FORMAL_ROOT"] = str(ROOT)
     step_env["PYTHONDONTWRITEBYTECODE"] = "1"
+    if step_env.get("TLC_JAR"):
+        step_env.setdefault("TLA2TOOLS_JAR", step_env["TLC_JAR"])
     ENV_MAP = {
         "rt": ("RUNTIME_ROOT", "RT_ROOT", "CJCJ_RUNTIME"),
         "cjcj": ("CJCJ_ROOT", "CJCJ"),
@@ -523,7 +462,7 @@ def verify(args, repos, stdlib):
         cmd = [sys.executable, str(script)]
         # VCGen and paired-proof runners read roots from step_env. Some execute
         # unconditionally on import, so never invoke them to probe --help.
-        if not (name.startswith("vcgen:") or name.endswith("_wave34") or name.split(":")[-1] in PAIRED_SUITES):
+        if not (name.startswith("vcgen:") or name.split(":")[-1] in PAIRED_SUITES):
             flags = script_supported_flags(script)
             if args.verbose and ("-v" in flags or "--verbose" in flags):
                 cmd.append("-v" if "-v" in flags else "--verbose")

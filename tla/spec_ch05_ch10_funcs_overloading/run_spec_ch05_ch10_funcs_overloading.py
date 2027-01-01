@@ -13,6 +13,7 @@ Runs:
 
 from __future__ import annotations
 
+import shutil
 import argparse
 import collections
 import json
@@ -25,9 +26,9 @@ import time
 from pathlib import Path
 
 SUITE_DIR = Path(__file__).resolve().parent
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-TLC_JAVA = Path("/tmp/npt_tlc_dl/jre/bin/java")
-TLC_JAR = Path("/tmp/npt_tlc_dl/tla2tools.jar")
+DEFAULT_CJCJ = "repos/cjcj"
+TLC_JAVA = Path((os.getenv("JAVA") or shutil.which("java") or "java"))
+TLC_JAR = Path((os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
 
 
 # =============================================================================
@@ -90,7 +91,7 @@ def run_tlc_once(tla_file: Path, cfg_file: Path, metadir: Path) -> tuple[int, st
 def verify_tlc() -> None:
     print("[PHASE 2] TLC Formal Model Checking (SpecFuncsOverload.tla + Negative Controls)")
     if not (TLC_JAVA.is_file() and TLC_JAR.is_file()):
-        print("  [SKIP] TLC runtime not found at /tmp/npt_tlc_dl; relying on Python BFS")
+        print("  [SKIP] TLC runtime not found at TLC_HOME; relying on Python BFS")
         return
 
     tla_file = SUITE_DIR / "SpecFuncsOverload.tla"

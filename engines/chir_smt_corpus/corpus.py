@@ -1,11 +1,13 @@
+import os
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-BUILD = Path('/root/cj_build')
-SDK = Path('/tmp/final_stack_v5/sdk/cangjie')
-RT = BUILD / 'wt_010_rt/packages'
-STD = BUILD / 'wt_010_stdlib/stdlib/libs/std'
-CJCJ = BUILD / 'wt_010_cjcj'
+BUILD = Path(__file__).resolve().parents[2] / 'repos'
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk")).resolve()
+RT = Path(os.getenv('RT_ROOT', BUILD / 'cjcj-runtime')).resolve() / 'packages'
+STD = Path(os.getenv('STDLIB_ROOT', BUILD / 'cjcj-std')).resolve()
+STD = (STD if (STD / 'libs/std').is_dir() else STD / 'stdlib') / 'libs/std'
+CJCJ = Path(os.getenv('CJCJ_ROOT', BUILD / 'cjcj')).resolve()
 # Select by source declaration and require matching raw, defined CHIR symbols.
 SELECTION = {
  'rt_zgc': 'zIsPowerOf2 zBarrierLiveIsLoadGoodOrNull zBarrierLiveIsMarkGood zBarrierLiveIsStoreGood zBarrierLiveIsMarkYoungGood zBarrierLiveIsFinalizableGood zHashUInt32 zForwardingNEntries zAlignUp zAlignDown zPageAgeNext zPageAgeGeneration zThreadLocalAllocBufferLiveUsed zThreadLocalAllocBufferLiveInitialWaste',

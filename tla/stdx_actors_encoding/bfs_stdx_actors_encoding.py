@@ -619,7 +619,7 @@ def check_sources(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"),
+    parser.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"),
                         help="root of the cangjie-stdx checkout")
     args = parser.parse_args()
     tla, cfg = [(HERE / ("ActorsMailbox." + ext)).read_text(encoding="utf-8") for ext in ("tla", "cfg")]

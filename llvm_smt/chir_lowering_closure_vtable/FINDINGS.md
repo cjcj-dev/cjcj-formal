@@ -1,7 +1,7 @@
-# Wave 24 Formal Suite 3 — CHIR Lowering, Closure Conversion, VTable & BCHIR Audit Findings
+# CHIR Lowering, Closure Conversion, VTable & BCHIR Audit Findings
 
-- **Target repository (read-only audited):** `/root/cj_build/wt_010_cjcj` (`packages/chir/src/**`)
-- **Suite path:** `/tmp/wave24_codex_formal/chir_lowering_closure_vtable/`
+- **Target repository (read-only audited):** `repos/cjcj` (`packages/chir/src/**`)
+- **Suite path:** `llvm_smt/chir_lowering_closure_vtable/`
 - **Coverage:** **56** CHIR source files anchored (`53` previously uncovered non-test files in `packages/chir/src/`), **307** verified symbols, **15** Z3 SMT & state-machine proofs, **10/10** negative-control mutants caught (~1.1s runtime).
 
 ---
@@ -27,7 +27,7 @@
   1. **Bug 1A — Multi-bound generic incompleteness (`auxLen >= 2`, Live Segfault `rc=139`):**
      For `T <: A & B` (where `A` and `B` are unrelated interfaces), `Subtype(T, A)` checks `Subtype(A, A) && Subtype(B, A)` = `false`. When `VTableGenerator.Generate` (`ArenaVTable.cj:888`) builds the vtable for `extend<T> Box<T> <: HasBar where T <: A & B` (where `HasBar <: HasFoo`), `ExtensionBindings` checks whether sibling `extend<T> Box<T> <: HasFoo where T <: A` applies via `Subtype(T, A)`, gets `false`, and **omits `HasFoo::foo` from the vtable** (leaving an abstract/null vtable slot).
      - **Z3 counterexample (`P07_generic_subtype_quantifier_soundness`):** `aux_len=2, sub_b0=True, sub_b1=False` -> `buggy_subtype=False` (must be `True`).
-     - **Live `wt_010_cjcj` `cjc` reproducer (`vtable_multibound.cj`):**
+     - **Live `cjcj` `cjc` reproducer (`vtable_multibound.cj`):**
        ```cangjie
        interface A { func a(): Int64 }
        interface B { func b(): Int64 }
@@ -44,9 +44,9 @@
   2. **Bug 1B — Unbounded generic unsoundness (`auxLen == 0`, Live Type Confusion `rc=139` & Silent Wrong-Code Miscompilation):**
      For an unbounded generic `U` (`auxLen == 0`), the `for (i in 0..0)` loop executes zero times and returns `true` for **every** non-`Any` target `P` (`Subtype(U, Special) == true`!). In `VTableGenerator.Generate`, an unconstrained `extend<U> Wrap<U> <: Sub` (where `Sub <: Base`) falsely matches a constrained sibling `extend<T> Wrap<T> <: Base where T <: Special` and merges the constrained override into `Wrap<U>`'s vtable for ALL `U` (including `Wrap<Int64>`!).
      - **Z3 counterexample (`P07_generic_subtype_quantifier_soundness`):** `aux_len=0` -> `buggy_subtype=True` (must be `False`).
-     - **Live `wt_010_cjcj` `cjc` reproducer 1 (`vtable_unbounded2.cj` — Type Confusion / `SIGSEGV`):**
+     - **Live `cjcj` `cjc` reproducer 1 (`vtable_unbounded2.cj` — Type Confusion / `SIGSEGV`):**
        `extend<T> Wrap<T> <: Base where T <: Special { public func pick(): Int64 { v.magic() + 900 } }` + `extend<U> Wrap<U> <: Sub {}` called on `Wrap<Int64>(7)` dispatches `Special::magic()` on an unboxed `Int64`: compiles cleanly (`compile_rc=0`), **faults at runtime with `SIGSEGV` (`run_rc=139`)**.
-     - **Live `wt_010_cjcj` `cjc` reproducer 2 (`vtable_unbounded4.cj` — Silent Wrong-Code Miscompilation):**
+     - **Live `cjcj` `cjc` reproducer 2 (`vtable_unbounded4.cj` — Silent Wrong-Code Miscompilation):**
        When `pick()` returns `999` (default in `Base` is `1`), `Wrap<Int64>(7)` as `Base` compiles cleanly (`compile_rc=0`, `run_rc=0`) and prints **`unbounded4_pick=999 (expected 1)`**.
 - **Fix:** Replace universal loop with existential check:
   ```cangjie
@@ -104,7 +104,7 @@
   case TypeKind.TYPE_UINT32 => value < 0.0 || value > Float64(UInt32.Max)
   case TypeKind.TYPE_UINT64 => value < 0.0 || value >= 18446744073709551616.0
   ```
-- **Root cause:** Float-to-integer conversion truncates toward zero BEFORE range checking. Live runtime verification on `wt_010_cjcj` `cjc` (`f2i_rt.cj`) outputs:
+- **Root cause:** Float-to-integer conversion truncates toward zero BEFORE range checking. Live runtime verification on `cjcj` `cjc` (`f2i_rt.cj`) outputs:
   `Int8(127.5)=127 Int8(-128.5)=-128 UInt8(-0.5)=0 UInt8(255.5)=255`
   However, `IsTypecastOverflowForFloat` compares raw `value` against `[Min, Max]` without truncating toward zero, so `BCHIRInterpreter` falsely raises `OverflowException` under default `@OverflowThrowing` for every fractional float in `(-1.0, 0.0)` (unsigned targets), `(Max, Max + 1.0)` (8/16/32-bit targets), and `(Min - 1.0, Min)` (signed 8/16/32-bit targets).
 - **Z3 IEEE-754 FP counterexample (`P14_float_double_rounding_and_const_eval`):** `fv = 127.5` (and `-0.5`, `-128.5`, `255.5`).

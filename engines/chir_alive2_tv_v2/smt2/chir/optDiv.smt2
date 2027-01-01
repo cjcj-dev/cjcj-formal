@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave6optDivHNNat6OptionIaEa optDiv
+; CHIR translation chir @_CN6corpus6optDivHNNat6OptionIaEa optDiv
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -90,8 +90,8 @@
  (let (($x645 (not $x282)))
  (let (($x395 (and $x645 (not (= ?x356 (_ bv1 1))))))
  (let (($x331 (and $x395 true)))
- (let (($x517 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x517 $x331 $x580))))))))))
+ (let (($x543 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x543 $x331 $x580))))))))))
 (assert
  (let (($x496 (= dst.class (_ bv0 2))))
 (let (($x312 (= src.class (_ bv0 2))))

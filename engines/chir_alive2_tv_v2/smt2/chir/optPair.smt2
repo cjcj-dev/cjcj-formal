@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave7optPairHNNat6OptionIiEY2_ optPair
+; CHIR translation chir @_CN6corpus7optPairHNNat6OptionIiEY2_ optPair
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -73,9 +73,9 @@
  (let (($x844 (and $x843 true)))
  (let (($x825 (and $x507 (and (distinct ?x481 (_ bv0 1)) true))))
  (let (($x570 (= ?x481 (_ bv1 1))))
- (let (($x650 (not $x570)))
+ (let (($x363 (not $x570)))
  (let (($x375 (not $x507)))
- (let (($x821 (and $x375 $x650)))
+ (let (($x821 (and $x375 $x363)))
  (let (($x822 (and $x821 true)))
  (let (($x893 (= src.class (_ bv3 2))))
  (= src.invalid (or $x893 $x822 $x825 $x844 $x848)))))))))))))))))))
@@ -123,9 +123,9 @@
  (let (($x844 (and $x843 true)))
  (let (($x825 (and $x507 (and (distinct ?x481 (_ bv0 1)) true))))
  (let (($x570 (= ?x481 (_ bv1 1))))
- (let (($x650 (not $x570)))
+ (let (($x363 (not $x570)))
  (let (($x375 (not $x507)))
- (let (($x821 (and $x375 $x650)))
+ (let (($x821 (and $x375 $x363)))
  (let (($x822 (and $x821 true)))
  (let (($x905 (= dst.class (_ bv3 2))))
  (= dst.invalid (or $x905 $x822 $x825 $x844 $x848)))))))))))))))))))

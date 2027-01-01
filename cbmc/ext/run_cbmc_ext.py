@@ -160,8 +160,8 @@ def check_anchors(roots):
 
 def main():
     ap = argparse.ArgumentParser(description="Run the extended direct-source CBMC / sanitizer harnesses.")
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"), help="cangjie-stdx checkout")
-    ap.add_argument("--stdlib", type=Path, default=Path("/root/cj_build/wt_009_stdlib"),
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"), help="cangjie-stdx checkout")
+    ap.add_argument("--stdlib", type=Path, default=Path("repos/cjcj-std"),
                     help="checkout containing stdlib/libs/std")
     ap.add_argument("--require-cbmc", action="store_true", help="fail when cbmc is not on $PATH")
     ap.add_argument("--cc", help="C compiler (default: first of gcc, clang, cc)")

@@ -1,6 +1,6 @@
 # Frontend, parser, macro and driver verification
 
-The suite checks **72 production files and 186 declarations** at cjcj revision `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Of these files, **49** were absent from the 158 manifests under `/root/cj_build/cjcj-formal`. The baseline uses `scripts/check_source_anchors.py` and its normalized repo and file pairs. The other 23 files supply shared definitions and algorithms.
+The suite checks **72 production files and 186 declarations** at cjcj revision `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Of these files, **49** were absent from the 158 manifests under `.`. The baseline uses `scripts/check_source_anchors.py` and its normalized repo and file pairs. The other 23 files supply shared definitions and algorithms.
 
 | Package | Files | Previously uncovered |
 |---|---:|---:|
@@ -12,10 +12,10 @@ The suite checks **72 production files and 186 declarations** at cjcj revision `
 | driver | 11 | 8 |
 | modules | 7 | 3 |
 
-Run with Python 3 and the `z3-solver` package. The runner sets `TMPDIR=/root/cj_build/.tmp_work` and reads `/root/cj_build/wt_010_cjcj` by default. Set `CJCJ_ROOT` to use a different checkout of the same sources.
+Run with Python 3 and the `z3-solver` package. The runner sets `TMPDIR=$TMPDIR` and reads `repos/cjcj` by default. Set `CJCJ_ROOT` to use a different checkout of the same sources.
 
 ```sh
-python3 /tmp/wave24_codex_formal/frontend_parse_macro_driver/run.py
+python3 llvm_smt/frontend_parse_macro_driver/run.py
 ```
 
 A passing run requires 26 Z3 proofs, 7 finite state explorations, the exhaustive comparisons below, 14 detected mutations and 7 expected discrepancy witnesses. Each SMT proof requires a satisfiable domain and an unsatisfiable negated property. Unexpected results, solver unknowns, missing witnesses and source drift fail the run. Mutation traces describe deliberate changes to the Python models. Only F1 through F7 concern the current source.

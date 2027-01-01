@@ -1175,7 +1175,7 @@ def check_anchors(cjcj):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated", help="cjcj source checkout (read only)")
+    ap.add_argument("--cjcj", default="repos/cjcj", help="cjcj source checkout (read only)")
     args = ap.parse_args()
     if not check_anchors(args.cjcj):
         print("RESULT: FAIL (source differs from the modelled text)")

@@ -4,8 +4,8 @@ Run the complete suite from this directory.
 
 ```sh
 python3 run_spec_stdlib_math_convert_regex.py
-python3 run_spec_stdlib_math_convert_regex.py --stdlib /root/cj_build/wt_010_stdlib
-STDLIB_ROOT=/root/cj_build/wt_010_stdlib python3 run_spec_stdlib_math_convert_regex.py
+python3 run_spec_stdlib_math_convert_regex.py --stdlib repos/cjcj-std
+STDLIB_ROOT=repos/cjcj-std python3 run_spec_stdlib_math_convert_regex.py
 ```
 
 The CLI option takes priority over the environment and then the default shown above.
@@ -16,7 +16,7 @@ integer limits, both native-width cases and every Float64 power-of-five table en
 
 Dependencies are Python 3.11+, z3-solver 4.13.3 or newer, git, GCC, pthreads,
 PCRE2-8 development headers and library, and the JRE and tla2tools.jar in
-`/tmp/npt_tlc_dl`. Run `python3 check_spec_stdlib_math_conv_regex_smt.py`
+`TLC_HOME`. Run `python3 check_spec_stdlib_math_conv_regex_smt.py`
 for Z3 alone. The driver builds native code and runs TLC in disposable
 subdirectories of this suite. The checkout is read only.
 

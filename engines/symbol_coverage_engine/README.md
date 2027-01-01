@@ -1,6 +1,6 @@
 # 五仓符号覆盖引擎
 
-在本目录运行 `TMPDIR=/root/cj_build/.tmp_work python3 symbol_coverage.py`。引擎仅依赖 Python 标准库，读取五个指定工作树、四个 formal 子目录和 Wave 24、25。移入 formal 的 scripts 目录时，请一并复制 `verification_evidence.json`，或通过 `--evidence` 指定该文件。默认把报告写在脚本旁边。`--json` 和 `--markdown` 可改输出路径。
+在本目录运行 `python3 symbol_coverage.py`。引擎仅依赖 Python 标准库，读取五个源码仓库和 `tla/`、`cbmc/`、`llvm_smt/`、`vcgen/` 中的清单。用 `--extra-suites` 指定额外的套件目录，`--evidence` 指定与套件匹配的证据文件。默认把报告写在脚本旁边。`--json` 和 `--markdown` 可改输出路径。
 
 ## 核对结果
 
@@ -15,7 +15,6 @@ L3 的原生验证桩记录在 `profiles.json`，包含编译参数和 gcov 调�
 日常统计只读取证据，源码或套件摘要变化时不沿用相应的高等级。在本机重新采集可信套件的证据时，依次运行下列命令。回放需要 bubblewrap、Z3、GCC、gcov 以及各套件自己的工具链。辅助脚本将临时目录与需要写入的套件副本挂载到隔离环境中。
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
 python3 -B replay.py
 python3 -B native_profiles.py
 python3 -B build_evidence.py

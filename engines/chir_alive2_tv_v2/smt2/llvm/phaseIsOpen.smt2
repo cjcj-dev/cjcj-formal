@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave11phaseIsOpenHNNY_5PhaseE phaseIsOpen
+; CHIR translation llvm @_CN6corpus11phaseIsOpenHNNY_5PhaseE phaseIsOpen
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -16,8 +16,8 @@
  (let (($x130 (= arg0 (_ bv3 32))))
  (let ((?x107 (ite $x130 (_ bv0 2) (ite (and (not (= arg0 (_ bv0 32))) (not $x130)) (_ bv0 2) (_ bv3 2)))))
  (let (($x144 (= arg0 (_ bv0 32))))
- (let ((?x516 (ite $x144 (_ bv0 2) ?x107)))
- (= src.class ?x516))))))
+ (let ((?x632 (ite $x144 (_ bv0 2) ?x107)))
+ (= src.class ?x632))))))
 (assert
  (let (($x130 (= arg0 (_ bv3 32))))
  (let ((?x185 (ite $x130 (_ bv0 1) (ite (and (not (= arg0 (_ bv0 32))) (not $x130)) (_ bv1 1) (_ bv0 1)))))
@@ -30,8 +30,8 @@
  (let (($x130 (= arg0 (_ bv3 32))))
  (let ((?x107 (ite $x130 (_ bv0 2) (ite (and (not (= arg0 (_ bv0 32))) (not $x130)) (_ bv0 2) (_ bv3 2)))))
  (let (($x144 (= arg0 (_ bv0 32))))
- (let ((?x516 (ite $x144 (_ bv0 2) ?x107)))
- (= dst.class ?x516))))))
+ (let ((?x632 (ite $x144 (_ bv0 2) ?x107)))
+ (= dst.class ?x632))))))
 (assert
  (let (($x130 (= arg0 (_ bv3 32))))
  (let ((?x185 (ite $x130 (_ bv0 1) (ite (and (not (= arg0 (_ bv0 32))) (not $x130)) (_ bv1 1) (_ bv0 1)))))
@@ -48,8 +48,8 @@
  (let (($x95 (and $x136 $x74)))
  (let (($x105 (and $x95 false)))
  (let (($x449 (= dst.class (_ bv3 2))))
- (let (($x513 (or $x449 $x105 $x105 $x105 $x105 $x116 $x116 $x116 $x116 $x20 $x20 $x20 $x20)))
- (= dst.invalid $x513))))))))))))
+ (let (($x393 (or $x449 $x105 $x105 $x105 $x105 $x116 $x116 $x116 $x116 $x20 $x20 $x20 $x20)))
+ (= dst.invalid $x393))))))))))))
 (assert
  (let (($x622 (= dst.class (_ bv0 2))))
 (let (($x836 (= src.class (_ bv0 2))))

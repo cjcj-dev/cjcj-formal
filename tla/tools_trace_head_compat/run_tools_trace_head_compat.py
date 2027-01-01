@@ -454,7 +454,7 @@ def findings(files, recovery, rules):
 
 
 def tlc(expected):
-    bundle = Path("/tmp/npt_tlc_dl")
+    bundle = Path(os.getenv("TLC_HOME", ".tools/tla"))
     java = os.environ.get("JAVA") or shutil.which("java")
     if not java:
         java = str(Path(os.environ.get("JAVA_HOME", bundle / "jre")) / "bin/java")

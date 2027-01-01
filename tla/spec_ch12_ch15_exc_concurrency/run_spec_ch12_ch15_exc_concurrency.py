@@ -5,7 +5,7 @@ Unified Runner for Spec-Driven Bidirectional Formal Verification Suite:
 
 Checks:
   1. Anchor verification (anchors.json against CJCJ_ROOT)
-  2. TLC model checking of SpecExcConcurrency.tla + .cfg (if /tmp/npt_tlc_dl is available)
+  2. TLC model checking of SpecExcConcurrency.tla + .cfg (if TLC is available)
      including a TLC negative-control run proving the model catches TranslateFinally's bug
   3. Independent Python BFS of SpecExcConcurrency (positive + 4 negative controls)
   4. Z3 SMT bidirectional Soundness + Completeness suite (check_spec_exc_concurrency_smt.py)
@@ -29,8 +29,9 @@ import tempfile
 import time
 
 SUITE_DIR = Path(__file__).resolve().parent
-DEFAULT_CJCJ = "/root/cj_build/wt_010_cjcj"
-TLC_DIR = Path("/tmp/npt_tlc_dl")
+DEFAULT_CJCJ = "repos/cjcj"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from tlc_runner import find_tlc
 
 
 # =========================================================================
@@ -63,10 +64,9 @@ def check_anchors(cjcj_root: Path) -> None:
 # 2. TLC Model Checking (+ Negative Control)
 # =========================================================================
 def run_tlc() -> None:
-    java_bin = TLC_DIR / "jre" / "bin" / "java"
-    tla_jar = TLC_DIR / "tla2tools.jar"
-    if not (java_bin.is_file() and tla_jar.is_file()):
-        print("[TLC] SKIP — /tmp/npt_tlc_dl not available (Python BFS still runs)")
+    command = find_tlc()
+    if not command:
+        print("[TLC] SKIP: install tlc or configure TLC_JAR/TLA2TOOLS_JAR")
         return
 
     t0 = time.monotonic()
@@ -77,8 +77,7 @@ def run_tlc() -> None:
 
         # Positive run
         cmd = [
-            str(java_bin), "-XX:+UseParallelGC", "-Xmx512m",
-            "-cp", str(tla_jar), "tlc2.TLC",
+            *command,
             "-deadlock", "-workers", "1", "-cleanup",
             "-config", "SpecExcConcurrency.cfg", "SpecExcConcurrency.tla",
         ]
@@ -96,8 +95,7 @@ def run_tlc() -> None:
         )
         (tmp / "SpecExcConcurrency_neg.cfg").write_text(neg_cfg, encoding="utf-8")
         cmd_neg = [
-            str(java_bin), "-XX:+UseParallelGC", "-Xmx512m",
-            "-cp", str(tla_jar), "tlc2.TLC",
+            *command,
             "-deadlock", "-workers", "1", "-cleanup",
             "-config", "SpecExcConcurrency_neg.cfg", "SpecExcConcurrency.tla",
         ]
@@ -429,7 +427,7 @@ def main() -> int:
     parser.add_argument(
         "--cjcj",
         default=os.environ.get("CJCJ_ROOT", DEFAULT_CJCJ),
-        help="Path to cjcj repository root (default: $CJCJ_ROOT or /root/cj_build/wt_010_cjcj)",
+        help="Path to cjcj repository root (default: $CJCJ_ROOT or repos/cjcj)",
     )
     args = parser.parse_args()
     cjcj_root = Path(args.cjcj).resolve()

@@ -47,7 +47,7 @@ def tlc_command():
         Path("/usr/share/java/tla2tools.jar"), Path("/usr/local/lib/tla2tools.jar"),
         Path("/opt/tla2tools.jar")]
     # Shared read-only tool cache also used by neighboring algorithm suites.
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     if (cache.is_dir() and not cache.is_symlink() and cache.stat().st_uid == os.getuid()
             and not cache.stat().st_mode & 0o022):
         if not java and os.access(cache / "jre/bin/java", os.X_OK):

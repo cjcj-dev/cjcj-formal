@@ -1,4 +1,4 @@
-; Wave 31 ssa @_CN4wave7divLoopHss divLoop
+; CHIR translation ssa @_CN6corpus7divLoopHss divLoop
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

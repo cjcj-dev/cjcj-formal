@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_stdx"
+DEFAULT = "repos/cjcj-stdx"
 PIN = "653bf585dcad6b2ffefadc3166d8816c0b7ac142"
 # SHA256 of ordered (relative path NUL file NUL) pairs at PIN.
 REVIEWED = "022d4023c955f0ff593ae77959875c9fe50bc025768bc75a4c17f647f384ab19"

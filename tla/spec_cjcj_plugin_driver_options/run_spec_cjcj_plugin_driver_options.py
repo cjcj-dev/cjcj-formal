@@ -18,8 +18,8 @@ import check_bfs  # noqa: E402
 import source_probe  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_cjcj"
-TLC = Path("/tmp/npt_tlc_dl")
+DEFAULT = "repos/cjcj"
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 MODEL = "SpecPluginDriver"
 
 

@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave7wordSumHrr wordSum
+; Wasm translation wasm32-js llvm @_CN6corpus7wordSumHrr wordSum
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -15,8 +15,8 @@
  (let ((?x555 (ite true (_ bv0 2) (_ bv3 2))))
  (= src.class ?x555)))
 (assert
- (let ((?x811 (bvadd arg0 arg1)))
- (let ((?x92 (ite true ?x811 (_ bv0 32))))
+ (let ((?x769 (bvadd arg0 arg1)))
+ (let ((?x92 (ite true ?x769 (_ bv0 32))))
  (= src.value ?x92))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
@@ -24,15 +24,15 @@
  (let ((?x555 (ite true (_ bv0 2) (_ bv3 2))))
  (= dst.class ?x555)))
 (assert
- (let ((?x811 (bvadd arg0 arg1)))
- (let ((?x92 (ite true ?x811 (_ bv0 32))))
+ (let ((?x769 (bvadd arg0 arg1)))
+ (let ((?x92 (ite true ?x769 (_ bv0 32))))
  (= dst.value ?x92))))
 (assert
- (let (($x255 (and true false)))
- (let (($x476 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x476 $x255 $x255 $x255 $x255)))))
+ (let (($x795 (and true false)))
+ (let (($x826 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x826 $x795 $x795 $x795 $x795)))))
 (assert
- (let (($x528 (= dst.class (_ bv0 2))))
-(let (($x1100 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x1100 $x528 (and (distinct src.value dst.value) true))))))
+ (let (($x468 (= dst.class (_ bv0 2))))
+(let (($x1340 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x1340 $x468 (and (distinct src.value dst.value) true))))))
 (check-sat)

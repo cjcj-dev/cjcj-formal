@@ -4,7 +4,7 @@
 For each harness: the sanitizer build must pass under every available compiler, and each -DNEGATIVE_CONTROL build must fail for the
 expected reason, natively and under CBMC. FIND_* builds reproduce known findings. They are reported but never change the exit code.
 
-cbmc is taken from --cbmc, $CBMC, $PATH, or an unpacked package matching /tmp/*/root/usr/bin/cbmc, in that order.
+cbmc is taken from --cbmc, $CBMC, $PATH, in that order.
 
 exit: 0 all checks passed, 1 a check failed, 2 bad setup (missing source, compiler or required cbmc)
 """
@@ -145,7 +145,7 @@ def check_anchors(stdx):
 
 def main():
     ap = argparse.ArgumentParser(description="Run the stdx_fuzz_net_c CBMC and sanitizer harnesses.")
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"), help="cangjie-stdx checkout")
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"), help="cangjie-stdx checkout")
     ap.add_argument("--cbmc", help="cbmc binary")
     ap.add_argument("--require-cbmc", action="store_true", help="fail when cbmc is not found")
     ap.add_argument("--cc", action="append", help="C compiler; repeatable (default: gcc and clang, whichever exist)")
@@ -163,8 +163,6 @@ def main():
         return 2
     wanted = args.cbmc or os.environ.get("CBMC")
     binary = shutil.which(wanted or "cbmc")
-    if not binary and not wanted:
-        binary = next((p for p in sorted(glob.glob("/tmp/*/root/usr/bin/cbmc")) if os.access(p, os.X_OK)), None)
     if not binary and (args.require_cbmc or wanted):
         print(f"ERROR: cbmc not found: {wanted or 'cbmc'}", file=sys.stderr)
         return 2

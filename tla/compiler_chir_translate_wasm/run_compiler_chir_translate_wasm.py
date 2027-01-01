@@ -3,12 +3,14 @@
 
 usage: run_compiler_chir_translate_wasm.py [--cjcj DIR]
 """
-import argparse, json, os, re, subprocess, sys, tempfile, time
+import argparse, json, os, re, sys, time
 from collections import deque
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 SUITE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SUITE_DIR.parents[1] / "scripts"))
+from tlc_runner import Status, check_tlc
 
 def get_cjcj_root():
     p = argparse.ArgumentParser()
@@ -16,7 +18,7 @@ def get_cjcj_root():
     args, _ = p.parse_known_args()
     if args.cjcj:
         return args.cjcj
-    return os.environ.get('CJCJ_ROOT', '/root/cj_build/wt_010_cjcj')
+    return os.environ.get('CJCJ_ROOT', 'repos/cjcj')
 
 # ---- BFS model checker ----
 def bfs_check():
@@ -264,53 +266,6 @@ def bfs_successors_basic(st, MAX_DEPTH, MAX_FIELDS, MAX_CASES):
     return nexts
 
 
-# ---- TLC runner ----
-def run_tlc():
-    """Run TLC model checker if Java and tla2tools.jar are available."""
-    tlc_dir = Path("/tmp/npt_tlc_dl")
-    java = tlc_dir / "jre" / "bin" / "java"
-    jar = tlc_dir / "tla2tools.jar"
-    if not java.exists() or not jar.exists():
-        print("[WARN] TLC not available, skipping")
-        return True
-
-    tla_file = SUITE_DIR / "ChirTranslateWasm.tla"
-    cfg_file = SUITE_DIR / "ChirTranslateWasm.cfg"
-
-    print("[TLC] Running TLC model checker")
-    with tempfile.TemporaryDirectory(dir=str(SUITE_DIR)) as metadir:
-        try:
-            r = subprocess.run(
-                [str(java), "-cp", str(jar), "tlc2.TLC",
-                 "-workers", "1", "-metadir", metadir,
-                 "-noGenerateSpecTE", "-config", str(cfg_file),
-                 str(tla_file)],
-                capture_output=True, text=True, timeout=120,
-                cwd=str(SUITE_DIR)
-            )
-            output = r.stdout + r.stderr
-            if "No error has been found" in output or "Model checking completed" in output:
-                # Count states
-                m = re.search(r'(\d+) distinct states found, 0 states left', output)
-                states = m.group(1) if m else "?"
-                print(f"  [TLC-PASS] {states} distinct states, no errors")
-                return True
-            elif "is violated" in output or "Error:" in output:
-                for line in output.split('\n'):
-                    if 'violated' in line.lower() or 'error' in line.lower():
-                        print(f"  [TLC-FAIL] {line.strip()}")
-                return False
-            else:
-                print(f"  [WARN] TLC output unclear, BFS used as fallback")
-                return True
-        except subprocess.TimeoutExpired:
-            print("  [WARN] TLC timed out, BFS used as fallback")
-            return True
-        except Exception as e:
-            print(f"  [WARN] TLC error: {e}")
-            return True
-
-
 # ---- Source scan ----
 def find_line(filepath, pattern):
     """Find line number of pattern in file."""
@@ -376,12 +331,12 @@ def check_anchors(cjcj_root):
     """Verify anchors.json references exist in source."""
     anchors_path = SUITE_DIR / "anchors.json"
     if not anchors_path.exists():
-        print("[WARN] anchors.json not found")
-        return
+        print("[FAIL] anchors.json not found")
+        return False
     root = Path(cjcj_root)
     if not root.exists():
-        print(f"[WARN] CJCJ root {cjcj_root} not found, skipping anchor check")
-        return
+        print(f"[FAIL] CJCJ root {cjcj_root} not found")
+        return False
 
     with open(anchors_path) as f:
         data = json.load(f)
@@ -402,6 +357,7 @@ def check_anchors(cjcj_root):
                 print(f"  [ANCHOR-FAIL] Symbol '{sym}' not in {anchor['file']}")
                 fail += 1
     print(f"[ANCHORS] {ok} symbols verified, {fail} missing")
+    return ok > 0 and not fail
 
 
 # ---- Main ----
@@ -414,10 +370,10 @@ def main():
     print(f"CJCJ root: {cjcj_root}")
 
     # 1. TLC
-    run_tlc()
+    tlc = check_tlc(SUITE_DIR / "ChirTranslateWasm.tla", required=False, timeout=120, workers="1")
 
     # 2. BFS
-    bfs_check()
+    bfs_ok = bfs_check()
 
     # 3. Z3 SMT
     print("[Z3] Running SMT checks")
@@ -431,11 +387,11 @@ def main():
 
     # 5. Anchor verification
     print("[ANCHORS] Checking anchors.json")
-    check_anchors(cjcj_root)
+    anchors_ok = check_anchors(cjcj_root)
 
     elapsed = time.time() - t0
     print(f"\n=== Done in {elapsed:.1f}s ===")
-    return 0
+    return int(not (tlc != Status.FAIL and bfs_ok and smt_pass and not smt_fail and anchors_ok))
 
 
 if __name__ == '__main__':

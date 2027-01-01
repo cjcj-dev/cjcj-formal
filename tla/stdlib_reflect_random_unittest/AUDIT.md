@@ -1,7 +1,7 @@
 # Bounded audit of std.random, std.reflect and std.unittest
 
 Source revision `114939eb29a9d00899ced18572c54f5220076701` in
-`/root/cj_build/wt_009_stdlib`. Citations are relative to `stdlib/libs/std/`.
+`repos/cjcj-std`. Citations are relative to `stdlib/libs/std/`.
 These are pure logic models. They neither compile Cangjie nor invoke runtime
 intrinsics. The source checker verifies the presence of references. Equivalence
 between the models and the implementation remains a review obligation.
@@ -147,12 +147,12 @@ Run from the formal repository root. The checker scans other manifests too
 and skips repositories without a supplied checkout.
 
 ```sh
-python3 scripts/check_source_anchors.py --stdlib /root/cj_build/wt_009_stdlib --no-siblings
+python3 scripts/check_source_anchors.py --stdlib repos/cjcj-std --no-siblings
 (
   set -e
   cd tla/stdlib_reflect_random_unittest
   timeout 30s python3 -B bfs_stdlib_reflect_random_unittest.py
-  tools=/tmp/npt_tlc_dl
+  tools=TLC_HOME
   tmp=$(mktemp -d "$PWD/.check.XXXXXX")
   trap 'find "$tmp" -depth -delete' EXIT
   HOME="$tmp" TMPDIR="$tmp" "$tools/jre/bin/java" -XX:-UsePerfData -XX:+UseParallelGC \

@@ -1,4 +1,4 @@
-"""Production source enumeration with the pinned Wave 34 engine."""
+"""Production source enumeration with the pinned coverage engine."""
 
 import os
 import sys

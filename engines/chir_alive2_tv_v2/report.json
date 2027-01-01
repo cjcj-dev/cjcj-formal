@@ -1,11 +1,10 @@
 {
-  "compiler": "Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
-  "compiler_sha256": "d18946181daf87af1ff1e6cf5d0383ecd5a2e189c45e518b5fe872777d14b45e",
-  "sdk": "/tmp/final_stack_v5/sdk/cangjie",
+  "compiler": "Cangjie Compiler: 0.0.10 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
+  "compiler_sha256": "48c58da635f29c965100ca3df1fbf384b2dd779ee2e712634f28ea53c433ca10",
   "commands": {
     "raw": [
-      "/tmp/final_stack_v5/sdk/cangjie/bin/cjc",
-      "wave.cj",
+      "cjc",
+      "corpus.cj",
       "-j",
       "2",
       "--output-type=staticlib",
@@ -14,11 +13,11 @@
       "-O0",
       "--emit-chir=raw",
       "-o",
-      "wave.chir"
+      "corpus.chir"
     ],
     "opt": [
-      "/tmp/final_stack_v5/sdk/cangjie/bin/cjc",
-      "wave.cj",
+      "cjc",
+      "corpus.cj",
       "-j",
       "2",
       "--output-type=staticlib",
@@ -27,11 +26,11 @@
       "-O2",
       "--emit-chir=opt",
       "-o",
-      "wave.chir"
+      "corpus.chir"
     ],
     "llvm": [
-      "/tmp/final_stack_v5/sdk/cangjie/bin/cjc",
-      "wave.cj",
+      "cjc",
+      "corpus.cj",
       "-j",
       "2",
       "--output-type=staticlib",
@@ -44,7 +43,7 @@
     ]
   },
   "promotion": [
-    "/tmp/final_stack_v5/sdk/cangjie/third_party/llvm/bin/opt",
+    "opt",
     "-passes=mem2reg",
     "-S",
     "final.ll",
@@ -56,7 +55,7 @@
   "functions": {
     "blendBits": {
       "line": 179,
-      "symbol": "@_CN4wave9blendBitsHjjj",
+      "symbol": "@_CN6corpus9blendBitsHjjj",
       "signature": [
         "UInt32",
         "UInt32",
@@ -103,9 +102,9 @@
     },
     "bundleSum": {
       "line": 200,
-      "symbol": "@_CN4wave9bundleSumHRNY_6BundleE",
+      "symbol": "@_CN6corpus9bundleSumHRNY_6BundleE",
       "signature": [
-        "@_CN4wave6BundleE",
+        "@_CN6corpus6BundleE",
         "Int64"
       ],
       "raw": {
@@ -148,9 +147,9 @@
     },
     "bundleTag": {
       "line": 202,
-      "symbol": "@_CN4wave9bundleTagHRNY_6BundleE",
+      "symbol": "@_CN6corpus9bundleTagHRNY_6BundleE",
       "signature": [
-        "@_CN4wave6BundleE",
+        "@_CN6corpus6BundleE",
         "Int8"
       ],
       "raw": {
@@ -189,9 +188,9 @@
     },
     "bundleTail": {
       "line": 201,
-      "symbol": "@_CN4wave10bundleTailHRNY_6BundleE",
+      "symbol": "@_CN6corpus10bundleTailHRNY_6BundleE",
       "signature": [
-        "@_CN4wave6BundleE",
+        "@_CN6corpus6BundleE",
         "Int32"
       ],
       "raw": {
@@ -234,7 +233,7 @@
     },
     "byteFold": {
       "line": 66,
-      "symbol": "@_CN4wave8byteFoldHj",
+      "symbol": "@_CN6corpus8byteFoldHj",
       "signature": [
         "UInt32",
         "UInt32"
@@ -294,9 +293,9 @@
     },
     "cellClamp": {
       "line": 122,
-      "symbol": "@_CN4wave9cellClampHCNY_4CellIsEs",
+      "symbol": "@_CN6corpus9cellClampHCNY_4CellIsEs",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int16>>",
+        "Ref<@_CN6corpus4CellIG_E<Int16>>",
         "Int16",
         "Int16"
       ],
@@ -338,15 +337,15 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave4CellIG_E4readHv",
-        "@_CN4wave4CellIG_E6chooseHbG_"
+        "@_CN6corpus4CellIG_E4readHv",
+        "@_CN6corpus4CellIG_E6chooseHbG_"
       ]
     },
     "cellGuard": {
       "line": 123,
-      "symbol": "@_CN4wave9cellGuardHCNY_4CellIaEa",
+      "symbol": "@_CN6corpus9cellGuardHCNY_4CellIaEa",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int8>>",
+        "Ref<@_CN6corpus4CellIG_E<Int8>>",
         "Int8",
         "Int8"
       ],
@@ -386,15 +385,15 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave4CellIG_E4readHv"
+        "@_CN6corpus4CellIG_E4readHv"
       ]
     },
     "cellPair": {
       "line": 124,
-      "symbol": "@_CN4wave8cellPairHCNY_4CellIlEY2_b",
+      "symbol": "@_CN6corpus8cellPairHCNY_4CellIlEY2_b",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int64>>",
-        "Ref<@_CN4wave4CellIG_E<Int64>>",
+        "Ref<@_CN6corpus4CellIG_E<Int64>>",
+        "Ref<@_CN6corpus4CellIG_E<Int64>>",
         "Bool",
         "Int64"
       ],
@@ -436,16 +435,16 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave4CellIG_E4readHv",
-        "@_CN4wave4CellIG_E6chooseHbG_",
-        "@_CN4wave4CellIG_E4readHv"
+        "@_CN6corpus4CellIG_E4readHv",
+        "@_CN6corpus4CellIG_E6chooseHbG_",
+        "@_CN6corpus4CellIG_E4readHv"
       ]
     },
     "cellRead": {
       "line": 31,
-      "symbol": "@_CN4wave8cellReadHCNY_4CellIlE",
+      "symbol": "@_CN6corpus8cellReadHCNY_4CellIlE",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int64>>",
+        "Ref<@_CN6corpus4CellIG_E<Int64>>",
         "Int64"
       ],
       "raw": {
@@ -486,14 +485,14 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave4CellIG_E4readHv"
+        "@_CN6corpus4CellIG_E4readHv"
       ]
     },
     "cellSelect": {
       "line": 32,
-      "symbol": "@_CN4wave10cellSelectHCNY_4CellIiEbi",
+      "symbol": "@_CN6corpus10cellSelectHCNY_4CellIiEbi",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<Int32>>",
+        "Ref<@_CN6corpus4CellIG_E<Int32>>",
         "Bool",
         "Int32",
         "Int32"
@@ -534,14 +533,14 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave4CellIG_E6chooseHbG_"
+        "@_CN6corpus4CellIG_E6chooseHbG_"
       ]
     },
     "cellXor": {
       "line": 121,
-      "symbol": "@_CN4wave7cellXorHCNY_4CellIjEj",
+      "symbol": "@_CN6corpus7cellXorHCNY_4CellIjEj",
       "signature": [
-        "Ref<@_CN4wave4CellIG_E<UInt32>>",
+        "Ref<@_CN6corpus4CellIG_E<UInt32>>",
         "UInt32",
         "UInt32"
       ],
@@ -581,12 +580,12 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave4CellIG_E4readHv"
+        "@_CN6corpus4CellIG_E4readHv"
       ]
     },
     "checkedDelta": {
       "line": 187,
-      "symbol": "@_CN4wave12checkedDeltaHaa",
+      "symbol": "@_CN6corpus12checkedDeltaHaa",
       "signature": [
         "Int8",
         "Int8",
@@ -630,7 +629,7 @@
     },
     "checkedMix": {
       "line": 189,
-      "symbol": "@_CN4wave10checkedMixHaa",
+      "symbol": "@_CN6corpus10checkedMixHaa",
       "signature": [
         "Int8",
         "Int8",
@@ -676,7 +675,7 @@
     },
     "checkedQuot": {
       "line": 185,
-      "symbol": "@_CN4wave11checkedQuotHss",
+      "symbol": "@_CN6corpus11checkedQuotHss",
       "signature": [
         "Int16",
         "Int16",
@@ -718,7 +717,7 @@
     },
     "clearBit": {
       "line": 182,
-      "symbol": "@_CN4wave8clearBitHml",
+      "symbol": "@_CN6corpus8clearBitHml",
       "signature": [
         "UInt64",
         "Int64",
@@ -766,7 +765,7 @@
     },
     "coupled": {
       "line": 71,
-      "symbol": "@_CN4wave7coupledHll",
+      "symbol": "@_CN6corpus7coupledHll",
       "signature": [
         "Int64",
         "Int64",
@@ -825,7 +824,7 @@
     },
     "crossShift": {
       "line": 178,
-      "symbol": "@_CN4wave10crossShiftHjji",
+      "symbol": "@_CN6corpus10crossShiftHjji",
       "signature": [
         "UInt32",
         "UInt32",
@@ -876,7 +875,7 @@
     },
     "divBias": {
       "line": 170,
-      "symbol": "@_CN4wave7divBiasHss",
+      "symbol": "@_CN6corpus7divBiasHss",
       "signature": [
         "Int16",
         "Int16",
@@ -922,7 +921,7 @@
     },
     "divLoop": {
       "line": 86,
-      "symbol": "@_CN4wave7divLoopHss",
+      "symbol": "@_CN6corpus7divLoopHss",
       "signature": [
         "Int16",
         "Int16",
@@ -981,7 +980,7 @@
     },
     "divMask": {
       "line": 172,
-      "symbol": "@_CN4wave7divMaskHtt",
+      "symbol": "@_CN6corpus7divMaskHtt",
       "signature": [
         "UInt16",
         "UInt16",
@@ -998,7 +997,7 @@
         "max_visits": 1
       },
       "llvm": {
-        "blocks_visited": 3,
+        "blocks_visited": 2,
         "paths": 1,
         "max_visits": 1
       },
@@ -1029,7 +1028,7 @@
     },
     "divTest": {
       "line": 43,
-      "symbol": "@_CN4wave7divTestHaa",
+      "symbol": "@_CN6corpus7divTestHaa",
       "signature": [
         "Int8",
         "Int8",
@@ -1071,7 +1070,7 @@
     },
     "downTo": {
       "line": 61,
-      "symbol": "@_CN4wave6downToHll",
+      "symbol": "@_CN6corpus6downToHll",
       "signature": [
         "Int64",
         "Int64",
@@ -1130,10 +1129,10 @@
     },
     "duoCell": {
       "line": 125,
-      "symbol": "@_CN4wave7duoCellHRNY_3DuoIiECNY_4CellIiEb",
+      "symbol": "@_CN6corpus7duoCellHRNY_3DuoIiECNY_4CellIiEb",
       "signature": [
-        "@_CN4wave3DuoIG_E<Int32>",
-        "Ref<@_CN4wave4CellIG_E<Int32>>",
+        "@_CN6corpus3DuoIG_E<Int32>",
+        "Ref<@_CN6corpus4CellIG_E<Int32>>",
         "Bool",
         "Int32"
       ],
@@ -1179,15 +1178,15 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave3DuoIG_E4pickHb",
-        "@_CN4wave4CellIG_E6chooseHbG_"
+        "@_CN6corpus3DuoIG_E4pickHb",
+        "@_CN6corpus4CellIG_E6chooseHbG_"
       ]
     },
     "duoDelta": {
       "line": 117,
-      "symbol": "@_CN4wave8duoDeltaHRNY_3DuoIlEb",
+      "symbol": "@_CN6corpus8duoDeltaHRNY_3DuoIlEb",
       "signature": [
-        "@_CN4wave3DuoIG_E<Int64>",
+        "@_CN6corpus3DuoIG_E<Int64>",
         "Bool",
         "Int64"
       ],
@@ -1231,15 +1230,15 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave3DuoIG_E4pickHb",
-        "@_CN4wave3DuoIG_E4pickHb"
+        "@_CN6corpus3DuoIG_E4pickHb",
+        "@_CN6corpus3DuoIG_E4pickHb"
       ]
     },
     "duoMask": {
       "line": 118,
-      "symbol": "@_CN4wave7duoMaskHRNY_3DuoItEb",
+      "symbol": "@_CN6corpus7duoMaskHRNY_3DuoItEb",
       "signature": [
-        "@_CN4wave3DuoIG_E<UInt16>",
+        "@_CN6corpus3DuoIG_E<UInt16>",
         "Bool",
         "UInt16"
       ],
@@ -1283,14 +1282,14 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave3DuoIG_E4pickHb"
+        "@_CN6corpus3DuoIG_E4pickHb"
       ]
     },
     "duoMin": {
       "line": 119,
-      "symbol": "@_CN4wave6duoMinHRNY_3DuoIiE",
+      "symbol": "@_CN6corpus6duoMinHRNY_3DuoIiE",
       "signature": [
-        "@_CN4wave3DuoIG_E<Int32>",
+        "@_CN6corpus3DuoIG_E<Int32>",
         "Int32"
       ],
       "raw": {
@@ -1332,14 +1331,14 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave3DuoIG_E4pickHb"
+        "@_CN6corpus3DuoIG_E4pickHb"
       ]
     },
     "duoNarrow": {
       "line": 120,
-      "symbol": "@_CN4wave9duoNarrowHRNY_3DuoIlE",
+      "symbol": "@_CN6corpus9duoNarrowHRNY_3DuoIlE",
       "signature": [
-        "@_CN4wave3DuoIG_E<Int64>",
+        "@_CN6corpus3DuoIG_E<Int64>",
         "Int16"
       ],
       "raw": {
@@ -1381,14 +1380,14 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave3DuoIG_E3getHv"
+        "@_CN6corpus3DuoIG_E3getHv"
       ]
     },
     "duoPick": {
       "line": 30,
-      "symbol": "@_CN4wave7duoPickHRNY_3DuoIiEb",
+      "symbol": "@_CN6corpus7duoPickHRNY_3DuoIiEb",
       "signature": [
-        "@_CN4wave3DuoIG_E<Int32>",
+        "@_CN6corpus3DuoIG_E<Int32>",
         "Bool",
         "Int32"
       ],
@@ -1430,13 +1429,13 @@
       "llvm_invokes": 0,
       "llvm_landingpads": 0,
       "calls": [
-        "@_CN4wave3DuoIG_E4pickHb",
-        "@_CN4wave3DuoIG_E3getHv"
+        "@_CN6corpus3DuoIG_E4pickHb",
+        "@_CN6corpus3DuoIG_E3getHv"
       ]
     },
     "floorBits": {
       "line": 175,
-      "symbol": "@_CN4wave9floorBitsHsl",
+      "symbol": "@_CN6corpus9floorBitsHsl",
       "signature": [
         "Int16",
         "Int64",
@@ -1482,7 +1481,7 @@
     },
     "guardedQuot": {
       "line": 174,
-      "symbol": "@_CN4wave11guardedQuotHaa",
+      "symbol": "@_CN6corpus11guardedQuotHaa",
       "signature": [
         "Int8",
         "Int8",
@@ -1535,7 +1534,7 @@
     },
     "highByte": {
       "line": 180,
-      "symbol": "@_CN4wave8highByteHj",
+      "symbol": "@_CN6corpus8highByteHj",
       "signature": [
         "UInt32",
         "UInt8"
@@ -1582,7 +1581,7 @@
     },
     "innerCount": {
       "line": 81,
-      "symbol": "@_CN4wave10innerCountHl",
+      "symbol": "@_CN6corpus10innerCountHl",
       "signature": [
         "Int64",
         "Int64"
@@ -1642,7 +1641,7 @@
     },
     "leftMask": {
       "line": 176,
-      "symbol": "@_CN4wave8leftMaskHhj",
+      "symbol": "@_CN6corpus8leftMaskHhj",
       "signature": [
         "UInt8",
         "UInt32",
@@ -1688,7 +1687,7 @@
     },
     "lowBit": {
       "line": 181,
-      "symbol": "@_CN4wave6lowBitHi",
+      "symbol": "@_CN6corpus6lowBitHi",
       "signature": [
         "Int32",
         "Int32"
@@ -1731,7 +1730,7 @@
     },
     "niche": {
       "line": 39,
-      "symbol": "@_CN4wave5nicheHNNat6OptionICNat6ObjectEEi",
+      "symbol": "@_CN6corpus5nicheHNNat6OptionICNat6ObjectEEi",
       "signature": [
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
         "Int32",
@@ -1783,7 +1782,7 @@
     },
     "nicheFlip": {
       "line": 110,
-      "symbol": "@_CN4wave9nicheFlipHNNat6OptionICNat6ObjectEEb",
+      "symbol": "@_CN6corpus9nicheFlipHNNat6OptionICNat6ObjectEEb",
       "signature": [
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
         "Bool",
@@ -1837,7 +1836,7 @@
     },
     "nicheGuard": {
       "line": 114,
-      "symbol": "@_CN4wave10nicheGuardHNNat6OptionICNat6ObjectEEss",
+      "symbol": "@_CN6corpus10nicheGuardHNNat6OptionICNat6ObjectEEss",
       "signature": [
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
         "Int16",
@@ -1892,7 +1891,7 @@
     },
     "nicheTwo": {
       "line": 111,
-      "symbol": "@_CN4wave8nicheTwoHNNat6OptionICNat6ObjectEEY2_",
+      "symbol": "@_CN6corpus8nicheTwoHNNat6OptionICNat6ObjectEEY2_",
       "signature": [
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
         "@_CNat6OptionIG_E<Ref<@_CNat6ObjectE>>",
@@ -1944,7 +1943,7 @@
     },
     "optDiv": {
       "line": 105,
-      "symbol": "@_CN4wave6optDivHNNat6OptionIaEa",
+      "symbol": "@_CN6corpus6optDivHNNat6OptionIaEa",
       "signature": [
         "@_CNat6OptionIG_E<Int8>",
         "Int8",
@@ -1999,7 +1998,7 @@
     },
     "optMask": {
       "line": 104,
-      "symbol": "@_CN4wave7optMaskHNNat6OptionIjEj",
+      "symbol": "@_CN6corpus7optMaskHNNat6OptionIjEj",
       "signature": [
         "@_CNat6OptionIG_E<UInt32>",
         "UInt32",
@@ -2056,7 +2055,7 @@
     },
     "optPair": {
       "line": 107,
-      "symbol": "@_CN4wave7optPairHNNat6OptionIiEY2_",
+      "symbol": "@_CN6corpus7optPairHNNat6OptionIiEY2_",
       "signature": [
         "@_CNat6OptionIG_E<Int32>",
         "@_CNat6OptionIG_E<Int32>",
@@ -2111,7 +2110,7 @@
     },
     "optPositive": {
       "line": 106,
-      "symbol": "@_CN4wave11optPositiveHNNat6OptionIlE",
+      "symbol": "@_CN6corpus11optPositiveHNNat6OptionIlE",
       "signature": [
         "@_CNat6OptionIG_E<Int64>",
         "Bool"
@@ -2165,7 +2164,7 @@
     },
     "optTest": {
       "line": 40,
-      "symbol": "@_CN4wave7optTestHNNat6OptionIsE",
+      "symbol": "@_CN6corpus7optTestHNNat6OptionIsE",
       "signature": [
         "@_CNat6OptionIG_E<Int16>",
         "Int16"
@@ -2219,9 +2218,9 @@
     },
     "phaseIsOpen": {
       "line": 101,
-      "symbol": "@_CN4wave11phaseIsOpenHNNY_5PhaseE",
+      "symbol": "@_CN6corpus11phaseIsOpenHNNY_5PhaseE",
       "signature": [
-        "@_CN4wave5PhaseE",
+        "@_CN6corpus5PhaseE",
         "Bool"
       ],
       "raw": {
@@ -2268,9 +2267,9 @@
     },
     "phaseMask": {
       "line": 100,
-      "symbol": "@_CN4wave9phaseMaskHNNY_5PhaseEi",
+      "symbol": "@_CN6corpus9phaseMaskHNNY_5PhaseEi",
       "signature": [
-        "@_CN4wave5PhaseE",
+        "@_CN6corpus5PhaseE",
         "Int32",
         "Int32"
       ],
@@ -2324,9 +2323,9 @@
     },
     "phaseScore": {
       "line": 99,
-      "symbol": "@_CN4wave10phaseScoreHNNY_5PhaseE",
+      "symbol": "@_CN6corpus10phaseScoreHNNY_5PhaseE",
       "signature": [
-        "@_CN4wave5PhaseE",
+        "@_CN6corpus5PhaseE",
         "Int32"
       ],
       "raw": {
@@ -2373,9 +2372,9 @@
     },
     "recordAdd": {
       "line": 41,
-      "symbol": "@_CN4wave9recordAddHRNY_6RecordE",
+      "symbol": "@_CN6corpus9recordAddHRNY_6RecordE",
       "signature": [
-        "@_CN4wave6RecordE",
+        "@_CN6corpus6RecordE",
         "Int64"
       ],
       "raw": {
@@ -2418,9 +2417,9 @@
     },
     "recordChoose": {
       "line": 199,
-      "symbol": "@_CN4wave12recordChooseHRNY_6RecordEb",
+      "symbol": "@_CN6corpus12recordChooseHRNY_6RecordEb",
       "signature": [
-        "@_CN4wave6RecordE",
+        "@_CN6corpus6RecordE",
         "Bool",
         "Int64"
       ],
@@ -2467,9 +2466,9 @@
     },
     "recordPack": {
       "line": 198,
-      "symbol": "@_CN4wave10recordPackHRNY_6RecordE",
+      "symbol": "@_CN6corpus10recordPackHRNY_6RecordE",
       "signature": [
-        "@_CN4wave6RecordE",
+        "@_CN6corpus6RecordE",
         "Int32"
       ],
       "raw": {
@@ -2516,9 +2515,9 @@
     },
     "recordSign": {
       "line": 197,
-      "symbol": "@_CN4wave10recordSignHRNY_6RecordE",
+      "symbol": "@_CN6corpus10recordSignHRNY_6RecordE",
       "signature": [
-        "@_CN4wave6RecordE",
+        "@_CN6corpus6RecordE",
         "Bool"
       ],
       "raw": {
@@ -2568,7 +2567,7 @@
     },
     "remBias": {
       "line": 171,
-      "symbol": "@_CN4wave7remBiasHii",
+      "symbol": "@_CN6corpus7remBiasHii",
       "signature": [
         "Int32",
         "Int32",
@@ -2614,7 +2613,7 @@
     },
     "remByte": {
       "line": 173,
-      "symbol": "@_CN4wave7remByteHhh",
+      "symbol": "@_CN6corpus7remByteHhh",
       "signature": [
         "UInt8",
         "UInt8",
@@ -2656,7 +2655,7 @@
     },
     "reverseSum": {
       "line": 46,
-      "symbol": "@_CN4wave10reverseSumHl",
+      "symbol": "@_CN6corpus10reverseSumHl",
       "signature": [
         "Int64",
         "Int64"
@@ -2716,7 +2715,7 @@
     },
     "rightMask": {
       "line": 177,
-      "symbol": "@_CN4wave9rightMaskHms",
+      "symbol": "@_CN6corpus9rightMaskHms",
       "signature": [
         "UInt64",
         "Int16",
@@ -2762,9 +2761,9 @@
     },
     "sigOk": {
       "line": 103,
-      "symbol": "@_CN4wave5sigOkHNNY_6SignalE",
+      "symbol": "@_CN6corpus5sigOkHNNY_6SignalE",
       "signature": [
-        "@_CN4wave6SignalE",
+        "@_CN6corpus6SignalE",
         "Bool"
       ],
       "raw": {
@@ -2816,9 +2815,9 @@
     },
     "sigScale": {
       "line": 102,
-      "symbol": "@_CN4wave8sigScaleHNNY_6SignalEi",
+      "symbol": "@_CN6corpus8sigScaleHNNY_6SignalEi",
       "signature": [
-        "@_CN4wave6SignalE",
+        "@_CN6corpus6SignalE",
         "Int32",
         "Int32"
       ],
@@ -2875,9 +2874,9 @@
     },
     "sigValue": {
       "line": 38,
-      "symbol": "@_CN4wave8sigValueHNNY_6SignalE",
+      "symbol": "@_CN6corpus8sigValueHNNY_6SignalE",
       "signature": [
-        "@_CN4wave6SignalE",
+        "@_CN6corpus6SignalE",
         "Int32"
       ],
       "raw": {
@@ -2929,7 +2928,7 @@
     },
     "signExtend": {
       "line": 183,
-      "symbol": "@_CN4wave10signExtendHj",
+      "symbol": "@_CN6corpus10signExtendHj",
       "signature": [
         "UInt32",
         "Int64"
@@ -2974,7 +2973,7 @@
     },
     "steps": {
       "line": 24,
-      "symbol": "@_CN4wave5stepsHii",
+      "symbol": "@_CN6corpus5stepsHii",
       "signature": [
         "Int32",
         "Int32",
@@ -3033,7 +3032,7 @@
     },
     "stopBit": {
       "line": 76,
-      "symbol": "@_CN4wave7stopBitHl",
+      "symbol": "@_CN6corpus7stopBitHl",
       "signature": [
         "Int64",
         "Int64"
@@ -3095,7 +3094,7 @@
     },
     "strideMix": {
       "line": 51,
-      "symbol": "@_CN4wave9strideMixHi",
+      "symbol": "@_CN6corpus9strideMixHi",
       "signature": [
         "Int32",
         "Int32"
@@ -3155,7 +3154,7 @@
     },
     "triangular": {
       "line": 56,
-      "symbol": "@_CN4wave10triangularHl",
+      "symbol": "@_CN6corpus10triangularHl",
       "signature": [
         "Int64",
         "Int64"
@@ -3211,7 +3210,7 @@
     },
     "tryEscape": {
       "line": 158,
-      "symbol": "@_CN4wave9tryEscapeHsss",
+      "symbol": "@_CN6corpus9tryEscapeHsss",
       "signature": [
         "Int16",
         "Int16",
@@ -3271,7 +3270,7 @@
     },
     "tryLeft": {
       "line": 133,
-      "symbol": "@_CN4wave7tryLeftHil",
+      "symbol": "@_CN6corpus7tryLeftHil",
       "signature": [
         "Int32",
         "Int64",
@@ -3330,7 +3329,7 @@
     },
     "tryMod": {
       "line": 128,
-      "symbol": "@_CN4wave6tryModHss",
+      "symbol": "@_CN6corpus6tryModHss",
       "signature": [
         "Int16",
         "Int16",
@@ -3389,7 +3388,7 @@
     },
     "tryPath": {
       "line": 148,
-      "symbol": "@_CN4wave7tryPathHaab",
+      "symbol": "@_CN6corpus7tryPathHaab",
       "signature": [
         "Int8",
         "Int8",
@@ -3449,7 +3448,7 @@
     },
     "tryQuot": {
       "line": 33,
-      "symbol": "@_CN4wave7tryQuotHii",
+      "symbol": "@_CN6corpus7tryQuotHii",
       "signature": [
         "Int32",
         "Int32",
@@ -3508,7 +3507,7 @@
     },
     "tryReturn": {
       "line": 163,
-      "symbol": "@_CN4wave9tryReturnHii",
+      "symbol": "@_CN6corpus9tryReturnHii",
       "signature": [
         "Int32",
         "Int32",
@@ -3565,7 +3564,7 @@
     },
     "tryRight": {
       "line": 138,
-      "symbol": "@_CN4wave8tryRightHta",
+      "symbol": "@_CN6corpus8tryRightHta",
       "signature": [
         "UInt16",
         "Int8",
@@ -3626,7 +3625,7 @@
     },
     "tryTwice": {
       "line": 153,
-      "symbol": "@_CN4wave8tryTwiceHaaa",
+      "symbol": "@_CN6corpus8tryTwiceHaaa",
       "signature": [
         "Int8",
         "Int8",
@@ -3686,7 +3685,7 @@
     },
     "tryUnsigned": {
       "line": 143,
-      "symbol": "@_CN4wave11tryUnsignedHjj",
+      "symbol": "@_CN6corpus11tryUnsignedHjj",
       "signature": [
         "UInt32",
         "UInt32",
@@ -3745,7 +3744,7 @@
     },
     "tupleDeep": {
       "line": 205,
-      "symbol": "@_CN4wave9tupleDeepHT1_T1_alET1_siEE",
+      "symbol": "@_CN6corpus9tupleDeepHT1_T1_alET1_siEE",
       "signature": [
         "Tuple<Tuple<Int8,Int64>,Tuple<Int16,Int32>>",
         "Int64"
@@ -3790,7 +3789,7 @@
     },
     "tupleMix": {
       "line": 42,
-      "symbol": "@_CN4wave8tupleMixHT1_iT1_siEE",
+      "symbol": "@_CN6corpus8tupleMixHT1_iT1_siEE",
       "signature": [
         "Tuple<Int32,Tuple<Int16,Int32>>",
         "Int32"
@@ -3833,7 +3832,7 @@
     },
     "tupleQuot": {
       "line": 204,
-      "symbol": "@_CN4wave9tupleQuotHT2_aaaE",
+      "symbol": "@_CN6corpus9tupleQuotHT2_aaaE",
       "signature": [
         "Tuple<Int8,Int8,Int8>",
         "Int8"
@@ -3878,7 +3877,7 @@
     },
     "tupleSwap": {
       "line": 203,
-      "symbol": "@_CN4wave9tupleSwapHT1_llEb",
+      "symbol": "@_CN6corpus9tupleSwapHT1_llEb",
       "signature": [
         "Tuple<Int64,Int64>",
         "Bool",
@@ -3927,7 +3926,7 @@
     },
     "tupleWide": {
       "line": 206,
-      "symbol": "@_CN4wave9tupleWideHT2_htjE",
+      "symbol": "@_CN6corpus9tupleWideHT2_htjE",
       "signature": [
         "Tuple<UInt8,UInt16,UInt32>",
         "UInt64"
@@ -3976,7 +3975,7 @@
     },
     "unsignedSteps": {
       "line": 91,
-      "symbol": "@_CN4wave13unsignedStepsHhh",
+      "symbol": "@_CN6corpus13unsignedStepsHhh",
       "signature": [
         "UInt8",
         "UInt8",
@@ -4035,7 +4034,7 @@
     }
   },
   "layouts": {
-    "record.wave:Record": {
+    "record.corpus:Record": {
       "bytes": 24,
       "alignment": 8,
       "bits": 0,
@@ -4063,7 +4062,7 @@
         }
       ]
     },
-    "record.wave:Bundle": {
+    "record.corpus:Bundle": {
       "bytes": 32,
       "alignment": 8,
       "bits": 0,
@@ -4106,7 +4105,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<Int16>": {
+    "ObjLayout.corpus:Cell<Int16>": {
       "bytes": 2,
       "alignment": 2,
       "bits": 0,
@@ -4120,7 +4119,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<Int8>": {
+    "ObjLayout.corpus:Cell<Int8>": {
       "bytes": 1,
       "alignment": 1,
       "bits": 0,
@@ -4134,7 +4133,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<Int64>": {
+    "ObjLayout.corpus:Cell<Int64>": {
       "bytes": 8,
       "alignment": 8,
       "bits": 0,
@@ -4148,7 +4147,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<Int32>": {
+    "ObjLayout.corpus:Cell<Int32>": {
       "bytes": 4,
       "alignment": 4,
       "bits": 0,
@@ -4162,7 +4161,7 @@
         }
       ]
     },
-    "ObjLayout.wave:Cell<UInt32>": {
+    "ObjLayout.corpus:Cell<UInt32>": {
       "bytes": 4,
       "alignment": 4,
       "bits": 0,
@@ -4176,7 +4175,7 @@
         }
       ]
     },
-    "record.wave:Duo<Int32>": {
+    "record.corpus:Duo<Int32>": {
       "bytes": 8,
       "alignment": 4,
       "bits": 0,
@@ -4197,7 +4196,7 @@
         }
       ]
     },
-    "record.wave:Duo<Int64>": {
+    "record.corpus:Duo<Int64>": {
       "bytes": 16,
       "alignment": 8,
       "bits": 0,
@@ -4218,7 +4217,7 @@
         }
       ]
     },
-    "record.wave:Duo<UInt16>": {
+    "record.corpus:Duo<UInt16>": {
       "bytes": 4,
       "alignment": 2,
       "bits": 0,
@@ -4344,7 +4343,7 @@
         }
       ]
     },
-    "enum.wave:Signal": {
+    "enum.corpus:Signal": {
       "bytes": 8,
       "alignment": 1,
       "bits": 0,
@@ -4566,44 +4565,44 @@
     }
   },
   "dumps": {
-    "raw.chir": "0df91b392ad3f931aaf871ed9f46b5ee32a2afa128613ab4799c2c5b6473ce6d",
-    "opt.chir": "24d6c4f038ab739679a48da92c3b7703d3e79d81565a61f70b044a91daef6f19",
-    "final.ll": "b51aab5b9c70fd728ffee1c992116664c9c31a3db6996afa6152ee6e94eb48bb",
-    "ssa.ll": "0136c44323f8d1bae4adff833efded3c937a1d00e9aa7701a81400c19e46e1cb"
+    "raw.chir": "33359ca95bbea4529ace93ea577c8225af30d527b96173ef7e68092cb811073d",
+    "opt.chir": "e3f703b355587e733f219a72f5eeb11f9e1b91e69f12b8b92d44960b3bc16ab3",
+    "final.ll": "de7ddb612bd1001a6d40a03a3daa7972bd16361e36d91df518f205b2e2f9e349",
+    "ssa.ll": "014c488fb992ceede33bbdbba4e4d8935a23673d4ed76df1812d70317852b4d2"
   },
   "queries": {
     "smt2/chir/blendBits.smt2": {
       "function": "blendBits",
       "stage": "chir",
-      "sha256": "9aa1a7194950b8eec76374c9008cef8c2d35727b9ded399e7d46963bd12eb1f8",
+      "sha256": "6793fdfd6761ac7ecf1d0c7b4fa179ebe7a72ac98b8ba928cf1c69e1c09dd9c2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/blendBits.smt2": {
       "function": "blendBits",
       "stage": "llvm",
-      "sha256": "80d2e8ca24b9b9738cbde667a19c8f8341a0e98cecec3fbd0a1b8656c4eaf365",
+      "sha256": "2ee708870909df6b0e3f6b59cb49748a8957901b055b391b2072341f4e564baf",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/bundleSum.smt2": {
       "function": "bundleSum",
       "stage": "chir",
-      "sha256": "7635baec6819e972f88a70f60bc7a45b6f3a6325347898f78f2a71caeab181e4",
+      "sha256": "a0c587da282f76305225742a613a90f8380688aee6e1be3f8e230c3a174c6d70",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/bundleSum.smt2": {
       "function": "bundleSum",
       "stage": "llvm",
-      "sha256": "1dc7d39a26fd2547eebd44f59f1c7a24a2b25556012d6d921f28bad7f31cf862",
+      "sha256": "b7327143f51c231390564a736b586bcdc3df5905e59ae376e731c992e7b09a6a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/struct_offset.smt2": {
       "function": "bundleSum",
       "stage": "llvm",
-      "sha256": "d8cac85d9592f573e5a03b96fcaf5f73d2dd32d023f280d47ccb482bcee8e516",
+      "sha256": "b9cefc32e6703166dcf24620d2dfebd1f233ec7f1359f8d5d2e695139a2fa4ad",
       "expected": "sat",
       "mutation": {
         "before": "ptr %field, i32 0, i32 1",
@@ -4616,112 +4615,112 @@
     "smt2/chir/bundleTag.smt2": {
       "function": "bundleTag",
       "stage": "chir",
-      "sha256": "a685694b626f63548303144184cbd5dc699c48b2a777bfe0ed35b14725c09efb",
+      "sha256": "7db958fdaf1575a3f12cfd80d52df0ec83833a4f63b5f402dc1c7b727deff35e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/bundleTag.smt2": {
       "function": "bundleTag",
       "stage": "llvm",
-      "sha256": "c615872243724e41b46ebb436717a6f710adcc234f4130f656d9d382aba68c08",
+      "sha256": "6902c38eac5d552f5b1d9bd62f5210487436b1db6e857bfeb81310fd898ddae2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/bundleTail.smt2": {
       "function": "bundleTail",
       "stage": "chir",
-      "sha256": "655670a63e1ff361aadc9001b1290b82e6001aa82b4561b10f786a502b13c213",
+      "sha256": "116bd2aa6160525aae8af99c618b364fb955b2d54d49245f0fb3a248d7067d72",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/bundleTail.smt2": {
       "function": "bundleTail",
       "stage": "llvm",
-      "sha256": "183748eb7c1b9f77d6579705d704c00dbdbe99cbe337f6cb46f3156883636245",
+      "sha256": "c325f640211e3e2b96480cde7cf0fc6dfc919b08f85707ee5503b7a8b79832dc",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/byteFold.smt2": {
       "function": "byteFold",
       "stage": "chir",
-      "sha256": "404498af87547da5b09614fd15bc97f53fbb22f2dd083bf2b1b99ad8db1a4084",
+      "sha256": "6c535a457aed167397ec1b843d841b27ae3f90f36d109b0fb5963cfffb2aa5c4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/byteFold.smt2": {
       "function": "byteFold",
       "stage": "llvm",
-      "sha256": "3a68714a52a6867646f090a8e5803b5986f4c08ec87b6848cd778267d0bc521a",
+      "sha256": "78a2f3560b1ededd823ed38439bf35610dbf15565d527f80d279f050af27fe9c",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/byteFold.smt2": {
       "function": "byteFold",
       "stage": "ssa",
-      "sha256": "3534c8f06454b518abab10a616e08703f84fced8454132d5f97f4f040fce4e9c",
+      "sha256": "0f25316d510d87e182d1c8edacc2111e0729a432c57a7891e0a57d2f363e08b3",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/cellClamp.smt2": {
       "function": "cellClamp",
       "stage": "chir",
-      "sha256": "6072934e4ee716dcb871f7017854e1328aeecfa840030a9646864d72d382f615",
+      "sha256": "95e1ddbb30a5f0035fa1173b7618ddf3aa5a8e915302951a093f63d46b312e25",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellClamp.smt2": {
       "function": "cellClamp",
       "stage": "llvm",
-      "sha256": "5f45e1f6fee124ccb59db29be0f1b01304f4daa9debe8f2c7825ee079964f931",
+      "sha256": "8d4440d31268880d6a88ddd780f73a6739ee5b9778752aaa2e4c94ea2bc107f3",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/cellGuard.smt2": {
       "function": "cellGuard",
       "stage": "chir",
-      "sha256": "92827806014c806e05dad3532abf674cf62d1fdcba1a6123dfb73da901c5203d",
+      "sha256": "4aa1bace41aafed0386378e32ebe5db2fae5771b7110dcf63c46d64fb78c718b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellGuard.smt2": {
       "function": "cellGuard",
       "stage": "llvm",
-      "sha256": "794666ad7f9c90a409f0c589d1cae7a5759e9bd5b9b1d153cdf7f8aebeba6bea",
+      "sha256": "079867f951261019adfed840fcb5d2dd69ac531c36c2ce38ec4a045d5da35d1a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/cellPair.smt2": {
       "function": "cellPair",
       "stage": "chir",
-      "sha256": "bf316078e13ff65071900097f008eb21853fb74c3419a310bb746c2f9d0fedc6",
+      "sha256": "34e2b523cb854a90d1b64a1cf36a9a5d1c88436fad001b1e2abd300e7d499691",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellPair.smt2": {
       "function": "cellPair",
       "stage": "llvm",
-      "sha256": "3bab97c38313a081e298cea727872dc9b703b1831d9c74e5a82c0cc85f9bab2c",
+      "sha256": "b54e13aa741b974ca20ff0565271db73d1df95bfed6a016cc1a2fe1ff036f1a3",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/cellRead.smt2": {
       "function": "cellRead",
       "stage": "chir",
-      "sha256": "ac05301aa003c050d937744c5d365b3ca7a245dcfa3fb21d7cc1e5ba34807a32",
+      "sha256": "437123f095d11856b9e62fabf560dd8823c8a9265309b4c7e8e76e1830e429f6",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellRead.smt2": {
       "function": "cellRead",
       "stage": "llvm",
-      "sha256": "f0ad8f898d90b4eeb6ff03939766587cf89967a81ca66d2805afbba7b420ff6f",
+      "sha256": "265af1d8fab8a4dbee4b17c29d690c8f717b3d8271c2010046044b5758971e06",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/object_header.smt2": {
       "function": "cellRead",
       "stage": "llvm",
-      "sha256": "0b23b48a0807fa3b9cc2c00f02e26913f3e5b76230fc6c459cf1d073c24a4144",
+      "sha256": "94738f8f3a7234786501624fbe46011706bafa75c7627e7f5037d553259f65fe",
       "expected": "sat",
       "mutation": {
         "before": "ptr addrspace(1) %x, i32 1",
@@ -4734,21 +4733,21 @@
     "smt2/chir/cellSelect.smt2": {
       "function": "cellSelect",
       "stage": "chir",
-      "sha256": "d1e4bded7b67d240c2b7fc0141b512ac7df98cabe4901f8a26b9ed164ee782b0",
+      "sha256": "86eaabd3954d16f2857db0d1d5abd3f6ed4bf55853a79d60831b71f8c40ff376",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellSelect.smt2": {
       "function": "cellSelect",
       "stage": "llvm",
-      "sha256": "bd91010438997c299149ad242c0245268fe9efe689605e60e2ebeb1413a2ae03",
+      "sha256": "4484be2f9c8c3cf103c4f260838cb8bc9ed18f116eccba1c547073d9345cbc75",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/inline_choice.smt2": {
       "function": "cellSelect",
       "stage": "chir",
-      "sha256": "10fe4c5a224ea7fa624124705219c5616b9f84f07ff7a31b965afe3bd9bf384c",
+      "sha256": "19c0d462718ad789452756397d4b29e47eec05ed80c9a349123d846766a65977",
       "expected": "sat",
       "mutation": {
         "before": {
@@ -4757,14 +4756,14 @@
           "out": 0,
           "ty": "",
           "args": [
-            4769,
-            4778,
-            4779
+            4869,
+            4878,
+            4879
           ],
           "mode": 0,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:32:68"
+          "loc": "corpus.cj:32:68"
         },
         "after": {
           "eid": 207,
@@ -4772,14 +4771,14 @@
           "out": 0,
           "ty": "",
           "args": [
-            4769,
-            4779,
-            4778
+            4869,
+            4879,
+            4878
           ],
           "mode": 0,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:32:68"
+          "loc": "corpus.cj:32:68"
         }
       },
       "status": "sat",
@@ -4788,78 +4787,78 @@
     "smt2/chir/cellXor.smt2": {
       "function": "cellXor",
       "stage": "chir",
-      "sha256": "b43e7247dab6800c7bf208d0ab09726b49e54a5bb20216d3a723290a0c8be8a1",
+      "sha256": "7fc64dd5404882e52384894d8212b44ffdffa948ea5731ebc210c98694694553",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/cellXor.smt2": {
       "function": "cellXor",
       "stage": "llvm",
-      "sha256": "f3b54d623bdf5ea45cbda393a4a2bb91249de9cff7a31c1512c408f4535e3261",
+      "sha256": "f13561d9e6b14559558c6bbb6f08720af9c85788b7f674553b23baf15e7d186b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/checkedDelta.smt2": {
       "function": "checkedDelta",
       "stage": "chir",
-      "sha256": "02f581e4ecdf430932e4e6fadce6aec1af850e200b50fb5b251e67b7ac1960a7",
+      "sha256": "2ddaef38d75e6fe8758ff2325db39a29b0546e3923f6f2487b5bb6b05972fb3b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/checkedDelta.smt2": {
       "function": "checkedDelta",
       "stage": "llvm",
-      "sha256": "edc57bc876e9b50cab6a9b836b4d7a42e7ae829a0810cccfda70f9370d925cae",
+      "sha256": "84fd452dee0b02d7485e487d4fde55b22b41b3c949c0f1e5f5a3cce69a177af7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/checkedMix.smt2": {
       "function": "checkedMix",
       "stage": "chir",
-      "sha256": "a51e6a5038888618e307442e620ae7e468cbb380b7ac10c1f474744b290cba10",
+      "sha256": "f8ec20ad6d0fdbd056b816ed13e91d0fef3ac2c8ce25d284b423c25b8dcbb96e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/checkedMix.smt2": {
       "function": "checkedMix",
       "stage": "llvm",
-      "sha256": "d18e24d828263e7f032b9b56ff39576595937d5c01a1b073d93d6063fca34d4c",
+      "sha256": "7e6c284ce080415c31bd17fea69e4aa24c1d48830bee891d4e6313df9da82157",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/lost_check.smt2": {
       "function": "checkedMix",
       "stage": "chir",
-      "sha256": "6c0d5c553006ec67d434c909e60c8ac4763599fadcdefbef66372d3bc390f0fa",
+      "sha256": "82f706aed03a31076ea29d18f35d8e2f570f9c62f2fa4d0839129bec2a93ed3d",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 1476,
           "op": "Add",
-          "out": 6377,
+          "out": 6477,
           "ty": "Int8",
           "args": [
-            6369,
-            6376
+            6469,
+            6476
           ],
           "mode": 2,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:189:51"
+          "loc": "corpus.cj:189:51"
         },
         "after": {
           "eid": 1476,
           "op": "Add",
-          "out": 6377,
+          "out": 6477,
           "ty": "Int8",
           "args": [
-            6369,
-            6376
+            6469,
+            6476
           ],
           "mode": 1,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:189:51"
+          "loc": "corpus.cj:189:51"
         }
       },
       "status": "sat",
@@ -4868,50 +4867,50 @@
     "smt2/chir/checkedQuot.smt2": {
       "function": "checkedQuot",
       "stage": "chir",
-      "sha256": "63c600224ebf03e9e3a9bfc0f3401417f028db586b5b55876b7abad1d184b7be",
+      "sha256": "5608709b0f340c66419ff24a411aed27bd7a918d5aa609d906d4072a536720ef",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/checkedQuot.smt2": {
       "function": "checkedQuot",
       "stage": "llvm",
-      "sha256": "395dd48ca17d8914b6cffe8c52bb221143ba64768ee398ae51e29efa8ba049d9",
+      "sha256": "d7b5bf3dd84fa8431ea2e25902fffa37ad7872fcfade71ace9a2258bc28a32a6",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/div_overflow.smt2": {
       "function": "checkedQuot",
       "stage": "chir",
-      "sha256": "03cc3a02884a370be381a516e56e8842271f43151ff1f213c7945c1f82bae6c7",
+      "sha256": "4ea24418faf2660d07c8c61a300bf599d419816f950fe7a256665f5cc7719dff",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 1462,
           "op": "Div",
-          "out": 6356,
+          "out": 6456,
           "ty": "Int16",
           "args": [
-            6350,
-            6351
+            6450,
+            6451
           ],
           "mode": 2,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:185:54"
+          "loc": "corpus.cj:185:54"
         },
         "after": {
           "eid": 1462,
           "op": "Div",
-          "out": 6356,
+          "out": 6456,
           "ty": "Int16",
           "args": [
-            6350,
-            6351
+            6450,
+            6451
           ],
           "mode": 1,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:185:54"
+          "loc": "corpus.cj:185:54"
         }
       },
       "status": "sat",
@@ -4920,42 +4919,42 @@
     "smt2/chir/clearBit.smt2": {
       "function": "clearBit",
       "stage": "chir",
-      "sha256": "f0a74be12b733a16ae049e4571e85e9dddd88b8a4f10ddeb075a75b654340311",
+      "sha256": "fe4f31538d8656455aa6ded7faa4b4ccb5466caf17d972576e82eff7b7a06992",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/clearBit.smt2": {
       "function": "clearBit",
       "stage": "llvm",
-      "sha256": "6b5547c9a72b6733ea4e67e349578cf52ac78e32d34bdc258b902cf9b2c97f1f",
+      "sha256": "ac4d25d6260a5464830d7914fc73f1b11684b4417224877c1cc0e92f89666045",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/coupled.smt2": {
       "function": "coupled",
       "stage": "chir",
-      "sha256": "6cf67adb53a6f8349a59223c492b55f9786a026484b8f3fc8d8a33533f20c1ae",
+      "sha256": "05855a2e0224059c10fb851f8fe423ce6504cb7766d1233d01317b60c68036e0",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/coupled.smt2": {
       "function": "coupled",
       "stage": "llvm",
-      "sha256": "1966ee7ecf7cbceb388f1a73a7b21722cad7418c3043c50c7841b4ccc1e0661b",
+      "sha256": "c82989d565934052c400ec45292b7dabc5acda64a8e62fe6c99316b38744db49",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/coupled.smt2": {
       "function": "coupled",
       "stage": "ssa",
-      "sha256": "d928d50e9fd03c64b2c5b8063d3fa24914a77c6e2d1b0d8ce6b560774c1acbca",
+      "sha256": "9c4777f1a09bf935a62b139908d5ac5aa0bb835d9406982b71d577561bacda14",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/phi_backedge.smt2": {
       "function": "coupled",
       "stage": "ssa",
-      "sha256": "e37f7db1a470f3b1b9f99e9f3a2fdbe5efde130a9e968e864e497d1206956e36",
+      "sha256": "faae9f6641701c34172002006911b81dfe4dc06ea30ebc8f8c543d2fcd5efe1f",
       "expected": "sat",
       "mutation": {
         "before": "[ %b.0, %bb4 ]",
@@ -4968,35 +4967,35 @@
     "smt2/chir/crossShift.smt2": {
       "function": "crossShift",
       "stage": "chir",
-      "sha256": "b6073f81a59bc8d02b8530ebbb1aee862c249b11ec52f2846fac4537be00f336",
+      "sha256": "5c6a06cc4f662d32934d2542aba6f1a4a3658c7a838d81c2b31340a77b08773a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/crossShift.smt2": {
       "function": "crossShift",
       "stage": "llvm",
-      "sha256": "a9fa0922d378a5cd9a514a9a66a75d863d2305a84443845c179599418cf27dad",
+      "sha256": "9e4bfc1e95c5d78e1d0418325e622d1341bdedc3cad911403ce2ed567377ba31",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/divBias.smt2": {
       "function": "divBias",
       "stage": "chir",
-      "sha256": "3c4416b0ef1926f011c112ed2dc99c19f198490bd70294d03cdce22e350972e1",
+      "sha256": "152aa76f138afc45a837b33b3205f1f99b220d20e0472d2a8dfc8ef5d9e50ea1",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/divBias.smt2": {
       "function": "divBias",
       "stage": "llvm",
-      "sha256": "123db20edf2f0e74deba0aa3b5609e78eea25951cca944cf6287a9af4a876715",
+      "sha256": "4d5ec6ab23f2a41379c16fdbeb2f26541d6340d3c029871c162ed95fac103db8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/div_signedness.smt2": {
       "function": "divBias",
       "stage": "llvm",
-      "sha256": "e26ce0c7eaa58885b6fb80c469382bcbf508e147bff2d5693ebff123b6875068",
+      "sha256": "4cc8592d61ca41c122c47ed63774b12b5f335465fe8b540833b872f669bc833e",
       "expected": "sat",
       "mutation": {
         "before": "sdiv i16",
@@ -5009,56 +5008,56 @@
     "smt2/chir/divLoop.smt2": {
       "function": "divLoop",
       "stage": "chir",
-      "sha256": "faf1d57bb93a21e8b20731e9d6d2654084dc2f70c0f98f32e58ac988f5fa1ad9",
+      "sha256": "55e34098d98143ae0e22d6360678c16d2dd741b257f1ac11d4b94dcc25956591",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/divLoop.smt2": {
       "function": "divLoop",
       "stage": "llvm",
-      "sha256": "0c0466f6c2523d2b54726c0080b12a59d7b26839774852a4d423a08cfd46d364",
+      "sha256": "531afe47e2b03b03c7150172bb1186dd2ae5fd1939a41eec356ea49ca8ec7361",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/divLoop.smt2": {
       "function": "divLoop",
       "stage": "ssa",
-      "sha256": "bb54b263968879f1ce615517f8bab5de34a7707197ce3306386c5f63e9f4481e",
+      "sha256": "103273401763998856cbbfe1916779aebdafcbac9f2082876f6f04f279cbe988",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/divMask.smt2": {
       "function": "divMask",
       "stage": "chir",
-      "sha256": "dd24499c736ae4c325921728a9df1cc13492f9fdaa12d5954eaa155cda9d3c3d",
+      "sha256": "24fa3e9c4ba18afcd7c575bbadebb3293689a53e49a15a3ad003b5073b708d51",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/divMask.smt2": {
       "function": "divMask",
       "stage": "llvm",
-      "sha256": "07f80a9894f8b09329f8a33ada9b78dd73d3fb4cfd33913c3fad082ec6b4b9da",
+      "sha256": "a4bf62c832cda88654d324e1d16b6478dec84d3aaa584ea81071ae4214daac91",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/divTest.smt2": {
       "function": "divTest",
       "stage": "chir",
-      "sha256": "356e859d4d4cfde5c5344fea7415fbe6fd68839762f5748b7fbe681953d714f9",
+      "sha256": "1ff9f5d75f8da514b14e786a0d64060a634886bb77b39b4cacb00e3c59b28e39",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/divTest.smt2": {
       "function": "divTest",
       "stage": "llvm",
-      "sha256": "62a977bc637111748f858f774d297250d0b5f001160727fc83183be624f298d6",
+      "sha256": "291a692cfb72f745768b1c4ee3ade1949e918e29aacf041fb1d675b7c2e1125a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/min_divisor.smt2": {
       "function": "divTest",
       "stage": "llvm",
-      "sha256": "dcfcabc1585c14d79677c58c47cef134100a9887fe56553bbab36cd6e60ea0d1",
+      "sha256": "a1051a58fcffaf410107a9ece19237b4c7491bbe00af7ffd98c1deb0f0b5c695",
       "expected": "sat",
       "mutation": {
         "before": "store i8 -128,",
@@ -5071,70 +5070,70 @@
     "smt2/chir/downTo.smt2": {
       "function": "downTo",
       "stage": "chir",
-      "sha256": "ecd8cb6664a0167e070a39d8829bc38bd5a78a4e6634c98b8ad60fa80b210498",
+      "sha256": "4ec9e4aaa53a84ff63fd78ddfe4b7d2827db80c3954e9cb768f241631b2b6a86",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/downTo.smt2": {
       "function": "downTo",
       "stage": "llvm",
-      "sha256": "c5593d2974fd948e130ae0e14b7258d4c973f7c68b90c4ba24fee004a20298b0",
+      "sha256": "2e802e79ca43b4bae039cea9ac7d8a48725badcf6081254355a9083fe5b0ebf7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/downTo.smt2": {
       "function": "downTo",
       "stage": "ssa",
-      "sha256": "feeddb2aae1ec2a38a36b63a3c4ce0809eed9deebbe95593128c0fa50bd03475",
+      "sha256": "3363e3291c55e801b01cf74082a45f38545546f3864d83bf32065e11e6aae771",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/duoCell.smt2": {
       "function": "duoCell",
       "stage": "chir",
-      "sha256": "410f05f4cfabdacf7583f990bcfbe059122bb56131d2db0d73975650ef12e3ae",
+      "sha256": "2b0a54810e5c31c20e3dd3e06e05ee5876b4a8cffbbd22ab9933e442ad130b15",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/duoCell.smt2": {
       "function": "duoCell",
       "stage": "llvm",
-      "sha256": "f48e7940c72389442136a9a39f9d0e8e1b8b0af9556a69db84a00a78a0bfe287",
+      "sha256": "2386977f8e491d2a63593b0d298c7980a9e9c4b076050fa0f7372fd08e0557ce",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/duoDelta.smt2": {
       "function": "duoDelta",
       "stage": "chir",
-      "sha256": "f045f1c23d014aeba653a453d886c3838255c48b81b41c8897d817f612fd9409",
+      "sha256": "de95aa2ac4011ccb60b3a8225e1c964590eacf5f34ab85d3ffe28096aca36951",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/duoDelta.smt2": {
       "function": "duoDelta",
       "stage": "llvm",
-      "sha256": "998a459b66c0a2be761fb65e8cd9c15307416afd46d21caddeb08f8cc643493e",
+      "sha256": "65a82693e298750bde8d2c3a1a750ad0ae1c9b1cf456cd12b89a6b0ab196d64a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/duoMask.smt2": {
       "function": "duoMask",
       "stage": "chir",
-      "sha256": "d639eaab4c6a790317f55d7d43bac0aa6637d5200a0d7f59ccc1561df92151fd",
+      "sha256": "7b41ef3a48f7972a112de2a911a37b7799fd39568e0540026d449657032af5d0",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/duoMask.smt2": {
       "function": "duoMask",
       "stage": "llvm",
-      "sha256": "08c16a3adf7467892de49300b0425183f0cd038e6f97f4c9850be2d2d4ba150f",
+      "sha256": "fec04fb38161c30d9d3be06452341230abeafc222f0ba8438a65a9dba72bab49",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/generic_field.smt2": {
       "function": "duoMask",
       "stage": "llvm",
-      "sha256": "14dd3beafbe905670e0ef59f586f12416927b13c6e18e87c42dca8347489dc1f",
+      "sha256": "49e614b6d47bd1ad20dccbd3750c7b2839733f06f516676e50640f5b0e326e5b",
       "expected": "sat",
       "mutation": {
         "before": "ptr %x, i32 0, i32 1",
@@ -5147,50 +5146,50 @@
     "smt2/chir/duoMin.smt2": {
       "function": "duoMin",
       "stage": "chir",
-      "sha256": "a852c9f14b88d55d80a4d885cff7290dfa92515a2fe398298474546034ac6691",
+      "sha256": "160caf589884f4af2d07aa6b5ef0ab24f831c5fa1c1a07b0efe5138342f6b812",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/duoMin.smt2": {
       "function": "duoMin",
       "stage": "llvm",
-      "sha256": "257f9242268356652d42969c69a8f19006ad00b98b4db6c27c648cb1dd65f27a",
+      "sha256": "f4bcfec9673363f651c6600a06c9f297eddffd7229372cd140d6805326581df4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/inline_min.smt2": {
       "function": "duoMin",
       "stage": "chir",
-      "sha256": "5d0a9fedc41f84143da16c69fe361bf8c1436c56725f5b29ee4662685a724556",
+      "sha256": "7fa75118c5a87c0ec5b98ed0d058728608ea844a761ae957b4e15276670b55f2",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 999,
           "op": "LT",
-          "out": 5758,
+          "out": 5858,
           "ty": "Bool",
           "args": [
-            5760,
-            5761
+            5860,
+            5861
           ],
           "mode": 1,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:119:51"
+          "loc": "corpus.cj:119:51"
         },
         "after": {
           "eid": 999,
           "op": "GT",
-          "out": 5758,
+          "out": 5858,
           "ty": "Bool",
           "args": [
-            5760,
-            5761
+            5860,
+            5861
           ],
           "mode": 1,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:119:51"
+          "loc": "corpus.cj:119:51"
         }
       },
       "status": "sat",
@@ -5199,49 +5198,49 @@
     "smt2/chir/duoNarrow.smt2": {
       "function": "duoNarrow",
       "stage": "chir",
-      "sha256": "e46951b43189d6bb208f874790988247325829ec9b85434a02687f1a1fc2a54c",
+      "sha256": "7f3e92d12c85d96b3017bfac7cdcf2cca1b29a4bb1cc3aa1a775320f9f96e5a4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/duoNarrow.smt2": {
       "function": "duoNarrow",
       "stage": "llvm",
-      "sha256": "d0f92d3850a6b6e6fde768a9d9ccfc0d7802d1bcf53bc9a17e20bf2f0e9134bd",
+      "sha256": "ba8471e10073dc07ac0de7a55399825af9ccb47081e1863b0389e78d6e212f1f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/duoPick.smt2": {
       "function": "duoPick",
       "stage": "chir",
-      "sha256": "7d973a298dc4a2ac9ce5bbdaea5982dc6394d92e42d78b5b6f81c479d81e68e0",
+      "sha256": "dfdbff3acd42675f43c86479a916b44114c3dc40274eab06de504456d5c2a126",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/duoPick.smt2": {
       "function": "duoPick",
       "stage": "llvm",
-      "sha256": "c22dd58791f535f103a7b6643e645012f8098df022d0f968a2d35e75bfbd679b",
+      "sha256": "afbe47f93992b27446195100d46c5c126296d12f94bb9c0435405f7f2e8f468c",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/floorBits.smt2": {
       "function": "floorBits",
       "stage": "chir",
-      "sha256": "5259a083fa9f55b9a79236e9b170285790587c917248b73256450e9751acf9a8",
+      "sha256": "7692046aca791d18c4e431f66e897dbe2dc426dd10a234c274ca4246da351f6e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/floorBits.smt2": {
       "function": "floorBits",
       "stage": "llvm",
-      "sha256": "f90d8de59140cf9b4f14d77890c195cc0670f14bcabbd6fed908b44a732b0613",
+      "sha256": "714fdae2e2aa173f2f6b0e8d28d3ff78b091fcfd2d752698f78a5bdd5e86266d",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/sign_shift.smt2": {
       "function": "floorBits",
       "stage": "llvm",
-      "sha256": "18ea6d767f81d1e731e3e3809090d78aba2ad15996a36de0833b0d14e2fe6a3e",
+      "sha256": "19bd632234e3207f0ccc1d6e7ae8151c24222c01c280bf93ee0a7d4ff2fccec1",
       "expected": "sat",
       "mutation": {
         "before": "ashr i16 %x, %trunc",
@@ -5254,97 +5253,97 @@
     "smt2/chir/guardedQuot.smt2": {
       "function": "guardedQuot",
       "stage": "chir",
-      "sha256": "2bf7521ab1d3568b95190ca5cf74362de643dfd4efea4bb459063e97bc3bddc1",
+      "sha256": "68a132c04748a76ca8c05d73ed5fb468b8b1997d544baf1d01f919ea08f5d992",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/guardedQuot.smt2": {
       "function": "guardedQuot",
       "stage": "llvm",
-      "sha256": "c5b763dd96483d73096cd94e28ead207e38ac52b7fdede58bdd020c9fed94f6f",
+      "sha256": "5ad06569f8498c25238bc2412564ff42571072234012c6ea63aab19c91d9bbb1",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/highByte.smt2": {
       "function": "highByte",
       "stage": "chir",
-      "sha256": "cce480b96d03addad5ef5c27bc8077549a9f7e9a9f150c430ff5f4b8f1f82920",
+      "sha256": "eb8715a4f6e129e18256c6758b93e95f32213af04f006a13a7a261d7c0ab6cd9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/highByte.smt2": {
       "function": "highByte",
       "stage": "llvm",
-      "sha256": "1da3e0551a1728fbfbcde0c4e307e31146223387699b3eec7a195749505e7fea",
+      "sha256": "d642da74247161a40c95e381c70402d767a156a5f43059b1d27eeb339b248795",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/innerCount.smt2": {
       "function": "innerCount",
       "stage": "chir",
-      "sha256": "9cce4b777c8bc48904e9d88796b65186655d479422322fa83aac6ccdf3e1eeec",
+      "sha256": "355b729bad8fb59e608e30cddbca9591bc20c70a257a9c8edb6fe5979df6b693",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/innerCount.smt2": {
       "function": "innerCount",
       "stage": "llvm",
-      "sha256": "1ba7bde72d7018668c6dfb16f1c5915fa9706939ac384b3a362020e5e1da55b3",
+      "sha256": "bdfca6dcfab7d284b5b5efa1645ed1cf765d3c0dea5d1dd741e1d056c7a38eb8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/innerCount.smt2": {
       "function": "innerCount",
       "stage": "ssa",
-      "sha256": "d44671917e7d7d24ca6e1bf0667530e7804300618d5f85d5d84236910d9042dd",
+      "sha256": "934c90904e517e26185a3b9183471daf6607c2412a9d9347e4ae5f143ebe6643",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/leftMask.smt2": {
       "function": "leftMask",
       "stage": "chir",
-      "sha256": "955e607efe25720e4a84f99a23ccfc3ac3e322f47348d3e069c8b3d8232af239",
+      "sha256": "0cec09b03e7f47017899f43429b821106e48894684061a354479adef60f6014c",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/leftMask.smt2": {
       "function": "leftMask",
       "stage": "llvm",
-      "sha256": "fb6504ca8e0a1125352e2ff1dda6cd238d598f54f704710c32382d3a8fdb340b",
+      "sha256": "1af33f76e0bbf481735bb92f255945c414e0490ab0d6183fd68f55c0ee63dc3a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/mask_fold.smt2": {
       "function": "leftMask",
       "stage": "chir",
-      "sha256": "1b9cd7dd5b7f8b1ed59978b4aa07738491442438e87b583c73bf8218f10bd5fb",
+      "sha256": "b82442d1ad0ab25ffd3dd7f6253af215de399c0db3a2e219af33bf3c9bc33aa5",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 1394,
           "op": "Constant",
-          "out": 6260,
+          "out": 6360,
           "ty": "UInt32",
           "args": [
-            6259
+            6359
           ],
           "mode": 0,
           "extra": 7,
           "annotations": {},
-          "loc": "wave.cj:176:62"
+          "loc": "corpus.cj:176:62"
         },
         "after": {
           "eid": 1394,
           "op": "Constant",
-          "out": 6260,
+          "out": 6360,
           "ty": "UInt32",
           "args": [
-            6259
+            6359
           ],
           "mode": 0,
           "extra": 15,
           "annotations": {},
-          "loc": "wave.cj:176:62"
+          "loc": "corpus.cj:176:62"
         }
       },
       "status": "sat",
@@ -5353,49 +5352,49 @@
     "smt2/chir/lowBit.smt2": {
       "function": "lowBit",
       "stage": "chir",
-      "sha256": "bc0aff53711347043c7b8eb8bcc0eccccea311b2c0015085cf997f1a568bcae5",
+      "sha256": "b397cf740cd58725859c21b91238201476129df76a355f4e0e13aafb1fc2730d",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/lowBit.smt2": {
       "function": "lowBit",
       "stage": "llvm",
-      "sha256": "4efb57328ffbb7c73fde85695780e8d6eb03b01f96d6d2f772886f4ca64fd7e0",
+      "sha256": "45d9877f7360d4cf31419a705d225d0c02762a2cabf9de5a0709f7243a56d413",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/niche.smt2": {
       "function": "niche",
       "stage": "chir",
-      "sha256": "267d930e66016e9746ae981e18ba0ef980d237e14d09f53497832054cae536ab",
+      "sha256": "1b569f2a78608002bc8973a1cb3c8ec028f2035aa79203325c8b7a1d291eb0fd",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/niche.smt2": {
       "function": "niche",
       "stage": "llvm",
-      "sha256": "69733f3c088d9501e62a46326f6f59f96cb7d16349dd517a0323fd3370a75f94",
+      "sha256": "8aba42eed1fc2e1464eb96e340b0726d6f899d717e8cf9738c92a73eaa4ebc05",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/nicheFlip.smt2": {
       "function": "nicheFlip",
       "stage": "chir",
-      "sha256": "9209c4b6e968f72a5f799c9366e9a4179a8e10e01f0e9332f21b8c5e7803aa6f",
+      "sha256": "dabf56090e5c5208fd9ae0d2828b6ab59c8893d366d8871b86e25c5199eef2f3",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/nicheFlip.smt2": {
       "function": "nicheFlip",
       "stage": "llvm",
-      "sha256": "391a500631928f65b2aba8890c4b1cbacb01320499a323497149e52a5a590a5e",
+      "sha256": "b16274d96857f18e95529749649026f17e324d3d1b8288a60aded9e92e1aae69",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/niche_null.smt2": {
       "function": "nicheFlip",
       "stage": "llvm",
-      "sha256": "e381191231f6e4b5cf6fac3992faa648a74651e3d2c4ec565b56ab6500348c46",
+      "sha256": "2be561aa83d649db98b78b2970023b6e8def069e8aac54a06309033351adb140",
       "expected": "sat",
       "mutation": {
         "before": "%0 = icmp eq ptr addrspace(1)",
@@ -5408,63 +5407,63 @@
     "smt2/chir/nicheGuard.smt2": {
       "function": "nicheGuard",
       "stage": "chir",
-      "sha256": "a17ad130df9f5a6a9576427488338db8cffa2b71630ea3685c6abe1aac359d9c",
+      "sha256": "0354f8c14904a2637a4d7946421b0309eeedc7b5935487fc0a079f52e6253e98",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/nicheGuard.smt2": {
       "function": "nicheGuard",
       "stage": "llvm",
-      "sha256": "19c7eb89789b51022bc553be50341a8536ebd40e822690da6323add87e69baae",
+      "sha256": "3b2b8c14fb9ef06bed2934766b0e0afe3446b43ea7821989254fb4308d1df059",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/nicheTwo.smt2": {
       "function": "nicheTwo",
       "stage": "chir",
-      "sha256": "c329c6912378dfcca4d0a0cccf8827c3000a86c66ccd5e42dd6ac4f7a0b0c158",
+      "sha256": "2164bc63605d583b9429a679999ab0093162c9fa8958469669e4dd74b32204f9",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/nicheTwo.smt2": {
       "function": "nicheTwo",
       "stage": "llvm",
-      "sha256": "16bd40e63c1724ae7f04a835b357cd4586e7400b0bbe8f9df6c0fe278a83a4ff",
+      "sha256": "9d8eba263db72fe2ea740c19f88584ed5ec378a789d86769152131ebf5f9f6af",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/optDiv.smt2": {
       "function": "optDiv",
       "stage": "chir",
-      "sha256": "875af8d0394c6bb3c2cdfa8c668b9b1bdcddc51b15cd1156e26303c37b946850",
+      "sha256": "fd00657f937f92d82202c869582752f834cf3eb36ece771163c3f6f496eae4f3",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/optDiv.smt2": {
       "function": "optDiv",
       "stage": "llvm",
-      "sha256": "4322eee9d6803b95b032bc832f3d94da931db87118655ced8abb2a6a56a13e3b",
+      "sha256": "76a3f247facda87662554340838950aa194d0b30155686d3970a5362c57cfe42",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/optMask.smt2": {
       "function": "optMask",
       "stage": "chir",
-      "sha256": "a2298e77184b7430439432d4214be76f5428eaae8d452f7eef4ef022a5a672ce",
+      "sha256": "c3b63eaba0f87b869b9c515ca82e5fc5033b9e9e18a86673ae90c9c482039f93",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/optMask.smt2": {
       "function": "optMask",
       "stage": "llvm",
-      "sha256": "638dcaf5a034f13b8d1a5b7b4b58c7627f98832ef4c1298a4c8d1fe96d35efb0",
+      "sha256": "60cd7a3d8a1aedf48aa9a775e25d6a69b1823386596e4209ffb4db2355692736",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/option_offset.smt2": {
       "function": "optMask",
       "stage": "llvm",
-      "sha256": "615517536848c7a39dd7111a4bcd1ae7ef856a110ead3165e4acf29d2f989642",
+      "sha256": "58d6c9a518e278bac7693d28b6061bd4dc220b31c8029f2e6cba1c5df4032fb8",
       "expected": "sat",
       "mutation": {
         "before": "ptr %x, i32 0, i32 1",
@@ -5477,78 +5476,78 @@
     "smt2/chir/optPair.smt2": {
       "function": "optPair",
       "stage": "chir",
-      "sha256": "f9c7fec8d1892f16347852e500b13ae69bc8853ed127860e31de831ff8fd99e6",
+      "sha256": "dec559350760ca4d1d9c7089ca25a941ae59233008c9efbda2d184a05d0e887e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/optPair.smt2": {
       "function": "optPair",
       "stage": "llvm",
-      "sha256": "f183ccbc028c26bec7152cc3c7e634dd6ff2cecb5858ae2913b9e3ddaaeb25e9",
+      "sha256": "1ea9758ff23f6719399d4cd4582f0911f34a05c2dc32b3ddbd2a63de3380db6d",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/optPositive.smt2": {
       "function": "optPositive",
       "stage": "chir",
-      "sha256": "28e21e8ac48175cdc158ea5bcc32da9a55234e731c1430913bbfd1c80ab0ccf0",
+      "sha256": "bd7f65793e3e3a9c4294be46fa6ee9a31fb56e3629e15ceeb1c9588c9cac04df",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/optPositive.smt2": {
       "function": "optPositive",
       "stage": "llvm",
-      "sha256": "c19b94b1bfb3106ba93e0a571404689c41451f40452d26fc5e19719642ca33c4",
+      "sha256": "649e6646764223d959cfb5f6b922bed6963aa865cde58d9b3ad62afad769507e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/optTest.smt2": {
       "function": "optTest",
       "stage": "chir",
-      "sha256": "f5265aa6aea933aa760db62fe6d50c8e761506d37fec1e4292dd2072630b89e5",
+      "sha256": "81b88a114ef8aaf68ef1481a038ae7f4160c9c39fecf3b011e7c29984514ad84",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/optTest.smt2": {
       "function": "optTest",
       "stage": "llvm",
-      "sha256": "c0e15ea4c1f973b2a546e8975951a4fed21e6f727937879ee6f50454b339444e",
+      "sha256": "df33cccef281ca113107fd659dc1bc82815a4083eaaa42f62983e2af57c7ae35",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/option_arithmetic.smt2": {
       "function": "optTest",
       "stage": "chir",
-      "sha256": "46b869915e1ff7a7d59b5e1d5d2378d4b656345388865be7bfadb67a2405d4c9",
+      "sha256": "234f6f3dc60ffc518d9ba52d5a5c500e93669c450ef7d65f74a285985e672c0c",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 306,
           "op": "Add",
-          "out": 4906,
+          "out": 5006,
           "ty": "Int16",
           "args": [
-            4903,
-            4905
+            5003,
+            5005
           ],
           "mode": 1,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:40:75"
+          "loc": "corpus.cj:40:75"
         },
         "after": {
           "eid": 306,
           "op": "Sub",
-          "out": 4906,
+          "out": 5006,
           "ty": "Int16",
           "args": [
-            4903,
-            4905
+            5003,
+            5005
           ],
           "mode": 1,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:40:75"
+          "loc": "corpus.cj:40:75"
         }
       },
       "status": "sat",
@@ -5557,49 +5556,49 @@
     "smt2/chir/phaseIsOpen.smt2": {
       "function": "phaseIsOpen",
       "stage": "chir",
-      "sha256": "84fd3e508183190fd8b04cc3d7f5549e9c85fc6b5d5809ca0765deadf20304f7",
+      "sha256": "1674a2d4f03a7351da34fd47361afc066374cc06baae5bc538fa66a94e5186cf",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/phaseIsOpen.smt2": {
       "function": "phaseIsOpen",
       "stage": "llvm",
-      "sha256": "8cd40aeb621c088bb74dabd72fe3bdc0c104c2c046d90f7ebb395affcb9991b9",
+      "sha256": "668d59034adc9ad8f50708f35ebd86a561b2b68e97bf12bc38f18d74b04ff83c",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/phaseMask.smt2": {
       "function": "phaseMask",
       "stage": "chir",
-      "sha256": "dc6a5e54412744f52a7d5d6dcd0b1db6940f30c7e27327047d9f03f24fdfafbe",
+      "sha256": "14fd18ab766f6ad9c874553644ecbadd1ef50d3e1e330e8986422cf0c364f8ea",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/phaseMask.smt2": {
       "function": "phaseMask",
       "stage": "llvm",
-      "sha256": "d89b053c1ef0a4d85f2a162345cf327f6f8a4c4b71ffbb36105e2a8c10fa3eed",
+      "sha256": "04b4b2a410bbf07a79aeed86df7027ccb23ae9265132457729718c58ed36b85f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/phaseScore.smt2": {
       "function": "phaseScore",
       "stage": "chir",
-      "sha256": "28921be91e41d8c156f4026afc44ace7b3951a248137a530090aa250aeaa01dd",
+      "sha256": "aafbc3b46df9d88e3ed084422e7599a2412367f9758616090f585fd57440c91b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/phaseScore.smt2": {
       "function": "phaseScore",
       "stage": "llvm",
-      "sha256": "d556da606d472d369291b2c6d97f470561a9799c61e57c1e59b1d08ef9cf954c",
+      "sha256": "9a9dea5a91e3ad1c599927a812e18855f223218d7ca9569f33ad669e7f0cb68e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/switch_map.smt2": {
       "function": "phaseScore",
       "stage": "chir",
-      "sha256": "ac43569402b50f79af438f02bbfd0e5b4efa0d09d4d8419bc7b8f38c4ad700d3",
+      "sha256": "b3e9334bc7efd8faac6ddf60c9173f7d9a76544244593b6027769293f3846d4d",
       "expected": "sat",
       "mutation": {
         "before": {
@@ -5608,12 +5607,12 @@
           "out": 0,
           "ty": "",
           "args": [
-            5327,
-            5345,
-            5329,
-            5333,
-            5337,
-            5341
+            5427,
+            5445,
+            5429,
+            5433,
+            5437,
+            5441
           ],
           "mode": 0,
           "extra": [
@@ -5623,7 +5622,7 @@
             3
           ],
           "annotations": {},
-          "loc": "wave.cj:99:43"
+          "loc": "corpus.cj:99:43"
         },
         "after": {
           "eid": 665,
@@ -5631,12 +5630,12 @@
           "out": 0,
           "ty": "",
           "args": [
-            5327,
-            5345,
-            5329,
-            5333,
-            5337,
-            5341
+            5427,
+            5445,
+            5429,
+            5433,
+            5437,
+            5441
           ],
           "mode": 0,
           "extra": [
@@ -5646,7 +5645,7 @@
             3
           ],
           "annotations": {},
-          "loc": "wave.cj:99:43"
+          "loc": "corpus.cj:99:43"
         }
       },
       "status": "sat",
@@ -5655,77 +5654,77 @@
     "smt2/chir/recordAdd.smt2": {
       "function": "recordAdd",
       "stage": "chir",
-      "sha256": "5214a250e04ecabbbeb581b53b5c3bd1e20c43238accba00e88d6a3186ac3da4",
+      "sha256": "dcc6aa1c81ef53fbdc6f44711f33c8c11cf7a45d3350042d540a2ee7c4f6a610",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/recordAdd.smt2": {
       "function": "recordAdd",
       "stage": "llvm",
-      "sha256": "690b78c4768ae72b771517eb2655d1fcca1f45480bec147c975d11f296270ca0",
+      "sha256": "9fc42084a6bc553e2872756ea96330787e51650dddc875a5116932512a17dcf5",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/recordChoose.smt2": {
       "function": "recordChoose",
       "stage": "chir",
-      "sha256": "7aa3021ed8177333f3df6c955cd0b056adb70e67ff44ae61d14f02436d4dac9a",
+      "sha256": "536091eef14c611f1c19c8b82603086f80c771d64af308fe2df0933de3a28a02",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/recordChoose.smt2": {
       "function": "recordChoose",
       "stage": "llvm",
-      "sha256": "a3b045bed9aaa7d27a5856fc4b3addb5f681de748639b21f3ae4bcdeb8ffe891",
+      "sha256": "bd68a4351f769edfdd5a53c36222793866a3fc85adb83177e291d842cb9da897",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/recordPack.smt2": {
       "function": "recordPack",
       "stage": "chir",
-      "sha256": "1594d4d827c4ca89aba99a997890d7ba08de1a1f945db3de48d3bccb0cd0c157",
+      "sha256": "9f384f48dabd0e504495cc578bb727b3258d4b6bde3a906d32d13eaee7d0071f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/recordPack.smt2": {
       "function": "recordPack",
       "stage": "llvm",
-      "sha256": "a62845272b0e1853889b89966703119b958b5e6dc687d3aacfcac0fbfb308827",
+      "sha256": "95508ef01ebaab497a7c421dce81232d59e576f09502f41135c755d196108817",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/recordSign.smt2": {
       "function": "recordSign",
       "stage": "chir",
-      "sha256": "39c99655064789aaba43022d0a274da69a9fff6a386b2f6d4ff42a69ef7ff01c",
+      "sha256": "8bd0b4584fffce1a18b5843196b37a27e8b1c9e18b012bb36686836a12220d90",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/recordSign.smt2": {
       "function": "recordSign",
       "stage": "llvm",
-      "sha256": "a4f318415f853a801ddc83b3660fca9c6a12a6e6a6eb63eac33e33eb42d1c39b",
+      "sha256": "690df8c900a04daa163cdc0f144179d745832ad5dad21148fb3671d358489dfb",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/remBias.smt2": {
       "function": "remBias",
       "stage": "chir",
-      "sha256": "019790dc7230eeb02bb767676934ceacd28d8247906b7f7826d1eb0245253d3f",
+      "sha256": "75f6244917f1867e2af0ec3cda361ede634a3621becb20661bd87ec599e7c7f2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/remBias.smt2": {
       "function": "remBias",
       "stage": "llvm",
-      "sha256": "63c9a6ef5a306a95cb7c6f9619555e715f581dad97b5d46acbf9b053e3c96b47",
+      "sha256": "274404ba7feb701a4cc08cc29e827435a7993a309e7638440db4f4392aba063e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/remainder_sign.smt2": {
       "function": "remBias",
       "stage": "llvm",
-      "sha256": "a2b2a8a45ce90094bca1b0d4004351bd7c1a52860795fe3f1bb80bf3ddef377f",
+      "sha256": "9583154b20b4d2dc351cbe2bbd9e6a07e851e81a30e094790a18a66a7885af80",
       "expected": "sat",
       "mutation": {
         "before": "srem i32",
@@ -5738,69 +5737,69 @@
     "smt2/chir/remByte.smt2": {
       "function": "remByte",
       "stage": "chir",
-      "sha256": "b28479ca2773d53f2b7083a84fe29d9ce7a7b28f2b6945d8a8cde00af3a03293",
+      "sha256": "ce7571a59d86fb026743b947d26bfc664c1b56e10eadecbf010b6b73d373c98a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/remByte.smt2": {
       "function": "remByte",
       "stage": "llvm",
-      "sha256": "af46bb2ee0455b9ee036b2646deb58cf95e3084c02c93592e4112fd39f1d69cf",
+      "sha256": "6331ab94fd6d06695600530a8083b91bb13eb82deef5e1a45fff2a2b750b6848",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/reverseSum.smt2": {
       "function": "reverseSum",
       "stage": "chir",
-      "sha256": "7f113fe25d0366356784557e51a28b6684bf850e8791b933068afce48247d678",
+      "sha256": "f2e4d3081053758cc386342f6693f2cfbdfab75b8345208b51c0a89327f64be2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/reverseSum.smt2": {
       "function": "reverseSum",
       "stage": "llvm",
-      "sha256": "2f043a3b5f8ce71e13d0ac113018d2a756ff422a570886161121f80a991fec9f",
+      "sha256": "67ccc413275e343fbe2cf71781f00fce7a0c367165de852f13a114f440eda5f4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/reverseSum.smt2": {
       "function": "reverseSum",
       "stage": "ssa",
-      "sha256": "d08bd3d553afc34585e0aa9f237f403d9f199e049f75db149d6e6a227a674bdc",
+      "sha256": "0683eff9add28f092c7f5438bdea40fd55e52341d3022e4e1eb18466a9f68bf4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/reverse_init.smt2": {
       "function": "reverseSum",
       "stage": "chir",
-      "sha256": "ac14393825d883295042d6ec8a9495c1f80e4f4ce70555569cf3710b71df1257",
+      "sha256": "19f47f6190ba65840a27c9518790e81db792cbdad765f86aa2c90365aa8ab780",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 344,
           "op": "Constant",
-          "out": 4954,
+          "out": 5054,
           "ty": "Int64",
           "args": [
-            4953
+            5053
           ],
           "mode": 0,
           "extra": 6,
           "annotations": {},
-          "loc": "wave.cj:47:13"
+          "loc": "corpus.cj:47:13"
         },
         "after": {
           "eid": 344,
           "op": "Constant",
-          "out": 4954,
+          "out": 5054,
           "ty": "Int64",
           "args": [
-            4953
+            5053
           ],
           "mode": 0,
           "extra": 5,
           "annotations": {},
-          "loc": "wave.cj:47:13"
+          "loc": "corpus.cj:47:13"
         }
       },
       "status": "sat",
@@ -5809,21 +5808,21 @@
     "smt2/chir/rightMask.smt2": {
       "function": "rightMask",
       "stage": "chir",
-      "sha256": "6a5eec4a492c2d7516b6dda58e93ea2988bf215ea65d163d509bef76d413436e",
+      "sha256": "a52d0487696d11bec923a16790099d7efc66ada267bef3afb05c61d61bccb2a3",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/rightMask.smt2": {
       "function": "rightMask",
       "stage": "llvm",
-      "sha256": "13ee11874d0e739fd38b0a4ad3b6051ae2542b1d9dd7cdf775e6253a33d492a6",
+      "sha256": "038498d891cd5e85220d418fbf8a35b1f013604a87cfa5f51817eede71be05df",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/shift_guard.smt2": {
       "function": "rightMask",
       "stage": "llvm",
-      "sha256": "08da2a138fa1ac93284116d2be231e059882edfe66d99e2408e37ce6cf33869a",
+      "sha256": "6fe1ac2212c604fc3c8e042f7d721a6753cb42d34bfa40416c80ede910b87e44",
       "expected": "sat",
       "mutation": {
         "before": "icmp uge i16 %n, 64",
@@ -5836,49 +5835,49 @@
     "smt2/chir/sigOk.smt2": {
       "function": "sigOk",
       "stage": "chir",
-      "sha256": "c4ab4bbf1f3df09f743599d535257a86f5fe5ded7a0a75a8f9500d834b9fd85e",
+      "sha256": "57eac1bb4a6d3678957f863a4912c4cda41bd73e480c5897ff268a133adf0fbc",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/sigOk.smt2": {
       "function": "sigOk",
       "stage": "llvm",
-      "sha256": "632ddfa77c9f1c222c6c459f4b54239d14e76f87d726dc1179e5c050684ebcff",
+      "sha256": "7498cd7e74d448cb1964586ac4459282a3f3b6c560f1df101b25f2c1fcab17a7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/sigScale.smt2": {
       "function": "sigScale",
       "stage": "chir",
-      "sha256": "4822444494e48fcd7dffaa5b5ba382d391154c702ce58a9693ec941d63613b2f",
+      "sha256": "98d71f04ce6a1338a6a99d7f356b6962f0bfa51e291cd9aa0d9bb83c693dd321",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/sigScale.smt2": {
       "function": "sigScale",
       "stage": "llvm",
-      "sha256": "e68b00639a7d427037c828cc7a607d75786e49bb89969bec32cecc8d7af42c44",
+      "sha256": "be404ccc30a962cf979dee9be01001ce60cfdeb171a6078840b060a43afa38fe",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/sigValue.smt2": {
       "function": "sigValue",
       "stage": "chir",
-      "sha256": "22a459ccda9a42db1df21c128fa0bf58fd9bf6a65c76634c7ab963998f85bd20",
+      "sha256": "e88bc49aa82fb766b0bf03c25914c820df1ce197b4a4382d0cdce1101c2dade7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/sigValue.smt2": {
       "function": "sigValue",
       "stage": "llvm",
-      "sha256": "06745e25deb191de2508489bfbdeae4177f8e5046c36118ecae1d40e8eb9d978",
+      "sha256": "6169814a7971e22f2520a690a01d255ec211e550f45876e25e57cc918d171753",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/union_offset.smt2": {
       "function": "sigValue",
       "stage": "llvm",
-      "sha256": "39f970040baad423f07d83e2ba69eb605186ac16162a09372940eddc30ba103f",
+      "sha256": "69622a405e0b38cc26f54be1a238b752fa5d0913e3de0faa7cdf4222c1f79c44",
       "expected": "sat",
       "mutation": {
         "before": "%enum.field.ptr = getelementptr inbounds i8, ptr %x, i32 4",
@@ -5891,69 +5890,69 @@
     "smt2/chir/signExtend.smt2": {
       "function": "signExtend",
       "stage": "chir",
-      "sha256": "760a344597fb26fc9419a8948b7ba5909fcec81df8567ff46e5a4e1aced2980a",
+      "sha256": "9530156ed44a736b354183c1f0325bd8f9d2653985ae5222ece85264aa4de7c7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/signExtend.smt2": {
       "function": "signExtend",
       "stage": "llvm",
-      "sha256": "e348a1375df7a10067e82e5320583e9fc0617a5f17a190f9d644f378cdfa9ec0",
+      "sha256": "f9579a21d65817993e8a0378f01b1112f66c2234123f43af9252781578822cb6",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/steps.smt2": {
       "function": "steps",
       "stage": "chir",
-      "sha256": "ea15f7478a9890475829eff3d503e9f5d3d41e1eca7ae0bb2f1fd374775da068",
+      "sha256": "baa9d4c28f3497ca07af80452e21e9a3b99f70405a31316a1355e4523f2bcb02",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/steps.smt2": {
       "function": "steps",
       "stage": "llvm",
-      "sha256": "8b7dd7e3171420cdf041cfec1e698dd3901b0f7e19399d63f57b6a494c3c6c79",
+      "sha256": "af3e2acb0a773b4a5d227f2434da48450d149760fb249bfb495bdca836910422",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/steps.smt2": {
       "function": "steps",
       "stage": "ssa",
-      "sha256": "43faecdb75d0315a6b92fcb572ad9fc9c2a80021253353ae0329ea7b9e32f5d6",
+      "sha256": "4fb2edfdd9b926ff881f90bc033d3e8ca03d5319b98628425bfc98f9d8c9b742",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/loop_limit.smt2": {
       "function": "steps",
       "stage": "chir",
-      "sha256": "1e805f48aa3174a4bf90710bc90da2c4ade2de91078ef8718f4ff80cbf8a57ef",
+      "sha256": "5bb91df98d9a7526d73bfb34495bdd5ad85fdd4d9674a3b205d556260d7bf501",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 155,
           "op": "Constant",
-          "out": 4717,
+          "out": 4817,
           "ty": "Int32",
           "args": [
-            4716
+            4816
           ],
           "mode": 0,
           "extra": 5,
           "annotations": {},
-          "loc": "wave.cj:27:25"
+          "loc": "corpus.cj:27:25"
         },
         "after": {
           "eid": 155,
           "op": "Constant",
-          "out": 4717,
+          "out": 4817,
           "ty": "Int32",
           "args": [
-            4716
+            4816
           ],
           "mode": 0,
           "extra": 4,
           "annotations": {},
-          "loc": "wave.cj:27:25"
+          "loc": "corpus.cj:27:25"
         }
       },
       "status": "sat",
@@ -5962,7 +5961,7 @@
     "smt2/controls/accumulate.smt2": {
       "function": "steps",
       "stage": "llvm",
-      "sha256": "ea1bcd7e694e1dfaa9c83af00ba90c75f03e75ecfb5e1c0d950055f86299eb26",
+      "sha256": "5232dd04ecbc7735cfb9c12b17937b3b35f7de0f530f858c896c3294a09ecbc6",
       "expected": "sat",
       "mutation": {
         "before": "mul i32 %2, 3",
@@ -5975,7 +5974,7 @@
     "smt2/controls/phi_start.smt2": {
       "function": "steps",
       "stage": "ssa",
-      "sha256": "dad383e483262c3235d51e863412f0539b7e396f6598f27dcb597bc3f37af5f3",
+      "sha256": "cabc82eda72272fa9ed387703613ca905d186ac61c619a910a76231e28a4433c",
       "expected": "sat",
       "mutation": {
         "before": "phi i32 [ 0, %bb0 ]",
@@ -5988,76 +5987,76 @@
     "smt2/chir/stopBit.smt2": {
       "function": "stopBit",
       "stage": "chir",
-      "sha256": "ecc45039e530f6eb2fa48cfd4a3140c2c8029b630b2de37d0842769e40453a73",
+      "sha256": "7415342450b1909978dda7db3eb0cabae335c0f77b3352b29ff7ecd4cd463322",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/stopBit.smt2": {
       "function": "stopBit",
       "stage": "llvm",
-      "sha256": "3196944e1e8e081e1831c0b91d092152deffab9f43ebe881fe237d367fe21ee6",
+      "sha256": "da2ab8c3c6cc230df829a7647349122698aefc2b5fa5125e91266eda17169cca",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/stopBit.smt2": {
       "function": "stopBit",
       "stage": "ssa",
-      "sha256": "54d7212a3cb23a49dd70b62c27407367dae8b16b512e65ff1ee0730bd98ee81e",
+      "sha256": "2bbf4e5392c5e4e9c384201af6a0c740e37e452928c9d2dbd451c70963b033f7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/strideMix.smt2": {
       "function": "strideMix",
       "stage": "chir",
-      "sha256": "2bcc836a360d0c539f3dd14e5537621aefa5cbefb1f1e8073015a195012abafc",
+      "sha256": "e82fd9a5f1c6503dfb9e36a65a45e9d2f52fdba23774dccd6253a954f94af1fd",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/strideMix.smt2": {
       "function": "strideMix",
       "stage": "llvm",
-      "sha256": "153fa52b53a2cc0d94b05c6a879f77680124f80d7cae7cfe7c56b1348422bb50",
+      "sha256": "3feabe9251e48c07701f3c86510e63ae24cf0a37343ff712e599961fb3b7ac46",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/strideMix.smt2": {
       "function": "strideMix",
       "stage": "ssa",
-      "sha256": "5eac6eaa93b58feff244b3a6b254bb4c000613d01ac6cc31f8436eac9c603329",
+      "sha256": "fd2386f761d18113736f460e6d5e3f88013a94fce9500d171191446cd8e5d53e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/loop_stride.smt2": {
       "function": "strideMix",
       "stage": "chir",
-      "sha256": "d7a4c10a5efc388f4af4b25081d9a39cffcd0ede33ea726b329143429d9cb169",
+      "sha256": "6b196b7d9b4a0601bc42fc3c8007fa1ed43162e967daa20d3f506006a56e5123",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 383,
           "op": "Constant",
-          "out": 5003,
+          "out": 5103,
           "ty": "Int32",
           "args": [
-            5002
+            5102
           ],
           "mode": 0,
           "extra": 2,
           "annotations": {},
-          "loc": "wave.cj:53:45"
+          "loc": "corpus.cj:53:45"
         },
         "after": {
           "eid": 383,
           "op": "Constant",
-          "out": 5003,
+          "out": 5103,
           "ty": "Int32",
           "args": [
-            5002
+            5102
           ],
           "mode": 0,
           "extra": 3,
           "annotations": {},
-          "loc": "wave.cj:53:45"
+          "loc": "corpus.cj:53:45"
         }
       },
       "status": "sat",
@@ -6066,7 +6065,7 @@
     "smt2/controls/iv_inclusive.smt2": {
       "function": "strideMix",
       "stage": "llvm",
-      "sha256": "d6a98e3522e267562d6648aeadec2a5ab9df80df9435e50179e956412e6fb9ae",
+      "sha256": "29e0d95e15f438ee94e5cf62770b2fa31a24d50e98abd837df9d35be1365c1e4",
       "expected": "sat",
       "mutation": {
         "before": "icmp sle i32",
@@ -6079,56 +6078,56 @@
     "smt2/chir/triangular.smt2": {
       "function": "triangular",
       "stage": "chir",
-      "sha256": "325ec9bd05271a2a5f018cf1dcbb0121224fe4c1039514f359e15c702bd62a79",
+      "sha256": "c2d1c6a580eb48b0095eb71308dbc290199757b750231d6b65390a510ec0f8ff",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/triangular.smt2": {
       "function": "triangular",
       "stage": "llvm",
-      "sha256": "8568ac3dcc7d4ba0ca020edd8d47819a9ada079bac8ab645d84ee1119abce360",
+      "sha256": "8ca1014294860fe0512a70f3d1aeda6fcf0d51f424e0bf020e4ccad91e554b2e",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/triangular.smt2": {
       "function": "triangular",
       "stage": "ssa",
-      "sha256": "b36f4ef7f941ec94d19b6047431af9b944bc5545e590d731d5ef9c1e7035802a",
+      "sha256": "9004ea967949f7f38ff6afa80b76fcc9741e925891ba48176aef500f455a5d53",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tryEscape.smt2": {
       "function": "tryEscape",
       "stage": "chir",
-      "sha256": "f886053df42fc2c2ece414e4d6596df401bb57a74e1746ac06cb382a28b6960a",
+      "sha256": "794239dd07278383376b8487ee6556df32acc72d90e07c0a2fa076135e4242f8",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryEscape.smt2": {
       "function": "tryEscape",
       "stage": "llvm",
-      "sha256": "9ed8a2cbdc298b721e611b26f6d5eba0ebe642dc91933481901e88d73648c474",
+      "sha256": "cc939cba02f42dc4f0a1687b870fc7b028f9d80e344073fcce446d51e64b9cf7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tryLeft.smt2": {
       "function": "tryLeft",
       "stage": "chir",
-      "sha256": "3c179a320fc6c84ae28cb67521c77a4891a0744a41f837b0732e81a3c3f314c7",
+      "sha256": "b030792dba645fbfab6d56fdba09fa4765224b4d715dbceb03d5801be0995a1a",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryLeft.smt2": {
       "function": "tryLeft",
       "stage": "llvm",
-      "sha256": "12aa48cdf487be80822fe4b01322e36a690e86169f00046faea82ffe9b7096ca",
+      "sha256": "c7613081efcced6da4c7cb33eadf8ac2a4d1e040df9575d01e072336bcf858c7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/catch_value.smt2": {
       "function": "tryLeft",
       "stage": "llvm",
-      "sha256": "c98d64cf084cbdebc488f3e2a1a999c12c07d4d977e82bab4bcfd2ad0815caa4",
+      "sha256": "74cc4e8e15050f9775302d14e21eb5c05bb47d8d4bf49a2c4948fd481e768a2b",
       "expected": "sat",
       "mutation": {
         "before": "store i32 -8,",
@@ -6141,76 +6140,76 @@
     "smt2/chir/tryMod.smt2": {
       "function": "tryMod",
       "stage": "chir",
-      "sha256": "e8118c5a2bcbb912b89570e92f32ff03987e4cc445b73ae81b046d81b74c721c",
+      "sha256": "cc2bcc44e032bf49e0f27f7a57a269e213cc77a9e37bb4dccd3c7f9e4c4a58b1",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryMod.smt2": {
       "function": "tryMod",
       "stage": "llvm",
-      "sha256": "a1e4b05a111e17ab0b8ecaeedee07edfb6c6b8e7f1393eb97143f6637242b574",
+      "sha256": "7c681a3166ee216c317721999c12b432c673082d411d0468c3053069d3c66fa4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tryPath.smt2": {
       "function": "tryPath",
       "stage": "chir",
-      "sha256": "3e2576e59773a75f378f49ee4fd3dda1b52b2c92a6c8dadb6194372eb40f1ec9",
+      "sha256": "38b78a095eb962f3f6bd8152d57eb86b9155ea83692f709516389d7f29ed28e2",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryPath.smt2": {
       "function": "tryPath",
       "stage": "llvm",
-      "sha256": "7093fe5a9ad1fbd7a4859feb859ca6c61025c2da36d65c0a348551733a5b6660",
+      "sha256": "784904d570167bd19c78f26cfa39004f7be842b3dc00bf9b8cec2a1872c8b18d",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tryQuot.smt2": {
       "function": "tryQuot",
       "stage": "chir",
-      "sha256": "81791818f54a54850285c1aa917a23f7a328329cae752afbfd425a808e7748e3",
+      "sha256": "dc47e08995d61e8686ace7a5655ca84af89a2a5cd974b947473f36d15eb4b1a4",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryQuot.smt2": {
       "function": "tryQuot",
       "stage": "llvm",
-      "sha256": "7443bf470ac39d466a9cd11593dc50dc642d94d4d04f79e533e0cfc5620d70db",
+      "sha256": "faad51054e0de86a92adba725728214a8d2b7712ceebe7effdb5dcefef33dde5",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/catch_fallback.smt2": {
       "function": "tryQuot",
       "stage": "chir",
-      "sha256": "168e7aff8adf778ced96111afd78c6bc23726557f09eefbc30079a7bad98e301",
+      "sha256": "e41fd08a5429e2127f244a0dde1931a1d07a6b87b74e0c09bccc9b67241c79cf",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 229,
           "op": "Constant",
-          "out": 4809,
+          "out": 4909,
           "ty": "Int32",
           "args": [
-            4808
+            4908
           ],
           "mode": 0,
           "extra": 5,
           "annotations": {},
-          "loc": "wave.cj:35:60"
+          "loc": "corpus.cj:35:60"
         },
         "after": {
           "eid": 229,
           "op": "Constant",
-          "out": 4809,
+          "out": 4909,
           "ty": "Int32",
           "args": [
-            4808
+            4908
           ],
           "mode": 0,
           "extra": 6,
           "annotations": {},
-          "loc": "wave.cj:35:60"
+          "loc": "corpus.cj:35:60"
         }
       },
       "status": "sat",
@@ -6219,7 +6218,7 @@
     "smt2/controls/handler_branch.smt2": {
       "function": "tryQuot",
       "stage": "llvm",
-      "sha256": "983dc19a53f13e3546bf68b526b31920c307b8ecbf1c16a30cb71c8e3695b2b1",
+      "sha256": "ef07755fdd81924025fa23e635f80cb679625e9bbeccb2791ba8efe36870a9b3",
       "expected": "sat",
       "mutation": {
         "before": "label %bb10, label %bb9",
@@ -6232,48 +6231,48 @@
     "smt2/chir/tryReturn.smt2": {
       "function": "tryReturn",
       "stage": "chir",
-      "sha256": "84d10365860e5a8575bef2b026a00d92d59125b28c3f3d7fcf1e824b9e3434ab",
+      "sha256": "7c8b5a2570eaa7ec277b8fef75b2a3bfcfd0a6031de36bf925e6c190b6981e43",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryReturn.smt2": {
       "function": "tryReturn",
       "stage": "llvm",
-      "sha256": "0653f4e4c11070ab7a7ee580e51b46ce20a2db17403184137155743f74821ec6",
+      "sha256": "99ffefc96b0f00722573107162f6616d019d639a98ba84378e8775b22dc74b32",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/finally_fold.smt2": {
       "function": "tryReturn",
       "stage": "chir",
-      "sha256": "f501ab97d8b384558459a778bc15f74bb32218233c732b91c58aae95517e071f",
+      "sha256": "55335549d473d66664559d252141283027a73b7667ccbd24b794cb15b2fba48e",
       "expected": "sat",
       "mutation": {
         "before": {
           "eid": 1333,
           "op": "Constant",
-          "out": 6166,
+          "out": 6266,
           "ty": "Int32",
           "args": [
-            6170
+            6270
           ],
           "mode": 0,
           "extra": 5,
           "annotations": {},
-          "loc": "wave.cj:166:5"
+          "loc": "corpus.cj:166:5"
         },
         "after": {
           "eid": 1333,
           "op": "Constant",
-          "out": 6166,
+          "out": 6266,
           "ty": "Int32",
           "args": [
-            6170
+            6270
           ],
           "mode": 0,
           "extra": 4,
           "annotations": {},
-          "loc": "wave.cj:166:5"
+          "loc": "corpus.cj:166:5"
         }
       },
       "status": "sat",
@@ -6282,35 +6281,35 @@
     "smt2/chir/tryRight.smt2": {
       "function": "tryRight",
       "stage": "chir",
-      "sha256": "83220f452083dce7c2e908f7b01a46b4a2cb9b7a75a2fcf39e7734041817ac8f",
+      "sha256": "2706cf4d4abb66613f99b9d364036c81cbe674e8e37d80ae77543ae07cf7c99b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryRight.smt2": {
       "function": "tryRight",
       "stage": "llvm",
-      "sha256": "ccbfba7201efde9fe702cb8a453aec26ef05a15e4bdcb4f3a233654df3b8e1f3",
+      "sha256": "85ae25ca298234548d6078043ff0e13bcbfcd0068565857d1f293ecbf7143c69",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tryTwice.smt2": {
       "function": "tryTwice",
       "stage": "chir",
-      "sha256": "5f75a2d9cd9aace226b05216a837408c2cb5a102bd15ae9e200cbc560d0446c9",
+      "sha256": "35354513e8106e238b4fc8dde7894549657747d28f3799fbd2a549d06e19a711",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryTwice.smt2": {
       "function": "tryTwice",
       "stage": "llvm",
-      "sha256": "3783459da9fc34ed64012d4866f4634999ea3b66963b798ca1fb2a7022f9989e",
+      "sha256": "6700a5254b3158723726da43c9417f832c27683fbb3beee95e6191f7dbca5e0b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/finally_update.smt2": {
       "function": "tryTwice",
       "stage": "llvm",
-      "sha256": "7efee9429cac251d746efc2a762c1f8210d9c6f27b643117e7c4b37c009df4a1",
+      "sha256": "6da57b14f413381b0aee755c62731e30304d6fb2fd712f18853a46cdd5991a04",
       "expected": "sat",
       "mutation": {
         "before": "add i8 %8, 3",
@@ -6318,26 +6317,26 @@
         "llvm_as": "valid"
       },
       "status": "sat",
-      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 8)\n    #x99)\n  (define-fun arg2 () (_ BitVec 8)\n    #xe8)\n  (define-fun arg1 () (_ BitVec 8)\n    #x01)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 8)\n    #x07)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 8)\n    #x04)\n)"
+      "model": "(\n  (define-fun src.class () (_ BitVec 2)\n    #b00)\n  (define-fun dst.class () (_ BitVec 2)\n    #b00)\n  (define-fun arg0 () (_ BitVec 8)\n    #x80)\n  (define-fun arg2 () (_ BitVec 8)\n    #x00)\n  (define-fun arg1 () (_ BitVec 8)\n    #xfe)\n  (define-fun dst.invalid () Bool\n    false)\n  (define-fun src.value () (_ BitVec 8)\n    #x44)\n  (define-fun src.invalid () Bool\n    false)\n  (define-fun dst.value () (_ BitVec 8)\n    #x41)\n)"
     },
     "smt2/chir/tryUnsigned.smt2": {
       "function": "tryUnsigned",
       "stage": "chir",
-      "sha256": "0aa97869bc82969efd98d6c540f77df222909a01e7a9ddc211b85dab544c3612",
+      "sha256": "6a8ba3b9d6f7004341f37aee3e998df15cbf1199507526d90393f5430831af79",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tryUnsigned.smt2": {
       "function": "tryUnsigned",
       "stage": "llvm",
-      "sha256": "0468bba1b2a5b61f8cd237c712f04708cc561b4da2d3244d5bec9f94bfd16b65",
+      "sha256": "560d53d1291d6b10f1331f6669bdf154526dd09d44c502076b8d7a3eced907fd",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/skip_handler.smt2": {
       "function": "tryUnsigned",
       "stage": "chir",
-      "sha256": "dde2056d3f8f8d3d2f6ca47ce4e4a1d21948185119f316289f25772522b07771",
+      "sha256": "9ebcdca2b42781a3f78484076183478a43a601144bc87f396a2e01b06c0339a1",
       "expected": "sat",
       "mutation": {
         "before": {
@@ -6346,9 +6345,9 @@
           "out": 0,
           "ty": "",
           "args": [
-            6006,
-            6007,
-            6005
+            6106,
+            6107,
+            6105
           ],
           "mode": 0,
           "extra": null,
@@ -6361,9 +6360,9 @@
           "out": 0,
           "ty": "",
           "args": [
-            6006,
-            6005,
-            6007
+            6106,
+            6105,
+            6107
           ],
           "mode": 0,
           "extra": null,
@@ -6377,35 +6376,35 @@
     "smt2/chir/tupleDeep.smt2": {
       "function": "tupleDeep",
       "stage": "chir",
-      "sha256": "a6576599e062070cc64bb45b610f8624a2b399775f361da4d28fcc2609228c1a",
+      "sha256": "97e82469bb9e2dc9c84175b2ac1d7143e95fe8c81698da98f51a6ccea54a5bdf",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleDeep.smt2": {
       "function": "tupleDeep",
       "stage": "llvm",
-      "sha256": "caabf30d7af401f312f6f167941350768fc386babaa45d2ee1b543ed0e7e28c0",
+      "sha256": "0e5e8550e8d6b032f15eeff8d63b4ebb764b8e88c32850fde7f1f3441f289c7f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tupleMix.smt2": {
       "function": "tupleMix",
       "stage": "chir",
-      "sha256": "093b7842e3593f9055d2188c147f0357b92fb6424afa87be0453287a63cbbf00",
+      "sha256": "0a081fb273f37b6f34e5d794a60d11c1b7bbd8e87f7d0dfeb3b8477e440fbc3b",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleMix.smt2": {
       "function": "tupleMix",
       "stage": "llvm",
-      "sha256": "25df8b7e18e4ebdbecb67fe9be50ad507c2ddc10f26c892c1037e94c972a1854",
+      "sha256": "b8b29a75bf59e5c8667857633e294c0905c69bf523c412dd0b22a4bc2aa5ca7f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/tuple_offset.smt2": {
       "function": "tupleMix",
       "stage": "llvm",
-      "sha256": "c2fc0ab65a0c49a79d69e9b9f0065c5d164ed631ec80310f37b38a6d198fd8da",
+      "sha256": "ea858ddc44db3db8b42f78c40d5f29aaa362e39e97a016dd24e994b467fc2bfb",
       "expected": "sat",
       "mutation": {
         "before": "ptr %field1, i32 0, i32 1",
@@ -6418,35 +6417,35 @@
     "smt2/chir/tupleQuot.smt2": {
       "function": "tupleQuot",
       "stage": "chir",
-      "sha256": "ab5871912f955b0c569cf26785248059eaa16f99fcc9cbe20a0aed85ae145394",
+      "sha256": "a425641202f31410e66862db8bdb79404244df294d479b84ec303d4c5f23651f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleQuot.smt2": {
       "function": "tupleQuot",
       "stage": "llvm",
-      "sha256": "ac5566ac1e49c18097728f76143f9c049e800fbd464a44c9ec20f544809d35eb",
+      "sha256": "8124561438f6da3b4d10aa79efb0602bd824fd8b40d97f396797afb9e467970f",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/tupleSwap.smt2": {
       "function": "tupleSwap",
       "stage": "chir",
-      "sha256": "638af56e6d31935f174cade761b90b7b161e170419a03c5b030fefbcafdb9953",
+      "sha256": "14a521f9f5bb2b690104e8e038782c1c4bd87410b93f11dec2116d1b3d1bafb1",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleSwap.smt2": {
       "function": "tupleSwap",
       "stage": "llvm",
-      "sha256": "7b7140ad95b7c68b9015e5bdb77640fcf8a3527b0afe0cc8c3e08739842a3b99",
+      "sha256": "241d52b70f0b8ed0884a6f33dfa98a65429abcf26ba0297a963728a86e93e756",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/controls/tuple_choice.smt2": {
       "function": "tupleSwap",
       "stage": "chir",
-      "sha256": "ac00e37219c74652acb928fc9ceeca38aab080c3c885dba35836bfe4c9c99595",
+      "sha256": "758147a511c069332da6258849c7794127e8843bbbac0adca79994876a704bb7",
       "expected": "sat",
       "mutation": {
         "before": {
@@ -6455,14 +6454,14 @@
           "out": 0,
           "ty": "",
           "args": [
-            6476,
-            6483,
-            6488
+            6576,
+            6583,
+            6588
           ],
           "mode": 0,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:203:60"
+          "loc": "corpus.cj:203:60"
         },
         "after": {
           "eid": 1566,
@@ -6470,14 +6469,14 @@
           "out": 0,
           "ty": "",
           "args": [
-            6476,
-            6488,
-            6483
+            6576,
+            6588,
+            6583
           ],
           "mode": 0,
           "extra": null,
           "annotations": {},
-          "loc": "wave.cj:203:60"
+          "loc": "corpus.cj:203:60"
         }
       },
       "status": "sat",
@@ -6486,41 +6485,41 @@
     "smt2/chir/tupleWide.smt2": {
       "function": "tupleWide",
       "stage": "chir",
-      "sha256": "202b5a8b5e4b4afef6277ee408d03def7b0321fe00e54bb779ce1676a94a3a73",
+      "sha256": "4d13ab6191475549c4a8604de4bf357f591ee35e89a8531c4381f001bd65dd61",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/tupleWide.smt2": {
       "function": "tupleWide",
       "stage": "llvm",
-      "sha256": "96d45b0051b634967793089343676b21f6ec241e219faf25c0e8dd1ac0d9df8f",
+      "sha256": "9e05356a45d82c5fb5a836f80c9c1988ca419f97c73e8d5cd8a1559dfc7be432",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/chir/unsignedSteps.smt2": {
       "function": "unsignedSteps",
       "stage": "chir",
-      "sha256": "b3e5c5d85814f84818d81ad35cd4e8cae07d23bb5232898d396b5dd6cbf4f4b7",
+      "sha256": "724debb4fcfd9ac8c6b65a1b7a2786f01b8925adcacf69f185d68b4f23fd4ed7",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/llvm/unsignedSteps.smt2": {
       "function": "unsignedSteps",
       "stage": "llvm",
-      "sha256": "dd4dd07d78309fede581c00b09061c252636b4f4a8918ec7dafc3f4736c24e4a",
+      "sha256": "72d5988d15d783a6d16c695cbb417d5c793f1bb0358a48b8f74a37595110dacf",
       "expected": "unsat",
       "status": "unsat"
     },
     "smt2/ssa/unsignedSteps.smt2": {
       "function": "unsignedSteps",
       "stage": "ssa",
-      "sha256": "3b37821b72f85c2cc37971b4317c90912958c690128e3133e5003ee8e3921636",
+      "sha256": "4e1034a3d83c5490ce53e2a6c6ea9a2228769276fced768a197267fbb1c00c85",
       "expected": "unsat",
       "status": "unsat"
     }
   },
   "inputs": {
-    "wave.cj": "d4451c2e5002b3c7b992350225824b836acb2aca1511f8d57e950680ca39f6cc",
+    "corpus.cj": "fea8169852af0943041bfae84ae3ea39527356d6e87dbb8e5968e68a5e1017b0",
     "controls.py": "4c817abc22d4a632e265767c1e3effaea75ad4feaf7dab39aaf2f048de7127c9"
   },
   "functions_validated": 77,

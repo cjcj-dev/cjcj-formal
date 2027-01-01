@@ -4,11 +4,11 @@ Run the full suite from this directory with Python 3.
 
 ```sh
 python3 run_compiler_mangle_when_ast.py
-python3 run_compiler_mangle_when_ast.py --cjcj /tmp/wt_cjcj_integrated
-CJCJ_ROOT=/tmp/wt_cjcj_integrated python3 check_mangle_when_smt.py
+python3 run_compiler_mangle_when_ast.py --cjcj repos/cjcj
+CJCJ_ROOT=repos/cjcj python3 check_mangle_when_smt.py
 ```
 
-Both entry points prefer `--cjcj`, then `CJCJ_ROOT`, then `/tmp/wt_cjcj_integrated`. They read source text without building or running the compiler. Z3 is required through the CLI, Python bindings or shared library. Each solver query has a 15,000 ms timeout. A proof requires a satisfiable premise and an unsatisfiable counterexample query. Unknown results, missing anchors, unexpected model failures and surviving mutants fail the run. Source discrepancies print as non-blocking `[FIND]` lines with locations resolved from that checkout.
+Both entry points prefer `--cjcj`, then `CJCJ_ROOT`, then `repos/cjcj`. They read source text without building or running the compiler. Z3 is required through the CLI, Python bindings or shared library. Each solver query has a 15,000 ms timeout. A proof requires a satisfiable premise and an unsatisfiable counterexample query. Unknown results, missing anchors, unexpected model failures and surviving mutants fail the run. Source discrepancies print as non-blocking `[FIND]` lines with locations resolved from that checkout.
 
 TLC runs when Java and a tools jar or a `tlc` launcher are available. Set `JAVA` and `TLA2TOOLS_JAR` to select a specific installation. The runner uses disposable directories here for TLC, including its negative traces. The default model and independent Python BFS each explore 1,358 states, including 900 ordered symbol pairs, 121 compression histories through depth four, 240 configurations, 64 position triples, 32 clone states and one root. Five TLC mutants must violate Safety. Python also mutates De Morgan evaluation and clone behavior.
 

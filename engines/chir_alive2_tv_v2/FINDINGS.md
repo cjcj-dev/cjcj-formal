@@ -1,8 +1,8 @@
-# Wave 31 findings
+# CHIR translation findings
 
-Compiler `Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)`
+Compiler `Cangjie Compiler: 0.0.10 (cjcj)`
 
-SHA-256 `d18946181daf87af1ff1e6cf5d0383ecd5a2e189c45e518b5fe872777d14b45e`
+SHA-256 `48c58da635f29c965100ca3df1fbf384b2dd779ee2e712634f28ea53c433ca10`
 
 Z3 proved 165 of 165 refinements on unmodified compiler output. Each function has a raw to optimized CHIR check and an optimized CHIR to finalized LLVM check. The 11 loop functions also have checks after LLVM mem2reg promotion.
 

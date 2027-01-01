@@ -13,7 +13,9 @@ import time
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-DEFAULT = Path("/root/cj_build/wt_010_stdlib")
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from tlc_runner import find_java_jar
+DEFAULT = Path("repos/cjcj-std")
 PREFIX = "stdlib/libs/std/"
 os.environ["TMPDIR"] = str(HERE)
 
@@ -41,13 +43,9 @@ def sources(root):
 
 
 def tlc(expected):
-    bundle = Path("/tmp/npt_tlc_dl")
-    java = bundle/"jre/bin/java"
-    if not java.is_file():
-        java = shutil.which("java")
-    jar = bundle/"tla2tools.jar"
-    if not java or not jar.is_file():
-        print("[SKIP] TLC needs Java and /tmp/npt_tlc_dl/tla2tools.jar")
+    java, jar = find_java_jar()
+    if not java:
+        print("[SKIP] TLC needs Java and TLA2TOOLS_JAR")
         return
     name = "ConvertReflectRt"
     cfg = (HERE/f"{name}.cfg").read_text()

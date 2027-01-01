@@ -16,10 +16,10 @@ sys.dont_write_bytecode = True
 from chir_llvm_tv import Chir, LLVM, validate, require, z
 
 ROOT = Path(__file__).resolve().parent
-SDK = Path('/tmp/final_stack_v5/sdk/cangjie')
-CJC = Path('/root/cj_build/wt_010_cjcj/target/release/bin/cjc')
+SDK = Path(os.getenv("CANGJIE_HOME", "sdk")).resolve()
+CJC = Path(os.getenv("CJC", SDK / "bin/cjc")).resolve()
 TOOLS = SDK / 'third_party/llvm/bin'
-ENV = dict(os.environ, TMPDIR='/root/cj_build/.tmp_work', CANGJIE_HOME=str(SDK))
+ENV = dict(os.environ, CANGJIE_HOME=str(SDK))
 ENV['PATH'] = f"{SDK}/bin:{SDK}/tools/bin:" + ENV['PATH']
 ENV['LD_LIBRARY_PATH'] = ':'.join([str(SDK / d) for d in
     ('runtime/lib/linux_x86_64_cjnative', 'lib/linux_x86_64_cjnative', 'tools/lib')]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the checks, then check the successful child transcript with the wave29 scorer."""
+"""Run the checks, then check the successful child transcript with the coverage scorer."""
 import os
 import sys
 import tempfile
@@ -51,8 +51,7 @@ def verify():
                             cwd=HERE, stdout=subprocess.PIPE, text=True)
     print(result.stdout, end='')
     result.check_returncode()
-    # The installed engine only has wave24/25 external-root switches.
-    suite = 'wave25/' + HERE.name
+    suite = 'external/' + HERE.name
     names = {m for m, _ in targets.values()}
     receipts = paired(suite, names, result.stdout)
     require(names == receipts.keys(), f'missing receipts {names - receipts.keys()}')
@@ -62,7 +61,7 @@ def verify():
     with tempfile.TemporaryDirectory() as tmp:
         evidence = Path(tmp) / 'verification_evidence.json'
         evidence.write_text(json.dumps(book, indent=2) + '\n')
-        args = SimpleNamespace(formal=HERE, wave24=HERE / 'unused', wave25=HERE.parent, evidence=evidence)
+        args = SimpleNamespace(formal=HERE, extra_suites=HERE.parent, evidence=evidence)
         sc.score(files, args)
     for symbol, (model, row) in targets.items():
         require(any(e == dict(level='L2', suite=suite, scope=model) for e in row.get('evidence', [])), symbol)

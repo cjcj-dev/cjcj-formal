@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave6duoMinHRNY_3DuoIiE inline_min
+; CHIR translation chir @_CN6corpus6duoMinHRNY_3DuoIiE inline_min
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -20,33 +20,33 @@
 (assert
  (let ((?x340 ((_ extract 31 0) arg0.image)))
  (let ((?x522 ((_ extract 63 32) arg0.image)))
- (let (($x313 (bvsle ?x522 ?x340)))
- (let (($x514 (not $x313)))
- (let ((?x417 (ite $x313 (_ bv0 2) (ite $x514 (_ bv0 2) (_ bv3 2)))))
+ (let (($x388 (bvsle ?x522 ?x340)))
+ (let (($x336 (not $x388)))
+ (let ((?x417 (ite $x388 (_ bv0 2) (ite $x336 (_ bv0 2) (_ bv3 2)))))
  (= src.class ?x417)))))))
 (assert
  (let ((?x340 ((_ extract 31 0) arg0.image)))
  (let ((?x522 ((_ extract 63 32) arg0.image)))
- (let (($x313 (bvsle ?x522 ?x340)))
- (let (($x514 (not $x313)))
- (let ((?x388 (ite $x313 ?x522 (ite $x514 ?x340 (_ bv0 32)))))
- (= src.value ?x388)))))))
+ (let (($x388 (bvsle ?x522 ?x340)))
+ (let (($x336 (not $x388)))
+ (let ((?x503 (ite $x388 ?x522 (ite $x336 ?x340 (_ bv0 32)))))
+ (= src.value ?x503)))))))
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
  (let ((?x522 ((_ extract 63 32) arg0.image)))
  (let ((?x340 ((_ extract 31 0) arg0.image)))
- (let (($x632 (bvsle ?x340 ?x522)))
- (let ((?x374 (ite $x632 (_ bv0 2) (_ bv3 2))))
- (let (($x637 (not $x632)))
+ (let (($x389 (bvsle ?x340 ?x522)))
+ (let ((?x374 (ite $x389 (_ bv0 2) (_ bv3 2))))
+ (let (($x637 (not $x389)))
  (let ((?x663 (ite $x637 (_ bv0 2) ?x374)))
  (= dst.class ?x663))))))))
 (assert
  (let ((?x522 ((_ extract 63 32) arg0.image)))
  (let ((?x340 ((_ extract 31 0) arg0.image)))
- (let (($x632 (bvsle ?x340 ?x522)))
- (let ((?x586 (ite $x632 ?x522 (_ bv0 32))))
- (let (($x637 (not $x632)))
+ (let (($x389 (bvsle ?x340 ?x522)))
+ (let ((?x586 (ite $x389 ?x522 (_ bv0 32))))
+ (let (($x637 (not $x389)))
  (let ((?x520 (ite $x637 ?x340 ?x586)))
  (= dst.value ?x520))))))))
 (assert

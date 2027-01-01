@@ -2,7 +2,7 @@
 
 ## Normative baseline
 
-All line numbers below refer to `/tmp/cangjie_spec/docs/Chapter_14_Metaprogramming.md`.
+All line numbers below refer to `repos/cangjie-spec/docs/Chapter_14_Metaprogramming.md`.
 Section numbers follow the heading order in Chapter 14. The scope is ordinary
 token macros. §14.2.3 Late-stage Macros (728–825) has distinct syntax-node
 types and runs after type analysis.
@@ -72,14 +72,14 @@ From this directory with Python 3.10+ and the `z3-solver` package installed, run
 
 ```sh
 python3 run_spec_ch14_metaprogramming.py
-python3 run_spec_ch14_metaprogramming.py --cjcj /root/cj_build/wt_010_cjcj
+python3 run_spec_ch14_metaprogramming.py --cjcj repos/cjcj
 python3 check_spec_metaprogramming_smt.py
 ```
 
 The first two commands run the full suite. The last runs just SMT.
-The checkout defaults to `/root/cj_build/wt_010_cjcj`. The runner honors
+The checkout defaults to `repos/cjcj`. The runner honors
 `CJCJ_ROOT`, with `--cjcj DIR` taking precedence. It uses the JRE and
-`tla2tools.jar` under `/tmp/npt_tlc_dl`, falling back to Java on PATH.
+`tla2tools.jar` under `TLC_HOME`, falling back to Java on PATH.
 Missing TLC dependencies produce an explicit skip. Each TLC process works in
 a temporary subdirectory of this suite. Source files are only read.
 

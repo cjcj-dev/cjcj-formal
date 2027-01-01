@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave10cellSelectHCNY_4CellIiEbi cellSelect
+; CHIR translation llvm @_CN6corpus10cellSelectHCNY_4CellIiEbi cellSelect
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API

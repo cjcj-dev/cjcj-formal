@@ -12,7 +12,7 @@ Proves BOTH:
     conversions, nullary enums, exclave returns, @local? closures/funcs,
     and method/constructor receiver disambiguation are accepted.
   - Compiler Bug Witnesses (SAT): Synthesizes concrete counterexamples for
-    verified [FIND-UNSOUND] and [FIND-FP] issues in wt_010_cjcj.
+    verified [FIND-UNSOUND] and [FIND-FP] issues in cjcj.
 
 All solvers use timeout=15000 and quantifier-free finite-domain encodings,
 staying fast and deterministic on Z3 4.13.3+ and Z3 5.5.0.
@@ -273,7 +273,7 @@ def verify_return_and_exclave() -> None:
     # Spec: if ref is inside an exclave (directly or via nested lambda), and var is non-Copyable,
     # non-param, mode != NOT, and not declared in that exclave -> UNSAFE!
     ex_ref_unsafe = z3.And(ref_inside_ex, z3.Not(is_param), z3.Not(is_copy), v_mode != M_NOT, z3.Not(decl_in_ex))
-    # Post-Wave2 LocalModeAnalysis walks ALL ancestor exclaves up to ownerBody (crossing lambdas):
+    # LocalModeAnalysis walks ALL ancestor exclaves up to ownerBody (crossing lambdas):
     checker_ex_ref_rejects = z3.And(ref_inside_ex, z3.Not(is_param), z3.Not(is_copy), v_mode != M_NOT, z3.Not(decl_in_ex))
     s = make_solver()
     s.add(z3_mode_dom(v_mode), z3.Not(checker_ex_ref_rejects), ex_ref_unsafe)

@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-TLC = Path("/tmp/npt_tlc_dl")
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 SPEC = "SpecStdxHttp2Ws"
 START = (0, 0, (3, 3, 3), (68, ()), (0, 0), 0, 0, 0, (0, 0))
 

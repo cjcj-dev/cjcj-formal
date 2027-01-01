@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave5nicheHNNat6OptionICNat6ObjectEEi niche
+; CHIR translation llvm @_CN6corpus5nicheHNNat6OptionICNat6ObjectEEi niche
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -56,6 +56,6 @@
  (= dst.invalid (or $x192 $x184 $x184 $x184 $x184 $x188 $x188 $x188 $x188))))))))))
 (assert
  (let (($x190 (= dst.class (_ bv0 2))))
-(let (($x393 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x393 $x190 (and (distinct src.value dst.value) true))))))
+(let (($x307 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x307 $x190 (and (distinct src.value dst.value) true))))))
 (check-sat)

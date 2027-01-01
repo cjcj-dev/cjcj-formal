@@ -1,6 +1,6 @@
 # CHIR closure boxing / exception CFG / fold / DCE audit
 
-Source: `/tmp/wt_cjcj_integrated` at `5c5686f4f7`, read-only. Paths are relative to `packages/chir/src/`.
+Source: `repos/cjcj` at `5c5686f4f7`, read-only. Paths are relative to `packages/chir/src/`.
 Run `python3 run_compiler_chir_closure_eh_cfg.py [--cjcj DIR]`; it takes 2 to 6 s.
 
 ## Result

@@ -17,9 +17,9 @@ import native_checks
 import check_spec_stdlib_math_conv_regex_smt as smt
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_010_stdlib"
+DEFAULT = "repos/cjcj-std"
 PIN = "46d54b403971e542b4b195b7a75364a9ee703507"
-TLC = Path("/tmp/npt_tlc_dl")
+TLC = Path(os.getenv("TLC_HOME", ".tools/tla"))
 NAME = "SpecStdlibMathConvRegex"
 STD = "stdlib/libs/std/"
 

@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave14nativeUnsignedHr native_zero
+; Wasm translation wasm32-js llvm @_CN6corpus14nativeUnsignedHr native_zero
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -23,8 +23,8 @@
  (let ((?x1039 (ite true (_ bv0 2) (_ bv3 2))))
  (= dst.class ?x1039)))
 (assert
- (let ((?x195 ((_ sign_extend 32) arg0)))
- (let ((?x1606 (ite true ?x195 (_ bv0 64))))
+ (let ((?x207 ((_ sign_extend 32) arg0)))
+ (let ((?x1606 (ite true ?x207 (_ bv0 64))))
  (= dst.value ?x1606))))
 (assert
  (let (($x359 (and true false)))

@@ -24,7 +24,7 @@ MODEL = "BigIntDecimalOps"
 
 
 def anchors(stdlib_arg=None):
-    root = Path(stdlib_arg or os.environ.get("STDLIB_ROOT", HERE.parents[2] / "wt_009_stdlib"))
+    root = Path(stdlib_arg or os.environ.get("STDLIB_ROOT", HERE.parents[2] / "cjcj-std"))
     if not root.is_dir() and not stdlib_arg and "STDLIB_ROOT" not in os.environ:
         print("[SKIP] No sibling stdlib checkout for source anchors")
         return
@@ -52,7 +52,7 @@ def tlc_command():
     if not java and os.environ.get("JAVA_HOME"):
         java = str(Path(os.environ["JAVA_HOME"]) / "bin/java")
     # Read-only fallback for local checkouts with unpacked TLC and JRE.
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     local = cache.is_dir() and not cache.is_symlink() and cache.stat().st_uid == os.getuid()
     if not java and local and os.access(cache / "jre/bin/java", os.X_OK):
         java = str(cache / "jre/bin/java")

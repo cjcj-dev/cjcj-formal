@@ -18,8 +18,8 @@ def main():
     parser.add_argument(
         "--cjcj",
         type=Path,
-        default=Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")),
-        help="compiler checkout (default CJCJ_ROOT or /root/cj_build/wt_010_cjcj)",
+        default=Path(os.environ.get("CJCJ_ROOT", "repos/cjcj")),
+        help="compiler checkout (default CJCJ_ROOT or repos/cjcj)",
     )
     root = parser.parse_args().cjcj.resolve()
     start = monotonic()

@@ -666,7 +666,7 @@ FINDS = {
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--rt", default="/root/cj_build/wt_009_rt", type=Path)
+    ap.add_argument("--rt", default="repos/cjcj-runtime", type=Path)
     args, failed, labels = ap.parse_args(), [], {}
 
     def report(ok, msg, details=()):

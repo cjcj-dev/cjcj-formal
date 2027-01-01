@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 25. Run from any directory with python3 and z3-solver."""
+"""Run from any directory with python3 and z3-solver."""
 import json
 import os
 import re
@@ -12,10 +12,10 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 BASE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
-SPEC = Path(os.environ.get("CANGJIE_SPEC_DOCS", "/tmp/cangjie_spec/docs"))
+ROOT = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
+SPEC = Path(os.environ.get("CANGJIE_SPEC_DOCS", "repos/cangjie-spec/docs"))
 CJC = ROOT / "target/release/bin/cjc"
-SDK = Path(os.environ.get("CANGJIE_SDK", "/root/verify_each_work/sdk"))
+SDK = Path(os.environ.get("CANGJIE_SDK", os.getenv("CANGJIE_HOME", "sdk")))
 TMP = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
 os.environ.setdefault("TMPDIR", str(TMP))
 
@@ -437,7 +437,7 @@ def probe(name, oracles, work):
     diff = {i: pair for i, pair in enumerate(zip(expected, lines), 1) if pair[0] != pair[1]}
     require(diff == KNOWN.get(name, {}), f"{name} changed differences (spec, observed) {diff}")
     result = [f"EXEC {name} {len(lines)-len(diff)}/{len(lines)} lines conform"]
-    result += [f"XFAIL W25-01 {name} line {i} spec={a} cjcj={b}" for i, (a, b) in diff.items()]
+    result += [f"XFAIL trace-mismatch {name} line {i} spec={a} cjcj={b}" for i, (a, b) in diff.items()]
     return "\n".join(result)
 
 
@@ -450,7 +450,7 @@ def main():
     print(f"Z3 {z.get_version_string()} {q.proofs} UNSAT proofs, {q.controls} SAT controls", flush=True)
     if CJC.is_file() and SDK.is_dir():
         TMP.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="wave25-spec-", dir=TMP) as tmp:
+        with tempfile.TemporaryDirectory(prefix="spec-", dir=TMP) as tmp:
             work = Path(tmp)
             rc, out, err = invoke([CJC, "-v"], work)
             require(rc == 0 and "(cjcj)" in out+err, f"{CJC} {out+err}")
@@ -463,7 +463,7 @@ def main():
             require(not failures, f"{failures} known nonconforming trace lines")
         print(f"PASS regression suite, {q.proofs} proofs, {q.controls} controls, {len(CASES)} compile probes "
               f"(including one observation), {len(oracles)} executables, "
-              f"{sum(map(len, oracles.values()))} trace lines, {failures} XFAIL (W25-01)")
+              f"{sum(map(len, oracles.values()))} trace lines, {failures} XFAIL (trace-mismatch)")
     else:
         print(f"[SKIP] live compiler/SDK unavailable ({CJC}); source anchors, Z3 proofs and controls verified")
         print(f"PASS regression suite, {q.proofs} proofs, {q.controls} controls")

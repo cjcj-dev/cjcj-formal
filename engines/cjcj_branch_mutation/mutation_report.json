@@ -194,7 +194,7 @@
       "--filter=*.formal*"
     ]
   },
-  "TMPDIR": "/root/cj_build/.tmp_work",
+  "TMPDIR": "$TMPDIR",
   "mutants": [
     {
       "id": "M01",
@@ -3490,10 +3490,10 @@
       }
     }
   },
-  "run_directory": "/root/cj_build/.tmp_work/cjcj_mut/batch-cl_ohnlg",
-  "checkout": "/root/cj_build/wt_010_cjcj",
+  "run_directory": "$TMPDIR/cjcj_mut/batch-cl_ohnlg",
+  "checkout": "repos/cjcj",
   "compiler": "Cangjie Compiler: 1.2.0-alpha.20260721165458 (cjcj)\nTarget: x86_64-unknown-linux-gnu",
-  "CANGJIE_HOME": "/tmp/final_stack_v5/sdk/cangjie",
+  "CANGJIE_HOME": "$CANGJIE_HOME",
   "LLVM_VERSION": "23.1",
   "method": "Single source edit, full target package -O0 --test builds. Separate unit and bounded formal runs. llvm-cov gcov -b -c on clean sources. Boolean outcome tracing in separate clean builds."
 }

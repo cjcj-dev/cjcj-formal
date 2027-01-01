@@ -6,8 +6,8 @@ import argparse, json, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SCR = os.path.join(HERE, '.scratch'); MOD = 'SpecRtSchmonIoUring'
-ap = argparse.ArgumentParser(); ap.add_argument('--rt', default=os.environ.get('RT_ROOT', '/root/cj_build/wt_010_rt'))
-ap.add_argument('--tlc-dir', default=os.environ.get('TLC_DIR', '/tmp/npt_tlc_dl')); args = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--rt', default=os.environ.get('RT_ROOT', 'repos/cjcj-runtime'))
+ap.add_argument('--tlc-dir', default=os.environ.get('TLC_DIR', os.getenv("TLC_HOME", ".tools/tla"))); args = ap.parse_args()
 T0 = time.time(); fails = []; src = {}
 
 def check(ok, msg):

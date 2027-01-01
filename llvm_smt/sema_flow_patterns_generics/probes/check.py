@@ -5,11 +5,11 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-repo = Path(os.getenv("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
-sdk = Path(os.getenv("SEMA_SDK", "/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie"))
+repo = Path(os.getenv("CJCJ_ROOT", "repos/cjcj"))
+sdk = Path(os.getenv("SEMA_SDK", os.getenv("CANGJIE_HOME", "sdk")))
 here = Path(__file__).resolve().parent
 compiler = repo / "target/release/bin/cjc"
-env = dict(os.environ, TMPDIR="/root/cj_build/.tmp_work", CANGJIE_HOME=str(sdk),
+env = dict(os.environ, CANGJIE_HOME=str(sdk),
            PATH=f"{sdk}/bin:{os.environ['PATH']}",
            LD_LIBRARY_PATH=f"{sdk}/runtime/lib/linux_x86_64_cjnative:{sdk}/tools/lib")
 # These expectations record the observed behavior of the pinned build, including gaps.

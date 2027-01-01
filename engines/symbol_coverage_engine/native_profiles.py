@@ -4,14 +4,22 @@ import concurrent.futures
 import gzip
 import json
 import os
-import re
 import runpy
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from replay import FORMAL, HERE, ROOTS, TMP, witness_root
+from replay import FORMAL, HERE, ROOTS, witness_root
+
+TMP = HERE / "runs" / "scratch"
+
+
+def portable_arg(arg, work):
+    arg = arg.replace(str(work), "$TMPDIR")
+    for key, root in ROOTS.items():
+        arg = arg.replace(str(root), f"${key.upper()}_ROOT")
+    return arg.replace(str(FORMAL), "$FORMAL_ROOT")
 
 
 def commands(p, row):
@@ -101,7 +109,7 @@ def profile(job):
             harness=str(Path(harness).relative_to(FORMAL)),
             hits=sorted(rows),
             exit_code=0,
-            command=[re.sub(str(TMP) + "/[^/]+/", "$TMPDIR/", a) for a in cmd],
+            command=[portable_arg(a, work) for a in cmd],
         )
 
 
@@ -124,6 +132,7 @@ if __name__ == "__main__":
             ROOTS["stdlib"] = stdlib
             main()
     else:
+        TMP.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=HERE) as work:
             out = subprocess.check_output(
                 [
@@ -139,6 +148,9 @@ if __name__ == "__main__":
                     "--bind",
                     work,
                     str(TMP),
+                    "--setenv",
+                    "TMPDIR",
+                    str(TMP),
                     "--chdir",
                     str(TMP),
                     sys.executable,
@@ -148,5 +160,7 @@ if __name__ == "__main__":
                 ]
             )
         profiles = json.loads(out)
+        if not profiles:
+            sys.exit("No native profiles collected")
         (HERE / "profiles.json").write_bytes(out)
         print(len(profiles), "profiles", sum(len(x["hits"]) for x in profiles), "function hits")

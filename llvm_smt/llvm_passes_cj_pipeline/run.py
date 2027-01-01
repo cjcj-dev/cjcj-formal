@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Wave 24 Formal Suite 9 — Cangjie Custom LLVM IR Passes (`llvm_passes/`)
+Cangjie Custom LLVM IR Passes (`llvm_passes/`)
 =======================================================================
 Formally verifies ALL Cangjie custom LLVM IR passes in
-`/root/cj_build/wt_010_cjcj/llvm_passes/` with:
+`repos/cjcj/llvm_passes/` with:
   1. 100% file-coverage anchor gate (`anchors.json`: all 97 non-testcase files,
      symbols, and regex patterns verified directly against disk).
   2. Z3 SMT soundness & IR-transformation refinement proofs across ALL pillars:
@@ -26,7 +26,7 @@ Formally verifies ALL Cangjie custom LLVM IR passes in
      that MUST ALL BE CAUGHT (SAT counterexample found).
 
 Usage:
-  TMPDIR=/root/cj_build/.tmp_work python3 /tmp/wave24_codex_formal/llvm_passes_cj_pipeline/run.py
+  python3 llvm_smt/llvm_passes_cj_pipeline/run.py
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from typing import Callable, List, Tuple
 
 import z3
 
-REPO_ROOT = os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")
+REPO_ROOT = os.environ.get("CJCJ_ROOT", "repos/cjcj")
 LLVM_PASSES_ROOT = os.path.join(REPO_ROOT, "llvm_passes")
 SUITE_DIR = os.path.dirname(os.path.abspath(__file__))
 ANCHORS_PATH = os.path.join(SUITE_DIR, "anchors.json")
@@ -1451,7 +1451,7 @@ def run_negative_control_mutants() -> List[CheckResult]:
 def main() -> int:
     t_start = time.perf_counter()
     print("=" * 76)
-    print("Wave 24 Formal Suite 9 — Cangjie Custom LLVM IR Passes (`llvm_passes/`)")
+    print("Cangjie Custom LLVM IR Passes (`llvm_passes/`)")
     print("=" * 76)
 
     # 1. Anchor verification gate

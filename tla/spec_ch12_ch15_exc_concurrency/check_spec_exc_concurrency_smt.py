@@ -225,6 +225,15 @@ def verify_theorem_1_throw_typing() -> str:
 # =========================================================================
 # THEOREM 2: Ordinary `try` Expression Typing (Ch12 lines 238-252)
 # =========================================================================
+def try_typing(t_try, t_catch, t_fin, t_exp, is_unused, has_expected):
+    """Chapter 12: the finalizer is evaluated but its value is discarded."""
+    lub = z3_lub(t_try, t_catch)
+    checked = z3.And(z3_is_subtype(t_try, t_exp), z3_is_subtype(t_catch, t_exp))
+    accepted = z3.Or(is_unused, z3.If(has_expected, checked, lub >= 0))
+    result = z3.If(is_unused, TY_UNIT, z3.If(has_expected, t_exp, lub))
+    return accepted, result
+
+
 def verify_theorem_2_try_typing() -> str:
     t_try = z3.Int("t_try")
     t_catch = z3.Int("t_catch")
@@ -242,31 +251,14 @@ def verify_theorem_2_try_typing() -> str:
 
     lub_tc = z3_lub(t_try, t_catch)
 
-    # Spec Ch12 lines 238-252:
-    # - Unused: ALWAYS well-typed with type Unit (no common supertype required!)
-    # - Checked (has_expected): well-typed iff try <: exp /\ catch <: exp (no LUB required!)
-    # - Synthesized (!is_unused /\ !has_expected): well-typed iff unique LUB exists, type = LUB
-    # - Finally block type NEVER affects try expression type (always Unit).
-    spec_ok = z3.If(
-        is_unused,
-        z3.BoolVal(True),
-        z3.If(
-            has_expected,
-            z3.And(z3_is_subtype(t_try, t_exp), z3_is_subtype(t_catch, t_exp)),
-            lub_tc >= 0,
-        ),
-    )
-    spec_ty = z3.If(
-        is_unused,
-        z3.IntVal(TY_UNIT),
-        z3.If(has_expected, t_exp, lub_tc),
-    )
-
-    # Independence from finally block type t_fin
     t_fin2 = z3.Int("t_fin2")
+    pair = z3.And(dom, t_fin2 >= 0, t_fin2 < NUM_TYPES, t_fin != t_fin2)
+    spec_ok, spec_ty = try_typing(t_try, t_catch, t_fin, t_exp, is_unused, has_expected)
+    other_ok, other_ty = try_typing(t_try, t_catch, t_fin2, t_exp, is_unused, has_expected)
+    prove_sat("T2_Try_DistinctFinalizers", z3.And(pair, spec_ok, other_ok, z3.Not(is_unused)))
     prove_unsat(
         "T2_Try_FinallyTypeIndependence",
-        z3.And(dom, t_fin2 >= 0, t_fin2 < NUM_TYPES, spec_ok != spec_ok),
+        z3.And(pair, z3.Or(spec_ok != other_ok, z3.And(spec_ok, other_ok, spec_ty != other_ty))),
     )
     # Bidirectional Soundness & Completeness of Checked vs Synthesized vs Unused
     prove_unsat(

@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave9tryReturnHii tryReturn
+; CHIR translation chir @_CN6corpus9tryReturnHii tryReturn
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -16,10 +16,10 @@
  (let ((?x137 (ite $x431 (_ bv0 2) (ite (not $x431) (_ bv0 2) (_ bv3 2)))))
  (= src.class ?x137))))
 (assert
- (let ((?x763 (bvsdiv arg0 arg1)))
+ (let ((?x653 (bvsdiv arg0 arg1)))
  (let (($x431 (= arg1 (_ bv0 32))))
  (let (($x102 (not $x431)))
- (let ((?x900 (ite $x102 ?x763 (_ bv0 32))))
+ (let ((?x900 (ite $x102 ?x653 (_ bv0 32))))
  (let ((?x144 (bvadd (_ bv2 32) (_ bv3 32))))
  (let ((?x392 (ite $x431 ?x144 ?x900)))
  (= src.value ?x392))))))))
@@ -30,16 +30,16 @@
  (let ((?x137 (ite $x431 (_ bv0 2) (ite (not $x431) (_ bv0 2) (_ bv3 2)))))
  (= dst.class ?x137))))
 (assert
- (let ((?x763 (bvsdiv arg0 arg1)))
+ (let ((?x653 (bvsdiv arg0 arg1)))
  (let (($x431 (= arg1 (_ bv0 32))))
  (let (($x102 (not $x431)))
- (let ((?x900 (ite $x102 ?x763 (_ bv0 32))))
- (let ((?x604 (ite $x431 (_ bv5 32) ?x900)))
- (= dst.value ?x604)))))))
+ (let ((?x900 (ite $x102 ?x653 (_ bv0 32))))
+ (let ((?x725 (ite $x431 (_ bv5 32) ?x900)))
+ (= dst.value ?x725)))))))
 (assert
  (= dst.invalid (or (= dst.class (_ bv3 2)))))
 (assert
  (let (($x99 (= dst.class (_ bv0 2))))
-(let (($x526 (= src.class (_ bv0 2))))
-(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x526 $x99 (and (distinct src.value dst.value) true))))))
+(let (($x338 (= src.class (_ bv0 2))))
+(or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x338 $x99 (and (distinct src.value dst.value) true))))))
 (check-sat)

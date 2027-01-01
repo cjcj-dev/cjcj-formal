@@ -23,38 +23,49 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_DIRS = ("tla", "cbmc", "llvm_smt", "vcgen", "abi_matrix")
 
-# Source-driven suites outside the _wave34 naming convention. Each prints a fixed/neg Z3 pair
+# Source-driven suites. Each prints a fixed/neg Z3 pair
 # per model, and reads its checkouts from the environment.
 PAIRED_SUITES = (
+    "concurrency_bmc",
+    "chir_llvm_tv",
+    "deep_cjcj_chir_opt",
+    "deep_cjcj_frontend",
+    "sema_extension_contracts",
+    "deep_http_json_io",
+    "deep_stdlib_core_ast_regex",
+    "deep_wasm_plugin_ffi",
+    "spec_conformance",
+    "stdlib_algo_numeric",
+    "tools_deep",
     "deep_tools_llvm",
     "deep_stdlib_stdx",
     "deep_cjcj_llvm_backend",
     "deep_zgc_sched_bmc",
-    "chir_alive2_tv_wave35",
-    "deep_driver_build_wave35",
+    "chir_alive2_tv",
+    "deep_driver_build",
     "deep_wasm_browser_e2e",
     "deep_gc_safepoint_abi",
     "deep_stdlib_stdx_safety",
-    "deep_stdx_json_syntax_w36",
-    "deep_cjcj_sema_macro_w36",
-    "deep_stdlib_l0_w36",
-    "deep_tools_w36",
-    "deep_cjcj_sema_generics_w36",
-    "deep_cjcj_diag_macro_basic_w36",
-    "deep_cjcj_chir_algebra_w36",
-    "deep_cjcj_wasm_lltext_w36",
-    "deep_stdlib_math_time_unicode_w36",
-    "deep_cjcj_ast_parse_inc_w36",
-    "deep_cjcj_modules_cjo_w36",
-    "deep_cjcj_bchir_ast2chir_w36",
-    "deep_stdlib_core_io_regex_w36",
-    "deep_tools_l0_sweep_w37",
-    "deep_cjcj_chir_mono_types_w37",
-    "deep_runtime_l0_bmc_w37",
-    "deep_cjcj_codegen_llvm_w37",
-    "deep_cjcj_plugin_inc_w37",
-    "deep_cjcj_sema_expr_flow_w37",
-    "deep_stdlib_fs_sync_random_w37",
+    "deep_stdx_json_syntax",
+    "deep_cjcj_sema_macro",
+    "deep_stdlib_l0",
+    "deep_tools",
+    "deep_cjcj_sema_generics",
+    "deep_cjcj_diag_macro_basic",
+    "deep_cjcj_chir_algebra",
+    "deep_cjcj_wasm_lltext",
+    "deep_stdlib_math_time_unicode",
+    "deep_cjcj_ast_parse_inc",
+    "deep_cjcj_modules_cjo",
+    "deep_cjcj_bchir_ast2chir",
+    "deep_stdlib_core_io_regex",
+    "deep_tools_l0_sweep",
+    "deep_cjcj_chir_mono_types",
+    "deep_runtime_l0_bmc",
+    "deep_cjcj_codegen_llvm",
+    "deep_cjcj_plugin_inc",
+    "deep_cjcj_sema_expr_flow",
+    "deep_stdlib_fs_sync_random",
     "declaration_calls",
     "stdx_body_contracts",
 )
@@ -86,12 +97,12 @@ REPO_ALIASES = {
 }
 
 SIBLING_PROBES = {
-    "rt": (("wt_010_int_rt", "cjcj-runtime", "wt_009_rt"), "packages/rt_loader/src"),
-    "cjcj": (("wt_010_int_cjcj", "cjcj", "wt_009_cjcj"), "packages/codegen/src"),
+    "rt": (("cjcj-runtime",), "packages/rt_loader/src"),
+    "cjcj": (("cjcj",), "packages/codegen/src"),
     "stdlib": (("cjcj-std", "stdlib"), "libs/std/reflect"),
-    "stdx": (("cjcj-stdx", "wt_010_perf_stdx_v2", "stdx"), "src/stdx/net/tls"),
-    "tools": (("wt_010_int_tools", "cjcj-tools", "tools", "wt_009_tools_r2", "wt_tools"), "packages/cjpm/src/config/wasm_target.cj"),
-    "llvm": (("wt_010_fix_w25_llvm", "cjcj-llvm", "llvm", "wt_cjcj_llvm_009"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
+    "stdx": (("cjcj-stdx", "stdx"), "src/stdx/net/tls"),
+    "tools": (("cjcj-tools", "tools"), "packages/cjpm/src/config/wasm_target.cj"),
+    "llvm": (("cjcj-llvm", "llvm"), "llvm/lib/CodeGen/CJBarrierLowering.cpp"),
 }
 
 
@@ -201,13 +212,13 @@ def extract_entries(data, default_scope: str) -> list[dict]:
 def file_baseline(root: Path, skip=()):
     """Rebuild the historical file inventories before symbol-level campaigns.
 
-    Waves 25–28 assert which files each suite added. Later symbol suites
+    File inventories assert which files each suite added. Later symbol suites
     intentionally overlap these files and must only enter the live scan.
     """
     for family in ("tla", "cbmc", "llvm_smt", "abi_matrix"):
         for manifest in sorted((root / family).rglob("anchors.json")):
             suite = manifest.parent.name
-            if "top_l0" in suite or suite.endswith("_wave34") or suite in PAIRED_SUITES:
+            if "top_l0" in suite or suite in PAIRED_SUITES:
                 continue
             if manifest.resolve() not in skip:
                 yield manifest

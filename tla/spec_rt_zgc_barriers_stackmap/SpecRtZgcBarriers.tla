@@ -5,7 +5,7 @@
  * forwarding table CAS protocol, and concurrent suspended-cjthread stack
  * scanning with StackMap live-ref root invariants.
  *
- * Source anchors (/root/cj_build/wt_010_rt):
+ * Source anchors (repos/cjcj-runtime):
  *   - packages/rt_obj/object_header.cj (StateWord 48b TypeInfo* + 16b ObjectState)
  *   - packages/rt_zgc/src/z_address.cj (ZColorState 4-epoch remap masks, good/bad masks)
  *   - packages/rt_zgc/src/z_barrier.cj (load fast-path, zBarrierSelfHealLoadGood)

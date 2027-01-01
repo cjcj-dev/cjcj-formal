@@ -23,8 +23,8 @@ sys.path.insert(0, str(HERE))
 import cases  # noqa: E402
 import smt  # noqa: E402
 
-LLVM = [os.environ.get("CJ_LLVM_SRC"), HERE.parents[2] / "wt_cjcj_llvm_009", HERE.parents[2] / "cjcj-llvm"]
-LLC = [os.environ.get("CJ_LLC"), HERE.parents[2] / "build_wt_cjcj_llvm_009/bin/llc"]
+LLVM = [os.environ.get("CJ_LLVM_SRC"), HERE.parents[2] / "cjcj-llvm", HERE.parents[2] / "cjcj-llvm"]
+LLC = [os.environ.get("CJ_LLC"), HERE.parents[1] / "repos/cjcj-llvm/build/bin/llc"]
 SRC = "llvm/lib/CodeGen/"
 
 NAMES_LL = """\

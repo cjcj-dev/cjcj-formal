@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 32 Formal Verification Suite.
+"""Formal Verification Suite.
 
 Closes two formal verification blind spots exposed by cjcj-browser-compiler.md:
   1. Stateful Multi-Request Re-entrancy Audit & Z3 Transition Model for BrowserCompiler
@@ -1031,7 +1031,7 @@ def main() -> int:
 
     print("-" * 78)
     print(
-        f"[SUMMARY] Wave 32 PASS | theorems={THEOREMS} (UNSAT) | "
+        f"[SUMMARY] PASS | theorems={THEOREMS} (UNSAT) | "
         f"mutants={MUTANTS} (SAT rejected) | findings={FINDINGS} (SAT witnesses) | "
         f"wall={elapsed:.3f}s | root={CJCJ_ROOT}"
     )

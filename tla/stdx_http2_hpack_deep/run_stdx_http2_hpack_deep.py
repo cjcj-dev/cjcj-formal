@@ -137,7 +137,7 @@ def main():
     if not __debug__:
         raise RuntimeError("use Python without -O to enable all checks")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"))
+    parser.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"))
     parser.add_argument("--require-tlc", action="store_true")
     args = parser.parse_args()
     start = time.monotonic()

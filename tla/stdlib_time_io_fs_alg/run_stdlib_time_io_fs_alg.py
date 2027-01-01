@@ -20,7 +20,7 @@ MODEL = "BufferedStreamSeek"
 
 
 def anchors(stdlib_arg=None):
-    root = Path(stdlib_arg or os.getenv("STDLIB_ROOT", HERE.parents[2] / "wt_009_stdlib"))
+    root = Path(stdlib_arg or os.getenv("STDLIB_ROOT", HERE.parents[2] / "cjcj-std"))
     if not root.is_dir() and not stdlib_arg and "STDLIB_ROOT" not in os.environ:
         print("[SKIP] stdlib checkout unavailable for anchor checks")
         return
@@ -46,7 +46,7 @@ def tlc_command():
     if not java and os.getenv("JAVA_HOME"):
         java = str(Path(os.environ["JAVA_HOME"]) / "bin/java")
     # Same read-only tool cache as stdlib_math_numeric_bigint on this host.
-    cache = Path("/tmp/npt_tlc_dl")
+    cache = Path(os.getenv("TLC_HOME", ".tools/tla"))
     cached = (cache.is_dir() and not cache.is_symlink()
               and cache.stat().st_uid == os.getuid() and not cache.stat().st_mode & 0o022)
     if not java and cached and os.access(cache / "jre/bin/java", os.X_OK):

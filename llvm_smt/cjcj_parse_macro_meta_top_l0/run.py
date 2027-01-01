@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 31. Source-extracted tables and scoped transition models for cjcj."""
+"""Source-extracted tables and scoped transition models for cjcj."""
 import hashlib
 import json
 import re
@@ -10,7 +10,7 @@ from z3 import (And, Array, BitVec, Bool, Bools, If, Implies, Int, Ints, IntSort
 
 import os
 
-ROOT = Path(os.environ.get("CJCJ_ROOT") or os.environ.get("CJCJ") or "/root/cj_build/wt_010_cjcj").resolve()
+ROOT = Path(os.environ.get("CJCJ_ROOT") or os.environ.get("CJCJ") or "repos/cjcj").resolve()
 manifest = json.loads(Path(__file__).with_name("anchors.json").read_text())
 entries = manifest["anchors"]
 sources, body, proved = {}, {}, set()

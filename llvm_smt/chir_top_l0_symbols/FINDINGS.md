@@ -1,6 +1,6 @@
 # CHIR top L0 symbols: audit findings
 
-Source: `/root/cj_build/wt_010_cjcj`, HEAD `224797475024658c3b0921d0011720694ea41111`; file hashes are in `sources.sha256`.
+Source: `repos/cjcj`, HEAD `224797475024658c3b0921d0011720694ea41111`; file hashes are in `sources.sha256`.
 
 Result: **1 real defect (F1)** and 2 low-severity observations (O1, O2). No repository file was changed.
 
@@ -14,10 +14,10 @@ Result: **1 real defect (F1)** and 2 low-severity observations (O1, O2). No repo
 - Effect: an uncaught exception in the devirtualization pass instead of "not proved initialized". At line 1020 the `?? -1` fallback does not help, because the throw happens first. No wrong code is produced.
 - Trigger: an unresolved dispatch whose receiver traces to a non-escaping local RawArray of class elements with both stores and reads, plus a negative literal in one of the operands above. Entered from `ArenaDevirtualization.cj:929` and `:1274`.
 - Suggested fix: use the existing bit-preserving helper `BCHIRCellFromUInt64` (`Arithmetic.cj:41`); the suite proves that conversion total and exact.
-- **Reproduced in the real CHIR code** with `f1_repro.patch` (test only), in a scratch copy of the repo. It parameterizes the existing `BuildFormDLoop` fixture's counter start:
+- Reproduction: parameterize the existing `BuildFormDLoop` fixture's initial `ArenaOptLiteral` counter bits as `start: UInt64`:
   - start `1`: passes (control).
   - start `-1`: `OverflowException: The result would be greater than Int64.Max`, thrown at `ArenaTypeAnalysis.cj:884` via `IsFullyInitializedBeforeReads` and `AnalyzeRawArray` (`:859`).
-  - With `BCHIRCellFromUInt64` at both lines, both cases and the 8 existing `ArenaWave2*` tests pass.
+  - With `BCHIRCellFromUInt64` at both lines, both cases and the 8 existing `arena soundness` tests pass.
 - Evidence limits: the repro builds the IR by hand and calls the element-type analysis directly. No Cangjie source program was shown to trigger it, and line 875 was not hit separately. The installed toolchains reject parts of this tree, so the copy also changed `"JS"` to `"iOS"` in `@When` conditions (same branches on Linux), spelled out one `None` default in `sema/src/TypeCheckPattern.cj:963`, and symlinked `runtime_shim` into `packages/chir`.
 
 ## O1. Display-name table has holes (low, latent)

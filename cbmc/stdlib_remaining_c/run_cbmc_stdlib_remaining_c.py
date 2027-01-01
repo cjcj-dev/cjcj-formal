@@ -22,7 +22,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 SUITE = Path(__file__).resolve().parent
-CBMC_FALLBACK = "/tmp/cjcj_ext_tools/cbmc/usr/bin/cbmc"
 CBMC_TIMEOUT = 120
 # Allocation failure is injected explicitly by the harness heap, so CBMC's own malloc never fails.
 CBMC_FLAGS = ["--no-malloc-may-fail", "--object-bits", "10", "--bounds-check", "--pointer-check",
@@ -237,11 +236,11 @@ class Suite:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stdlib", type=Path, default=Path(os.environ.get("STDLIB_ROOT") or "/root/cj_build/wt_009_stdlib"),
-                    help="stdlib checkout (default: $STDLIB_ROOT, then /root/cj_build/wt_009_stdlib)")
+    ap.add_argument("--stdlib", type=Path, default=Path(os.environ.get("STDLIB_ROOT") or "repos/cjcj-std"),
+                    help="stdlib checkout (default: $STDLIB_ROOT, then repos/cjcj-std)")
     ap.add_argument("--require-cbmc", action="store_true", help="fail when cbmc is unavailable")
     ap.add_argument("--cc", default=None, help="only this C compiler (default: every one of gcc, clang)")
-    ap.add_argument("--cbmc", default=os.environ.get("CBMC"), help=f"cbmc binary ($CBMC, {CBMC_FALLBACK}, PATH)")
+    ap.add_argument("--cbmc", default=os.environ.get("CBMC"), help="cbmc binary ($CBMC or PATH)")
     ap.add_argument("--jobs", type=int, default=max(1, min(24, os.cpu_count() or 1)))
     ap.add_argument("--only", choices=[h.name for h in HARNESSES])
     args = ap.parse_args()
@@ -252,7 +251,7 @@ def main() -> int:
     if not ccs:
         print("ERROR: C compiler not found", file=sys.stderr)
         return 2
-    cbmc = shutil.which(args.cbmc) if args.cbmc else shutil.which(CBMC_FALLBACK) or shutil.which("cbmc")
+    cbmc = shutil.which(args.cbmc) if args.cbmc else shutil.which("cbmc")
     if (args.require_cbmc or args.cbmc) and not cbmc:
         print("ERROR: cbmc is not available", file=sys.stderr)
         return 2

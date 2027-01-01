@@ -1,4 +1,4 @@
-# Wave 25 · Semantic analysis
+# Semantic analysis
 
 **The compiler accepts an explicitly suffixed numeric literal of the wrong type when the expected type is optional.** In particular, `128i8` passes checking as `?Int64` even though 128 exceeds the range of Int8. A separate array helper skips a length check, but the compiler rejects the corresponding program.
 
@@ -33,25 +33,24 @@ The compiler dispatch at `packages/sema/src/TypeCheckExpr/TypeChecker.cj:721` ca
 ## Reproduction and coverage
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/sema_remaining_100pct/run.py
-python3 /tmp/wave25_codex_formal/sema_remaining_100pct/run.py --audit --probes
+python3 llvm_smt/sema_remaining_100pct/run.py
+python3 llvm_smt/sema_remaining_100pct/run.py --audit --probes
 ```
 
-The default run needs Python 3.10+ and z3-solver, tested with Z3 5.5.0. It verifies file hashes and function declarations at exact lines in `CJCJ_ROOT`, defaulting to `/root/cj_build/wt_010_cjcj` at `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Spec citations use `/tmp/cangjie_spec` at `06fecbb8e697f70925eaee9b29ed5fbb7ad052d8`.
+The default run needs Python 3.10+ and z3-solver, tested with Z3 5.5.0. It verifies file hashes and function declarations at exact lines in `CJCJ_ROOT`, defaulting to `repos/cjcj` at `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Spec citations use `repos/cangjie-spec` at `06fecbb8e697f70925eaee9b29ed5fbb7ad052d8`.
 
-The audit recomputes the prior path set with `scripts/check_source_anchors.py` from `/root/cj_build/cjcj-formal` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee` and reads `/tmp/wave24_codex_formal/sema_flow_patterns_generics/anchors.json`. The default run uses the stored prior path set. Counts follow the production filter in `scripts/coverage_report.py:100` for files under `packages/sema/src/`.
+The audit recomputes the prior path set with `scripts/check_source_anchors.py` from `.` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee` and reads `llvm_smt/sema_flow_patterns_generics/anchors.json`. The default run uses the stored prior path set. Counts follow the production filter in `scripts/coverage_report.py:100` for files under `packages/sema/src/`.
 
 | Coverage | Unique production files |
 | --- | ---: |
 | Existing formal manifests | 112 |
-| Additional Wave 24 files | 39 |
-| Additional Wave 25 files | 84 |
+| Additional manifest files | 39 |
+| Additional manifest files | 84 |
 | Combined | **235 / 248 (94.76%)** |
 
-The 112 Wave 25 entries cover 239 declarations. The 28 overlaps connect new models to the main checkers. The denominator includes the five files under capitalized `Test/` counted by the repository filter. This suite adds no test files. Coverage measures files with at least one anchored decision. It does not establish full correctness of any file.
+The 112 manifest entries cover 239 declarations. The 28 overlaps connect new models to the main checkers. The denominator includes the five files under capitalized `Test/` counted by the repository filter. This suite adds no test files. Coverage measures files with at least one anchored decision. It does not establish full correctness of any file.
 
-The optional integration run uses `target/release/bin/cjc` version `1.2.0-alpha.20260721165458 (cjcj)` and `SEMA_SDK`, defaulting to `/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie`. All 28 compilations matched the recorded exit statuses and expected diagnostic fragments. Each uses a fresh directory under TMPDIR and `--output-type=staticlib`. Expectations include the observed I1 acceptances, so fixing them will require updating both the probes and the implementation model.
+The optional integration run uses `target/release/bin/cjc` version `1.2.0-alpha.20260721165458 (cjcj)` and `SEMA_SDK`, defaulting to `$CANGJIE_HOME`. All 28 compilations matched the recorded exit statuses and expected diagnostic fragments. Each uses a fresh directory under TMPDIR and `--output-type=staticlib`. Expectations include the observed I1 acceptances, so fixing them will require updating both the probes and the implementation model.
 
 ## Proof scope
 

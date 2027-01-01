@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 32 external wasm32-js translation validation and Z3 replay."""
+"""CHIR-to-LLVM translation validation and Z3 replay for wasm32-js."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -124,15 +124,15 @@ def main():
     mode.add_argument('--offline', action='store_true', help='replay saved queries (default)')
     mode.add_argument('--live', action='store_true', help='regenerate from a wasm32-js SDK and replay')
     live = cli.parse_args().live
-    print('Wave 32 wasm32-js', 'live' if live else 'offline', flush=True)
-    source = ROOT/'wave.cj'
+    print('wasm32-js translation', 'live' if live else 'offline', flush=True)
+    source = ROOT/'corpus.cj'
     names = {m[1]:n for n, line in enumerate(source.read_text().splitlines(),1)
              if (m := re.match(r'^public func (\w+)\(', line))}
     hashes = {p.name:digest(p) for p in (source, ROOT/'controls.py')}
     if live:
         sdk, compiler = compiler_paths()
         from generate import generate
-        with tempfile.TemporaryDirectory(prefix='.wave-', dir=ROOT) as tmp:
+        with tempfile.TemporaryDirectory(prefix='.case-', dir=ROOT) as tmp:
             work = Path(tmp)
             output = work/'suite'
             output.mkdir()

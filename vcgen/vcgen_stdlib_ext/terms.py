@@ -1,4 +1,4 @@
-"""Token tree and typed expressions adapted from Wave 34 vcgen_stdlib/frontend.py."""
+"""Token tree and typed expressions adapted from vcgen_stdlib/frontend.py."""
 
 import re
 from inventory import delimiters

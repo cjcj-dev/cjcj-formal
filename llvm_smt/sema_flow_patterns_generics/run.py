@@ -13,7 +13,7 @@ os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-REPO = Path(os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"))
+REPO = Path(os.environ.get("CJCJ_ROOT", "repos/cjcj"))
 proofs, rejected, gaps = set(), set(), set()
 
 

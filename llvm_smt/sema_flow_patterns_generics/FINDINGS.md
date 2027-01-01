@@ -5,16 +5,15 @@ The suite found one apparent const-checking violation, one conservative rejectio
 ## Reproduce
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave24_codex_formal/sema_flow_patterns_generics/run.py
-python3 /tmp/wave24_codex_formal/sema_flow_patterns_generics/probes/check.py
+python3 llvm_smt/sema_flow_patterns_generics/run.py
+python3 llvm_smt/sema_flow_patterns_generics/probes/check.py
 ```
 
 The first command after setup needs Python 3 and `z3-solver` (tested with 5.5.0). It checks 51 production files and 103 declaration locations, then runs the mathematical models. It requires satisfiable premises and an unsatisfiable negation for each of 41 SMT obligations. For each of 25 mutations it requires a SAT counterexample, rechecks feasibility of its input and requires UNSAT when the intact rule is forced to give the mutant's output. Unexpected results, including solver timeouts, fail the run. The explicit state and finite enumeration checks also fail on the first mismatch.
 
-The second command is an optional integration test. All 19 cases matched the recorded outcomes with the checkout's `target/release/bin/cjc` reporting `1.2.0-alpha.20260721165458 (cjcj)`. It uses `--output-type=staticlib`, isolated work directories under `TMPDIR` and SDK `/root/cj_build/v010_work/v5_build/stage1_sdk/cangjie`. Set `SEMA_SDK` to select a compatible SDK. The probes compile source without executing the resulting libraries. Their expectations include the discrepancies. A compiler fix should change the corresponding expectation and model.
+The second command is an optional integration test. All 19 cases matched the recorded outcomes with the checkout's `target/release/bin/cjc` reporting `1.2.0-alpha.20260721165458 (cjcj)`. It uses `--output-type=staticlib`, isolated work directories under `TMPDIR` and SDK `$CANGJIE_HOME`. Set `SEMA_SDK` to select a compatible SDK. The probes compile source without executing the resulting libraries. Their expectations include the discrepancies. A compiler fix should change the corresponding expectation and model.
 
-The default `CJCJ_ROOT` is `/root/cj_build/wt_010_cjcj`, revision `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Paths beginning with `packages/` refer to that root. Spec references use `/tmp/cangjie_spec` revision `06fecbb8e697f70925eaee9b29ed5fbb7ad052d8`. The coverage baseline is `/root/cj_build/cjcj-formal` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. I normalized all existing manifests in its four scan directories using `scripts/check_source_anchors.py` and compared unique `cjcj` paths. Of 51 files, **39 were absent** from those manifests and are marked `new`. The other 12 include the main checkers. Each entry maps to an executed function in `run.py`. The runner checks exact source hashes and declaration lines. The new-file classification is a snapshot.
+The default `CJCJ_ROOT` is `repos/cjcj`, revision `b95b8ae0e8b6bfb694856bd3b7fbf73b275d6863`. Paths beginning with `packages/` refer to that root. Spec references use `repos/cangjie-spec` revision `06fecbb8e697f70925eaee9b29ed5fbb7ad052d8`. The coverage baseline is `.` at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. I normalized all existing manifests in its four scan directories using `scripts/check_source_anchors.py` and compared unique `cjcj` paths. Of 51 files, **39 were absent** from those manifests and are marked `new`. The other 12 include the main checkers. Each entry maps to an executed function in `run.py`. The runner checks exact source hashes and declaration lines. The new-file classification is a snapshot.
 
 ## C1. A const constructor accepts writes through a mutable global
 

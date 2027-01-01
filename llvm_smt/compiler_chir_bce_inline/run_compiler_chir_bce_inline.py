@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the Z3 models, then check citations and anchors against the cjcj source.
 
-Source root: --cjcj-root, $CJCJ_ROOT, or /tmp/wt_cjcj_integrated. Without a
+Source root: --cjcj-root, $CJCJ_ROOT, or repos/cjcj. Without a
 source tree the citation check is reported as not run; the proofs still decide.
 Exit codes: 0 pass, 1 failure, 3 Z3 unavailable (nothing was proved).
 """
@@ -52,7 +52,7 @@ def source_errors(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cjcj", "--cjcj-root", dest="cjcj_root", default=os.environ.get("CJCJ_ROOT", "/tmp/wt_cjcj_integrated"))
+    parser.add_argument("--cjcj", "--cjcj-root", dest="cjcj_root", default=os.environ.get("CJCJ_ROOT", "repos/cjcj"))
     root = parser.parse_args().cjcj_root
     status = check.main()
     if not os.path.isdir(os.path.join(root, "packages/chir/src")):

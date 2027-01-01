@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 28. Source-pinned contracts, reachable-state checks and regression witnesses."""
+"""Source-pinned contracts, reachable-state checks and regression witnesses."""
 import hashlib
 import json
 import os
@@ -16,7 +16,7 @@ import z3 as z
 from z3 import And, Or, Not, If, Implies, Int, Ints, Bool, Bools, Sum
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.getenv("TOOLS_ROOT", os.getenv("CJCJ_TOOLS_ROOT", "/root/cj_build/wt_010_tools")))
+ROOT = Path(os.getenv("TOOLS_ROOT", os.getenv("CJCJ_TOOLS_ROOT", "repos/cjcj-tools")))
 FORMAL = Path(os.getenv("FORMAL_ROOT", str(HERE.parents[1])))
 PRIOR = FORMAL / "tla/tools_cjpm_lint_fmt_cov_prof/anchors.json"
 sys.path.insert(0, str(FORMAL / "scripts"))
@@ -69,21 +69,21 @@ def inventory():
     }
     manifests = list(csa.file_baseline(FORMAL, skip))
     old = set().union(*(files(p) for p in manifests))
-    wave24 = files(PRIOR)
+    prior_files = files(PRIOR)
     print(f"Verified {len(prior_symbols)} distinct prior file/symbol pairs on production paths")
     if stale or absent:
         print(f"NOTE prior manifests: {len(stale)} stale patterns on {len(set(stale))} files, "
               f"{len(absent)} absent paths outside the denominator. See FINDINGS.md.")
-    gap = prod - old - wave24
+    gap = prod - old - prior_files
     doc = json.loads((HERE / "anchors.json").read_text())
-    require(doc["repo"] == "cjcj-tools" and doc["wave"] == 28, "wrong manifest")
+    require(doc["repo"] == "cjcj-tools" and doc["suite"] == f"tla/{HERE.name}", "wrong manifest")
     entries = doc["anchors"]
     actual = {e["file"] for e in entries}
-    require(len(actual) == len(entries), "duplicate file in Wave 28")
+    require(len(actual) == len(entries), "duplicate file in source checks")
     require(actual == gap,
             f"coverage mismatch, missing {sorted(gap-actual)}, extra {sorted(actual-gap)}")
-    require(len(gap) == 103 and len(old | wave24 | gap) == len(prod),
-            f"baseline changed, recompute Wave 28: prod={len(prod)} old={len(old)} w24={len(wave24-old)} gap={len(gap)}")
+    require(len(gap) == 103 and len(old | prior_files | gap) == len(prod),
+            f"baseline changed, recompute prod={len(prod)} old={len(old)} prior={len(prior_files-old)} gap={len(gap)}")
     count = 0
     for e in entries:
         f = e["file"]
@@ -107,17 +107,17 @@ def inventory():
             require(pattern == re.escape(lines[n-1].strip()) and re.search(pattern, text),
                     f"anchor mismatch {f}:{n}")
         sources[e["model"]].append(text)
-    require(count == 145, "unexpected Wave 28 symbol count")
+    require(count == 145, "unexpected anchor symbol count")
     src = {p for p in prod if "src" in Path(p).parts}
     direct = {p for p in prod if Path(p).parts[2] == "src"}
-    print(f"{len(manifests)} formal manifests: {len(old)} files, Wave 24: "
-          f"{len(wave24)} ({len(wave24 & old)} overlapping), Wave 28: {len(gap)}")
+    print(f"{len(manifests)} formal manifests: {len(old)} files, source checks: "
+          f"{len(prior_files)} ({len(prior_files & old)} overlapping), additional: {len(gap)}")
     print(f"Verified {count}/{count} declared anchors. Direct src: {len(direct & gap)} new of "
           f"{len(direct)}. Including nested src: {len(src & gap)} new of {len(src)}")
     for package in sorted({p.split('/')[1] for p in prod}):
         paths = {p for p in prod if p.split('/')[1] == package}
         print(f"  {package:17} prior {len(paths-gap):3}  new {len(paths & gap):3}  total {len(paths):3}")
-    covered = old | wave24 | actual
+    covered = old | prior_files | actual
     return ", ".join(f"{key} {len(covered & group)}/{len(group)}" for key, group in
                      (("packages/*/src", direct), ("all src", src), ("packages", prod)))
 

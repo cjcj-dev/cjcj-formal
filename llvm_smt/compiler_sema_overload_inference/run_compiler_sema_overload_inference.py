@@ -38,7 +38,7 @@ def check_anchors(tree):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cjcj", type=Path, default=Path("/tmp/wt_cjcj_integrated"), help="cjcj compiler checkout")
+    parser.add_argument("--cjcj", type=Path, default=Path("repos/cjcj"), help="cjcj compiler checkout")
     args = parser.parse_args()
     start = time.time()
     missing = check_anchors(args.cjcj)

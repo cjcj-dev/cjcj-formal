@@ -137,7 +137,11 @@ static Leb128U64 readUleb128_BuggyCpp(const uint8_t* start, const uint8_t* limit
         uint8_t byte = *p++;
         out.bytesRead++;
         /* Explicit UB check + actual buggy 32-bit int shift: */
-        VERIFY_ASSERT_MSG(shift < 31U, "32-bit signed left-shift UB in pre-fix C++ ReadULEB128");
+        bool fits = shift < 31U && (byte & 0x7F) <= (INT_MAX >> shift);
+        VERIFY_ASSERT_MSG(fits, "32-bit signed left-shift UB in pre-fix C++ ReadULEB128");
+        if (!fits) {
+            return out;
+        }
         int shifted = ((int)(byte & 0x7F)) << shift;
         result |= (uint64_t)shifted;
         if ((byte & 0x80U) == 0U) {

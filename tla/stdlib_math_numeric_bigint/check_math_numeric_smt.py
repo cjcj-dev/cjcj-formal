@@ -13,7 +13,7 @@ try:
     import z3 as z
 except ModuleNotFoundError:
     # The shared build image keeps z3-solver in a separate virtualenv.
-    cache = Path("/tmp/cjcj_ext_tools")
+    cache = Path(".tools")
     if cache.is_dir() and not cache.is_symlink() and cache.stat().st_uid == os.getuid():
         sys.path.extend(map(str, cache.glob("v/lib/python*/site-packages")))
     import z3 as z

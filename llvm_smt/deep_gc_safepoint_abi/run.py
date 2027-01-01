@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 35 cross-repo compiler-to-runtime ABI & lifetime invariant suite."""
+"""cross-repo compiler-to-runtime ABI & lifetime invariant suite."""
 import json, multiprocessing as mp, sys, time
 from pathlib import Path
 sys.dont_write_bytecode = True

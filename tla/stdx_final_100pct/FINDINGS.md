@@ -1,14 +1,13 @@
-# Wave 28 · stdx file-level verification
+# Stdx file-level verification
 
-The combined inventories cover **297 of 297 production files**. Wave 28 adds exactly **56** files and verifies **145 of 145 listed symbol names** against their source declarations. Seven of those names are package declarations. The other 49 files have a modeled behavior, data layout or interface contract.
+The combined inventories cover **297 of 297 production files**. This suite adds exactly **56** files and verifies **145 of 145 listed symbol names** against their source declarations. Seven of those names are package declarations. The other 49 files have a modeled behavior, data layout or interface contract.
 
 ## Reproduction
 
 Run with Python 3.10+ and the Python `z3-solver` package. The source tree and the three earlier anchor collections must be available at the paths below.
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave25_codex_formal/stdx_final_100pct/run.py
+python3 tla/stdx_final_100pct/run.py
 ```
 
 The run exited **0** with Z3 5.5.0. It discharged **33 SMT obligations**, rejected **24 deliberately violated invariants**, and explored **11 finite state machines** to closure over **369 states and 654 edges**. The suite separately checks all 1,024 forward graphs on five ordered vertices.
@@ -19,14 +18,14 @@ In isolated checks, a changed symbol, a removed entry and an incorrect digest ea
 
 ## Inventory and interpretation
 
-Source root `/root/cj_build/wt_010_perf_stdx` was read at revision `653bf585dcad6b2ffefadc3166d8816c0b7ac142`. The formal repository was at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`.
+Source root `repos/cjcj-stdx` was read at revision `653bf585dcad6b2ffefadc3166d8816c0b7ac142`. The formal repository was at `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`.
 
 | Anchor collection, in subtraction order | Distinct production paths | Additional paths | Cumulative |
 |---|---:|---:|---:|
-| `/root/cj_build/cjcj-formal/**/anchors.json` | 145 | 145 | 145 |
-| `/tmp/wave24_codex_formal/*/anchors.json` | 93 | 36 | 181 |
-| `/tmp/wave25_codex_formal/*/anchors.json` excluding this suite | 98 | 60 | 241 |
-| Wave 28 | 56 | 56 | 297 |
+| `**/anchors.json` | 145 | 145 | 145 |
+| `*/anchors.json` | 93 | 36 | 181 |
+| `*/anchors.json` excluding this suite | 98 | 60 | 241 |
+| This suite | 56 | 56 | 297 |
 
 The runner uses the formal repository's `scripts/check_source_anchors.py` parser to normalize schemas and repository aliases. It intersects those paths with the production tree, then checks exact set equality between the remainder and the new entries. The sorted `anchors` array in `anchors.json` is the full difference. It records the model, repository, path, source SHA-256, symbol names and declaration lines, including repeated names. Each run rebuilds this information in memory and compares it with the saved manifest. The earlier suites provide the baseline inventory. Their proofs were not rerun.
 

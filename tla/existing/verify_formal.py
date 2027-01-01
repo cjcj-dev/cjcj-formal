@@ -481,15 +481,8 @@ def lint_tla(mod):
     return errs
 
 
-def find_tlc():
-    if shutil.which("tlc"):
-        return [shutil.which("tlc")]
-    java = os.environ.get("JAVA") or shutil.which("java")
-    for jar in (os.environ.get("TLA2TOOLS_JAR"), os.path.join(HERE, "tla2tools.jar"),
-                "/usr/local/lib/tla2tools.jar", "/usr/share/java/tla2tools.jar", "/opt/tla2tools.jar"):
-        if java and jar and os.path.isfile(jar):
-            return [java, "-XX:+UseParallelGC", "-cp", jar, "tlc2.TLC"]
-    return None
+sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
+from tlc_runner import find_tlc
 
 
 TLC_RUNS = [  # module, constant to flip (None = fixed), expected violation

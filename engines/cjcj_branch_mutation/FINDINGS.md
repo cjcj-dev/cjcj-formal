@@ -106,9 +106,9 @@ Observed **false**. Equivalent for this assignment. At equality, assigning bodyF
 
 ## Scope and reproduction
 
-Run `python3 /tmp/wave29_step_abc/cjcj_branch_mutation/branch_mutator.py`. Use `--jobs 1` for serial builds. Each invocation creates a new isolated batch under `/root/cj_build/.tmp_work/cjcj_mut/`. The runner copies source, prebuilt dependencies and native shims from the checkout. It compiles all production files of the affected package with `cjc -O0 --test` and excludes its original archive from the link.
+Run `python3 engines/cjcj_branch_mutation/branch_mutator.py`. Use `--jobs 1` for serial builds. Each invocation creates a new isolated batch under `$TMPDIR/cjcj_mut/`. The runner copies source, prebuilt dependencies and native shims from the checkout. It compiles all production files of the affected package with `cjc -O0 --test` and excludes its original archive from the link.
 
-The bounded probes enumerate visibility pairs, constructor field counts, constant reference flags, loop flags, signed-byte indices, join and widening cases, sanitizer settings and split partitions. They exercise the compiled implementation over finite domains. They provide no general proof of equivalence. Selected Phase5B cases and fixtures are extracted from the upstream tests so loop lowering can be tested directly and unrelated serialization helpers are unnecessary.
+The bounded probes enumerate visibility pairs, constructor field counts, constant reference flags, loop flags, signed-byte indices, join and widening cases, sanitizer settings and split partitions. They exercise the compiled implementation over finite domains. They provide no general proof of equivalence. Selected loop lowering cases and fixtures are extracted from the upstream tests so loop lowering can be tested directly and unrelated serialization helpers are unnecessary.
 
 A failing case or test error after a clean baseline counts as a kill. Incomplete runs, timeouts and compilation failures block publication. The raw rate includes potentially equivalent mutants.
 

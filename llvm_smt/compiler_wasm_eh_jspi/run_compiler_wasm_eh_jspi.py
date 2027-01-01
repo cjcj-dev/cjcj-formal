@@ -44,8 +44,8 @@ def check_anchors(repos):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cjcj", type=pathlib.Path, default=pathlib.Path("/tmp/wt_cjcj_integrated"))
-    ap.add_argument("--rt", type=pathlib.Path, default=pathlib.Path("/root/cj_build/wt_009_rt"))
+    ap.add_argument("--cjcj", type=pathlib.Path, default=pathlib.Path("repos/cjcj"))
+    ap.add_argument("--rt", type=pathlib.Path, default=pathlib.Path("repos/cjcj-runtime"))
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     began = time.monotonic()

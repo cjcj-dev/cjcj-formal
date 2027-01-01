@@ -679,7 +679,7 @@ def ir_cases():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cjcj", metavar="DIR", default="/tmp/wt_cjcj_integrated")
+    parser.add_argument("--cjcj", metavar="DIR", default="repos/cjcj")
     args = parser.parse_args()
     proof1()
     proof2()

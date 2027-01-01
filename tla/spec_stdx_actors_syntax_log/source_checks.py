@@ -400,7 +400,7 @@ def findings(src, root):
         block = function(text, within) if within else text
         report(key, text.index(block) + block.index(term), reason, tag)
 
-    # Documented zero-timeout semantics differ from tests/backports/wave18b_actors_internal_test.cj.
+    # Documented zero-timeout semantics differ from tests/backports/actor tests.
     key = "actors/actor_future"
     guide = root / "doc/libs_stdx_en/actors/actors_package_api/actors_package_classes.md"
     if (

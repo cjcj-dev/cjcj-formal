@@ -123,7 +123,7 @@ CBMC 6.6.0 ran the first positive selector for each configuration, 49 branch and
 - TLS and native API drivers check session misses, lifecycle and error returns, null arguments, output limits and context cleanup. Remaining edges include unavailable mock return values, lock races, loader failures and large sizes.
 - Binary parser and EH drivers test name lengths, missing headers, malformed action chains, catches and cleanup. Negative controls, assertion-failure edges and compile-time ABI checks are left intact.
 
-[Branch review CSV](branch_review.csv) lists every raw LLVM zero counter in either run for each original C file, including macro locations and harness assertions. The expansion location identifies the call site. Folded counters can appear in the raw data even when LLVM excludes them from its summary. The table above always uses LLVM’s own summary. [Native JSON](branch_coverage.json) contains both measurements and the direct-site union. [CBMC JSON](cbmc_coverage.json) includes each uncovered formal branch by goal ID and source line.
+The generated `branch_review.csv` lists every raw LLVM zero counter in either run for each original C file, including macro locations and harness assertions. The expansion location identifies the call site. Folded counters can appear in the raw data even when LLVM excludes them from its summary. The table above always uses LLVM’s own summary. [Native JSON](branch_coverage.json) contains both measurements and the direct-site union. [CBMC JSON](cbmc_coverage.json) includes each uncovered formal branch by goal ID and source line.
 
 ## Reproduction and CI
 
@@ -135,7 +135,6 @@ This host had no installed CBMC. The formal run used a private extraction of the
 Run from this directory on the measurement host.
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
 python3 run_cbmc_branch_coverage.py --mode=auto
 python3 run_cbmc_branch_coverage.py --mode=llvm-cov --sanitize --output sanitized.json
 python3 run_cbmc_branch_coverage.py --mode=cbmc --cbmc .tools/usr/bin/cbmc --output cbmc_coverage.json

@@ -20,7 +20,7 @@ def witness_root(checkout):
         raise ValueError(f"Changed ObjectPoolWeakRef source: {barrier}")
     with TemporaryDirectory(prefix="formal-std-") as view:
         root = Path(view).resolve()
-        # Wave 31 checks that even resolved source paths stay inside the pin.
+        # Some suites require resolved source paths to stay inside the pin.
         for directory in ("libs", "third_party"):
             if (checkout / directory).is_dir():
                 copytree(checkout / directory, root / "stdlib" / directory, symlinks=True)

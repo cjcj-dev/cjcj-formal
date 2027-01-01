@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave10lookupNextHCNac7HashMapIliEli lookup_key
+; Wasm translation wasm32-js llvm @_CN6corpus10lookupNextHCNac7HashMapIliEli lookup_key
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -22,18 +22,18 @@
  (bvule arg0.map (_ bv4294967232 32)))
 (assert
  (let ((?x342 (bvadd (_ bv1 64) arg1)))
- (let ((?x279 (map.none arg0.map ?x342)))
- (let (($x89 (= ?x279 (_ bv1 1))))
- (let (($x76 (= ?x279 (_ bv0 1))))
+ (let ((?x165 (map.none arg0.map ?x342)))
+ (let (($x89 (= ?x165 (_ bv1 1))))
+ (let (($x76 (= ?x165 (_ bv0 1))))
  (let (($x310 (not $x76)))
  (let (($x302 (and $x310 $x89)))
  (let ((?x327 (ite $x76 (_ bv0 2) (ite $x302 (_ bv0 2) (_ bv3 2)))))
  (= src.class ?x327)))))))))
 (assert
  (let ((?x342 (bvadd (_ bv1 64) arg1)))
- (let ((?x279 (map.none arg0.map ?x342)))
- (let (($x89 (= ?x279 (_ bv1 1))))
- (let (($x76 (= ?x279 (_ bv0 1))))
+ (let ((?x165 (map.none arg0.map ?x342)))
+ (let (($x89 (= ?x165 (_ bv1 1))))
+ (let (($x76 (= ?x165 (_ bv0 1))))
  (let (($x310 (not $x76)))
  (let (($x302 (and $x310 $x89)))
  (let ((?x294 (ite $x302 arg2 (_ bv0 32))))
@@ -42,11 +42,11 @@
  (= src.value ?x331)))))))))))
 (assert
  (let ((?x342 (bvadd (_ bv1 64) arg1)))
- (let ((?x279 (map.none arg0.map ?x342)))
- (let (($x76 (= ?x279 (_ bv0 1))))
+ (let ((?x165 (map.none arg0.map ?x342)))
+ (let (($x76 (= ?x165 (_ bv0 1))))
  (let (($x216 (and $x76 (and (distinct (map.none arg0.map (bvadd arg1 (_ bv1 64))) (_ bv0 1)) true))))
  (let (($x310 (not $x76)))
- (let (($x341 (and $x310 (not (= ?x279 (_ bv1 1))))))
+ (let (($x341 (and $x310 (not (= ?x165 (_ bv1 1))))))
  (let (($x81 (and $x341 true)))
  (let (($x33 (= src.class (_ bv3 2))))
  (= src.invalid (or $x33 $x81 $x216)))))))))))
@@ -80,7 +80,7 @@
  (let (($x35 (= ?x322 (_ bv1 1))))
  (let (($x23 (not $x47)))
  (let (($x362 (and $x23 $x35)))
- (let (($x165 (and $x362 false)))
+ (let (($x146 (and $x362 false)))
  (let (($x343 (and $x23 (not $x35))))
  (let (($x357 (and $x343 false)))
  (let (($x55 (not false)))
@@ -88,7 +88,7 @@
  (let (($x218 (and $x23 false)))
  (let (($x359 (and true false)))
  (let (($x107 (= dst.class (_ bv3 2))))
- (let (($x109 (or $x107 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x218 $x218 $x218 $x218 $x218 $x357 $x357 $x336 $x336 $x336 $x336 $x357 $x357 $x357 $x357 $x165 $x165 $x165 $x165 $x165 $x165 $x165 $x165 $x136 $x136 $x136 $x136 $x136 $x346 $x136 $x136 $x136 $x136 $x136 $x136 $x136 $x136)))
+ (let (($x109 (or $x107 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x359 $x218 $x218 $x218 $x218 $x218 $x357 $x357 $x336 $x336 $x336 $x336 $x357 $x357 $x357 $x357 $x146 $x146 $x146 $x146 $x146 $x146 $x146 $x146 $x136 $x136 $x136 $x136 $x136 $x346 $x136 $x136 $x136 $x136 $x136 $x136 $x136 $x136)))
  (= dst.invalid $x109)))))))))))))))))))
 (assert
  (let (($x95 (= dst.class (_ bv0 2))))

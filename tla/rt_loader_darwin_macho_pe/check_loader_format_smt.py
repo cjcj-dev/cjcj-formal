@@ -18,7 +18,7 @@ try:
     import z3
 except ImportError:
     for path in [os.environ.get("Z3_SITE_PACKAGES", "")] + sorted(
-            glob.glob("/tmp/cjcj_ext_tools/v/lib/python3*/site-packages")):
+            glob.glob(".venv/lib/python*/site-packages")):
         if path and os.path.isdir(path):
             sys.path.append(path)
     try:

@@ -1,0 +1,1310 @@
+{
+  "suite": "stdlib_algo_numeric",
+  "repo": "cangjie-runtime",
+  "anchors": [
+    {
+      "model": "mixed_hash_live_bit",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 38,
+      "symbol": "mixHash",
+      "pattern": "func mixHash(hashCode: Int64): Int64 {"
+    },
+    {
+      "model": "fingerprint_payload",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 46,
+      "symbol": "h2Tag",
+      "pattern": "func h2Tag(h: Int64): UInt64 {"
+    },
+    {
+      "model": "capacity_log_mask",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 54,
+      "symbol": "shiftForCap",
+      "pattern": "func shiftForCap(cap: Int64): UInt64 {"
+    },
+    {
+      "model": "load_quarter_slack",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 69,
+      "symbol": "maxLoadForCap",
+      "pattern": "func maxLoadForCap(cap: Int64): Int64 {"
+    },
+    {
+      "model": "capacity_load_inverse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 76,
+      "symbol": "tableSizeForCapacity",
+      "pattern": "func tableSizeForCapacity(required: Int64): Int64 {"
+    },
+    {
+      "model": "capacity_minimal_power",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 76,
+      "symbol": "tableSizeForCapacity",
+      "pattern": "func tableSizeForCapacity(required: Int64): Int64 {"
+    },
+    {
+      "model": "empty_lane_bitmap",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 112,
+      "symbol": "swarMatchEmpty",
+      "pattern": "func swarMatchEmpty(word: UInt64): UInt64 {"
+    },
+    {
+      "model": "vacant_lane_bitmap",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 126,
+      "symbol": "swarMatchEmptyOrDeleted",
+      "pattern": "func swarMatchEmptyOrDeleted(word: UInt64): UInt64 {"
+    },
+    {
+      "model": "probe_group_stop",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 119,
+      "symbol": "swarHasEmpty2",
+      "pattern": "func swarHasEmpty2(w0: UInt64, w1: UInt64): Bool {"
+    },
+    {
+      "model": "swar_no_false_negative",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 103,
+      "symbol": "swarMatchH2",
+      "pattern": "func swarMatchH2(word: UInt64, splat: UInt64): UInt64 {"
+    },
+    {
+      "model": "swar_first_match_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 103,
+      "symbol": "swarMatchH2",
+      "pattern": "func swarMatchH2(word: UInt64, splat: UInt64): UInt64 {"
+    },
+    {
+      "model": "lane_debruijn_index",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 133,
+      "symbol": "swarFirstLane",
+      "pattern": "func swarFirstLane(mask: UInt64): Int64 {"
+    },
+    {
+      "model": "control_write_frame",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 267,
+      "symbol": "HashMapTable.writeCtrlByte",
+      "pattern": "func writeCtrlByte(idx: Int64, tag: UInt64): Unit {"
+    },
+    {
+      "model": "group_mask_alignment",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 184,
+      "symbol": "HashMapTable.init",
+      "pattern": "init(cap: Int64) {"
+    },
+    {
+      "model": "triangular_probe_permutation_16",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 1148,
+      "symbol": "HashMap.getOverflow",
+      "pattern": "private func getOverflow(slotsArr: HashMapTable<K, V>, h: Int64, splat: UI"
+    },
+    {
+      "model": "probe_clear_one_candidate",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 1148,
+      "symbol": "HashMap.getOverflow",
+      "pattern": "private func getOverflow(slotsArr: HashMapTable<K, V>, h: Int64, splat: UI"
+    },
+    {
+      "model": "grow_doubles_power",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 1643,
+      "symbol": "HashMap.addGrowAndInsert",
+      "pattern": "private func addGrowAndInsert(h: Int64, key: K, value: V): Option<V> {"
+    },
+    {
+      "model": "rehash_first_word_slot",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 4348,
+      "symbol": "HashMap.rehash",
+      "pattern": "private func rehash(newCap: Int64): Unit {"
+    },
+    {
+      "model": "rehash_second_word_slot",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 4348,
+      "symbol": "HashMap.rehash",
+      "pattern": "private func rehash(newCap: Int64): Unit {"
+    },
+    {
+      "model": "rehash_restores_load_credit",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/hash_map.cj",
+      "line": 4348,
+      "symbol": "HashMap.rehash",
+      "pattern": "private func rehash(newCap: Int64): Unit {"
+    },
+    {
+      "model": "deque_distance",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 44,
+      "symbol": "ArrayDeque.size",
+      "pattern": "public prop size: Int64 {"
+    },
+    {
+      "model": "deque_push_front",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 86,
+      "symbol": "ArrayDeque.addFirst",
+      "pattern": "public func addFirst(element: T): Unit {"
+    },
+    {
+      "model": "deque_push_back",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 101,
+      "symbol": "ArrayDeque.addLast",
+      "pattern": "public func addLast(element: T): Unit {"
+    },
+    {
+      "model": "deque_pop_front",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 119,
+      "symbol": "ArrayDeque.removeFirst",
+      "pattern": "public func removeFirst(): ?T {"
+    },
+    {
+      "model": "deque_pop_back",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 137,
+      "symbol": "ArrayDeque.removeLast",
+      "pattern": "public func removeLast(): ?T {"
+    },
+    {
+      "model": "deque_last_predecessor",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 62,
+      "symbol": "ArrayDeque.last",
+      "pattern": "public prop last: ?T {"
+    },
+    {
+      "model": "deque_reserve_sentinel",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 220,
+      "symbol": "ArrayDeque.reserve",
+      "pattern": "public func reserve(additional: Int64): Unit {"
+    },
+    {
+      "model": "deque_full_growth",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 155,
+      "symbol": "ArrayDeque.grow",
+      "pattern": "private func grow(minCapacity: Int64, full!: Bool = false): Unit {"
+    },
+    {
+      "model": "deque_wrapped_copy",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 155,
+      "symbol": "ArrayDeque.grow",
+      "pattern": "private func grow(minCapacity: Int64, full!: Bool = false): Unit {"
+    },
+    {
+      "model": "deque_linearize_order",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_deque.cj",
+      "line": 184,
+      "symbol": "ArrayDeque.toArray",
+      "pattern": "public func toArray(): Array<T> {"
+    },
+    {
+      "model": "list_saturating_growth",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 2021,
+      "symbol": "ArrayList.grow",
+      "pattern": "private func grow(minCapacity: Int64, startIndex!: Int64 = 0): Unit {"
+    },
+    {
+      "model": "list_append_room",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 559,
+      "symbol": "ArrayList.add",
+      "pattern": "public func add(element: T): Unit {"
+    },
+    {
+      "model": "list_remove_tail_copy",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 788,
+      "symbol": "ArrayList.remove",
+      "pattern": "public func remove(at!: Int64): T {"
+    },
+    {
+      "model": "list_range_compaction",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 827,
+      "symbol": "ArrayList.remove",
+      "pattern": "public func remove(range: Range<Int64>): Unit {"
+    },
+    {
+      "model": "list_closed_end_room",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/array_list.cj",
+      "line": 827,
+      "symbol": "ArrayList.remove",
+      "pattern": "public func remove(range: Range<Int64>): Unit {"
+    },
+    {
+      "model": "btree_split_separator",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 797,
+      "symbol": "TreeMap.splitNode",
+      "pattern": "func splitNode(node: Node<K, V>, splitNode: Node<K, V>, index: Int64) {"
+    },
+    {
+      "model": "btree_split_child_arity",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 797,
+      "symbol": "TreeMap.splitNode",
+      "pattern": "func splitNode(node: Node<K, V>, splitNode: Node<K, V>, index: Int64) {"
+    },
+    {
+      "model": "btree_left_borrow_occupancy",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 896,
+      "symbol": "TreeMap.borrowFromLeftSibling",
+      "pattern": "func borrowFromLeftSibling(curNode: Node<K, V>, parent: Node<K, V>, index:"
+    },
+    {
+      "model": "btree_left_sibling",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 896,
+      "symbol": "TreeMap.borrowFromLeftSibling",
+      "pattern": "func borrowFromLeftSibling(curNode: Node<K, V>, parent: Node<K, V>, index:"
+    },
+    {
+      "model": "btree_right_borrow_occupancy",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 917,
+      "symbol": "TreeMap.borrowFromRightSibling",
+      "pattern": "func borrowFromRightSibling(curNode: Node<K, V>, parent: Node<K, V>, index"
+    },
+    {
+      "model": "btree_right_sibling",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 917,
+      "symbol": "TreeMap.borrowFromRightSibling",
+      "pattern": "func borrowFromRightSibling(curNode: Node<K, V>, parent: Node<K, V>, index"
+    },
+    {
+      "model": "btree_merge_left_separator",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 946,
+      "symbol": "TreeMap.mergeWithLeftSibling",
+      "pattern": "func mergeWithLeftSibling(curNode: Node<K, V>, parent: Node<K, V>, index: "
+    },
+    {
+      "model": "btree_merge_right_child",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 965,
+      "symbol": "TreeMap.mergeWithRightSibling",
+      "pattern": "func mergeWithRightSibling(curNode: Node<K, V>, parent: Node<K, V>, index:"
+    },
+    {
+      "model": "btree_search_rank",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 1565,
+      "symbol": "Node.searchEntry",
+      "pattern": "func searchEntry(key: K): SearchResult<K, V> {"
+    },
+    {
+      "model": "treeset_add_membership",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_set.cj",
+      "line": 144,
+      "symbol": "TreeSet.add",
+      "pattern": "public func add(element: T): Bool {"
+    },
+    {
+      "model": "treeset_remove_membership",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_set.cj",
+      "line": 167,
+      "symbol": "TreeSet.remove",
+      "pattern": "public func remove(element: T): Bool {"
+    },
+    {
+      "model": "splice_before",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "line": 53,
+      "symbol": "LinkedListNode.insertBefore",
+      "pattern": "func insertBefore(element: T): LinkedListNode<T> {"
+    },
+    {
+      "model": "splice_after",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "line": 65,
+      "symbol": "LinkedListNode.insertAfter",
+      "pattern": "func insertAfter(element: T): LinkedListNode<T> {"
+    },
+    {
+      "model": "unlink_reciprocal",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "line": 77,
+      "symbol": "LinkedListNode.remove",
+      "pattern": "func remove(): T {"
+    },
+    {
+      "model": "link_reverse_involution",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "line": 94,
+      "symbol": "LinkedListNode.reverse",
+      "pattern": "func reverse(): Unit {"
+    },
+    {
+      "model": "split_suffix_accounting",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/linked_list.cj",
+      "line": 651,
+      "symbol": "LinkedList.splitOff",
+      "pattern": "public func splitOff(node: LinkedListNode<T>): LinkedList<T> {"
+    },
+    {
+      "model": "btree_rotate_maximum",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 896,
+      "symbol": "TreeMap.borrowFromLeftSibling",
+      "pattern": "func borrowFromLeftSibling(curNode: Node<K, V>, parent: Node<K, V>, index:"
+    },
+    {
+      "model": "btree_rotate_minimum",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/collection/tree_map.cj",
+      "line": 917,
+      "symbol": "TreeMap.borrowFromRightSibling",
+      "pattern": "func borrowFromRightSibling(curNode: Node<K, V>, parent: Node<K, V>, index"
+    },
+    {
+      "model": "median_network_sorted_permutation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 103,
+      "symbol": "Array.compareSwap3",
+      "pattern": "func compareSwap3(i1: Int64, i2: Int64, i3: Int64) {"
+    },
+    {
+      "model": "binary_upper_bound_rank",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 323,
+      "symbol": "Array.binaryQueryGT",
+      "pattern": "func binaryQueryGT(point: T, start: Int64, len: Int64): Int64 {"
+    },
+    {
+      "model": "binary_lower_bound_rank",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 339,
+      "symbol": "Array.binaryQueryLT",
+      "pattern": "func binaryQueryLT(point: T, start: Int64, len: Int64): Int64 {"
+    },
+    {
+      "model": "insertion_stable_shift",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 152,
+      "symbol": "Array.insertionSort",
+      "pattern": "func insertionSort(begin: Int64, end: Int64): Unit {"
+    },
+    {
+      "model": "insert_block_translation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 75,
+      "symbol": "Array.insertPoint",
+      "pattern": "func insertPoint(from: Int64, to: Int64, point: T): Unit {"
+    },
+    {
+      "model": "heap_child_interval",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 173,
+      "symbol": "Array.heapify",
+      "pattern": "func heapify(begin: Int64, end: Int64, root: Int64): Unit {"
+    },
+    {
+      "model": "heap_restore_max",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 173,
+      "symbol": "Array.heapify",
+      "pattern": "func heapify(begin: Int64, end: Int64, root: Int64): Unit {"
+    },
+    {
+      "model": "timsort_minrun_sticky",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/sort_util.cj",
+      "line": 509,
+      "symbol": "Array.getMinRunLength",
+      "pattern": "func getMinRunLength() {"
+    },
+    {
+      "model": "pivot_sample_strict_order",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "line": 131,
+      "symbol": "Array.selectPartitionPivot",
+      "pattern": "private func selectPartitionPivot(begin: Int64, end: Int64): T {"
+    },
+    {
+      "model": "intro_smaller_recursion",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "line": 88,
+      "symbol": "Array.introSort",
+      "pattern": "func introSort(begin: Int64, end: Int64, depth: Int64): Unit {"
+    },
+    {
+      "model": "partition_swap_progress",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "line": 150,
+      "symbol": "Array.getPartition",
+      "pattern": "private func getPartition(begin: Int64, end: Int64): (Int64, Int64) {"
+    },
+    {
+      "model": "partition_equal_count",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "line": 150,
+      "symbol": "Array.getPartition",
+      "pattern": "private func getPartition(begin: Int64, end: Int64): (Int64, Int64) {"
+    },
+    {
+      "model": "partition_excludes_pivot",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "line": 150,
+      "symbol": "Array.getPartition",
+      "pattern": "private func getPartition(begin: Int64, end: Int64): (Int64, Int64) {"
+    },
+    {
+      "model": "partition_compact_equals",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/unstable_sort.cj",
+      "line": 150,
+      "symbol": "Array.getPartition",
+      "pattern": "private func getPartition(begin: Int64, end: Int64): (Int64, Int64) {"
+    },
+    {
+      "model": "nan_stable_partition_ranks",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 197,
+      "symbol": "partitionFloatNaNStable",
+      "pattern": "func partitionFloatNaNStable<T>(data: Array<T>, masks: Array<Bool>, nanCou"
+    },
+    {
+      "model": "nan_two_pointer_exchange",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 215,
+      "symbol": "partitionFloatNaNUnstable",
+      "pattern": "func partitionFloatNaNUnstable<T>(data: Array<T>, masks: Array<Bool>, nanA"
+    },
+    {
+      "model": "merge_stable_forward",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 502,
+      "symbol": "Array.mergeFromLeft",
+      "pattern": "private func mergeFromLeft("
+    },
+    {
+      "model": "merge_stable_backward",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 611,
+      "symbol": "Array.mergeFromRight",
+      "pattern": "private func mergeFromRight("
+    },
+    {
+      "model": "merge_trim_contiguous",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 464,
+      "symbol": "Array.merge",
+      "pattern": "private func merge("
+    },
+    {
+      "model": "merge_buffer_minimum",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 464,
+      "symbol": "Array.merge",
+      "pattern": "private func merge("
+    },
+    {
+      "model": "run_stack_collapse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 387,
+      "symbol": "Array.maybeMerge",
+      "pattern": "private func maybeMerge("
+    },
+    {
+      "model": "gallop_left_conservation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 502,
+      "symbol": "Array.mergeFromLeft",
+      "pattern": "private func mergeFromLeft("
+    },
+    {
+      "model": "finish_right_suffix",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/sort/stable_sort.cj",
+      "line": 1316,
+      "symbol": "finishMergeFromRight",
+      "pattern": "private func finishMergeFromRight<T>(dest: Array<T>, start1: Int64, rightB"
+    },
+    {
+      "model": "bigint_u64_carry",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3135,
+      "symbol": "addUInt64",
+      "pattern": "func addUInt64(thisInt: UInt64, thatInt: UInt64): (UInt64, UInt64) {"
+    },
+    {
+      "model": "bigint_limb_adc",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3144,
+      "symbol": "addInSitu",
+      "pattern": "func addInSitu(summand: Array<UInt32>, addend: Array<UInt32>, carry: UInt6"
+    },
+    {
+      "model": "bigint_unsigned_borrow",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3253,
+      "symbol": "subInSitu",
+      "pattern": "func subInSitu(minuend: Array<UInt32>, subtrahend: Array<UInt32>, offset: "
+    },
+    {
+      "model": "bigint_zero_limb_borrow_chain",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3279,
+      "symbol": "subAndBorrow",
+      "pattern": "func subAndBorrow(minuend: Array<UInt32>, index: Int64, subtrahend: UInt32"
+    },
+    {
+      "model": "bigint_half_cross_word",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3419,
+      "symbol": "divBy2Insitu",
+      "pattern": "func divBy2Insitu(int: UInt64, arr: Array<UInt32>): (UInt64, Array<UInt32>"
+    },
+    {
+      "model": "bigint_split_low_limbs",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3757,
+      "symbol": "packToLimbs",
+      "pattern": "private func packToLimbs(vInt: UInt64, vArr: Array<UInt32>, totalLen: Int6"
+    },
+    {
+      "model": "bigint_join_low_limbs",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3775,
+      "symbol": "unpackFromLimbs",
+      "pattern": "private func unpackFromLimbs(limbs: Array<UInt32>, len: Int64): (UInt64, A"
+    },
+    {
+      "model": "bigint_bit_address",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 2551,
+      "symbol": "arrIndexAndU32Index",
+      "pattern": "func arrIndexAndU32Index(index: Int64): (Int64, Int64) {"
+    },
+    {
+      "model": "bigint_shift_decomposition",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 2555,
+      "symbol": "deltaSizeAndU32Shift",
+      "pattern": "func deltaSizeAndU32Shift(index: Int64): (Int64, Int64) {"
+    },
+    {
+      "model": "bigint_negative_wrapping",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 1497,
+      "symbol": "BigInt.toInt8Wrapping",
+      "pattern": "private func toInt8Wrapping(): Int8 {"
+    },
+    {
+      "model": "bigint_product_limb_split",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3563,
+      "symbol": "mulByUInt32InSitu",
+      "pattern": "func mulByUInt32InSitu(multiplicand: Array<UInt32>, multiplicator: UInt64)"
+    },
+    {
+      "model": "bigint_dividend_assembly",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3437,
+      "symbol": "divByUInt32InSitu",
+      "pattern": "func divByUInt32InSitu(dividend: Array<UInt32>, divisor: UInt64): (Array<U"
+    },
+    {
+      "model": "bigint_final_carry_extent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 3996,
+      "symbol": "addLimbsTo",
+      "pattern": "private func addLimbsTo("
+    },
+    {
+      "model": "bigint_signed_borrow",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/big_int.cj",
+      "line": 4025,
+      "symbol": "subLimbsInPlace",
+      "pattern": "private func subLimbsInPlace("
+    },
+    {
+      "model": "decimal_ceiling_error",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 2181,
+      "symbol": "needCarry",
+      "pattern": "func needCarry(roundingMode: RoundingMode, sign: Int64, halfFlag: Int64, i"
+    },
+    {
+      "model": "decimal_floor_error",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 2181,
+      "symbol": "needCarry",
+      "pattern": "func needCarry(roundingMode: RoundingMode, sign: Int64, halfFlag: Int64, i"
+    },
+    {
+      "model": "decimal_half_up_error",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 2181,
+      "symbol": "needCarry",
+      "pattern": "func needCarry(roundingMode: RoundingMode, sign: Int64, halfFlag: Int64, i"
+    },
+    {
+      "model": "decimal_half_even_error",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 2181,
+      "symbol": "needCarry",
+      "pattern": "func needCarry(roundingMode: RoundingMode, sign: Int64, halfFlag: Int64, i"
+    },
+    {
+      "model": "decimal_product_scale",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 689,
+      "symbol": "Decimal.mul",
+      "pattern": "func mul(d: Decimal): Decimal {"
+    },
+    {
+      "model": "decimal_alignment_distance",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 610,
+      "symbol": "Decimal.add",
+      "pattern": "func add(d: Decimal): Decimal {"
+    },
+    {
+      "model": "decimal_raise_drop_duality",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 1298,
+      "symbol": "Decimal.reScale",
+      "pattern": "public func reScale(newScale: Int32, roundingMode!: RoundingMode = HalfEve"
+    },
+    {
+      "model": "decimal_round_adjusted_exponent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 872,
+      "symbol": "Decimal.roundWithPrecision",
+      "pattern": "public func roundWithPrecision(precision: Int64, roundingMode!: RoundingMo"
+    },
+    {
+      "model": "decimal_precision_stop",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 872,
+      "symbol": "Decimal.roundWithPrecision",
+      "pattern": "public func roundWithPrecision(precision: Int64, roundingMode!: RoundingMo"
+    },
+    {
+      "model": "decimal_point_zero_canonical",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 848,
+      "symbol": "Decimal.shiftPoint",
+      "pattern": "public func shiftPoint(n: Int32): Decimal {"
+    },
+    {
+      "model": "decimal_increment_sign",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 1861,
+      "symbol": "Decimal.divideAndRound",
+      "pattern": "private func divideAndRound("
+    },
+    {
+      "model": "decimal_binary32_decomposition",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 2192,
+      "symbol": "parseFloat32Bits",
+      "pattern": "func parseFloat32Bits(f32Bits: Int32): (Int32, Int32, Int32) {"
+    },
+    {
+      "model": "decimal_binary64_decomposition",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/numeric/decimal.cj",
+      "line": 2217,
+      "symbol": "parseFloat64Bits",
+      "pattern": "func parseFloat64Bits(f64Bits: Int64): (Int64, Int64, Int64) {"
+    },
+    {
+      "model": "fp16_abs_sign_and_magnitude",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 68,
+      "symbol": "abs",
+      "pattern": "public func abs(x: Float16): Float16 {"
+    },
+    {
+      "model": "fp16_floor_directed_edges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 540,
+      "symbol": "floor",
+      "pattern": "public func floor(x: Float16): Float16 {"
+    },
+    {
+      "model": "fp16_ceil_directed_edges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 585,
+      "symbol": "ceil",
+      "pattern": "public func ceil(x: Float16): Float16 {"
+    },
+    {
+      "model": "fp16_clamp_invalid_bounds",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2092,
+      "symbol": "clamp",
+      "pattern": "public func clamp(v: Float16, min: Float16, max: Float16): Float16 {"
+    },
+    {
+      "model": "fp16_clamp_projection_signed_zero",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2092,
+      "symbol": "clamp",
+      "pattern": "public func clamp(v: Float16, min: Float16, max: Float16): Float16 {"
+    },
+    {
+      "model": "fp16_round_nearest_even_residual",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2256,
+      "symbol": "round",
+      "pattern": "public func round(x: Float16): Float16 {"
+    },
+    {
+      "model": "fp16_round_large_integral",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2256,
+      "symbol": "round",
+      "pattern": "public func round(x: Float16): Float16 {"
+    },
+    {
+      "model": "fp32_abs_sign_and_magnitude",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 50,
+      "symbol": "abs",
+      "pattern": "public func abs(x: Float32): Float32 {"
+    },
+    {
+      "model": "fp32_floor_directed_edges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 525,
+      "symbol": "floor",
+      "pattern": "public func floor(x: Float32): Float32 {"
+    },
+    {
+      "model": "fp32_ceil_directed_edges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 570,
+      "symbol": "ceil",
+      "pattern": "public func ceil(x: Float32): Float32 {"
+    },
+    {
+      "model": "fp32_clamp_invalid_bounds",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2122,
+      "symbol": "clamp",
+      "pattern": "public func clamp(v: Float32, min: Float32, max: Float32): Float32 {"
+    },
+    {
+      "model": "fp32_clamp_projection_signed_zero",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2122,
+      "symbol": "clamp",
+      "pattern": "public func clamp(v: Float32, min: Float32, max: Float32): Float32 {"
+    },
+    {
+      "model": "fp32_round_nearest_even_residual",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2217,
+      "symbol": "round",
+      "pattern": "public func round(x: Float32): Float32 {"
+    },
+    {
+      "model": "fp32_round_large_integral",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2217,
+      "symbol": "round",
+      "pattern": "public func round(x: Float32): Float32 {"
+    },
+    {
+      "model": "fp64_abs_sign_and_magnitude",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 32,
+      "symbol": "abs",
+      "pattern": "public func abs(x: Float64): Float64 {"
+    },
+    {
+      "model": "fp64_floor_directed_edges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 510,
+      "symbol": "floor",
+      "pattern": "public func floor(x: Float64): Float64 {"
+    },
+    {
+      "model": "fp64_ceil_directed_edges",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs_cjnative.cj",
+      "line": 555,
+      "symbol": "ceil",
+      "pattern": "public func ceil(x: Float64): Float64 {"
+    },
+    {
+      "model": "fp64_clamp_invalid_bounds",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2151,
+      "symbol": "clamp",
+      "pattern": "public func clamp(v: Float64, min: Float64, max: Float64): Float64 {"
+    },
+    {
+      "model": "fp64_clamp_projection_signed_zero",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2151,
+      "symbol": "clamp",
+      "pattern": "public func clamp(v: Float64, min: Float64, max: Float64): Float64 {"
+    },
+    {
+      "model": "fp64_round_nearest_even_residual",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2178,
+      "symbol": "round",
+      "pattern": "public func round(x: Float64): Float64 {"
+    },
+    {
+      "model": "fp64_round_large_integral",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/math/math_funcs.cj",
+      "line": 2178,
+      "symbol": "round",
+      "pattern": "public func round(x: Float64): Float64 {"
+    },
+    {
+      "model": "utf8_2_scalar_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "line": 3286,
+      "symbol": "Utf8CaseBuffer.pushCodePoint",
+      "pattern": "mut func pushCodePoint(cp: UInt32): Unit {"
+    },
+    {
+      "model": "utf8_2_canonical_language",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 59,
+      "symbol": "checkUtf8Of2Bytes",
+      "pattern": "func checkUtf8Of2Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: "
+    },
+    {
+      "model": "utf8_2_read_extent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 59,
+      "symbol": "checkUtf8Of2Bytes",
+      "pattern": "func checkUtf8Of2Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: "
+    },
+    {
+      "model": "utf8_3_scalar_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "line": 3286,
+      "symbol": "Utf8CaseBuffer.pushCodePoint",
+      "pattern": "mut func pushCodePoint(cp: UInt32): Unit {"
+    },
+    {
+      "model": "utf8_3_canonical_language",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 103,
+      "symbol": "checkUtf8Of3Bytes",
+      "pattern": "func checkUtf8Of3Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: "
+    },
+    {
+      "model": "utf8_3_read_extent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 103,
+      "symbol": "checkUtf8Of3Bytes",
+      "pattern": "func checkUtf8Of3Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: "
+    },
+    {
+      "model": "utf8_4_scalar_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "line": 3286,
+      "symbol": "Utf8CaseBuffer.pushCodePoint",
+      "pattern": "mut func pushCodePoint(cp: UInt32): Unit {"
+    },
+    {
+      "model": "utf8_4_canonical_language",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 183,
+      "symbol": "checkUtf8Of4Bytes",
+      "pattern": "func checkUtf8Of4Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: "
+    },
+    {
+      "model": "utf8_4_read_extent",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/string_common.cj",
+      "line": 183,
+      "symbol": "checkUtf8Of4Bytes",
+      "pattern": "func checkUtf8Of4Bytes(arr: RawArray<UInt8>, startIndex: Int64, endIndex: "
+    },
+    {
+      "model": "utf8_lead_dispatch",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 178,
+      "symbol": "Rune.fromUtf8",
+      "pattern": "static func fromUtf8(arr: RawArray<UInt8>, startIndex: Int64, endIndex: In"
+    },
+    {
+      "model": "utf8_reservation_subtraction",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/core/char_extension.cj",
+      "line": 295,
+      "symbol": "Rune.checkIndexValid",
+      "pattern": "private static func checkIndexValid(c: Rune, arr: Array<UInt8>, index: Int"
+    },
+    {
+      "model": "utf8_backward_continuations",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "line": 3670,
+      "symbol": "String.moveToPrevCharLead",
+      "pattern": "private func moveToPrevCharLead(srcData: Array<UInt8>, start: Int64): Int6"
+    },
+    {
+      "model": "unicode_case_offset_fallback",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/unicode/unicode_extension.cj",
+      "line": 3081,
+      "symbol": "safeAddCodepoint",
+      "pattern": "func safeAddCodepoint(codePosition: Int32, offset: Int32): UInt32 {"
+    },
+    {
+      "model": "byteswap_16_involution",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 273,
+      "symbol": "UInt16.swapBytes",
+      "pattern": "public func swapBytes(): UInt16 {"
+    },
+    {
+      "model": "pack_be_16_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 89,
+      "symbol": "writeEndian",
+      "pattern": "internal func writeEndian<T>(buffer: Array<Byte>, value: UInt64, little: B"
+    },
+    {
+      "model": "unpack_be_16_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "pack_le_16_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 89,
+      "symbol": "writeEndian",
+      "pattern": "internal func writeEndian<T>(buffer: Array<Byte>, value: UInt64, little: B"
+    },
+    {
+      "model": "unpack_le_16_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "byteswap_32_involution",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 205,
+      "symbol": "UInt32.swapBytes",
+      "pattern": "public func swapBytes(): UInt32 {"
+    },
+    {
+      "model": "pack_be_32_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 89,
+      "symbol": "writeEndian",
+      "pattern": "internal func writeEndian<T>(buffer: Array<Byte>, value: UInt64, little: B"
+    },
+    {
+      "model": "unpack_be_32_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "pack_le_32_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 89,
+      "symbol": "writeEndian",
+      "pattern": "internal func writeEndian<T>(buffer: Array<Byte>, value: UInt64, little: B"
+    },
+    {
+      "model": "unpack_le_32_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "byteswap_64_involution",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 133,
+      "symbol": "UInt64.swapBytes",
+      "pattern": "public func swapBytes(): UInt64 {"
+    },
+    {
+      "model": "pack_be_64_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 89,
+      "symbol": "writeEndian",
+      "pattern": "internal func writeEndian<T>(buffer: Array<Byte>, value: UInt64, little: B"
+    },
+    {
+      "model": "unpack_be_64_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "pack_le_64_roundtrip",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 89,
+      "symbol": "writeEndian",
+      "pattern": "internal func writeEndian<T>(buffer: Array<Byte>, value: UInt64, little: B"
+    },
+    {
+      "model": "unpack_le_64_exact",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "endian_read_guard",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/binary/binary.cj",
+      "line": 69,
+      "symbol": "readEndian",
+      "pattern": "internal func readEndian<T>(buffer: Array<Byte>, little: Bool): UInt64 whe"
+    },
+    {
+      "model": "radix_ascii_inverse",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "line": 69,
+      "symbol": "radixDigitByte",
+      "pattern": "func radixDigitByte(d: UInt64): Byte {"
+    },
+    {
+      "model": "radix_digit_alphabet",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "line": 55,
+      "symbol": "decodeDigit",
+      "pattern": "func decodeDigit(b: Byte): UInt64 {"
+    },
+    {
+      "model": "radix_case_fold",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/base.cj",
+      "line": 55,
+      "symbol": "decodeDigit",
+      "pattern": "func decodeDigit(b: Byte): UInt64 {"
+    },
+    {
+      "model": "decimal_eight_digit_swar_validation",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 209,
+      "symbol": "eightDigits",
+      "pattern": "private func eightDigits(bytes: Array<Byte>, i: Int64): UInt64 {"
+    },
+    {
+      "model": "decimal_u64_last_digit",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 314,
+      "symbol": "fastParseUnsignedCore",
+      "pattern": "func fastParseUnsignedCore(data: String, maxVal: UInt64, maxDigits: Int64)"
+    },
+    {
+      "model": "parse_radix_overflow_cut",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 65,
+      "symbol": "parseCompInt",
+      "pattern": "func parseCompInt(rawData: Array<Byte> @local?, startOffset: Int64, format"
+    },
+    {
+      "model": "radix_digit_admission",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 65,
+      "symbol": "parseCompInt",
+      "pattern": "func parseCompInt(rawData: Array<Byte> @local?, startOffset: Int64, format"
+    },
+    {
+      "model": "power_radix_digit_budget",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 1324,
+      "symbol": "toRadixString",
+      "pattern": "func toRadixString(u: UInt64, radix: Int64, isNegative: Bool): String {"
+    },
+    {
+      "model": "radix_sign_magnitude_min",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 1088,
+      "symbol": "Int64.toString",
+      "pattern": "public func toString(radix!: Int64): String {"
+    },
+    {
+      "model": "radix_quotient_progress",
+      "repo": "cangjie-runtime",
+      "file": "stdlib/libs/std/convert/parsable.cj",
+      "line": 1355,
+      "symbol": "toRadixStringCom",
+      "pattern": "func toRadixStringCom(u: UInt64, radix: Int64, isNegative: Bool): String {"
+    }
+  ]
+}

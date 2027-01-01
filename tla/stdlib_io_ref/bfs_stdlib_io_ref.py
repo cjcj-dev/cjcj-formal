@@ -25,7 +25,7 @@ from collections import deque, namedtuple
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_STDLIB = "/root/cj_build/wt_009_stdlib"
+DEFAULT_STDLIB = "repos/cjcj-std"
 results = {"PASS": 0, "FAIL": 0, "FIND": 0, "NOTE": 0, "SKIP": 0}
 
 

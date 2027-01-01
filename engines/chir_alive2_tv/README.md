@@ -3,7 +3,7 @@
 Run from any directory with Python 3.10+, the z3-solver Python module, and the z3 executable on PATH. The compiler and SDK paths are pinned in run.py.
 
 ~~~sh
-TMPDIR=/root/cj_build/.tmp_work python3 /tmp/wave29_step_abc/chir_alive2_tv/run.py
+python3 engines/chir_alive2_tv/run.py
 ~~~
 
 The runner builds stress.cj twice, checks phase IDs and the full function inventory, verifies all pairs, injects one change per negative control, then replays each SMT-LIB2 file with Z3. A real counterexample, missed control, unsupported reachable instruction, missing function, inconclusive solver result or incomplete exploration fails the run. All compiler outputs go under pre/ and post/. No compiler patch, hook, wrapper or rebuild is required.
@@ -11,8 +11,7 @@ The runner builds stress.cj twice, checks phase IDs and the full function invent
 To repeat one check or run the regression tests after building, use the following commands.
 
 ~~~sh
-cd /tmp/wave29_step_abc/chir_alive2_tv
-export TMPDIR=/root/cj_build/.tmp_work
+cd engines/chir_alive2_tv
 python3 chir_tv.py pre/tv.chir post/tv.chir --function reverseBce
 python3 -m unittest -v test_tv
 z3 smt2/real/reverseBce.smt2

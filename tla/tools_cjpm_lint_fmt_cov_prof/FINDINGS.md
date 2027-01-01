@@ -9,17 +9,16 @@ The main discrepancy is **F8**. A valid call takes two formatting passes to reac
 ## Reproduction and interpretation
 
 ```sh
-export TMPDIR=/root/cj_build/.tmp_work
-python3 /tmp/wave24_codex_formal/tools_cjpm_lint_fmt_cov_prof/run.py
+python3 tla/tools_cjpm_lint_fmt_cov_prof/run.py
 ```
 
-The runner uses Python 3 and `z3-solver` (tested with Z3 5.5.0). It reads `/root/cj_build/wt_010_tools` by default. Use `--repo PATH` or `CJCJ_TOOLS_ROOT` to select another checkout. Source locations refer to revision `985f9bad987f898278bec15630207dc1d09b08fa`.
+The runner uses Python 3 and `z3-solver` (tested with Z3 5.5.0). It reads `repos/cjcj-tools` by default. Use `--repo PATH` or `CJCJ_TOOLS_ROOT` to select another checkout. Source locations refer to revision `985f9bad987f898278bec15630207dc1d09b08fa`.
 
 Exit 0 requires **47 proved SMT obligations, 6 exhaustive finite models, 12 detected mutations and 8 expected discrepancy witnesses** at this revision. Each SMT query checks satisfiability of its premises before testing the negated property. A missing declaration or source pattern, an infeasible premise, solver uncertainty, an unexpected counterexample or a missing expected witness fails the run. Expected witnesses show why the stronger properties cannot be claimed. The 12 mutations are synthetic negative controls.
 
 The manifest links 95 distinct files and 180 declarations to models. The baseline is the local `cjcj-formal` manifest set at HEAD `98e34b5bf9d6c3b39450e29fa419ed9ce79fe8ee`. I used its `scripts/check_source_anchors.py` entry extraction, repository aliases and scan directories. The `new` flag records absence from that snapshot. **67 previously unanchored production .cj files** comprise 25 cjpm, 37 cjlint, one cjfmt, two cjcov and two cjprof files. Two additional Java bindings are new and excluded from that count. The remaining 26 files supply shared definitions and previously covered implementation paths.
 
-The models abstract source behavior. They do not mechanically translate Cangjie or establish compiler equivalence. In addition to the Python run, I tested F3, F4, F6, F7 and F8 using temporary builds from this checkout. Those native checks used the local SDK and compiler dependencies from `wt_010_cjcj`. The default run needs no native build.
+The models abstract source behavior. They do not mechanically translate Cangjie or establish compiler equivalence. In addition to the Python run, I tested F3, F4, F6, F7 and F8 using temporary builds from this checkout. Those native checks used the local SDK and compiler dependencies from `cjcj`. The default run needs no native build.
 
 ## Discrepancies
 

@@ -555,7 +555,7 @@ static void verify_cert_sha256_hex(CertMockCfg cfg)
     g_teardown_check_enabled = false;
 
     unsigned char der[4] = {0x30, 0x02, 0x05, 0x00};
-#if defined(NEGATIVE_CONTROL) || defined(NEGATIVE_CONTROL_ALLOC)
+#ifdef NEGATIVE_CONTROL_ALLOC
     (void)der;
     char* hex = NULL;
     if (cfg.d2i_ok) {

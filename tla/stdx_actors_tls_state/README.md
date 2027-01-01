@@ -9,7 +9,7 @@ python3 run_stdx_actors_tls_state.py
 python3 check_actors_tls_smt.py
 ```
 
-The runner reads `/tmp/wt_stdx_enc_log` by default. Use `--stdx DIR` for
+The runner reads `repos/cjcj-stdx` by default. Use `--stdx DIR` for
 another checkout. It checks the manifest and selected control flow. No
 Cangjie build, TLS connection or native crypto call is needed. Anchors
 detect source drift but cannot establish equivalence to compiled code.

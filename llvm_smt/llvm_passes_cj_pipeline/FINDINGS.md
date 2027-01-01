@@ -1,8 +1,8 @@
-# Wave 24 Formal Suite 9 — Cangjie Custom LLVM IR Passes (`llvm_passes/`) Audit & Verification Findings
+# Cangjie Custom LLVM IR Passes (`llvm_passes/`) Audit & Verification Findings
 
 ## Executive Summary
 
-This report documents the source-level audit and Z3 SMT formal verification of **all 97 non-testcase files** (46 `.cpp`, 48 `.h`, `CMakeLists.txt`, and 2 `test/*.ll`) under `/root/cj_build/wt_010_cjcj/llvm_passes/` (100.0% file coverage verified by [`anchors.json`](file:///tmp/wave24_codex_formal/llvm_passes_cj_pipeline/anchors.json) and [`run.py`](file:///tmp/wave24_codex_formal/llvm_passes_cj_pipeline/run.py)).
+This report documents the source-level audit and Z3 SMT formal verification of **all 97 non-testcase files** (46 `.cpp`, 48 `.h`, `CMakeLists.txt`, and 2 `test/*.ll`) under `repos/cjcj/llvm_passes/` (100.0% file coverage verified by [`anchors.json`](file://llvm_smt/llvm_passes_cj_pipeline/anchors.json) and [`run.py`](file://llvm_smt/llvm_passes_cj_pipeline/run.py)).
 
 Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/elision, safepoint placement & strip-mining, statepoint/stackmap rewriting & GC liveness, partial escape analysis, `@local!` finalizer removal, object reuse, alias analysis, generic intrinsic optimization, devirtualization, runtime lowering, Wasm JSPI roots, and scalar/loop optimizations — we proved **28 Z3 SMT soundness & IR-transformation refinement theorems** (plus **10/10 negative-control mutants caught**) and identified **8 concrete defects** in the real C++ pass implementations (**5 high-severity default-enabled miscompilation bugs**, **2 medium-severity flag-gated soundness/reliability defects**, and **1 low-severity inverted-return dead-code defect**).
 
@@ -23,7 +23,7 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 
 ### Bug 1 — `CJBarrierOpt`: Unsound Write-Barrier Elision Across Safepoint (`BarrierNeed::scanPathLoop`)
 - **Severity**: HIGH (miscompilation — missing ZGC write barrier on post-safepoint store to previously allocated object)
-- **Exact Anchor**: [`llvm_passes/lib/CJBarrierOpt.cpp:446-464`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L446-L464) (defect at line 451; caller `scanSuccPath` at lines 393-410; callee `scanPreForSafepoint` at lines 479-494)
+- **Exact Anchor**: [`llvm_passes/lib/CJBarrierOpt.cpp:446-464`](file://repos/cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L446-L464) (defect at line 451; caller `scanSuccPath` at lines 393-410; callee `scanPreForSafepoint` at lines 479-494)
 - **Root Cause**:
   `BarrierNeed::run()` computes whether any path from an allocation `Begin` to a reference store `End` crosses a GC safepoint using a LIFO `SetVector` worklist (`pop_back_val()`). When `scanSuccPath(BB)` encounters a successor inside a loop `CurLoop`, it invokes `scanPathLoop(CurLoop)`:
   ```cpp
@@ -72,12 +72,12 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 ### Bug 2 — `CJBarrierOpt`: AS0 Non-Alloca Pointers Misclassified as Local Stack (`hasProvenNonHeapDestination` & `hasGlobalOrArgumentOrigin`)
 - **Severity**: HIGH (miscompilation — strips ZGC read/write barriers on global static roots or AS0-aliased heap fields)
 - **Exact Anchor**:
-  - [`llvm_passes/lib/CJBarrierOpt.cpp:869-888`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L869-L888) (`hasGlobalOrArgumentOrigin`, `hasProvenNonHeapDestination`)
-  - [`llvm_passes/lib/CJBarrierOpt.cpp:715-723`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L715-L723) (`optNativeStackAccess`)
-  - [`llvm_passes/lib/CJBarrierOpt.cpp:895-930`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L895-L930) (`optStructBarrier`)
+  - [`llvm_passes/lib/CJBarrierOpt.cpp:869-888`](file://repos/cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L869-L888) (`hasGlobalOrArgumentOrigin`, `hasProvenNonHeapDestination`)
+  - [`llvm_passes/lib/CJBarrierOpt.cpp:715-723`](file://repos/cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L715-L723) (`optNativeStackAccess`)
+  - [`llvm_passes/lib/CJBarrierOpt.cpp:895-930`](file://repos/cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L895-L930) (`optStructBarrier`)
   - Secondary bugs in same file:
-    - [`llvm_passes/lib/CJBarrierOpt.cpp:732`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L732): `argumentCheck` checks `CB->getFunctionType() != F->getFunctionType()` using outer `F` instead of recursive `Callee`.
-    - [`llvm_passes/lib/CJBarrierOpt.cpp:1044-1089`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L1044-L1089): `containsRefInStruct` / `containsRefInArray` omit `VectorType` handling (unlike `CJBarrierSplit.cpp:102`), so standalone `cj-barrier-opt` can strip struct barriers containing `<2 x ptr addrspace(1)>`.
+    - [`llvm_passes/lib/CJBarrierOpt.cpp:732`](file://repos/cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L732): `argumentCheck` checks `CB->getFunctionType() != F->getFunctionType()` using outer `F` instead of recursive `Callee`.
+    - [`llvm_passes/lib/CJBarrierOpt.cpp:1044-1089`](file://repos/cjcj/llvm_passes/lib/CJBarrierOpt.cpp#L1044-L1089): `containsRefInStruct` / `containsRefInArray` omit `VectorType` handling (unlike `CJBarrierSplit.cpp:102`), so standalone `cj-barrier-opt` can strip struct barriers containing `<2 x ptr addrspace(1)>`.
 - **Root Cause**:
   `hasProvenNonHeapDestination(Dst)` returns `true` for **any** pointer whose address space (or `findMemoryBasePointer` address space) is `0` — not solely `AllocaInst`. Meanwhile `hasGlobalOrArgumentOrigin(Ptr)` only walks `GlobalValue`, `Argument`, `GEP`, `GlobalAlias`, `PHI`, `Select`, and `IntToPtr` of direct `PtrToInt(Global/Arg)` arithmetic; it hits `default: return false;` for `CallInst`, `LoadInst`, and `IntToPtr(LoadInst)`.
   Consequently, any AS0 pointer obtained from a helper `CallInst` or `LoadInst` that addresses a global static root (or an AS0-cast managed field) satisfies `IsFieldNotGV == true` AND `IsFieldNonHeap == true`, causing `optNativeStackAccess` to tag `!cj.plain.slot` and `optStructBarrier` to lower `cj.gcread.ref` / `cj.gcwrite.ref` to barrier-free plain loads/stores!
@@ -103,9 +103,9 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 ### Bug 3 — `CJFunctionVarLifeTime` + `CJObjectReuseOpt`: Three Soundness Defects in Live-Interval Computation and Reuse
 - **Severity**: HIGH (miscompilation — live stack/heap object storage overwritten while still live across loop iterations or write-only intervals)
 - **Exact Anchors**:
-  - **3A**: [`llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp:55-84`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp#L55-L84)
-  - **3B**: [`llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp:71-81`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp#L71-L81) + [`llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp:364, 387-388`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp#L364-L388)
-  - **3C**: [`llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp:537-542`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp#L537-L542) (line 540)
+  - **3A**: [`llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp:55-84`](file://repos/cjcj/llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp#L55-L84)
+  - **3B**: [`llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp:71-81`](file://repos/cjcj/llvm_passes/lib/Analysis/CJFunctionVarLifeTime.cpp#L71-L81) + [`llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp:364, 387-388`](file://repos/cjcj/llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp#L364-L388)
+  - **3C**: [`llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp:537-542`](file://repos/cjcj/llvm_passes/lib/Transforms/Scalar/CJObjectReuseOpt.cpp#L537-L542) (line 540)
 - **Root Causes**:
   - **3A (Missing Loop-Backedge Extension)**: `analysisLiveInterval` linearizes instructions in RPO order and sets `LiveEnd` to the highest `InstrsToIndex[Use]` of a `ModRefInfo::Ref` user, **never extending live intervals to the backedge of enclosing loops** when a variable defined outside (or earlier in) a loop is read inside the loop. If `%objA` is defined in `entry` (idx 2), read at the top of `loop` (idx 12), and `%objB` is initialized and used later in `loop` (idx 15..17) before the backedge (idx 20), `%objA`'s computed interval `[2, 12]` appears disjoint from `%objB`'s `[15, 17]`. `CJObjectReuseOpt` reuses `%objA`'s memory for `%objB`, so iteration 1 overwrites `%objA` and iteration 2 reads `%objB`'s bytes through `%objA`!
   - **3B (Inverted Empty Interval `{idx, 0}`)**: If a variable has no user with `ModRefInfo::Ref` (e.g., write-only or only modified via store/memset), `analysisLiveInterval` does not insert it into `SSAVarToLiveInterval`. In `CJObjectReuseOpt.cpp:364`, `operator[]` default-constructs `{0, 0}`, and line 387 unconditionally sets `CJVarLiveInterval.first = LifeTimeResult.InstrsToIndex[CJVar]`, storing an inverted interval `{idx, 0}` (`first > second`). The overlap test `A.first <= B.second && B.first <= A.second` evaluates `B.first <= 0` as `false` against every valid overlapping interval `B`, allowing `A`'s later writes to clobber `B`.
@@ -121,10 +121,10 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 ### Bug 4 — `CJAliasAnalysis`: Four Soundness & Termination Defects (`NoAlias` Across Loop Iterations, Non-`"ea_val"` Alloca, Unbounded Recursion, `NoModRef` on Safepoint)
 - **Severity**: HIGH (miscompilation — unsound `NoAlias` / `NoModRef` breaks MemorySSA, GVN, LICM, DSE, and LoopVectorize)
 - **Exact Anchors**:
-  - **4A**: [`llvm_passes/lib/CJAliasAnalysis.cpp:106-116`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L106-L116) (`checkHeapMallocAlias`)
-  - **4B**: [`llvm_passes/lib/CJAliasAnalysis.cpp:130-136`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L130-L136) (`isPEADegradedAlloca` vs `CJRuntimeLowering.cpp:2130`)
-  - **4C**: [`llvm_passes/lib/CJAliasAnalysis.cpp:86`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L86) (`isGCPointerOrGlobalBase(V, --MaxLookup)`)
-  - **4D**: [`llvm_passes/lib/CJAliasAnalysis.cpp:206-215`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L206-L215) (`CJAAResult::getModRefInfo`)
+  - **4A**: [`llvm_passes/lib/CJAliasAnalysis.cpp:106-116`](file://repos/cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L106-L116) (`checkHeapMallocAlias`)
+  - **4B**: [`llvm_passes/lib/CJAliasAnalysis.cpp:130-136`](file://repos/cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L130-L136) (`isPEADegradedAlloca` vs `CJRuntimeLowering.cpp:2130`)
+  - **4C**: [`llvm_passes/lib/CJAliasAnalysis.cpp:86`](file://repos/cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L86) (`isGCPointerOrGlobalBase(V, --MaxLookup)`)
+  - **4D**: [`llvm_passes/lib/CJAliasAnalysis.cpp:206-215`](file://repos/cjcj/llvm_passes/lib/CJAliasAnalysis.cpp#L206-L215) (`CJAAResult::getModRefInfo`)
 - **Root Causes**:
   - **4A (Cross-Iteration Loop `NoAlias`)**: `checkHeapMallocAlias` returns `AliasResult::NoAlias` whenever `CB` has `"cj-heapmalloc"` and `DT->dominates(I, CB)`. In LLVM's AliasAnalysis contract, `alias(A, B)` must hold **across all dynamic loop iterations** (which is why upstream `BasicAA` explicitly restricts dominance-based no-alias to `isNoAliasCall` objects that cannot escape into a loop-carried PHI!). In:
     ```llvm
@@ -146,7 +146,7 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 
 ### Bug 5 — `CJGenericIntrinsicOpt`: `isStackToStackCopy` Drops ZGC Barriers on AS0 Global/Argument Generic Copies
 - **Severity**: HIGH (miscompilation — replaces `cj.gcwrite.generic` / `cj.gcread.generic` / `cj.assign.generic` on AS0 globals or arguments with raw `llvm.memcpy`, dropping ZGC reference barriers)
-- **Exact Anchor**: [`llvm_passes/lib/Transforms/Scalar/CJGenericIntrinsicOpt.cpp:184-191`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/Transforms/Scalar/CJGenericIntrinsicOpt.cpp#L184-L191) (`isStackToStackCopy`), invoked at line 315 (`processGenericBarrier`) and line 326 (`processAssignGeneric`).
+- **Exact Anchor**: [`llvm_passes/lib/Transforms/Scalar/CJGenericIntrinsicOpt.cpp:184-191`](file://repos/cjcj/llvm_passes/lib/Transforms/Scalar/CJGenericIntrinsicOpt.cpp#L184-L191) (`isStackToStackCopy`), invoked at line 315 (`processGenericBarrier`) and line 326 (`processAssignGeneric`).
 - **Root Cause**:
   ```cpp
   static bool isStackToStackCopy(Value *Src, Value *Dst) {
@@ -179,7 +179,7 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 
 ### Bug 6 — `CJThreadSanitizer` (Flag-Gated `-cj-tsan`): Strips ZGC Barriers on Managed Atomic Reference Operations
 - **Severity**: MEDIUM (flag-gated under `-cj-tsan`, miscompilation when enabled on ZGC managed code)
-- **Exact Anchor**: [`llvm_passes/lib/Transforms/Instrumentation/CJThreadSanitizer.cpp:155-235`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/Transforms/Instrumentation/CJThreadSanitizer.cpp#L155-L235) (`rewriteAtomic`)
+- **Exact Anchor**: [`llvm_passes/lib/Transforms/Instrumentation/CJThreadSanitizer.cpp:155-235`](file://repos/cjcj/llvm_passes/lib/Transforms/Instrumentation/CJThreadSanitizer.cpp#L155-L235) (`rewriteAtomic`)
 - **Root Cause**: `rewriteAtomic` rewrites `cj_atomic_load`, `cj_atomic_store`, `cj_atomic_swap`, and `cj_atomic_compare_swap` operating on `ptr addrspace(1)` values into raw `__tsan_atomic64_*` C runtime calls by casting the managed reference via `ptrtoint` / `inttoptr`. This completely bypasses ZGC read/write barriers on atomic reference slots and introduces managed `ptrtoint`/`inttoptr` roundtrips across non-leaf calls (violating `CJIRInvariantVerifier` Invariant C).
 - **Fix**: For `ptr addrspace(1)` atomic operations, keep the managed ZGC atomic barrier intrinsic and emit side-channel TSan read/write hooks (`__tsan_read8`/`__tsan_write8`) or dedicated GC-aware TSan runtime helpers.
 
@@ -187,7 +187,7 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 
 ### Bug 7 — `PlaceSafepoints` (Flag-Gated `-cj-agg-safepoint`): Division by Zero on Zero `!prof` Weights
 - **Severity**: MEDIUM (flag-gated under `-cj-agg-safepoint`, compiler SIGFPE abort + unsound safepoint omission)
-- **Exact Anchor**: [`llvm_passes/lib/PlaceSafepoints.cpp:524-545`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/PlaceSafepoints.cpp#L524-L545) (lines 540 and 542)
+- **Exact Anchor**: [`llvm_passes/lib/PlaceSafepoints.cpp:524-545`](file://repos/cjcj/llvm_passes/lib/PlaceSafepoints.cpp#L524-L545) (lines 540 and 542)
 - **Root Cause**:
   ```cpp
   if (L->contains(TrueBB)) {
@@ -204,7 +204,7 @@ Across the custom Cangjie LLVM IR pipeline — spanning ZGC barrier splitting/el
 
 ### Bug 8 — `InsertCJTBAA`: Inverted Return Value in `getMallocType`
 - **Severity**: LOW (missed optimization / dead-code logic error, no soundness violation)
-- **Exact Anchor**: [`llvm_passes/lib/InsertCJTBAA.cpp:74-88`](file:///root/cj_build/wt_010_cjcj/llvm_passes/lib/InsertCJTBAA.cpp#L74-L88) (line 87)
+- **Exact Anchor**: [`llvm_passes/lib/InsertCJTBAA.cpp:74-88`](file://repos/cjcj/llvm_passes/lib/InsertCJTBAA.cpp#L74-L88) (line 87)
 - **Root Cause**:
   ```cpp
   TypeInfo TI(GV);

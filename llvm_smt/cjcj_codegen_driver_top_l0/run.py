@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 31. Source-pinned, quantifier-free models of selected compiler decisions."""
+"""Source-pinned, quantifier-free models of selected compiler decisions."""
 import hashlib
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ from z3 import (
 
 import os
 
-ROOT = Path(os.environ.get("CJCJ_ROOT") or os.environ.get("CJCJ") or "/root/cj_build/wt_010_cjcj").resolve()
+ROOT = Path(os.environ.get("CJCJ_ROOT") or os.environ.get("CJCJ") or "repos/cjcj").resolve()
 MANIFEST = Path(__file__).with_name("anchors.json")
 MODELS = {}
 PROOFS = MUTANTS = FINDINGS = 0

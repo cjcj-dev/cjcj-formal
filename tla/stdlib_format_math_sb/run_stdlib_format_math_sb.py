@@ -28,7 +28,7 @@ sys.dont_write_bytecode = True
 import check_format_math_smt as smt
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = "/root/cj_build/wt_009_stdlib"
+DEFAULT = "repos/cjcj-std"
 MODEL = "StringBuilderFormat"
 MIN, MAX, UMAX = -(1 << 63), (1 << 63) - 1, (1 << 64) - 1
 ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyz"

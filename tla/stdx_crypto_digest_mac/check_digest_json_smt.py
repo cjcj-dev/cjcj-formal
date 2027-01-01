@@ -8,7 +8,7 @@ try:
     import z3 as z
 except ModuleNotFoundError:
     # Optional preinstalled verification environment on the build host.
-    site = Path("/tmp/cjcj_ext_tools/v/lib") / f"python{sys.version_info.major}.{sys.version_info.minor}/site-packages"
+    site = Path(".venv/lib") / f"python{sys.version_info.major}.{sys.version_info.minor}/site-packages"
     if (site / "z3").is_dir():
         sys.path.append(str(site))
     import z3 as z

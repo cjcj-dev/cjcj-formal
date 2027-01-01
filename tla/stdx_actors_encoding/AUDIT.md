@@ -1,7 +1,7 @@
 # Actor delivery and encoding audit
 
 The source revision is `1d65f0dedd8ab43916be029aa5b9d33a8655f8d3` in
-`/tmp/wt_stdx_enc_log`. Paths below are relative to that checkout. These
+`repos/cjcj-stdx`. Paths below are relative to that checkout. These
 findings are source traces. TLC and Python execute bounded models. Neither
 executes the Cangjie runtime. No stdx files were changed.
 
@@ -154,7 +154,7 @@ string codecs have separate contracts, including support for `%00`.
 From this directory run
 
 ```sh
-python3 bfs_stdx_actors_encoding.py --stdx /tmp/wt_stdx_enc_log
+python3 bfs_stdx_actors_encoding.py --stdx repos/cjcj-stdx
 java -cp /path/to/tla2tools.jar tlc2.TLC -workers 1 -config ActorsMailbox.cfg ActorsMailbox.tla
 ```
 

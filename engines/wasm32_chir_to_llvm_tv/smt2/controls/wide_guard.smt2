@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave9rightMaskHms wide_guard
+; Wasm translation wasm32-js llvm @_CN6corpus9rightMaskHms wide_guard
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API

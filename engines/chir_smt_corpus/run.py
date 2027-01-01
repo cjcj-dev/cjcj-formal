@@ -18,7 +18,7 @@ TRIAGE = {
     ("rt_sched", "stealStride", "%10"): {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
-        "callers_checked": ["/root/cj_build/wt_010_rt/packages/rt_sched/sched_live.cj:3482"],
+        "callers_checked": ["repos/cjcj-runtime/packages/rt_sched/sched_live.cj:3482"],
         "triage_summary": (
             "Package-internal helper `stealStride(seed, n)` computes `seed % (n - 1u64)` "
             "at sched_live.cj:3369, which divides by zero when n == 1. Its sole caller at "
@@ -32,10 +32,10 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:232",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:319",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:331",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:1108",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:232",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:319",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:331",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:1108",
         ],
         "triage_summary": (
             "Package-internal `HashMapTable.position(idx)` calls `unsafe { buckets.getUnchecked(idx) }` "
@@ -49,10 +49,10 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:232",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:319",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:331",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/collection/hash_map.cj:1108",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:232",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:319",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:331",
+            "repos/cjcj-std/stdlib/libs/std/collection/hash_map.cj:1108",
         ],
         "triage_summary": (
             "Package-internal `HashMapTable.position(idx)` on the wide-table path (`size > 2^24`, "
@@ -65,12 +65,12 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:370",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:449",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:458",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:496",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:2525",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:2543",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:370",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:449",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:458",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:496",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:2525",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:2543",
         ],
         "triage_summary": (
             "Package-internal helper `arrIndexAndU32Index(index)` evaluates checked `index - 64` "
@@ -84,7 +84,7 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:3373",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:3373",
         ],
         "triage_summary": (
             "Package-internal helper `shiftLeftUInt64(int, shift64)` executes `int >> (64 - shift64)` "
@@ -98,7 +98,7 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:3373",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:3373",
         ],
         "triage_summary": (
             "Package-internal helper `shiftLeftUInt64(int, shift64)` executes "
@@ -112,7 +112,7 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "internal",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:3373",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:3373",
         ],
         "triage_summary": (
             "Package-internal helper `shiftLeftUInt64(int, shift64)` executes `int << shift64` "
@@ -126,9 +126,9 @@ TRIAGE = {
         "classification": "caller_precondition_internal_helper",
         "visibility": "private",
         "callers_checked": [
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:941",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:3750",
-            "/root/cj_build/wt_010_stdlib/stdlib/libs/std/math/numeric/big_int.cj:4449",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:941",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:3750",
+            "repos/cjcj-std/stdlib/libs/std/math/numeric/big_int.cj:4449",
         ],
         "triage_summary": (
             "File-private helper `getAbsBit(vInt, vArr, bit)` executes `vInt >> UInt64(bit)` at "

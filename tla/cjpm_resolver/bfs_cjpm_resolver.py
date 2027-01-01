@@ -433,7 +433,7 @@ def validate_anchors(tools):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tools", type=Path, default=Path("/tmp/wt_tools_009_lsp"),
+    parser.add_argument("--tools", type=Path, default=Path("repos/cjcj-tools"),
                         help="root of cjcj-tools checkout")
     args = parser.parse_args()
     inputs = list(cases())

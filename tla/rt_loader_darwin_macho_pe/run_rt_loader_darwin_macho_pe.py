@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 MODULE = "DynLibMetadataLifecycle"
-RT_ROOT = Path(os.environ.get("RT_ROOT", ROOT.parent / "wt_009_rt"))
+RT_ROOT = Path(os.environ.get("RT_ROOT", ROOT.parent / "cjcj-runtime"))
 FIELDS = ("plat target rg rh slot ti est ehdr einit symPc symImg timPc timImg "
           "pc meta ops spurious exiting").split()
 G, H = 1, 2                                 # bit masks for the two images
@@ -212,11 +212,11 @@ def find_tlc():
 
     def first(*paths):
         return next((str(p) for p in paths if p and Path(p).is_file()), None)
-    java = first(os.environ.get("JAVA"), shutil.which("java"), "/tmp/npt_tlc_dl/jre/bin/java")
+    java = first(os.environ.get("JAVA"), shutil.which("java"), (os.getenv("JAVA") or shutil.which("java") or "java"))
     jar = first(os.environ.get("TLA2TOOLS_JAR"), ROOT / "tla/existing/tla2tools.jar",
                 ROOT / "tla2tools.jar", "/usr/local/lib/tla2tools.jar",
                 "/usr/share/java/tla2tools.jar", "/opt/tla2tools.jar",
-                "/tmp/npt_tlc_dl/tla2tools.jar")
+                (os.getenv("TLC_JAR") or os.getenv("TLA2TOOLS_JAR") or "tla2tools.jar"))
     return [java, "-XX:+UseParallelGC", "-cp", jar, "tlc2.TLC"] if java and jar else None
 
 

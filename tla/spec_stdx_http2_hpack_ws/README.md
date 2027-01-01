@@ -1,15 +1,15 @@
 # stdx HTTP/2, HPACK, WebSocket and parser verification
 
-Run the complete suite with Python 3, z3-solver 4.13.3 or later, Git and the JRE and TLC jar under `/tmp/npt_tlc_dl`.
+Run the complete suite with Python 3, z3-solver 4.13.3 or later, Git and the JRE and TLC jar under `TLC_HOME`.
 
 ```sh
 python3 run_spec_stdx_http2_hpack_ws.py
-python3 run_spec_stdx_http2_hpack_ws.py --stdx /root/cj_build/wt_010_stdx --revision WORKTREE
-STDX_ROOT=/root/cj_build/wt_010_stdx python3 check_spec_stdx_http2_ws_smt.py
+python3 run_spec_stdx_http2_hpack_ws.py --stdx repos/cjcj-stdx --revision WORKTREE
+STDX_ROOT=repos/cjcj-stdx python3 check_spec_stdx_http2_ws_smt.py
 python3 bfs_tlc.py
 ```
 
-The default root is `/root/cj_build/wt_010_stdx`. The runner reads `e03488a9c40d547486c34996e0e6691405432d7d` from Git at that root, since the available checkout has HEAD `0e83bcf0`. Of the 21 anchored files, only `str.cj` and `utils.cj` differ. The CLI takes precedence over STDX_ROOT. Other roots default to their working files. Use `--revision COMMIT` to select a Git revision explicitly. No checkout, build, or network access is required during verification. The TLC subprocess runs in a temporary directory inside this suite.
+The default root is `repos/cjcj-stdx`. The runner reads `e03488a9c40d547486c34996e0e6691405432d7d` from Git at that root, since the available checkout has HEAD `0e83bcf0`. Of the 21 anchored files, only `str.cj` and `utils.cj` differ. The CLI takes precedence over STDX_ROOT. Other roots default to their working files. Use `--revision COMMIT` to select a Git revision explicitly. No checkout, build, or network access is required during verification. The TLC subprocess runs in a temporary directory inside this suite.
 
 ## Reading the result
 

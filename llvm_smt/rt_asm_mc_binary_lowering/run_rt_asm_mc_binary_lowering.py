@@ -27,7 +27,7 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_RT = "/root/cj_build/wt_010_perf_rt_v10"
+DEFAULT_RT = "repos/cjcj-runtime"
 
 
 @dataclass(frozen=True)

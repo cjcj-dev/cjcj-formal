@@ -27,7 +27,7 @@ from check_rt_obj_diag_sys_smt import TI, D, I, U, LIMIT, NS
 
 HERE = Path(__file__).resolve().parent
 MODEL = "RtObjDiagSys"
-DEFAULT = "/root/cj_build/wt_010_rt"
+DEFAULT = "repos/cjcj-runtime"
 SLOTS, FRAMES, STEPS = 3, 2, 4
 
 
@@ -422,7 +422,7 @@ def findings(files):
 def tlc(tmp, expected_states, timeout):
     # Always run TLC in a private directory, including Java's preference
     # store, extracted standard modules and any counterexample dumps.
-    tools = Path('/tmp/npt_tlc_dl')
+    tools = Path(os.getenv("TLC_HOME", ".tools/tla"))
     jar = os.getenv("TLA2TOOLS_JAR") or os.getenv("TLA_JAR") or os.getenv("TLC_JAR")
     if not jar:
         jar = next((str(p) for p in (HERE/'tla2tools.jar', tools/'tla2tools.jar',

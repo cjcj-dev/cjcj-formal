@@ -9,9 +9,9 @@ from pathlib import Path
 FORMAL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(FORMAL / "engines/symbol_coverage_engine"))
 import symbol_coverage as sc
-ROOTS = {"cjcj-runtime": os.environ.get("RT_ROOT", "/root/cj_build/wt_010_int_rt"),
-         "cjcj": os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_int_cjcj"),
-         "cjcj-llvm": os.environ.get("LLVM_ROOT", "/root/cj_build/wt_010_fix_w25_llvm")}
+ROOTS = {"cjcj-runtime": os.environ.get("RT_ROOT", "repos/cjcj-runtime"),
+         "cjcj": os.environ.get("CJCJ_ROOT", "repos/cjcj"),
+         "cjcj-llvm": os.environ.get("LLVM_ROOT", "repos/cjcj-llvm")}
 class Unsupported(Exception): pass
 class Ret(Exception):
     def __init__(s, v): s.v = v

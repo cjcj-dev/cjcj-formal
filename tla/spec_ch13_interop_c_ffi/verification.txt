@@ -41,11 +41,11 @@ Z3 4.13.3 timeout=15000ms
 [SMT] @CallingConv default / explicit / block  Soundness UNSAT  Completeness UNSAT
   [control] unsound mutant SAT
 [SMT PASS] 30 implications, 23 mutation witnesses
-[anchors] 72 function declarations in 22 files at /root/cj_build/wt_010_cjcj
+[anchors] 72 function declarations in 22 files at repos/cjcj
 [TLC PASS] 4905 generated, 3273 distinct, matches BFS
 [TLC control] allowCapture violates Soundness
 [TLC control] banZero violates Completeness
-[cjcj] live raw CHIR probes via /root/cj_build/wt_010_cjcj/target/release/bin/cjc
+[cjcj] live raw CHIR probes via repos/cjcj/target/release/bin/cjc
 [FIND-UNSOUND] pointer reinterpretation outside unsafe | cangjie_spec/docs/Chapter_13_Interop.md §Pointers 440-444 | cjcj/packages/sema/src/TypeCheckBuiltinExpr.cj:839
 [FIND-UNSOUND] external T hidden under CPointer in parameter | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 211 | cjcj/packages/sema/src/TypeCheckType.cj:504
 [FIND-UNSOUND] external T hidden under CPointer in result | cangjie_spec/docs/Chapter_13_Interop.md §CFunc 211 | cjcj/packages/sema/src/TypeCheckType.cj:507

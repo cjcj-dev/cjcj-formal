@@ -692,7 +692,7 @@ def z3_part():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--cjcj", default="/tmp/wt_cjcj_integrated", metavar="DIR")
+    ap.add_argument("--cjcj", default="repos/cjcj", metavar="DIR")
     cjcj = ap.parse_args().cjcj
     proof1()
     proof2(cjcj)

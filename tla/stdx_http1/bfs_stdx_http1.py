@@ -23,7 +23,7 @@ from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = "Http1KeepAliveChunked"
-DEFAULT_STDX = "/tmp/wt_stdx_enc_log"
+DEFAULT_STDX = "repos/cjcj-stdx"
 HTTP = "src/stdx/net/http/"
 
 BOUNDS = {"NumConns": 3, "NumReqs": 2, "PoolSize": 2, "MaxExchanges": 3}

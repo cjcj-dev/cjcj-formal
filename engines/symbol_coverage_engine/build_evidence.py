@@ -10,6 +10,7 @@ from pathlib import Path
 from symbol_coverage import (
     FORMAL,
     HERE,
+    UNPAIRED_SUITES,
     digest,
     entries,
     fingerprint,
@@ -61,10 +62,12 @@ Z3_RESULT = re.compile(r"^\[PASS\] (\S+)/(fixed|neg): (z3 (?:UNSAT|SAT))(?:\s|$)
 
 
 def paired_z3_suite(suite):
-    return suite.startswith("vcgen/") or suite.endswith("_wave34") or suite.split("/")[-1] in PAIRED_SUITES
+    return suite.startswith("vcgen/") or suite.split("/")[-1] in PAIRED_SUITES
 
 
 def paired(suite, names, text):
+    if suite in UNPAIRED_SUITES:
+        return {}
     if paired_z3_suite(suite):
         results = {}
         for line in text.splitlines():
@@ -89,7 +92,7 @@ def paired(suite, names, text):
             receipts.setdefault(name, dict(positive=pos[:280], negative=neg[:280]))
 
     base_name = suite.split("/", 1)[-1]
-    WAVE_SUITES = {
+    SUMMARY_SUITES = {
         "rt_remaining_100pct", "chir_lowering_closure_vtable", "codegen_abi_rtti_dwarf",
         "frontend_parse_macro_driver", "llvm_passes_cj_pipeline", "sema_flow_patterns_generics",
         "spec_ch13_to_ch17_conformance", "stdlib_io_regex_reflect_math", "stdx_protocols_codecs_actors",
@@ -99,16 +102,16 @@ def paired(suite, names, text):
         "stdx_remaining_100pct", "stdx_final_100pct", "tools_final_100pct",
         "rt_top50_l0_symbols", "chir_top_l0_symbols", "sema_wasm_top_l0_symbols",
         "stdlib_stdx_tools_top_l0_symbols",
-        "rt_top_l0_wave31", "stdlib_stdx_tools_top_l0_wave31",
+        "rt_top_l0_memory_lifecycle", "stdlib_stdx_tools_top_l0_contracts",
         "cjcj_codegen_driver_top_l0", "cjcj_parse_macro_meta_top_l0",
-        "rt_top_l0_wave32", "stdlib_top_l0_wave32", "stdx_tools_top_l0_wave32",
-        "chir_sema_top_l0_wave32", "codegen_wasm_top_l0_wave32",
-        "rt_top_l0_wave33", "cjcj_top_l0_wave33", "llvm_passes_32bit_align_invariant",
+        "rt_top_l0_types_demangling", "stdlib_top_l0_contracts", "stdx_tools_top_l0_contracts",
+        "chir_sema_top_l0_guards", "codegen_wasm_top_l0_contracts",
+        "rt_top_l0_loader_scheduler_io", "cjcj_top_l0_contracts", "llvm_passes_32bit_align_invariant",
         "wasm_host_import_abi_contract", "browser_reentrancy_and_index_refinement",
     }
 
-    if suite.startswith("wave") or base_name in WAVE_SUITES:
-        # Wave 24-30 runners emit a header per model and an overall proof summary.
+    if base_name in SUMMARY_SUITES:
+        # These runners emit a header per model and an overall proof summary.
         summary = next(
             (
                 l
@@ -151,21 +154,21 @@ def paired(suite, names, text):
                     block.append(line)
         if base_name == "spec_ch13_to_ch17_conformance" and len(names) == 1:
             add(next(iter(names)), *proof_lines(lines))
-        if base_name == "stdlib_stdx_tools_top_l0_wave31":
+        if base_name == "stdlib_stdx_tools_top_l0_contracts":
             for l in lines:
                 if m := re.match(r"^PASS \d+ (\w+) .* UNSAT \| KILLED .* SAT\b", l):
                     add(m[1], l, l)
-        if base_name in ("rt_top_l0_wave32", "rt_top_l0_wave33"):
+        if base_name in ("rt_top_l0_types_demangling", "rt_top_l0_loader_scheduler_io"):
             for name in names:
                 mark = "[PASS] " + name
                 pos = next((l for l in lines if l.startswith(mark + "/fixed: z3 UNSAT")), None)
                 add(name, pos, next((l for l in lines if l.startswith(mark + "/neg:") and "z3 SAT" in l), None))
-        if base_name == "stdlib_top_l0_wave32":
+        if base_name == "stdlib_top_l0_contracts":
             for head, l in zip(lines, lines[1:]):
                 m = re.match(r"PASS \d+ (\w+) \(", head)
                 if m and re.match(r"\s+theorem UNSAT\. Mutant SAT: ", l):
                     add(m[1], head + " / " + l.strip(), l.strip())
-        if base_name == "codegen_wasm_top_l0_wave32":
+        if base_name == "codegen_wasm_top_l0_contracts":
             name, pos = None, None
             for l in lines:
                 if m := re.match(r"MODEL (\S+) \(", l):
@@ -234,42 +237,6 @@ def paired(suite, names, text):
                             ),
                             proof_lines(block.splitlines())[1],
                         )
-    elif False and suite.startswith("wave"):
-        # These runners emit a header per model and an overall proof summary.
-        summary = next(
-            (
-                l
-                for l in reversed(lines)
-                if re.search(
-                    r"\b[1-9]\d* (?:nonvacuous |SMT |Z3 )*(?:proofs|obligations|proved|UNSAT)", l
-                )
-            ),
-            None,
-        )
-        headings = []
-        for i, l in enumerate(lines):
-            match = re.fullmatch(r"(?:MODEL |CHECK |== |\[)?([a-z][\w]*)(?: ==|\])?", l)
-            if match:
-                headings.append((i, match[1]))
-        for (i, name), (j, _) in zip(headings, headings[1:] + [(len(lines), None)]):
-            pos, neg = proof_lines(lines[i + 1 : j])
-            if neg:
-                add(name, pos or (lines[i] + " / " + summary if summary else None), neg)
-        if suite == "wave25/tools_final_100pct":
-            for l in lines:
-                if m := re.match(r"\s*rejected mutation (\w+)\b", l):
-                    add(m[1], summary, l)
-        if suite in ("wave25/stdlib_final_100pct", "wave24/rt_remaining_100pct"):
-            block = []
-            for line in lines:
-                m = re.match(r"^(?:PASS (\w+) \([1-9]\d* proofs\)|  SMT (\w+) [1-9]\d* UNSAT)", line)
-                if m:
-                    add(m[1] or m[2], line, proof_lines(block)[1])
-                    block = []
-                else:
-                    block.append(line)
-        if suite == "wave24/spec_ch13_to_ch17_conformance" and len(names) == 1:
-            add(next(iter(names)), *proof_lines(lines))
 
     def named(name, good, bad):
         pos = next((l for l in lines if good in l), None)
@@ -310,7 +277,7 @@ def paired(suite, names, text):
              "PASS 123 negative controls (61 reparsed source edits"),
         ],
         "llvm_smt/llvm_passes_32bit_align_invariant": [
-            ("Wave 32D llvm_passes_32bit_align_invariant", "wasm32 T1 op <= commonAlignment",
+            ("llvm_passes_32bit_align_invariant", "wasm32 T1 op <= commonAlignment",
              "[PASS] negative controls: 39/39 killed"),
         ],
         "llvm_smt/browser_reentrancy_and_index_refinement": [
@@ -518,7 +485,16 @@ def main():
         models = paired(suite, names, run["stdout"]) if run["exit_code"] == 0 else {}
         if paired_z3_suite(suite) and run["exit_code"] == 0 and models.keys() != names:
             raise ValueError(f"{suite}: missing proof pairs for {sorted(names - models.keys())[:5]}")
-        rec = {k: run[k] for k in ("exit_code", "suite_hash", "args", "script")}
+        rec = {k: run[k] for k in ("exit_code", "suite_hash")}
+        rec["script"] = str(Path(suite) / Path(run["script"]).name)
+        # The replay runner passes repository roots as option values. Keep the
+        # logical input names, not private paths or the temporary stdlib view.
+        rec["args"] = []
+        for i, arg in enumerate(run["args"]):
+            if Path(arg).is_absolute():
+                key = run["args"][i - 1].removeprefix("--")
+                arg = "$RT_ROOT" if key == "runtime" else f"${key.upper()}_ROOT"
+            rec["args"].append(arg)
         if suite in DIRECT and run["exit_code"] == 0:
             filename, needle, key, prefix, binding = DIRECT[suite]
             result = next((l for l in run["stdout"].splitlines() if needle in l), None)

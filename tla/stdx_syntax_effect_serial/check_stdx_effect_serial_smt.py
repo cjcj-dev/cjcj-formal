@@ -8,7 +8,7 @@ try:
     import z3 as z
 except ModuleNotFoundError:
     # Preinstalled solver in the formal workspace, outside the default interpreter.
-    sys.path.extend(map(str, Path("/tmp/cjcj_ext_tools/v/lib").glob("python*/site-packages")))
+    sys.path.extend(map(str, Path(".venv/lib").glob("python*/site-packages")))
     import z3 as z
 
 MAX = (1 << 63) - 1

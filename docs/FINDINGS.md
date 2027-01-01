@@ -6,7 +6,7 @@
 
 ## A. 已合入 `v0.0.9` 修复（全 6 仓均已验证转绿）
 
-### 1. Wave 1–10 修复
+### 1. 按模型列出的修复
 | 套件 / 模型 | 位置 | 违背不变量 | 修复提交 | 缺陷摘要 |
 |---|---|---|---|---|
 | `tla/existing` / `PackageInitPurge` | `package_init.cj` | `NoStrandedSleeper` | `cjcj-runtime@c7c74817` | `purge` 清零 futex 字而未递增序列号，等待线程可能永久滞留。 |
@@ -23,8 +23,8 @@
 | `tla/stdx_http1` + `stdx_protocols` + `stdx_actors_encoding` + `cbmc/ext_ffi` + `cbmc/stdx_crypto` + `cbmc/stdlib_io_fs` | HTTP/1.1、HPACK、WebSocket、`keys.c`、`der_cert.c`、`zlib`/`tar`/ActorFuture | `NoSmuggling` / `OversizedPasswordRejected` / `SecretCleansed` / `NoNullBodyOk` | `cangjie-stdx@6fdc0db8` | 修复 HTTP/1.1 keep-alive/chunked、HPACK 1–4、WebSocket 1–3、`DYN_CjPemPasswordCb` 超长口令返回 `-1`、`keys.c` 5 项内存/清零/长度回绕、X.509/Tar/Zlib FFI 及 ActorFuture 缺陷。 |
 | `tla/compiler_tools` + `tla/cjpm_resolver` | `cjcj-tools` `Framing.cj` / `cjpm` resolver | `ResyncToNextFrame` / `AtomicRollback` / `AcyclicGraph` | `cjcj-tools@e48eb1be`、`cjcj-tools@3ae7f9fd` | LSP 畸形头字节级重同步；修复 CJPM 依赖求解回滚、二进制依赖环、并发扫描与图遍历缺陷。 |
 
-### 2. Wave 11–30 集中修复与定版同步（随 `v0.0.9` 定版全部合入 `master`）
-| 仓库 | 目标提交 | 集中修复与定版验证摘要（150+ 项形式化验证缺陷 + Wave 20–30 100% 文件覆盖与零侵入 TV） |
+### 2. 集中修复与定版同步（随 `v0.0.9` 定版全部合入 `master`）
+| 仓库 | 目标提交 | 集中修复与定版验证摘要（150+ 项形式化验证缺陷 + 100% 文件覆盖与零侵入 TV） |
 |---|---|---|
 | `cjcj` | `22479747` | 修复词法 UTF-8 截断越界与 `CheckArraySize`、Sema 泛型/重写/型变/Local Mode 装箱、`CheckNominalDeclAccessLevelValidity` 扩展导出界双向精确化与 NativeFFI、Plugin `Wire.readMap` 强类型校验、CHIR `IsDead`/2-hop 差分界传播与 `ArenaFunctionInline` 阈值、x86-64 SysV 窄整型 `signext`/`zeroext`、`FrontendTool` 保存门控、CJO `LoadPos`/字符串校验、Blood P0 CGU 分级调度与 Wasm 紧凑 Trap 表及惰性运行库发射；达成全仓 **797/797（100%）** 文件锚定、CHIR Alive2 风格 TV 59/59 零误优化与 CHIR→LLVM TV 583 UNSAT。 |
 | `cjcj-runtime` | `414c0536` | 统一 ELF 与 Mach-O 汇编词汇（`00_x86_64.cj`、`x86_64.cj`、`aarch64.cj`、`rt_stubs_*.cj`）并引入 `atomics_and_hooks.ll` 经 5 目标 17,928 条 LLVM-MC 降级指令验证；修复 Wasm JSPI `cjw_fiber_resume_unwind` 双栈指针分流、x86-64/Darwin/Win64 安全点蹦床 `leaq` 保护 `RFLAGS`、`rt_mn` 保护页栈底限、`rt_live_api` 并发初始化/清理原子标志、同步原语、M:N 调度器/定时器、动态库卸载竞态、ZGC 页分配/搬迁、io_uring 与信号展开缺陷。 |
@@ -37,10 +37,10 @@
 
 ## B. 剩余非阻塞观察项（`v0.0.10` 跟踪）
 
-以下均为已由验证器精确锚定、以 `[FIND]` 非阻塞输出的边界/设计观察项（不影响 `v0.0.9` 主路径正确性，留待 `v0.0.10` 排期评估；Wave 19 中 17 项已证实为误报的静态告警已完成清理）：
+以下是 `v0.0.9` 验证器以 `[FIND]` 输出的非阻塞观察项，已排除 17 项确认误报的静态告警：
 
 - **`cjcj-runtime`**：`z_mcc_barriers.cj` 过期染色空指针与弱引用 `markBadMask` 自愈、`z_relocate.cj` `aarch64Complement` 潜在路由、`width_ctl.cj`/`sched_live.cj` 扩容恢复与 `schmon` 空闲解臂边界、`rt_live_api.cj` 并发初始化钩子序、`rt_transition.cj` 极大 `cpStackSize` 加法边界。
-- **`cjcj` 编译器**：Wave 19 清理误报后剩余的 `[FIND-UNSOUND]`/`[FIND-FP]` 差异项（含词法、C 互操作、常量求值/注解与元编程细节）、Wave 21 Local Mode（`LocalModeAnalysis.cj` 构造/析构 `HALF` 字段存储、`TypeCheckCall.cj` `hasOrdinary` 消歧、`SynchronizedExpr` 模态传播与 `ChirArenaVerifier` 区域平衡）、CHIR/CJO 往返（`ASTLoader.LoadPackageDepInfo` `CJOF` 魔数、并发 `.pending` 写者与单文件缓存命名）、Wave 22 CHIR 优化（`ArenaRangeAnalysis` 异常边策略）、Wasm/JS 代码生成、插件/驱动选项（JSON `\u0009` 解码、`GenerateFrontendOptions` 连接参数与 `--` 分隔符、跨家族目标三元组）、`ArenaCGCFunctionType.cj` SysV `<2 x half>` 潜在分类与 NativeFFI 边界项。
+- **`cjcj` 编译器**：清理误报后剩余的 `[FIND-UNSOUND]`/`[FIND-FP]` 差异项（含词法、C 互操作、常量求值/注解与元编程细节）、Local Mode（`LocalModeAnalysis.cj` 构造/析构 `HALF` 字段存储、`TypeCheckCall.cj` `hasOrdinary` 消歧、`SynchronizedExpr` 模态传播与 `ChirArenaVerifier` 区域平衡）、CHIR/CJO 往返（`ASTLoader.LoadPackageDepInfo` `CJOF` 魔数、并发 `.pending` 写者与单文件缓存命名）、CHIR 优化（`ArenaRangeAnalysis` 异常边策略）、Wasm/JS 代码生成、插件/驱动选项（JSON `\u0009` 解码、`GenerateFrontendOptions` 连接参数与 `--` 分隔符、跨家族目标三元组）、`ArenaCGCFunctionType.cj` SysV `<2 x half>` 潜在分类与 NativeFFI 边界项。
 - **`cangjie-runtime` / `cangjie-stdx` / `cjcj-tools`**：`std.process` 超时管道 FD 回收与 `executeWithOutput` `stdin`/`stdout` 双向管道死锁、`BigInt.modOption` 相等模数（`2^2 mod 4`）与 `Decimal` `-2^31` `Int32` 取反溢出、`DateTime` `WW`/`GMT+27`/`yy` 格式化与解析对称性、`std.collection` B-树分裂迭代器失效/`reduce` 根序/`ArrayList` 范围边界与 `ConcurrentHashMap` 回调竞态；`stdx` `TimerWheel` 批内顺序/取消窗口、`URL.parse` 路径先归一化后校验与无 authority `toString`、`Option<Option<T>>` 序列化丢失 `Some(None)`、HTTP/2 `PRIORITY_UPDATE` 帧类型/帧长错误码/填充依赖字节与 Multipart 边界、Actor/日志/语法编解码观察项；`cjcj-tools` `ArtifactGroup`/依赖指纹无序哈希碰撞、`cjpm map` 外部组织前缀剥离及 `cjfmt`/`cjlint` 边界项。
-- **Wave 31 Top-L0 深度观察项（各套件 `FINDINGS.md` 附 Z3 见证与精准行号）**：`rt_top_l0_wave31`（10 项运行时泛型/解修饰/LSDA/网口观察项）、`stdlib_stdx_tools_top_l0_wave31`（5 项含 `stdx/chir/type.cj` 共享 visited 列表影响元组兄弟元素子类型判定等）、`cjcj_codegen_driver_top_l0`（4 项驱动/代码生成观察项，含 `DriverLLVM.cj` `__.SYMDEF` 前缀豁免原生 ELF 归档成员）、`cjcj_parse_macro_meta_top_l0`（5 项解析/宏观察项，含 `@M()?.x` 宏调用在 `OptionalExpr.baseExpr` 漏收集）；外部 `chir_alive2_tv_v2` 77 函数（165 项精化 + 33 项变异反例）零编译器误优化发现。
-- **Wave 32 观察项（各套件 `FINDINGS.md` 附 Z3 见证；锚点已重绑到 `v0.0.9`）**：`rt_top_l0_wave32`（5 项）、`stdlib_top_l0_wave32`（6 项，含 `v0.0.9` 泛型前缀扫描把函数箭头 `->` 误当闭合符）、`stdx_tools_top_l0_wave32`（5 项）、`chir_sema_top_l0_wave32`（6 项，含 `IsFieldOperator` 漏列部分复合赋值拼写）、`codegen_wasm_top_l0_wave32`（11 项，含 `SplitCallGraph` 亲和放置可超出 `CGU_MAX_WEIGHTED_OPS`）、`browser_reentrancy_and_index_refinement`（19 项跨请求残留状态见证）、`wasm_host_import_abi_contract`（已知缺口如 standaloneWasi 缺 `poll_oneoff`）。`scanRuntimeImportNeeds`、`HomePlan_PlanBlock`、`OptRemarks_GlobalState` 仅存在于 `v0.0.10`，待 `pins.json` 升级后启用。
+- **Top-L0 深度观察项（各套件 `FINDINGS.md` 附 Z3 见证与精准行号）**：`rt_top_l0_memory_lifecycle`（10 项运行时泛型/解修饰/LSDA/网口观察项）、`stdlib_stdx_tools_top_l0_contracts`（5 项含 `stdx/chir/type.cj` 共享 visited 列表影响元组兄弟元素子类型判定等）、`cjcj_codegen_driver_top_l0`（4 项驱动/代码生成观察项，含 `DriverLLVM.cj` `__.SYMDEF` 前缀豁免原生 ELF 归档成员）、`cjcj_parse_macro_meta_top_l0`（5 项解析/宏观察项，含 `@M()?.x` 宏调用在 `OptionalExpr.baseExpr` 漏收集）；外部 `chir_alive2_tv_v2` 77 函数（165 项精化 + 33 项变异反例）零编译器误优化发现。
+- **观察项（各套件 `FINDINGS.md` 附 Z3 见证；锚点已重绑到 `v0.0.9`）**：`rt_top_l0_types_demangling`（5 项）、`stdlib_top_l0_contracts`（6 项，含 `v0.0.9` 泛型前缀扫描把函数箭头 `->` 误当闭合符）、`stdx_tools_top_l0_contracts`（5 项）、`chir_sema_top_l0_guards`（6 项，含 `IsFieldOperator` 漏列部分复合赋值拼写）、`codegen_wasm_top_l0_contracts`（11 项，含 `SplitCallGraph` 亲和放置可超出 `CGU_MAX_WEIGHTED_OPS`）、`browser_reentrancy_and_index_refinement`（19 项跨请求残留状态见证）、`wasm_host_import_abi_contract`（已知缺口如 standaloneWasi 缺 `poll_oneoff`）。`scanRuntimeImportNeeds`、`HomePlan_PlanBlock`、`OptRemarks_GlobalState` 仅存在于 `v0.0.10`，待 `pins.json` 升级后启用。

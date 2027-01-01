@@ -4,22 +4,19 @@
     python3 run_compiler_sema_generics_coherence.py [--cjcj DIR]
     CJCJ_ROOT=/path python3 run_compiler_sema_generics_coherence.py
 
-Exits 0 in <30s. Reports [FIND] for real soundness or false-positive defects (non-blocking).
+Requires Z3 and a compiler checkout. Use --require-tlc to require TLC as well.
 """
 import argparse
 import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-import time
-from collections import defaultdict
 from itertools import product
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from tlc_runner import Status, check_tlc
 
 # ============================================================
 # BFS model checking (mirrors TLA+ SemaGenericsCoherence)
@@ -91,75 +88,18 @@ def bfs_model_check():
 
 
 # ============================================================
-# TLC model checking
-# ============================================================
-
-def run_tlc():
-    java = Path("/tmp/npt_tlc_dl/jre/bin/java")
-    tla_jar = Path("/tmp/npt_tlc_dl/tla2tools.jar")
-    tla_file = HERE / "SemaGenericsCoherence.tla"
-    cfg_file = HERE / "SemaGenericsCoherence.cfg"
-
-    if not java.is_file() or not tla_jar.is_file():
-        print("[SKIP] TLC: java or tla2tools.jar not found")
-        return True
-
-    tmpdir = tempfile.mkdtemp(dir=str(HERE), prefix="tlc_")
-    try:
-        shutil.copy2(str(tla_file), tmpdir)
-        shutil.copy2(str(cfg_file), tmpdir)
-        cmd = [
-            str(java), "-cp", str(tla_jar), "tlc2.TLC",
-            "-config", "SemaGenericsCoherence.cfg",
-            "-metadir", tmpdir,
-            "-workers", "1",
-            "-deadlock",
-            "SemaGenericsCoherence"
-        ]
-        try:
-            proc = subprocess.run(cmd, cwd=tmpdir, capture_output=True, text=True, timeout=120)
-            output = proc.stdout + proc.stderr
-            if "Error" in output and "Invariant" in output:
-                for line in output.splitlines():
-                    if "Invariant" in line:
-                        print(f"[FAIL] TLC: {line.strip()}")
-                return False
-            elif proc.returncode == 0 or "Model checking completed" in output:
-                print("[PASS] TLC: model checking completed successfully")
-                return True
-            else:
-                print(f"[SKIP] TLC: non-zero exit ({proc.returncode}), treating as skip")
-                for line in output.splitlines()[-5:]:
-                    print(f"  TLC: {line}")
-                return True
-        except subprocess.TimeoutExpired:
-            print("[SKIP] TLC: timed out (20s limit)")
-            return True
-    finally:
-        shutil.rmtree(tmpdir, ignore_errors=True)
-
-
-# ============================================================
-# Z3 SMT
+# Z3 and source checks
 # ============================================================
 
 def run_smt():
     try:
-        sys.path.insert(0, str(HERE))
         import check_sema_generics_coherence_smt as smt
-        r = smt.run()
-        return r["fail"] == 0
-    except ImportError:
-        print("[SKIP] Z3 SMT: z3 not available")
-        return True
-    except Exception as e:
-        print(f"[FAIL] Z3 SMT: {e}")
+    except ImportError as exc:
+        print(f"[FAIL] Z3 SMT: {exc}")
         return False
+    result = smt.run()
+    return result["pass"] > 0 and result["fail"] == 0
 
-
-# ============================================================
-# Anchor checking
-# ============================================================
 
 def check_anchors(tree):
     anchors_file = HERE / "anchors.json"
@@ -182,11 +122,14 @@ def check_anchors(tree):
                 missing.append(f"{anchor['model']}: {anchor['file']}: {sym}")
 
     if missing:
-        print(f"[WARN] anchors: {total - len(missing)}/{total} symbols found")
+        print(f"[FAIL] anchors: {total - len(missing)}/{total} symbols found")
         for m in missing[:5]:
             print(f"       missing: {m}")
-    else:
-        print(f"[PASS] anchors: all {total} symbols present in {tree}")
+        return False
+    if not total:
+        print("[FAIL] no anchors supplied")
+        return False
+    print(f"[PASS] anchors: all {total} symbols present in {tree}")
     return True
 
 
@@ -217,68 +160,21 @@ def report_findings(tree):
               f"checked against specialized extends. "
               f"packages/sema/src/TypeCheckExtend.cj:{line}")
 
-    # FIND 2: The free function at ~575 also uses checkParent but actually respects it
-    # (via the if(checkParent) branch), while the class method ignores it.
-    # This is an inconsistency between the two implementations.
-    line2 = find_line(tc_ext, "func CheckSpecializationExtendDupImstantation(extendedDeclTy: Ty, compareExtend: ExtendDecl,")
-    if line2 is not None:
-        # Check if the class method version also exists
-        line3 = find_line(tc_ext, "func CheckSpecializationExtendDupImstantation(extendedDeclTy: Ty, compareExtend: ExtendDecl,\n")
-        pass  # Already reported above
-
-
-# ============================================================
-# main
-# ============================================================
 
 def main():
-    default_root = os.environ.get("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cjcj", "--cjcj-root", dest="cjcj_root", type=Path,
-                        default=Path(default_root))
+    parser.add_argument("--cjcj", "--cjcj-root", type=Path, default=os.getenv("CJCJ_ROOT"))
+    parser.add_argument("--require-tlc", action="store_true")
     args = parser.parse_args()
-    start = time.time()
-    failures = 0
+    if not args.cjcj or not args.cjcj.is_dir():
+        parser.error("supply the compiler checkout via --cjcj or CJCJ_ROOT")
 
-    print(f"=== Sema Generics Coherence Formal Verification ===")
-    print(f"cjcj root: {args.cjcj_root}")
-    print()
-
-    # 1. BFS model check
-    print("--- BFS Model Check ---")
-    bfs_states, bfs_ok = bfs_model_check()
-    if not bfs_ok:
-        failures += 1
-    print()
-
-    # 2. TLC
-    print("--- TLC Model Check ---")
-    tlc_ok = run_tlc()
-    if not tlc_ok:
-        failures += 1
-    print()
-
-    # 3. Z3 SMT
-    print("--- Z3 SMT Proofs ---")
+    _, bfs_ok = bfs_model_check()
+    tlc = check_tlc(HERE / "SemaGenericsCoherence.tla", args.require_tlc, timeout=120, workers="1")
     smt_ok = run_smt()
-    if not smt_ok:
-        failures += 1
-    print()
-
-    # 4. Anchors
-    print("--- Anchor Verification ---")
-    check_anchors(args.cjcj_root)
-    print()
-
-    # 5. Findings
-    print("--- Findings ---")
-    report_findings(args.cjcj_root)
-    print()
-
-    elapsed = time.time() - start
-    status = "FAIL" if failures > 0 else "OK"
-    print(f"{status}: {elapsed:.2f}s, {bfs_states} BFS states, {failures} failures")
-    return 0  # Always exit 0; findings are non-blocking
+    anchors_ok = check_anchors(args.cjcj)
+    report_findings(args.cjcj)
+    return int(not (bfs_ok and tlc != Status.FAIL and smt_ok and anchors_ok))
 
 
 if __name__ == "__main__":

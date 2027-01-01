@@ -4,8 +4,8 @@ Run from this directory with Python 3.10+ and the Python package `z3-solver`. Th
 
 ```sh
 python3 run_spec_ch13_interop_c_ffi.py
-python3 run_spec_ch13_interop_c_ffi.py --cjcj /root/cj_build/wt_010_cjcj
-CJCJ_ROOT=/root/cj_build/wt_010_cjcj python3 run_spec_ch13_interop_c_ffi.py
+python3 run_spec_ch13_interop_c_ffi.py --cjcj repos/cjcj
+CJCJ_ROOT=repos/cjcj python3 run_spec_ch13_interop_c_ffi.py
 python3 check_spec_interop_c_smt.py
 python3 interop_bfs.py
 ```
@@ -14,7 +14,7 @@ The command-line path takes precedence over the environment variable, then the p
 
 ## Normative extraction
 
-The source is [Chapter 13, Cross-Language Interoperability](/tmp/cangjie_spec/docs/Chapter_13_Interop.md). The headings are unnumbered. The tables use the English section titles and one-based lines in that file. The runner checks the chapter digest when available. All sections below except **unsafe Context** are under **C Interoperability**. Implementation locations are relative to `packages/sema/src/` unless prefixed by `packages/`. These locations trace the comparison, never define the reference policy.
+The source is Chapter 13, Cross-Language Interoperability (`docs/Chapter_13_Interop.md` in the language specification repository). The headings are unnumbered. The tables use the English section titles and one-based lines in that file. The runner checks the chapter digest when available. All sections below except **unsafe Context** are under **C Interoperability**. Implementation locations are relative to `packages/sema/src/` unless prefixed by `packages/`. These locations trace the comparison, never define the reference policy.
 
 ### Context and Calling C Functions
 
@@ -47,7 +47,7 @@ The source is [Chapter 13, Cross-Language Interoperability](/tmp/cangjie_spec/do
 
 ## Compiler comparison
 
-`interop_probes.py` contains the shared header and one-line probes with independent chapter verdicts. `--emit-chir=raw` exercises the checkout's release compiler through semantic analysis without executing or linking any test program. The runner uses `CANGJIE_HOME` or the local SDK at `/root/verify_each_work/sdk`. It accepts a batch only on a clean compilation producing CHIR. Rejections must have a source diagnostic. Survivors are retried separately from rejected lines. The isolated body-only generic diagnostic may report a synthetic location. The driver also verifies real function declarations in every anchor. Line numbers are for the reviewed revision. For a missing binary or SDK, the runner labels a replay of `compiler_observations.json` and checks hashes of the reviewed files and probe definitions. In the recording, null indicates successful compilation and a string gives the first diagnostic. The binary was already built, so its correspondence to the checkout is assumed.
+`interop_probes.py` contains the shared header and one-line probes with independent chapter verdicts. `--emit-chir=raw` exercises the checkout's release compiler through semantic analysis without executing or linking any test program. The runner uses `CANGJIE_HOME` or the local SDK at `$CANGJIE_HOME`. It accepts a batch only on a clean compilation producing CHIR. Rejections must have a source diagnostic. Survivors are retried separately from rejected lines. The isolated body-only generic diagnostic may report a synthetic location. The driver also verifies real function declarations in every anchor. Line numbers are for the reviewed revision. For a missing binary or SDK, the runner labels a replay of `compiler_observations.json` and checks hashes of the reviewed files and probe definitions. In the recording, null indicates successful compilation and a string gives the first diagnostic. The binary was already built, so its correspondence to the checkout is assumed.
 
 The compiler is tested by examples. The mathematical proofs cover the reference policy. Every disagreement is printed with its chapter heading, lines and the relevant accepting or rejecting source branch. An accepting branch locates a missing condition without claiming to uniquely identify its cause. The findings do not change the exit status. Verification failures, invalid anchors and failed compiler invocations do.
 

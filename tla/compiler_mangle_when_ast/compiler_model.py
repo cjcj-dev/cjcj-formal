@@ -38,7 +38,7 @@ def require(ok, reason):
 def arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cjcj', type=Path,
-                        default=os.environ.get('CJCJ_ROOT', '/tmp/wt_cjcj_integrated'))
+                        default=os.environ.get('CJCJ_ROOT', 'repos/cjcj'))
     return parser.parse_args().cjcj.resolve()
 
 

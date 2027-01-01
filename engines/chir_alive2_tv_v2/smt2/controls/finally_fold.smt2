@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave9tryReturnHii finally_fold
+; CHIR translation chir @_CN6corpus9tryReturnHii finally_fold
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -16,10 +16,10 @@
  (let ((?x773 (ite $x431 (_ bv0 2) (ite (not $x431) (_ bv0 2) (_ bv3 2)))))
  (= src.class ?x773))))
 (assert
- (let ((?x763 (bvsdiv arg0 arg1)))
+ (let ((?x653 (bvsdiv arg0 arg1)))
  (let (($x431 (= arg1 (_ bv0 32))))
  (let (($x102 (not $x431)))
- (let ((?x182 (ite $x102 ?x763 (_ bv0 32))))
+ (let ((?x182 (ite $x102 ?x653 (_ bv0 32))))
  (let ((?x144 (bvadd (_ bv2 32) (_ bv3 32))))
  (let ((?x20 (ite $x431 ?x144 ?x182)))
  (= src.value ?x20))))))))
@@ -30,10 +30,10 @@
  (let ((?x773 (ite $x431 (_ bv0 2) (ite (not $x431) (_ bv0 2) (_ bv3 2)))))
  (= dst.class ?x773))))
 (assert
- (let ((?x763 (bvsdiv arg0 arg1)))
+ (let ((?x653 (bvsdiv arg0 arg1)))
  (let (($x431 (= arg1 (_ bv0 32))))
  (let (($x102 (not $x431)))
- (let ((?x182 (ite $x102 ?x763 (_ bv0 32))))
+ (let ((?x182 (ite $x102 ?x653 (_ bv0 32))))
  (let ((?x305 (ite $x431 (_ bv4 32) ?x182)))
  (= dst.value ?x305)))))))
 (assert

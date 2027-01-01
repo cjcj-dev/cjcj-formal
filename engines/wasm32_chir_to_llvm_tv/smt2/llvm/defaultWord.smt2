@@ -1,4 +1,4 @@
-; Wave 32 wasm32-js llvm @_CN4wave11defaultWordHl defaultWord
+; Wasm translation wasm32-js llvm @_CN6corpus11defaultWordHl defaultWord
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_UFBV)
 ; benchmark generated from python API
@@ -12,8 +12,8 @@
 (declare-fun dst.value () (_ BitVec 64))
 (declare-fun dst.invalid () Bool)
 (assert
- (let ((?x207 (ite true (_ bv0 2) (_ bv3 2))))
- (= src.class ?x207)))
+ (let ((?x117 (ite true (_ bv0 2) (_ bv3 2))))
+ (= src.class ?x117)))
 (assert
  (let ((?x55 (hasher.write (_ bv0 64) arg0)))
  (let ((?x38 (ite true ?x55 (_ bv0 64))))
@@ -21,8 +21,8 @@
 (assert
  (= src.invalid (or (= src.class (_ bv3 2)))))
 (assert
- (let ((?x207 (ite true (_ bv0 2) (_ bv3 2))))
- (= dst.class ?x207)))
+ (let ((?x117 (ite true (_ bv0 2) (_ bv3 2))))
+ (= dst.class ?x117)))
 (assert
  (let ((?x55 (hasher.write (_ bv0 64) arg0)))
  (let ((?x38 (ite true ?x55 (_ bv0 64))))

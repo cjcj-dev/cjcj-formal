@@ -2,9 +2,9 @@
 """
 SPEC-DRIVEN Bidirectional (Soundness + Completeness) Z3 SMT Verification Suite
 Ground Truth:
-  - /tmp/cangjie_spec/docs/Chapter_02_Types.md
-  - /tmp/cangjie_spec/docs/Chapter_09_Generics.md
-  - /tmp/cangjie_spec/docs/Chapter_06_Classes_and_Interfaces.md (Any interface)
+  - repos/cangjie-spec/docs/Chapter_02_Types.md
+  - repos/cangjie-spec/docs/Chapter_09_Generics.md
+  - repos/cangjie-spec/docs/Chapter_06_Classes_and_Interfaces.md (Any interface)
 
 Compatibility:
   - Uses timeout=15000 on every z3.Solver().

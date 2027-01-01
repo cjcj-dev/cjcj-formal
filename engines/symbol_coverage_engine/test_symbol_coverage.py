@@ -117,7 +117,7 @@ class Lexing(unittest.TestCase):
             (folder / "anchors.json").write_text(json.dumps(anchors))
             (folder / "run.py").write_text("# UNSAT proof PASS negative control caught")
             a = SimpleNamespace(
-                formal=root, wave24=root / "24", wave25=root / "25", evidence=root / "evidence.json"
+                formal=root, extra_suites=None, evidence=root / "evidence.json"
             )
 
             def score(sha="same"):
@@ -152,7 +152,11 @@ class Lexing(unittest.TestCase):
             self.assertEqual(score(), ["L1", "L0"])
 
 
-class Wave34(unittest.TestCase):
+class PairedVerification(unittest.TestCase):
+    def test_coherence_summary_is_not_a_pair(self):
+        log = "BFS PASS: 12 states\n[PASS] neg_dup_overlap_possible: sat (negative control)"
+        self.assertEqual(paired("tla/compiler_sema_generics_coherence", {"SemaGenericsCoherence"}, log), {})
+
     def test_primary_constructor_anchor(self):
         from check_source_anchors import primary_init_present
 
@@ -219,7 +223,7 @@ class Wave34(unittest.TestCase):
 [PASS] partial/neg: z3 SATURDAY
 [PASS] a/neg: z3 SAT (mutant)
 PASS example: 5 proofs UNSAT, 5 negative controls caught"""
-        for suite in ("vcgen/test", "llvm_smt/example_wave34", "llvm_smt/deep_tools_llvm", "tla/deep_zgc_sched_bmc"):
+        for suite in ("vcgen/test", "llvm_smt/chir_llvm_tv", "llvm_smt/deep_tools_llvm", "tla/deep_zgc_sched_bmc"):
             self.assertEqual(
                 paired(suite, {"a", "ab", "wrong", "partial"}, log),
                 {"a": {"positive": "z3 UNSAT", "negative": "z3 SAT"}},

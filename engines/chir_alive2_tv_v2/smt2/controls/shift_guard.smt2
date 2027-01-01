@@ -1,4 +1,4 @@
-; Wave 31 llvm @_CN4wave9rightMaskHms shift_guard
+; CHIR translation llvm @_CN6corpus9rightMaskHms shift_guard
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -28,10 +28,10 @@
  (let (($x357 (= ((_ extract 15 7) arg1) (_ bv0 9))))
  (let (($x353 (and $x357 $x273)))
  (let ((?x485 (ite $x353 (_ bv0 2) (_ bv3 2))))
- (let (($x407 (bvsle (_ bv0 16) arg1)))
+ (let (($x313 (bvsle (_ bv0 16) arg1)))
  (let (($x586 (not $x353)))
- (let (($x39 (and $x586 $x407)))
- (let (($x742 (not $x407)))
+ (let (($x39 (and $x586 $x313)))
+ (let (($x742 (not $x313)))
  (let (($x261 (and $x586 $x742)))
  (let ((?x27 (ite $x261 (_ bv1 2) (ite $x39 (_ bv1 2) ?x485))))
  (= dst.class ?x27)))))))))))))
@@ -50,14 +50,14 @@
  (let (($x353 (and $x357 $x273)))
  (let (($x468 (and $x353 false)))
  (let ((?x318 ((_ zero_extend 48) arg1)))
- (let (($x650 (bvuge ?x318 (_ bv64 64))))
- (let (($x497 (and $x353 $x650)))
+ (let (($x363 (bvuge ?x318 (_ bv64 64))))
+ (let (($x497 (and $x353 $x363)))
  (let (($x556 (= dst.class (_ bv3 2))))
  (= dst.invalid (or $x556 $x497 $x468 $x468))))))))))))
 (assert
- (let (($x505 (= dst.class (_ bv0 2))))
+ (let (($x7 (= dst.class (_ bv0 2))))
  (let (($x681 (= src.class (_ bv0 2))))
- (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x681 $x505 (and (distinct src.value dst.value) true))))))
+ (or src.invalid dst.invalid (and (distinct src.class dst.class) true) (and $x681 $x7 (and (distinct src.value dst.value) true))))))
 (assert
  (not src.invalid))
 (assert

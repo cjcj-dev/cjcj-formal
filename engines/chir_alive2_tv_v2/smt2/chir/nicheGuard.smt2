@@ -1,4 +1,4 @@
-; Wave 31 chir @_CN4wave10nicheGuardHNNat6OptionICNat6ObjectEEss nicheGuard
+; CHIR translation chir @_CN6corpus10nicheGuardHNNat6OptionICNat6ObjectEEss nicheGuard
 ; class 0 return, 1 arithmetic, 2 overflow, 3 incomplete
 (set-logic QF_BV)
 ; benchmark generated from python API
@@ -23,8 +23,8 @@
  (let (($x664 (= arg0.none (_ bv1 1))))
  (let (($x163 (not $x664)))
  (let (($x356 (and $x163 $x155 $x495)))
- (let ((?x510 (ite $x664 (_ bv0 2) (ite $x356 (_ bv0 2) (ite $x626 (_ bv1 2) (_ bv3 2))))))
- (= src.class ?x510))))))))))
+ (let ((?x407 (ite $x664 (_ bv0 2) (ite $x356 (_ bv0 2) (ite $x626 (_ bv1 2) (_ bv3 2))))))
+ (= src.class ?x407))))))))))
 (assert
  (let ((?x186 (bvsdiv arg1 arg2)))
  (let (($x675 (= arg2 (_ bv0 16))))
@@ -50,8 +50,8 @@
  (let (($x664 (= arg0.none (_ bv1 1))))
  (let (($x163 (not $x664)))
  (let (($x356 (and $x163 $x155 $x495)))
- (let ((?x510 (ite $x664 (_ bv0 2) (ite $x356 (_ bv0 2) (ite $x626 (_ bv1 2) (_ bv3 2))))))
- (= dst.class ?x510))))))))))
+ (let ((?x407 (ite $x664 (_ bv0 2) (ite $x356 (_ bv0 2) (ite $x626 (_ bv1 2) (_ bv3 2))))))
+ (= dst.class ?x407))))))))))
 (assert
  (let ((?x186 (bvsdiv arg1 arg2)))
  (let (($x675 (= arg2 (_ bv0 16))))
@@ -67,8 +67,8 @@
  (let (($x163 (not $x664)))
  (let (($x492 (and $x163 (not (= arg0.none (_ bv0 1))))))
  (let (($x189 (and $x492 true)))
- (let (($x551 (= dst.class (_ bv3 2))))
- (= dst.invalid (or $x551 $x189))))))))
+ (let (($x513 (= dst.class (_ bv3 2))))
+ (= dst.invalid (or $x513 $x189))))))))
 (assert
  (let (($x204 (= dst.class (_ bv0 2))))
 (let (($x316 (= src.class (_ bv0 2))))

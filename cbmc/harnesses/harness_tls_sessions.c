@@ -254,6 +254,10 @@ static int CJ_TLS_DYN_SetSession_Buggy(SSL* stream, SSL_SESSION* session, DynMsg
 {
     g_rec_depth++;
     VERIFY_ASSERT_MSG(g_rec_depth <= 1, "unbounded recursion in pre-fix CJ_TLS_DYN_SetSession");
+    /* Model the native assertion's abort: never recurse past a failed check. */
+    if (g_rec_depth > 1) {
+        abort();
+    }
     if (stream == NULL || session == NULL) {
         g_rec_depth--;
         return 1;

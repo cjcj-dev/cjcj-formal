@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from check_spec_const_anno_smt import TARGETS
 
 HERE = Path(__file__).resolve().parent
-TOOLS = Path("/tmp/npt_tlc_dl")
+TOOLS = Path(os.getenv("TLC_HOME", ".tools/tla"))
 BOOL = (False, True)
 ALL = frozenset(TARGETS)
 OMIT = frozenset(["omitted"])

@@ -1,6 +1,6 @@
 # Bounded audit of stdx streams, string interning and syntax positions
 
-Reviewed `/tmp/wt_stdx_enc_log` at `6fdc0db8bfeedc1b2132bd5f17722f527ab3874f`.
+Reviewed `repos/cjcj-stdx` at `6fdc0db8bfeedc1b2132bd5f17722f527ab3874f`.
 Source paths below are relative to `src/stdx/`. The checks execute pure logic.
 They compare wrapper decisions and ordered input transcripts without computing
 digests, ciphertext, tags or keys. They assume successful native operations
@@ -142,15 +142,15 @@ or retaining input across reset violated `ChunkEquivalence`.
 Run from the formal repository root with the supplied JRE and jar.
 
 ```sh
-python3 scripts/check_source_anchors.py --stdx /tmp/wt_stdx_enc_log --no-siblings
+python3 scripts/check_source_anchors.py --stdx repos/cjcj-stdx --no-siblings
 cd tla/stdx_syntax_intern_crypto
 python3 bfs_stdx_syntax_intern_crypto.py
 (
   scratch=$(mktemp -d "$PWD/.check.XXXXXX") || exit 1
   trap 'find "$scratch" -depth -delete' EXIT
-  TMPDIR="$scratch" /tmp/npt_tlc_dl/jre/bin/java -XX:-UsePerfData -XX:+UseParallelGC \
+  TMPDIR="$scratch" TLC_HOME/jre/bin/java -XX:-UsePerfData -XX:+UseParallelGC \
     -Xmx512m -Djava.io.tmpdir="$scratch" -Duser.home="$scratch" \
-    -cp /tmp/npt_tlc_dl/tla2tools.jar tlc2.TLC -workers 1 -metadir "$scratch/states" \
+    -cp TLA2TOOLS_JAR tlc2.TLC -workers 1 -metadir "$scratch/states" \
     -config CryptoStreamState.cfg CryptoStreamState.tla
 )
 ```

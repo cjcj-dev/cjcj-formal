@@ -9,7 +9,7 @@ import hashlib, itertools, json, os, re, sys
 from z3 import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.environ.get("CJCJ_RUNTIME", "/root/cj_build/wt_010_perf_rt_v10")
+SRC = os.environ.get("CJCJ_RUNTIME", "repos/cjcj-runtime")
 STAT = dict(pos=0, neg=0)
 fails, BODY = [], {}
 

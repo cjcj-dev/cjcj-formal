@@ -25,8 +25,8 @@ SDK = "packages/plugin/src/plugin/"
 
 def options():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cjcj", type=Path, default=os.getenv("CJCJ_ROOT", "/root/cj_build/wt_010_cjcj"),
-                        help="compiler checkout (default CJCJ_ROOT or /root/cj_build/wt_010_cjcj)")
+    parser.add_argument("--cjcj", type=Path, default=os.getenv("CJCJ_ROOT", "repos/cjcj"),
+                        help="compiler checkout (default CJCJ_ROOT or repos/cjcj)")
     return parser.parse_args().cjcj.resolve()
 
 

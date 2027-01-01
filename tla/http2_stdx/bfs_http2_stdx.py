@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exhaustive BFS mirror of Http2StreamFlowControl.tla and HttpCoroutinePool.tla.
 
-usage: bfs_http2_stdx.py [--stdx DIR]      (default /tmp/wt_stdx_enc_log)
+usage: bfs_http2_stdx.py [--stdx DIR]      (default repos/cjcj-stdx)
 
 Checks, with the standard library only:
   1. both fixed protocols: every invariant of the .cfg over the full state
@@ -621,7 +621,7 @@ def check_anchors(stdx):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--stdx", type=Path, default=Path("/tmp/wt_stdx_enc_log"),
+    ap.add_argument("--stdx", type=Path, default=Path("repos/cjcj-stdx"),
                     help="cangjie-stdx checkout")
     args = ap.parse_args()
     stdx = args.stdx if args.stdx.is_dir() else None

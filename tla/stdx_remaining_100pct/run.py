@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 26. Read-only source checks, SMT obligations and finite transition systems."""
+"""Read-only source checks, SMT obligations and finite transition systems."""
 import os
 os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
 import hashlib
@@ -12,11 +12,11 @@ from collections import Counter, deque
 import z3 as z
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("STDX_ROOT", "/root/cj_build/wt_010_perf_stdx"))
+ROOT = Path(os.environ.get("STDX_ROOT", "repos/cjcj-stdx"))
 FORMAL = Path(os.environ.get("FORMAL_ROOT", str(HERE.parents[1])))
 sys.path.insert(0, str(FORMAL / "scripts"))
 import check_source_anchors as csa
-W24 = FORMAL / "tla/stdx_protocols_codecs_actors/anchors.json"
+PRIOR_MANIFEST = FORMAL / "tla/stdx_protocols_codecs_actors/anchors.json"
 REPO = "cangjie-stdx"
 class Sources(dict):
     """Require every file to be consulted by its assigned model after validation."""
@@ -59,14 +59,14 @@ def inventory(path):
 def baselines():
     skip = {
         HERE / "anchors.json",
-        W24.resolve(),
+        PRIOR_MANIFEST.resolve(),
         FORMAL / "tla/stdx_final_100pct/anchors.json",
         FORMAL / "tla/stdlib_stdx_tools_top_l0_symbols/anchors.json",
     }
     files = list(csa.file_baseline(FORMAL, skip))
-    check(files and W24.is_file(), "both anchor inventories required")
+    check(files and PRIOR_MANIFEST.is_file(), "both anchor inventories required")
     a = set().union(*(inventory(f) for f in files))
-    b = inventory(W24)
+    b = inventory(PRIOR_MANIFEST)
     check(a and b, "empty baseline")
     return a, b
 
@@ -114,7 +114,7 @@ def verify_sources():
     check(len(new) >= 50 and len(new) == meta["new_files"], "new file coverage")
     check({i["model"] for i in meta["anchors"]} == set(MODELS), "model coverage")
     print(f"anchors: {len(new)} new + {len(seen)-len(new)} supporting, {symbols} declarations"
-          f" | baseline {len(a)} + Wave 24 {len(b)} = {len(a|b)} distinct files")
+          f" | baseline {len(a)} + source checks {len(b)} = {len(a|b)} distinct files")
 
 
 def model(f):
@@ -1178,7 +1178,7 @@ def main():
         missing = {k for k,v in SRC.assigned.items() if v == name} - SRC.used
         check(not missing, f"{name} unused anchors: {missing}")
     check(COUNTS["rejected"] >= 8, "too few negative controls")
-    print(f"PASS Wave 26 | Z3 {z.get_version_string()} | "
+    print(f"PASS | Z3 {z.get_version_string()} | "
           f"{COUNTS['SMT']} proved, {COUNTS['rejected']} controls rejected, "
           f"{COUNTS['machines']} machines, {COUNTS['states']} states, "
           f"{COUNTS['edges']} transitions, {COUNTS['cases']} enumerated cases")
