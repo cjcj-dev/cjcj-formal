@@ -2,8 +2,10 @@
 """Run the checks, then check the successful child transcript with the wave29 scorer."""
 import os
 import sys
+import tempfile
+from pathlib import Path
 sys.dont_write_bytecode = True
-os.environ.setdefault("TMPDIR", __import__("tempfile").gettempdir())
+os.environ.setdefault("TMPDIR", tempfile.gettempdir())
 import json
 import subprocess
 from types import SimpleNamespace
@@ -54,12 +56,14 @@ def verify():
     names = {m for m, _ in targets.values()}
     receipts = paired(suite, names, result.stdout)
     require(names == receipts.keys(), f'missing receipts {names - receipts.keys()}')
-    evidence = HERE / 'verification_evidence.txt'  # JSON outside fingerprint's suffix set
     book = dict(sources={k + '/' + p: f['sha256'] for (k,p), f in files.items()},
                 runs={suite: dict(exit_code=result.returncode, suite_hash=sc.fingerprint(HERE), models=receipts)})
-    evidence.write_text(json.dumps(book, indent=2) + '\n')
-    args = SimpleNamespace(formal=HERE, wave24=HERE / 'unused', wave25=HERE.parent, evidence=evidence)
-    sc.score(files, args)
+    # SAT witnesses can vary. The parent llvm_smt receipt hashes even nested .txt files.
+    with tempfile.TemporaryDirectory() as tmp:
+        evidence = Path(tmp) / 'verification_evidence.json'
+        evidence.write_text(json.dumps(book, indent=2) + '\n')
+        args = SimpleNamespace(formal=HERE, wave24=HERE / 'unused', wave25=HERE.parent, evidence=evidence)
+        sc.score(files, args)
     for symbol, (model, row) in targets.items():
         require(any(e == dict(level='L2', suite=suite, scope=model) for e in row.get('evidence', [])), symbol)
     print('symbol_coverage.score verified 12/12 L0 -> L2 (2084 static decisions, local evidence)')

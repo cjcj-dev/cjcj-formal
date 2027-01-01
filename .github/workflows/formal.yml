@@ -582,6 +582,8 @@ jobs:
             --llvm repos/cjcj-llvm \
             ${EXTRA_FLAGS} \
             | tee formal_llvm_abi.log
+          # Replays must not overwrite tracked inputs to the symbol coverage fingerprints.
+          git diff --exit-code -- llvm_smt
           python3 scripts/verify_all.py \
             --suite vcgen \
             --no-siblings \
