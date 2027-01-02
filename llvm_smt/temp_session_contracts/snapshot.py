@@ -4,6 +4,10 @@ import json
 from pathlib import Path
 import sys
 
+PACKAGE_OBJECT = (
+    'let outputFile = PackageObjectPath(pkgName, modules)',
+    'let destFile = driverOptions.GetHashedObjFileNameForPackage(pkgName, pkgName) + ".o"',
+    'cacheCopyTool.AppendArg(outputFile) cacheCopyTool.AppendArg(destFile) chain.add(cacheCopyTool)')
 GUARDS = {
     'packages/option/src/TempFileManager.cj': (
         'session.outer = Current() current.set(session)', 'if (!opened) { session.close() }',
@@ -33,14 +37,16 @@ GUARDS = {
         'output.filePath = manager.CreateUniqueTempFileInfo(kind, stem: input.fileName).filePath',
         'CreateBackendOutput(bitCodeFile, kind, claimed)', 'CreateBackendOutput(bitCodeFile, fileKind, claimed)',
         'if (objFile.isForeignInput) { continue }',
-        'driverOptions.GetHashedObjFileName(FileUtil.GetFileNameWithoutExtension(srcFile)) + ".o"'),
+        'driverOptions.GetHashedObjFileName(FileUtil.GetFileNameWithoutExtension(srcFile)) + ".o"',
+        'tool.AppendArg(srcFile) tool.AppendArg(destFile) batch.add(tool)'),
     'packages/driver/src/ToolChain.cj': (
         'CreateNewFileInfo(merged, TempFileKind.T_OBJ).filePath',),
-    'packages/driver/src/Gnu.cj': ('let outputFile = PackageObjectPath(pkgName, modules)',),
-    'packages/driver/src/MachO.cj': ('let outputFile = PackageObjectPath(pkgName, modules)',),
+    'packages/driver/src/Gnu.cj': PACKAGE_OBJECT,
+    'packages/driver/src/MachO.cj': PACKAGE_OBJECT,
     'packages/driver/src/Driver.cj': ('TempFileManager.Open(driverOptions, false) ?? return false',
                                       'try (scope = session)'),
     'packages/driver/src/Tool.cj': (
+        'name == "CacheCopy") { let full = GetFullArgs() if (full.size < 3) { return false } return CopyFile(full[1], full[2]) }',
         'let session = TempFileManager.Instance() return { => session.Bind<Bool>({ => InternalImplementedCommandExec() }) }',),
 }
 

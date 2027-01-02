@@ -21,6 +21,18 @@ def cached(name):
 
 # Entries of earlier builds: another package and one code generation unit.
 RETAINED = cached('old'), f'{CACHE}/0-unit_h.cgu.o'
+LINKS = 'object', '--link-option', '--link-option=', '--link-options'
+
+
+def originals(build):
+    """Files of the user and of earlier builds. Each one holds its own path, whatever the build writes."""
+    return {path: path for path in (*build.foreign, *[build.object]*bool(build.link), *RETAINED)}
+
+
+def cache_entries(build):
+    """Object cache paths that the build writes. Merged partitions only store the package object."""
+    merges = build.merge and len(build.partitions) > 1
+    return {cached(name) for name in ([build.package] if merges else build.partitions)}
 
 
 class Driver:
@@ -29,9 +41,8 @@ class Driver:
         self.directory = build.save or f'{PRIVATE}{session}'
         self.saves_into_cache = build.save == CACHE and mutant != 'cache_directory'
         self.fresh = 0
-        self.inputs = [*build.foreign, *[build.object]*bool(build.link)]
-        self.disk = {path: path for path in (*self.inputs, *RETAINED)}
-        self.kept = dict(self.disk)
+        self.disk = originals(build)
+        self.stored = {}
         self.saved = set()
         self.reads, self.writes, self.broken = set(), set(), []
         if build.save:
@@ -118,22 +129,31 @@ class Driver:
         merges = build.merge and len(own) > 1
         copies = [] if merges else objects if self.mutant == 'foreign_cache' else own
         self.run([([file], cached(stem(file.path)), file.content) for file in copies])
-        self.kept.update({cached(file.stem): file.content for file in own if not merges})
+        self.stored.update({cached(file.stem): file.content for file in own if not merges})
         if merges:
             # PackageObjectPath, formerly joined to the directory of the first partition.
             joined = own[0].path.rsplit('/', 1)[0] + f'/{build.package}.o'
             path = joined if self.mutant == 'merge_path' else self.temp('obj', build.package)
             merged = File(build.package, path, False, 'merged')
             self.run([(own, path, merged.content)])
-            self.read([merged])
+            # GenerateObjectCacheCopies left this entry to the merge step.
+            self.run([([merged], cached(build.package), merged.content)])
+            self.stored[cached(build.package)] = merged.content
         elif build.merge:
             self.read(objects[:1])
         else:
             objects += [File(None, path, True, path) for path in [build.object]*bool(build.link)]
             self.read(objects)
-        for path, content in self.kept.items():
+        # A cache entry and an input can share a path, so what the build stores must not redefine the input.
+        inputs = originals(build)
+        if self.mutant == 'shared_expectation':
+            inputs |= self.stored
+        for path, content in inputs.items():
             if self.disk[path] != content:
                 self.broken.append(f'{path} was replaced by {self.disk[path]}')
+        for path, content in self.stored.items():
+            if self.disk[path] != content:
+                self.broken.append(f'{path} holds {self.disk[path]}, not {content}')
         return self
 
 
@@ -144,11 +164,18 @@ def builds(saves=(None, 'tmp', CACHE)):
         modules = [f'{near}/unit.bc', f'{near}/unit.opt.bc', 'ext/unit.bc', 'lib/unit.bc', 'ext/h(unit).bc',
                    'ext/h(old).bc', 'ext/0-unit_h.cgu.bc']
         foreign = [chosen for size in range(3) for chosen in permutations(modules, size)]
-        links = [(None, None)] + [(link, f'{near}/{name}.o') for link in
-                                  ('object', '--link-option', '--link-option=', '--link-options')
-                                  for name in ('unit', '0-unit', 'unit.opt')]
+        links = [(None, None)] + [(link, f'{near}/{name}.o') for link in LINKS for name in ('unit', '0-unit', 'unit.opt')]
         for (package, partitions), merge, chosen, (link, path) in product(packages, (False, True), foreign, links):
             yield Build(save, package, partitions, merge, chosen, link, path)
+
+
+def cache_inputs():
+    """Builds whose object input lies in the object cache."""
+    entries = [cached(name) for name in ('unit', '0-unit', '1-unit', 'unit.opt')] + [*RETAINED]
+    for build in builds():
+        if build.link is None:
+            for link, path in product(LINKS, entries):
+                yield build._replace(link=link, object=path)
 
 
 def suffix_alias(build):
@@ -208,3 +235,29 @@ def paths():
     if not shared:
         raise AssertionError('a shared save directory has no conflict')
     print(f'[PASS] temp.shared_save_directory/neg: {len(shared)} paths in common, such as {min(shared)}')
+
+    cache_writes()
+
+
+def cache_writes():
+    """The cache copies ignore the reserved inputs, so exactly the inputs at a written entry are lost."""
+    kept, replaced = 0, []
+    for build in cache_inputs():
+        driver = Driver(build).execute()
+        broken, written = driver.broken, build.object in cache_entries(build)
+        lost = [failure for failure in broken if failure.startswith(f'{build.object} was replaced by ')]
+        if written != (driver.disk[build.object] != build.object) or written != bool(lost):
+            raise AssertionError((build, broken))
+        if written:
+            replaced.append((build, lost[0]))
+        elif not suffix_alias(build):
+            if broken:
+                raise AssertionError((build, broken))
+            kept += 1
+    print(f'[PASS] temp.cache_inputs/fixed: {kept} builds with an object input at another cache entry keep it')
+    build, failure = replaced[0]
+    print(f'[PASS] temp.cache_input_overwrite/neg: {len(replaced)} builds, {failure} in {tuple(build)}')
+    missed = [build for build, _ in replaced if not Driver(build, 'shared_expectation').execute().broken]
+    if not missed:
+        raise AssertionError('a shared expectation hides no overwrite')
+    print(f'[PASS] temp.cache_shared_expectation/neg: {len(missed)} overwrites unnoticed, such as {tuple(missed[0])}')
