@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-`scripts/verify_all.py` 注册了 **255 个验证套件**，共 **263 个执行步骤**：142 组 TLA+、全量 TLC、14 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、86 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
+`scripts/verify_all.py` 注册了 **256 个验证套件**，共 **264 个执行步骤**：142 组 TLA+、全量 TLC、15 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、86 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -176,7 +176,7 @@
 
 ---
 
-## 2. CBMC 源码直连验证桩（14 组 / 46 桩）
+## 2. CBMC 源码直连验证桩（15 组 / 47 桩）
 
 | 套件目录 | 桩数 | 验证目标 |
 |---|---:|---|
@@ -193,6 +193,7 @@
 | `cbmc/stdlib_posix_net_proc_c` | 3 | 直连 `process_ffi_unix.c`、`process_impl_linux.c`、`std/net/native/utils.c`（FD 平衡、参数/环境解析） |
 | `cbmc/stdx_crypto_compress_c` | 3 | 直连 `zlib.c`、`tar_native_unix.c`、`der_cert.c`（流指针生命周期、符号链接与 X.509 SAN/EKU） |
 | `cbmc/stdlib_remaining_c` | 3 | 直连 `regex_match.c`、`socket_buffer.c`、`time_common.c`（PCRE2 堆限、环形缓冲与时区文件解析） |
+| `cbmc/std_ast_macro_host_c` | 1 | 直连 `macro_host_bridge.c` 的 7 个用例（回调表校验、cleaner owner 登记、宿主任务与空宿主回退）；[版本与前提](../cbmc/std_ast_macro_host_c/README.md) |
 | `cbmc/cjcj_runtime_c_abi` | 1 | 直连 `cjcj-runtime` C ABI 结构体布局、对象头、`TypeInfo`、`CjFileHeader`、EH/Net PAL（CBMC + ASan/UBSan + Z3） |
 
 ---

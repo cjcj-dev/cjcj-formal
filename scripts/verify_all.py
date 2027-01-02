@@ -204,6 +204,7 @@ CBMC_SCRIPTS = [
     ("cbmc:stdlib_posix_net_proc_c", ROOT / "cbmc/stdlib_posix_net_proc_c/run_cbmc_stdlib_posix_net_proc_c.py"),
     ("cbmc:stdx_crypto_compress_c", ROOT / "cbmc/stdx_crypto_compress_c/run_cbmc_stdx_crypto_compress_c.py"),
     ("cbmc:stdlib_remaining_c", ROOT / "cbmc/stdlib_remaining_c/run_cbmc_stdlib_remaining_c.py"),
+    ("cbmc:std_ast_macro_host_c", ROOT / "cbmc/std_ast_macro_host_c/run_cbmc_std_ast_macro_host_c.py"),
     ("cbmc:cjcj_runtime_c_abi", ROOT / "cbmc/cjcj_runtime_c_abi/run_cbmc_cjcj_runtime_c_abi.py"),
 ]
 

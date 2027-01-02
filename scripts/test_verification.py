@@ -198,7 +198,7 @@ class SuiteShards(unittest.TestCase):
                 self.assertEqual(len(found), 1, self.problems(shards))
 
     def test_removed_registration_fails(self):
-        self.assertIn("17 specs registered, expected 18", self.problems(self.manifests, self.names[1:])[0])
+        self.assertIn("18 specs registered, expected 19", self.problems(self.manifests, self.names[1:])[0])
 
     def test_no_manifest_fails(self):
         self.assertEqual(self.problems([]), ["cbmc: no shard manifest"])
