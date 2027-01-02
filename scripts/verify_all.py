@@ -299,6 +299,7 @@ SMT_SCRIPTS = [
     ("llvm_smt:chir_opt_contracts", ROOT / "llvm_smt/chir_opt_contracts/run.py"),
     ("llvm_smt:arraycopy_contracts", ROOT / "llvm_smt/arraycopy_contracts/run.py"),
     ("llvm_smt:ast_cache_contracts", ROOT / "llvm_smt/ast_cache_contracts/run.py"),
+    ("llvm_smt:temp_session_contracts", ROOT / "llvm_smt/temp_session_contracts/run.py"),
 ]
 
 VCGEN_SCRIPTS = [

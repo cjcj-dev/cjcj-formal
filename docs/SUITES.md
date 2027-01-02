@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-`scripts/verify_all.py` 注册了 **260 个验证套件**，共 **268 个执行步骤**：142 组 TLA+、全量 TLC、15 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、90 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
+`scripts/verify_all.py` 注册了 **261 个验证套件**，共 **269 个执行步骤**：142 组 TLA+、全量 TLC、15 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、91 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -198,7 +198,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（90 组 / 29 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（91 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -292,6 +292,7 @@
 | `llvm_smt/chir_opt_contracts` | CHIR 优化与代码生成 | 逃逸格、标量替换、饱和与幂溢出、支配关系和宏包回退；[版本与适用条件](../llvm_smt/chir_opt_contracts/README.md) |
 | `llvm_smt/arraycopy_contracts` | Runtime | ZGC 数组复制：粒度分块的推进与页年龄、反向循环边界、重叠批量复制（21 组 Z3 证明与反例）；[版本与适用条件](../llvm_smt/arraycopy_contracts/README.md) |
 | `llvm_smt/ast_cache_contracts` | Compiler | AST 哈希编码的单射性、缓存版本与枚举分界、文件记忆失效（8 组 Z3 证明与反例）；[版本与适用条件](../llvm_smt/ast_cache_contracts/README.md) |
+| `llvm_smt/temp_session_contracts` | Compiler | 驱动临时文件会话：并发与嵌套编译的隔离、工具线程绑定和信号清理（穷举状态，6 项反例）；[版本与适用条件](../llvm_smt/temp_session_contracts/README.md) |
 
 ### 自动验证条件生成（13 组）
 
