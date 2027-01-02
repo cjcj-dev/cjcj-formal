@@ -2,9 +2,11 @@
 import json
 from fractions import Fraction
 from pathlib import Path
+import tempfile
 import unittest
 
 from run_cbmc_branch_coverage import HERE, aggregate, gate, parse_cbmc, score
+from suite import DEFAULT, matrix
 
 
 class CoverageTests(unittest.TestCase):
@@ -47,3 +49,12 @@ class CoverageTests(unittest.TestCase):
             else:
                 for r in data['runs']:
                     self.assertEqual({j['criterion'] for j in r['jobs'] if 'files' in j}, {'branch', 'mcdc'})
+
+    def test_matrix_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            builds = list(matrix(DEFAULT, root, root, root))
+        sources = set((DEFAULT / 'cbmc').glob('*/harness_*.c'))
+        self.assertEqual(len(sources), 46)
+        self.assertEqual(len(builds), 49)
+        self.assertEqual({b.source for b in builds}, sources)

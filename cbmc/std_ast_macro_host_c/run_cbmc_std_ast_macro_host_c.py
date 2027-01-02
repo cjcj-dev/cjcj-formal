@@ -110,8 +110,9 @@ def load_source(stdlib):
     source = HERE / snapshot["source"]
     if hashlib.sha256(source.read_bytes()).hexdigest() != snapshot["sha256"]:
         raise SystemExit("[FAIL] source/ does not match snapshot.json")
-    production = stdlib / snapshot["path"] if stdlib else None
-    if production and production.is_file():
+    candidates = (stdlib / snapshot["path"], stdlib / "stdlib" / snapshot["path"]) if stdlib else ()
+    production = next((path for path in candidates if path.is_file()), None)
+    if production:
         if production.read_bytes() != source.read_bytes():
             raise SystemExit(f"[FAIL] {snapshot['path']} changed; refresh source/ and snapshot.json")
         print("[PASS] source: identical to the given cjcj-std tree")

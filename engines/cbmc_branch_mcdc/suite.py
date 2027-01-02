@@ -48,6 +48,9 @@ def matrix(formal, stdlib, stdx, work):
     for script in sorted(root.glob('*/run_cbmc*.py')):
         d = script.parent
         suite = d.name
+        if suite == 'std_ast_macro_host_c':
+            # Snapshot-backed suite outside the 46-source harness_*.c matrix.
+            continue
         m = SimpleNamespace(**runpy.run_path(str(script)))
         if suite == 'binary_parsers':
             for filename, spec in m.SUITE.items():
