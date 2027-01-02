@@ -44,3 +44,13 @@
 - **`cangjie-runtime` / `cangjie-stdx` / `cjcj-tools`**：`std.process` 超时管道 FD 回收与 `executeWithOutput` `stdin`/`stdout` 双向管道死锁、`BigInt.modOption` 相等模数（`2^2 mod 4`）与 `Decimal` `-2^31` `Int32` 取反溢出、`DateTime` `WW`/`GMT+27`/`yy` 格式化与解析对称性、`std.collection` B-树分裂迭代器失效/`reduce` 根序/`ArrayList` 范围边界与 `ConcurrentHashMap` 回调竞态；`stdx` `TimerWheel` 批内顺序/取消窗口、`URL.parse` 路径先归一化后校验与无 authority `toString`、`Option<Option<T>>` 序列化丢失 `Some(None)`、HTTP/2 `PRIORITY_UPDATE` 帧类型/帧长错误码/填充依赖字节与 Multipart 边界、Actor/日志/语法编解码观察项；`cjcj-tools` `ArtifactGroup`/依赖指纹无序哈希碰撞、`cjpm map` 外部组织前缀剥离及 `cjfmt`/`cjlint` 边界项。
 - **Top-L0 深度观察项（各套件 `FINDINGS.md` 附 Z3 见证与精准行号）**：`rt_top_l0_memory_lifecycle`（10 项运行时泛型/解修饰/LSDA/网口观察项）、`stdlib_stdx_tools_top_l0_contracts`（5 项含 `stdx/chir/type.cj` 共享 visited 列表影响元组兄弟元素子类型判定等）、`cjcj_codegen_driver_top_l0`（4 项驱动/代码生成观察项，含 `DriverLLVM.cj` `__.SYMDEF` 前缀豁免原生 ELF 归档成员）、`cjcj_parse_macro_meta_top_l0`（5 项解析/宏观察项，含 `@M()?.x` 宏调用在 `OptionalExpr.baseExpr` 漏收集）；外部 `chir_alive2_tv_v2` 77 函数（165 项精化 + 33 项变异反例）零编译器误优化发现。
 - **观察项（各套件 `FINDINGS.md` 附 Z3 见证；锚点已重绑到 `v0.0.9`）**：`rt_top_l0_types_demangling`（5 项）、`stdlib_top_l0_contracts`（6 项，含 `v0.0.9` 泛型前缀扫描把函数箭头 `->` 误当闭合符）、`stdx_tools_top_l0_contracts`（5 项）、`chir_sema_top_l0_guards`（6 项，含 `IsFieldOperator` 漏列部分复合赋值拼写）、`codegen_wasm_top_l0_contracts`（11 项，含 `SplitCallGraph` 亲和放置可超出 `CGU_MAX_WEIGHTED_OPS`）、`browser_reentrancy_and_index_refinement`（19 项跨请求残留状态见证）、`wasm_host_import_abi_contract`（已知缺口如 standaloneWasi 缺 `poll_oneoff`）。`scanRuntimeImportNeeds`、`HomePlan_PlanBlock`、`OptRemarks_GlobalState` 仅存在于 `v0.0.10`，待 `pins.json` 升级后启用。
+
+---
+
+## C. 解码器与文本 IR 校验观察项
+
+| 套件 | 位置 | 输入 | 现象 |
+|---|---|---|---|
+| `llvm_smt/ast_decoder_contracts` | `cjcj-std@2af43fa6` `libs/std/ast/lex_internal.cj:490` | 字符串字面量 `"\u{8000000000000000}"` | 位数在累加循环结束后才检查，`cangjieLex` 抛出 `OverflowException`，而非 `IllegalArgumentException`。 |
+| `llvm_smt/ast_decoder_contracts` | `cjcj-std@2af43fa6` `libs/std/ast/lex_internal.cj:656` | 以 65536 个 `#` 定界的原始字符串 | `UInt16` 转换抛出 `OverflowException`；65535 个可正常解析。 |
+| `llvm_smt/chir_opt_contracts` | `cjcj@798f7059` `packages/codegen/src/LLVMTextVerifier.cj:1107` | 在异常目标块中直接使用 `invoke` 的结果 | 非 PHI 使用只按基本块判断支配，未报告错误；LLVM 校验器拒绝同一模块。 |

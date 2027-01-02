@@ -1,6 +1,6 @@
 # 验证套件完整清单
 
-`scripts/verify_all.py` 注册了 **256 个验证套件**，共 **264 个执行步骤**：142 组 TLA+、全量 TLC、15 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、86 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
+`scripts/verify_all.py` 注册了 **258 个验证套件**，共 **266 个执行步骤**：142 组 TLA+、全量 TLC、15 组 CBMC（其中 `cbmc:core` 按桩拆成 5 步）、88 组 LLVM/SMT、13 组 VCGen，以及六仓 ABI、源码锚点和覆盖率检查。另有 9 套分析与翻译验证引擎，见 `engines/`。
 
 ## 1. TLA+ 并发、状态机与语言规范套件（142 组 / `tla/` 下 154 规约）
 
@@ -198,7 +198,7 @@
 
 ---
 
-## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（86 组 / 29 `.ll` 用例）
+## 3. LLVM IR 与编译器/标准库/汇编 MC SMT 套件（88 组 / 29 `.ll` 用例）
 
 | 套件目录 | 类别 | 验证目标 |
 |---|---|---|
@@ -288,6 +288,8 @@
 | `llvm_smt/stdx_body_contracts` | stdx | TLS、X.509、原生适配和对象生命周期（61 对，80 个静态决策点）；[版本与证明边界](../llvm_smt/stdx_body_contracts/README.md) |
 | `llvm_smt/v011_contracts` | v0.0.11 | 构建脚本 13 对、线程 ID 与 CGProfilePass 10 对；[快照与适用条件](../llvm_smt/v011_contracts/README.md) |
 | `llvm_smt/fail_closed_contracts` | Compiler / Runtime | Wasm 处理器边拒绝、信号处理器注册与 libc 符号、宿主页大小、地址等待错误（15 组 Z3 证明与反例；[版本与适用条件](../llvm_smt/fail_closed_contracts/README.md)） |
+| `llvm_smt/ast_decoder_contracts` | AST 与 CHIR 解码 | 小端与 UTF-8 往返、CHIR 缓冲区边界、词法推进和运算符优先级；[版本与适用条件](../llvm_smt/ast_decoder_contracts/README.md) |
+| `llvm_smt/chir_opt_contracts` | CHIR 优化与代码生成 | 逃逸格、标量替换、饱和与幂溢出、支配关系和宏包回退；[版本与适用条件](../llvm_smt/chir_opt_contracts/README.md) |
 
 ### 自动验证条件生成（13 组）
 

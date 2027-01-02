@@ -295,6 +295,8 @@ SMT_SCRIPTS = [
     ("llvm_smt:stdx_body_contracts", ROOT / "llvm_smt/stdx_body_contracts/run.py"),
     ("llvm_smt:v011_contracts", ROOT / "llvm_smt/v011_contracts/run.py"),
     ("llvm_smt:fail_closed_contracts", ROOT / "llvm_smt/fail_closed_contracts/run.py"),
+    ("llvm_smt:ast_decoder_contracts", ROOT / "llvm_smt/ast_decoder_contracts/run.py"),
+    ("llvm_smt:chir_opt_contracts", ROOT / "llvm_smt/chir_opt_contracts/run.py"),
 ]
 
 VCGEN_SCRIPTS = [
