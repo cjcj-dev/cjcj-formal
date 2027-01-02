@@ -290,9 +290,9 @@
 | `llvm_smt/fail_closed_contracts` | Compiler / Runtime | Wasm 处理器边拒绝、信号处理器注册与 libc 符号、宿主页大小、地址等待错误（15 组 Z3 证明与反例；[版本与适用条件](../llvm_smt/fail_closed_contracts/README.md)） |
 | `llvm_smt/ast_decoder_contracts` | AST 与 CHIR 解码 | 小端与 UTF-8 往返、CHIR 缓冲区边界、词法推进和运算符优先级；[版本与适用条件](../llvm_smt/ast_decoder_contracts/README.md) |
 | `llvm_smt/chir_opt_contracts` | CHIR 优化与代码生成 | 逃逸格、标量替换、饱和与幂溢出、支配关系和宏包回退；[版本与适用条件](../llvm_smt/chir_opt_contracts/README.md) |
-| `llvm_smt/arraycopy_contracts` | Runtime | ZGC 数组复制：粒度分块的推进与页年龄、反向循环边界、重叠批量复制（21 组 Z3 证明与反例）；[版本与适用条件](../llvm_smt/arraycopy_contracts/README.md) |
-| `llvm_smt/ast_cache_contracts` | Compiler | AST 哈希编码的单射性、缓存版本与枚举分界、文件记忆失效（8 组 Z3 证明与反例）；[版本与适用条件](../llvm_smt/ast_cache_contracts/README.md) |
-| `llvm_smt/temp_session_contracts` | Compiler | 驱动临时文件会话：并发与嵌套编译的隔离、工具线程绑定和信号清理（穷举状态，6 项反例）；[版本与适用条件](../llvm_smt/temp_session_contracts/README.md) |
+| `llvm_smt/arraycopy_contracts` | Runtime | ZGC 数组复制：粒度分块的推进与页年龄、反向循环边界、重叠批量复制（25 组 Z3 证明与反例）；[版本与适用条件](../llvm_smt/arraycopy_contracts/README.md) |
+| `llvm_smt/ast_cache_contracts` | Compiler | AST 哈希编码的单射性、缓存版本与枚举分界、文件记忆失效（10 组 Z3 证明与反例）；[版本与适用条件](../llvm_smt/ast_cache_contracts/README.md) |
+| `llvm_smt/temp_session_contracts` | Compiler | 驱动临时文件会话：并发与嵌套编译的隔离、工具线程绑定、信号清理和输出路径冲突（穷举状态与编译配置，含反例）；[版本与适用条件](../llvm_smt/temp_session_contracts/README.md) |
 
 ### 自动验证条件生成（13 组）
 

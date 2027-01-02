@@ -16,6 +16,14 @@ def check(name, domain, live, violation, mutant):
             raise AssertionError((name, side, got, witness))
         if side != 'live':
             print(f'[PASS] {name}/{side}: z3 {str(got).upper()} {witness}')
+    # A control that holds in every model of the domain says nothing about the mutant.
+    for scene in (live, True):
+        solver = z.Solver()
+        solver.set(timeout=30000)
+        solver.add(domain, scene, z.Not(mutant))
+        if solver.check() == z.sat:
+            return
+    raise AssertionError((name, 'neg', 'control is not falsifiable'))
 
 
 def minimum(a, b):
@@ -25,24 +33,25 @@ def minimum(a, b):
 def progress():
     # Induction over the outer loops: any state with words left, any granule size
     # from 8 bytes up. The heap base is granule aligned and addresses stay below 2^62.
-    base, shift, d, rem, x = z.BitVecs('base shift d rem x', 64)
+    base, shift, d, s, rem, x = z.BitVecs('base shift d s rem x', 64)
     granule = z.BitVecVal(1, 64) << shift
     mask = granule - 1
     domain = z.And(z.ULE(3, shift), z.ULE(shift, 40), base & mask == 0, z.ULT(base, 1 << 61),
-                   z.ULE(base, d), z.ULT(d, 1 << 62), z.ULT(0, rem), z.ULT(rem, 1 << 58))
-    aligned = d & 7 == 0
+                   z.ULE(base, d), z.ULT(d, 1 << 62), z.ULT(s, 1 << 62), z.ULT(0, rem), z.ULT(rem, 1 << 58))
+    aligned = (d | s) & 7 == 0
     off = d - base
     boundary = z.LShR(granule - (off & mask), 3)
     chunk = minimum(rem, boundary)
-    after, left = d + (chunk << 3), rem - chunk
+    after, source_after, left = d + (chunk << 3), s + (chunk << 3), rem - chunk
     check('ref.forward_progress', domain, z.And(aligned, z.ULT(boundary, rem)),
-          z.And(aligned, z.Not(z.And(z.ULT(0, boundary), z.ULT(left, rem), after & 7 == 0))),
+          z.And(aligned, z.Not(z.And(z.ULT(0, boundary), z.ULT(left, rem), (after | source_after) & 7 == 0))),
           z.And(off & mask == granule - 4, boundary == 0, left == rem, after == d))
     # Without the guard, every copy that leaves its first granule stalls in the next iteration.
     again = z.LShR(granule - ((after - base) & mask), 3)
     crossing = z.And(z.ULT(0, boundary), z.ULT(boundary, rem))
-    check('ref.forward_stall', domain, z.And(crossing, z.Not(aligned)),
-          z.And(crossing, z.Not(aligned), again != 0), z.And(crossing, aligned, again != 0))
+    misplaced = d & 7 != 0
+    check('ref.forward_stall', domain, z.And(crossing, misplaced),
+          z.And(crossing, misplaced, again != 0), z.And(crossing, z.Not(misplaced), again != 0))
     # d is the exclusive end here. The +1 makes progress independent of alignment.
     below = z.LShR((d - 8 - base) & mask, 3)
     back = minimum(rem, below + 1)
@@ -54,6 +63,21 @@ def progress():
     check('granule.interval', z.And(domain, z.ULT(x, 1 << 62)), z.And(same, x != off),
           z.Or(off & mask != off - page, same != z.And(z.ULE(page, x), z.ULT(x, page + granule))),
           same != z.And(z.ULE(page, x), z.ULE(x, page + granule)))
+
+
+def atomic_alignment():
+    # Every word is read with ptrAtomicLoad and written with ptrAtomicStore, both of which
+    # require 8-byte alignment. k is the word index of any access made by either loop.
+    dst, src, k, count = z.BitVecs('dst src k count', 64)
+    domain = z.And(z.ULT(dst, 1 << 62), z.ULT(src, 1 << 62), z.ULT(k, count), z.ULT(count, 1 << 58))
+    store, load = (dst + (k << 3)) & 7 == 0, (src + (k << 3)) & 7 == 0
+    both = (dst | src) & 7 == 0
+    # Each control drops one address from the guard. The violation is the same formula.
+    for name, partial, kept in [('ref.load_alignment', dst & 7 == 0, store), ('ref.store_alignment', src & 7 == 0, load)]:
+        check(name, domain, z.And(both, z.ULT(1, k)), z.And(both, z.Not(z.And(load, store))),
+              z.And(partial, z.Not(z.And(load, store))))
+        # The remaining test still protects its own side, so neither control covers for the other.
+        check(name + '_isolated', domain, partial, z.And(partial, z.Not(kept)), z.Not(kept))
 
 
 def page_age():
@@ -206,16 +230,35 @@ def overlap():
           z.And(words >= 4, outside))
 
 
-def copy_ref(dst, src, count, guarded=True):
-    """Run the two loops over byte addresses. Returns the memory, or None on a stall."""
+def guard(dst, src):
+    return (dst | src) & 7 == 0
+
+
+def copy_ref(dst, src, count, fast=guard):
+    """Run the two loops over byte addresses.
+
+    Returns the memory, or None on a stall, and the operands that an atomic access found
+    unaligned. The access still completes, so a stall further on stays observable.
+    """
     memory = {D + x: x for x in range(-BASE, 2*GRANULE + 64)}
-    load = lambda at: [memory[at + x] for x in range(8)]
-    store = lambda at, word: memory.update((at + x, v) for x, v in enumerate(word))
+    unaligned = set()
     descending = dst > src and dst - src < count*8
-    if guarded and (dst | src) & 7:
+
+    def load(at):
+        return [memory[at + x] for x in range(8)]
+
+    def store(at, word):
+        memory.update((at + x, v) for x, v in enumerate(word))
+
+    def atomic(operand, at):
+        if at & 7:
+            unaligned.add(operand)
+        return at
+
+    if not fast(dst, src):
         for w in reversed(range(count)) if descending else range(count):
             store(dst + 8*w, load(src + 8*w))
-        return memory
+        return memory, unaligned
     d, s, rem = (dst + 8*count, src + 8*count, count) if descending else (dst, src, count)
     while rem:
         if descending:
@@ -223,19 +266,19 @@ def copy_ref(dst, src, count, guarded=True):
         else:
             chunk = min(rem, (GRANULE - (d - BASE) % GRANULE) >> 3)
         if not chunk:
-            return None
+            return None, unaligned
         rem -= chunk
         while chunk:
             width = 4 if chunk >= 4 and (not descending or dst - src >= 32) else 1
             if descending:
                 d, s = d - 8*width, s - 8*width
-            words = [load(s + 8*w) for w in range(width)]
+            words = [load(atomic('src', s + 8*w)) for w in range(width)]
             for w in reversed(range(width)) if descending else range(width):
-                store(d + 8*w, words[w])
+                store(atomic('dst', d + 8*w), words[w])
             if not descending:
                 d, s = d + 8*width, s + 8*width
             chunk -= width
-    return memory
+    return memory, unaligned
 
 
 def last_elements(total, stride, condition):
@@ -247,6 +290,9 @@ def last_elements(total, stride, condition):
 
 def replay():
     # Bounded cross-check of the proofs against a direct transcription of the loops.
+    # Removing either address from the guard must expose that operand to an unaligned access.
+    weakened = {'src': lambda dst, src: dst & 7 == 0, 'dst': lambda dst, src: src & 7 == 0}
+    witnesses = {operand: [] for operand in weakened}
     cases = stalls = 0
     for count in range(1, 15):
         for dst in range(D, D + 72, 4):
@@ -255,19 +301,34 @@ def replay():
                     continue
                 expected = {D + x: x for x in range(-BASE, 2*GRANULE + 64)}
                 expected.update({dst + x: src + x - D for x in range(8*count)})
-                if copy_ref(dst, src, count) != expected:
+                if copy_ref(dst, src, count) != (expected, set()):
                     raise AssertionError(('ref.replay', dst, src, count))
                 cases += 1
+                misplaced = {'dst': dst & 7 != 0, 'src': src & 7 != 0}
+                for operand, fast in weakened.items():
+                    _, unaligned = copy_ref(dst, src, count, fast)
+                    if unaligned - {operand}:
+                        raise AssertionError(('ref.alignment', operand, dst, src, count))
+                    if unaligned:
+                        witnesses[operand].append((dst, src, count))
                 descending = dst > src and dst - src < count*8
-                if (dst | src) & 7 == 0 or descending:
+                if not any(misplaced.values()) or descending:
                     continue
                 left = (GRANULE - (dst - BASE) % GRANULE) >> 3
-                stalled = copy_ref(dst, src, count, guarded=False) is None
-                if stalled != (dst & 7 != 0 and count > left):
+                stalled = copy_ref(dst, src, count, lambda dst, src: True)[0] is None
+                if stalled != (misplaced['dst'] and count > left):
                     raise AssertionError(('ref.stall', dst, src, count))
                 stalls += stalled
-    print(f'[PASS] ref.replay/fixed: {cases} copies equal memmove')
+    if not stalls:
+        raise AssertionError('ref.stall: no unguarded copy stalled')
+    print(f'[PASS] ref.replay/fixed: {cases} copies equal memmove with every atomic access aligned')
     print(f'[PASS] ref.replay/neg: {stalls} unguarded copies stall')
+    for operand, found in witnesses.items():
+        if not found:
+            raise AssertionError(('ref.alignment', operand))
+        dst, src, count = found[0]
+        print(f'[PASS] ref.replay_{operand}_alignment/neg: {len(found)} copies without the {operand} test access '
+              f'{operand} unaligned, first dst={dst} src={src} count={count}')
     sizes = overruns = 0
     for stride in range(1, 41):
         for total in range(stride, 6*stride):
@@ -284,6 +345,7 @@ def replay():
 
 if __name__ == '__main__':
     progress()
+    atomic_alignment()
     page_age()
     struct_bounds()
     overlap()

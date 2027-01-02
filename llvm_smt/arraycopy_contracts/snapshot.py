@@ -6,6 +6,8 @@ import sys
 
 PATH = 'packages/rt_zgc_cycle/src/z_mcc_barriers.cj'
 GUARDS = {
+    'func zBarAcqLoad(': ('ptrAtomicLoad<UInt64>(zU64ToU64Ptr(addr), Z_BAR_ACQUIRE)',),
+    'func zBarRelStore(': ('ptrAtomicStore<UInt64>(zU64ToU64Ptr(addr), val, Z_BAR_RELEASE)',),
     'func zRangeInBoundHeap(': ('vsize >= bytes && (addr - base) <= (vsize - bytes)',),
     'func zArrayCopyRefHeapForward(': (
         'let toBoundary = (granuleBytes - (off & granuleMask)) >> 3u64',

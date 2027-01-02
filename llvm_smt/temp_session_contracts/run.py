@@ -1,14 +1,18 @@
 """Exhaustive search over driver temp file sessions. snapshot.py checks the modelled source."""
 from collections import namedtuple
 
+from allocator import paths
+
 THREADS, SESSIONS, FILES = 2, 3, 3
 UNSCOPED = 0
 
-# outer is the enclosing session and files are the registered ones. owners[file] is the
-# innermost open session of the compilation that created the file.
-Session = namedtuple('Session', 'thread outer closed deleted files')
+# outer is the enclosing session, directory its temporary directory, files the registered
+# paths and created the number of files made there. A path is a directory and a stem.
+# owners[file] is the innermost open session of the compilation that created the file.
+# disk holds (path, file), so a second writer of a path replaces the first file.
+Session = namedtuple('Session', 'thread outer closed deleted directory files created')
 State = namedtuple('State', 'sessions current live disk owners')
-START = State((Session(None, None, False, False, frozenset()),), (None,)*THREADS, frozenset(), frozenset(), ())
+START = State((Session(None, None, False, False, 0, frozenset(), 0),), (None,)*THREADS, frozenset(), frozenset(), ())
 
 
 class Model:
@@ -32,9 +36,19 @@ class Model:
         current[thread] = session
         return state._replace(current=tuple(current))
 
+    def directory(self, state):
+        """InitTempDir retries until it creates a directory. A name is free again once deleted.
+
+        Names are interchangeable, so the first free one stands for every random choice.
+        """
+        held = {session.directory for session in state.sessions if not session.deleted}
+        if self.mutant == 'shared_directory':
+            return 1
+        return next(name for name in range(SESSIONS + 1) if name not in held)
+
     def open(self, state, thread):
         index = len(state.sessions)
-        session = Session(thread, self.active(state, thread), False, False, frozenset())
+        session = Session(thread, self.active(state, thread), False, False, self.directory(state), frozenset(), 0)
         state = state._replace(sessions=state.sessions + (session,), live=state.live | {index})
         if self.mutant == 'singleton':
             # The former manager was shared, and Init dropped its file list.
@@ -44,9 +58,12 @@ class Model:
     def create(self, state, owner, session):
         """Register the path, then create the file."""
         session = UNSCOPED if session is None or self.mutant == 'singleton' else session
-        file = len(state.owners)
-        state = self.update(state, session, files=state.sessions[session].files | {file})
-        return state._replace(disk=state.disk | {file}, owners=state.owners + (owner,))
+        # Stems repeat across sessions. allocator.py covers equal stems inside one session.
+        directory, files, created = state.sessions[session][-3:]
+        path = directory, created
+        state = self.update(state, session, files=files | {path}, created=created + 1)
+        disk = frozenset(entry for entry in state.disk if entry[0] != path) | {(path, len(state.owners))}
+        return state._replace(disk=disk, owners=state.owners + (owner,))
 
     def begin_close(self, state, index):
         thread = state.sessions[index].thread
@@ -59,7 +76,8 @@ class Model:
         """The deleteState exchange lets one caller remove the files of a session."""
         if state.sessions[index].deleted:
             return state
-        return self.update(state._replace(disk=state.disk - state.sessions[index].files), index, deleted=True)
+        disk = frozenset(entry for entry in state.disk if entry[0] not in state.sessions[index].files)
+        return self.update(state._replace(disk=disk), index, deleted=True)
 
     def end_close(self, state, index):
         if self.mutant == 'singleton':
@@ -92,12 +110,12 @@ class Model:
                 yield f'end_close {index}', self.end_close(state, index)
 
     def violations(self, state):
-        found = set()
+        found, present = set(), {file for _, file in state.disk}
         for file, owner in enumerate(state.owners):
             session = state.sessions[owner]
-            if session.deleted and file in state.disk:
+            if session.deleted and file in present:
                 found.add('leak')
-            if not session.closed and file not in state.disk:
+            if not session.closed and file not in present:
                 found.add('lost')
         if self.signal(state).disk:
             found.add('unswept')
@@ -121,13 +139,14 @@ class Model:
         return [], len(parents)
 
 
-def main():
+def sessions():
     broken, states = Model().search()
     if broken:
         raise AssertionError((broken, states))
     print(f'[PASS] temp.sessions/fixed: {states} states, no file lost, leaked or unswept')
     for mutant, wanted in [('singleton', 'lost'), ('singleton', 'leak'), ('unbound_worker', 'leak'),
-                           ('stale_outer', 'leak'), ('own_sweep', 'unswept'), ('early_unregister', 'unswept')]:
+                           ('stale_outer', 'leak'), ('own_sweep', 'unswept'), ('early_unregister', 'unswept'),
+                           ('shared_directory', 'lost')]:
         broken, history = Model(mutant).search([wanted])
         if not broken:
             raise AssertionError((mutant, wanted, history))
@@ -135,4 +154,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sessions()
+    paths()

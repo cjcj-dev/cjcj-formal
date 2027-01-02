@@ -11,7 +11,33 @@ GUARDS = {
         'current.set(this) try { return body() } finally { current.set(previous) }',
         'closed = true current.set(Current()) try { DeleteTempFiles() } finally { SetLive(false) }',
         'if (!deleteState.compareAndSwap(NOT_DELETED, DELETING)) { return }',
-        'let managers = live.load().managers', 'managers[i].DeleteOwnFilesSignalSafe()'),
+        'let managers = live.load().managers', 'managers[i].DeleteOwnFilesSignalSafe()',
+        'FSDirectory.create(candidate) tempDir = candidate',
+        'for (path in options.bcInputFiles) { savedInputs.add(SavedPathKey(path)) }',
+        'for (path in options.inputObjs) { savedInputs.add(SavedPathKey(path)) }',
+        'for (option in options.inputLinkOptionOrder) { ReserveLinkInput(option.value) }',
+        'for (option in SplitString(group.value, " ")) { ReserveLinkInput(option) }',
+        'SavedPathKey(opts.tempFolderPath) == SavedPathKey(cache)',
+        'savedInputs.add(SavedPathKey(option[pos + 1..]))',
+        'else if (savesIntoCache || (!savedInputs.isEmpty() && savedInputs.contains(SavedPathKey(path)))) '
+        '{ return CreateUniqueTempFileInfo(kind, stem: info.fileName) }',
+        'let directory = FSDirectory.createTemp(tempDir).toString() let path = FileUtil.JoinPath(directory, stem)',
+        'if (opts.saveTemps) { savedInputs.add(SavedPathKey(file.filePath)) }'),
+    'packages/option/src/TempFileInfo.cj': (
+        'case TempFileKind.T_BC => ".bc"', 'case TempFileKind.T_OPT_BC => ".opt.bc"',
+        'case TempFileKind.T_ASM => ".s"'),
+    'packages/option/src/OptionPaths.cj': (
+        'JoinPath(compilationCachedDir, StableHashString(compilationCachedFileName + objFileName))',),
+    'packages/driver/src/CJNATIVEBackend.cj': (
+        'let first = claimed.add(key) if (input.isForeignInput && (!first ||',
+        'output.filePath = manager.CreateUniqueTempFileInfo(kind, stem: input.fileName).filePath',
+        'CreateBackendOutput(bitCodeFile, kind, claimed)', 'CreateBackendOutput(bitCodeFile, fileKind, claimed)',
+        'if (objFile.isForeignInput) { continue }',
+        'driverOptions.GetHashedObjFileName(FileUtil.GetFileNameWithoutExtension(srcFile)) + ".o"'),
+    'packages/driver/src/ToolChain.cj': (
+        'CreateNewFileInfo(merged, TempFileKind.T_OBJ).filePath',),
+    'packages/driver/src/Gnu.cj': ('let outputFile = PackageObjectPath(pkgName, modules)',),
+    'packages/driver/src/MachO.cj': ('let outputFile = PackageObjectPath(pkgName, modules)',),
     'packages/driver/src/Driver.cj': ('TempFileManager.Open(driverOptions, false) ?? return false',
                                       'try (scope = session)'),
     'packages/driver/src/Tool.cj': (

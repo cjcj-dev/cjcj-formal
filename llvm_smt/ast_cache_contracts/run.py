@@ -23,6 +23,14 @@ def check(name, domain, live, violation, mutant):
             raise AssertionError((name, side, got, witness))
         if side != 'live':
             print(f'[PASS] {name}/{side}: z3 {str(got).upper()} {witness}')
+    # A control that holds in every model of the domain says nothing about the mutant.
+    for scene in (live, True):
+        solver = z.Solver()
+        solver.set(timeout=30000)
+        solver.add(domain, scene, z.Not(mutant))
+        if solver.check() == z.sat:
+            return
+    raise AssertionError((name, 'neg', 'control is not falsifiable'))
 
 
 def token(value):
@@ -75,7 +83,7 @@ def optional_children(name, slots, tail, other_tail, left_only, right_only):
                     *[x.present == (slot == right_only) for x, slot in zip(b, slots)], tail == other_tail)
     check(name, z.And(*domain), shifted, z.And(encoded == other, z.Not(equal)),
           z.And(shifted, fields(False, a, tail)[0] == fields(False, b, other_tail)[0]))
-    return a, b, encoded, other
+    return a, b, encoded, other, z.And(*domain)
 
 
 def node_hashes():
@@ -88,13 +96,22 @@ def node_hashes():
     optional_children('hash.range_expr', SOURCE['range'], join(token(closed), rest),
                       join(token(other_closed), other_rest), 'startExpr', 'stopExpr')
     # resume with x and resume throwing x.
-    a, b, encoded, other = optional_children('hash.resume_expr', SOURCE['resume'], rest, other_rest,
-                                             'withExpr', 'throwingExpr')
-    one_edit = z.And(rest == other_rest, a[1].same(b[1]), z.Not(a[0].same(b[0])))
-    cancels = decodes(a[0].child, join(a[1].tagged(), rest), b[0].child, join(b[1].tagged(), other_rest))
-    omitted = join(token(0), rest) == join(token(0), other_rest)
-    check('hash.resume_operands', z.And(cancels, z.Length(a[0].child) > 0), one_edit,
-          z.And(one_edit, encoded == other), z.And(one_edit, omitted))
+    slots = SOURCE['resume']
+    a, b, encoded, other, domain = optional_children('hash.resume_expr', slots, rest, other_rest,
+                                                     'withExpr', 'throwingExpr')
+    # Either operand may be edited, or both, and the nodes that follow are unconstrained.
+    changed = [z.Not(x.same(y)) for x, y in zip(a, b)]
+    edited = z.Or(*changed)
+    untagged = fields(False, a, rest)[0] == fields(False, b, other_rest)[0]
+    check('hash.resume_operands', domain, z.And(*changed), z.And(edited, encoded == other), z.And(edited, untagged))
+    for omitted, slot in enumerate(slots):
+        # Hashing only the other operand still detects its edits and misses those of slot.
+        kept = 1 - omitted
+        partial, rests = fields(True, [a[kept]], rest)
+        other_partial, other_rests = fields(True, [b[kept]], other_rest)
+        hypothesis = decodes(a[kept].child, rests[0], b[kept].child, other_rests[0])
+        check(f'hash.resume_without_{slot}', z.And(domain, hypothesis), z.And(*changed),
+              z.And(changed[kept], partial == other_partial), z.And(changed[omitted], partial == other_partial))
 
     # A counted list: one step of the induction over its length. items holds the
     # remaining nodes, and its hypothesis is the same statement for length - 1.
@@ -123,23 +140,29 @@ def invalidation():
     check('hash.combine_value', True, value != other_value, z.And(value != other_value, collides),
           z.And(acc != other_acc, value == other_value, combine(acc, value) == combine(other_acc, other_value)))
 
-    # The package key folds specs, the format version and one value per assembly file.
-    versions = [*FORMER_VERSIONS, SOURCE['version']]
-    if len(set(versions)) != len(versions):
-        raise ValueError('a cache format version was reused')
-    hashes = z.Ints(' '.join(f'version{i}' for i in range(len(versions))))
+    # The package key folds the specs hash, the format version and one value per assembly
+    # file. A token is the value given to the hash, so the version is its source literal.
+    versions = [z.StringVal(version) for version in (*FORMER_VERSIONS, SOURCE['version'])]
+    Token = z.Datatype('Token')
+    Token.declare('digest', ('value', z.BitVecSort(64)))
+    Token.declare('text', ('string', z.StringSort()))
+    Token = Token.create()
     stored, current = z.Ints('stored current')
-    specs, assembly = z.Consts('specs assembly', TOKENS)
+    specs, other_specs = z.BitVecs('storedSpecs currentSpecs', 64)
+    assembly, other_assembly = z.Consts('storedAssembly currentAssembly', z.SeqSort(Token))
 
-    def version(index):
-        return z.If(index == 0, hashes[0], z.If(index == 1, hashes[1], hashes[2]))
+    def key(index, specs, assembly, versioned=True):
+        encoded = [join(z.Unit(Token.digest(specs)), *[z.Unit(Token.text(version))]*versioned, assembly)
+                   for version in versions]
+        return z.If(index == 0, encoded[0], z.If(index == 1, encoded[1], encoded[2]))
 
-    def key(index, bumped=True):
-        return join(specs, token(version(index) if bumped else hashes[0]), assembly)
+    def hit(versioned):
+        return key(stored, specs, assembly, versioned) == key(current, other_specs, other_assembly, versioned)
 
-    history = z.And(0 <= stored, stored < current, current < len(versions), z.Distinct(*hashes))
-    check('cache.version_bump', history, current == stored + 2, key(stored) == key(current),
-          key(stored, bumped=False) == key(current, bumped=False))
+    # Both packages are arbitrary. Nothing assumes that the version strings differ.
+    history = z.And(0 <= stored, stored < current, current < len(versions))
+    check('cache.version_bump', history, z.And(specs == other_specs, assembly == other_assembly, current == stored + 2),
+          hit(True), hit(False))
 
     # An enum flattens constructors and members. Each member contributes one hash.
     parts = z.Consts('constructors members otherConstructors otherMembers', TOKENS)

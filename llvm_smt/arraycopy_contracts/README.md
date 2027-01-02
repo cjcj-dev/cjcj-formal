@@ -1,6 +1,6 @@
 # ZGC 数组复制契约
 
-`python3 llvm_smt/arraycopy_contracts/run.py` 离线检查 `z_mcc_barriers.cj` 中引用数组和结构体数组的堆内复制。21 组 Z3 查询各含可达场景、UNSAT 证明和 SAT 反例；循环用不变式与递减量归纳，不展开次数。另在 64 字节粒度上直接执行循环，与 `memmove` 比较。`scripts/verify_all.py --suite llvm` 包含此步骤。
+`python3 llvm_smt/arraycopy_contracts/run.py` 离线检查 `z_mcc_barriers.cj` 中引用数组和结构体数组的堆内复制。25 组 Z3 查询各含可达场景、UNSAT 证明和 SAT 反例，反例公式还须可被证伪；循环用不变式与递减量归纳，不展开次数。另在 64 字节粒度上直接执行循环，与 `memmove` 比较。`scripts/verify_all.py --suite llvm` 包含此步骤。
 
 `snapshot.json` 保存源文件摘要，`snapshot.py` 同时核对模型引用的源码片段：
 
@@ -12,6 +12,7 @@ python3 llvm_smt/arraycopy_contracts/snapshot.py "$RUNTIME"
 
 ## 证明边界
 
+- 原子访问对齐：`zBarAcqLoad` 与 `zBarRelStore` 为 8 字节原子访问，快速路径要求 `dst` 与 `src` 同时对齐。只检查 `dst` 时出现未对齐的读取，只检查 `src` 时出现未对齐的写入；Z3 与循环执行各自给出具体地址。
 - 正向推进：地址按 8 字节对齐时，每轮 `toBoundary > 0`，剩余字数严格减少，对齐保持到下一轮。去掉对齐检查后，粒度内偏移为 `granuleBytes - 4` 时 `toBoundary == 0`，状态不再变化；凡未对齐且越过首个粒度的复制，下一轮必然停滞。
 - 反向推进：`inGranule` 含 `+ 1`，任何对齐下都会推进。对齐检查在这里保证的是每个槽位完整落在已查询年龄的粒度内；未对齐时槽位可能跨粒度。
 - 页年龄：每块只查询一次页表，块内所有引用槽位与查询地址同属一个粒度。把 `toBoundary` 改为向上取整虽能推进，却会跨粒度。24 字节 `{word, ref, word}` 循环按引用地址 `d + 8` 查询，按 `d` 查询会出错。
