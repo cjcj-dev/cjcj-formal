@@ -54,3 +54,6 @@
 | `llvm_smt/ast_decoder_contracts` | `cjcj-std@2af43fa6` `libs/std/ast/lex_internal.cj:490` | 字符串字面量 `"\u{8000000000000000}"` | 位数在累加循环结束后才检查，`cangjieLex` 抛出 `OverflowException`，而非 `IllegalArgumentException`。 |
 | `llvm_smt/ast_decoder_contracts` | `cjcj-std@2af43fa6` `libs/std/ast/lex_internal.cj:656` | 以 65536 个 `#` 定界的原始字符串 | `UInt16` 转换抛出 `OverflowException`；65535 个可正常解析。 |
 | `llvm_smt/chir_opt_contracts` | `cjcj@798f7059` `packages/codegen/src/LLVMTextVerifier.cj:1107` | 在异常目标块中直接使用 `invoke` 的结果 | 非 PHI 使用只按基本块判断支配，未报告错误；LLVM 校验器拒绝同一模块。 |
+| `llvm_smt/ast_decoder_contracts` | `cjcj-stdx@8960d75e` `src/stdx/chir/deserialize.cj:263` | `func f(x: Int64): Int64 { x + 1 }` 经 `--emit-chir=opt` 写出的包 | `deserializePackage` 遇到 `VOID` 类型抛出 `IllegalArgumentException`；`raw` 阶段的包可读取。 |
+| 变异输入 | `cjcj-stdx@8960d75e` `src/stdx/chir/deserialize.cj:351`、`:1460` 与 `utils.cj:14` | 改写有效包的 1 至 3 个字节 | 抛出 `IllegalArgumentException`、`IndexOutOfBoundsException` 或 `NoneValueException`，而非文档约定的 `CHIRException`；截断输入均正确拒绝。 |
+| 随机输入 | `cjcj-stdx@8960d75e` `src/stdx/syntax/offset.cj:28` | `parseText("_.x")` | 抛出内部错误 `IllegalStateException`，而非文档约定的异常；同一表达式位于函数体内时可解析。 |

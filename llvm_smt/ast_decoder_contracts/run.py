@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Check byte decoding, lexer progress and operator parsing in std.ast and stdx."""
 from itertools import product
+import json
+from pathlib import Path
 
 import z3 as z
 
+SOURCE = json.loads(Path(__file__).with_name('snapshot.json').read_text())
 LOW, HIGH = -2**63, 2**63 - 1
 counts = {'pairs': 0, 'findings': 0}
 
@@ -259,7 +262,19 @@ def precedence():
     counts['pairs'] += 1
 
 
+def type_kinds():
+    kind = z.Int('kind')
+    index = {name: i for i, name in enumerate(SOURCE['type_kinds'])}
+    written = z.And(0 <= kind, kind < len(index))
+    converted = lambda names: z.Or(*[kind == index[name] for name in names])
+    names = SOURCE['converted_kinds']
+    other = kind != index['VOID']
+    check('chir-type-kind', z.And(written, other), z.And(written, other, z.Not(converted(names))),
+          z.And(written, other, z.Not(converted([name for name in names if name != 'FUNC']))))
+    finding('chir-void-type', z.And(written, z.Not(converted(names))))
+
+
 if __name__ == '__main__':
-    for group in (integers, spans, tables, builder, utf8, literals, progress, precedence):
+    for group in (integers, spans, tables, builder, utf8, literals, progress, precedence, type_kinds):
         group()
     print(f"ast_decoder_contracts: {counts['pairs']} checks with negative controls, {counts['findings']} findings")

@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -15,6 +16,7 @@ def extract(std, stdx):
         for guard in guards:
             if guard not in text:
                 raise ValueError(f'{path}: missing {guard}')
+        return text
 
     ast = 'libs/std/ast/'
     read('std', std, ast + 'from_bytes.cj', 'UInt16(bytes[0]) | (UInt16(bytes[1]) << 8)',
@@ -39,7 +41,12 @@ def extract(std, stdx):
     read('stdx', stdx, 'src/stdx/syntax/source_lexer.cj',
          'if (first < 0xc2 || first >= 0xf8 || offset + size > bytes.size)',
          'value = (value << 6) | (next & 0x3f)')
-    return {'files': files}
+    codec = read('stdx', stdx, 'src/stdx/chir/chir_format_codec.cj', 'enum CHIRFormat_CHIRTypeKind')
+    reader = read('stdx', stdx, 'src/stdx/chir/deserialize.cj', 'let lhs = getValue(operands[0])')
+    kinds = re.findall(r'case CHIRTypeKind_(\w+) => \d+', codec)
+    convert = reader.split('private func convertTypeKind(')[1].split('private func ')[0]
+    converted = re.findall(r'CHIRTypeKind_(\w+) => TypeKind', convert)
+    return {'files': files, 'type_kinds': kinds, 'converted_kinds': converted}
 
 
 if __name__ == '__main__':
